@@ -48,10 +48,14 @@ def main():
         run([leanc,'-O2','-c',source,'-o',target])
         return target
     objects=[compile_module(mod) for mod in ('Kernel','Semantics','Interpretation','Document')]
-    run([leanc,'-O2',*objects,compile_module('Pattern'),compile_module('Replay'),'-o',args.output.absolute()])
+    chain=['Pattern','Perturb','Progress','Masks','Exchange','Bits','Source','Bijection','Packing',
+           'Rescore','Transport','First','Top','Match','Assemble','Layout','Vectors','Geometry',
+           'Realize','Census','Solution','Replay']
+    proof=[compile_module(mod) for mod in chain]
+    run([leanc,'-O2',*objects,*proof,'-o',args.output.absolute()])
     block=[compile_module(mod) for mod in ('Bottom','BottomReplay')]
     run([leanc,'-O2',*objects,*block,'-o',args.bottom_output.absolute()])
-    for mod in ('Seven','Wider','Perturb','Progress','Masks','Exchange'):
+    for mod in ('Seven','Wider'):
         run([lean,'-o',tmp/(mod+'.olean'),mod+'.lean'])
     groups=set()
     for mode,n in [([],87),(['--direct'],173),(['--early'],15)]:
@@ -59,6 +63,7 @@ def main():
         if len(names)!=n or len(set(names))!=n or groups.intersection(names):
             raise ValueError('wrong inventory')
         groups.update(names)
+    run([args.output.absolute(),'--test-coverage'])
     print('Built both replayers, checked additional lemmas, and generated 275 distinct cases.')
 
 if __name__=='__main__':

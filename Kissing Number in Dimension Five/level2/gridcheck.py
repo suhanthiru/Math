@@ -122,7 +122,7 @@ def read_zone(d1):
                         allpolys[a,b]=terms
                 yield (i,j),keys,{k:[(int(c*den),e) for c,e in z] for k,z in allpolys.items()}
 
-def plan(d1,d2,D,mass):
+def plan(d1,d2,D,mass,radials=0):
     # Set up a straight-line multiplication table for all monomials.
     steps=[];powers={};edges=[];off=[0];coeff=[];idx=[];blocks=[]
     def node(variables):
@@ -135,7 +135,7 @@ def plan(d1,d2,D,mass):
         return powers[variables]
     for lam,keys,poly in read_zone(d1):
         seq={}
-        a=sum(lam);r=(d2-a)//2
+        a=sum(lam);r=radials-1 if radials else (d2-a)//2
         H=0
         for k,t in poly.items():
             seq[k]=len(off)-1
@@ -194,10 +194,10 @@ def lanes(lib,p):
         x=X[:,i].astype(np.int64);y=Y[:,i].astype(np.int64)
         check(np.array_equal(out[:,0,i],(x+y)%q),'add lane')
         check(np.array_equal(out[:,1,i],(x*y*pow(65536,-1,q))%q),'mul lane')
-def replay(d1,d2,D,total,threads=2,test=False):
+def replay(d1,d2,D,total,threads=2,test=False,radials=0):
     t0=time.monotonic()
     lib=compiled()
-    blocks,steps,off,c,idx,edges=plan(d1,d2,D,sum(total.values()))
+    blocks,steps,off,c,idx,edges=plan(d1,d2,D,sum(total.values()),radials)
     pr=primes(max(t[-1] for t in blocks))
     print('integer matrix entries',len(edges),'blocks',len(blocks),'multiplications',len(steps),
           'coefficients',len(c),'moduli',len(pr),'tuple count',len(total),flush=True)
@@ -231,7 +231,7 @@ def replay(d1,d2,D,total,threads=2,test=False):
     decoder=crt_state(pr)
     integers=[decoder(row) for row in np.hstack(residue).tolist()]
     check(all(abs(v)<=bound for lam,n,j,bound in blocks for v in integers[j:j+n*n]),'reconstruction bound')
-    if test:scalar_test(d1,d2,D,total,integers)
+    if test:scalar_test(d1,d2,D,total,integers,radials)
     hashmat=hashlib.sha256()
     failed=[]
     for lam,n,a,bound in blocks:
@@ -242,7 +242,7 @@ def replay(d1,d2,D,total,threads=2,test=False):
     if not test:check(not failed,'not positive definite')
     print('total time',round(time.monotonic()-t0,2),flush=True)
 
-def scalar_test(d1,d2,D,total,expected):
+def scalar_test(d1,d2,D,total,expected,radials=0):
     ref=[0]*len(expected)
     for key,w in total.items():
         _,u,v,*x=unpack(key,w,D)
@@ -250,7 +250,7 @@ def scalar_test(d1,d2,D,total,expected):
         for lam,keys,polys in read_zone(d1):
             angular={label:sum(c*prod(t**p for t,p in zip(x[:8],expo,strict=True)) for c,expo in terms)
                        for label,terms in polys.items()}
-            basis=list(product(range((d2-sum(lam))//2+1),keys))
+            basis=list(product(range(radials if radials else (d2-sum(lam))//2+1),keys))
             for (a,i),(b,j) in product(basis,repeat=2):
                 ref[cur]+=w*angular[i,j]*u**a*v**b
                 cur+=1
@@ -265,7 +265,10 @@ def main():
     p.add_argument('d2',nargs='?',type=int,default=20)
     p.add_argument('threads',nargs='?',type=int,default=2)
     p.add_argument('--test',action='store_true')
+    p.add_argument('--radials',type=int,default=0,
+                   help='replace radial cutoff at every partition by this many powers')
     opt=p.parse_args()
+    check(opt.radials>=0,'bad radial span')
     if opt.test:
         D=128
         # Asymmetric small examples, plus repeated and singular sites.
@@ -273,7 +276,7 @@ def main():
         Z=[2**83+303,2**89-105,2**91-103]
         X=groups(D,G,Z)
         B=dict(list(X.items())[::9])
-        replay(opt.d1,opt.d2,D,B,opt.threads,True)
+        replay(opt.d1,opt.d2,D,B,opt.threads,True,opt.radials)
     else:
         from singletons import check as projection_check
         projection_check(opt.d1)
@@ -281,6 +284,10 @@ def main():
         D,X,m=records(opt.file)
         print('size',len(m),'grid',D,'N=43',flush=True)
         total=groups(D,X,m)
-        replay(opt.d1,opt.d2,D,total,opt.threads)
+        if opt.radials:
+            r=len({u for row in X for u in row})
+            check(r==opt.radials,'need one power per distinct radius')
+            print('all radial powers 0 through',r-1,'on',r,'distinct radii')
+        replay(opt.d1,opt.d2,D,total,opt.threads,radials=opt.radials)
         print('PASS exact integer fixed-size kernel',opt.d1,opt.d2)
 if __name__=='__main__':main()

@@ -2,7 +2,7 @@
    The verified kernel in Kernel.lean checks the arithmetic and RUP sequence.
    Document.lean proves the checker sound for typed inequalities and assignments.
    Pattern.lean supplies and justifies the context at any named cycle. -/
-import Pattern
+import Solution
 open Lean Ten Ten.Semantics
 
 namespace Replay
@@ -135,7 +135,7 @@ def readLine (s : State) (facts : List Clause) (j : Json) : Read Line := do
     return .infer (← literals ar[1]!) (← (← ar[2]!.getArr?).toList.mapM Json.getNat?)
   | _ => throw "unknown proof record"
 
-def replay (j : Json) : Read (String × Nat) := do
+def replay (j : Json) : Read (String × Nat × State) := do
   let code ← (← j.getObjVal? "case").getStr?
   let s ← state code (← (← j.getObjVal? "order").getNat?) (← (← j.getObjVal? "rule").getNat?)
   let assumptions := Ten.Pattern.context s
@@ -144,7 +144,7 @@ def replay (j : Json) : Read (String × Nat) := do
   let mut steps : List Line := []
   for r in ar do steps := (← readLine s facts r) :: steps
   ensure (Ten.Pattern.checks s steps.reverse) "rejected by kernel"
-  return (code,ar.size)
+  return (code,ar.size,s)
 
 end Replay
 
@@ -152,14 +152,30 @@ def main (args : List String) : IO UInt32 := do
   let (count,keys) := Replay.inventory false
   if count != 142 || keys.length != 87 || keys.eraseDups.length != 87 then
     throw (IO.userError s!"bad inventory {count}, {keys.length}")
+  let joint := args.head? == some "--ledger"
   let early := args.head? == some "--early"
   let direct := args.head? == some "--direct"
-  let args := if early || direct then args.drop 1 else args
+  let args := if early || direct || joint then args.drop 1 else args
   let (allCount,allKeys) := Replay.inventory true
   if allCount != 260 || allKeys.eraseDups.length != 260 ||
       !keys.all (fun k => allKeys.contains k) then
     throw (IO.userError "bad unrestricted inventory")
-  let keys := if early then Replay.preliminary
+  if args == ["--test-coverage"] then
+    let names := Replay.preliminary ++ allKeys
+    let mut states : List (String × Replay.State) := []
+    for k in names do
+      match Replay.state k 4 7 with
+      | .ok state => states := (k,state) :: states
+      | .error e => throw (IO.userError e)
+    unless Ten.Inventory.coverage (states.map Prod.snd) do
+      throw (IO.userError "coverage test failed")
+    for omit in ["T1111sxxxx","T1332s012x"] do
+      if Ten.Inventory.coverage ((states.filter (fun r => r.1 != omit)).map Prod.snd) then
+        throw (IO.userError s!"missed missing case {omit}")
+    IO.println "Layout test only. Complete inventory passed, two incomplete inventories rejected."
+    return 0
+  let keys := if joint then Replay.preliminary ++ allKeys
+              else if early then Replay.preliminary
               else if direct then allKeys.filter (fun k => !keys.contains k)
               else keys
   if early && (keys.length != 15 || keys.eraseDups.length != 15) then
@@ -172,17 +188,23 @@ def main (args : List String) : IO UInt32 := do
   if files.isEmpty then throw (IO.userError "expected one or more uncompressed proof files")
   let mut missing := keys
   let mut total := 0
+  let mut states : List Replay.State := []
   for f in files do
     let s ← IO.FS.readFile f
     match (Json.parse s >>= Replay.replay) with
-    | .ok (code,n) =>
+    | .ok (code,n,state) =>
+      states := state :: states
       if !missing.contains code then throw (IO.userError s!"unknown or duplicate case {code}")
       missing := missing.erase code
       total := total + n
       IO.println s!"PASS {code} {n}"
       (← IO.getStdout).flush
     | .error e => throw (IO.userError s!"{f}: {e}")
-  if early then
+  if joint then
+    if !missing.isEmpty then throw (IO.userError s!"missing {missing.length} cases")
+    unless Ten.Inventory.coverage states do throw (IO.userError "coverage test failed")
+    IO.println s!"Passed all 275 files, {total} steps. Checked every ordered size, predecessor and tag vector."
+  else if early then
     IO.println s!"Passed {15-missing.length} of 15 preliminary shapes, {total} steps"
   else if direct then
     IO.println s!"Passed {173-missing.length} of 173 direct cycles, {total} steps"
