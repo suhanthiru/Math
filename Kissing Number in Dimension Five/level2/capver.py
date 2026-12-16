@@ -20,10 +20,13 @@ def positive(H):
             for k in range(i+1,len(H)):H[j][k]-=c*row[k]
     return piv
 def bound(a):
-    # These six choices are the absolute values of the cut heights times 256.
-    # Positive cap at 1/2 uses the separate theorem of Tomar. The rest use
+    # Except label 127, the numbers are absolute heights times 256.
+    # Positive caps use Nyam-Osor's CT1 bound and nearind.py. The rest use
     # the elementary sum-of-vectors or strictly obtuse set argument.
-    if a==128:return 14
+    if a in (127,128):
+        r=Q(31249,62500)
+        failif((Q(1,2)-r*r)/(1-r*r)>Q(1,3)+Q(1,70000),'near-contact projection')
+        return 14
     failif(a not in (182,199,203,210,224),'unknown cap')
     if a==182:
         failif(2*a*a<=256**2,'projection not strictly obtuse')
@@ -40,7 +43,9 @@ def assemble(X,w,N,d,a):
     m=N-1;M=bound(a)
     D,t=dyadic(X);Z,b=dyadic(w)
     failif(min(b)<0 or sum(b)<=0 or X.shape!=(len(w),6),'input weights')
-    if a==128:
+    if a==127:
+        def cap(u):return int(62500*u>=31249*D)
+    elif a==128:
         def cap(u):return int(256*u>=a*D)
     else:
         def cap(u):return int(256*u<=-a*D)

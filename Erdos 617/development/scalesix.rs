@@ -1,0 +1,1114 @@
+//! Integer prescreen for near-extremal color graphs. Work in signed counts.
+use std::cmp::{min,max};
+use std::collections::HashMap;
+use std::io::{BufWriter,Write};
+use std::fs::File;
+type I = i32;
+const INF:I=1000000;
+fn b(t:I)->I {t*(t-1)/2}
+fn tur(n:I,k:I)->I {k*b(n/k)+(n%k)*(n/k)}
+fn up(n:I,d:I)->I {-(-n).div_euclid(d)}
+fn sq(t:I)->I {t.isqrt()}
+#[derive(Clone,Copy,Debug)]
+struct Case {r:I,k:I,x:I,a:I,lim:I,q:I,g:I,w0:I}
+impl Case {
+ fn w(self)->I{self.r-1}
+ fn n(self)->I{self.k*self.r+self.x}
+ fn budget(self)->I{2*self.lim-self.n()*(self.w()+self.a)}
+ fn packing(self,lam:I)->I{
+   let Self{r,k,x,mut q,..}=self;
+   if k<4{return q;}
+   let n=self.n();
+   loop{
+     let other=(b(n)-up(n*(self.w()+self.a)+q*lam,2)).div_euclid(self.w());
+     let mut want=up((3*k-2)*n-2*k*(k-1)*r-2*other,k);
+     if x==0 && other<tur(n,r)+k-1 {want=max(want,r);}
+     if k>=6 && x==0 && other<=tur(n,r)+k {want=max(want,r-1);}
+     if k>=6 && x==1 && other<=tur(n,r)+k-1{want=max(want,r);}
+     if want<=q || want*k>n{return max(want,q);}
+     q=want;
+   }
+ }
+}
+// Deficits and support excesses are nondecreasing.
+fn parts<F:FnMut(&[I])>(n:I,k:I,cap:I,f:&mut F){
+ fn gen<F:FnMut(&[I])>(n:I,k:I,lo:I,cap:I,v:&mut Vec<I>,f:&mut F){
+  if k==0{if n==0{f(v)}return}
+  for a in max(lo,n-cap*(k-1))..=min(cap,n/k){
+   v.push(a);gen(n-a,k-1,a,cap,v,f);v.pop();
+  }
+ }
+ gen(n,k,0,cap,&mut Vec::new(),f);
+}
+// A list of potential bounds for an assigned triple. Use both orders
+// on the two largest remaining deficits. This relaxes the choice of partners.
+fn triple(c:Case,d:I,y:I,z:I,limit:I)->(I,I){
+ let w=c.w();let lo=if d==0{c.w0}else{0};let mut mp=-1;let mut ms=-1;
+ for p in lo..w-d{
+  for t in p..w{
+   for u in t..w{
+    if 2*w-d-y-z-p-t-u>c.a+limit{continue;}
+    let mut ok=false;
+    for (h,j) in [(y,z),(z,y)]{
+     if h==0 && t<c.w0 || j==0 && u<c.w0{continue;}
+     let aa=p*t-min(w,p+t)-d*h;
+     let bb=p*u-min(w,p+u)-d*j;
+     let cc=t*u-min(w,t+u)-h*j;
+     if aa*u+bb*t+cc*p>2*p*t*u{continue;}
+     if min(aa,min(bb,cc))<=0 || aa*bb<=p*p*(t*u-cc) ||
+        aa*cc<=t*t*(p*u-bb) || bb*cc<=u*u*(p*t-aa){ok=true;break;}
+    }
+    if ok{mp=max(mp,p);ms=max(ms,p+t+u);}
+   }
+  }
+ }
+ (mp,max(0,2*w-d-y-z-ms-c.a))
+}
+#[derive(Clone,Copy,Debug,Default)]
+struct Offer{c:I,h:I,z:I,pay:I,tr:I,vis:I,p:I,fee:I,rank:I}
+// A prefix of assigned points must jointly account for enough missing pairs.
+#[derive(Clone,Copy,Debug)]
+struct Fees{bill:I,base:I,slopes:[I;4]}
+impl Fees{
+ fn for_v(self,v:I)->I{
+   let mut cost=max(self.bill,self.base-v);
+   for j in 0..4 {cost=max(cost,up(self.slopes[j]-(j as I+2)*v,2));}
+   cost
+ }
+}
+fn price(c:Case,d:I,p:&[I],m:I,fee:I)->Option<Fees>{
+ let w=c.w();let size=w-d;let l=max(0,size+c.g-2*c.a);
+ let mut g=Fees{bill:fee,base:l-p[d as usize],slopes:[0;4]};
+ let mut sum=p[..d as usize].iter().sum::<I>();
+ for t in d+1..=p.len() as I {
+  let a=t as usize;sum+=p[a-1];
+  let req=max(c.w0,w*(t-d-1));
+  let pairs=max(0,req-sum);
+  let edges=b(t)-pairs;
+  if edges<tur(t,c.k){return None;}
+  let colors=(1+sq(1+8*edges))/2;
+  g.bill=max(g.bill,(t-colors)*size-t*c.a+colors*c.x-sum);
+  let room=size-c.x;
+  if room>0{
+    let weight=(room+sq(room*room+8*room*max(0,size-c.a)*edges))/2;
+    g.bill=max(g.bill,t*(size-c.a)-sum-weight);
+  }
+  if pairs>0{
+    if t<=1{return None;}
+    g.bill=max(g.bill,max(up(l*pairs,t-1)-sum,l-p[a-1]-p[a-2]));
+    // Each missing pair charges its two endpoints. No visitor occurs
+    // on more than t-1 such pairs in the prefix.
+    let mut scores=[0i32;64];
+    for i in 1..a{for j in 0..i{scores[max(0,l-p[i]-p[j]) as usize]+=1;}}
+    let mut rem=pairs;let mut amount=0;
+    for (s,&v) in scores.iter().enumerate(){let z=min(v,rem);amount+=s as I*z;rem-=z;if rem==0{break;}}
+    g.bill=max(g.bill,up(amount,t-1));
+  }
+  let j=min(t-d-1,3) as usize;
+  // Keep just the first four cover tests (sufficient relaxation).
+  if t-d<=4{g.slopes[j]=max(g.slopes[j],(t-d+1)*l-2*sum);}
+ }
+ if g.bill>m{None}else{Some(g)}
+}
+
+
+fn ranked(w:I,d:I,other:&[I],n:I)->Vec<I>{
+ let mut q=vec![1;n as usize];
+ for &v in other{
+   if v==0{continue;}
+   let p=v*d;let mut a=1+sq(1+p);
+   for j in 1..=n{
+     while a>=j && (j-1)*w>p+2*j*a-a*a+b(j){a-=1;}
+     if a<=1{break;}
+     q.push(a)
+   }
+ }
+ q.sort_unstable_by(|x,y|y.cmp(x));q.truncate(n as usize);q
+}
+struct Front {
+ c:Case, lam:I, fuel:I, h:I, m:I, ell:I,
+ d:Vec<I>, v:Vec<I>, f:Vec<I>, rows:Vec<Vec<Vec<Offer>>>,
+}
+
+// Indexing by oriented private deficits, then by actual group size.
+struct Book {
+ pairs:HashMap<(I,I),Vec<(I,I)>>,
+ thresholds: HashMap<(I,Vec<I>),Vec<I>>,
+}
+fn single_group(w:I,d:I,v:I)->Vec<(I,I)>{
+ let maxn=(d+v) as usize;
+ let mut res=vec![(-INF,-INF);maxn+1];res[0]=(0,0);
+ for g in 0..=w+d*v{
+  let top=min(sq(g),min(w-d-1,w-v-1));
+  let mut cols=vec![];
+  for p in 0..=top{
+   let q=min(w-v-1,min(w-p,if p==0{w}else{g/p}));
+   if q>=p{cols.push((w-p-q,p));}
+  }
+  if cols.is_empty(){continue;}
+  let gap=w+d*v-g;
+  let least=cols.iter().map(|s|s.0).min().unwrap();
+  let mut cur=vec![(0,0)];
+  for t in 1..=maxn{
+    let j=t as I;
+    let mut m0=-1;
+    for m in 0..=j/2{
+      let cost=m*(w+v+1-2*top);
+      if cost>gap+m*m || cost+(j-2*m)*least>gap+m*(j-m){continue;}
+      m0=m;
+    }
+    if m0<0{break;}
+    let pairs=m0*(j-m0);
+    let mut dp=vec![-INF;(gap+pairs+1) as usize];
+    for &(u,x) in &cur{ for &(a,y) in &cols{
+       if u+a>gap+pairs{continue;}
+       let idx=(u+a) as usize;dp[idx]=max(dp[idx],x+y);
+    }}
+    cur.clear();let mut r=-INF;
+    for (i,&y) in dp.iter().enumerate(){
+     if y>r{cur.push((i as I,y));r=y;}
+    }
+    if cur.is_empty(){break;}
+    res[t].0=max(res[t].0,r);
+    res[t].1=max(res[t].1,r+pairs-b(j));
+  }
+ }
+ res
+}
+fn combine_groups(book:&mut Book,w:I,d:I,others:&[I],k:I)->Vec<(I,I)>{
+ let mut dp=vec![(-INF,-INF);k as usize+1];
+ dp[0]=(0,0);
+ if d==0{return dp;}
+ for &v in others{
+    if v==0{continue;}
+    let part=book.pairs.entry((d,v)).or_insert_with(||single_group(w,d,v));
+    for j in (1..=k as usize).rev(){
+      for a in 1..=min(j,part.len()-1){
+         dp[j].0=max(dp[j].0,dp[j-a].0+part[a].0);
+         dp[j].1=max(dp[j].1,dp[j-a].1+part[a].1);
+      }
+    }
+ }
+ dp
+}
+
+fn fractional_cost(t:I,count:I,l:I)->I{
+ if count==0{return 0;}
+ // An optimum fractional vertex cover can be chosen half integral.
+ for h in 1..=t{
+   let full=h/2;
+   if max(b(h),b(t)-b(t-full))>=count{return up(h*l,2);}
+ }
+ 0
+}
+fn advanced(c:Case,d:I,ps:&[I],mark:I,v:I,max_sum:I)->I{
+ let sz=c.w()-d;let r=sz-c.x;let l=max(0,sz+c.g-2*c.a);
+ let t=ps.len() as I;let req=max(c.w0,c.w()*(t-d-1));
+ let least=max(if d==0{t*c.w0}else{0},req-b(t)+tur(t,c.k));
+ let s=ps.iter().sum::<I>();let mv=mark*v;
+ if least>max_sum{return INF;}
+ let mut best=INF;
+ let mut cap=[0i32;64];
+ for i in 0..t as usize{cap[i+1]=ps[ps.len()-i-1]+cap[i];}
+ // For a threshold u, the q largest list sizes can contribute at
+ // most cap[q]. All other sizes below u are capped separately.
+ let high=ps[ps.len()-1];
+ let mut target=[0i32;64];
+ for u in 1..=high as usize{target[u]=ps.iter().map(|&p|min(p,u as I-1)).sum();}
+ for m in (least..=max_sum).rev(){
+   let count=max(0,req-m);
+   let e=b(t)-count;
+   let colors=(1+sq(1+8*e))/2;
+   let mut bill=max(mv,(t-colors)*sz-t*c.a+colors*c.x-m);
+   if count>0{
+     bill=max(bill,max(fractional_cost(t,count,l)-m,l-min(m,cap[2])));
+   }
+   if r>0{
+     let hi=max(0,sz-c.a-max(0,ps[0]+m-s));
+     let total=2*hi*e-min(hi,v)*max(0,e-b(t-mark));
+     bill=max(bill,t*(sz-c.a)-m-(r+sq(r*r+4*r*total))/2);
+   }
+   let mut cost=max(bill,up((t-d+1)*(l-v),2)-m);
+   if cost>=best{continue;}
+   for u in 1..=high{
+     let base=target[u as usize];
+     if m<=base{break;}
+     let mut q=1;
+     while m>base+cap[q as usize]-q*(u-1){q+=1;}
+     // q visitors have >=u misses, so their personal excesses
+     // together are >=q*(l-v)-cap[q]-q*B/u. Here B counts the
+     // private excesses. Add the mark floor off these visitors.
+     let owe=q*(l-v)-min(m,cap[q as usize])+v*if u==1{max(0,mark-q)}else{mark};
+     if owe>bill{cost=max(cost,bill+up((owe-bill)*min(u,q),q));}
+     if cost>=best{break;}
+   }
+   best=min(best,cost);
+ }
+ best
+}
+fn fees(book:&mut Book,c:Case,d:I,ps:&[I],mark:I,v:I,ceiling:I)->I{
+ let mut key=ps.to_vec();key.push(mark);key.push(ceiling);
+ let cache=book.thresholds.entry((d,key)).or_insert_with(||vec![-1;64]);
+ let idx=v as usize;
+ if cache[idx]<0{cache[idx]=advanced(c,d,ps,mark,v,ceiling);}
+ cache[idx]
+}
+
+type Trips=HashMap<(I,I,I,I),(I,I)>;
+fn marked_limit(c:Case,l:I)->I {
+ if c.w0>=9 {l}else if c.w0>=8 {3*l/2}else if c.w0>=5 {b(l)+l*(c.w0/(c.w0-4))}else{INF}
+}
+fn row(s:&Front,i:usize,trips:&mut Trips,book:&mut Book)->Vec<Vec<Offer>>{
+ let c=s.c;let d=s.d[i];let w=c.w();let l=w-d+c.g-2*c.a;
+ let mut other=s.d.clone();other.remove(i);
+ let n=other.len();let y=other[n-2];let z=other[n-1];
+ let vmax=min(s.lam,min(s.fuel,s.m-1-d-c.a));
+ if vmax<0{return vec![]}
+ let maxc=1+d+c.a+vmax;
+ let ranks=ranked(w,d,&other,maxc);
+ let groups=combine_groups(book,w,d,&other,maxc);
+ let mut cap=min(min(w-d-1,w/2),1+sq(1+d*z));
+ if l-cap>2*s.fuel{cap=0;}
+ let (p3,pr3)=if s.h>0{*trips.entry((d,y,z,min(s.fuel,2*w))).or_insert_with(||triple(c,d,y,z,s.fuel))}else{(-1,0)};
+ let mut limits=vec![cap,p3];
+ for j in 4..=c.k{
+   let g=w+z*max(d,y);
+   let mut a=min(w-d-1,sq(b(j)*g));
+   if j==4{
+     while a>0 && 100*g<=19*a*a{a-=1;}
+     if d==0 && z==0 && c.w0>=10{a=-1;}
+   }
+   if d==0 && a<c.w0{a=-1;}
+   if a>0 && l-a>2*s.fuel{a=if d==0{-1}else{0};}
+   limits.push(a);
+ }
+ assert!(maxc<64 && vmax<64);
+ let bmax=c.budget()-(w-max(d,z))*s.lam;
+ let mut views=vec![Vec::new();vmax as usize+1];
+ let max_z=if d==0 || s.ell==0{0}else if marked_limit(c,s.ell)<c.w0{d}else{maxc};
+
+ for count in 0..=maxc{
+   let mut done=false;
+   
+   for h in 0..=min(s.h,(c.k-2)*count){
+    if d==0 && h<count{continue;}
+    parts(h,count,c.k-2,&mut |arr|{
+      let dbl=arr.iter().take_while(|&&u|u==0).count() as I;
+      if d==0 && dbl>0{return;}
+      let fee=pr3*arr.iter().filter(|&&u|u==1).count() as I;
+      if fee>c.budget(){return;}
+      if arr[dbl as usize..].iter().any(|&u|limits[u as usize]<0){return;}
+      let mz=min(max_z,dbl);
+      for mark in 0..=mz{
+        if z==0 && mark!=dbl {continue;}
+        let p=dbl-mark;
+        let mut misses=vec![min(1,cap);mark as usize];
+        for j in 0..p{misses.push(min(cap,ranks[j as usize]));}
+        let light=min(marked_limit(c,s.ell),mark+b(mark));
+        if mark>d && light<max(c.w0,w*(mark-d-1)){break;}
+        if dbl>d{
+         let mut amount=light+b(dbl)-b(mark);
+         for j in 0..p{amount+=min(cap,ranks[j as usize]);}
+         if amount<max(c.w0,w*(dbl-d-1)){continue;}
+        }
+        let (pm,am)=groups[p as usize];
+        if pm<0{continue;}
+        if p>d && b(p)+am<max(c.w0,w*(p-d-1)){continue;}
+        if dbl>d && light+b(dbl)-b(mark)+am<max(c.w0,w*(dbl-d-1)){continue;}
+        let prem=misses[mark as usize..].iter().sum::<I>();
+        let rem=max(0,b(mark)+mark-light-mark*(1-min(1,cap)));
+        for &u in &arr[dbl as usize..]{misses.push(limits[u as usize]);}
+        if count>d && misses.iter().sum::<I>()+b(count)-rem<max(c.w0,w*(count-d-1)){continue;}
+        let left=misses[dbl as usize..].iter().sum::<I>();
+        if count>d && light+b(count)-b(mark)+am+left<max(c.w0,w*(count-d-1)){continue;}
+        let ceiling=misses.iter().sum::<I>()-max(0,prem-pm);
+        misses.sort_unstable();
+        if let Some(g)=if count>d{price(c,d,&misses,c.budget(),fee)}else{Some(Fees{bill:fee,base:0,slopes:[0;4]})}{
+          done=true;
+          for v in max(0,count-1-d-c.a)..=vmax{
+            let id=v as usize;
+            let mut cost=g.for_v(v);
+            let maxbill=bmax-(max(d,z)-d)*v;
+            if cost>maxbill{continue;}
+            if count>d{
+              cost=max(cost,fees(book,c,d,&misses,0,v,ceiling));
+              if count>d+1{
+                 let tail=&misses[..d as usize+1];
+                 cost=max(cost,fees(book,c,d,tail,0,v,min(ceiling,tail.iter().sum())));
+              }
+            }
+            if cost>maxbill{continue;}
+            let mut tr=if d==0 {fee}else{max(cost,mark*v+fee)};
+            if count>d && mark>0 && v>0{
+              tr=max(tr,fees(book,c,d,&misses,mark,v,ceiling));
+            }
+            views[id].push(Offer{c:count-d,h,z:mark,pay:cost,tr,vis:g.bill,p:ceiling,fee,rank:if count>d{misses[d as usize]}else{0}});
+          }
+        }
+      }
+    });
+   }
+   // A smaller arbitrary subset would have been able to reach the
+   // preceding size, with no greater total support surplus.
+   if !done{break;}
+ }
+ for row in &mut views{
+   row.sort_unstable_by_key(|u|(u.c,u.h,u.z));
+   let mut a=0;
+   for i in 0..row.len(){
+    let u=row[i];
+    if a>0 && (row[a-1].c,row[a-1].h,row[a-1].z)==(u.c,u.h,u.z){
+      row[a-1].pay=min(row[a-1].pay,u.pay);row[a-1].tr=min(row[a-1].tr,u.tr);row[a-1].vis=min(row[a-1].vis,u.vis);row[a-1].p=max(row[a-1].p,u.p);row[a-1].fee=min(row[a-1].fee,u.fee);row[a-1].rank=max(row[a-1].rank,u.rank);
+    }else{row[a]=u;a+=1;}
+   }
+   row.truncate(a);
+ }
+ views
+}
+
+
+const L:usize=17;
+type Cost=[I;L];
+fn merge(x:&Cost,y:&Cost,width:usize)->Cost{
+ let mut z=[INF;L];
+ for j in 0..=width{
+   for a in 0..=j{z[j]=min(z[j],x[j-a]+y[a]);}
+ }
+ z
+}
+struct Prices{
+ local: Vec<Vec<Cost>>, tail:Vec<Vec<Cost>>, threshold:I,
+}
+impl Prices{
+ fn new(s:&Front,theta:I,beta:I)->Self{
+   let c=s.c;let k=c.k as usize;let l=s.lam as usize;
+   let need=(c.k+c.x) as usize;
+   let mut local=Vec::new();
+   for i in 0..k{
+      let mut list=Vec::new();
+      for (v,row) in s.rows[i].iter().enumerate(){
+        let bias=-s.d[i]*v as I+if s.d[i]==0{beta*(1+c.a+v as I)}else{0};
+        let mut y=[INF;L];
+        for offer in row{
+          let j=min(need,max(offer.c,0) as usize);
+          y[j]=min(y[j],offer.pay+theta*offer.h-beta*offer.z+bias);
+        }
+        for j in (0..need).rev(){y[j]=min(y[j],y[j+1]);}
+        list.push(y);
+      }
+      local.push(list);
+   }
+   let mut tail=vec![vec![[INF;L];l+1];k+1];
+   tail[k][0][0]=0;
+   for i in (0..k).rev(){
+    for a in 0..=l{
+     for v in 0..=min(a,local[i].len()-1){
+        if tail[i+1][a-v][0]>INF/2{continue;}
+        let y=merge(&local[i][v],&tail[i+1][a-v],need);
+        for j in 0..=need{tail[i][a][j]=min(tail[i][a][j],y[j]);}
+     }
+    }
+   }
+   let threshold=c.budget()-s.lam*c.w()+(theta+if c.w0>=6{2*beta}else{3*beta})*s.h;
+   Self{local,tail,threshold}
+ }
+}
+struct Run{
+ id:usize, cnt:[u64;8],stats:[u64;8],groups:HashMap<(I,I),u64>,
+ out: Option<BufWriter<File>>,opts:usize,
+}
+fn prescreen(s:&Front,batch:&mut Run){
+ let c=s.c;let k=c.k as usize;
+ let mut light=0;let mut all=0;let mut zero=0;
+ let mut low=INF;let mut low2=INF;
+ for i in 0..k{
+   let v=s.v[i];
+   if v<low{low2=low;low=v;}else{low2=min(low2,v);}
+   if v==0{zero+=s.f[i];}
+   if s.d[i]==0{light+=s.f[i];}else{all+=s.f[i];}
+ }
+ if 2*c.a+low+low2<c.g || (c.g>=2*c.a && zero>s.m){return;}
+ if s.ell<=(if c.w0>=10{4}else if c.w0>=6{3}else{2}) && all<s.m{return;}
+ batch.cnt[3]+=1;
+ // Subsets of pivot supports give independent-set obstructions inside
+ // proper subsystems. In particular any two pivots host <=d_i+d_j doubles.
+ let h=s.h;let m=s.m;
+ for i in 0..k{
+   let mut sum=0;
+   for j in 0..k{
+    if i==j{continue;}
+    let common=2*c.a+s.v[i]+s.v[j]-c.g;
+    if s.f[i]+s.f[j]-m>common{return;}
+    if s.f[i]+s.f[j]-m-h>s.d[i]+s.d[j]{return;}
+    if s.d[i]+s.d[j]>0{sum+=min(s.d[i]+s.d[j],min(common,s.f[j]));}
+   }
+   if s.f[i]>sum+h{return;}
+ }
+ if light>0{
+   let mut slots=0;
+   for i in s.ell as usize..k{
+     let mut hi=s.d[i];
+     if marked_limit(c,s.ell)>=c.w0{
+      while hi<s.f[i]{
+        let z=hi+1;
+        if z+b(z)-tur(z,c.k)<max(c.w0,c.w()*(z-s.d[i]-1)){break;}
+        hi=z;
+      }
+     }
+     if hi<2*s.f[i]-all-h{return;}
+     slots+=min(s.f[i],hi);
+   }
+   if slots<light-if c.w0>=6{2*h}else{3*h}{return;}
+ }
+ batch.cnt[4]+=1;
+ if !final_cut(s,batch){return;}
+ batch.cnt[6]+=1;
+ let u=batch.groups.entry((c.k-s.ell,h)).or_default();
+ *u+=1;
+ if batch.opts==0||*u<=batch.opts as u64{
+   if let Some(w)=batch.out.as_mut(){
+    writeln!(w,"{} {} {} {:?} {:?}",batch.id,h,s.fuel,s.d,s.v).unwrap();
+   }
+ }
+}
+fn search(s:&mut Front,ps:&[Prices],current:&mut [Vec<Cost>],batch:&mut Run,i:usize,a:usize){
+ let k=s.c.k as usize;
+ if k==i{
+   assert_eq!(a,0);batch.cnt[2]+=1;prescreen(s,batch);return;
+ }
+ let need=(s.c.k+s.c.x) as usize;
+ let mut j=i+1;
+ while j<k && s.d[j]==s.d[i]{j+=1;}
+ let high=min(a/(j-i),s.rows[i].len()-1);
+ let lower=if i>0 && s.d[i-1]==s.d[i]{s.v[i-1] as usize}else{0};
+ 'branch:for v in max(lower,if i+1==k{a}else{0})..=high{
+   for (t,p) in ps.iter().enumerate(){
+    let x=merge(&current[i][t],&p.local[i][v],need);
+    let y=&p.tail[i+1][a-v];
+    if !(0..=need).any(|j|x[j]+y[need-j]<=p.threshold){continue 'branch;}
+    current[i+1][t]=x;
+   }
+   s.v[i]=v as I;s.f[i]=s.d[i]+1+s.c.a+v as I;
+   search(s,ps,current,batch,i+1,a-v);
+ }
+}
+fn handle(c:Case,d:&[I],lam:I,h:I,m:I,fuel:I,batch:&mut Run,trips:&mut Trips,book:&mut Book){
+ let k=c.k as usize;
+ let ell=d.iter().take_while(|&&u|u==0).count() as I;
+ if d[k-1]+1+c.a>m{return;}
+ if c.x>=0 && h==0{
+   let a=d[k-2]+1;
+   if (a+1)*(a+sq(c.w()+(a-1)*(a-1))+2)<c.w(){return;}
+ }
+ if c.budget()<(c.w()-d[k-1])*lam{return;}
+ batch.cnt[0]+=1;
+ let mut s=Front{c,d:d.to_vec(),v:vec![0;k],f:vec![0;k],lam,h,m,fuel,ell,rows:vec![]};
+ for i in 0..k{
+   let tbl=if i>0 && d[i]==d[i-1]{s.rows[i-1].clone()}else{row(&s,i,trips,book)};
+   if tbl.is_empty(){return;}
+   s.rows.push(tbl);
+ }
+ let mut ps=vec![];
+ for &(t,y) in &[(0,0),(5,0),(13,0),(2,4),(0,10),(9,3),(24,0),(0,40)]{
+   if (ell==0 && y!=0)||(h==0 && t>0){continue;}
+   let p=Prices::new(&s,t,y);
+   if p.tail[0][lam as usize][(c.k+c.x) as usize]>p.threshold{return;}
+   ps.push(p);
+ }
+ batch.cnt[1]+=1;
+ let mut current=vec![vec![[INF;L];ps.len()];k+1];
+ for a in &mut current[0]{a[0]=0;}
+ search(&mut s,&ps,&mut current,batch,0,lam as usize);
+}
+
+
+fn required(c:Case,h:I,z:I,deep:bool)->I{
+ if z<=0{return 0;}
+ let w=c.w();let r=c.r;let n=h*r+z;let cap=b(n)-w*tur(n,r);
+ let need=tur(n,h)-cap;
+ if h==1{return max(need,w*z);}
+ let base=max(0,max(need,min(need+n/h-1,w*z)));
+ for a in base..w*z{
+   let d=2*(cap+a-h*b(r))-(2*r-1)*z;
+   let gap=w*z-a;
+   if d<2*gap{continue;}
+   if !deep{return a;}
+   if r>=24 && 1000*d<=128*r*r{continue;}
+   let q=r-(d-2*gap)/(2*w);
+   if q<=0 || 100*d>33*q*q {return a;}
+   let q2=(q*q) as i64;let t=d as i64;
+   if 420*t*q2*q2+1650*t*t*q2+11000*t*t*t>=8000*q2*q2*gap as i64{return a;}
+ }
+ max(w*z,base)
+}
+fn qlist(c:Case,d:I,j:I)->I{
+ max(0,up(max(if j>d{c.w0}else{0},c.w()*(j-d-1))-b(j),j))
+}
+fn load_cap(c:Case,d:I,f:I,h:I,tag:I)->I{
+ if f<=d{return 0;}
+ let m=if tag==0{0}else{min(h,f-d)};
+ let room=|q| if tag==2 && d==0{q-1-q/3}else{q-1};
+ let mut cap=0;
+ for t in 0..=m{
+  let part=(1..=t).map(|a|up(10000,room(qlist(c,d,d+a)))).sum::<I>();
+  cap=max(cap,part);
+  for j in 1..=f-d-t{
+   for u in qlist(c,d,d+j)..=c.w()-d{
+    let mut num=10000*j;
+    for a in 1..=t{
+     let r=d+j+a;
+     let total=max(c.w0,c.w()*(r-d-1))-b(r);
+     let q=max(qlist(c,d,d+a),up(total-(d+j)*u,a));
+     num+=min(10000,up(10000*u,room(q)));
+    }
+    cap=max(cap,up(num,u));
+   }
+  }
+ }
+ cap
+}
+use std::cell::RefCell;
+thread_local!{
+ static LOADS:RefCell<HashMap<(I,I,I,I,I,I),I>>=RefCell::new(HashMap::new());
+}
+fn repair_limits(s:&Front,deep:bool)->[I;L]{
+ let c=s.c;let ell=s.ell as usize;
+ let mut result=[-1;L];
+ if c.w0<6{return result;}
+ let mut base=0;
+ for i in 0..c.k as usize-1{
+   if s.d[i]>1{break;}
+   base+=max(0,s.f[i]-s.d[i])*s.f[i];
+   let j=i+1;
+   if j<ell{continue;}
+   let tag=if j==ell{1}else if j==ell+1{2}else{0};
+   let fee=if j==ell{2}else{1};
+   let bad=if j>2 || (j>1 && tag==0){s.h/fee}else{0};
+   let h=c.k-j as I;
+   let mut ans=INF;
+   let mut block=s.f[..j].to_vec();block.sort_unstable();
+   let save=block.iter().take(if tag==0{2}else{3}).sum::<I>();
+   for loss in (0..=bad).rev(){
+    let at=c.x+j as I-loss;
+    let gap=required(c,h,at,deep)-base+loss*save;
+    if gap<=0{ans=-1;break;}
+    let mut val=1;
+    LOADS.with(|cell|{
+     let mut cache=cell.borrow_mut();
+     for z in 0..j{
+       let t=if j==1{0}else{tag};
+       let key=(c.r,c.w0,s.d[z],s.f[z],s.h-fee*loss,t);
+       val=max(val,*cache.entry(key).or_insert_with(||load_cap(c,s.d[z],s.f[z],s.h-fee*loss,t)));
+     }
+    });
+    if val>20000{ans=-1;break;}
+    ans=min(ans,(10000*gap-1)/val);
+   }
+   result[j]=ans;
+ }
+ result
+}
+
+// Sufficient contradiction with one exceptional index. No classification
+// of the remaining assignment sizes is required outside that index.
+fn one_row(s:&Front,t:&[Offer],e:usize)->bool{
+ let c=s.c;let k=c.k as usize;let w=c.w();
+ let d=s.d[e];let a=t[e];
+ let mut offset=max(a.z,a.c-a.h)-d-1;
+ if offset<0||d==0{return false;}
+ let mut th=[-1;L];let mut cap=[0;L];
+ let mut slots=0;let mut rmax=0;let mut stars=0;let mut unresolved=0;
+ for i in 0..k{
+   if i==e{continue;}
+   let g=min(s.f[i]-t[i].c,min(2*c.a+s.v[i]+s.v[e]-c.g,d+s.d[i]));
+   cap[i]=min(g,if s.d[i]==0{a.z}else{a.c-a.z-I::from(a.h>0)});
+   if cap[i]==0{continue;}
+   let n=t[i].c;let u=s.d[i]+1-n;
+   let mut q=-1;
+   if u>=0{
+     q=(w-1-t[i].p-b(n)+tur(n+2+2*u,c.k)).div_euclid(u+1)-s.d[i]-3;
+   }
+   if q<0 || (2*u+1>=w && u>0){
+      let p=min(1+sq(1+d*s.d[i]),min(w-d-1,w-s.d[i]-1));
+      unresolved+=cap[i]*p+cap[i]*cap[i]/4;
+   }else if n==0 && s.d[i]==0 && q>=3 && c.w0>=5{
+      stars+=1;th[i]=3;
+   }else{
+      th[i]=q;slots+=u;rmax=max(rmax,2*u+1);
+   }
+   for j in 0..i{
+     if cap[j]==0{continue;}
+     if (th[i]+1)*(th[j]+1)>w+s.d[i]*s.d[j]{continue;}
+     if s.d[i]==0 && th[i]>=3 && th[j]>=2{continue;}
+     if s.d[j]==0 && th[j]>=3 && th[i]>=2{continue;}
+     unresolved+=cap[i]*cap[j];
+   }
+ }
+ offset-=slots;
+ if offset<0{return false;}
+ // All retained light labels are stars. The other, unresolved pairs
+ // are included in the possible missing pairs among their leaves.
+ for keep in (0..=stars).rev(){
+   let rem=offset-(stars-keep);if rem<0{break;}
+   let mut ok=true;
+   for j in 0..=slots{
+     let m=rmax*j+unresolved;
+     let upper=if keep==0{m}else if c.w0>=10{m+keep}else if c.w0>=8{m+2*keep}
+          else{m+b(keep)+keep*((c.w0+m)/(c.w0-4))};
+     if upper>=max(c.w0,w*(rem+j)){ok=false;break;}
+   }
+   if ok{return true;}
+ }
+ false
+}
+
+
+fn quote(c:Case,d:I,v:I,z:I,u:I,t:I)->[I;3]{
+ let w=c.w();let mut res=[INF;3];
+ for p in 0..w-d{
+   let q0=max(p,if z==0{c.w0}else{0});
+   // For each pair of miss counts the charge is bounded below
+   // both with all private points and after protecting one point.
+   if p>1 && (p-1)*(p-1)>1+d*z{break;}
+   for q in q0..w-z{
+     if p+q>w || (p-1)*(q-1)>1+d*z || (z==0 && p>0 && q>w-c.w0){break;}
+     let low=max(0,w-d-z-c.a-p-q);
+     let gap=max(0,max(v-low,w-z+c.g-2*c.a-u-q-low));
+     for a in 0..2{
+       let rate=100*low+100*min(t,max(0,q-a as I))*gap/t;
+       res[a]=min(res[a],rate);
+     }
+     res[2]=min(res[2],100*low);
+   }
+ }
+ res
+}
+thread_local!{
+ static QUOTES:RefCell<HashMap<[I;9],[I;3]>>=RefCell::new(HashMap::new());
+}
+fn prices(s:&Front,t:&[Offer],budget:I)->bool{
+ let c=s.c;let w=c.w();let k=c.k as usize;let ell=s.ell as usize;
+ let mut use1=[false;L];
+ let mut reserve=[0;L];
+ let mut result=[0;4];
+ for i in 0..k{
+   if t[i].c>s.d[i]{
+     use1[i]=true;
+     reserve[i]=max(0,w-s.d[i]+c.g-2*c.a-s.v[i]-t[i].rank);
+   }
+ }
+ let mut sums=[INF;4];let mut counts=[0;4];
+ for i in 0..k{
+  let g=t[i];let d=s.d[i];let mut own=[100*g.fee;4];
+  if i>=ell{
+    let mut required=0;let mut allowed=0;
+    for part in [0,1]{
+      let need=if part==0{g.z}else{max(0,g.c-g.z-g.h)};
+      let mut offers=[[(0,0);L];4];let mut q=0;
+      let mut force=0;
+      let mut available=0;
+      for j in 0..k{
+       if (part==0)!=(j<ell) || i==j{continue;}
+       let n=max(0,s.f[i]+s.f[j]-s.m-s.h);
+       let lo=if j<ell{n}else{max(0,n-t[j].c+t[j].z+I::from(t[j].h>0))};
+       let slots=s.f[j]-t[j].c;
+       let cap=min(slots,min(d+s.d[j],2*c.a+s.v[i]+s.v[j]-c.g));
+       if lo>cap{return false;}
+       force+=lo;available+=cap;
+       if cap==0 || (lo==0 && need==0){continue;}
+       let key=[w,c.a,c.g,c.w0,d,s.v[i],s.d[j],s.v[j],slots];
+       let bids=QUOTES.with(|map|*map.borrow_mut().entry(key).or_insert_with(||quote(c,d,s.v[i],s.d[j],s.v[j],slots)));
+       let vals=[bids[0],bids[usize::from(use1[j])],bids[if use1[j]{2}else{0}],bids[if j<ell{0}else{2}]];
+       for a in 0..4{
+        own[a]+=lo*vals[a];offers[a][q]=(vals[a],cap-lo);
+       }
+       q+=1;
+      }
+      if available<need || (part==0 && force>need){return false;}
+      if part==1{required=force;allowed=available;}
+      for a in 0..4{
+        let mut left=need-force;
+        if left<=0{continue;}
+        offers[a][..q].sort_unstable();
+        for &(val,slots) in &offers[a][..q]{
+          let u=min(slots,left);own[a]+=u*val;left-=u;
+          if left==0{break;}
+        }
+      }
+    }
+    if required>g.c-g.z-I::from(g.h>0) || allowed<g.c-g.z-g.h{return false;}
+  }
+  own[0]=max(own[0],100*g.vis);
+  own[1]=max(own[1],100*max(g.vis,reserve[i]));
+  own[2]=max(own[2],100*g.pay);
+  own[3]=max(own[3],100*if d==0{g.vis}else{g.pay});
+  for a in 0..4{
+    result[a]+=own[a];if result[a]>100*budget{return false;}
+    sums[a]=min(sums[a],own[a]);counts[a]+=1;
+  }
+ }
+ true
+}
+
+
+struct Trace<'a>{
+ s:&'a Front, lists:Vec<Vec<Offer>>,order:Vec<usize>,
+ budget:I,light:I,low:I,transfer:bool,rep:[I;L],
+ suffix:Vec<Vec<[I;4]>>, hist:[u64;8],t:[Offer;L],
+}
+impl Trace<'_>{
+ fn end(&mut self,marks:I)->bool{
+  let s=self.s;let c=s.c;let k=c.k as usize;let ell=s.ell as usize;let t=&self.t;
+  self.hist[0]+=1;
+  let mut usec=0;
+  for i in (0..k).rev(){
+    usec+=t[i].pay;
+    if self.budget-usec<=self.rep[i]{return false;}
+    if i>=ell && marks-t[i].z>s.m-s.f[i]{return false;}
+  }
+  let mut lightcount=0;
+  for i in 0..ell{lightcount+=t[i].c;}
+  if c.w0>=6 && marks<self.light-2*s.h+max(0,2*lightcount-s.h){return false;}
+  if c.g>=2*c.a{
+    let forced=(0..ell).filter(|&i|s.v[i]==0).map(|i|s.f[i]).sum::<I>();
+    let consumed=(ell..k).filter(|&i|s.v[i]==0 && t[i].h>0).count() as I;
+    if forced>marks+s.h-consumed{return false;}
+  }
+  self.hist[1]+=1;
+  for e in (ell..k).rev(){if one_row(s,t,e){return false;}}
+  self.hist[2]+=1;
+  if !prices(s,t,self.budget){return false;}
+  self.hist[3]+=1;
+  if !exact_test(s,t,self.budget){return false;}
+  self.hist[4]+=1;
+  true
+ }
+ fn visit(&mut self,i:usize,n:I,h:I,z:I,a:I,b:I)->bool{
+  let s=self.s;
+  if i==self.order.len(){return n==0 && h==0 && z>=self.low && self.end(z);}
+  let j=self.order[i];
+  let stride=(s.h+1) as usize;
+  for p in 0..self.lists[j].len(){
+    let u=self.lists[j][p];
+    let f=n-u.c;let g=h-u.h;let l=z+u.z;
+    if f<0||g<0||l>self.light{continue;}
+    let [minpay,mintr,zlo,zhi]=self.suffix[i+1][f as usize*stride+g as usize];
+    let a1=a-u.pay;let b1=b-u.tr;
+    if a1<minpay||(self.transfer && b1<mintr)||zlo+l>self.light||zhi+l<self.low{continue;}
+    self.t[j]=u;
+    if self.visit(i+1,f,g,l,a1,b1){return true;}
+  }
+  false
+ }
+}
+fn traces(s:&Front,batch:&mut Run,lists:Vec<Vec<Offer>>,light:I,zmin:I,budget:I,transfer:bool)->bool{
+ let k=s.c.k as usize;let mut order=(0..k).collect::<Vec<_>>();
+ order.sort_unstable_by_key(|&i|lists[i].len());
+ let stride=(s.h+1) as usize;
+ let mut suffix=vec![vec![[INF,INF,INF,-INF];(s.m+1) as usize*stride];k+1];
+ suffix[k][0]=[0;4];
+ for pos in (0..k).rev(){
+   let row=&lists[order[pos]];
+   for t in row{
+    for i in 0..=s.m-t.c{
+     for j in 0..=s.h-t.h{
+       let [a,b,l,z]=suffix[pos+1][i as usize*stride+j as usize];
+       if a>budget{continue;}
+       let x=&mut suffix[pos][(i+t.c) as usize*stride+(j+t.h) as usize];
+       x[0]=min(x[0],a+t.pay);x[1]=min(x[1],b+t.tr);x[2]=min(x[2],l+t.z);x[3]=max(x[3],z+t.z);
+     }
+    }
+   }
+ }
+ let [a,b,l,z]=suffix[0][(s.m+1) as usize*stride-1];
+ if a>budget||(transfer && b>budget)||l>light||z<zmin{return false;}
+ let rep=repair_limits(s,false);
+ if *rep.iter().max().unwrap()>=budget{return false;}
+ let mut tr=Trace{s,lists,order,budget,low:zmin,light,transfer,rep,suffix,hist:[0;8],t:[Offer::default();L]};
+ let ok=tr.visit(0,s.m,s.h,0,budget,budget);
+ for i in 0..8{batch.stats[i]+=tr.hist[i];}
+ if ok{
+    let count=batch.groups.get(&(s.c.k-s.ell,s.h)).copied().unwrap_or(0);
+    if batch.opts==0 || count<batch.opts as u64{
+       if let Some(out)=batch.out.as_mut(){
+          let sel=tr.t[..k].iter().map(|u|(u.c,u.h,u.z,u.pay,u.p)).collect::<Vec<_>>();
+          writeln!(out,"Trace {} {:?} {:?}",budget,&rep[..k],sel).unwrap();
+       }
+    }
+ }
+ ok
+}
+
+thread_local!{
+ static MANY:RefCell<HashMap<Vec<I>,Vec<I>>>=RefCell::new(HashMap::new());
+}
+fn large_list(c:Case,def:&[I],mult:I)->Vec<I>{
+ let w=c.w();let d=def[0];let (a,g)=(def[1],def[2]);
+ let mut res=vec![INF;(w-d) as usize];
+ if d>0{res[0]=0;}
+ let lower=|b:I|if b==0{c.w0}else{0};
+ let bound=|x:I,y:I,u:I,v:I|max(0,x*y-min(w,x+y)-u*v);
+ for p in max(1,lower(d))..w-d{
+  for q in max(p,lower(a))..w{
+   let pq=bound(p,q,d,a);
+   for u in max(p,lower(g))..w{
+    let pu=bound(p,u,d,g);let qu=bound(q,u,a,g);
+    if def.len()==3{
+       if pq*pu<=p*p*(q*u-qu)||pq*qu<=q*q*(p*u-pu)||pu*qu<=u*u*(p*q-pq){
+          res[p as usize]=min(res[p as usize],max(0,2*w-c.a-d-a-g-p-q-u));
+       }
+       continue;
+    }
+    let l=def[3];
+    for x in max(p,lower(l))..w{
+      let px=bound(p,x,d,l);let qx=bound(q,x,a,l);let ux=bound(u,x,g,l);
+      if pq*ux+pu*qx+qu*px<=2*p*q*u*x{
+          res[p as usize]=min(res[p as usize],max(0,3*w-c.a-d-a-g-l-p-q-u-x));
+      }
+    }
+   }
+  }
+ }
+ for a in &mut res{*a=min(INF,(*a)*mult);}
+ while res.last()==Some(&INF){res.pop();}
+ res
+}
+fn group_price(c:Case,d:I,other:&[I],h:I)->Vec<I>{
+ let w=c.w();let n=other.len();
+ if h>2{
+  let mut out=vec![0;(w-d) as usize];
+  if d==0{for p in 0..min(c.w0,w){out[p as usize]=INF;}}
+  return out;
+ }
+ let mut key=vec![d];key.extend_from_slice(&other[n-(h+1) as usize..]);
+ MANY.with(|holder|{
+    let mut cache=holder.borrow_mut();
+    cache.entry(key.clone()).or_insert_with(||large_list(c,&key,100)).clone()
+ })
+}
+fn transfer_quote(s:&Front,j:usize,slot:I,src:usize,p:I,hold:I)->I{
+ let c=s.c;let w=c.w();
+ let b=s.d[j];let d=s.d[src];
+ let mut best=INF;
+ for q in max(p,if b>0{0}else{c.w0})..w-b{
+    if p+q>w || (p-1)*(q-1)>1+d*b || (b==0 && p>0 && q>w-c.w0){break;}
+    let base=max(0,w-d-b-c.a-p-q);
+    let extra=max(0,max(s.v[src]-base,w-b+c.g-2*c.a-s.v[j]-q-base));
+    best=min(best,100*base+100*min(slot,max(0,q-hold))*extra/slot);
+ }
+ best
+}
+fn exact_prefix(c:Case,d:I,v:I,keep:I,prices:&[Vec<I>],ceil_sum:I)->I{
+ let t=prices.len() as I;let w=c.w();let size=w-d;let room=size-c.x;
+ let l=max(0,size+c.g-2*c.a);let req=max(c.w0,w*(t-d-1));
+ let mut caps=prices.iter().map(|it|it.len() as I-1).collect::<Vec<_>>();
+ caps.sort_unstable();
+ let tot=caps.iter().sum::<I>();
+ let least=max(if d==0{t*c.w0}else{0},req-b(t)+tur(t,c.k));
+ let high=min(ceil_sum,tot);
+ if least>high{return INF;}
+ let mut lower=vec![0;high as usize+1];
+ for m in least..=high{
+  let count=max(0,req-m);let e=b(t)-count;
+  let mut bill=0;
+  if count>0{
+    let peak=caps[t as usize-1]+caps[t as usize-2];
+    bill=max(fractional_cost(t,count,l)-m,l-min(m,peak));
+  }
+  let colors=(1+sq(1+8*e))/2;
+  bill=max(bill,(t-colors)*size-t*c.a+colors*c.x-m);
+  if room>0{
+    let cap=max(0,size-c.a-max(0,caps[0]+m-tot));
+    let weight=(room+sq(room*room+8*room*cap*e))/2;
+    bill=max(bill,t*(size-c.a)-m-weight);
+  }
+  lower[m as usize]=100*bill;
+ }
+ let mut best=(4*w+1)*100;
+ let high=high as usize;
+ let mut cur=vec![INF;high+1];let mut next=cur.clone();
+ for b in 0..=if keep==0{0}else{4*w}{
+   if b*100>=best{break;}
+   cur.fill(INF);cur[0]=0;let mut seen=0;
+   for row in prices{
+     next.fill(INF);
+     for (p,&fee) in row.iter().enumerate().take(high+1){
+       let owe=if p>0 && keep>0{100*(l-v-p as I-b/min(p as I,keep))}else{0};
+       let cost=max(fee,owe);
+       if cost>=best{continue;}
+       for m in 0..=min(seen,high-p){
+          next[m+p]=min(next[m+p],cur[m]+cost);
+       }
+     }
+     std::mem::swap(&mut cur,&mut next);seen+=row.len()-1;
+   }
+   let mut bill=INF;
+   for m in least as usize..=high{bill=min(bill,max(cur[m],lower[m]));}
+   best=min(best,100*b+bill);
+ }
+ best
+}
+
+fn exact_row(s:&Front,t:&[Offer],i:usize,hold:I)->I{
+ let c=s.c;let k=c.k as usize;let w=c.w();
+ let d=s.d[i];let u=t[i];
+ if u.c==0{return 0;}
+ let keep=if u.c>d{hold}else{0};
+ let mut other=s.d.clone();other.remove(i);
+ let ranks=ranked(w,d,&other,u.c);
+ let mut base=[vec![INF;w as usize],vec![INF;w as usize]];
+ for j in 0..k{
+   if j==i{continue;}
+   let slot=s.f[j]-t[j].c;
+   if slot==0 || c.g>=2*c.a+s.v[i]+s.v[j]{continue;}
+   let held=if t[j].c>s.d[j]{hold}else{0};
+   let y=usize::from(s.d[j]>0);
+   let maxp=min(1+sq(1+d*s.d[j]),min(w-d-1,w-s.d[j]-1));
+   for p in 0..=if y==0{min(1,maxp)}else{maxp}{
+    let cost=transfer_quote(s,j,slot,i,p,held);
+    base[y][p as usize]=min(base[y][p as usize],cost);
+   }
+ }
+ for row in &mut base{while row.last()==Some(&INF){row.pop();}}
+ if u.z>0 && base[0].is_empty(){return INF;}
+ let mut best=INF;
+ parts(u.h,u.c-u.z,c.k-2,&mut |arr|{
+    let mut list=vec![base[0].clone();u.z as usize];let mut paid=0;
+    for (j,&r) in arr.iter().enumerate(){
+       if r==0{
+          if d==0 || base[1].is_empty(){return;}
+          list.push(base[1][..min(base[1].len(),ranks[j] as usize+1)].to_vec());
+       }else{
+          let p=group_price(c,d,&other,r);
+          if p.is_empty(){return;}
+          list.push(p);
+       }
+    }
+    list.sort_unstable_by_key(|r|r.len());
+    let mut amount=list.iter().map(|r|*r.iter().min().unwrap()).sum::<I>();
+    for j in (d+1..=u.c).rev(){
+       if amount>=best{return;}
+       let r=exact_prefix(c,d,s.v[i],keep,&list[..j as usize],u.p);
+       amount=max(amount,r+paid);
+       paid+=list[j as usize-1].iter().min().unwrap();
+    }
+    best=min(best,amount);
+ });
+ best
+}
+fn exact_test(s:&Front,t:&[Offer],budget:I)->bool{
+ let k=s.c.k as usize;
+ for h in [2,1,3,4]{
+   let mut total=0;
+   for i in 0..k{
+     total+=exact_row(s,t,i,h);
+     if total>budget*100{return false;}
+   }
+ }
+ true
+}
+fn final_cut(s:&Front,batch:&mut Run)->bool{
+ let c=s.c;let k=c.k as usize;let ell=s.ell as usize;
+ let budget=c.budget()-s.lam*c.w()+s.d.iter().zip(s.v.iter()).map(|(d,v)|d*v).sum::<I>();
+ let light=s.f[..ell].iter().sum::<I>();
+ let zin=light-if c.w0>=6{2*s.h}else{3*s.h};
+ let zmin=max(0,zin);
+ let transfer=s.f[..ell].iter().all(|&f|f<=c.w0);
+ let mut mx=[0;L];let mut cm=[0;L];let mut hm=[0;L];let mut zm=[0;L];let mut tm=[0;L];
+ let mut extra=0;
+ let mut cap=[[0;L];L];
+ for i in 0..k{
+  let mut maxo=0;let mut mark=0;let mut others=0;let mut must=0;
+  for j in 0..k{
+   if j==i{continue;}
+   cap[i][j]=min(s.d[i]+s.d[j],min(s.f[j],2*c.a+s.v[i]+s.v[j]-c.g));
+   if j<ell{
+    mark+=cap[i][j];
+    must+=max(0,s.f[i]+s.f[j]-s.m-s.h);
+   }else{maxo=max(maxo,s.f[j]);others+=cap[i][j];}
+  }
+  let zhi=if i<ell{0}else{min(mark,s.m-maxo)};
+  let zlo=if i<ell{0}else{max(must,zmin-s.m+s.f[i])};
+  let mut a=0;let mut z0=0;let mut g0=0;let mut h0=0;
+  for u in &s.rows[i][s.v[i] as usize]{
+   let n=s.d[i]+u.c;
+   if u.z<zlo || u.z>zhi || n-u.z-u.h>others{continue;}
+   if u.pay>budget || (transfer && u.tr>budget){continue;}
+   a=max(a,n);g0=max(g0,n-u.h);h0=max(h0,u.h);z0=max(z0,u.z);
+  }
+  mx[i]=a;cm[i]=g0;hm[i]=h0;zm[i]=z0;tm[i]=zhi;extra+=a;
+ }
+ let alld=cm.iter().sum::<I>();let allh=hm.iter().sum::<I>();let allz=zm.iter().sum::<I>();
+ if extra<s.m || alld<s.m-s.h || allh<s.h || allz<zmin{return false;}
+ batch.cnt[5]+=1;
+ let mut lists:Vec<Vec<Offer>>=Vec::with_capacity(k);
+ for i in 0..k{
+  let mut row=vec![];
+  let mut lower=0;let mut upper=0;let mut must=0;
+  for j in 0..k{
+    if i==j{continue;}
+    if j<ell{must+=max(0,s.f[i]+s.f[j]-s.m-s.h);continue;}
+    let mf=max(0,s.m-extra+mx[j]);
+    upper+=min(cap[i][j],s.f[j]-mf);
+    lower+=max(0,s.f[i]+s.f[j]-s.m-s.h-mx[j]+max(0,zmin-allz+zm[j]));
+  }
+  let zlo=if i<ell{0}else{max(must,max(zmin-s.m+s.f[i],zmin-allz+zm[i]))};
+  for u in &s.rows[i][s.v[i] as usize]{
+    let n=u.c+s.d[i];let mut ex=*u;
+    if n<s.m-extra+mx[i] || n-u.h<s.m-s.h-alld+cm[i] || u.h<s.h-allh+hm[i]{continue;}
+    if u.z<zlo || u.z>tm[i] || n-u.z-u.h>upper{continue;}
+    if i>=ell && n-u.z-I::from(u.h>0)<lower{continue;}
+    if u.pay>budget || (transfer&&u.tr>budget){continue;}
+    ex.c=n;row.push(ex);
+  }
+  if row.is_empty(){return false;}
+  lists.push(row);
+ }
+ traces(s,batch,lists,light,zmin,budget,transfer)
+}
+
+
+
+fn main(){
+ let args=std::env::args().collect::<Vec<_>>();
+ let r=args[1].parse::<I>().unwrap();
+ let opts=args[2].parse::<usize>().unwrap();
+ let label=&args[3];let now=std::time::Instant::now();
+ let mut log=File::create(format!("development/{}.txt",label)).unwrap();
+ for name in args.iter().skip(4){
+  let id=name.parse::<usize>().unwrap();
+  let &[k,n,a,lim,q,g,w0]=&cases(r)[id];let c=Case{r,k,x:n-k*r,a,lim,q,g,w0};
+  assert!((3..=15).contains(&k)&&w0>=3&&r>=23&&r<40);
+  let out=if opts>9999999{None}else{Some(BufWriter::new(File::create(format!("development/{}_{}.candidates",label,id)).unwrap()))};
+  let mut batch=Run{id,cnt:[0;8],stats:[0;8],groups:HashMap::new(),out,opts};
+  MANY.with(|tbl|tbl.borrow_mut().clear());
+  let mut trips=HashMap::new();let mut book=Book{pairs:HashMap::new(),thresholds:HashMap::new()};
+  writeln!(log,"Testing {} {:?} {:?}",id,c,now.elapsed()).unwrap();
+  for lam in 0..=c.budget()/q {
+    let pq=c.packing(lam);
+    if pq*k>n || pq*lam>c.budget(){continue;}
+    let fuel=c.budget()-(pq-1)*lam;
+    let room=k*(a-1)+lam-2*c.x;
+    for h in 0..=room{
+     let dsum=room-h;let m=k+dsum+c.x;
+     parts(dsum,k,c.w()-1,&mut |d|handle(c,d,lam,h,m,fuel,&mut batch,&mut trips,&mut book));
+     if book.thresholds.len()>180000{book.thresholds.clear();}
+    }
+    writeln!(log,"{} {} {:?} {:?}",id,lam,batch.cnt,now.elapsed()).unwrap();
+  }
+  let mut v=batch.groups.iter().collect::<Vec<_>>();v.sort_unstable();
+  writeln!(log,"Trace checks {} {:?}",id,batch.stats).unwrap();
+  writeln!(log,"Finished {} {:?} {:?} {:?}",id,batch.cnt,now.elapsed(),v).unwrap();
+ }
+}
+
+fn cases(r:I)->&'static [[I;7]]{
+ match r{
+ 25=>&[[3,75,2,975,25,1,19],[4,100,2,1350,25,2,15],[4,100,3,1350,25,2,15],[4,99,1,1323,23,1,15],[4,99,2,1323,24,1,15],[5,125,2,1731,23,2,10],[5,125,3,1731,25,2,10],[6,151,2,2061,23,3,8],[6,151,3,2061,24,3,8],[6,150,1,2054,22,2,8],[6,150,2,2054,22,2,8],[6,150,3,2054,23,2,8],[7,176,2,2425,22,1,6],[7,176,3,2425,23,1,6],[7,175,1,2353,21,0,6],[7,175,2,2353,21,0,6],[8,201,2,2725,21,1,5],[8,201,3,2725,22,1,5],[8,200,1,2653,20,0,5],[8,200,2,2653,20,0,5],[9,226,2,3025,20,1,5],[9,225,1,2953,19,0,5],[9,225,2,2953,19,0,5],[10,251,2,3325,19,1,4],[10,250,1,3253,18,0,4],[10,250,2,3253,18,0,4],[11,276,2,3625,18,1,3],[11,275,1,3553,17,0,3],[12,301,2,3925,17,1,2]],
+ 26=>&[[3,78,2,1053,26,1,20],[4,104,2,1456,26,2,16],[4,104,3,1456,26,2,16],[4,103,1,1428,24,1,16],[4,103,2,1428,25,1,16],[5,130,2,1878,24,2,11],[5,130,3,1878,26,2,11],[6,157,2,2221,24,3,9],[6,157,3,2221,25,3,9],[6,156,1,2227,23,2,9],[6,156,2,2227,23,2,9],[6,156,3,2227,24,2,9],[7,183,2,2626,23,1,7],[7,183,3,2626,24,1,7],[7,182,1,2551,22,0,7],[7,182,2,2551,22,0,7],[7,182,3,2551,24,0,7],[8,209,2,2951,22,1,6],[8,209,3,2951,23,1,6],[8,208,1,2876,21,0,6],[8,208,2,2876,21,0,6],[9,235,2,3276,21,1,5],[9,234,1,3201,20,0,5],[9,234,2,3201,20,0,5],[10,261,2,3601,20,1,4],[10,260,1,3526,19,0,4],[10,260,2,3526,19,0,4],[11,287,2,3926,19,1,4],[11,286,1,3851,18,0,4],[12,313,2,4251,18,1,3]],
+ 27=>&[[3,81,2,1134,27,1,21],[4,108,2,1566,27,2,17],[4,108,3,1566,27,2,17],[4,107,1,1537,25,1,17],[4,107,2,1537,26,1,17],[5,135,2,2031,25,2,12],[5,135,3,2031,27,2,12],[5,135,4,2031,27,2,12],[6,163,2,2387,25,3,9],[6,163,3,2387,26,3,9],[6,162,1,2407,24,2,9],[6,162,2,2407,24,2,9],[6,162,3,2407,25,2,9],[7,190,2,2835,24,2,7],[7,190,3,2835,25,2,7],[7,189,1,2757,23,1,7],[7,189,2,2757,23,1,7],[7,189,3,2757,25,1,7],[8,217,2,3186,23,1,6],[8,217,3,3186,24,1,6],[8,216,1,3108,22,0,6],[8,216,2,3108,22,0,6],[9,244,2,3537,22,1,5],[9,243,1,3459,21,0,5],[9,243,2,3459,21,0,5],[10,271,2,3888,21,1,5],[10,270,1,3810,20,0,5],[10,270,2,3810,20,0,5],[11,298,2,4239,20,1,4],[11,297,1,4161,19,0,4],[11,297,2,4161,19,0,4],[12,325,2,4590,19,1,3],[12,324,1,4512,18,0,3],[13,352,2,4941,18,1,2]],
+ 28=>&[[3,84,2,1218,28,1,22],[4,112,2,1680,28,2,18],[4,112,3,1680,28,2,18],[4,111,1,1650,26,1,18],[4,111,2,1650,27,1,18],[5,140,2,2190,26,2,13],[5,140,3,2190,28,2,13],[5,140,4,2190,28,2,13],[6,169,2,2559,26,3,10],[6,169,3,2559,27,3,10],[6,168,1,2594,25,2,10],[6,168,2,2594,25,2,10],[6,168,3,2594,26,2,10],[7,197,2,3052,25,2,7],[7,197,3,3052,26,2,7],[7,196,1,2971,24,1,7],[7,196,2,2971,24,1,7],[7,196,3,2971,26,1,7],[8,225,2,3430,24,1,7],[8,225,3,3430,25,1,7],[8,224,1,3349,23,0,7],[8,224,2,3349,23,0,7],[9,253,2,3808,23,1,6],[9,253,3,3808,24,1,6],[9,252,1,3727,22,0,6],[9,252,2,3727,22,0,6],[10,281,2,4186,22,1,5],[10,280,1,4105,21,0,5],[10,280,2,4105,21,0,5],[11,309,2,4564,21,1,4],[11,308,1,4483,20,0,4],[11,308,2,4483,20,0,4],[12,337,2,4942,20,1,4],[12,336,1,4861,19,0,4],[13,365,2,5320,19,1,3]],
+ _=>panic!(),
+ }
+}
+

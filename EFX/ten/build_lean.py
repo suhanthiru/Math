@@ -51,12 +51,15 @@ def main():
     run([leanc,'-O2',*objects,compile_module('Pattern'),compile_module('Replay'),'-o',args.output.absolute()])
     block=[compile_module(mod) for mod in ('Bottom','BottomReplay')]
     run([leanc,'-O2',*objects,*block,'-o',args.bottom_output.absolute()])
-    for mod in ('Seven','Perturb','Progress'):
+    for mod in ('Seven','Wider','Perturb','Progress','Masks','Exchange'):
         run([lean,'-o',tmp/(mod+'.olean'),mod+'.lean'])
-    names = subprocess.check_output([args.output.absolute(),'--list'],text=True,env=env,cwd=base).splitlines()
-    if len(names)!=87 or len(set(names))!=87:
-        raise ValueError('wrong inventory')
-    print('Built both replayers, checked additional lemmas, and generated 87 distinct residual cases.')
+    groups=set()
+    for mode,n in [([],87),(['--direct'],173),(['--early'],15)]:
+        names=subprocess.check_output([args.output.absolute(),*mode,'--list'],text=True,env=env,cwd=base).splitlines()
+        if len(names)!=n or len(set(names))!=n or groups.intersection(names):
+            raise ValueError('wrong inventory')
+        groups.update(names)
+    print('Built both replayers, checked additional lemmas, and generated 275 distinct cases.')
 
 if __name__=='__main__':
     main()

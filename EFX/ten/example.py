@@ -1,19 +1,14 @@
-"""Check the physical example on page 16. No search solver or certificate needed."""
+"""Check the physical example on page 18. No search solver or certificate needed."""
 import argparse,sys,json
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 from allocate import Instance, parse, verify_original, need, signal
 
-rows=[
-    [1200,1140,0,0,0,0,0,660,660,120],
-    [0,400,400,400,570,570,0,0,0,120],
-    [1320,0,0,0,400,400,400,0,0,120],
-    [0,0,0,0,0,0,0,600,600,120],
-]
-old=[[0],[1,2,3],[4,5,6],[7,8]]
-complete=[[1,9],[2,3,4,5,6],[0],[7,8]]
-names='sabp'
+rows=json.loads((HERE/'example.json').read_text())
+old=[[8,9],[7],[4,5,6],[1,2,3]]
+complete=[[8,9],[0,6],[1,2,3,4,5],[7]]
+names='psab'
 
 def analyze(y):
     values=[];bounds=[];arcs=[]
@@ -36,22 +31,34 @@ def main():
     need(u==[1200]*4 and e==[('s','p'),('b','s')],'old state')
     print('Old',u,t,e)
     v,d,e=analyze(complete)
-    need(v==[1260,1940,1320,1200] and d==[660,400,1200,120],'example')
+    need(v==[1200,1260,1740,1320] and d==[120,660,600,1200],'example')
     verify_original(parse(rows),complete)
     print('Solution',v,d,e)
-    priority=[3,1,0,2]
-    x=[sum(1<<g for g in old[i]) for i in priority]
-    ins=Instance(parse([rows[i] for i in priority]),args.directory)
+    x=[sum(1<<g for g in bundle) for bundle in old]
+    ins=Instance(parse(rows),args.directory)
+    w=ins.start()
+    print('Initial bundles',list(map(signal,w)))
+    need(w==[512,128,64,8],'starting singletons')
+    for i,h in ((0,8),(2,5),(2,4),(3,2),(3,1)):
+        y,kind=ins.step(w)
+        expected=w.copy()
+        expected[i]+=1<<h
+        need(kind=='path' and y==expected and ins.accepts(y),'unexpected path step')
+        w=y
+    need(w==x,'wrong state')
+    print('Five path steps lead to the stated old allocation.')
     need(ins.accepts(x) and ins.improve_path(x) is None,'premature exchange')
     links=ins.incoming(x)
-    need(links==[[(2,0,384)],[(2,512,2)],[(3,0,1)],[(1,512,48)]],'wrong labelled cycle')
+    need(links==[[(1,0,768)],[(3,0,128)],[(1,1,64)],[(2,1,12)]],'wrong labelled cycle')
     print('Claims and ordinary edges confirmed after perturbation.')
     if args.lookup:
         y,why=ins.step(x)
         need(why=='T1332s012x' and ins.accepts(y) and
              (sum(y)==1023 or ins.value(y)>ins.value(x)),'bad certificate move')
         tr=[]
-        out=ins.solve(seed=x,trace=tr)
-        print('First exchange',why,[signal(y[priority.index(i)]) for i in range(4)])
-        print('Answer in example order',[out[priority.index(i)] for i in range(4)])
+        out=ins.solve(trace=tr)
+        need(tr[6]==(why,y),'normal run missed the tested exchange')
+        verify_original(parse(rows),out)
+        print('First exchange from the file',why,list(map(signal,y)))
+        print('Answer from scratch',out)
 if __name__=='__main__':main()

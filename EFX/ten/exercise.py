@@ -67,7 +67,7 @@ def exercise(folder,partial,deep):
             counts['early' if early else 'certificate' if lives(pat) else 'direct']+=1
             done.add(key)
     need(len(done | missing)==142 and sum(counts.values())==24*142,'pattern mismatch')
-    print('Prescribed patterns',len(done),'of 142',dict(counts),'deep',deep)
+    print('Fully tested patterns',len(done-missing),'of 142',dict(counts),'deep',deep)
     if missing:print('Pending',len(missing),' '.join(sorted(missing)))
 
 def fuzz(folder,n):

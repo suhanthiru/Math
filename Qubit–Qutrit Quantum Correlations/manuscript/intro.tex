@@ -62,6 +62,31 @@ existence is proved by compactness. This addresses a difficulty
 with numerical searches, where the smallest apparent violations
 tend to accumulate at products and fair readout laws.
 
+Corollary~\ref{cor:bothloss} strengthens this exclusion.
+Both losses $I(Z:B)-I_Q$ and $I(X:B)-I_R$ must also stay a
+fixed positive distance above zero. Both qutrit marginal
+laws must stay away from uniformity, every one of their
+probabilities must be less than $17/25$, and the qutrit
+marginal must stay away from rank two. See
+Theorems~\ref{thm:fairbob}, \ref{thm:peak} and~\ref{thm:allplanes}.
+Moreover Theorem~\ref{thm:qrmarginal} excludes all
+$\beta=\Delta_Q\beta+\Delta_R\beta-I/3$, where $\Delta$
+denotes complete dephasing in the indicated basis.
+
+\paragraph{Two optimizations.}
+Theorem~\ref{thm:lift} first allows Bob any finite dimension and
+any two finite measurements. At fixed qubit marginal it gives
+the best possible lower bound on $G$ as a one-variable convex
+minimization. Theorem~\ref{thm:maxgap} shows that the maximum
+overcount is $0.01619354058\ldots$ nats and cannot be attained
+by a qutrit. Theorem~\ref{thm:ratio} gives the full set of
+valid weights on the measured informations. In a different
+direction, Theorem~\ref{thm:wy} bounds the two complementary
+informations about the same classical label on a qutrit. Its
+sharp coefficient for equal weights is $1+1/\sqrt3$.
+Combining the weighted forms of these bounds gives
+Corollary~\ref{cor:ratio3}.
+
 \paragraph{Families and proof structure.}
 Theorem~\ref{thm:line} removes the restrictions on the weights and
 the four local states in the two-term mixture. Its main step,
@@ -109,6 +134,14 @@ Theorem~\ref{thm:moment} gives a separate test with all three
 columns distinct. After making the two qubit biases positive,
 a violation requires their conditional values to have negative
 covariance for both qutrit measurements.
+Theorem~\ref{thm:shape} imposes a further restriction on
+the spacings among the three conditional biases in each table.
+Theorem~\ref{thm:allplanes} handles every plane on Bob by
+bounding the action of two compressed measurements.
+Theorem~\ref{thm:conjugation} uses two conjugations to allow
+three distinct columns in both tables, including for entangled
+states. Theorem~\ref{thm:onescore} requires only one of the
+two commutations in Corollary~\ref{cor:commuting}.
 For pure factors Appendix~\ref{sec:two} gives a separate proof.
 For the orthogonal family of~\cite{zq}, Theorem~\ref{thm:uniform}
 gives $G\ge0.25663355\,p(1-p)$ nats for every mixing weight $p$.

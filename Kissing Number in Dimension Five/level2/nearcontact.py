@@ -142,6 +142,7 @@ def main():
     p.add_argument('--base',action='store_true')
     p.add_argument('--budget',type=int,default=5000)
     p.add_argument('--full',action='store_true')
+    p.add_argument('--epsilon',type=F,help='nonnegative rational triple allowance')
     opt=p.parse_args()
     if opt.base:ref.check_certificate(cert,lambda *s:print(*s,flush=True))
     else:print('Assumes successful separate replay of the original certificate.')
@@ -151,7 +152,7 @@ def main():
     for r in opt.increments:
         s=F(1,3)+F(r)
         require(s>F(1,3) and s<1,'angle')
-        ok=extension(data,s,not opt.full,opt.budget)
+        ok=extension(data,s,not opt.full,opt.budget,opt.epsilon)
         print('PASS extended bound' if ok else 'no bound obtained',s,'elapsed',time.monotonic()-t0,flush=True)
         if len(opt.increments)==1:require(ok,'unresolved')
 if __name__=='__main__':main()

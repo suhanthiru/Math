@@ -1,9 +1,18 @@
 \section{Reproducibility and proof audit}\label{sec:repro}
 Run from the project root using Python 3.12.14 and the versions
-in \path{requirements.txt}. A plain Python interpreter suffices for
-the second and third commands and both hyperbolic-series checks.
-Each of the matrix and plane certificates has a pair of independent
-verifiers.
+in \path{requirements.txt}. The complete suite is run with
+\begin{verbatim}
+python src/verify_all.py --log tmp/validation.txt
+\end{verbatim}
+It builds the Rust checkers with overflow checks enabled.
+Use Rust 1.86 or later with ordinary IEEE floating point.
+No downloaded optimizer output is required. To run only
+the proof certificates, use
+\begin{verbatim}
+python src/verify_all.py --groups proof rust
+\end{verbatim}
+The individual commands for a selection of earlier checks and
+the search replay are as follows.
 \begin{verbatim}
 python src/check_covariance.py
 python src/check_grid.py
@@ -112,6 +121,13 @@ formalization of $48L\ge0$ in the ten real coordinates of
 \texttt{CQC.Weyl.sharp\_form} checks the polynomial identity
 and nonnegativity of the right side. Its coefficient comparison
 uses \texttt{native\_decide}, which additionally trusts the Lean
-compiler and native evaluator. The formalization does not cover
-the matrix reduction to this polynomial, the entropy comparisons,
-the large covariance certificate or CQC itself.
+compiler and native evaluator. This is also true for
+\path{LiftGrid.lean}, which verifies the coefficient grid in the
+lifted convexity proof. The files
+\path{Selected.lean}, \path{ConditionalBias.lean},
+\path{Planes.lean}, \path{Marginal.lean}, \path{Table.lean},
+\path{Swap.lean} and \path{Score.lean} prove algebraic steps
+of the corresponding sections. Each file can be checked with
+the same Lean command. The formalization does not cover the
+quantum reductions, the full entropy arguments, the large Gram
+certificates, the interval traversals or the general CQC claim.

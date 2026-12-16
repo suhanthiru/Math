@@ -24,13 +24,14 @@ def signature(sizes,marks):
 def universe():
     # Every size choice after excluding at most two nonsingletons. The cycle
     # comes first in the labelling. Tag zero means an incoming old envy edge.
-    raw=set();remain=set()
+    raw=set();remain=set();all_cycles=set()
     for sizes in product(range(1,5),repeat=4):
         if sum(sizes)!=9 or sizes.count(1)>1:continue
         for n in (2,3,4):
             for tags in product(*(range(s) for s in sizes[:n])):
-                if tags.count(0)>n-2:continue
                 code=signature(sizes,tags)
+                all_cycles.add(code)
+                if tags.count(0)>n-2:continue
                 raw.add(code)
                 # At most one labelled edge can spend the physical free item.
                 # A claimant with its own single leftover can substitute it if
@@ -42,7 +43,8 @@ def universe():
                         if tags[i]==0 or sizes[i]-tags[i]!=1 or r!=1:cost+=1
                 if cost>1:remain.add(code)
     need((len(raw),len(remain))==(142,87),'cycle inventory')
-    return remain
+    need(len(all_cycles)==260,'unrestricted cycle inventory')
+    return remain,all_cycles
 
 def gt(i,a,b):
     """Signed name of the proposition v_i(a)>v_i(b) in the generic setting."""
@@ -58,7 +60,7 @@ def normalize(lits):
     return q
 
 def state(code,pivot,rule):
-    need(type(code)==str and code in cases,'unknown case')
+    need(type(code)==str and code in all_cycles,'unknown case')
     need(type(pivot)==int and pivot in range(5),'sort index')
     need(type(rule)==int and rule in (2,7),'incomplete priority coverage')
     pos=0;x=[]
@@ -174,10 +176,10 @@ def propagate(literals,refs,clauses):
             false.add(-next(iter(unrefuted)))
     return q
 
-cases=universe()
-def leaf(d):
+cases,all_cycles=universe()
+def leaf(d,header=state):
     need(type(d)==dict and set(d)=={'case','order','rule','lines'},'bad header')
-    x,facts=state(d['case'],d['order'],d['rule'])
+    x,facts=header(d['case'],d['order'],d['rule'])
     need(type(d['lines'])==list,'lines')
     clauses=[];stats=Counter()
     for k,r in enumerate(d['lines']):
@@ -206,19 +208,22 @@ def check_file(path):
 def main():
     a=argparse.ArgumentParser()
     a.add_argument('files',type=Path,nargs='*')
-    a.add_argument('--directory',type=Path,default=Path(__file__).resolve().parent/'certified')
+    a.add_argument('--directory',type=Path)
+    a.add_argument('--direct',action='store_true',help='Check the 173 other cycles, including ordinary cycles.')
     a.add_argument('--partial',action='store_true',help='Allow a strict subset for development')
     ps=a.parse_args()
-    paths=ps.files or sorted(ps.directory.glob('*.json.gz'))
+    target=all_cycles-cases if ps.direct else cases
+    folder=ps.directory or Path(__file__).resolve().parent/('direct' if ps.direct else 'certified')
+    paths=ps.files or sorted(folder.glob('*.json.gz'))
     done=set();total=Counter();t=time.perf_counter()
     for path in paths:
         key,stats,h=check_file(path)
-        need(key not in done,'duplicate case')
+        need(key in target and key not in done,'unknown or duplicate case')
         done.add(key);total.update(stats)
         print(key,dict(stats),h,flush=True)
-    print('covered',len(done),'of',len(cases),'totals',dict(total),'seconds',round(time.perf_counter()-t,3))
-    if done!=cases:
-        print('INCOMPLETE',len(cases-done),'missing')
+    print('covered',len(done),'of',len(target),'totals',dict(total),'seconds',round(time.perf_counter()-t,3))
+    if done!=target:
+        print('INCOMPLETE',len(target-done),'missing')
         if not ps.partial:raise SystemExit(1)
-    else:print('PASS. All residual exchange cycles are excluded.')
+    else:print('PASS. All designated cycles are excluded.')
 if __name__=='__main__':main()

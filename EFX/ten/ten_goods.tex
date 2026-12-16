@@ -69,8 +69,8 @@ Total &142&55&87\\
 Each residual case has a finite refutation by explicit competing
 allocations, weighted sums of comparisons and Boolean unit propagation.
 The proof files can be checked without an optimization or satisfiability
-solver. Pages 10--14 give additional exchanges and a separate theorem
-about adjoining small goods. Pages 15--17 cover construction, an example and replay.
+solver. Pages 10--16 give additional exchanges and a separate theorem
+about adjoining small goods. Pages 17--19 cover construction, an example and replay.
 
 \head{Relation to earlier work}
 Alkassar, Fouz and Mehlhorn~\cite{AFM} treat up to nine arbitrary goods
@@ -631,7 +631,7 @@ This would again improve the priority vector. So $g$ beats $z$ too,
 proving the favorite assertion.\hfill$\square$
 
 \newpage
-\parthead{12 \quad VARYING PRIORITY}{Two partitions of the same six goods}
+\parthead{12 \quad VARYING PRIORITY}{Three partitions with one leftover}
 
 The next argument relates different lexicographic maxima. It independently
 excludes the simultaneous occurrence of several of the larger cases.
@@ -734,9 +734,110 @@ Both orders of the last two are covered by the proposition. Indeed if each choic
 one such order per choice and apply the proposition.
 
 \newpage
-\parthead{14 \quad INDEPENDENT EXTENSION}{Adjoining four small goods}
+\parthead{14 \quad VARYING PRIORITY}{The case of unequal leftovers}
 
-\topic{Theorem 12 (computer-assisted).}
+\topic{Lemma 12 (at most one large parcel).}
+Let $|L|\le7$ and let each of three rows give a partition
+$L=T_i\more U_i\more D_i$. Write $t_i,u_i,d_i$ for the respective
+sizes, with $t_i,u_i\ge2$ and $d_i\ge1$. In row $i$ call a set high
+if its nonnegative additive value exceeds $\theta_i$ and low otherwise.
+Suppose $T_i,U_i$ are high in row $i$. Whenever $i\ne j$, suppose
+$T_j$ and all subsets of $W_j=L\lessg T_j$ of size at most $u_j$
+are low in row $i$.
+
+If $u_j\ge3$ for any $j$, then $|L|=7$, $u_j=3$, and both other
+rows have sizes $(4,2,1)$.
+
+\emph{Proof.}
+For $i\ne j$ we must have $|D_i\cap W_j|<d_j$. Otherwise $T_j$
+and $W_j\lessg D_i$ are both low in row $i$ and cover the two
+disjoint high sets. If $t_i,u_i\le u_j$, then $T_j$ must also meet
+both $T_i$ and $U_i$, or a high set would be low. Hence
+\[
+              t_i,u_i\le u_j\quad\Longrightarrow\quad
+              2+d_i<t_j+d_j.                                    \tag{7}
+\]
+In fact $T_j$ uses at least one place on each high set and at least
+$d_i-d_j+1$ places on $D_i$.
+
+Fix $j$ with $u_j\ge3$. If $|L|\le6$, every other $t_i,u_i$ is at
+most three and (7) is impossible since $t_j+d_j\le3$.
+If $|L|=7$ and $u_j=4$, use the same argument with four in place
+of three. Thus $|L|=7$ and $u_j=3$. Any other row with $t_i,u_i\le3$
+must have $d_i=1$ by (7), hence $(t_i,u_i,d_i)=(3,3,1)$.
+The only other possibility is $(4,2,1)$.
+
+Suppose some $i\ne j$ has $u_i=3$. Applying the same reasoning
+to $i$ shows that both $i,j$ have sizes $(3,3,1)$. The third row
+$k$ also has $d_k=1$. Denote the three omitted goods by $e_i,e_j,e_k$.
+The first observation gives $e_a\in T_b$ for $a\ne b$, and these goods
+are distinct. Thus
+\[
+          T_i=\{e_j,e_k,x\},\qquad T_j=\{e_i,e_k,y\}.
+\]
+Here $x\ne y$ since otherwise $U_i=U_j$ is both high and low in row
+$i$. Take any $g$ outside $T_i\cup T_j$. In row $k$ the two triples
+$W_i\lessg\{g\}$ and $\{e_j,x,g\}\subset W_j$ are low. But they
+partition $L\lessg\{e_k\}$, which has value greater than $2\theta_k$.
+This contradiction proves the lemma.\hfill$\square$
+
+\newpage
+\parthead{15 \quad VARYING PRIORITY}{Consequences for the ten-good cases}
+
+\topic{Corollary 13.}
+Fix the first agent $p$. As on page 13, choose each other agent $a$
+in turn for second priority. In each order suppose the last three
+agents form a cycle
+\[
+                    s\free{f}a\free{f}b\longrightarrow s,
+        \qquad X_s=\{z\}.
+\]
+Here $a,b$ are sources and the claims are as in Lemma 2.
+No size restriction on their old bundles or unused parts is imposed.
+At most one choice can have $|P_b|\ge3$. If it does, $|P_b|=3$
+and in the other two choices $a$ holds four goods.
+
+\emph{Proof.}
+As before $X_p$ is fixed. It has at least two goods by Lemma 5. Each
+of $s,b$ has $z$ as its favorite, even when the goods of $p$ are
+included. Thus $z$ is common to the three choices and $L=G\lessg
+(X_p\cup\{z\})$ has size at most seven. Put
+\[
+         T_a=X_a,\qquad U_a=P_b,\qquad D_a=Q_b,\qquad
+         \theta_a=v_a(z).
+\]
+As on page 13 both sets are high for $a$, and $T_a$ is low for the
+other two. Every subset of $X_b\cup\{f\}$ of size at most $|P_b|$
+is safe by minimality. None can improve $b$ or $s$ by the path
+$b\to s$, so it is low for both. Apply Lemma 12.\hfill$\square$
+
+\topic{Choosing an order.}
+For fixed $p$ there is a choice of second agent that avoids all five
+cases
+\begin{center}\small
+\texttt{T1233s012x}\quad\texttt{T1242s012x}\quad\texttt{T1242s013x}\\
+\texttt{T1332s012x}\quad\texttt{T1332s022x}
+\end{center}
+with $p$ outside the cycle and $a$ second, for either order of the last
+two agents. Otherwise choose one offending order for each $a$.
+Moreover, if all three cycles occur and one has a large parcel,
+the other two are \code{T1422s011x} or \code{T1422s021x}. Tag 3
+at the four-good source would allow (4).
+
+\topic{Limits of the counting argument.}
+The script \code{wider.py} independently enumerates the partitions and
+tests covers by one or two low sets. It supplies positive integer examples
+for both exceptional size lists, with the exceptional row of sizes
+$(2,3,2)$ or $(3,3,1)$. Thus the bound of one in Lemma 12 is sharp
+under its abstract hypotheses. The examples concern those inequalities
+alone. They make no assertion that such maxima occur in an allocation
+problem. \code{Wider.lean} checks the numerical implications of (7) and
+the final contradiction using the two low triples.
+
+\newpage
+\parthead{16 \quad INDEPENDENT EXTENSION}{Adjoining four small goods}
+
+\topic{Theorem 14 (computer-assisted).}
 Given any \ef{} allocation among four additive agents, adjoin at most
 four goods. Suppose every agent values each new good weakly below
 every old good. The allocation can be extended with all new goods
@@ -790,7 +891,7 @@ goods with a common bottom four directly. The first six admit \ef{}
 by the source count on page 3, since $4+(k+1)+k\ge7$ for $k\ge1$.
 
 \newpage
-\parthead{15 \quad CONSTRUCTION}{Obtaining an allocation from the proof}
+\parthead{17 \quad CONSTRUCTION}{Obtaining an allocation from the proof}
 
 \topic{Rational values.}
 The program \code{allocate.py} clears denominators separately in each
@@ -840,7 +941,7 @@ exercises one exact example per selected name. Those tests are separate
 from the proof, and the counts have no probability interpretation.
 
 \newpage
-\parthead{16 \quad EXAMPLE}{From a repeated favorite to a cycle}
+\parthead{18 \quad EXAMPLE}{From a repeated favorite to a cycle}
 
 \topic{Removing distinct favorites.}
 Suppose the agents can be assigned distinct goods $h_i$ such that each
@@ -856,45 +957,48 @@ $g\in R_j$. Then
 For four agents and ten goods the remainder has just six goods.
 This explains the focus on repeated favorites in the original search.
 
-\topic{A local state of the hardest pattern.}
-Here the favorite of $s$ and $b$ is good $0$. Start from the partial
-allocation $X$ below. The example uses the displayed integers directly.
-The cycle comparisons carry over to the tie-breaking rule on page 15.
+\topic{Reaching a residual case from the usual start.}
+Here $s$ and $b$ share favorite good $7$. Use priority $p,s,a,b$.
+The starting singletons are $9,7,6,3$ in that order. The program adds
+$8$ to $p$, then $5,4$ to $a$ and $2,1$ to $b$. These five path
+moves give $X$ below, with $0$ free.
+
 \begin{center}\small
 \begin{tabular}{@{}crrrrrrrrrr@{}}
 \toprule
 Agent & 0&1&2&3&4&5&6&7&8&9\\
 \midrule
-$s$&1200&1140&0&0&0&0&0&660&660&120\\
-$a$&0&400&400&400&570&570&0&0&0&120\\
-$b$&1320&0&0&0&400&400&400&0&0&120\\
-$p$&0&0&0&0&0&0&0&600&600&120\\
+$p$&120&0&0&0&0&0&0&0&580&620\\
+$s$&120&70&70&70&0&0&1140&1200&660&660\\
+$a$&120&0&570&570&300&300&600&0&0&0\\
+$b$&120&350&400&450&0&0&0&1320&0&0\\
 \bottomrule
 \end{tabular}
 \end{center}
 \[
  \begin{array}{c|cccc|c}
-     &s&a&b&p&\text{Free}\\ \hline
- X&\{0\}&\{1,2,3\}&\{4,5,6\}&\{7,8\}&\{9\}\\
- Y&\{1,9\}&\{2,3,4,5,6\}&\{0\}&\{7,8\}&\varnothing
+     &p&s&a&b&\text{Free}\\ \hline
+ X&\{8,9\}&\{7\}&\{4,5,6\}&\{1,2,3\}&\{0\}\\
+ Y&\{8,9\}&\{0,6\}&\{1,2,3,4,5\}&\{7\}&\varnothing
  \end{array}
 \]
-Every old floor is 1200. The only ordinary edges are $b\to s$ and
-$s\to p$. Agent $s$ values $\{1,9\}$ at 1260. Agent $a$ values
-$\{4,5,9\}$ at 1260 and no single old good of $b$ with $9$ suffices
-for any claimant. This gives \code{T1332s012x}. Both claims need good
-$9$ and neither allows the pair substitution.
+Every old floor is 1200. The only old edges are $b\to s$ and
+$s\to p$. Agent $s$ values $\{0,6\}$ at 1260. Agent $a$ values
+$\{0,2,3\}$ at 1260 and no one good of $b$ with $0$ suffices for
+any claimant. The pattern is \code{T1332s012x}. Neither claim
+allows the pair substitution.
 
-The displayed $Y$ gives $s,a,b,p$ utilities $1260,1940,1320,1200$.
+The displayed $Y$ gives $p,s,a,b$ utilities $1200,1260,1740,1320$.
 Their largest values of any deletion in a different bundle are
-$660,400,1200,120$, respectively. For example, $b$ must still check
-the removal of $2$ from $a$'s bundle, even though $b$ values it at zero.
-Thus the local state admits a complete solution. The file for the
-pattern must handle every allowable valuation, including those for
-which this particular $Y$ fails.
+$120,660,600,1200$, respectively. In particular, $b$ must check
+the removal of $4$ from $a$'s bundle even though $b$ values it at
+zero. The script \code{example.py} checks $Y$ directly and verifies
+that after tie-breaking the five steps lead to this same cycle with
+no further safe path move. The proof file must cover all valuations
+of this pattern and may use a different successful allocation.
 
 \newpage
-\parthead{17 \quad REPRODUCTION}{What the verification establishes}
+\parthead{19 \quad REPRODUCTION}{What the verification establishes}
 
 \topic{Files and scope.}
 The directory \code{certified/} contains the compressed JSON refutations.
@@ -913,18 +1017,19 @@ successful full run. A separate graph enumeration in \code{check\_cycles.py}
 tests the two-label reasoning and the single-label inventory.
 
 \topic{Scope of the formal proof.}
-The theorem \code{file\_sound} in \code{Document.lean} applies to
-arbitrary finite traces. For generic
-nonnegative integer scores, a priority containing the agents, and true
-stated context relations, an accepted trace rules out terminality.
-The proof covers the signed comparison encoding, competitor tests,
-projection masks, arithmetic and propagation. The executable runs the
-proved checker natively. The reductions, correspondence of generated
-contexts to those reductions, completeness of the enumeration and
-passage from real values to integers are justified here on paper.
-The readers and execution environments remain trusted. The additional
-Lean files cover the integer tie-break, the seven-good obstruction
-and the four-good token test.
+For generic nonnegative integer weights, \code{cycle\_excluded} in
+\code{Pattern.lean} proves that an accepted trace excludes terminality
+for any state with the specified old allocation, cycle, sorting and
+priority. This covers the context generator, signed encoding, projection
+masks, competitor clauses, arithmetic and propagation. The theorem
+\code{recorded\_exchange} in \code{Progress.lean} gives a successful
+move in the file itself. Further Lean results cover termination,
+integer tie-breaking and several subsidiary lemmas.
+
+The replayer executes the proved checker natively. The structural
+reduction to a labelled cycle, renaming, completeness of the inventory
+and passage from real to integer inputs are justified on paper.
+The readers and execution environments remain trusted.
 
 \topic{Discovery.}
 The search interleaved Boolean satisfiability, exact linear feasibility

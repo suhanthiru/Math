@@ -54,3 +54,16 @@ When a few pivot cliques are much smaller than $r$, their assigned visitors can 
 * [Linear rule for heavy rows](linear.md) and [certificate](linear.py) for $r\ge1000$. The run passed 631 cases, 440,726 intervals for the deviation, 71,272 extension tests of each type, and 14,755 protected-list tests. The smallest certified final product margin was at least $122324/600000000000$.
 
 These are research drafts. The combined range so far is $3\le r\le22$ and $r\ge1000$. Orders 23 through 999 remain outside these arguments. The arithmetic certificates are separate from the combinatorial proofs and cannot certify them.
+
+## 2026-12-16
+
+The references above describe the starting point. During this work I also located [Uyar's cutoff note](https://aliuyar.dev/math/erdos-617-balanced-colouring-cutoff-3200/), [Tilley's deposit](https://doi.org/10.5281/zenodo.25251931) and [Sneiderman's proposed improvement](https://github.com/teorth/optimizationproblems/pull/921). The literature and discussion are moving quickly. The figures in this workspace describe the scope of the arguments here. They make no claim of priority or external acceptance.
+
+### Arithmetic and proof notes
+
+* The [23- and 24-color argument](twenty-four.md) uses [opposite assignments](oriented.md), [near-minimum packing](near-packing.md), the [four-list estimate at ten](ten.md) and [verify24.py](verify24.py). Both orders passed 25 parameter sets. The numbers of traces were 44,339 and 292,635.
+* The [25-color argument](twenty-five.md) uses the [missed-color bound](skipped.md), [labels on missing pairs](stars.md) and [verify25.py](verify25.py). A development run with a separate final check accounted for 4,555,122 traces. There were 34 uses of the two-partner argument. The alternative method in [hall.md](hall.md) also eliminates these 34 traces, using only the simple version of its last test.
+* For the uniform argument, [the ranked bound](ranked.md) and [ranked.py](ranked.py) give a lower bound of $0.36$ for the sum of the two largest normalized deficits. The [joint argument](joint.md) and [joint.py](joint.py) lead to a proposed cutoff of 600. The [strengthened bound](pressure.md) and [pressure.py](pressure.py) bring this to 500. The latter calculation passed all ten values of $h$ with 18,923 recursive box checks. The smallest recorded scoring margin was at least $1438/600000000000$.
+* The [incidence estimates](projection.md), [neighborhood reformulation](common.md) and [alternative credit argument](credits.md) concern separate routes toward a proof. The cutoff of 500 does not rely on them.
+
+The calculations check integer or rational implications conditional on the combinatorial proofs. They have no way of independently certifying the translation from graphs to those implications.

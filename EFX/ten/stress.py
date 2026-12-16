@@ -70,9 +70,20 @@ def local(folder):
                         count['direct pair substitution']+=1
                     else:
                         need(how==('cycle' if k==2 else 'two nonsingletons'),(name,how,priority,pattern))
-                        count[name]+=1
+                        if k==2:
+                            count[name]+=1
+                        else:
+                            i,j=max(sources),min(sources)
+                            owner=priority[i]
+                            r=c[owner][1]
+                            parcel=sum(1<<h for h in signal(x[i])[:r])+(1<<9)
+                            direct=instance.v[i][x[j]]>instance.v[i][parcel]
+                            before,after=instance.value(x),instance.value(y)
+                            need(after[j]>before[j] and all(after[t]>=before[t] for t in N if t!=i),
+                                 'loss outside the later source')
+                            count['source direct' if direct else 'source intermediate']+=1
     print('Hand exchanges',sum(count.values()),dict(count),flush=True)
-    for name in ['two free','source direct','source intermediate','singleton full','singleton path']:
+    for name in ['two free','source direct','source intermediate']:
         need(count[name]>0, name+' not exercised')
 
 def bottom(rounds):

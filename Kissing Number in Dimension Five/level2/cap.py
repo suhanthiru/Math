@@ -57,8 +57,10 @@ def local(t,d,N,M,inside,degree,order,step=False):
 
 def definitions():
     # cap direction positive => neighbours t>=a. Negative => neighbours t<=a.
-    # M=14 at exact contact uses Tomar's independent A(4,1/3) theorem.
+    # 128 = exact contacts. 127 is a label, not a dyadic height.
+    # For both see Nyam-Osor's CT1 supplement and nearcontact.py.
     yield 1,.5,14
+    yield 1,31249/62500,14
     # negative caps, from elementary centroid bounds or the strict obtuse bound
     for a,M in [(.875,1),(.8203125,2),(.79296875,3),(.77734375,4),(.7109375,5)]:
         yield -1,-a,M
@@ -131,7 +133,7 @@ def control():
                     want[k]+=(M-caps.sum())*(A.T@Q@A)[np.triu_indices(A.shape[1])]
             worst=max(worst,np.max(abs(got-want)))
     if worst>1.e-7:raise ValueError(worst)
-    print('PASS 60 star localizer blocks on a genuine code. max error',worst)
+    print('PASS 70 star localizer blocks on a genuine code. max error',worst)
 if __name__=='__main__':
     control()
     for src in sys.argv[1:]:

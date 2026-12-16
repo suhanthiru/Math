@@ -1,0 +1,228 @@
+\section{Links on an arbitrary sequence of layers}\label{sec:layerlinks}
+
+Write $p_*=5/9$. In this section $Y$ is a finite ordered layer
+construction as in Corollary~\ref{cor:orientlayers}, with its balanced
+law $y$. The mass of a layer may be arbitrary, provided each of its
+three classes has one third of that mass. We allow consecutive equal
+signs. A \emph{link} on $Y$ is a symmetric zero-one matrix $L$, with
+loops permitted, such that no accepted triple of $Y$ has all three
+pairs in $L$. This is a necessary condition on the link of any
+additional colour in a tetrahedron-free template containing $Y$.
+
+\begin{theorem}\label{th:layerlink}
+Every link satisfies $y^{\mathsf T}Ly\le p_*$. If equality holds,
+the loop set $R=\{i:L_{ii}=1\}$ has $y$-mass $1/3$. For two links
+$L,L'$ attaining equality, any independent set $N$ in their
+intersection, taking loops into account, satisfies
+\begin{equation}\label{eq:layerlinks}
+              y(N)+y(R\cap R')\le 2/3.
+\end{equation}
+\end{theorem}
+
+We give the proof with the finite tests made explicit. Two implementations
+are \texttt{templates/corelink.cpp} and
+\texttt{templates/replaylink.py}. The latter includes the entire
+calculation for \eqref{eq:layerlinks} and uses no input files.
+
+\subsection{Three-colour blocks}
+We can take each layer to consist of just three points, in classes
+$0,1,2$. Indeed, in a layer with several points per class, draw one
+representative independently from each class according to its
+conditional law. Split that layer into consecutive copies, one for
+each possible outcome, of mass proportional to its probability.
+A colour used several times is duplicated, pulling back all relations
+including $L$. The class and sign of every copy are unchanged.
+This operation preserves the base rule, all probabilities and the
+independence condition in \eqref{eq:layerlinks}.
+
+Let $w_i$ be the total mass of layer $i$, and $M_{ij}$ the number
+of ones in the three-by-three block of $L$ from layer $i$ to layer
+$j$, counting both orders in a diagonal block. Thus
+\[
+             9y^{\mathsf T}Ly=w^{\mathsf T}Mw .
+\]
+A diagonal value $d_i=M_{ii}$ is at most five by the single cyclic
+triple bound. Fix the link and maximize $w^{\mathsf T}Mw$ over the
+simplex. Remove layers of zero mass. If the maximum $\beta$ is at least
+five, every row average on the remaining layers is $\beta$.
+We will prove that $\beta=5$ and classify the resulting matrix.
+A fourth layer used below may coincide with one of the first three,
+by inserting a copy next to that layer with all data pulled back.
+The same convention permits coincidences among any of the samples.
+
+\subsection{Finite tests on two and three specified layers}
+For layers in increasing order and points $u,v$ with class labels
+$c_u,c_v$, the arrow $u\to v$ is present just when
+$c_v-c_u$ is the sign of the earlier layer modulo three. This formula
+also applies within a layer. The base rule on three slots is then
+\[
+ H(u,v,t)=1
+ \quad\Longleftrightarrow\quad
+ \text{the labels are not all equal and no slot points to both others}.
+\]
+For any fixed pair of layers let $X$ be their rectangular block. If
+$m=|X|\ge6$ and $d_1=d_2=10-m$, the two-layer test has
+18 possibilities at $m=6$ and none at $m=7,8,9$.
+The 18 all have zero loops on one diagonal block and two on the other.
+To verify this, try both signs at each layer, the two symmetric blocks
+of six free bits each, and $X$ of nine bits. Reject if any multiset
+of three slots has $H=1$ and all three pair bits set. For each single
+sign the counts of admissible symmetric blocks at sizes zero through
+five are $1,3,6,7,6,3$. Each size-five block has one loop, and each
+size-four block has zero or two loops.
+
+On three specified layers record the three rectangular blocks
+$X_{12},X_{13},X_{23}$ and ignore the diagonal blocks at first. Test
+the 27 choices of one point per layer. For each of the eight sign
+words there are $24\,300\,704$ compatible ordered triples of blocks.
+Their total number of ones is at most 18. One way to enumerate them
+is to run through the $512^2$ choices of the first two blocks and
+retain all subsets of the third block obtained by deleting entries
+forbidden by the first two. In the table the first column is the
+decreasing rearrangement of the three block sizes.
+
+For each triple in the table consider every insertion position and
+sign of a fourth layer. A point $z$ of that layer can have any subset
+of the nine old points as neighbours in $L$, subject to the following
+test. Reject a subset containing two points $u,v$ from different
+old layers with $L_{uv}H(u,v,z)=1$. Keep the three counts of neighbours,
+one per old layer. Add one such vector for each of the three new
+points independently, producing a vector $b=(b_1,b_2,b_3)$.
+Ignoring further restrictions only enlarges the set. Write $U$ for
+the maximum of $\sum_i b_i$.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Sizes & Triples & $U=12$ & $U=13$ & $U=14$ & $U=15$ & $U=16$\\
+\midrule
+$7,7,4$ & 1152 &0&0&1152&0&0\\
+$7,6,5$ & 2880 &0&1248&1632&0&0\\
+$6,6,6$ & 552  &48&288&48&168&0\\
+$6,6,5$ & 30672 &0&2352&19152&9000&168\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We spell out three additional tests needed at equality or in the
+last row. For a positive vector $\ell$ of three small integers define
+the proposed diagonal values by
+\begin{equation}\label{eq:diag}
+ d_i=\frac{5\sum_j\ell_j-\sum_{j\ne i}\ell_j M_{ij}}{\ell_i}.
+\end{equation}
+Test existence of the three symmetric diagonal blocks of these sizes,
+using the one- and two-layer tests with the specified rectangular
+blocks. A nonintegral size or one outside $[0,5]$ is infeasible.
+
+\begin{enumerate}
+\item In the $6,6,6$ row, all 168 cases with $U=15$ fail the
+diagonal test for $\ell=(1,1,1)$.
+\item In the $6,6,5$ row name the layer incident with both sixes
+the centre. Keep only $b$ with each entry at most six and without
+simultaneous sixes at the centre and another layer. In 30\,648
+cases $\sum_i b_i\le15$ throughout. Whenever this can be tight,
+the diagonal test fails for $\ell=(1,1,1)$.
+\item In each of the remaining 24 cases put weight two on the centre
+and one on each other layer. All retained $b$ have $\ell\cdot b\le20$.
+Whenever equality can hold, the diagonal test fails for these weights.
+The total-count tests in the last two items need only vectors of
+sum at least 15, since no entry exceeds six.
+\end{enumerate}
+
+\subsection{Proof of the maximum and structure of its matrix}
+If $M_{ij}\ge8$, the bound of 18 on three layers forces
+$M_{it}+M_{jt}\le10$ for every $t$. Their two row averages are at
+least five, so equality is necessary at every $t$, including $i,j$.
+The two-layer test excludes the resulting diagonals. The same
+reasoning for $M_{ij}=7$ either excludes that pair or gives a
+third layer making a sum of at least 18. The only possibilities are
+the first two rows of the table. Both contradict the sum of the
+three row averages being at least 15.
+
+A $6,6,6$ triple is impossible. Its row sum bound is 15, and equality
+in the average forces equality at the three specified layers, precisely
+\eqref{eq:diag} for unit weights. This is excluded by the first
+additional test. These exclusions justify both restrictions on $b$
+in the $6,6,5$ row. This row is now impossible by the same argument
+with the indicated weights, since the weighted sum of the row averages
+is at least $5\sum_i\ell_i$.
+
+Consequently if $M_{ij}=6$, then $M_{it}+M_{jt}\le10$ for all $t$.
+The two row averages force $\beta=5$ and $d_i=d_j=4$.
+With no six present all entries are at most five, again giving
+$\beta=5$ under our starting assumption. This proves the first assertion
+of Theorem~\ref{th:layerlink}.
+
+Now let $w$ itself attain equality and be positive on all layers.
+The matrix $K=5\mathbf1\mathbf1^{\mathsf T}-M$ is positive semidefinite.
+Indeed $Kw=0$ by the row averages, and testing small perturbations of
+$w$ gives nonnegativity on the zero-sum subspace, hence everywhere.
+Any $d_i<5$ must meet a block of size six to have row average five,
+so $d_i=4$. A Gram representation of $K$ consists of zero and unit
+vectors. Distinct lines of unit vectors are orthogonal since all inner
+products are integers. Each line contains both signs by $Kw=0$.
+
+In fact there is at most one line. If there were two, choose an
+opposite pair on each. The four diagonal sizes would all be four,
+each opposite pair would have block size six, and all four remaining
+pairs would have size five. This test has no solutions. For explicit
+enumeration try the 16 sign words and the three pairings. Choose
+each size-four diagonal block among the six for its sign, list the
+blocks of the specified sizes compatible on each pair, and check all
+four triples of layers as above. The calculation is also implemented
+in \texttt{templates/line.py}.
+
+Write $t_i$ for the number of loops in layer $i$ minus one. The
+two-layer test shows opposite unit vectors have opposite $t_i$.
+It follows, including the zero vectors, that
+\begin{equation}\label{eq:rankone}
+   t_i\in\{-1,0,1\},\qquad M_{ij}=5-t_i t_j,\qquad\sum_i w_i t_i=0 .
+\end{equation}
+This implies $y(R)=1/3$. Conversely the matrix and balance relations
+in \eqref{eq:rankone} imply equality for an admissible link.
+
+\subsection{Intersecting two maximum links}
+Use a common refinement into three-point layers for $L,L'$, and take
+the two vectors $t,t'$ supplied by \eqref{eq:rankone}. While varying
+the layer weights subject to nonnegativity and
+\[
+        \sum_i w_i=1,\qquad\sum_i w_i t_i=\sum_i w_i t'_i=0 ,
+\]
+the quantity $3y(N)+3y(R\cap R')$ is linear. Its maximum occurs on
+a support of at most three layers whose columns $(1,t_i,t'_i)$ are
+linearly independent. This follows by moving along a linear dependence
+to a boundary point without lowering the value.
+
+On one layer the tags must both be zero. On two layers they form
+nonzero opposite pairs of tags and the weights are equal. On three
+layers the weights are proportional to the three cyclic signed
+two-by-two minors of the tag rows, with all signs the same and nonzero.
+For each such case enumerate sign words and the two block systems
+with sizes fixed by \eqref{eq:rankone}. Test internal, two-layer and
+three-layer viability as before. In the intersection, maximize the
+weight of an independent subset of at most nine points and add the
+weight of the common loops, each point here having its whole layer
+weight. The result never exceeds twice the sum of the layer weights.
+In \texttt{templates/intersect.py}, identifying interchanges of
+distinct tag vectors gives respectively 18, 216 and 1782 tests, of
+which 18, 198 and 1518 attain the bound. The independent exhaustive
+subset check \texttt{templates/replaylink.py} keeps both orders.
+This proves \eqref{eq:layerlinks}. \hfill$\square$
+
+\begin{corollary}\label{cor:layersat}
+Let $A$ be any tetrahedron-free template containing $Y$. Suppose
+$x$ is a law such that every colour $v$ of its support satisfies
+$A(v,y,y)=p_*$. Put $R_v=\{i\in Y:A(v,i,i)=1\}$. Then
+\[
+ A(y,x,x)\le p_*-\sum_{i\in Y}y_i
+           \left(\sum_{v:i\in R_v}x_v-\frac13\right)^2 .
+\]
+In particular $p(x)\le p_*$ if $x$ is stationary and its support
+contains $Y$.
+\end{corollary}
+\begin{proof}
+For two colours $v,w$ the set of $i\in Y$ completing $v,w$ is
+independent in the intersection of their links. Otherwise $v,w$
+and a witnessing pair form a tetrahedron. Apply
+\eqref{eq:layerlinks} and average as in Theorem~\ref{th:reference}.
+\end{proof}

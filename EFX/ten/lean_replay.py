@@ -9,10 +9,14 @@ import time
 def main():
     here = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser()
-    parser.add_argument('--directory', type=Path, default=here/'certified')
+    parser.add_argument('--directory', type=Path)
+    group=parser.add_mutually_exclusive_group()
+    group.add_argument('--early',action='store_true',help='Check the 15 preliminary shapes instead.')
+    group.add_argument('--direct',action='store_true',help='Check the 173 direct cycles instead.')
     parser.add_argument('--exe', type=Path, default=here/'local'/'replay.exe')
     parser.add_argument('--partial',action='store_true',help='Development only. Permit an incomplete list.')
     opt = parser.parse_args()
+    opt.directory = opt.directory or here/('preliminary' if opt.early else 'direct' if opt.direct else 'certified')
     scratch = here/'local'
     scratch.mkdir(exist_ok=True)
     start = time.perf_counter()
@@ -24,7 +28,7 @@ def main():
             files.append(str(q))
         if not files:
             raise SystemExit('No proof files')
-        argv = [str(opt.exe.resolve())] + ([] if opt.partial else ['--all']) + files
+        argv = [str(opt.exe.resolve())] + (['--early'] if opt.early else ['--direct'] if opt.direct else []) + ([] if opt.partial else ['--all']) + files
         subprocess.run(argv, check=True)
     print('Elapsed seconds',round(time.perf_counter()-start,3))
 

@@ -24,7 +24,7 @@ def State.observer (s : State) (j : Nat) :=
 There are no tree, acyclicity, or global preference assumptions here. -/
 structure Fits (s : State) (u : Values) : Prop where
   old : EFX u s.old
-  sorted : ∀ j, j ∈ N → ∀ a, a ∈ items (s.old j) → ∀ b, b ∈ items (s.old j) →
+  sorted : 0 < s.tags.size → ∀ j, j ∈ N → ∀ a, a ∈ items (s.old j) → ∀ b, b ∈ items (s.old j) →
       a < b → u (s.observer j) b < u (s.observer j) a
   envy : ∀ j, j ∈ N → j < s.tags.size → s.tags[j]! = 0 →
       u (s.prev j) (s.old (s.prev j)) < u (s.prev j) (s.old j)
@@ -58,7 +58,7 @@ def row (s : State) : Fact → List Relation
 def admissible (s : State) : Fact → Bool
   | .priority => s.prior
   | .sort j a b => decide (j ∈ N ∧ a ∈ items (s.old j) ∧ b ∈ items (s.old j) ∧
-       a < b ∧ b < 1024 ∧ s.observer j ∈ N)
+       a < b ∧ b < 1024 ∧ s.observer j ∈ N ∧ 0 < s.tags.size)
   | .delete j i g => decide (j ∈ N ∧ i ∈ N ∧ i ≠ j ∧ g ∈ items (s.old j) ∧
        s.old i ≠ s.old j - g)
   | .ordinary j => decide (j ∈ N ∧ j < s.tags.size ∧ s.tags[j]! = 0 ∧ s.prev j ∈ N)
@@ -84,9 +84,9 @@ theorem fact_sound {s : State} {u : Values} {π : List Nat}
     obtain ⟨k,hk,hk',hp⟩ := ho.2
     exact ⟨.order k true,List.mem_map.mpr ⟨k,hk,rfl⟩,hk',fun _ => hp,fun _ => rfl⟩
   | sort j a b =>
-    obtain ⟨hj,ha,hb,hab,hlt,hi⟩ := of_decide_eq_true ok
+    obtain ⟨hj,ha,hb,hab,hlt,hi,hn⟩ := of_decide_eq_true ok
     exact ⟨_,List.mem_cons.mpr (.inl rfl),hi,Nat.lt_trans hab hlt,hlt,
-           hf.sorted j hj a ha b hb hab⟩
+           hf.sorted hn j hj a ha b hb hab⟩
   | delete j i g =>
     obtain ⟨hj,hi,hij,hg,ne⟩ := of_decide_eq_true ok
     have hlt := Nat.lt_of_le_of_lt (Nat.sub_le (s.old j) g) (bounded hx j hj)

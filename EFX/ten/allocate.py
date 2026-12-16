@@ -192,13 +192,8 @@ class Instance:
         def arc(a,b):
             start=cycle.index(a)
             return [cycle[(start+t)%len(cycle)] for t in range((cycle.index(b)-start)%len(cycle)+1)]
-        i=max(pair+[chosen[t][0] for t in pair])
-        if i not in pair:
-            a=next(t for t in pair if chosen[t][0]==i)
-            b=next(t for t in pair if t!=a)
-            if self.v[i][claim[b]]>self.v[i][x[a]]:
-                return self.shift(x,arc(b,i),claim[b])
-            return self.shift(x,arc(b,chosen[b][0]),claim[b])
+        # Only the later source may lose. The other source strictly gains.
+        i=max(pair)
         j=next(t for t in pair if t!=i)
         if self.v[i][x[j]]>self.v[i][claim[i]]:
             y=self.shift(x,arc(j,chosen[i][0]),claim[i])

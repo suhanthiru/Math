@@ -28,7 +28,7 @@ def patternKey (s t : Array Nat) (d : Nat) : Nat := Id.run do
     key := 100*key + 10*s[j]! + t[j]!
   return key
 
-def inventory : Nat × List String := Id.run do
+def inventory (unrestricted : Bool) : Nat × List String := Id.run do
   let mut count := 0
   let mut left := []
   for a in [:256] do
@@ -41,7 +41,7 @@ def inventory : Nat × List String := Id.run do
       for b in [:(4^n)] do
         let tags := cyc.map fun j => b / 4^j % 4
         let t := tags.toArray
-        if (tags.filter (· > 0)).length < 2 || cyc.any (fun j => t[j]! ≥ s[j]!) then continue
+        if (!unrestricted && (tags.filter (· > 0)).length < 2) || cyc.any (fun j => t[j]! ≥ s[j]!) then continue
         if cyc.any (fun d => patternKey s t d < patternKey s t 0) then continue
         count := count + 1
         let mut cost := 0
@@ -49,12 +49,19 @@ def inventory : Nat × List String := Id.run do
           let i := (j+n-1)%n
           if t[j]! > 0 && (t[i]! == 0 || s[i]! != t[i]!+1 || t[j]! != 1) then
             cost := cost+1
-        if cost ≥ 2 then
+        if unrestricted || cost ≥ 2 then
           let off := String.mk (List.replicate (4-n) 'x')
           let code := "T" ++ String.join (sz.map toString) ++ "s" ++
                       String.join (tags.map toString) ++ off
           left := code :: left
   return (count,left)
+
+def preliminary : List String := Id.run do
+  let mut codes := []
+  for a in [1:7] do for b in [a:7] do for c in [b:7] do for d in [c:7] do
+    if a+b+c+d ≤ 9 && (a+b+c+d < 9 || b == 1) then
+      codes := s!"T{a}{b}{c}{d}sxxxx" :: codes
+  return codes
 
 def state (code : String) (o r : Nat) : Read State := do
   let cs := code.toList.toArray
@@ -65,14 +72,17 @@ def state (code : String) (o r : Nat) : Read State := do
   let mut tags := #[]
   for j in N do
     let a := digit cs[j+1]!
-    ensure (a ≥ 1 && a ≤ 4) "bad old bundle"
+    ensure (a ≥ 1 && a ≤ 6) "bad old bundle"
     xs := xs.push ((2^a - 1) * 2^offset)
     offset := offset+a
     let t := cs[j+6]!
     if t != 'x' then
       ensure (tags.size == j && t.toNat ≥ 48 && digit t < a) "bad cycle label"
       tags := tags.push (digit t)
-  ensure (offset == 9 && (tags.toList.filter (· != 0)).length ≥ 2) "old inventory"
+  if tags.isEmpty then
+    ensure (offset ≤ 9 && o == 4) "preliminary shape"
+  else
+    ensure (offset == 9 && tags.size ≥ 2) "old inventory"
   return ⟨xs,tags,o,r == 7⟩
 
 def menu (s : State) (word : String) (gate : Nat) : Read Bid := do
@@ -139,9 +149,21 @@ def replay (j : Json) : Read (String × Nat) := do
 end Replay
 
 def main (args : List String) : IO UInt32 := do
-  let (count,keys) := Replay.inventory
+  let (count,keys) := Replay.inventory false
   if count != 142 || keys.length != 87 || keys.eraseDups.length != 87 then
     throw (IO.userError s!"bad inventory {count}, {keys.length}")
+  let early := args.head? == some "--early"
+  let direct := args.head? == some "--direct"
+  let args := if early || direct then args.drop 1 else args
+  let (allCount,allKeys) := Replay.inventory true
+  if allCount != 260 || allKeys.eraseDups.length != 260 ||
+      !keys.all (fun k => allKeys.contains k) then
+    throw (IO.userError "bad unrestricted inventory")
+  let keys := if early then Replay.preliminary
+              else if direct then allKeys.filter (fun k => !keys.contains k)
+              else keys
+  if early && (keys.length != 15 || keys.eraseDups.length != 15) then
+    throw (IO.userError "bad preliminary inventory")
   if args == ["--list"] then
     for k in keys do IO.println k
     return 0
@@ -158,7 +180,13 @@ def main (args : List String) : IO UInt32 := do
       missing := missing.erase code
       total := total + n
       IO.println s!"PASS {code} {n}"
+      (← IO.getStdout).flush
     | .error e => throw (IO.userError s!"{f}: {e}")
-  IO.println s!"Passed {87-missing.length} of 87 residual cases from {count} patterns, {total} steps"
+  if early then
+    IO.println s!"Passed {15-missing.length} of 15 preliminary shapes, {total} steps"
+  else if direct then
+    IO.println s!"Passed {173-missing.length} of 173 direct cycles, {total} steps"
+  else
+    IO.println s!"Passed {87-missing.length} of 87 residual cases from {count} patterns, {total} steps"
   if checkAll && !missing.isEmpty then throw (IO.userError s!"missing {missing.length} cases")
   return 0

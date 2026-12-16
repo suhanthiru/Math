@@ -136,6 +136,11 @@ def assemble(opt):
         counts=columns(X,N,opt.integer,tot)
         print('integer cuts',counts.shape[1],'initial minimum',min(v@counts),flush=True)
         extra=np.column_stack([extra,counts])
+    if getattr(opt,'lens',''):
+        from lens import columns
+        pairs=columns(X,v,N,opt.lens,tot)
+        extra=np.column_stack([extra,pairs])
+        del pairs
     pad=0
     if getattr(opt,'profiles',''):
         from profiles import prep,LEVELS
@@ -248,6 +253,7 @@ def parser():
                     offset=.01,bias=.02,target=3.e-6,chunk=3072,vram=5.,batch=250,threads=3,
                     tol=1e-10,frac=.98,cap=0,resume='').items():p.add_argument('--'+k,type=type(d),default=d)
     p.add_argument('--integer',default='')
+    p.add_argument('--lens',default='')
     p.add_argument('--tensor',type=int,default=0)
     p.add_argument('--buckets',action='store_true')
     p.add_argument('--slices',type=int,default=0)

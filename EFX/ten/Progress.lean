@@ -57,6 +57,18 @@ theorem recorded_exchange {s : State} {w : Weights} {π : List Nat}
   | sum _ => trivial
   | infer _ _ => trivial
 
+/-- At an unmarked shape no preferences, sources or sorting are assumed. -/
+theorem preliminary_exchange {s : State} {w : Weights} {π : List Nat}
+    (hw : ∀ j, 0 ≤ w j) (hd : distinct (scores w)) (ef : EFX (scores w) s.old)
+    (unmarked : s.tags.size = 0) (ho : Order π) (ls : List Line) (ok : checks s ls = true) :
+    ∃ b, Line.bid b ∈ ls ∧ Advance (scores w) π s.old b.y := by
+  have fit : Fits s (scores w) := by
+    refine ⟨ef,?_,?_,?_,?_,?_⟩
+    · intro h; omega
+    · intro j _ h; omega
+    all_goals intro j _ h; have h' := h.1; omega
+  exact recorded_exchange hw hd fit ho ls ok
+
 /-- Maximize one row in a nonempty collection of legal partial allocations.
     The bound on bundle masks avoids any bound on the integer values. -/
 theorem one_max (p : Allocation → Prop) (u : Values) (i : Nat) (hi : i ∈ N)
@@ -151,6 +163,7 @@ theorem integer_solution
 
 #print axioms integer_solution
 #print axioms recorded_exchange
+#print axioms preliminary_exchange
 #print axioms no_infinite
 #print axioms exists_of_progress
 end Ten.Progress

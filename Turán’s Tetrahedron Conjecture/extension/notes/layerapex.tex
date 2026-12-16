@@ -1,0 +1,107 @@
+\section{A quantitative bound for adjoining colours}\label{sec:layerapex}
+
+The first derivative bound in Theorem~\ref{th:layerlink} controls
+even a large perturbation in one new colour. We need a penalty
+when the new vertex permits many edges of its double type.
+
+\begin{theorem}\label{th:penalty}
+Let $L$ be a link on an ordered layer construction $(Y,y)$. If $O$
+is independent in $L$, with $b=y(O)$, then
+\begin{equation}\label{eq:penalty}
+ p_*-y^{\mathsf T}Ly\ \ge\ \frac{45}{16}\,(b-p_*)_+^2.
+\end{equation}
+The coefficient is best possible, by $L=0$ and $O=Y$.
+\end{theorem}
+
+\begin{proof}
+Use the three-point layers from Section~\ref{sec:layerlinks}.
+Write $k_i\in\{0,1,2,3\}$ for the number of points of $O$ in layer
+$i$. For the block counts $M$ and all nonnegative weights $w$ put
+\[
+       B(w)=5\left(\sum_i w_i\right)^2-w^{\mathsf T}Mw .
+\]
+It is nonnegative by Theorem~\ref{th:layerlink} and homogeneity.
+We have $M_{ij}\le9-k_i k_j$.
+
+First restrict to layers with $k_i=2$. In this group the quadratic
+average of $M$ is at most four for every probability law. Indeed a
+block of size five must consist of the row and column through the
+unmarked point on each side. If two such blocks meet at layer $i$,
+the unmarked point in $i$ is adjacent to all points in the other two
+layers. On those layers the five pairs completing the point to a base
+edge are forbidden in $L$. These five pairs meet any union of one
+row and one column in at least two entries. To see this, their
+three-by-three matrix has both row and column degrees $1,2,2$ in
+some order, and the intersection of the row and column of degree one
+is absent. These facts follow directly by fixing the point and
+testing the three class labels in each of the other two layers, for
+each of the eight sign words and three choices of its position.
+The script \texttt{templates/independent.py} also checks all
+$8\cdot3\cdot3\cdot9$ choices including the row and column.
+Thus the third block has size at most three. The endpoints of any
+size-five block have sum of degrees at most eight against every
+other layer. Maximizing over weights, as in the proof of
+Theorem~\ref{th:layerlink}, now gives the claimed bound of four.
+
+Write $u,v,t,z$ for the total weights with $k_i=0,1,2,3$ respectively,
+and vary the totals keeping all conditional laws fixed. A missing
+group can just be omitted. When $z=0$ write $B=a+2ct+dt^2$. Then
+$d\ge1$ by the preceding paragraph and $c\ge-4u-2v$ by the entrywise
+bounds. Put $q=t-5u-2v$. We get
+\[
+                B(u,v,t,0)\ge (q_+)^2 .
+\]
+In fact for $t\ge t_0=5u+2v$, subtract $B(u,v,t_0,0)\ge0$. The
+difference is $(t-t_0)(2c+d(t+t_0))\ge(t-t_0)^2$.
+
+Restoring the fourth group gives
+\[
+       B(u,v,t,z)=B(u,v,t,0)+2ez+5z^2,\qquad
+       e\ge 2t-4u-v\ge5q/4.
+\]
+Consequently $B\ge(5/16)(q+4z)_+^2$. For $q\ge0$ this follows by
+expanding the square. If $q<0$ and $z\ge-q/4$, subtract the nonnegative
+value at $z=-q/4$ and use $4e\ge5q$. The other case is immediate.
+For total weight one, $q+4z=3\sum_i w_i k_i-5=9b-5$ and
+$B=9(p_*-y^{\mathsf T}Ly)$. This proves \eqref{eq:penalty}.
+\end{proof}
+
+\begin{corollary}\label{cor:apex}
+In any tetrahedron-free extension of $(Y,y)$ by a colour $v$, with
+$0\le\lambda\le1$,
+\[
+          p((1-\lambda)y+\lambda e_v)
+          \le p_*-\frac{13}{45}\lambda^3.
+\]
+More generally, let $s$ be a law on additional colours. Suppose, for
+each $v$ on its support, that $A(v,s,y)$ is at most the maximum
+$y$-mass of an independent set of the link $L_v$ on $Y$. Then
+\begin{equation}\label{eq:many}
+       p((1-\lambda)y+\lambda s)
+       \le p_*+\lambda^3\big(p(s)-13/45\big).
+\end{equation}
+In particular the sharp bound holds whenever also $p(s)\le13/45$.
+\end{corollary}
+
+\begin{proof}
+For one colour take $O=\{i:A(v,v,i)=1\}$. This is independent in
+$L_v$ by the tetrahedron on $v,v,i,j$ that would otherwise occur,
+and $p(e_v)=0$. For the general assertion put
+$d=p_*-A(s,y,y)$ and $h=A(s,s,y)-p_*$. By the hypothesis,
+Theorem~\ref{th:penalty} and convexity, $d\ge (45/16)(h_+)^2$.
+Writing $x=1-\lambda$ gives
+\[
+ 3x^2d-3x\lambda h+\frac4{15}\lambda^2\ge0 .
+\]
+For $h\ge0$ multiply the left hand side by 240 and bound it below
+by $(45xh-8\lambda)^2$. For $h<0$ all terms are nonnegative.
+Expand the cubic to obtain \eqref{eq:many}.
+\end{proof}
+
+The assumptions of \eqref{eq:many} hold, for instance, if every
+pair of new colours has its completion set in $Y$ independent in
+each of their individual links. Tetrahedron-freeness alone guarantees
+independence in the intersection, a weaker condition. The proof keeps
+the original relative weights on $Y$ fixed. The quadratic estimates
+and the last square calculation are formalized in
+\texttt{lean/Apex.lean}.

@@ -26,57 +26,59 @@
 \setcounter{tocdepth}{1}
 \renewcommand{\arraystretch}{1.12}
 \title{\vspace{-2em}\textbf{Complementary quantum correlations\\ for a qubit and a qutrit}\\[5pt]
- \large Uniform neighborhoods, oblique measurements and two-term mixtures}
+ \large Two product terms, uniform exclusions and sharp information bounds}
 \author{\small Research manuscript \enspace$\cdot$\enspace Draft for independent verification}
-\date{\small 15 December 2026}
+\date{\small 16 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-For two pairs of mutually unbiased bases, consider the quantum mutual
-information less the sum of the two measured mutual informations.
-On $\mathbb C^2\otimes\mathbb C^3$ we prove that a violation requires
-the quantum mutual information and both absolute qubit biases
-to exceed a positive universal constant. The result includes
-changes of rank. The proof combines a sharp qutrit covariance
-inequality, a fourth-order expansion at degenerate products,
-and a strict relative entropy comparison for two selected
-outcomes of a second qubit. We characterize equality whenever
-one qubit readout is fair. We also prove nonnegativity for
-every convex combination of two product density matrices, with arbitrary
-weights and local factors. A conditional entropy inequality converts
-the quantum problem on an affine line of qubit states into scalar
-binary tests. We also prove the result for every state classical on
-the qutrit and whenever the conditional pairs of qubit biases for
-all six qutrit outcomes are collinear, even with entanglement.
-Every negative local minimum must have rank six. To prove this
-we establish the inequality for all two-qubit states when Alice's
-axes are orthogonal and Bob's have absolute inner product at most
-$1/3$. This settles nine qutrit planes. The proof keeps a quadratic
-remainder in the crossed pinching inequality. For every state
-the inequality holds if Bob reports one outcome versus the rest
-in each basis. This proves the original inequality when each
-table has at most two distinct conditional laws on Alice.
-We also give a short sum of squares
-for the previously reported sharp qutrit discrimination bound.
-For the two orthogonal branches of Zhang and Qian the gap is
-at least $0.25663355\,p(1-p)$ nats and exceeds $0.1215$ nat at
-equal weights. We identify the minimizing rays near the endpoints.
-The general mixed-state question remains open here. The
-computer-assisted parts have independent verification programs.
+Can two complementary local measurements on a qubit and a
+qutrit reveal more mutual information in sum than the quantum
+mutual information of the state? We prove that the answer is no
+for every mixture of two product density matrices, with arbitrary
+weights and local factors. It is also no for every state with
+singular qutrit marginal, every state sufficiently close to a
+product, and every state for which either conditional-bias
+observable commutes with the qutrit marginal. We characterize
+equality at a fair qubit readout. Every negative local minimum
+would have rank six.
+
+Two sharp bounds quantify distinct aspects of the problem. For
+any ensemble of qutrits, the sum of the two complementary
+informations about its label is strictly less than
+$(1+1/\sqrt3)$ times the Holevo information unless the latter
+vanishes. For a prescribed qubit marginal with an arbitrary
+finite partner, we compute the exact least gap and show it is
+attained with four levels on the partner. Combining weighted
+bounds limits any excess in dimension $2\times3$ to less than
+$3.507\%$ of the quantum mutual information. The general sign
+in this dimension remains open here.
 \end{abstract}
+
 \medskip
-\noindent\textbf{Guide to the results.}
-The two-product theorem begins on page~\pageref{thm:line}.
-The four-table test begins on page~\pageref{sec:collinear}.
-The uniform results for the biases and the mutual information
-are on pages~\pageref{thm:strip} and~\pageref{cor:uniformproduct}.
-For an explicit test at a given product see page~\pageref{cor:radius}.
-The unrestricted plane theorem starts on
-page~\pageref{thm:oblique}. The binary partition theorem is on
-page~\pageref{thm:binary}.
-Appendix~\ref{sec:tri} gives an
-independent analytic proof of the sharp discrimination constant.
-Verification instructions are in Appendix~\ref{sec:repro}.
+\noindent\textbf{Where to start.}\quad
+All logarithms are natural. The main statements can be read
+independently. Sections on proof methods give intermediate
+estimates used in later sections.
+\begin{center}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Result & Page\\
+\midrule
+Two arbitrary product terms & \pageref{thm:line}\\
+Least gap at each qubit marginal & \pageref{thm:lift}\\
+Sharp qutrit information bound for one label & \pageref{thm:wy}\\
+Exclusions near a fair law and near products &
+   \pageref{thm:strip}, \pageref{cor:uniformproduct}\\
+One outcome versus the rest in each basis & \pageref{thm:binary}\\
+Every two-dimensional qutrit support & \pageref{thm:allplanes}\\
+One commuting conditional observable & \pageref{thm:onescore}\\
+Uniform bound for the orthogonal family of Zhang and Qian & \pageref{thm:uniform}\\
+Reproducibility and proof audit & \pageref{sec:repro}\\
+\bottomrule
+\end{tabular}
+\end{center}
 \clearpage
 {\small\tableofcontents}
 \clearpage

@@ -62,7 +62,7 @@ def main():
     manifest={'cases':data,'statistics':by_shape,'python_seconds':seconds_py,'lean_seconds':seconds_lean,
               'source_sha256':{n:digest(base/n) for n in
                  ['Kernel.lean','Semantics.lean','Interpretation.lean','Document.lean','Pattern.lean','Replay.lean',
-                  'Bottom.lean','BottomReplay.lean','Perturb.lean','Seven.lean','Progress.lean',
+                  'Bottom.lean','BottomReplay.lean','Perturb.lean','Seven.lean','Wider.lean','Progress.lean','Masks.lean','Exchange.lean',
                   'pure.py','lean_replay.py','build_lean.py','replay_all.py']}}
     (target/'manifest.json').write_text(json.dumps(manifest,sort_keys=True,indent=2)+'\n')
     if a.table:
