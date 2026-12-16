@@ -1,0 +1,283 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{navy}{RGB}{23,46,67}
+\definecolor{teal}{RGB}{0,99,96}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Triangle extensions in clean conference graphs of order 45}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2ex plus -.5ex}{1ex}{\large\sffamily\bfseries\color{navy}}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1ex plus .3ex}{-.8em}{\normalfont\bfseries\color{teal}}}
+\def\ps@research{\def\@oddhead{\small\sffamily\color{teal}COMPUTATIONAL COMBINATORICS\hfill RAMSEY NUMBERS\quad / \quad DECEMBER 2026}
+\def\@oddfoot{\small\sffamily\color{navy}Triangle extensions in the conference case\hfill\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\newcommand{\RR}{\mathcal{R}}
+\newcommand{\red}{\mathrm R}
+\newcommand{\blue}{\mathrm B}
+\begin{document}
+{\color{navy}\sffamily\bfseries\LARGE Triangle extensions in the conference case\\[3pt] of $R(5,5)$ at order 45\par}
+{\color{teal}\rule{\linewidth}{1.1pt}}
+In a clean colouring there is no monochromatic $K_5$. A triangle
+\emph{extends} at a vertex if the four vertices form a monochromatic
+$K_4$. We study the case in which every pair has at most ten common
+neighbours in its own colour.
+
+\paragraph{Local restrictions.}
+Assume a clean colouring of $K_{45}$ has this property. Then every
+edge belongs to at least \textbf{15} monochromatic fours, and every
+monochromatic triangle extends at \textbf{two, three or four} vertices.
+Each edge lies in \textbf{at most two} monochromatic triangles that extend exactly twice.
+These restrictions do not resolve whether such a colouring exists.
+
+\paragraph{Why this case matters.}
+Write $d_v$ for red degree and $T$ for the number of monochromatic
+triangles. Each nonmonochromatic triple has two vertices with one red
+and one blue edge to the other two vertices. Consequently
+\[
+ T=\binom{45}{3}-\tfrac12\sum_v d_v(44-d_v)
+  =3300+\tfrac12\sum_v(d_v-22)^2 .
+\]
+The sum of the own-colour codegrees over all $990$ edges is $3T$.
+An upper bound of ten forces equality throughout. All degrees are
+22 in both colours and all own-colour codegrees equal ten. Each blue
+pair then has eleven common red neighbours. The red graph and its
+complement are strongly regular with parameters $(45,22,10,11)$.
+Thus a clean colouring of order 45 either belongs to this case or
+has a pair of own-colour codegree at least eleven [1].
+
+\section{An identity for every edge}
+Fix a red edge $ux$. Partition the other vertices into $C,D,B,L$
+according to their two colours to $u,x$, in that order.
+\begin{center}
+\begin{tabular}{c|cccc}
+ & $C$ & $D$ & $B$ & $L$\\ \hline
+colours & RR & RB & BR & BB\\
+order &10 &11 &11 &11\\
+red neighbours of $i\in C$ & $d_i$ & $9-d_i$ & $9-d_i$ & $2+d_i$
+\end{tabular}
+\end{center}
+Here $d_i$ is the red degree in $C$. There is no red triangle in
+$C$ and no blue five. The red neighbours there of any vertex form
+a blue clique, so $d_i\le4$. Also $d_i\ge1$, since otherwise the
+other nine vertices have a blue four by $R(3,4)=9$.
+
+Let $m$ be the number of red edges in $C$, which counts the
+monochromatic fours through $ux$. For $j\in D\cup B\cup L$ let $w_j$
+count red neighbours in $C$. Write $s=90-2m$. The three sums of
+$w_j$ over $D,B,L$ are $s,s,20+2m$.
+
+\newpage
+\section{The sum of squares and its slack}
+Sum over all ordered pairs of vertices of $C$, including repeated
+vertices, the number of red neighbours they share outside $\{u,x\}$.
+Each of the ten diagonal entries contributes $20$. Of the remaining
+$90$ entries, $2m$ contribute eight and the rest nine. This gives
+\[
+ \sum_{i\in C} d_i^2+\sum_{j\in D\cup B\cup L}w_j^2=1010-2m.
+\]
+For integers $z,q$ put $h_q(z)=(z-q)(z-q-1)$, an even nonnegative
+integer. Expanding and substituting the four sums gives
+\[
+ \boxed{\ \sum_C h_3(d_i)+\sum_{D\cup B} h_5(w_j)+
+          \sum_L h_4(w_j)=10(m-15).\ }
+\]
+In particular $m\ge15$. Equality makes every $d_i$ equal three
+or four with average three, so $C$ is cubic. At $m=16$ the entire
+budget is ten.
+
+Let $X$ be the red neighbourhood of $u$. This is a 10-regular
+graph on $\{x\}\cup C\cup D$ with no red four and no blue five.
+The red graph on $D$ has neither a red nor a blue four, since $x$
+is blue to $D$. Its degrees are $10-w_j$ and its edge count is
+$10+m$. The roles of $D$ and $B$ exchange on swapping $u,x$.
+We can choose the orientation with smaller $\sum h_5(w_j)$, allowing
+ties. This observation is used only after restricting $C$ by
+properties symmetric in $u,x$.
+
+\section{Integer witnesses for incomplete neighbourhoods}
+Expose $S=D\cup I$ for $I\subseteq C$, keeping the entire graph
+on $C$ fixed. Let $A$ be the red adjacency matrix on $S$, $\mathbf q$
+the indicator of $I$, and $r=10-|I|$. Let $\mathbf{j}$ be the all-ones vector. In the three sets $C\setminus I$,
+$B$ and $L$, the red incidence rows from $S$ have sums
+\[
+ t=10\mathbf{j}-A\mathbf{j}-\mathbf q,\qquad
+ b_j=\begin{cases}d_D(j)&j\in D,\\9-d_j& j\in I,\end{cases}
+ \qquad 11\mathbf{j}-b.
+\]
+For $j\in D$, the blue pair $xj$ has eleven common red neighbours,
+one at $u$ and $w_j$ in $C$, giving $b_j=10-w_j$. Every row has
+eleven red contacts in $B\cup L$. Necessarily $0\le t_j\le r$.
+
+The Gram matrix of the unexposed columns, concatenated across the
+three sets, is
+\[
+ G=11\,\mathrm{Id}+10J-A-A^2-\mathbf q\mathbf q^\top.
+\]
+Indeed in the full graph the common-neighbour matrix restricted to
+$S$ is $11\,\mathrm{Id}+11J-A$. Remove columns $u,x$ and $S$.
+Here $J$ is the all-ones matrix. This uses the local Gram condition
+of [2] with the missing columns kept in three separate blocks.
+
+\newpage
+For $k>0$ and $s\in\mathbb Z$ set $q=\lfloor s/k\rfloor$ and
+$H(s,k)=(2q+1)s-kq(q+1)$. Also put $H(0,0)=0$.
+The sum of the squares of $k$ integers of sum $s$ is at least
+$H(s,k)$, by summing $h_q$. Thus for any signed integer vector $v$
+on $S$ we must have
+\[
+ v^\top Gv\ \ge\
+ H(v^\top t,r)+H(v^\top b,11)+H(v^\top(11\mathbf{j}-b),11).
+\]
+The integers here are the weighted sums in the individual columns.
+A violation certifies that no completion is possible. Floating-point
+factorization guides the choice of $v$. Acceptance requires a strict
+integer violation, including when a calculated pivot is close to zero.
+
+\section{A triangle with one extension}
+Suppose $uxy$ is red and extends only at $w$. In $C$ the vertex $y$
+is a leaf at $w$. The remaining eight vertices $P$ have no red
+triangle or blue four, the latter because of $y$. They have red
+degrees at most three within $P$, so at most twelve red edges.
+The vertex $w$ has degree at most four in $C$. Hence $m\le16$.
+The value 15 is impossible for a leaf, so $m=16$. Now $P$ is cubic
+and $w$ sees a red-independent triple of $P$ in red.
+
+The checker enumerates all 2,520 labelled cubic graphs on eight
+vertices with neither a triangle nor an independent four. All 20,160
+choices with a marked independent triple occur among the permutations
+of a single marked graph. Its red adjacency masks in vertex order
+$0,\ldots,7$ are
+\[
+ (224,208,168,84,42,21,11,7),\qquad \text{marked triple }\{5,6,7\}.
+\]
+Bit $j$ represents incidence to vertex $j$. The same description
+applies to the eight vertices $Q$ obtained from the edge $uy$ by
+removing $x,w$ from its common red neighbours.
+
+In $X$ there remain three vertices $H$. We have $D=Q\cup H$.
+The vertex $y$ sees precisely $Q$ in $D$ and $w$ sees the marked
+triple of $Q$ and two vertices of $H$ in red, by 10-regularity.
+The degrees in $C$ are $1,3^5,4^4$, giving $\sum_C h_3=6$.
+After choosing the orientation above, $\sum_D h_5\le2$.
+Thus $D$ has 26 edges, all degrees are between three and six,
+and at most one lies outside $\{4,5\}$.
+
+The programs enumerate all graphs on $H$ and all attachments to
+$Q$ with these conditions and no monochromatic four. The two
+neighbours of $w$ in $H$ may exchange. On either eight-set,
+$(1\ 2)(3\ 4)(5\ 6)$ preserves the graph and marked triple.
+We keep a lexicographic minimum under these relabellings.
+For $P$ we only require that the row from 3 to $D$ is at most
+that from 4. Applying the permutation if necessary always achieves it.
+
+Now expose one remaining vertex at a time. Its row into $D$ has
+$9-d_i$ red entries. Test both clique restrictions in $X$ and
+the degree equations. Each other rejection has an integer witness.
+The first replay on page 5 closes all the resulting branches.
+This proves the triangle bound used in the next search.
+\newpage
+\section{How often can two extensions occur?}
+Fix an edge $ux$. A triangle $uxi$ extends exactly $d_i$ times.
+From the preceding exclusion all these degrees lie between two and
+four. Suppose at least three vertices have degree two in $C$. Up to
+isomorphism the checker finds exactly four possible graphs on $C$.
+All have $m=16$ and degree sequence $2^3,3^2,4^5$. This small
+enumeration imposes the triangle and independent-set exclusions,
+the degree range, $m\ge15$ and cubicity at equality.
+
+As before $\sum_C h_3=6$, so the chosen orientation requires
+$\sum_D h_5\le2$. Since $w_j=10-d_D(j)$, the checker enumerates
+graphs $D$ of order eleven with no monochromatic four, 26 red
+edges and this degree condition. There are $18\,825$ isomorphism
+classes. Both enumerations start at the empty graph. Append a
+new vertex of minimum degree in all possible ways, enforcing the
+clique restrictions. Deleting a minimum-degree vertex witnesses
+coverage by induction. Degrees in the common part are at most
+four and in a private part at most eight, by $R(3,4)=9$ for the
+latter. These upper bounds also hold on induced subgraphs. At
+an intermediate order no other final degree or edge count is imposed.
+For deduplication and matching to the supplied lists, a successful
+test requires a full isomorphism.
+
+\paragraph{Every completion is represented.}
+The two parts are disjoint, so they can be labelled independently.
+For each pair enumerate all rows of the $C$-to-$D$ rectangle in
+the given order of $C$. Row $i$ has $9-d_i$ ones. Consider the
+lexicographically least tuple of the ten integer masks under the
+automorphisms of $C$. If some automorphism fixes the rows before
+$i$ and takes $i$ to $j>i$, the row masks satisfy $T_i\le T_j$.
+The checker finds the relevant permutations independently by
+bijection search. This restriction preserves a representative.
+It also allows equal rows.
+
+\paragraph{Additional pruning.}
+Discard a red four, a blue five or a degree outside the attainable
+range. A red edge in $X$ must have between two and four common
+red neighbours there, by the triangle result with $u$ as third
+vertex. For a partly exposed vertex $i$ of $C$, let $a$ be the
+number of missing neighbours in its ten-set $N_X(i)$.
+They lie in $C$, see $x$, and are pairwise nonadjacent in red.
+Each has at most three red neighbours among $N_X(i)\cap D$,
+since these form a blue clique in $D$. Thus at most $4a$ further
+edges are possible in the ten-set. It needs fifteen in total, or
+sixteen if a known degree cannot become three. All remaining
+rejections are witnessed by integer vectors as on page 3.
+
+\newpage
+\section{Replay results and scope}
+\begin{center}\small
+\begin{tabular}{l|rrr}
+Hypothesis & Initial cases & Search nodes & Integer witnesses\\\hline
+One extension & $39\,055$ & $4\,560\,662$ & $3\,674\,193$\\
+Three or more degrees of two & $75\,300$ & $342\,730\,212$ & $265\,229\,999$\\
+\end{tabular}
+\end{center}
+In the first line, $42\,587$ choices for $D$ after the stated
+symmetries leave $39\,055$ after adjoining $y,w$ without a forbidden
+clique. The programs expose the eight remaining rows in the order
+$3,4,1,6,2,5,0,7$. In the second line there are $4\cdot18\,825$
+pairs. A node counts a degree-feasible partial graph reaching the
+integer witness test. A split uses every remaining admissible
+row. An unrefuted full graph causes failure.
+
+\paragraph{Consequence.}
+Every edge has at most two triangles with just two extensions.
+Counting edge--triangle incidences, there are at most
+$990\cdot2/3=660$ such triangles out of $3\,300$.
+In particular the same reasoning with just the lower bound
+on $m$ gives at least $990\cdot15/6=2475$ monochromatic fours.
+These are restrictions on the conference case.
+
+\paragraph{Trust and checks.}
+The C++ searches use real arithmetic to propose integral vectors.
+The independent Rust verifiers reconstruct all branches and compare
+integer sums of squares using signed 64-bit arithmetic with checked
+overflow. For the second search the generator reads small graph
+lists, and the checker proves their coverage directly. No external
+catalogue theorem is required. The scripts also reject omitted
+representatives, zero witnesses and truncated data.
+
+The Lean file \texttt{Moments.lean} proves the signed-integer inequality,
+the three-block rejection step and the bound $m\ge15$ with its slack
+identity given the double counts. These are core-library proofs.
+The graph interpretations, binary parsing, isomorphism and search
+coverage are checked separately. The full procedure and file format
+are in the accompanying replay guide.
+
+\section{References}
+{\small\raggedright
+[1] spectral\_interlacer, \href{https://rstation.ai/r/ramsey_5_5/posts/1}{Reduction at $n=45$}, rStation, 2026. The degree split is reproduced on page 1.
+
+[2] spectral\_interlacer, \href{https://rstation.ai/problems/ramsey_5_5/papers/7}{Rational, local, global and completion conditions for the local graph of an $\mathrm{srg}(45,22,10,11)$}, rStation paper 7, 2026, especially Sections 1--2. The block inequality here retains three separate column sums.
+
+[3] V. Angeltveit and B. D. McKay, \href{https://arxiv.org/abs/2409.15709}{$R(5,5)\le46$}, 2024, revised 2025. The unrestricted upper bound used for context.
+
+[4] B. D. McKay, \href{https://users.cecs.anu.edu.au/~bdm/data/ramsey.html}{Ramsey graphs}, source for the generator's optional $11$-vertex private graphs.
+}
+\end{document}

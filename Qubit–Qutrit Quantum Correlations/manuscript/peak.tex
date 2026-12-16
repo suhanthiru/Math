@@ -1,0 +1,156 @@
+\section{A single large qutrit probability}\label{sec:peak}
+We give a different sufficient condition that uses just one
+entry of a marginal distribution. Neither table has to have
+a uniform marginal.
+
+\begin{theorem}\label{thm:peak}
+Let $b_*$ be the largest probability in the $R$ law of Bob.
+For any qubit--qutrit state we have
+\begin{equation}\label{eq:peak}
+ b_*\ge17/25\quad\Longrightarrow\quad G\ge0 .
+\end{equation}
+For $xz\ne0$ the following bounds hold, and $G>0$ for
+nonproducts in either range:
+\[
+ \begin{array}{c|c}
+   b_* &\text{lower bound on }G\\\hline
+   [17/25,1]&11 V_{ZR}/9200\\
+   [11/16,1]&13 V_{ZR}/3600
+ \end{array}
+\]
+The statement with the settings exchanged also holds.
+\end{theorem}
+\begin{proof}
+In the two rows of the table we prove, respectively, for
+$\kappa=18/5,7/2$ and every traceless Hermitian $Y$ supported
+on the Bob marginal $\beta$,
+\begin{equation}\label{eq:peakfisher}
+ \mathcal K_\beta(Y)\ \ge\ V_Q(Y)+\frac1{1+\kappa}V_R(Y).
+\end{equation}
+Indeed, for centered Hermitian $D,F$ diagonal in $Q,R$ we
+will check the inequality
+\begin{equation}\label{eq:peakskew}
+ 2C-\tfrac13\|[\sqrt\beta,D+F]\|_2^2\le\kappa V_F .
+\end{equation}
+By \eqref{eq:simpson} this gives an upper bound of
+$V_D+(1+\kappa)V_F$ on $\Tr(D+F)\Omega_\beta(D+F)$.
+Use the variational test at $D=\sum_i(Y_{ii}/p_i)P_i$ in $Q$
+and at the corresponding $F$ in $R$ divided by $1+\kappa$.
+Zero denominators are omitted. This gives \eqref{eq:peakfisher}.
+Apply \eqref{eq:peakfisher} to $K_Z$ as in the proof of
+Theorem~\ref{thm:shape} with settings exchanged. With
+\eqref{eq:loss2} and \eqref{eq:capE}, this gives
+$2G\ge (1/(1+\kappa)-43/200)V_{ZR}$ for $xz\ne0$.
+When $V_{ZR}=0$, the strictness argument there is unchanged.
+The fair cases follow by~\cite{zq}.
+
+\paragraph{A polynomial on the restricted domain.}
+Use the $R$ basis with outcome zero attaining the maximum.
+For cyclic triples $(i,j,k)$ of $(0,1,2)$ write $S_{ii}=a_i$
+and $S_{jk}=c_i$ for a Hermitian matrix $S$.
+Let $W=S^2$ and $N=\Tr W$. For $N>0$ take $\beta=W/N$.
+Since shifts by scalars do not affect the commutator,
+variance or covariance, we may change representatives to a
+traceless circulant $D$ with $D_{jk}=d$ and $F=\diag(0,f,g)$
+with $f,g$ real. For the threshold $A/B$ in either row,
+let $L=B W_{00}-A N$. It remains to prove
+\[
+\begin{split}
+ P={}&N\|[S,D+F]\|_2^2+
+       3\kappa\left(N\Tr WF^2-(\Tr WF)^2\right)\\
+ &\quad -6\left(N\Re\Tr WDF-\Tr WD\Tr WF\right)\ge0
+                    \qquad (L\ge0) .
+\end{split}
+\]
+Indeed take $S=\sqrt\beta$ to recover \eqref{eq:peakskew}.
+
+\paragraph{Verification data.}
+Use the ordered alphabet
+\[
+ a_0,a_1,a_2,c_0,c_1,c_2,\bar c_0,\bar c_1,\bar c_2,
+ d,\bar d,f,g .
+\]
+For $n=1,2$, form three column vectors $v_{n,1},v_{n,2},v_{n,3}$
+by the following rules. Loop first over one of the last four
+letters. Inside that loop take all nondecreasing $n$-tuples
+of the first nine letters in lexicographic order. Multiply
+all $n+1$ letters to give a monomial $m$. With $f$ keep only
+terms containing some entry of $S$ in row or column 1,
+and with $g$ require row or column 2 instead. Give letters
+$c_i,d$ weight 1, their conjugates weight $-1$, and all
+other letters weight 0.
+\begin{itemize}
+ \item For total weight 1 modulo 3 append $m$ to $v_{n,3}$.
+ For weight 2 modulo 3 skip the term.
+ \item For total weight 0 modulo 3 compare $m$ with $\bar m$
+ lexicographically, with each word sorted in decreasing order
+ of letter indices. For equal words append $m$ to $v_{n,1}$.
+ If $m$ comes first, append $m+\bar m$ to $v_{n,1}$ and
+ $m-\bar m$ to $v_{n,2}$. Otherwise skip the term.
+\end{itemize}
+Use the six symmetric integer matrices $B_j$ in the field
+\texttt{blocks} of each of the following files in \path{inputs/}.
+\[
+\begin{array}{ccrc}
+ A/B&\kappa& h&\text{file}\\\hline
+ 17/25 &18/5& 500{,}000 &\texttt{peak68.json}\\
+ 11/16 &7/2&40{,}000&\texttt{peak.json}
+\end{array}
+\]
+Their orders are $31,21,54,5,3,10$. In both cases they are
+positive definite, and the exact identity is
+\[
+ hP=\sum_{j=1}^3 v_{2,j}^\dagger B_j v_{2,j}
+     +L\sum_{j=1}^3 v_{1,j}^\dagger B_{3+j}v_{1,j}.
+\]
+This proves the desired nonnegativity.
+
+For a finite check one may use ordinary polynomial multiplication
+with the 13 letters formally independent, interchanging conjugate
+letters when taking adjoints. Collect coefficients by sorting
+words. The target has 485 nonzero coefficients in each case,
+and $\det(tI+B_j)$ has all coefficients strictly positive.
+This is the procedure in \path{src/check_peak_poly.py}.
+An independent test in \path{src/check_peak.py} uses only
+integers and no external libraries. It checks positive pivots by
+fraction-free elimination. For the identity take all nonnegative
+integer nine-vectors summing to 4 in the real coordinates of $S$
+and all nonnegative integer four-vectors summing to 2 in the
+real coordinates of $d,f,g$. There are
+$\binom{12}{4}\binom52=4950$ evaluations. These suffice by
+separate homogeneity and simplex interpolation. Indeed, for
+multi-indices $\alpha$ of sum $r$, the polynomials
+$\prod_i\binom{x_i}{\alpha_i}$ of degree at most $r$ restrict to
+the cardinal functions of the integer grid of sum $r$ on its
+hyperplane. Their number is its polynomial dimension through
+degree $r$, and homogeneity extends equality to the whole space.
+\end{proof}
+
+\begin{example}\label{ex:peak}
+Take $D,F,J,U$ as in Example~\ref{ex:fairbob}. Set
+\[
+\begin{split}
+ \beta&=(I+J)/6+(J-I-D)/96+
+ \frac1{24}\begin{pmatrix}0&-1&1\\-1&0&0\\1&0&0\end{pmatrix},\\
+ 2\rho&=(I+(X+Z)/4)\otimes\beta
+    +Z\otimes(D/24-F/96)\\
+ &\qquad +X\otimes(F/24-D/96)+Y\otimes i[D,F]/64 .
+\end{split}
+\]
+The laws are $(34,31,31)/96$ and $(22,5,5)/32$.
+The matched biases on conditioning are
+$(1/68,47/124,47/124)$ and $(3/44,31/60,47/60)$.
+Neither satisfies the spacing test, and the second has
+three distinct values. The matrix has trace one. The leading
+principal minors of $4608\rho$ are
+\[
+ \begin{gathered}
+ 828,\quad668004,\quad293015232,\quad103007598912,\\
+ 34344008812800,\quad1062611028670464 .
+ \end{gathered}
+\]
+The determinant after transposing Alice is $-4678319684192256$,
+as verified over the same integer ring in
+\path{src/check_peak_example.py}. Thus the criterion applies
+to a full rank entangled state with all four laws nonuniform.
+\end{example}

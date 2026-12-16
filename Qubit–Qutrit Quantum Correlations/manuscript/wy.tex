@@ -199,6 +199,50 @@ uniform constant in either metric comparison with the measured
 sum on the left would imply a better information bound.
 \end{proof}
 
+\subsection{Sharp comparison for Hellinger distances}
+\label{sec:hellmet}
+The same constant compares two distances without any support
+restriction. Write $h^2(p,t)=\sum_i(\sqrt{p_i}-\sqrt{t_i})^2$
+and $h_{\rm q}^2(P,T)=\|\sqrt P-\sqrt T\|_2^2$.
+This convention omits the usual optional factor $1/2$ on
+\emph{both} sides. The quantum overlap in this expression is
+$\Tr\sqrt P\sqrt T$, with no trace norm.
+\begin{proposition}\label{prop:hellmet}
+For all qutrit states $P,T$ and $a,b\ge0$,
+\[
+ a h^2(P_Q,T_Q)+b h^2(P_R,T_R)
+       \ \le\ \lambda(a,b)\,h_{\rm q}^2(P,T) .
+\]
+The constant is optimal, already for commuting density
+matrices. It is also optimal for the corresponding averages of
+these distances over two independent draws from an ensemble.
+\end{proposition}
+\begin{proof}
+Write $A=\sqrt P$, $B=\sqrt T$, $D=(A+B)/2$ and $Y=A-B$.
+Then $\Tr DY=0$ and $H=D\circ Y=(P-T)/2$. The midpoint
+here is in the square roots. For any unit vector $e$, put
+$p=\|Ae\|^2$ and $t=\|Be\|^2$. The triangle inequality gives
+\[
+ (\sqrt p-\sqrt t)^2
+   \le \frac{(p-t)^2}{4\|De\|^2}
+   =\frac{\langle e,H e\rangle^2}{\langle e,D^2 e\rangle}.
+\]
+If the denominator is zero, positivity gives $Ae=Be=0$
+and the ratio is taken to be zero. In particular $Y$ is
+supported on $D$. Apply the first comparison of
+\eqref{eq:wyfisher} at $S=D/\|D\|_2$, with tangent
+$H/\|D\|_2$ and the same $Y$, and sum.
+
+With $w,y$ as above, take $T=P_w$ and
+$P=(1-s)P_w+sP_y$. The quantum squared distance is
+$2(1-\sqrt{1-s})=s+O(s^2)$. In each classical squared distance
+the positive cells of $T$ contribute $O(s^2)$ and the absent
+cell contributes exactly $s$ times the corresponding probability
+of $P_y$. The ratio thus tends to $\lambda$. A two-state
+ensemble with both weights positive has the same ratio for the
+pair averages, finishing the proof.
+\end{proof}
+
 \subsection{Consequences for the crossed tables}
 \begin{corollary}\label{cor:wyfour}
 For any qubit--qutrit violation both strict bounds

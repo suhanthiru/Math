@@ -21,7 +21,7 @@ def induced_poly(X,h,N):
 class FixedDual:
     def __init__(self,opt):
         self.opt=opt
-        if opt.buckets:raise ValueError('no interpolation of arbitrary univariate functions')
+        if opt.buckets or opt.energy or opt.harmonic:raise ValueError('this separator handles edge, root and integer tests only')
         N=self.N=opt.N
         a=BASE/'scratch'
         xs,w=load(a/(opt.data+'.npz'))

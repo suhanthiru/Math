@@ -1,0 +1,156 @@
+\section{A weighted bound for hitting directed squares}\label{sec:squares}
+A bipartite tournament is an orientation of a complete bipartite graph.
+All vertex weights in the next lemma are nonnegative, with no
+normalization to total one. A directed two-path $i\to j\to k$ has
+weight $w_iw_jw_k$. It is counted once, in arrow order.
+
+\begin{lemma}\label{lem:squares}
+Let $\mathcal M$ be a family of directed two-paths in a bipartite
+tournament meeting every directed four-cycle in at least one of its
+four two-paths. Write $M$ for its total weight and
+$r_i=\sum_{i\to j}w_j$. For $d\ge0$ with $\sum_i w_i\ge 2d$,
+\begin{equation}\label{eq:squares}
+ \sum_i w_i(d-r_i)_+^2+2M\ \ge\ \frac49 d^3 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Scale to $d=1$, the case $d=0$ being immediate. Fix the tournament
+and the family $\mathcal M$. Put
+\[
+ \lambda_i=(1-r_i)_+,\quad e_i=(r_i-1)_+,\quad
+ E=\sum_i w_i\lambda_i^2,\quad L=\sum_i w_i\lambda_i,\quad F=E+2M .
+\]
+There is a global minimum of $F$ on $\sum_iw_i\ge2$.
+Indeed replacing any individual weight exceeding two by two preserves
+the constraint and cannot increase the objective. For its predecessors
+the deficiency remains zero. At total weight two, $\sum_i w_i r_i$
+is the product of the two side weights, at most one. Hence $L\ge1$
+and $F\ge L^2/2\ge1/2$. It suffices to treat a minimizing vector of
+total weight strictly greater than two, deleting zero weights.
+
+Set $M_i=\partial M/\partial w_i$, the sum of the other two weights
+multiplied together over paths of $\mathcal M$ containing $i$. Since
+the squared positive part is differentiable, stationarity gives
+\begin{equation}\label{eq:gradF}
+ \frac12\lambda_i^2+M_i=\sum_{j\to i}w_j\lambda_j,\qquad
+ 3F=2L.
+\end{equation}
+The second relation follows by weighting the first by $w_i$ and
+summing, using $r_i\lambda_i=\lambda_i-\lambda_i^2$.
+
+Call the sides $A$ and $B$. For $i,k\in A$ let
+$u_{ik}=\sum_{i\to j\to k}w_j$. We use a weighted count $C_A$ of
+directed four-cycles, dividing the product of the four weights by
+$\max(1,r_i,r_k)$ for the two vertices in $A$. Thus
+\[
+ 2C_A=\sum_{i,k\in A} w_iw_k
+         \frac{u_{ik}u_{ki}}{\max(1,r_i,r_k)}.
+\]
+The factor two corresponds to the two starts in $A$. Completeness of
+the orientation gives $u_{ik}-u_{ki}=r_i-r_k$. This implies
+\begin{equation}\label{eq:pairclipped}
+ \frac{u_{ik}u_{ki}}{\max(1,r_i,r_k)}
+ \ \ge\ \lambda_i u_{ik}+\lambda_k u_{ki}-\lambda_i\lambda_k .
+\end{equation}
+When both out-masses are at most one, the difference is
+$(u_{ik}-\lambda_k)(u_{ki}-\lambda_i)$, a square. When
+$r_i\le1\le r_k$, we have $u_{ki}/r_k\ge1-r_i/r_k\ge\lambda_i$.
+Interchange the indices for the opposite case. When both are at least
+one the right side vanishes.
+
+Write $L_A=\sum_{i\in A}w_i\lambda_i$ and $E_A=\sum_{i\in A}w_i\lambda_i^2$.
+Summing \eqref{eq:pairclipped} and using
+$\sum_{k\in A}w_k u_{ik}=\sum_{i\to j}w_j r_j$ gives
+\begin{align*}
+ C_A
+ &\ge \sum_{i\in A,\, i\to j}w_i w_j\lambda_i r_j-\tfrac12 L_A^2\\
+ &= L_A-E_A-\sum_{i\in A,\, i\to j}w_iw_j\lambda_i\lambda_j
+     -\tfrac12 L_A^2+\sum_{j\in B}w_je_j M_j .
+\end{align*}
+For the last term expand $r_j=1-\lambda_j+e_j$ and apply
+\eqref{eq:gradF}, observing $e_j\lambda_j=0$.
+
+On the other hand, count cycles using a path $i\to j\to k$ of
+$\mathcal M$. The completing vertex must receive an arrow from $k$.
+For $k\in A$ the normalizing divisor is at least $\max(1,r_k)$,
+so the total normalized weight of completions is at most one.
+For $k\in B$ it is at most $r_k\le1+e_k$. Overcounting is harmless,
+and the weight of paths ending at $k$ is at most $w_k M_k$. Consequently
+\[
+ C_A\le M+\sum_{k\in B}w_ke_k M_k .
+\]
+The excess terms cancel exactly. Add the resulting inequality to its
+counterpart with $A$ and $B$ exchanged. Each cross pair occurs once in
+the two sums of $\lambda_i\lambda_j$, giving
+\[
+ F=E+2M\ \ge\ L-\tfrac12(L_A^2+L_B^2)-L_A L_B=L-\tfrac12 L^2.
+\]
+Also $F>0$. Otherwise every positive vertex has out-mass at least one
+and there is no directed four-cycle on the positive support. A finite
+bipartite tournament with no sink has a directed cycle, and a shortest
+one has length four by the chord from the first vertex to the fourth.
+This is a contradiction. Now $F=2L/3$ forces $L\ge2/3$, proving
+\eqref{eq:squares}.
+\end{proof}
+
+\section{Arbitrary multipartite orientations with omissions}\label{sec:multipart}
+Let a probability space of finitely many colours be partitioned into
+independent classes of masses $s_i$. Give each cross pair precisely one
+orientation. We allow an arbitrary subgraph of the triple rule with
+no isolated slot and no out-fork, provided that the retained triples
+are tetrahedron-free. Equivalently, no edge is monochromatic and, for
+each vertex, its out-neighbours are independent in its link. The
+orientation is auxiliary and need not encode all repeated types.
+This includes ordinary hypergraphs by taking their vertices as colours
+and rejecting all triples with repetitions.
+
+\begin{theorem}\label{th:multipart}
+For every such template and every probability law, $p\le5/9$.
+Let $a\ge b$ be the largest two class masses (pad with zeros),
+$c=1-a-b$. If $c<1/3$, then
+\[
+ \frac59-p\ \ge\ \frac7{12}(1/3-c)^3 .
+\]
+Equality at $5/9$ requires precisely three positive classes of equal
+mass, out-mass $1/3$ at every positive vertex and every allowed triple
+on the support. These conditions suffice.
+\end{theorem}
+
+\begin{proof}
+Let $b_v$ denote the total out-mass at $v$, and $R$ the probability
+of a triple allowed by the orientation but omitted. The events of a
+monochromatic triple and an out-fork with specified source slot are
+pairwise disjoint. Since $\sum_v w_v b_v=(1-\sum_i s_i^2)/2$,
+\begin{equation}\label{eq:orient}
+ \frac59-p =
+ 3\sum_v w_v(b_v-1/3)^2+\frac29+\sum_i(s_i^3-s_i^2)+R .
+\end{equation}
+First suppose $a+b\le2/3$. If $a\le1/3$, then
+$\sum_i s_i^2(1-s_i)\le2/9$ by $s_i(1-s_i)\le2/9$, with equality
+only for the three equal classes. Otherwise $b\le2/3-a<1/3$, and the sum
+is at most
+\[
+ (1-a)\big[a^2+(2/3-a)(1/3+a)\big]
+ =2/9+a(1-3a)/9<2/9 .
+\]
+
+Now $a+b>2/3$ and $d=1/3-c>0$. Merging the classes after the first
+two into one in the scalar sum in \eqref{eq:orient} can only decrease it,
+since the change for masses $u,v$ is $uv(3u+3v-2)\le0$.
+For the resulting three masses the scalar part is
+\[
+ 3(a-1/3)(b-1/3)(c-1/3)\ \ge\ -3d^3/4 .
+\]
+Between the two largest classes take all directed two-paths whose
+triple is omitted. They meet every directed four-cycle, since its
+four triples would form a tetrahedron. Thus $R\ge6M$ for this
+family. At every vertex of these two classes, $b_v\le r_v+c$,
+where $r_v$ is out-mass into the other class. Apply
+Lemma~\ref{lem:squares}, valid since $a+b\ge2d$. We obtain
+\[
+ \frac59-p\ge 3\left(\frac49-\frac14\right)d^3
+ =\frac7{12}d^3 .
+\]
+Equation~\eqref{eq:orient} now also proves the equality assertions.
+\end{proof}

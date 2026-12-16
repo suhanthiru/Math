@@ -1,0 +1,52 @@
+\subsection{Strictness in the binary problem at every rank}
+\label{sec:strictbin}
+
+\begin{corollary}\label{cor:strictbin}
+The strict statement of Theorem~\ref{thm:binary} holds without
+faithfulness. In particular, with $xz\ne0$, every nonproduct
+in Corollary~\ref{cor:degenerate} has $G>0$.
+\end{corollary}
+\begin{proof}
+Suppose $G_2=0$ for a nonproduct with $xz\ne0$.
+Both measured informations are positive. Indeed otherwise
+data processing would give equality on measuring the other
+qubit observable even after conditioning on the other Bob
+measurement, forcing the qubit marginal to commute with that
+observable by Lemma~\ref{lem:saturation}.
+As in Theorem~\ref{thm:binary}, pinch Bob into the plane
+$W=\operatorname{span}\{q,r\}$ and a single flag. This preserves
+both binary tables. We still have equality by that theorem, with a
+nonproduct on a qubit and a qutrit. Choose qutrit complementary
+bases realizing $q,r$ in their first columns, possible by their
+overlap and a unitary change of coordinates. Refinement to those
+two full bases can only increase measured information.
+Thus Theorem~\ref{thm:allplanes} excludes a singular Bob marginal.
+A faithful joint state was already excluded by
+Theorem~\ref{thm:binary}.
+
+It remains to exclude a singular joint state with both marginals
+faithful. It globally minimizes the binary gap, so the tests
+\eqref{eq:kernel} and \eqref{eq:station} apply with each cell
+now the full product projection of the two binary readouts.
+In particular $E,F$ are the sums of the respective zero-cell
+projections, and they commute by the argument following
+\eqref{eq:station}. There is at most one zero cell per setting.
+Indeed each column has positive probability and if each column
+had a zero entry, Alice's marginal would be diagonal in that basis.
+
+Restrict these two projections to $\mathbb C^2\otimes W$.
+A nonzero one restricts to a rank-one product projection, and
+if both are nonzero their squared overlap is $1/6$ or $1/3$.
+They cannot commute. Suppose just the first is nonzero.
+On $\mathbb C^2\otimes W$ the kernel is exactly its range by
+\eqref{eq:kernel}. Write the missing ray as $|s,e\rangle$ for
+$s$ a $Z$ sign and $e=q$ or $q'$ in the notation of the binary proof.
+The opposite ray $|-s,e^\perp\rangle$ with both factors changed
+belongs to the range of the state. The matrix element of $L$ in
+\eqref{eq:station} between these vectors comes solely from the
+second setting's interaction. It is nonzero, since the difference
+of its two finite log odds is nonzero and both basis overlaps
+on the plane are nontrivial. This contradicts stationarity.
+Exchange the settings for the other case. Thus there are no
+zero cells, and \eqref{eq:kernel} implies faithfulness after all.
+\end{proof}

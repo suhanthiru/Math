@@ -96,6 +96,27 @@ def assemble(opt):
         extra,B,meta=root_blocks(X,N,opt.root,R.n,v)
     else:
         extra,B,meta=induced_edges(X,N,opt.edge,R.n,v)
+    if getattr(opt,'harmonic',0):
+        from harmonic import blocks as harmonic_blocks,dummy
+        Z,W,m1=harmonic_blocks(dummy(X),v,N,opt.harmonic,R.n+extra.shape[1],opt.maxek)
+        extra=np.column_stack([extra,Z])
+        B+=W;meta+=m1
+        del Z
+    if getattr(opt,'energy',0):
+        from energy import blocks as energy_blocks,dummy
+        Z,W,m1=energy_blocks(dummy(X),v,N,opt.energy,R.n+extra.shape[1],opt.maxek)
+        extra=np.column_stack([extra,Z])
+        B+=W;meta+=m1
+        del Z
+    if getattr(opt,'buckets',False):
+        from grid import columns
+        bucket,t=columns([np.empty((0,0)),np.empty((0,1)),np.empty((0,3)),X],v,N)
+        extra=np.column_stack([extra,bucket])
+    if getattr(opt,'integer',''):
+        from integercuts import columns
+        counts=columns(X,N,opt.integer,tot)
+        print('integer cuts',counts.shape[1],'initial minimum',min(v@counts),flush=True)
+        extra=np.column_stack([extra,counts])
     cone=Cone(R.blocks+B,R.n+extra.shape[1]+1)
     # max t + bias * sum(x)/tot  subject to
     #    eI - tI + R'x >= 0, sum(x)/tot <=1.
@@ -107,18 +128,31 @@ def assemble(opt):
     start=np.r_[opt.offset,v*.98]
     n=len(r)
     if opt.gpu:
-        from gpuip import SplitRows
-        out=SplitRows((len(X)+1,n),chunk=opt.chunk,max_gb=opt.vram,block=512)
+        if getattr(opt,'packed',False):
+            from packed import PackedRows
+            out=PackedRows((len(X)+1,n),chunk=opt.chunk,max_gb=opt.vram,block=opt.panel,digits=opt.tensor or 7,slim=opt.slim)
+        elif getattr(opt,'tensor',0):
+            from tensorrows import TensorRows
+            out=TensorRows((len(X)+1,n),chunk=opt.chunk,max_gb=opt.vram,block=512,digits=opt.tensor)
+        else:
+            from gpuip import SplitRows
+            out=SplitRows((len(X)+1,n),chunk=opt.chunk,max_gb=opt.vram,block=512)
     else:out=np.empty((len(X)+1,n))
     def put(sl,A):
         if opt.gpu:out.put(sl,A)
         else:out[sl]=A
     put(slice(0,1),r[None,:])
-    TT=[transform_matrix(b,l).T.copy() for b,l in zip(R.blocks,L)]
+    speed=getattr(out,'fast_basis',False)
+    if speed:
+        from premult import Congruence
+        C=Congruence(R,L,out)
+    else:TT=[transform_matrix(b,l).T.copy() for b,l in zip(R.blocks,L)]
     count=0
     for k,sl,Y in U.panels([[],[],[],X],threads=opt.threads,chunk=opt.batch):
         data=np.empty((len(Y),n))
-        for b,t in zip(R.blocks,TT):data[:,b.sl]=Y[:,b.sl]@t
+        if speed:C(Y,data)
+        else:
+            for b,t in zip(R.blocks,TT):data[:,b.sl]=Y[:,b.sl]@t
         data[:,R.n:-1]=extra[sl]
         data[:,-1]=-1./tot
         put(slice(sl.start+1,sl.stop+1),data)
@@ -134,8 +168,12 @@ def run(opt):
     print('built',A.m,A.n,cone.dim,'elapsed',time.monotonic()-t)
     method=Equations
     if opt.gpu:
-        from gpuip import DeviceSystem
-        method=DeviceSystem
+        if opt.packed:
+            from packed import PackedSystem
+            method=PackedSystem
+        else:
+            from gpuip import DeviceSystem
+            method=DeviceSystem
     tmp=BASE/'scratch'
     tot=math.comb(opt.N,4)
     init=None;start=0;best=0.
@@ -164,6 +202,15 @@ def parser():
     for k,d in dict(N=43,data='k1420-best',edge=7,root=-1,mu=1.e-6,regp=.005,reg=5.e-14,refine=2,steps=80,
                     offset=.01,bias=.02,target=3.e-6,chunk=3072,vram=5.,batch=250,threads=3,
                     tol=1e-10,frac=.98,cap=0,resume='').items():p.add_argument('--'+k,type=type(d),default=d)
+    p.add_argument('--integer',default='')
+    p.add_argument('--tensor',type=int,default=0)
+    p.add_argument('--buckets',action='store_true')
+    p.add_argument('--energy',type=int,default=0)
+    p.add_argument('--harmonic',type=int,default=0)
+    p.add_argument('--maxek',type=int,default=10)
+    p.add_argument('--packed',action='store_true')
+    p.add_argument('--panel',type=int,default=768)
+    p.add_argument('--slim',type=int,default=0)
     p.add_argument('--gpu',action='store_true')
     return p
 

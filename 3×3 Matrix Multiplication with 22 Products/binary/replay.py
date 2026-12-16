@@ -14,6 +14,9 @@ ARCHIVE=ROOT/'proofs'
 # (quotient and prior improvements, number of buckets, tail, filters,
 #  block size, cutoff, length, expected canonical, exceptional, feasible)
 SEARCH={
+ 'c410':('410',6,10,90,128,500000,15,264,0,2),
+ 'c478':('478,210,240,241,363,400,409',107,15,180,128,50000,18,28951,36,32),
+ 'c481':('481,210,240,241,363,400,409',1863,15,160,1024,10000,19,1767796,9,12),
  'c467':('467',1,17,160,32,10000,19,4916675,3,0),
  'c477':('477,409',1,17,160,32,30000,19,94133,0,0),
  'c482':('482',6,17,192,16,4000,19,230270,0,1),
@@ -21,6 +24,7 @@ SEARCH={
 }
 # The input lifts and all hashes use trace-order triples.
 LIFTS={
+ 'c481':(1,20,1053,5832,2981,8943,8943,'40fc87f3e7dbbca4711ed2a2dc942be5c49c7ae17be64b8f5dd052bd4a3c7ded'),
  'c482':(1,84,162,480,404,1212,1212,'bcf82508287bebd3f0812b67a2397992827467c89bb53b8fad04c0722ae0e74b'),
  'c483':(1,160,316,2761,1295,3885,2058,'486b4e1409b9a44dcd470dbf9c3277de03a3fd39435882c78be913e686ea7414'),
 }
@@ -111,6 +115,39 @@ def getlogs(key,directory):
             uppers.check({int(key[1:]):s})
     else:assert not op and not sat
     data={'batches':report,'totals':dict(tot),'deferred':op,'positive':sat,'work_sha256':digest(rows)}
+    if key in ('c410','c478'):
+        projected=lines(directory/f'projected{key[1:]}.txt')
+        data['projected_sha256']=digest(projected)
+        if key=='c410':
+            from geo import span,basis
+            from upper import pair
+            assert len(projected)==2
+            for l in projected:
+                v=list(map(int,l.split()));assert len(v)==45
+                s=list(zip(v[::3],v[1::3],v[2::3]))
+                uppers.check({410:s})
+                assert all(a%8==0 and not c&73 for a,b,c in s)
+                ys=span([pair(a,b) for a,b,c in s])
+                assert len(set(ys))==32768
+                assert all(len(basis((y>>(9*j))&511 for j in range(3,9)))>=2 for i,y in enumerate(ys) if i.bit_count()>1)
+        else:
+            assert len(projected)==1793
+            rows=lines(directory/'status478.log')
+            assert [int(l.split()[0])for l in rows]==list(range(stop))
+            extra={int(l.split()[0]):int(l.split()[1])for l in rows}
+            assert all(extra[int(l.split()[0])]==3 for l in op)
+            data['positions_sha256']=digest(rows)
+            data['without_three']=sum(int(l.split()[5])for l in records('work') if extra[int(l.split()[0])]<3)
+            assert data['without_three']==21886
+            live=[]
+            for l in projected:
+                v=list(map(int,l.split()));assert len(v)==54
+                s=list(zip(v[::3],v[1::3],v[2::3]))
+                uppers.check({478:s})
+                if sum(4<=x<8 for x in v[::3])<=2:live.append(l)
+            assert len(live)==197
+            if directory!=ROOT:(directory/'viable478.txt').write_text(''.join(l+'\n' for l in live),encoding='ascii')
+            assert lines(directory/'viable478.txt')==live
     if key in LIFTS:
         projected=lines(directory/f'projected{key[1:]}.txt')
         assert len(projected)==LIFTS[key][2]
@@ -212,7 +249,21 @@ def run(key,d,t,compiled):
             go('allsol',[label,key+'.open',50000000,projected])
             assert not lines(d/projected)
             assert lines(d/'allsol.out')[-1]=='total 0'
+        elif key in ('c410','c478'):
+            go('allsol',[label,key+'.sat',50000000,projected])
+            if key=='c478':
+                import lift5
+                go('status478',[],'status478.log')
+                assert collect(key,d)==read(key)
+                go('lift5',[1,2,projected,'expanded478.bin'],'lift5.log')
+                assert lines(d/'lift5.log')[-1]=='totals [1793, 176910, 0, 0, 0] distinct 0 hist {}'
+                assert not (d/'expanded478.bin').read_bytes()
+                values,_=lift5.check5(d/'viable478.txt')
+                assert values==Counter(profiles=197,rank3=19577)
         elif key in LIFTS:
+            if key=='c481':
+                go('allsol',[label,key+'.open',50000000,'late481.txt'],'late481.log')
+                assert lines(d/'late481.log')[-1]=='total 0' and not lines(d/'late481.txt')
             a,b,n,first,second,vis,unique,h=LIFTS[key]
             go('allsol',[label,key+'.sat',2000000,projected])
             assert lines(d/'allsol.out')[-1]=='total '+str(n)

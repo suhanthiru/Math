@@ -1,14 +1,13 @@
 /- Standalone Lean replay of a decompressed JSON certificate.
    The verified kernel in Kernel.lean checks the arithmetic and RUP sequence.
-   Input construction and the mathematical justification of the contextual
-   facts and allocation clauses are separate from that soundness theorem. -/
-import Kernel
-open Lean Ten
+   Document.lean proves the checker sound for typed inequalities and assignments.
+   The contextual facts and the general case reduction are justified on paper. -/
+import Document
+open Lean Ten Ten.Semantics
 
 namespace Replay
 
 abbrev Read := Except String
-abbrev Mask := Nat
 structure State where
   x : Array Mask
   tags : Array Nat
@@ -23,16 +22,7 @@ def hexDigit (c : Char) : Nat :=
   if '1' ≤ c && c ≤ '9' then digit c
   else if 'a' ≤ c && c ≤ 'f' then 10 + (c.toNat - 'a'.toNat) else 16
 
-def N := [0,1,2,3]
-def goods := (List.range 10).map fun j => 2^j
-def items (b : Mask) := goods.filter fun j => (b &&& j) != 0
-def pop (b : Mask) : Nat := (items b).length
-def ords : Array (Array Nat) := Id.run do
-  let mut os := #[]
-  for a in N do for b in N do for c in N do for d in N do
-    if [a,b,c,d].eraseDups.length == 4 then os := os.push #[a,b,c,d]
-  return os
-def gates := (List.range 24).map fun i => Int.ofNat i + 2
+def gates := (List.range 24).map fun i => Relation.order i true
 
 /- Use base-four counters for both size and mark vectors. Rather than
    normalizing by a set of rotations, discard any nonminimal rotation
@@ -91,26 +81,18 @@ def state (code : String) (o r : Nat) : Read State := do
   ensure (offset == 9 && (tags.toList.filter (· != 0)).length ≥ 2) "old inventory"
   return ⟨xs,tags,o,r == 7⟩
 
-def norm (c : Clause) : Clause := (c.filter (· != -1)).eraseDups
-
-def cmp (i : Nat) (a b : Mask) : Int :=
-  let u := a - (a &&& b)
-  let v := b - (a &&& b)
-  let sign : Int := if u > v then 1 else -1
-  if u == v then -1
-  else if u == 0 || v == 0 then sign
-  else sign * Int.ofNat (((i+1)*1024 + max u v)*1024 + min u v)
-
-def context (s : State) : List Clause := Id.run do
+def context (s : State) : Assumptions := Id.run do
   let x := s.x
   let n := s.tags.size
+  let cmp := Relation.gt
   let env := fun i j : Nat => cmp i x[j]! x[i]!
-  let mut db : List Clause := []
+  let rev := fun i j : Nat => cmp i x[i]! x[j]!
+  let mut db : Assumptions := []
   if s.prior then
     db := gates :: db
     for k in [:24] do
       let i := ords[k]![0]!
-      for g in items (1023-x[i]!) do db := [-Int.ofNat (k+2),cmp i x[i]! g] :: db
+      for g in items (1023-x[i]!) do db := [.order k false,cmp i x[i]! g] :: db
   for j in N do
     let b := x[j]!
     let mut row := if s.order == 4 then j else s.order
@@ -140,21 +122,21 @@ def context (s : State) : List Clause := Id.run do
     let b := seq[1]!
     let c := seq[2]!
     let d := seq[3]!
-    db := [-env a b,-env b a] :: [-env a b,-env b c,-env c a] ::
-          [-env a b,-env b c,-env c d,-env d a] :: db
+    db := [rev a b,rev b a] :: [rev a b,rev b c,rev c a] ::
+          [rev a b,rev b c,rev c d,rev d a] :: db
     if a < b && b < c then
       for i in N do for j in N do for k in N do
         if i != a && j != b && k != c then
-          db := [-env i a,-env j b,-env k c] :: db
+          db := [rev i a,rev j b,rev k c] :: db
     for size in [1:5] do
       let hit := seq.toList.take size
       let root := x[a]!
       for p in [:(if size > 2 then 2 else 1)] do
         for q in [:(if size > 3 then 3 else 1)] do
-          let mut nonTree : Clause := []
-          if size ≥ 2 then nonTree := [-env a b]
-          if size ≥ 3 then nonTree := -env seq[p]! c :: nonTree
-          if size ≥ 4 then nonTree := -env seq[q]! d :: nonTree
+          let mut nonTree : List Relation := []
+          if size ≥ 2 then nonTree := [rev a b]
+          if size ≥ 3 then nonTree := rev seq[p]! c :: nonTree
+          if size ≥ 4 then nonTree := rev seq[q]! d :: nonTree
           let mut avoid := nonTree
           for i in N do
             if hit.contains i then
@@ -164,9 +146,9 @@ def context (s : State) : List Clause := Id.run do
             else
               for g in items (root+512) do avoid := cmp i (root+512-g) x[i]! :: avoid
           db := avoid :: db
-  return db.map norm
+  return db
 
-def menu (s : State) (word : String) (gate : Nat) : Read Clause := do
+def menu (s : State) (word : String) (gate : Nat) : Read Bid := do
   let cs := word.toList.toArray
   ensure (cs.size == 10 || cs.size == 11) "ownership string"
   let mut y := #[0,0,0,0]
@@ -178,70 +160,51 @@ def menu (s : State) (word : String) (gate : Nat) : Read Clause := do
     if i == 4 then complete := false
     else y := y.set! i (y[i]!+2^j)
   ensure (y.all (· != 0)) "empty competing bundle"
-  let x := s.x
-  let mut lits : Clause := []
-  if !complete then
-    ensure (x != y) "unchanged"
-    if s.prior then
-      ensure (gate ≥ 2 && gate < 26) "priority gate"
-      lits := [-Int.ofNat gate]
-      for i in ords[gate-2]! do
-        if x[i]! != y[i]! then
-          lits := cmp i x[i]! y[i]! :: lits
-          break
-    else
-      ensure (gate == 0) "unexpected priority"
-      for i in N do
-        if x[i]! != y[i]! then lits := cmp i x[i]! y[i]! :: lits
+  if !complete && s.prior then ensure (gate ≥ 2 && gate < 26) "priority gate"
   else ensure (gate == 0) "unexpected priority"
   let mask := if cs.size == 11 then hexDigit cs[10]! else 0
   ensure (mask < 16) "projection mask"
-  for i in N do
-    let useOld := mask.testBit i
-    if useOld then
-      ensure (x[i]! != y[i]!) "bad floor"
-      lits := cmp i x[i]! y[i]! :: lits
-    let u := if useOld then x[i]! else y[i]!
-    for j in N do
-      if j != i then
-        for g in items y[j]! do lits := cmp i (y[j]!-g) u :: lits
-  return norm lits
+  let b : Bid := ⟨fun i => y[i]!,mask,gate⟩
+  return b
 
 def eqClause (a b : Clause) : Bool := a.length == b.length && a.all (fun z => b.contains z)
 def literals (j : Json) : Read Clause := do
   let xs ← (← j.getArr?).toList.mapM Json.getInt?
   ensure (xs.all (fun l => l.natAbs > 1)) "invalid literal"
   return xs
-def readLine (s : State) (facts : List Clause) (j : Json) : Read Step := do
+def readLine (s : State) (facts : List Clause) (j : Json) : Read Line := do
   let ar ← j.getArr?
   ensure (ar.size ≥ 2 && ar.size ≤ 3) "proof record"
   match ← ar[0]!.getStr? with
   | "F" =>
     let c ← literals ar[1]!
-    ensure (ar.size == 2 && c.eraseDups.length == c.length && facts.any (eqClause c)) "bad fact"
-    return .given c
+    ensure (ar.size == 2 && c.eraseDups.length == c.length) "malformed fact"
+    match facts.find? (eqClause c) with
+    | none => throw "bad fact"
+    | some q => return .fact q
   | "M" =>
     ensure (ar.size == 3) "menu"
-    return .given (← menu s (← ar[1]!.getStr?) (← ar[2]!.getNat?))
+    return .bid (← menu s (← ar[1]!.getStr?) (← ar[2]!.getNat?))
   | "A" =>
     let xs ← literals ar[1]!
     let w ← if ar.size == 2 then pure (List.replicate xs.length (1:Int))
             else (← ar[2]!.getArr?).toList.mapM Json.getInt?
     ensure (w.length == xs.length) "weights"
-    return .dual (xs.zip w)
+    return .sum (xs.zip w)
   | "R" =>
     ensure (ar.size == 3) "proof step"
-    return .derived (← literals ar[1]!) (← (← ar[2]!.getArr?).toList.mapM Json.getNat?)
+    return .infer (← literals ar[1]!) (← (← ar[2]!.getArr?).toList.mapM Json.getNat?)
   | _ => throw "unknown proof record"
 
 def replay (j : Json) : Read (String × Nat) := do
   let code ← (← j.getObjVal? "case").getStr?
   let s ← state code (← (← j.getObjVal? "order").getNat?) (← (← j.getObjVal? "rule").getNat?)
-  let facts := context s
+  let assumptions := context s
+  let facts := assumptions.map encodeRow
   let ar ← (← j.getObjVal? "lines").getArr?
-  let mut steps : List Step := []
+  let mut steps : List Line := []
   for r in ar do steps := (← readLine s facts r) :: steps
-  ensure (Ten.accepts steps.reverse #[]) "rejected by kernel"
+  ensure (acceptsFile (fun i => s.x[i]!) assumptions steps.reverse) "rejected by kernel"
   return (code,ar.size)
 
 end Replay

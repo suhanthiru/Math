@@ -31,15 +31,14 @@
 {\noindent\LARGE\bfseries\color{navy} Edge inequalities in the four-point bound\\for five-dimensional kissing codes\par}
 \vspace{8pt}
 \noindent\textbf{Abstract.}
-We test the four-point kissing bound with additional nonnegative squares
-rooted at a distinguished pair. For the kernel degrees $(14,20)$ used in
-Tomar's bound, the original degree-nine inequality still permits a
-pointwise relaxation value of at least $43.36782649$. Allowing all
-nonnegative weights of the inner product in the same edge-square family,
-through total degree eleven, still gives a value above $43.0035$.
-We give finite witnesses and exact arithmetic checks. These are
-obstructions to a proof by this method. The known integer interval for
-the kissing number remains $40\le\tau_5\le43$ \cite{cr,tomar}.
+We test the level-two four-point bound with an extra degree-nine
+inequality rooted at a pair. We give exact finite witnesses showing that
+this method cannot certify an upper bound of 42 at kernel degrees
+$(14,20)$ or $(14,22)$. At $(14,22)$ the pointwise optimum is at least
+$43.06577$, even allowing the whole nonnegative univariate family of
+total degree nine. At $(14,20)$ the obstruction persists through total
+degree eleven. We also test a fixed-cardinality formulation. The known
+integer interval remains $40\le\tau_5\le43$ \cite{cr,tomar}.
 
 
 \section{The augmented four-point problem}
@@ -216,6 +215,190 @@ coefficient matrices. The theorem applies to these kernels as well. It
 allows the slack inequalities to be enforced exactly on the Gram
 domain. Thus increasing only the degree of a sum-of-squares proof of
 these inequalities cannot yield a certificate below 43.
+
+\section{A larger kernel}\label{sec:larger}
+\begin{theorem}\label{thm:larger}
+Allow every nonnegative univariate edge weight through degree seven.
+Then
+\[
+ \pw_{\deg h\le7}(14,22)\ \ge\
+ \frac{6060968400220743}{140737488355328}>43.06577 .
+\]
+\end{theorem}
+\begin{proof}
+The file \texttt{certificates/1422.json.gz} uses the same small Gram
+matrices as the first table in Theorem~\ref{thm:main}. Its weight
+denominator is $2^{68}$ and the Gram denominator is $2^{70}$.
+The uncompressed SHA-256 is
+\begin{center}\ttfamily
+0726dc1e15c76a4d9ba35e7627708ec7\\
+b92b2351ec2f4f38136ee0c884aa074c
+\end{center}
+At these degrees the checker evaluates 17,163 upper-triangular entries
+in 60 positive definite blocks. In particular the extra radial degrees
+are included for each partition. The signs for the two specific cuts are
+\[
+ 1.05704<L(h_0)<1.05705,\qquad
+ 0.03219<L(h_1)<0.03220 .
+\]
+The two $4\times4$ localizers in \eqref{odd} for $r=3$ are both
+positive definite with these weights alone. The checks use the methods
+in Theorem~\ref{thm:main} and Section~\ref{sec:kernel}.
+\end{proof}
+This also excludes all smaller kernels under the same assumptions.
+The bound applies at every degree of a sum-of-squares proof of
+the pointwise constraints. It settles the side of 43 for this pointwise
+kernel, which was left undecided in the numerical tests in \cite{nyam}.
+It supplies neither an upper bound of 42 nor a code with 43 points.
+\section{A separate test at fixed cardinality}\label{sec:fixed}
+The variable-size obstructions do not by themselves rule out a proof
+using the hypothesis that there are exactly 43 points. Here we describe
+a way to impose the counting identities for a prescribed integer $n\ge4$
+without introducing any equality multipliers in the numerical search.
+
+Let $\nu$ be a probability measure on admissible four-point Gram matrices.
+For every symmetric function $f$ on $k$-sets, define
+\begin{equation}\label{lift}
+ L_k(f)=\frac{\binom n4}{\binom{n-k}{4-k}}
+  \int\ \sum_{I\in\binom A k}f(I)\,d\nu(A),\qquad 0\le k\le4 .
+\end{equation}
+In particular $L_0(1)=1$ and $L_1(1)=n$. These functionals obey
+$L_{k+1}(\sum_{I\in\binom B k}f(I))=(n-k)L_k(f)$ for every $k<4$.
+The equality follows by counting the $4-k$ choices of the extra point
+within a fixed $A$ and taking the ratio of the prefactors.
+Consequently all marginal tests on the lower-dimensional Gram domains,
+including tests of arbitrarily high degree, follow from \eqref{lift}.
+
+\begin{lemma}
+For the kernels of Section~\ref{sec:kernel},
+the moment blocks induced by \eqref{lift} are PSD if and only if their
+principal submatrices indexed by pairs are PSD.
+\end{lemma}
+\begin{proof}
+Within a sum against an arbitrary second subset $J$ of size at most two, a
+singleton feature $\phi(x)$ can be replaced by
+$(\phi(x)+\phi(y))/(n-1)$ summed over unordered pairs $\{x,y\}$.
+Indeed for fixed $x,J$, put $S=\{x\}\cup J$. Of the choices $y\ne x$,
+the $|S|-1$ choices in $S$ contribute at the original size. The remaining
+choices contribute a factor $n-|S|$ by the marginal identity. The
+same counting applies when first averaging over labelled placements of
+$x,J$ within $S$. Thus the sum of the two factors is $n-1$. The empty
+feature can be replaced by the constant pair feature divided by
+$\binom n2$. This follows by applying the same counting twice.
+These substitutions work in either argument of the moment pairing.
+
+Only $\lambda=(a,0)$ contains a singleton row. In the half-length
+normalization, with $F_{i,0}$ denoting pair features of radial degree
+zero, the identity needed for its replacement is
+\[
+ \phi(x)+\phi(y)=2\sum_{i\ {\rm even}}\binom ai F_{i,0}(\{x,y\}) .
+\]
+It suffices to verify this identity in the inner product with every
+retained feature. In each $P_{0j}$ take a monomial with exponent vector
+$(b,0,c,0)$ and coefficient $\alpha$. Write $x=U+V,\ y=U-V$ where
+$U,V$ are the half sum and half difference. Expand the two coordinates
+of each cross inner product and replace the missing length factor by
+$(\|U\|^2+\|V\|^2)^m$ with $m=(a-b-c)/2$. The coefficient of
+$(b-p,p,c-q,q)$ in $P_{ij}$ must then be
+\[
+ \alpha\binom bp\binom cq\binom ms/\binom ai,\qquad i=p+q+2s
+\]
+for $p+q$ even. Odd terms cancel. The script \texttt{singletons.py}
+checks these equalities coefficient by coefficient through $a=18$.
+Hence the full moment matrix is a congruence of the pair-only submatrix.
+The other implication follows by taking a principal submatrix.
+\end{proof}
+
+For implementation, write $D_k(A)$ for the sum over ordered pairs of
+two-element subsets of a four-set $A$ whose union has size $k$.
+By \eqref{lift}, after a common positive scaling the induced block is
+the $\nu$-average of
+\begin{equation}\label{fixed-k}
+ 2 D_2(A)+(n-2)D_3(A)+(n-2)(n-3)D_4(A).
+\end{equation}
+An edge weight has corresponding test
+\[
+ \int\sum_{e\in\binom A2} h(t_e)
+ \big(d_{e,z}^2+d_{e,w}^2+2(n-3)d_{e,z}d_{e,w}\big)\,d\nu(A)\ge0,
+ \qquad A\setminus e=\{z,w\}.
+\]
+There is no independent choice of pair or triple weights in this test.
+The exact checker \texttt{exact\_fixed.py} evaluates \eqref{fixed-k}
+with integer multipliers on the accumulated union sectors. It uses
+$6,12,3$ unordered subset pairs, respectively, and the corresponding
+weighted error bound.
+
+\subsection{A larger family of rooted tests}
+We record more four-point inequalities that include the degree-nine
+family. For a distinguished pair $x,y$ write $t=x\cdot y$,
+$u_z=x\cdot z$, $v_z=y\cdot z$. Define
+\[
+ P_{zw}=(1-t^2)(z\cdot w)-u_z u_w-v_z v_w
+             +t(u_z v_w+v_z u_w).
+\]
+For $t\ne-1$ this is a Gram matrix, obtained by projecting orthogonally
+off the plane of $x,y$ and scaling by $\sqrt{1-t^2}$. For $t=-1$ the
+same polynomial vanishes, since $u_z=-v_z$ for every $z$. Define
+$C_0(z,w)=1$, $C_1(z,w)=P_{zw}$ and
+\[
+ j C_j=(2j-1)P_{zw} C_{j-1}-(j-1)P_{zz}P_{ww} C_{j-2}\quad(j\ge2).
+\]
+Each $C_j$ is a positive semidefinite kernel. For nonzero projections
+this follows from the addition formula for degree-$j$ spherical
+harmonics in dimension three and multiplication by the $j$th power of
+each length. Equivalently they are the Gram kernels of harmonic tensors
+with a positive normalization. Zero projections follow by continuity.
+The constant kernel at $j=0$ also handles antipodal roots.
+
+Use the following matrices, for one test function $g$ at a time,
+and all polynomials $f$ in the indicated space:
+\begin{equation}\label{tworoot}
+ \sum_{\{x,y\}} g(t)\!
+ \sum_{z,w\notin\{x,y\}} C_j(z,w)
+ f(t,u_z,v_z) f(t,u_w,v_w)\ \ge 0.
+\end{equation}
+Include $z=w$ in the inner sum. For each $j=0,1,2,3$ set
+$d=9-3j$. For odd $d$ use $g=1+t,1-2t$. For even $d$ use
+$g=1,(1+t)(1-2t)$. The degree of $f$ is at most
+$\lfloor(d-\deg g)/2\rfloor$, omitting negative bounds. Take the
+symmetric and antisymmetric subspaces in $u,v$ separately.
+Each test is independent of the orientation of the chosen pair.
+There are 13 nonempty blocks. For $j=0$ the choice
+$f=(u-v)p(t)$, $\deg p\le3$, includes both edge localizers through
+total degree nine. An arbitrary term depending only on the root
+can be included in the inner sum at $j=0$ by using a constant in $u,v$
+divided by $n-2$, at fixed size.
+
+For an unordered four-set with remaining points $z,w$, the contribution
+of one marked pair in \eqref{tworoot}, after multiplying by $n-3$,
+is the weight $g(t)$ times
+\[
+ C_j(z,z)f_z^2+C_j(w,w)f_w^2+2(n-3)C_j(z,w)f_zf_w .
+\]
+Here $f_z=f(t,u_z,v_z)$. The program \texttt{rootexact.py} uses integer
+monomials and computes $j!\,C_j$ by the corresponding recurrence.
+It checks the resulting positive leading minors by exact elimination.
+
+\subsection{Integer counts conditional on an edge}
+Choose an ordered pair $x,y$ uniformly. Fix a root interval $I$, another
+interval $J$, and let $r_z$ be one of $u_z,\min(u_z,v_z),\max(u_z,v_z)$.
+With $D=\#\{z\notin\{x,y\}:r_z\in J\}$ we have
+\[
+ {\bf 1}_{t\in I}(D-k)(D-k-1)\ge0\quad(k\in\mathbb Z).
+\]
+This test is linear in four-point data after taking expectations. Indeed
+let $m=n-2$ and $s$ count the successes among the two uniformly chosen
+other sites. Then the conditional means of $s$ and $s(s-1)$ are $2D/m$
+and $2D(D-1)/(m(m-1))$. Thus it suffices to use the mean of
+\[
+ {\bf 1}_{t\in I}
+ \left(\binom m2 s(s-1)-kms+k(k+1)\right)
+\]
+over the 12 marked ordered pairs in each four-set, then integrate against
+$\nu$. For copies of the data in the project, a row $(r,k,L,H,l,h)$
+means $I=[L,H)/256$, $J=[l,h)/256$. The names
+\texttt{star}, \texttt{both}, \texttt{either} denote the three choices
+of $r$, in that order.
 \section{Exact separation and repairs at smaller degrees}\label{sec:other}
 Nyam-Osor's November tables and December update \cite{nyam} supply
 useful controls for \eqref{witness}. Each stored binary64 number in the

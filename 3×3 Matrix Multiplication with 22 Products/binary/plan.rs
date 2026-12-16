@@ -24,7 +24,9 @@ pub fn combinations(n:usize,t:usize)->f64{
     if t>n{return 0.0}
     (1..=t).fold(1.,|s,j|s*(n+1-j) as f64/j as f64)
 }
+include!("line478.rs");
 pub fn cases(q:&Quotient)->Vec<Case>{
+    if q.id==478{return line478(q)}
     let r=q.lb;let min=q.low();
     assert!(q.flats.iter().all(|f|f.lb<=r));
     let low:Vec<usize>=(0..min.len()).filter(|&i|min[i]==1&&q.plb[i]<r).collect();
@@ -163,4 +165,3 @@ pub fn report(q:&Quotient){
     }
     println!("raw {:.3e}",raw)
 }
-

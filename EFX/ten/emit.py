@@ -47,7 +47,7 @@ def drup(cnf,n,backend,limit):
     raw=[f'{n} {len(cnf)}']
     raw.extend(' '.join(map(str,c))+' 0' for c in cnf)
     raw.extend(cert)
-    cmd=Path('trace.exe' if os.name=='nt' else 'trace').resolve()
+    cmd=Path(os.environ.get('EFX_TRACE','trace.exe' if os.name=='nt' else 'trace')).resolve()
     proc=subprocess.run([str(cmd)],input=('\n'.join(raw)+'\n').encode('ascii'),capture_output=True)
     if proc.returncode:raise ValueError(proc.stderr.decode(errors='replace')[:500])
     return [list(map(int,line.split())) for line in proc.stdout.splitlines()]

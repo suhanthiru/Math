@@ -72,12 +72,20 @@ def make_sdp(K,xs,w,L,dtype,extra,threads=4,storage=None):
     m=sum(map(len,xs))
     n=K.n+extra.shape[1]
     A=np.empty((m,n),dtype=dtype) if storage is None else storage
-    T=[transform_matrix(b,l).T.copy() for b,l in zip(K.blocks,L)]
+    speed=getattr(storage,'fast_basis',False)
+    if speed:
+        from premult import Congruence
+        C=Congruence(K,L,storage)
+    else:T=[transform_matrix(b,l).T.copy() for b,l in zip(K.blocks,L)]
     for k,sl,Z in K.panels(xs,threads):
         target=A[sl] if storage is None else np.empty((len(Z),n),dtype=dtype)
-        for b,t in zip(K.blocks,T):target[:,b.sl]=Z[:,b.sl]@t
+        if speed:C(Z,target)
+        else:
+            for b,t in zip(K.blocks,T):target[:,b.sl]=Z[:,b.sl]@t
         target[:,K.n:]=extra[sl]
         if storage is not None:storage.put(sl,target)
+        if storage is not None and (sl.stop//5000>sl.start//5000 or sl.stop==m):
+            print('assembled',sl.stop,'of',m,flush=True)
     e=np.zeros(n)
     e[0]=1
     e=scaled_u(K,L,e)

@@ -88,6 +88,27 @@ def localizer_test(J):
                 for j in range(k+1,size):A[i][j]-=r*A[k][j]
     return signs
 
+def centroid(pack):
+    """Mobius inversion of the squared total vector norm, times the edge sum."""
+    D=1<<pack['Q']
+    vals=defaultdict(int)
+    for k,x,z in pack['atoms']:
+        ed=list(itertools.combinations(range(k),2))
+        for r in range(2,k+1):
+            for I in itertools.combinations(range(k),r):
+                E=[x[j] for j,(u,v) in enumerate(ed) if u in I and v in I]
+                V=(-1)**(k-r)*z*(r*D+2*sum(E))
+                for u in E:vals[u]+=V
+    return vals,D,D*(1<<pack['ZQ'])
+
+def energy_test(name,pack):
+    source=centroid(pack)
+    u=hscore(source,1)
+    if name=='1420':require(F('-4.53014')<u<F('-4.53013'),'centroid energy')
+    if name=='1422':require(F('-4.57343')<u<F('-4.57342'),'centroid energy')
+    low=localizer_test(bernstein(source,6))
+    print('PASS centroid test h1',float(u),'lowest degree-six pivot',float(min(low)))
+
 def code(label,removed):
     c=json.loads((ROOT/'controls'/(label+'.json')).read_text())
     norm=c['norm2']
@@ -142,6 +163,7 @@ def check(name,check_matrices):
     pack=tally(W)
     a,b=hscore(pack,0),hscore(pack,1)
     print('h0',float(a),'h1',float(b))
+    if name in ('1420','1422'):energy_test(name,W)
     if name=='1420':
         require(N>F('43.36782649'),'N')
         require(F('.38413')<a<F('.38414') and F('-.48495')<b<F('-.48494'),'score')
@@ -150,7 +172,7 @@ def check(name,check_matrices):
         mixture(pack,N,9,[(F(6358553,10**9),'Q5',(0,3,6,9,12)),(F(33207691,10**9),'Q5',(0,3,6,9,12,15))],'43.0035')
     if name=='1422':
         require(N==F(6060968400220743,140737488355328) and N>F('43.06577'),'N')
-        require(F('1.05704')<a<F('1.05705') and b>0,'score')
+        require(F('1.05704')<a<F('1.05705') and F('.03219')<b<F('.03220'),'score')
         signs=localizer_test(bernstein(pack,7))
         print('PASS all degree-nine weights, smallest homogeneous-basis pivot',float(min(signs)))
     if check_matrices:matrices(name,raw)

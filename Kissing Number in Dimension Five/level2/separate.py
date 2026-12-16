@@ -22,6 +22,8 @@ def recover(opt):
     if opt.cut:p+=simple(Y[-1]/opt.cut)
     if opt.edge>=0:
         A,bks,meta=append_blocks(K,xs,w,opt.edge,False)
+        if K.n+A.shape[1]+int(bool(opt.cut))!=len(Y):
+            raise ValueError('additional columns not included in the separator')
         t=Polynomial([0,1])
         for kind,M in extract(Y,bks,meta):
             C=Polynomial([0.])
@@ -32,6 +34,8 @@ def recover(opt):
             if kind&1:C*=1+t
             if kind&2:C*=1-2*t
             p+=C
+    if opt.edge<0 and K.n+int(bool(opt.cut))!=len(Y):
+        raise ValueError('additional columns not included in the separator')
     return Dual(K,f[:K.n],h=p),xs,w,x,s
 def proj(k,A,sweeps=12):
     iu=np.triu_indices(k,1)

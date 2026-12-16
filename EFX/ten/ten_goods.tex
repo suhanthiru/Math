@@ -1,0 +1,629 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt,headsep=17pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{25,54,76}
+\definecolor{teal}{RGB}{0,101,97}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Complete EFX for four additive agents and at most ten goods}}
+\setlength\parindent{0pt}
+\setlength\parskip{4.5pt}
+\setlength\abovedisplayskip{6pt}
+\setlength\belowdisplayskip{6pt}
+\setlength\emergencystretch{1em}
+\newcommand{\head}[1]{\par\smallskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\parthead}[2]{\par{\small\bfseries\color{teal}#1}\par{\LARGE\bfseries\color{ink}#2\par}\medskip}
+\newcommand{\topic}[1]{\textbf{\color{ink}#1}}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\ef}{\ensuremath{\mathrm{EFX}_0}}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\free}[1]{\xrightarrow{\ #1\ }}
+\newcommand{\lessg}{\setminus}
+\newcommand{\sgap}{\hspace{3pt}}
+\newcommand{\more}{\thinspace\dot{\cup}\thinspace}
+\newcommand{\visit}[1]{\textsf{\color{teal}#1}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{ink}FAIR DIVISION\hfil FOUR AGENTS\enspace / \enspace TEN GOODS}
+\def\@oddfoot{\small\color{ink}Research draft\enspace $\cdot$\enspace December 2026\hfil\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\raggedbottom
+\newif\ifchecked
+\IfFileExists{evidence.tex}{\input{evidence.tex}\checkedtrue}{\checkedfalse}
+\begin{document}
+\parthead{01 \quad STATEMENT}{Complete EFX for four additive agents\\[2pt]and at most ten goods}
+
+\ifchecked\else
+\textbf{Working copy. The finite verification is still in progress.}\par
+\fi
+\topic{Theorem 1 (computer-assisted).}
+Let $G$ consist of at most ten indivisible goods. For each of four agents $i$,
+let $v_i$ be the additive extension of arbitrary nonnegative real values for
+the goods. There is an ordered partition $Y=(Y_0,Y_1,Y_2,Y_3)$ of $G$ such that
+\[
+ v_i(Y_i)\ \ge\ v_i(Y_j\lessg\{g\})
+ \qquad\text{for all } i,j\text{ and all }g\in Y_j.                 \tag{1}
+\]
+In particular (1) applies when $v_i(g)=0$. Empty bundles are allowed.
+
+\head{Why the number of cases stays small}
+A counterexample has a lexicographically maximal partial \ef{} allocation.
+We show by exchanges that it leaves just one good free. Its envy graph,
+augmented by claims on bundles with that free good added, contains a
+cycle. We classify the cycle by how many goods each participant holds
+and how many of them the preceding agent needs. No rankings of the ten
+goods enter this classification.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Sizes of the four bundles & Cycles & Direct exchanges & Cases to check\\
+\midrule
+$1,2,2,4$ & 51&19&32\\
+$1,2,3,3$ & 61&17&44\\
+$2,2,2,3$ & 30&19&11\\
+\midrule
+Total &142&55&87\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each residual case has a finite refutation by explicit competing
+allocations, weighted sums of comparisons and Boolean unit propagation.
+The proof files can be checked without an optimization or satisfiability
+solver. The last two pages describe a further hand exchange and the
+scope of the verification.
+
+\head{Relation to earlier work}
+Alkassar, Fouz and Mehlhorn~\cite{AFM} treat up to nine arbitrary goods
+for four agents. Atashbar~\cite{TA} treats up to fifteen goods for four
+agents with at most three common types. Our argument uses neither
+existence theorem. Its starting point is the partial-allocation method
+of the excess-four manuscript~\cite{four}. We give all exchange arguments
+needed here, including the escape for two nonsingletons from that work.
+The theorem leaves the question for an arbitrary number of goods open.
+
+\newpage
+\parthead{02 \quad REDUCTION}{A maximal partial allocation}
+
+\topic{Genericity.}
+It suffices to work with exactly ten goods. Add universally worthless
+goods and delete them from the final bundles. For each deletion of a
+real good, both sides of (1) keep their values.
+Suppose no complete allocation satisfies (1). Fix one strict failure for
+each of the finitely many complete allocations. All these strict linear
+inequalities persist in a common open neighborhood. Its intersection with
+the positive orthant is nonempty. Avoid the finitely many proper hyperplanes
+$v_i(S)=v_i(T)$ for $S\ne T$. The remaining open set contains a rational
+point, and positive row scalings give integers. We may therefore assume
+positive integer values and distinct values for distinct subsets in each
+row. The original failures include deletions of any zero-valued goods.
+
+\topic{Maximality.}
+Fix any priority order. Among all partial allocations satisfying (1)
+choose $X$ with lexicographically largest vector of own values in this
+order. The all-empty allocation is available. Write
+\[
+ F=G\lessg\bigcup_i X_i,\qquad k=|F|\ge 1,\qquad u_i=v_i(X_i).
+\]
+A partial competitor can release previously assigned goods. It suffices
+that the earliest agent whose bundle changes strictly improves, provided
+the competitor satisfies (1). A complete \ef{} competitor is already a
+contradiction, whatever its utilities.
+
+\topic{Safety.}
+Call a set $B$ \emph{safe} if $v_i(B\lessg\{g\})\le u_i$ for all $i$
+and $g\in B$. An old bundle is safe. Disjoint safe bundles given to
+agents who all attain at least $u_i$ satisfy (1). A set is \emph{preferred}
+if some agent values it above its floor $u_i$. Any minimum-cardinality
+preferred subset of a given set is safe. The minimum is taken over
+\emph{all} agents.
+
+No agent prefers $F$. Otherwise give a minimum preferred subset of $F$
+to a preferring agent and release that agent's old bundle. This is a
+strict improvement with everyone else unchanged. Thus every $X_i$ is
+nonempty. Each good in $F$ or in a nonsingleton $X_j$ is worth at most
+$u_i$ to every $i$, the latter by an old deletion test. Consequently
+any two such goods make a safe pair. Goods held as singletons need
+separate treatment.
+
+\topic{The old graph.}
+Write $i\to j$ for $v_i(X_j)>u_i$. A directed cycle is impossible since
+each participant could take the next bundle. A source has no incoming
+edge. If $j$ reaches $i$ along an old path, including the length-zero
+path, no safe subset of $X_j\cup F$ can improve $i$. Otherwise each
+vertex before $i$ takes the next old bundle and $i$ takes that subset.
+These bundles are disjoint since the first bundle was released. We
+will use this path exchange repeatedly.
+
+\newpage
+\parthead{03 \quad CLAIMS}{Counting free goods}
+
+\topic{Lemma 2 (source claims).}
+For each source $j$ and $f\in F$ there is a safe set
+$P_j=R_j\cup\{f\}$ preferred by a claimant $p\ne j$, where
+$\varnothing\ne R_j\subsetneq X_j$. We can use the $|R_j|$ favorite
+goods of $X_j$ in $p$'s row. Writing $Q_j=X_j\lessg R_j$, we have
+\[
+                     v_j(Q_j)>v_j(f).                            \tag{2}
+\]
+Here and below $v_i(f)$ abbreviates $v_i(\{f\})$. The sets $P_j,R_j,Q_j$
+refer to the particular choice of label and claimant.
+
+\emph{Proof.}
+Choose a minimum-cardinality preferred subset of $X_j\cup\{f\}$. The
+whole set improves $j$ by positivity. No preferred subset can omit $f$
+since $j$ is a source, and $\{f\}$ is insufficient. The chosen subset
+is safe, so it cannot improve $j$ by the path exchange. Thus it is
+proper. Replacing its old goods by the same number of the claimant's
+favorites preserves preference and minimality. Genericity gives
+$v_j(X_j)>v_j(P_j)$ and cancellation gives (2).
+\hfill$\square$
+
+Draw the edge $p\free{f}j$ for such a claim. In a directed simple cycle,
+each tail could take the indicated parcel at its head, using $X_j$ on
+an ordinary edge. If the free labels on the cycle were distinct these
+parcels would be disjoint, safe and strictly improving. Thus no such
+cycle exists. This also excludes a claim whose tail is reachable by old
+edges from its head.
+
+\topic{Lemma 3 (source count).}
+There are at least $k+1$ sources and every source owns at least two goods.
+Indeed if there were at most $k$ sources, use distinct free labels for
+them, choosing one claim at each. Choose one incoming old edge at each
+nonsource. Following predecessors in this finite graph yields a forbidden
+cycle. Lemma 2 excludes singleton sources. Thus
+\[
+                         10\ \ge\ 4+(k+1)+k,\qquad k\le2.         \tag{3}
+\]
+
+\topic{The substitution used throughout.}
+Suppose consecutive vertices $i,j$ on a cycle have incoming claims,
+and both $Q_i$ and $R_j$ consist of one good. In place of $P_j$,
+give $i$ the pair $Q_i\cup R_j$. This is safe and improves $i$ if
+$Q_i$ beats the outgoing label in $i$'s row. Equation (2) gives this
+when the labels agree. If $X_i$ is a pair it holds for \emph{either}
+label. For every $h\in X_i$ and any free $g$, replacing the pair by
+$\{h,g\}$ would be safe and hence cannot improve $i$. Each substitution
+uses a different leftover, disjoint from all claimed portions.
+
+\newpage
+\parthead{04 \quad EXCHANGE}{Why two free goods are impossible}
+
+\topic{Lemma 4.} We have $k=1$. The exclusion of $k=2$ uses only
+Pareto maximality among partial \ef{} allocations.
+
+\emph{Proof.}
+Suppose $F=\{f,g\}$. There are at least three sources and eight assigned
+goods. If all four are sources they hold four pairs. Choose one claim
+with label $f$ into each source and find a cycle. Substitute at every
+tail. This strictly improves every participant, a contradiction.
+
+Now there are three sources and a fourth vertex $w$. The sources hold
+three pairs or two pairs and a triple. For each label draw arrows on
+the sources as follows. Draw $s\free{f}t$ whenever an old path from $s$
+ends at an $f$-claimant of $t$, allowing the empty path. Use all such
+arrows, and do the same for $g$. Each target has positive indegree in
+each color since every vertex is reachable from a source.
+
+There are no loops. An arrow of one color cannot have a reverse
+arrow of the other color. Indeed if the two old witness paths met,
+following one to the intersection and then the other would make a
+claimant reachable from its target. Thus the paths are disjoint and,
+together with the two claims, would form a forbidden cycle.
+
+The two colors therefore give the same directed triangle. To see this,
+a two-cycle of one color would force the third source to supply both
+incoming arrows of the other color at those two vertices. This would
+leave the third vertex without any incoming arrow of the first color.
+A loopless graph on three vertices without a two-cycle and with all
+indegrees positive must be a triangle. The orientations agree by the
+reverse-arrow exclusion.
+
+A witness path is empty or goes from its source to $w$. If $w$ makes
+a claim, only one source can reach it, by uniqueness of the incoming
+origin at the target. So at most one triangle arrow can use $w$, even
+across the two colors. On this arrow the source takes $X_w$ and $w$
+takes the claimed parcel. Otherwise the claimant is the source itself.
+
+Name the triangle $A\to B\to C\to A$ with $A,B$ holding pairs.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}\setlength{\topsep}{1pt}
+\item If $A$ directly claims at $B$ for either label, substitute $Q_A$
+there, spending different labels on the other two arrows.
+\item Otherwise $A\to B$ uses $w$ in both colors. Fix $B\to C$ with
+label $f$. If $|R_C|=1$, substitute $Q_B$ and spend different labels
+on the other two arrows.
+\item In the remaining case $C$ holds a triple and $|R_C|=2$.
+Use $C\to A$ with label $f$, substituting the singleton $Q_C$ there.
+This leaves $f$ for $B\to C$ and $g$ for the claim by $w$ at $B$.
+\end{enumerate}
+Every case gives a disjoint strict improvement on the expanded cycle.
+Any vertex outside it keeps its old bundle.
+\hfill$\square$
+
+\newpage
+\parthead{05 \quad PRIORITY}{At least three nonsingletons}
+
+\topic{Lemma 5 (two-nonsingleton exchange).}
+At least three of the four old bundles contain more than one good.
+
+\emph{Proof.}
+We include the argument from \cite[Sections 4--5 and Appendix A]{four},
+which credits Mahara for the underlying exchange. Suppose only two
+bundles are nonsingletons. By Lemma 3 their owners $a,b$ are the two
+sources. Choose one ordinary incoming edge at every other vertex and
+one incoming claim at each source. A cycle must use both claims, since
+one label on its own is affordable. It has the form
+\[
+  a\ \longrightarrow\ \cdots\ \longrightarrow\ p_b
+  \ \free{f}\ b\ \longrightarrow\ \cdots\ \longrightarrow\ p_a
+  \ \free{f}\ a ,
+\]
+where $p_t$ claims $P_t$ at $t$. The ordinary paths may have length
+zero. Choose $i$ last in priority among the distinct vertices in
+$\{a,b,p_a,p_b\}$. We exhibit a partial \ef{} allocation in which
+only $i$ can lose and someone earlier strictly gains.
+
+\topic{A singleton holder is last.}
+Say $i=p_a$. If $i$ prefers $P_b$ to $X_a$, shift the path from $b$
+to $i$, giving each vertex before $i$ the next old bundle and giving
+$i$ the parcel $P_b$. Keep $X_a$ intact at $a$. In the opposite case
+rotate the whole cycle using the intact $X_a$ on $i\to a$ and $P_b$
+on $p_b\to b$. In both cases $b$ improves. The only nonsingletons
+are $X_a,P_b$, and $i$ gets its favorite of these. Thus its deletion
+tests hold, while everyone else has their old floor and sees only safe
+bundles.
+
+\topic{A source is last.}
+Write $j$ for the other source. If $i$ prefers $X_j$ to $P_i$, shift
+the path from $j$ to $p_i$, give $P_i$ to $p_i$ and give $X_j$ to
+$i$. This works also for $p_i=j$. The same safety argument applies.
+
+Suppose instead that $i$ prefers $P_i$ to $X_j$. Replace $X_i$ by
+$P_i$ alone. The new allocation is \ef{} since $i$ covers $X_j$
+and every other observer sees safe bundles. The value of $i$'s own
+bundle decreases. All old envy edges persist since $i$ had no incoming
+edge. Also $p_i$ now envies $i$, so $j$ reaches $i$ and hence every
+vertex, using the old reachability from the two sources.
+
+Choose any released $h\in Q_i$. Relative to these \emph{new} utility
+floors, choose a minimum preferred subset of $X_j\cup\{h\}$.
+Such a subset exists because the full set improves $j$. Shift a
+simple path from $j$ to a preferring agent and give that agent the
+subset. The result is \ef{} and everyone on the path strictly improves
+from the intermediate allocation, including $j$. Only $i$ can have
+lost from $X$, a contradiction in all cases.
+\hfill$\square$
+
+\newpage
+\parthead{06 \quad FINITE REDUCTION}{From an arbitrary profile to one cycle}
+
+\topic{Lemma 6.}
+Every counterexample realizes one of the 87 residual patterns in the
+table on page 1 after renaming agents and goods.
+
+\emph{Proof.}
+Nine goods are assigned to four agents with at most one singleton.
+The possible sizes are precisely those in the table. At each source
+choose a claim as in Lemma 2. At each nonsource choose an incoming
+old edge. Take any simple directed cycle among the chosen edges.
+It has length $n\in\{2,3,4\}$ and at least two labelled edges.
+
+List the cycle vertices in directed order, followed by the others in
+nondecreasing size order. Put $s_j=|X_j|$ and for $0\le j<n$ set
+$r_j=0$ for an ordinary incoming edge and $r_j=|R_j|$ for a claim.
+The predecessor of $j$ on the cycle is $i=(j-1)\bmod n$. A claim
+at $j$ can be served without $f$ whenever
+\[
+                  r_i>0,\qquad s_i-r_i=1,\qquad r_j=1.             \tag{4}
+\]
+The substitution on page 3 works simultaneously at all such arrows.
+If at most one remaining claim needs $f$, give it $f$. This would
+strictly improve every participant. Thus at least two claims must
+fail (4).
+
+The enumeration below uses a set to discard repeats. Only cyclic
+rotation is identified, and the priority order remains unrestricted.
+\begin{center}
+\begin{minipage}{.94\linewidth}
+\small
+\begin{verbatim}
+for s in {1,2,3,4}^4 with sum 9 and at most one 1:
+  for n in {2,3,4}:
+    for r in product of {0,...,s[j]-1} over 0 <= j < n:
+      skip if fewer than two entries are positive
+      C = least rotation of ((s[j],r[j]) for 0 <= j < n)
+      K = (C, sort(s[n:]))
+      insert K in the full set
+      if at least two positive tags fail (4):
+        insert K in the residual set
+\end{verbatim}
+\end{minipage}
+\end{center}
+For lengths $2,3,4$ the full counts are $12,46,84$ and the residual
+counts are $3,24,60$. Both replays compute the inventory from scratch.
+\hfill$\square$
+
+\topic{Example.}
+The name \code{T1422s011x} represents a singleton $0$, a four-good
+source $1$ and a two-good source $2$ in this cycle, with a pair off it.
+\[
+ \underbrace{0}_{1\ {\rm good}}\free{f}
+ \underbrace{1}_{4\ {\rm goods}}\free{f}
+ \underbrace{2}_{2\ {\rm goods}}\longrightarrow 0 .
+\]
+The incoming $0$ tag at vertex $0$ is an old edge. The two $1$ tags
+stand for one old good per claim. Neither claim satisfies (4).
+
+\newpage
+\parthead{07 \quad PROOF FILES}{Which assumptions enter a case?}
+
+\topic{Encoding.}
+Use agents $0,1,2,3$ and goods $0,\ldots,9$. The four $X_j$ are
+consecutive blocks of the indicated sizes and $f=9$. Within a claimed
+block sort by decreasing value to the cycle predecessor, so the first
+$r_j$ goods form $R_j$. Sort every other block by a single designated
+observer $d$ if $0\le d<4$, or by the respective owner if $d=4$.
+These order choices can be made independently on the disjoint blocks.
+No comparison between different blocks follows from this numbering.
+
+\topic{Comparison literals.}
+Identify a subset with the sum of $2^g$ over its goods. For
+$v_i(A)>v_i(B)$ cancel common goods, then let $a>b$ be the remaining
+masks in numerical order. When both are nonempty, the number
+\[
+                   ((i+1)2^{10}+a)2^{10}+b                         \tag{5}
+\]
+names $v_i(a)>v_i(b)$, and its negative names the reverse. For an
+empty side positivity decides the comparison. A comparison of identical
+sets is false. Genericity makes sign reversal exact for (5). A clause
+is a disjunction. Repeated literals and false constants may be erased.
+
+\topic{Context records \code{F}.}
+A record must belong to the following collection regenerated for its
+pattern. A unit comparison is a one-literal clause. In this list all
+weak comparisons between distinct sets can be made strict.
+\begin{enumerate}
+\setlength{\itemsep}{3pt}\setlength{\topsep}{0pt}
+\item The designated sorting, old \ef{} tests and $u_i>v_i(f)$ hold.
+For every cycle edge record the specified old envy or preference for
+$P_j$. For each claim, $X_j$ is unenvied, $u_j>v_j(P_j)$, and nobody
+prefers $\{f\}\cup T$ for $T\subseteq X_j$ with $|T|<r_j$.
+\item Every singleton has an incoming edge. Forbid every simple old
+cycle and every triple of old edges with distinct heads. These follow
+from acyclicity and the two-source lower bound.
+\item For a directed tree of old edges oriented out from $j$ with
+vertex set $H$, condition the following two assertions on the presence
+of all its edges. Include the one-vertex tree.
+\end{enumerate}
+First, if $|X_j|\ge2$, no $i\in H$ prefers $\{f,h\}$ with $h\in X_j$.
+This is the safe-pair path exchange. Second, some $i\notin H$ prefers
+a one-good deletion of $X_j\cup\{f\}$. Indeed take a minimum preferred
+subset of this union, which exists by positivity. The path exchange
+excludes every claimant in $H$, including $j$. So the subset is proper
+(the full union improves $j$), and is contained in a one-good deletion.
+Monotonicity proves the assertion. Each conditional clause includes
+the negations of its tree edges.
+
+\newpage
+\parthead{08 \quad PROOF FILES}{Testing competing allocations}
+
+\topic{Recovering priority.}
+Renaming agents to encode a cycle can permute the priority used to
+choose $X$. There are two rules. Rule 2 works for every priority using
+only Pareto improvements and complete allocations. Rule 7 uses the
+24 permutations in lexicographic order. For $0\le k<24$, literal
+$2+k$ means that permutation $k$ is the actual priority. An additional
+\code{F} clause says that at least one is true. For each permutation
+another family of clauses, conditional on its literal, says its first
+agent $i$ values $X_i$ above every singleton outside $X_i$. Otherwise
+give $i$ that singleton and leave all other agents empty, a partial
+\ef{} improvement. No particular priority is presumed.
+
+\topic{Competitor records \code{M}.}
+A word $w_0\cdots w_9$ encodes the assignment of good $g$ to agent
+$w_g$, with digit 4 meaning unassigned. The displayed competitors
+$Y$ have four nonempty bundles. Let $D=\{i:Y_i\ne X_i\}$.
+An optional eleventh hexadecimal digit gives a projection mask
+$L\subseteq D$. Define
+\[
+       B_i=\begin{cases}X_i&i\in L,\\Y_i&i\notin L.\end{cases}
+\]
+Each record asserts failure of a sufficient test for $Y$ to contradict
+the case. All the following alternatives form \emph{one} clause.
+\begin{itemize}
+\setlength{\itemsep}{3pt}\setlength{\topsep}{0pt}
+\item Include every deletion failure
+$v_i(Y_j\lessg\{g\})>v_i(B_i)$ for $j\ne i$ and $g\in Y_j$.
+\item For each $i\in L$, include the loss $v_i(X_i)>v_i(Y_i)$.
+\item If $Y$ is partial, require $D\ne\varnothing$. Under rule 2
+include the losses for all $i\in D$. Under rule 7 include the negation
+of the indicated priority literal and the loss for the first member of
+$D$ in that permutation.
+\end{itemize}
+To prove this clause, suppose every alternative is false. Every
+projected row improves strictly by genericity. Thus $v_i(Y_i)\ge
+v_i(B_i)$ for all $i$, so the deletion tests imply (1) for $Y$.
+A complete $Y$ is immediately impossible. A partial $Y$ improves the
+first changed row, since either all changed rows improve or the indicated
+priority really applies. This contradicts the choice of $X$.
+
+\topic{Why restricting the file format is harmless.}
+The competitor lists need not exhaust the allocations. Each listed
+clause is necessary for a counterexample, so even a subset giving a
+contradiction suffices. In particular we can omit candidates with
+empty bundles or with a different treatment of the other agents'
+utility floors.
+
+\newpage
+\parthead{09 \quad PROOF FILES}{Verifying the contradiction}
+
+\topic{Weighted comparisons \code{A}.}
+Let $u$ now denote the 40 individual good values in row-major order.
+A signed literal $z$ of (5) has a coefficient vector $c_z$ with a
+$+1$ on the left-hand goods in its row, $-1$ on the right-hand goods,
+and zeros elsewhere. Its meaning is $c_z\cdot u>0$. A nonempty list
+of such literals is accepted as a clause if the file supplies positive
+integer weights $b_z$ (default 1) such that
+\[
+                         \sum_z b_z c_z\ \ge\ 0                   \tag{6}
+\]
+coordinatewise. If all comparisons were false, each gap would be
+strictly negative by genericity. Their weighted sum would be negative,
+contradicting (6) and nonnegativity. The check uses only integers.
+
+\topic{Unit propagation \code{R}.}
+Each derived clause $C$ carries a list of earlier line numbers. Assume
+the literals in $C$ false. For a cited clause with one literal $z$
+left after removing known false literals, infer $z$ and add $-z$ to the
+false set. A cited clause with no literal left is a contradiction. Every
+accepted derivation is therefore entailed by earlier clauses. The Python
+checker requires the conflict on the last hint and the final line to
+be the empty clause. Uninterpreted auxiliary variables in derived lines
+are harmless, since a consistent Boolean assignment can be extended to
+them arbitrarily.
+
+\topic{Lemma 7 (finite check).}
+\ifchecked Both replays accept one refutation for each of the 87 cases.
+\else The pending check is one refutation for each of the 87 cases.\fi
+
+\ifchecked
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Sizes & Context & Competitors & Weighted & Derived\\
+\midrule
+\proofcounts
+\bottomrule
+\end{tabular}
+\end{center}
+\else
+\begin{center}\small Verification counts will be inserted after both replays.\end{center}
+\fi
+
+\emph{Proof of Theorem 1.}
+A counterexample would give a generic positive integer counterexample
+on ten goods. By Lemmas 2--6 its maximal partial allocation would
+realize a residual case. Interpret the comparison literals by its
+actual values and the priority literals by its actual order.
+All context and competitor clauses are true by the preceding two pages,
+and the two inference rules preserve truth. Lemma 7 then makes the
+empty clause true, a contradiction. The padding and perturbation on
+page 2 give the full assertion, including ties and zero values.
+\hfill$\square$
+
+\newpage
+\parthead{10 \quad ADDITIONAL EXCHANGE}{Two sources claiming from each other}
+
+This argument is independent of the finite verification. We retained
+the cases it excludes in the files. It identifies the obstruction in a
+cycle of length two.
+
+\topic{Proposition 8.}
+Suppose sources $i,j$ claim at each other and $i$ is later in priority.
+Then $|R_i|=2$ is necessary. In particular no mutual cycle with both
+claims taking one old good can occur.
+
+\emph{Proof.}
+Put $D_i=Q_i\cup R_j$ and $D_j=Q_j\cup R_i$. In $i$'s row the
+inequalities $v_i(P_j)>u_i>v_i(P_i)$ give $v_i(R_j)>v_i(R_i)$,
+and $v_i(P_j)>v_i(X_j)$ gives $v_i(Q_j)<v_i(f)$. Thus $i$ prefers
+$D_i$ to $X_i$ and values $D_j$ below $X_i$. The symmetric statements
+hold for $j$.
+
+If $D_i$ has size two, give it to $i$ and $P_i$ to $j$. Likewise for
+$D_j$. Thus both have size at least three. They repartition the two
+sources' old bundles, and the two outsiders together have at least
+three goods by Lemma 5. Hence each $D$ is a triple and the outsiders
+are a singleton holder $s$ and a pair holder $p$.
+
+Say an outsider blocks a triple if it prefers a pair in it. If nobody
+blocks $D_i$, give $i$ a smallest subset of $D_i$ it prefers and give
+$j$ the parcel $P_i$. This works because $j$ values all of $D_i$ below
+its floor. Thus both triples are blocked. No outsider blocks both since
+each source is unenvied and the triples together contain just the two
+old source bundles. The two blockers are different.
+
+Let $B$ be $i$'s best pair in $D_i$. We show it beats each $g\in X_p$
+in $i$'s row. Otherwise $\{g,h\}$ improves $i$ for \emph{every}
+$h\in D_i$, since $g$ beats even $D_i\lessg\{h\}$. Take a blocking
+pair $H\subset D_i$, put $\{h\}=D_i\lessg H$ and let $K$ be a blocking
+pair from $D_j$. The following assignments then improve every changed
+row. When $s$ blocks $D_i$, at least one line applies by the incoming
+edge at $s$.
+\begin{center}\small
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Blocker of $D_i$ & Old edge & $i$ & $j$ & $s$ & $p$\\
+\midrule
+$p$ & Any & $\{g,h\}$ & $P_i$ & $X_s$ & $H$\\
+$s$ & $i\to s$ & $X_s$ & $P_i$ & $H$ & $X_p$\\
+$s$ & $p\to s$ & $\{g,h\}$ & $P_i$ & $H$ & $X_s$\\
+$s$ & $j\to s$ & $\{g,h\}$ & $X_s$ & $H$ & $K$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All entries are safe and disjoint within each line. So $B$ covers both
+outside goods. Give $B$ to $i$, $P_i$ to $j$ and keep the outsiders
+unchanged. Only $i$ could lose. A deletion of $P_i$ must beat $B$
+in $i$'s row or we improve lexicographically. When $|R_i|=1$ this
+is impossible since $B$ covers both $R_j$ and $Q_i$, which beat $R_i$
+and $f$ respectively. As $|R_i|\le2$ the assertion follows.
+\hfill$\square$
+
+\newpage
+\parthead{11 \quad REPRODUCTION}{What the verification establishes}
+
+\topic{Files and scope.}
+The directory \code{trimmed/} contains the compressed JSON refutations.
+Run the following commands from the directory containing this note
+and its checkers. The first is sufficient to check the finite part.
+\begin{quote}\small
+\verb|python -I -S verify.py --directory trimmed|\\
+\verb|python -I -S lean_replay.py|
+\end{quote}
+The first command uses only Python's standard library. The second runs
+a separately written Lean implementation after local decompression.
+It requires a build with Lean 4.8.0, described in the accompanying
+README. Both generate their own inventories, decode the case and
+priority, reconstruct the initial clauses and check the arithmetic
+and Boolean refutation. A missing or duplicated case prevents a
+successful full run. A separate graph enumeration in \code{check\_cycles.py}
+tests the two-label reasoning and the single-label inventory.
+
+\topic{Formal and informal parts.}
+In \code{Kernel.lean}, the theorem \code{Ten.refutation} proves that
+the checked arithmetic and propagation steps cannot lead from true
+initial clauses to a contradiction in a consistent interpretation
+with the stated sign semantics. It applies to arbitrary finite traces.
+The native Lean program runs the kernel on the supplied data. This
+is a partial formalization. The proof here justifies the exchange
+reductions, enumeration, encoding of the initial clauses and the
+passage from general real valuations to generic integer valuations.
+The machine checks also rely on the implementations of the readers
+and execution environments.
+
+\topic{Discovery.}
+The search interleaved Boolean satisfiability, exact linear feasibility
+and enumeration of competitors. It could propose incomplete lists or
+time out. Only explicit proof records passing the checks enter Lemma 7.
+This draft was produced with AI assistance and has not been peer
+reviewed. No priority claim is intended.
+
+\head{References}
+\begingroup\small
+\makeatletter\renewcommand\section{\@ifstar{\@gobble}{\@gobble}}\makeatother
+\begin{thebibliography}{9}
+\setlength{\itemsep}{4pt}
+\bibitem{AFM} E. Alkassar, M. Fouz and K. Mehlhorn.
+\emph{Complete EFX Allocations Exist for Four Additive Agents and Up to
+Nine Goods}. \href{https://arxiv.org/html/2608.08590v1}{arXiv:2608.08590v1}, 2026.
+\bibitem{TA} T. Atashbar. \emph{EFX allocations for three types of goods:
+exact certificates for four agents up to 15 goods, five agents up to 12
+goods and six agents up to 10 goods}.
+\href{https://hexagonmath.org/2612.00537v1}{Hexagon 2612.00537v1}, 2026.
+\bibitem{four} \emph{Complete EFX Allocations with Four More Goods than
+Agents}. Repository edition of 26 November 2026.
+\href{https://github.com/jb11206/EFX_four-more-goods-than-agents/blob/b1fc0737e66fdfd7d786b3e364358065dec322f4/proof/EFX_EXCESS_FOUR_MANUSCRIPT.tex}{Manuscript at commit \texttt{b1fc0737e66f}}, Sections 4--5 and Appendix A.
+\end{thebibliography}
+\endgroup
+\end{document}

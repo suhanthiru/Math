@@ -1,0 +1,168 @@
+\section{Real marginals and two conjugations}\label{sec:conjugation}
+This section lifts a result for binary partitions to full
+ternary tables. The hypotheses here concern the reduced
+states, and allow both original tables to have three distinct
+conditional biases.
+
+\begin{theorem}\label{thm:conjugation}
+Use the fixed bases with $q=q_0$ and $r=r_0$ a chosen pair
+of distinguished outcomes on Bob. Suppose Alice's marginal
+$\alpha$ is real, or equivalently $\Tr\alpha Y=0$.
+On Bob use the real coordinates
+\[
+     q,\qquad q'=(q_1+q_2)/\sqrt2,\qquad
+     w=(q_1-q_2)/\sqrt2 .
+\]
+If $\beta$ is a real matrix of the following form, CQC holds:
+\begin{equation}\label{eq:realblocks}
+     \beta=\begin{pmatrix}
+       a&b&0\\ b&c&0\\0&0&1-a-c
+     \end{pmatrix}.
+\end{equation}
+There is no reality or block hypothesis on $\rho$.
+For a nonproduct with $xz\ne0$ the gap is strictly positive.
+The criterion can be applied at any of the nine pairs of
+distinguished outcomes, by choosing the phases and labels as
+in Section~\ref{sec:intro} with those two rays first.
+\end{theorem}
+
+We prove a quantitative inequality without the marginal
+hypotheses. Let $J$ fix $q$ and exchange $q_1,q_2$, and define
+two real-linear involutions of joint Hermitian matrices,
+\[
+ \Theta_R(H)=\bar H,\qquad
+ \Theta_Q(H)=(I\otimes J)\bar H(I\otimes J),
+\]
+where the bar is entrywise conjugation in the original product
+basis. They commute. On the two measured tables $\Theta_R$
+interchanges the two nondistinguished $R$ columns and leaves
+the $Q$ table fixed. For $\Theta_Q$ these roles are reversed.
+Put $\Phi_M=(1+\Theta_M)/2$, using $1$ for the identity map.
+These are averages on states. We will apply data processing
+only to genuine measurement channels.
+
+Let $\rho_0=\rho$, $\rho_1=\Phi_R\rho$ and
+$\rho_2=\Phi_Q\rho_1$. Let $\alpha_j,\beta_j$ be the marginals.
+Write $\mathcal D_M$ for the joint measurement in setting $M$,
+and $p_M$ for its Bob marginal at $\rho_0$.
+Let $p_M^*$ be the same vector with the last two entries replaced
+by their average. Define
+\[
+ d_\alpha=S(\alpha_2)-S(\alpha_0),\qquad
+ d_\beta=S(\beta_2)-S(\beta_0)
+            -\sum_{M=Q,R}\big(H(p_M^*)-H(p_M)\big).
+\]
+For $j=1,2$ and $M=R,Q$ respectively put
+\[
+ e_j=D(\rho_{j-1}\Vert\rho_j)
+       -D(\mathcal D_M\rho_{j-1}\Vert\mathcal D_M\rho_j).
+\]
+Then the exact decomposition is
+\begin{equation}\label{eq:conjbudget}
+            G(\rho)=G(\rho_2)+e_1+e_2-d_\alpha-d_\beta ,
+     \qquad G(\rho_2),e_1,e_2,d_\alpha,d_\beta\ge0 .
+\end{equation}
+
+\begin{proof}
+For either involution, $D(\xi\Vert\Phi_M\xi)=
+S(\Phi_M\xi)-S(\xi)$, since the averaged state is invariant
+and taking the trace against its logarithm is unchanged by the
+involution. Its support contains that of $\xi$. The analogous
+identity holds on the measured probability vectors. Thus the
+sum of the $e_j$ is the total increase of the joint state
+entropy less the total increase of the two table entropies.
+Both measured Alice laws remain fixed. Substitution into
+\eqref{eq:CQC} gives \eqref{eq:conjbudget}. Each $e_j$ is
+nonnegative by data processing. Applying the same argument
+on Bob alone gives $d_\beta\ge0$. Also $\alpha_2=\Re\alpha$,
+so $d_\alpha\ge0$. Both tables of $\rho_2$ have their last
+two columns identical. Theorem~\ref{thm:binary} therefore
+gives $G(\rho_2)\ge0$. The proof works in either order.
+
+Under the two marginal hypotheses, both involutions preserve
+both marginals, so $d_\alpha=d_\beta=0$. If $xz\ne0$, equality
+would first force $\rho_2$ to be a product by
+Corollary~\ref{cor:strictbin}. Next use $e_2=0$ and
+Lemma~\ref{lem:saturation} in the $Z,Q$ basis.
+The product $\rho_2=\alpha\otimes\beta$ commutes with the
+diagonal matrix of likelihood ratios of the two tables.
+Within every positive column its matrix element connecting
+Alice's signs is nonzero since $x\ne0$. The two likelihood
+ratios of that column are therefore equal, and they must be
+one because $\beta$ was unchanged. The lemma gives
+$\rho_1=\rho_2$. Apply the same reasoning to $e_1$ using $z\ne0$
+to get $\rho_0=\rho_1$. This proves the theorem.
+\end{proof}
+
+There are two useful variants.
+\begin{itemize}
+ \item Suppose one table already has identical conditional
+ probabilities on the nondistinguished pair of columns of
+ positive probability. Only the involution for the other table
+ is needed. If both marginals are invariant under that one
+ involution then the same proof gives CQC and the same
+ strictness. In particular this works with one binary readout
+ and one ternary readout on Bob.
+ \item With arbitrary marginals a sufficient test is
+ $G(\rho_2)\ge d_\alpha+d_\beta$. One may add to its left side
+ a lower bound for each $e_j$ by first measuring just one
+ subsystem in setting $M$ and using its relative entropy in
+ place of the first term of $e_j$. Either choice works, so the
+ larger of the two improvements can be used in each step.
+\end{itemize}
+
+\begin{corollary}\label{cor:realstrip}
+There is a fixed positive distance between the marginal pairs
+of violations and the set of marginal pairs in
+Theorem~\ref{thm:conjugation}, for instance in the sum of
+trace norms.
+\end{corollary}
+\begin{proof}
+Use compactness in the fixed coordinates. A limit at zero
+distance has nonpositive gap and satisfies the hypotheses,
+with a nonproduct and both biases nonzero by
+Corollary~\ref{cor:uniformproduct} and Theorem~\ref{thm:strip}.
+This contradicts strictness.
+\end{proof}
+
+\begin{example}\label{ex:conjugation}
+On $W=\operatorname{span}\{q,q'\}$ use Pauli matrices in that
+order, $F_B=(2\sqrt2 X_B-Z_B)/3$ and $a=3/16$. Put
+\[
+\begin{split}
+ 4\Psi={}&(I+a(X+Z))\otimes I_W+
+       a(Z\otimes Z_B+X\otimes F_B)-Y\otimes Y_B/\sqrt2,\\
+ D={}&\diag(0,1,-1),\quad F=F_3 D F_3^\dagger,\\
+ \rho={}&\frac{511}{512}\Psi+\frac1{512}\frac I2\otimes P_w
+               +\frac{Z\otimes D+X\otimes F}{4096}.
+\end{split}
+\]
+Here $D$ uses the original $Q$ basis and $\Psi$ is extended
+by zero. The perturbation preserves
+both marginals and the trace is one. The marginals are real
+with $x=z=511a/512$ and $\beta=(511/1024)\Pi_W+P_w/512$.
+In each table the conditional biases are
+$2a,1/513,-1/513$ in the indicated outcome order. In fact
+the plane contributes zero signed mass on the two
+nondistinguished columns. Each has probability $513/2048$.
+Thus neither merging nor the spacing test gives the full claim.
+Both crossed lower bounds of~\cite{wwc} are negative,
+lying between $-2\cdot10^{-5}$ and $-5\cdot10^{-6}$ nats.
+Theorem~\ref{thm:conjugation} gives strict positivity.
+
+For an arithmetic check, the leading minors of $196608\rho$
+are
+\[
+\begin{gathered}
+ 67452,\quad1664175744,\quad635158250496,\\
+ 10349375031410688,\quad92126410278129303552,\\
+ 35148828720017713397760 .
+\end{gathered}
+\]
+After partial transpose the determinant is
+$-44869547284158562172928$. These integers and the two crossed
+bounds are checked in \path{src/check_conjugation.py} by
+permutation expansion in $\mathbb Z[\sqrt{-3}]$ and complex
+ball arithmetic at 176 and 288 bits. This gives a full rank
+entangled example.
+\end{example}

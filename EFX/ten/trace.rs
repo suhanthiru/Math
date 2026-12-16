@@ -17,6 +17,7 @@ struct DB {
     clock: usize,
     reasons: Vec<Vec<usize>>,
     orig: usize,
+    roots: usize,
 }
 impl DB {
     fn new(n: usize) -> Self {
@@ -32,6 +33,7 @@ impl DB {
             clock: 0,
             reasons: Vec::new(),
             orig: 0,
+            roots: 0,
         }
     }
     fn set(&mut self, x: i32, reason: usize) {
@@ -127,7 +129,34 @@ impl DB {
         h.push(conflict);
         h
     }
+    // Compress hints by deriving each persistent root assignment once.
+    // This is called after the invariant prefix is fully propagated.
+    fn cache_roots(&mut self) {
+        for k in self.roots..self.trail.len() {
+            let q = self.trail[k];
+            let var = idx(q)/2;
+            let w = self.why[var];
+            if self.cl[w].len() == 1 { continue; }
+            let mut hint = Vec::new();
+            for &z in &self.cl[w] {
+                if z != q {
+                    let t = idx(z)/2;
+                    assert_eq!(self.val[idx(z)], -1);
+                    assert!(self.pos[t] < k);
+                    let key = self.why[t];
+                    assert_eq!(self.cl[key].as_slice(), &[-z]);
+                    hint.push(key);
+                }
+            }
+            hint.push(w);
+            self.why[var] = self.cl.len();
+            self.reasons.push(hint);
+            self.cl.push(vec![q]);
+        }
+        self.roots = self.trail.len();
+    }
     fn derive(&mut self, cl: Vec<i32>) -> bool {
+        if cfg!(cache_units) { self.cache_roots(); }
         let root = self.trail.len();
         for &x in &cl {
             if self.val[idx(x)] == 1 {

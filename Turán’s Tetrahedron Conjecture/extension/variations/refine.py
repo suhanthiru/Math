@@ -25,7 +25,7 @@ def reproject(C,x0,eta,d,limit=11,tol=3e-12):
         qprev=q
     C.d=d
     return move,y,pred
-def run(inp,stem,steps,eta=14500,repeat=3):
+def run(inp,stem,steps,eta=14500,repeat=7):
     C,y,init=start(inp)
     z=C.state
     m=C.m
@@ -45,6 +45,6 @@ def run(inp,stem,steps,eta=14500,repeat=3):
             res=reproject(C,target,eta,d,limit=14)
             if res is None or max(res[2])>=0:break
             bad=diagnose(C,stem+str(st),res)
-            if not len(bad) or len(bad)>105:break
+            if not len(bad) or len(bad)>280:break
             C.extend(bad,res[1])
 if __name__=='__main__':run(sys.argv[1],sys.argv[2],list(map(int,sys.argv[4:])),int(sys.argv[3]))

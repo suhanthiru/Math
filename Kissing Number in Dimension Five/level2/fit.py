@@ -5,7 +5,7 @@ from condition import *
 from support import load,save
 from ipm import *
 
-def problem(d1,d2,xs,w,cut,whiten='base',shift=0.,extra=None,edge=-1,hybrid=None):
+def problem(d1,d2,xs,w,cut,whiten='base',shift=0.,extra=None,edge=-1,hybrid=None,energy=0,maxek=10,harmonic=0):
     K=Kernel(d1,d2)
     L=equilibrate(K,xs,w,mode=whiten)
     blocks=[]
@@ -14,6 +14,20 @@ def problem(d1,d2,xs,w,cut,whiten='base',shift=0.,extra=None,edge=-1,hybrid=None
         extra,blocks,_=append_blocks(K,xs,w,edge,bool(cut))
         if cut:extra[:,-1]*=100./cut
     if extra is None:extra=cuts(xs)[:,None]/cut if cut else np.empty((len(w),0))
+    if harmonic:
+        from harmonic import blocks as harmonic_blocks
+        kc=K.n+sum(b.size for b in blocks)
+        Z,B,meta=harmonic_blocks(xs,w,0,harmonic,kc,maxek)
+        extra=np.column_stack([extra[:,:kc-K.n],Z,extra[:,kc-K.n:]])
+        blocks+=B
+        del Z
+    if energy:
+        from energy import blocks as energy_blocks
+        kc=K.n+sum(b.size for b in blocks)
+        Z,B,meta=energy_blocks(xs,w,0,energy,kc,maxek)
+        extra=np.column_stack([extra[:,:kc-K.n],Z,extra[:,kc-K.n:]])
+        blocks+=B
+        del Z
     storage=None
     if hybrid is not None:
         if getattr(hybrid,'packed',False):
@@ -41,7 +55,7 @@ def run(opt,extra=None,method=Equations):
         from grid import columns
         if opt.edge>=0 or opt.cut:raise ValueError('bucket mode uses --edge -1 --cut 0')
         extra,_=columns(xs,w)
-    K,L,M,e,cone,c=problem(opt.d1,opt.d2,xs,w,opt.cut,opt.whiten,opt.shift,extra,opt.edge,opt if opt.hybrid else None)
+    K,L,M,e,cone,c=problem(opt.d1,opt.d2,xs,w,opt.cut,opt.whiten,opt.shift,extra,opt.edge,opt if opt.hybrid else None,opt.energy,opt.maxek,opt.harmonic)
     print('built',(len(w),len(e)),'cone dim',cone.dim,'time',time.monotonic()-t)
     A=M if opt.hybrid else Rows(M)
     if opt.hybrid:
@@ -58,6 +72,23 @@ def run(opt,extra=None,method=Equations):
     print('backend ready',type(A).__name__,'elapsed',time.monotonic()-t)
     best=-1
     start=0;initial=None
+    if opt.introduce:
+        with np.load(scratch/(opt.data+'.npz')) as f:
+            origin=f['origin']
+        ids=origin>=0
+        assert ids[0] and len(ids)==len(w) and all(w[~ids]==0)
+        with np.load(scratch/(opt.introduce+'-state.npz')) as f:
+            p=f['p'];y=f['y'];oldx=f['x'];olds=f['s']
+        assert len(y)==len(e) and not opt.resume
+        x=np.empty(len(w));s=np.empty_like(x)
+        x[ids]=oldx[origin[ids]];s[ids]=olds[origin[ids]]
+        mu=(p@y+oldx@olds)/(len(oldx)+cone.dim)
+        price=(-c-A.right(y))[~ids]
+        s[~ids]=np.maximum(opt.slack,np.abs(price))
+        x[~ids]=np.minimum(opt.mass,mu*opt.cross/s[~ids])
+        initial=Point(x,p,s,y)
+        print('new rows',len(price),'violations',sum(price<0),'worst',min(price),'initial mu',mu,
+              'inserted mass',x[~ids].sum(),flush=True)
     if opt.resume:
         with np.load(scratch/(opt.resume+'-state.npz'),allow_pickle=False) as a:
             start=int(a['k'])
@@ -90,6 +121,13 @@ def parser():
     p.add_argument('--hybrid',action='store_true')
     p.add_argument('--tensor',type=int,default=0)
     p.add_argument('--buckets',action='store_true')
+    p.add_argument('--energy',type=int,default=0)
+    p.add_argument('--harmonic',type=int,default=0)
+    p.add_argument('--maxek',type=int,default=10)
+    p.add_argument('--introduce',default='')
+    p.add_argument('--mass',type=float,default=.004)
+    p.add_argument('--slack',type=float,default=1.e-5)
+    p.add_argument('--cross',type=float,default=.5)
     p.add_argument('--packed',action='store_true')
     p.add_argument('--slim',type=int,default=0)
     p.add_argument('--vram',type=float,default=5.25)
