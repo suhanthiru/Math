@@ -1,0 +1,84 @@
+\section{A signed chord for a commuting score}\label{sec:scorecheck}
+This appendix proves Lemma~\ref{lem:scorechord}. The
+normalization, curvature bound and angular correction are from
+Appendix~\ref{sec:oblcheck}. The probability now ranges over
+the full unit interval. The extra work on Bob's side in this
+case gives simpler lower bounds, and both orientations of the
+chord can be checked on the same interval boxes.
+
+Order the conditional pairs so that $x_1=X\ge|x_2|$, changing
+the longitudinal sign if necessary. Use $p$ for the weight of
+this first point in the ordered pair, even when the singleton
+is now the second point. The $b$ in
+\eqref{eq:scorebasic} is the probability of the nonsingleton,
+which we denote by $b_0$ below.
+Use $m_i=|v_i|$. The reductions at the start of the chord check
+in Appendix~\ref{sec:oblcheck} prove strict negativity of $e$
+unless $x>0$, $m_1<m_2$. In this remaining case use
+$Z_0=m_2$, $L,R,\tau,a,b,r,S,\gamma$ from that appendix.
+Put $Y=S(1-L)^2$ and $\epsilon=\pm1$ for the relative sign of
+the $v_i$, either one at a zero. The letters $M,N$ below
+refer to \eqref{eq:scoreM}.
+
+For a box compute an upper bound $n$ on $a^2e/Z_0^2$
+by \eqref{eq:oblint}, with its angle parameter zero or
+$4r/\tau^2$ as $\epsilon=1$ or $-1$. Use the curvature
+tables and triangular integration of Appendix~\ref{sec:oblcheck}.
+The lower bound for the angular correction may keep any
+initial segment of its positive series. For the lower bounds
+on \eqref{eq:scoreM} use the same subinterval weights as in
+that appendix. With $A,B,e_0,n_J$ denoting $A,B,e_0,n$
+of that calculation for subinterval $J$, the contributions
+to $M,N$ after division by $Z_0^2$ are bounded below by
+\[
+ \frac{e_0^2}{3n_J}\left(B+\epsilon rA\right)^2,
+ \qquad
+ \frac{e_0^2S}{3n_J}\left((1-L)B-\epsilon rA\right)^2
+\]
+respectively. These are Cauchy--Schwarz with
+$(1-u^2S)(1-u^2Y)$ in the measure $u^2du$.
+For $W/Z_0^2$ use the same first prefactor with $B^2$ if
+the singleton comes first, $r^2A^2$ if it comes second.
+
+Multiply the summed lower bounds by a lower bound on $a^2$
+and denote the results by $m_0,n_0,w_0$. Let
+$m'=\max(m_0,(m_0+n_0)/2)$. A negative $n$ settles this
+choice of signs. Otherwise use
+\[
+ h_0=\min\left\{43/200,\frac{n}{a^2}
+       \min\left(1-Y,\frac{1-S}{r^2}\right)\right\}
+\]
+as an upper bound on $e$, with the outer cap or the bound
+$1-Y$ used alone if $a$ or $r$ is close to zero respectively.
+Indeed $v_i^2\le1-x_i^2$ and $e\le43/200$.
+For each orientation we accept either of the following:
+\begin{align*}
+   b_0 n &< m'\big[1-h_0(1+b_0/2)\big],\\
+   n&<17m_0/25+3 w_0/2
+        \qquad\text{and}\qquad
+   (n<3m_0/2\ \text{or}\ b_0\ge7/10).
+\end{align*}
+The first inequality is sufficient by rearranging
+$e<M'/(b_0+(1+b_0/2)M')$. The second line gives either
+\eqref{eq:scoreaux} or \eqref{eq:scoreauxsmall}. Both signs
+and both choices of singleton must pass.
+
+The integer program \path{src/commuting_score.rs} uses the
+$2^{-36}$ units and nonuniform odd-test grid of
+\path{src/oblique_integer.rs}. It keeps 16 terms in the
+angular correction, replacing the upper endpoint of $\tau^2$
+by its maximum with $2^{-36}\lfloor 2^{36}/10^5\rfloor$.
+It finishes in $55{,}792$ and $1{,}669{,}285$ leaves for the
+two normalizations $a=1$ and $b=1$, with maximum depths
+32 and 35 respectively.
+The independent program \path{src/check_score.rs} uses
+outward binary64 operations, 16 equal odd-test intervals,
+8 terms for the angular correction and dyadic integration up to
+256 steps in each part of the chord.
+It uses $62{,}981$ and $2{,}113{,}078$ leaves with maximum
+depths 32 and 37. Both programs make strict comparisons
+on closed boxes and use no optimizer outputs.
+The file \path{formal/Score.lean} checks the algebra in
+the quadratic minimization, \eqref{eq:scoreharm}, the vertex
+bounds and the interpolation in $t$. The interval subdivision
+is external to Lean.

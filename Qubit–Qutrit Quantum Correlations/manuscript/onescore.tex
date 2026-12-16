@@ -1,0 +1,405 @@
+\section{Only one commuting conditional observable}\label{sec:onescore}
+The criterion in Corollary~\ref{cor:commuting} requires two
+commutators to vanish. We will use just one. As there, put
+\[
+ D_Q=\sum_i\mathbb E[Z\mid Q=i]P_{q_i},\qquad
+ F_R=\sum_i\mathbb E[X\mid R=i]P_{r_i}.
+\]
+
+\begin{theorem}\label{thm:onescore}
+Each of the following conditions separately suffices for CQC on
+a qubit and a qutrit.
+\begin{enumerate}
+ \item $[\beta,D_Q]=0$.
+ \item $[\beta,F_R]=0$.
+\end{enumerate}
+In particular it suffices that either $I(Z:B)=I_Q$ or
+$I(X:B)=I_R$. If $xz\ne0$ the gap is strict for every nonproduct
+under either condition. For one binary partition on Bob we have
+the following, with no assumption on $D_Q,F_R$:
+\begin{equation}\label{eq:single}
+ [\beta,P_q]=0,\quad q\in Q
+ \quad\Longrightarrow\quad
+ I(A:B)\ge I(Z:\{P_q,I-P_q\})+I(X:R).
+\end{equation}
+\end{theorem}
+
+Indeed, the binary inequality implies the first claim. For $D_Q$
+scalar use data processing. For simple spectrum use the proof
+for $\beta$ diagonal in $Q$ in Corollary~\ref{cor:commuting}.
+Otherwise $D_Q$ is a scalar plus a multiple of one projection
+$P_q$. The binary partition preserves $I_Q$. The other condition
+is symmetric, and the assertions on information preservation
+follow from Lemma~\ref{lem:saturation}. At a missing column
+one can use Theorem~\ref{thm:allplanes}.
+In the proof of \eqref{eq:single} we obtain strictness for
+$xz\ne0$ on nonproducts.
+
+\subsection{Odd tests when the marginal is block diagonal}
+Let $E=P_q$, $\Pi=I-E$, $p=\Tr\beta E$ and $b=1-p$. In the
+proof we assume both measured informations positive. Otherwise
+use data processing and Lemma~\ref{lem:saturation}, refining
+the binary partition if necessary. The case $xz=0$ follows
+by the fair-readout theorem and the singular $\beta$ case by
+Theorem~\ref{thm:allplanes}. Use $\beta>0$, with
+\[
+        \beta=pE+\sigma,\qquad \sigma=\Pi\sigma\Pi .
+\]
+First take a faithful joint state. Retain the definitions
+$H,P,C,T_-$ from Lemma~\ref{lem:odd}, in particular $H=P-T_-$.
+The two conditional qubits for $E,\Pi$ have longitudinal
+biases $x_1,x_2$ and complex transverse biases $z_1,z_2$
+as in Section~\ref{sec:binary}. Write
+\[
+ \Delta=x_1-x_2,\quad V=pb\Delta^2,\qquad
+ v_i=\Re(e^{-i\theta}z_i),\quad \theta=\arg(pz_1+bz_2).
+\]
+Thus $v=pv_1+bv_2=|pz_1+bz_2|$.
+The signed real coordinates give
+\[
+ E_*\ge E_0=2\big(p k_0(x_1,v_1)+b k_0(x_2,v_2)-k_0(x,v)\big).
+\]
+In this formula $k_0$ is even in each argument. This follows
+from monotonicity in the absolute transverse coordinate.
+If $\Delta=0$ we have strict positivity of $E_*$ for $x\ne0$
+and positive first information by strict convexity in the full
+transverse vector. Assume $\Delta\ne0$.
+
+Use a normalized Hermitian $K$, a two-component column $d$ and
+a traceless Hermitian $h$ on $\Pi$ given by
+\[
+ K=\frac{H-x\beta}{\Delta}
+   =\begin{pmatrix}
+        pb&\sqrt{pb}\,d^\dagger\\
+        \sqrt{pb}\,d&-p\sigma+\sqrt{pb}\,h
+     \end{pmatrix}.
+\]
+Choose eigenvectors of $\sigma$ with eigenvalues $s_j$,
+$j=1,2$. For $0<u<1$ put $a_i=v_i/(1-u^2x_i^2)$ and set
+\begin{align}
+ M&=\int_0^1u^2(a_1+a_2)^2\,du,&
+ N&=\int_0^1u^2(x_1 a_1-x_2 a_2)^2\,du,\notag\\
+ W&=\int_0^1u^2a_2^2\,du,&
+ M'&=\max\{M,(M+N)/2\} .\label{eq:scoreM}
+\end{align}
+
+Two types of odd tests will be used. For any Hermitian $U$
+on $\Pi$ put $m=\Tr\sigma U$ and
+$B=\Tr\sigma(U-m\Pi/b)^2$. We claim
+\begin{align}
+ \frac{\mathcal R}V &\ge
+  M\sum_j\frac{|d_j|^2}{p+s_j}
+                 +W\frac{(\Tr h U)^2}{B},\label{eq:scoreodd}\\
+ \frac{\mathcal R}V &\ge M'\sum_j\frac{|d_j|^2}{p+s_j}.
+ \label{eq:scoreodd2}
+\end{align}
+Use zero if $B=0$ in the term involving it.
+For detail, pair the two integrands at $u,-u$ in
+\eqref{eq:oddintegral}, using the two projectors $E,\Pi$ to
+define $D_u$ as in Section~\ref{sec:binary}. The test matrices
+have opposite signs at the two points, so the cost uses $M_0$.
+After dropping an overall sign and the factor $u$, the linear
+term pairs with
+\[
+ P\sum_i (1-x_i)\frac{z_i E_i}{1-u^2x_i^2}
+     -\left(\sum_i (1+x_i)\frac{z_i E_i}{1-u^2x_i^2}\right)T_- ,
+       \qquad E_1=E,\quad E_2=\Pi.
+\]
+Test with $e^{i\theta}$ times a Hermitian matrix. For the lower
+off-diagonal entries take $t_j d_j$ with $t_j$ real, and
+for the lower square block take $t_0(U-m\Pi/b)$, again with
+$t_0$ real. Set the top diagonal entry to zero.
+The phase in the test cancels in the cost, which is
+\[
+ \sum_j(p+s_j)t_j^2 |d_j|^2+B t_0^2
+\]
+because $\Tr J M_0(J)=\Tr\beta J^2$ for Hermitian $J$.
+The real pairing with the displayed linear term is
+\[
+ \Delta\sqrt{pb}\left((a_1+a_2)\sum_j t_j|d_j|^2
+                  +a_2 t_0\Tr hU\right).
+\]
+Indeed $P_{jq}=H_{jq}/2=-(T_-)_{jq}$ by block diagonality
+of $\beta$. Optimizing these scalar tests at each $u$ yields
+\eqref{eq:scoreodd}.
+For \eqref{eq:scoreodd2} we also use separate real multipliers
+on the two off-diagonal positions for each $j$, retaining the
+common phase. Increase the cost by replacing $P,T_-$ by $\beta$
+in $M_0$. This gives weight $p+s_j$ on each position. The
+two factors multiplying $\Delta\sqrt{pb}\,|d_j|^2$ are now
+\[
+          \frac{(a_1+a_2)\pm(x_1a_1-x_2a_2)}{2}.
+\]
+The sum of their squares gives $(M+N)/2$ after integration.
+All these tests are pointwise lower bounds on the paired integrand.
+
+\subsection{Using the full ternary score}
+
+Normalize $F_R$ by an affine transformation to a matrix $F$
+with $\Tr F=0$, $\Tr F^2=3$. Since $q$ is flat in $R$,
+$\langle q|F|q\rangle=0$ and $\langle q|F^2|q\rangle=1$.
+Write
+\[
+ F=\begin{pmatrix}0&u^\dagger\\ u&U\end{pmatrix},\quad
+ \|u\|=1,\quad \Tr U=0,\qquad U^2=\Pi/2.
+\]
+Here $u$ is a column, no longer an integration variable.
+The last identity follows from the trace and the trace of the
+square on the two-dimensional subspace. Set
+\[
+ n=\sqrt2\,m/b,\quad Y=\Tr hU,\quad c=\frac{pm}{\sqrt{pb}}.
+\]
+Thus $c^2=pbn^2/2$, $B=b(1-n^2)/2$, and for either eigenvalue
+$s_j$ of $\sigma$ one has $|n|\le|1-2s_j/b|$ by diagonalizing
+$\sigma$ and bounding a diagonal element of $U$ by $1/\sqrt2$.
+The variance of $F$ is
+\[
+ V_F=\Tr\beta F^2-m^2=c^2+B+\sum_j(p+s_j)|u_j|^2 .
+\]
+
+Let $\mathcal L=\mathcal K_\beta(H-x\beta)-
+\operatorname{Var}(\mathbb E[X\mid R])$.
+Lemma~\ref{lem:metric} gives $2L_X\ge\mathcal L$.
+Direct block calculation yields
+\begin{equation}\label{eq:scoremetric}
+ \frac{\mathcal L}{V}\ \ge\
+  1+2\sum_j\frac{|d_j|^2}{L(p,s_j)}+\frac{Y^2}B
+       -\frac{(-c+2\Re u^\dagger d+Y)^2}{V_F}.
+\end{equation}
+Indeed the metric evaluated at the two diagonal blocks of
+$K$ gives $pb+pb\,\mathcal K_\sigma(h)$, since $\Tr h=0$.
+Test the latter metric against $U-m\Pi/b$, using the arithmetic
+mean as an upper bound on the logarithmic mean. The subtracted
+variance is exactly the squared pairing with $F$ divided by
+$V_F$ since $F$ is an affine rescaling of the conditional bias.
+
+For $0\le M_0,W_0$ use either $(M,W)$ or $(M',0)$ for
+$(M_0,W_0)$ in \eqref{eq:scoreodd}--\eqref{eq:scoreodd2}.
+Let $s$ be either eigenvalue, and define
+\begin{align}
+ r&=s/p,\quad j=(1-r)/(1+r),\quad t=s/b,\notag\\
+ A(r,M_0)&=\frac4{1+j}
+      \left(1-\frac{1}{T(j^2)+M_0/4}\right).
+       \label{eq:scoreA}
+\end{align}
+The resulting lower bound for $(\mathcal L+\mathcal R)/V$
+is the minimum over the two eigenvalues of
+\begin{equation}\label{eq:scorefrac}
+ \frac{D}{D+b n^2},\qquad
+ D=A(r,M_0)+\frac{b}{p}(1-n^2)\frac{W_0}{1+W_0} .
+\end{equation}
+Use one if numerator and denominator vanish.
+
+To verify this, minimize the right side of \eqref{eq:scoremetric}
+after adding the corresponding odd bound. In the resulting
+positive quadratic part the squared dual norm of the functional
+$2\Re u^\dagger d+Y$ is
+\[
+ D_*=\sum_j\frac{4|u_j|^2}{2/L(p,s_j)+M_0/(p+s_j)}
+                                      +\frac B{1+W_0}.
+\]
+Thus the minimum is $1-c^2/(V_F-D_*)$, by completing a square.
+If $V_F=D_*$ then $c=0$ and the lower bound is one.
+Since $L(p,s)=(p+s)/(2T(j^2))$, we have
+\[
+ V_F-D_*=c^2+\frac p2\sum_j |u_j|^2 D_j
+\]
+where $D_j$ is $D$ in \eqref{eq:scorefrac} at $s_j$.
+The fraction is increasing in $D$, proving the claim.
+
+\subsection{Scalar bounds}
+Write $k=43/200$ and $\eta=k/(1-k)=43/157$.
+The following three expressions are lower bounds on
+$(\mathcal L+\mathcal R)/V$ after taking their minimum with $k$.
+In every case where the expression is at least $k$, the
+lower bound is strictly greater than $k$.
+\begin{align}
+ &\frac{M'}{b+(1+b/2)M'},\label{eq:scorebasic}\\
+ &\min\left\{\tfrac32 M,\tfrac{17}{25}M+\tfrac32 W\right\},
+            \label{eq:scoreaux}\\
+ &\tfrac{17}{25} M+\tfrac32 W\qquad (p\le3/10).
+            \label{eq:scoreauxsmall}
+\end{align}
+
+First, for $0<m_0\le1/3$,
+\begin{equation}\label{eq:scoreharm}
+           A(r,m_0)>\frac{m_0}{1+m_0/2}.
+\end{equation}
+Indeed, clearing denominators leaves
+\[
+ 4(T-1)+\big[(1-j)(T-1)-j\big]m_0+(1-j)m_0^2/4>0
+\]
+with $T=T(j^2)$. Drop the nonnegative mixed term and use
+$T-1\ge j^2/3$. If $j<1/4$ use
+$4j^2/3-jm_0+3m_0^2/16=(8j-3m_0)^2/48$.
+Otherwise $4j/3\ge m_0$. Since $2/7>\eta$ and $A$ is
+nondecreasing in $m_0$, \eqref{eq:scorefrac} now implies
+\eqref{eq:scorebasic} with the stated convention.
+
+For \eqref{eq:scoreauxsmall} we give a proof by three vertices.
+In \eqref{eq:scorefrac} use $n^2\le1$ in the denominator
+term $b n^2$, and
+\[
+ \frac{b}{p}(1-n^2)\ge 4r(1-t)\ge4r(1-3r/7)_+,
+\]
+since $t=rp/b\le3r/7$. Write $a=17/25$, $c_0=3/2$.
+The resulting lower bound for the fraction is concave in $M,W$
+because $A(r,M)$ and $W/(1+W)$ are concave and the outer map
+$d\mapsto d/(1+d)$ is increasing and concave.
+On $aM+c_0 W\le k$ it suffices to check the origin
+and the two axis intercepts, with strict inequality at the
+intercepts. Beyond this triangle use monotonicity. The origin
+is immediate.
+
+At $(k/a,0)$ use $1-1/T(j^2)\ge j^2/3$, by
+Lemma~\ref{lem:mean}, and $T(j^2)\ge1$. The desired sign follows
+from
+\[
+ 4\big(c_1+(1-c_1)j^2/3\big)>\eta(1+c_1)(1+j),
+                     \qquad c_1=k/(4a)=43/544,
+\]
+a quadratic with negative discriminant and positive leading
+coefficient. At $(0,k/c_0)$, for $j\le-2/5$ use
+$4j^2/3>\eta(1+j)$. For $j\ge-2/5$ the required polynomial
+comparison is
+\[
+   \tfrac43 j^2(1+j)+\tfrac{172}{2401}(1-j)(4+10j)
+                  >\eta(1+j)^2 .
+\]
+For $j\ge0$ drop the cubic, leaving a quadratic with negative
+discriminant and positive leading coefficient. For $-2/5\le j\le0$
+lower bound the cubic by $-8j^2/15$ and check the two endpoints
+of the resulting concave quadratic.
+
+For \eqref{eq:scoreaux}, allow $0\le t\le1$ and use
+$b=r/(r+t)$. To prove that the fraction is greater than
+$e_0<1$ it is enough to have
+\[
+  A(r,M)+4r(1-t)\frac W{1+W}>
+            \frac{e_0}{1-e_0}\frac{r(1-2t)^2}{r+t}.
+\]
+The left side is affine in $t$ and the right side is convex
+when $e_0\ge0$. At $t=0$ the preceding three-vertex proof
+applies unchanged. At $t=1$ use
+\[
+ \frac{1+r}{r}A(r,M)\ge\frac{2M}{1+M/4},
+\]
+which follows by $T\ge1$ and $(1+r)^2\ge4r$.
+The fraction is thus at least $2M/(1+9M/4)$ at that endpoint,
+strictly above $3M/2$ when $0<M\le 2k/3$. This gives the
+claimed lower bound including strictness at the cap.
+
+The verification of the next lemma is in
+Appendix~\ref{sec:scorecheck}.
+\begin{lemma}[Signed chord]\label{lem:scorechord}
+Let $0<p<1$, $x_i^2+v_i^2\le1$ and $xv\ne0$, $\Delta\ne0$.
+Then $e=-E_0/V$ is strictly below at least one of the expressions
+\eqref{eq:scorebasic}--\eqref{eq:scoreauxsmall}, observing the
+restriction on $p$ in the last one.
+\end{lemma}
+
+\begin{proof}[Proof of \eqref{eq:single}]
+We have
+\[
+       2G_{\rm binary}\ge \mathcal L+E_0+\mathcal R
+\]
+for this one binary partition by Lemma~\ref{lem:odd}.
+As $e\le k$ by Lemma~\ref{lem:direction}, the three estimates
+and Lemma~\ref{lem:scorechord} give strict positivity in the
+case under consideration. To remove joint faithfulness
+with $\beta>0$ fixed, mix in a small amount of
+$I/2\otimes\beta$. The entropies and metric term are
+continuous. The bounds \eqref{eq:scoreodd} and
+\eqref{eq:scoreodd2} continue to hold for the lower limit
+of the remainder by Fatou's lemma applied to the nonnegative
+terms. A coordinate $x_i=\pm1$ forces $z_i=0$ and the integrands
+are defined on $0<u<1$. The phase $\theta$ is continuous locally
+modulo $2\pi$ because $z\ne0$. The case $\Delta=0$ uses just
+$E_*$, as before. This completes Theorem~\ref{thm:onescore}.
+\end{proof}
+
+\begin{example}\label{ex:onescore}
+Use $\Psi,w,D,F$ of Example~\ref{ex:conjugation} and let
+$B_0=i(|q_1\rangle\langle q_2|-|q_2\rangle\langle q_1|)/\sqrt3$.
+Take
+\[
+ \rho=\frac{511}{512}\Psi+\frac1{512}\frac I2\otimes P_w
+             +\frac{I\otimes(D+B_0)+X\otimes F}{4096}.
+\]
+The trace is one. In $Q$ the probabilities are $511/1024$
+and $(513\pm1)/2048$, with qubit biases $3/8,0,0$.
+In $R$ they are $511/1024$ and $(513\mp1/3)/2048$,
+with biases $3/8$ and $\pm1/(513\mp1/3)$.
+Thus $D_Q=3P_q/8$ and $\beta$ commutes with it. The simple
+spectrum of $F_R$ precludes the second commutation, since
+a marginal diagonal in $R$ would give the uniform law in $Q$.
+The laws are distinct in each basis, excluding
+\eqref{eq:realblocks} for every choice of distinguished pair.
+The three conditional $X$ biases in $R$ preclude a lossless
+binary partition there. The two crossed bounds are negative,
+both in $(-2\cdot10^{-5},-5\cdot10^{-6})$ nats.
+
+For verification the leading minors of $196608\rho$ are
+\[
+\begin{gathered}
+ 67452,\quad1664175744,\quad635106447360,\\
+ 10344003743195136,\quad93052417994999414784,\\
+ 35124096586696523513856.
+\end{gathered}
+\]
+After partial transpose the determinant is
+$-44835541548960929808384$. The script
+\path{src/check_score_example.py} checks the integers by exact
+arithmetic and the entropies at 176 and 288 bits. The gap is
+between $0.27318$ and $0.27320$ nats. Hence the test applies
+to full-rank entangled states with neither crossed bound
+sufficient.
+\end{example}
+
+\subsection{Consequences of the single commutation}
+
+\begin{corollary}\label{cor:bothloss}
+There is an absolute $\epsilon>0$ such that a violation in
+dimension $2\times3$ would require all four inequalities
+\[
+\begin{gathered}
+ I(Z:B)-I_Q>\epsilon,\qquad I(X:B)-I_R>\epsilon,\\
+ \|[\beta,D_Q]\|_2>\epsilon,\qquad
+ \|[\beta,F_R]\|_2>\epsilon.
+\end{gathered}
+\]
+For each pair of settings, take arbitrary numerical values in
+$[-1,1]$ at absent outcomes.
+\end{corollary}
+\begin{proof}
+A sequence of violations has a subsequence converging in the
+fixed coordinates. Its limit has nonpositive gap, both biases
+nonzero and positive mutual information by
+Theorem~\ref{thm:strip} and Corollary~\ref{cor:uniformproduct}.
+The limit has faithful $\beta$ by Theorem~\ref{thm:allplanes},
+so all four expressions are continuous there. Strictness in
+Theorem~\ref{thm:onescore} excludes zero for any one of them.
+\end{proof}
+
+There is also a direct extension to two full tables without
+repeated conditional probabilities. In coordinates with $q=q_0$,
+suppose
+\[
+ [\beta,P_q]=0,\qquad
+ \langle q_1|\beta|q_1\rangle=\langle q_2|\beta|q_2\rangle .
+\]
+If $\alpha$ is real, CQC holds. Indeed the two displayed
+conditions imply that $\beta$ is fixed by $\Theta_Q$ of
+Section~\ref{sec:conjugation}, since swapping the two rays
+after conjugation fixes the complex off-diagonal element in
+their block. The average $\Phi_Q\rho$ has equal columns
+on this pair, preserves the full $R$ table and has nonnegative
+gap by \eqref{eq:single}. Data processing in the first step
+of \eqref{eq:conjbudget} gives $G(\rho)\ge G(\Phi_Q\rho)$.
+The same proof allows complex $\alpha$ if the two conditional
+$Y$ biases at $q_1,q_2$ have equal absolute value, by the
+estimate of $e_1$ in Corollary~\ref{cor:yodd}. If the pair
+is absent the state is a product. In these cases equality
+with $xz\ne0$ forces a product by the strict part of
+\eqref{eq:single}, followed by the vanishing of the original
+$I_R$ and Lemma~\ref{lem:saturation}.
