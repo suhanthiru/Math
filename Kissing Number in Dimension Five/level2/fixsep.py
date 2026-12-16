@@ -4,6 +4,7 @@ Only diagnostics or row generation; no continuum certificate.
 from conditional import *
 from separate import Dual,diverse,improve,random
 from fixedgrad import eval_all
+from harmonicgrad import all_harmonics
 from rootblocks import root_blocks
 from integercuts import columns
 from dataclasses import dataclass
@@ -21,7 +22,7 @@ def induced_poly(X,h,N):
 class FixedDual:
     def __init__(self,opt):
         self.opt=opt
-        if opt.buckets or opt.energy or opt.harmonic:raise ValueError('this separator handles edge, root and integer tests only')
+        if opt.buckets or opt.energy:raise ValueError('bucket or energy dual present')
         N=self.N=opt.N
         a=BASE/'scratch'
         xs,w=load(a/(opt.data+'.npz'))
@@ -63,6 +64,14 @@ class FixedDual:
                 h+=p
             self.h=h
         n=R.n+A.shape[1]
+        self.harm=[]
+        if opt.harmonic:
+            from harmonic import blocks,dummy
+            Z,B1,meta1=blocks(dummy(X),v,N,opt.harmonic,n,opt.maxek)
+            self.harm=[(spec,M.T@b.mat(Y)@M) for b,(spec,M) in zip(B1,meta1)]
+            B+=B1
+            A=np.column_stack([A,Z]);n+=Z.shape[1]
+            del Z
         self.tail=Y[n:-1]
         self.in_sample=A@Y[R.n:n]
         self.rhs=Y[-1]-opt.bias
@@ -79,6 +88,9 @@ class FixedDual:
         v,g=self.Z.eval(4,X,threads)
         if self.h is not None:u,f=induced_poly(X,self.h,self.N)
         else:u,f=eval_all(X,self.N,self.coeffs)
+        if self.harm:
+            q,d=all_harmonics(X,self.N,self.harm)
+            u+=q;f+=d
         return (u+v+self.count(X))*self.tot,(g+f)*self.tot
     def scores(self,X,threads=2,raw=False):
         out=np.empty(len(X))
@@ -86,6 +98,7 @@ class FixedDual:
             out[sl]=Y@self.F
             if not raw:
                 out[sl]+=(induced_poly(X[sl],self.h,self.N) if self.h is not None else eval_all(X[sl],self.N,self.coeffs))[0]+self.count(X[sl])
+                if self.harm:out[sl]+=all_harmonics(X[sl],self.N,self.harm)[0]
         return out*self.tot
     def check(self,ids):
         X=self.X[ids]

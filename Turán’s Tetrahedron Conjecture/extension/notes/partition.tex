@@ -1,0 +1,163 @@
+\subsection{Recovering a partition}\label{sec:partition}
+
+Choose a partition of the support, with any number of parts, minimizing
+the probability $D$ of disagreement between the undirected pairs and
+the complete multipartite graph of the partition. By
+\eqref{eq:localradius} and \eqref{eq:momentbounds},
+$.16<u_i<.507$. In particular
+\begin{equation}\label{eq:disagreement}
+ D\le 3Q/.16<.004.
+\end{equation}
+To see this, give the colours independent exponential clocks of rates
+$x_i$ and partition by the first clock in $N_i$. The first clock in
+$N_i\cup N_j$ is distributed proportionally to $x$ there, as follows
+by integrating its density against the other survival probabilities.
+On a missing pair the error probability is
+$x(N_i\triangle N_j)/x(N_i\cup N_j)$, and on a present pair it is
+$x(N_i\cap N_j)/x(N_i\cup N_j)$. The corresponding numerators
+averaged with their pair indicators are $2Q$ and $Q$ by permuting
+the three draws. Every denominator exceeds $.16$.
+
+Write $\alpha_J=x(J)$ for the mass of a part. For $i\in I$ of mass
+$\alpha=\alpha_I$ put
+\[
+ h_i=x(I\setminus N_i),\qquad f_{iJ}=x(N_i\cap J)\quad(J\ne I).
+\]
+Then $u_i=\alpha-h_i+\sum_{J\ne I} f_{iJ}$ and
+$D=\mathbb E(h_i+\sum_{J\ne I} f_{iJ})$. Moving $i$ to a singleton
+or another part cannot lower $D$, whence
+\begin{equation}\label{eq:move}
+ h_i\le\alpha/2,\qquad h_i+f_{iJ}\le(\alpha+\alpha_J)/2 .
+\end{equation}
+For instance, the old erroneous mass incident to $i$ in $I\cup J$
+is $h_i+f_{iJ}$ and the new mass is
+$\alpha-x_i-h_i+\alpha_J-f_{iJ}$.
+
+Let $t_J=x(N_i\cap J)$. Within each part count missing pairs from
+$N_i$ to its complement. Present pairs deducted in this count have
+total weight at most $D/2$, since they are internal errors and
+counted in only one direction. Thus $q_i\ge\sum_J t_J(\alpha_J-t_J)-D/2$.
+By \eqref{eq:localradius}, \eqref{eq:momentbounds} and
+\eqref{eq:disagreement}, every $i$ satisfies
+\begin{equation}\label{eq:penalty}
+       (u_i-m)^2+2\sum_J t_J(\alpha_J-t_J)<.030.
+\end{equation}
+
+We also have
+\begin{equation}\label{eq:partscalar}
+ \sigma=\sum_J\alpha_J^2<.363,\qquad
+ P=\frac29+\sum_J(\alpha_J^3-\alpha_J^2)<.003 .
+\end{equation}
+Indeed $|\sigma-s|\le D$. In \eqref{eq:globaliso}, replacing
+$u_i^2-u_i$ by $\alpha^2-\alpha$ costs at most
+$.84|u_i-\alpha|$, since $|u_i+\alpha-1|\le.84$. Hence
+$P\le\varepsilon+.84D-2Q<.003$ by
+\eqref{eq:disagreement} and \eqref{eq:momentbounds}.
+
+\begin{lemma}\label{lem:threeparts}
+The minimizing partition has exactly three parts. Each part mass is
+strictly between $.19$ and $.474$.
+\end{lemma}
+\begin{proof}
+The bound on $\sigma$ gives at least three parts.
+Write $a\ge b\ge c$ for the largest masses, $w=1-a-b$, and $z=w-c$.
+We first show $z<.04$. The scalar obtained by merging the tail into
+the third part of mass $w$ is
+\[
+ P_* =3(a-m)(b-m)(w-m)
+      =\tfrac34(w-m)\big((w-m)^2-(a-b)^2\big).
+\]
+The function $v(1-v)$ increases for $0\le v\le1/2$. All parts in
+the tail have mass at most $c\le m$, so
+\[
+  P-P_*\ge w\{w(1-w)-c(1-c)\}=wz(1-w-c).
+\]
+When $c\ge z$, use the stronger bound $P-P_*\ge cz(2-3w)$,
+by bounding the contribution beyond the third part by $z^2(1-z)$.
+
+Suppose $z\ge.04$. If $w\ge m$, then $b\le2/3-a$.
+For $a\ge.36$, bounding the other masses by $b$ in the scalar sum
+as in Theorem~\ref{th:multipart} gives $P\ge a(3a-1)/9>.003$.
+Thus $a<.36$. Also $b>.30$, since otherwise for $a\ge.30$,
+\[
+ P\ge2/9-(1-a)(a^2+.21)\ge2/9-.64(.36^2+.21)>.003,
+\]
+and for $a<.30$ simply use $P\ge2/9-.21$. Therefore $w<.40$,
+$a-b<.06$ and
+\[
+ P\ge -\tfrac34(.40-m)\,.06^2+m\cdot.04(1-.40-m)>.003 .
+\]
+
+Suppose instead that $w<m$. We have $w>.147$ from
+$(1-w)^2/2\le\sigma$. If $c\le w/2$ then
+\[
+ P\ge -\tfrac34(m-w)^3+\tfrac12 w^2(1-3w/2)>.003,
+\]
+using monotonicity starting at $.147$. For $c\ge w/2$ we have
+$(1-w)^2/2+w^2/4\le\sigma$, hence $w>.155$. If $w\ge.16$,
+\[
+ P\ge -\tfrac34(m-w)^3+.04(w-.04)(2-3w)>.003,
+\]
+again by monotonicity. For $.155<w<.16$ we have
+$c^2\le\sigma-(1-w)^2/2<.101^2$, thus $z>.054$.
+As $z\le w/2$, we obtain
+\[
+ P\ge -\tfrac34(m-.155)^3+.054(.155-.054)(2-3\cdot.16)>.003.
+\]
+This completes the proof that $z<.04$.
+
+If any $i$ lies after the first three parts, its non-neighbour masses
+$t_j$ in those three satisfy $0\le t_j\le(\alpha_j+z)/2$ by
+\eqref{eq:move}. The left side of \eqref{eq:penalty} is at least
+\[
+ \left(m-z-\sum_{j=1}^3 t_j\right)_+^2+
+                    2\sum_{j=1}^3 t_j(\alpha_j-t_j).
+\]
+This function is concave in each coordinate separately, so its minimum
+on the box is attained at a corner. With no positive coordinates the
+value exceeds $.030$. With one positive coordinate of part mass $v$,
+it equals
+\[
+ (m-3z/2-v/2)_+^2+(v^2-z^2)/2
+ \ \ge\ \tfrac23(m-3z/2)^2-z^2/2>.030.
+\]
+With exactly two positive coordinates their part masses have sum at
+least $1-a-z>1-.603-.04$ by the bound on $\sigma$. Their two terms
+in the second sum exceed $(1-.603-.04)^2/4-.04^2>.030$.
+With all three positive, that sum is
+$(a^2+b^2+c^2-3z^2)/2\ge (1-z)^2/6-3z^2/2>.030$.
+Every corner contradicts \eqref{eq:penalty}.
+Thus $z=0$. Finally any part of mass $v$ now satisfies
+$v^2+(1-v)^2/2<.363$, giving the claimed interval.
+\end{proof}
+
+\begin{lemma}\label{lem:localerrors}
+For each $i\in I$ and $J\ne I$,
+\[
+              2h_i+f_{iJ}<.1875 .
+\]
+\end{lemma}
+\begin{proof}
+Write $h=h_i,\ f=f_{iJ},\ r=\alpha_I-h,\ k=\alpha_J-f$.
+By \eqref{eq:move},
+$r+k\ge(\alpha_I+\alpha_J)/2>.263$ for every other part $J$.
+If $r\le.16$, then $h>.19-r$ and each external $k>.26-r$.
+Equation~\eqref{eq:penalty} implies
+\[
+ .030>(u_i-m)^2+2r(.19-r)+2(.26-r)(u_i-r)
+ \ge 2r(.19-r)+(.26-r)(2m-.26-r).
+\]
+The last expression decreases on $[0,.16]$ and exceeds $.030$
+even at $.16$. Thus $r>.16$.
+
+Suppose $k\le.08$. Then $u_i\ge r+f>.526-h-k$ and
+$r>.263-k>.526-m-k>0$. Put $t=.526-m-k$. We have
+$(u_i-m)^2+2rh\ge(t-h)_+^2+2th\ge t^2$.
+Consequently \eqref{eq:penalty} yields
+\[
+ .030>(.526-m-k)^2+2(.19-k)k .
+\]
+The right side decreases on $[0,.08]$ and exceeds $.030$
+at $.08$. Now $r>.16,\ k>.08$ and $2rh+2kf<.030$
+give the result.
+\end{proof}

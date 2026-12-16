@@ -166,3 +166,63 @@ permutation expansion in $\mathbb Z[\sqrt{-3}]$ and complex
 ball arithmetic at 176 and 288 bits. This gives a full rank
 entangled example.
 \end{example}
+
+\subsection{Allowing a complex qubit marginal}
+\begin{corollary}\label{cor:yodd}
+Keep \eqref{eq:realblocks} and allow arbitrary $\alpha$.
+In either Bob basis $M$, let $y_i$ be the conditional
+expectation of Alice's $Y$ given $M=i$.
+If $|y_1|=|y_2|$ in at least one of the bases, CQC holds,
+strictly for nonproducts with $xz\ne0$. A simultaneously
+absent pair is allowed.
+\end{corollary}
+\begin{proof}
+Use the involution for this basis first in \eqref{eq:conjbudget}.
+Write $N$ for the matched Alice observable and $\tau_i$ for
+Alice's qubit states conditioned on the Bob outcomes.
+Conjugation on Alice is in the fixed real basis. The two
+nondistinguished outcomes have equal weights. In the first step
+$\tau_0$ becomes $\Re\tau_0$ and the pair becomes
+$\nu,\bar\nu$, where $\nu=(\tau_1+\bar\tau_2)/2$.
+
+Write
+\[
+ l(\tau)=S(\Delta_N\tau)-S(\tau),\qquad
+ d(\tau)=S(\Re\tau)-S(\tau).
+\]
+Both functions are convex by joint convexity of relative entropy,
+using the respective averages in its second argument. Also
+$l(\tau)-l(\Re\tau)=d(\tau)$. Measuring only $M$ in the first
+term of $e_1$ gives the lower bound
+\[
+ p_0 d(\tau_0)+(1-p_0)
+ \left(\frac{l(\tau_1)+l(\tau_2)}2-l(\nu)\right),
+ \qquad p_0=\Pr(M=0).
+\]
+This follows by expanding the two relative entropies as
+differences of entropies on the conditional blocks.
+The bracket is nonnegative by convexity and conjugation invariance.
+Set $\mu=(\tau_1+\tau_2)/2$. When $y_1=-y_2$, $d(\mu)=0$.
+When $y_1=y_2$, $\nu=\Re\mu$ and the bracket is at least
+$l(\mu)-l(\Re\mu)=d(\mu)$. In either case convexity of $d$
+gives $e_1\ge d(\alpha)=d_\alpha$. Thus
+$G(\rho)\ge G(\rho_2)+e_2\ge0$.
+
+If equality holds with $xz\ne0$ then, as in the preceding proof,
+$\rho_2$ and then $\rho_1$ must be products. The other
+measurement table was fixed by the first involution, so one
+original measured information is zero. Equality thus requires
+a product by Lemma~\ref{lem:saturation}.
+\end{proof}
+
+More generally it suffices that the bracket be at least
+$d(\mu)$, which uses just two conditional qubits.
+In Example~\ref{ex:conjugation} one can add
+$uY\otimes I$ to $\rho$ at every sufficiently small nonzero
+real $u$. Full rank and negative partial transpose persist by
+continuity, and all registered probabilities remain fixed.
+The plane term has zero $Y$ bias in each measured column,
+since its only $Y$ coefficient on Bob is proportional to $Y_B$
+on the plane, and the compressed projectors are real.
+The new two nondistinguished $Y$ biases are consequently
+equal in each basis while $\Tr\alpha Y=6u\ne0$.

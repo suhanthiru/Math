@@ -171,6 +171,22 @@ impl Engine {
     fn idx(&self, i: usize, a: usize, b: usize) -> usize {
         i * D + MID + self.p3[a] - self.p3[b]
     }
+    // Try to fix a comparison using only unconditional relations. Save
+    // its positive dependence so extraction never needs to trust the LP.
+    fn impossible(&mut self, i: usize, a: usize, b: usize) -> bool {
+        let mut rows = self.basis[i].clone();
+        rows.push(Rel {
+            plus: a,
+            minus: b,
+            key: 0,
+        });
+        if let Some(cert) = Simplex::new().solve(&rows) {
+            self.conflicts.push((i, cert));
+            true
+        } else {
+            false
+        }
+    }
     fn lit(&mut self, i: usize, a: usize, b: usize) -> i32 {
         let id = self.idx(i, a, b);
         let val = self.table[id];
@@ -183,6 +199,10 @@ impl Engine {
             1
         } else if self.rank[i].dominates(b, a) {
             -1
+        } else if self.flags & 16384 != 0 && self.impossible(i, a, b) {
+            -1
+        } else if self.flags & 16384 != 0 && self.impossible(i, b, a) {
+            1
         } else {
             let key = self.cols.len() as i32;
             self.cols.push((
@@ -489,6 +509,19 @@ impl Engine {
                 if n > 0 && self.flags & 2048 != 0 {
                     complete = false;
                     continue;
+                }
+            }
+            if self.flags & 32768 != 0 {
+                if let Some(c) = self.core {
+                    for b in 1..1024 {
+                        let k = self.table[self.idx(i, c.base[i], b)].unsigned_abs() as usize;
+                        if k < 2 || seen[k] {
+                            continue;
+                        }
+                        seen[k] = true;
+                        let r = self.cols[k].1;
+                        need[i].push(if truth[k] > 0 { r } else { r.flip() });
+                    }
                 }
             }
             if self.flags & 512 != 0 {

@@ -8,7 +8,7 @@ const B:u32=119;
 const UNIT:i128=1<<B;
 
 #[inline(always)]
-fn mul(x:i128,y:i128)->i128 {
+pub(crate) fn mul(x:i128,y:i128)->i128 {
     let sign=(x^y)>>127;
     let a=x.unsigned_abs();
     let b=y.unsigned_abs();

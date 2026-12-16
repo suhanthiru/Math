@@ -1,0 +1,200 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{navy}{RGB}{23,46,67}
+\definecolor{teal}{RGB}{0,99,96}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={A local triangle bound for the order-45 Ramsey problem}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2ex plus -.5ex}{1ex}{\large\sffamily\bfseries\color{navy}}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1ex plus .3ex}{-.8em}{\normalfont\bfseries\color{teal}}}
+\def\ps@research{\def\@oddhead{\small\sffamily\color{teal}COMPUTATIONAL COMBINATORICS\hfill RAMSEY NUMBERS\quad / \quad DECEMBER 2026}
+\def\@oddfoot{\small\sffamily\color{navy}Local triangle counts\hfill\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\newcommand{\RR}{\mathcal{R}}
+\newcommand{\red}{\mathrm R}
+\newcommand{\blue}{\mathrm B}
+\begin{document}
+{\color{navy}\sffamily\bfseries\LARGE A local triangle bound for the order-45\\[3pt] Ramsey problem\par}
+{\color{teal}\rule{\linewidth}{1.1pt}}
+
+Call a red--blue colouring \emph{clean} if it has no monochromatic
+$K_5$. For an edge $e$ let $c_e$ be the number of its monochromatic
+triangles and $m_e$ the number of its monochromatic fours.
+
+\paragraph{Theorem.}
+In a clean colouring of $K_{45}$, some edge has $m_e\le18$.
+Every vertex whose red degree differs from 22 has such an incident
+edge in its less frequent colour. If every red degree is 22,
+some edge has $m_e\le17$.
+
+\paragraph{Local lemma.}
+In every graph $X$ on 20 or 21 vertices with no clique of size
+four and no independent set of size five, some vertex belongs to
+at most 18 triangles.
+
+\section{From the local lemma to order 45}
+In either colour a vertex has between 20 and 24 neighbours by
+$R(4,5)=25$ [1]. If its red degree differs from 22, take its smaller
+colour neighbourhood, of size 20 or 21. With that colour for edges,
+this graph $X$ has neither a clique of order four nor an independent
+five. A triangle of $X$ through $x$ corresponds exactly to a
+monochromatic four through the edge from the original vertex to $x$.
+The lemma gives the stated incident edge.
+
+Now suppose all degrees are 22. Every nonmonochromatic triple
+has two vertices at which its edges differ in colour. Thus the
+number of monochromatic triples is
+$\binom{45}{3}-45\cdot22^2/2=3300$. Consequently
+$\sum_e c_e=9900$, so the mean codegree is ten.
+If one codegree is below ten, the common neighbours in the edge
+colour induce a graph on at most nine vertices with no triangle
+or independent five. Such a graph has at most 17 edges. This
+follows from maximum degree four up to order eight, and the
+small enumeration on page 2 at order nine. Its edge count is $m_e$.
+
+In the remaining case $c_e=10$ for every edge. The incidence and
+parity argument in [2], pages 1--2, gives $m_e\le17$ somewhere.
+Only the small integer certificate in that argument is needed.
+This proves the theorem subject to the local lemma.
+
+\newpage
+\section{A complete split for the local lemma}
+Suppose $X$ is a counterexample of order $n$.
+The neighbours of a vertex induce a triangle-free graph with
+independence number at most four. Each of its degrees is at
+most four since a neighbourhood there is independent. Its edges
+count triangles at the original vertex, so it has at least 19
+edges. It must have at least ten vertices.
+
+Choose a vertex $x$ of maximum degree $k$ and put
+$C=N_X(x)$ and $D=V(X)\setminus(C\cup\{x\})$. We also use $C,D$
+for the induced graphs. $D$ has neither a clique nor an independent
+set of size four, the latter because it could be joined to $x$.
+Write $l=n-k-1$ and let $e_C,e_D$ count the two edge sets.
+
+\begin{center}\small
+\begin{tabular}{c|rrr@{\qquad}c|r}
+$|C|$ & All $(3,5)$ & With $\ge19$ edges & Maximum edges & $|D|$ & All $(4,4)$ \\\hline
+9 &290&0&17&6&84\\
+10&313&4&20&7&362\\
+11&105&48&22&8&2,079\\
+12&12&12&24&9&14,701\\
+13&1&1&26&10&103,706\\
+14&0&0&---&&
+\end{tabular}
+\end{center}
+The columns for $C$ and $D$ are separate lists, up to isomorphism.
+In particular $10\le k\le13$. The verifier generates both lists
+from the empty graph. At each order append a minimum-degree vertex
+in every possible way, retaining the forbidden-subgraph conditions.
+Deleting a minimum-degree vertex proves coverage by induction.
+The degree caps of four in $(3,5)$ and eight in $(4,4)$ hold at
+all intermediate orders. For the second, a larger neighbourhood
+would contradict $R(3,4)=9$. Isomorphism requires a bijection
+preserving every edge and nonedge. The supplied representatives
+are matched against the independent enumeration.
+
+The two parts may be labelled independently. Summing degrees in
+each part shows that the number of crossing edges must belong to
+both intervals
+\[
+ [9k-2e_C,\,k(k-1)-2e_C],\qquad
+ [10l-2e_D,\,kl-2e_D].
+\]
+At $k=10$ we use one additional choice of root, proved on page 3.
+For $k>10$ there is no further restriction on root choice.
+
+\newpage
+\section{The regular case and its root}
+If $k=10$, every degree of $X$ equals ten. For an edge $ij$ of
+$X$ set $p_{ij}=|N_X(i)\cap N_X(j)|$. Let $D_x$ denote the induced
+graph on the nonneighbours of $x$ other than itself, and let $T(H)$
+count triangles in a graph. There is a choice of $x$ such that
+\[
+  6T(D_x)\ \ge\
+    \sum_{i\in N_X(x)}\big(3p_{xi}^2+(n-30)p_{xi}\big).
+\]
+Indeed, a triangle $ijk$ has exactly
+$n-30+p_{ij}+p_{ik}+p_{jk}$ vertices adjacent to none of it,
+by inclusion--exclusion and the absence of a four-clique.
+None of its own vertices is counted. Each edge $ij$ occurs in
+$p_{ij}$ triangles. Hence the sum of the left sides over roots is
+$6(n-30)T(X)+6\sum_{ij\in E(X)} p_{ij}^2$.
+This is also the sum of the right sides, which proves the claim.
+At the root, $p_{xi}$ is the degree of $i$ in $C$.
+
+\section{The crossing rectangle}
+A row $T_i\subseteq D$, $i\in C$, lists the neighbours of $i$ in
+$D$. Put $W_i=N_C(i)$, of size $p_i$. The full neighbourhood of
+$i$ in $X$ consists of $x,W_i,T_i$. Here $W_i$ is independent,
+$x$ sees precisely $W_i$ in this neighbourhood, and the graph on
+$T_i$ is known. A previously assigned row $T_j$, $j\in W_i$,
+specifies the contacts $T_j\cap T_i$ of $j$ in $T_i$.
+
+The verifier tests whether these contacts extend to a triangle-free
+graph on $\{x\}\cup W_i\cup T_i$ with independence number at most
+four and at least 19 edges. It adds the vertices of $W_i$ directly.
+Their contact sets in $T_i$ must be independent, of size at most
+three. Permuting $W_i$ preserves this test, so the contacts are
+sorted with repetitions allowed. All submultisets of a valid
+completion are permitted. The generator uses a separate method,
+permuting whole neighbourhoods from its small catalogue.
+
+Further tests reject a fifth independent vertex, an edge of $D$
+with five common neighbours, and any vertex of $D$ unable to reach
+a degree in $[10,k]$. The common neighbours of an edge are independent
+because $X$ contains no four-clique.
+
+\newpage
+\section{Coverage and results}
+Use bit masks for the rows and consider a lexicographically least
+row tuple under the automorphisms of $C$. For $i<j$, if some such
+automorphism fixes every index below $i$ and takes $i$ to $j$,
+then $T_i\le T_j$ in integer order. Otherwise applying that
+relabelling makes the tuple smaller. This comparison also holds
+when the search assigns row $j$ first. The verifier finds these
+automorphisms by a direct bijection test.
+
+A proof node names an unassigned row. The verifier tries every
+permitted mask in increasing order, retesting the affected
+neighbourhoods. It reads one subproof for every such child.
+An empty domain or an impossible degree closes the node. A complete
+assignment would require a vertex in $D$ with fewer than 19 triangles
+to certify rejection there. No search branch reached that stage.
+
+\begin{center}\small
+\begin{tabular}{rr|rrr}
+$n$&$k$&Initial pairs&Nodes&Leaves\\\hline
+20&10&3,645&56,443&32,369\\
+20&11&49,328&571,421&313,438\\
+20&12&2,307&13,099&7,722\\
+20&13&24&76&59\\
+21&10&2,178&203,961&117,040\\
+21&11&604,243&75,423,497&42,551,611\\
+21&12&22,370&1,393,128&744,239\\
+21&13&345&5,047&2,701\\\hline
+&&684,440&77,666,672&43,769,179
+\end{tabular}
+\end{center}
+This exhausts the local counterexamples and proves the lemma.
+The calculation needs no extremal edge counts for graphs on
+20 or 21 vertices and no external graph catalogue.
+
+\paragraph{Proof scope.}
+The Lean file \texttt{Triangle.lean} derives the root choice
+directly from symmetric binary adjacency, degree ten and the
+four-clique prohibition, counting ordered triples. The Rust
+replay checks the finite search separately. The result leaves
+the global question of a clean colouring on 45 vertices open.
+
+{\small\raggedright
+[1] V. Angeltveit and B. D. McKay, \href{https://arxiv.org/pdf/2409.15709}{$R(5,5)\le46$}, introduction and Section 2. We use their degree interval and neighbourhood viewpoint.\par
+[2] \href{incidence.pdf}{An edge in at most 17 monochromatic fours}, companion note, row I. The small inequality checks are included in this replay.\par}
+\end{document}

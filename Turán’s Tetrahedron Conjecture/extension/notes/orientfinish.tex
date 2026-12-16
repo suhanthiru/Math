@@ -1,0 +1,105 @@
+\subsection{Paying for edited pairs}\label{sec:pay}
+We complete the proof of Theorem~\ref{th:orientstable}. For clarity,
+the weights of unordered pairs and directed paths in this subsection
+are products of the individual masses, with no permutation factor.
+
+\paragraph{Isolation.}
+The following lower bound compares $D_0$ in \eqref{eq:globaliso}
+to the scalar $P$ in \eqref{eq:partscalar}. Inside the expectation
+let $I$ be the part of the sampled colour $i$.
+\begin{align}
+ D_0\ge P+\mathbb E\bigg[
+ h_i(1-3h_i)+\sum_{J\ne I} f_{iJ}
+ \big(3(\alpha_I+\alpha_J)-1-6h_i-3f_{iJ}\big)
+                    \bigg].\label{eq:isoedit}
+\end{align}
+Indeed $D_0$ is $2/9-s$ plus the probability of an isolated slot.
+The change of $-s$ contributes
+$\mathbb E(h_i-\sum_{J\ne I}f_{iJ})$.
+A triple within one part loses isolation only if it has at least
+two arrows. These share a slot, so the loss is at most
+$3\mathbb E h_i^2$ by the union bound.
+
+For a missing cross pair $i\in I,\ j\in J$, count a third draw
+in $N_i\cap I$ as making $i$ isolated. If the third draw is
+also in $N_j$, count half, since either of the two slots in $I$
+can then be isolated. This gives at least
+$6x_i x_j(\alpha_I-h_i-f_{jI}/2)$, including all slot orders.
+The factor six counts an ordered isolated slot in $I$, the unique
+slot in $J$, and the remaining slot. The half weight applies also
+when the two colours in $I$ agree. Add the analogous expression
+for $J$ and sum over unordered cross pairs. This accounts only for
+part patterns of multiplicities two and one. The remaining gain is
+nonnegative. Rearrangement gives \eqref{eq:isoedit}.
+
+\paragraph{Directed squares.}
+Let $A_1,A_2$ be the two largest parts, of masses $a,b$.
+Write $H_j$ for the total weight of internal arrows in $A_j$,
+and $F_{12}$ for the weight of missing pairs between them.
+We claim that, with $d=m-c$,
+\begin{align}
+ \frac43d^3\le 3V+R+
+ 6\left[\max(d,b/2)H_1+\max(d,a/2)H_2+
+                 \frac{a+b}{4}F_{12}\right].\label{eq:editcycle}
+\end{align}
+
+Start with just the existing arrows between these parts. We construct
+a family of directed two-paths meeting every directed square, even
+after we fill in the missing cross pairs. For every initial square
+with both same-side diagonals missing, take one omitted triple.
+It exists by tetrahedron-freeness and is allowed, since the square
+is induced. Take the union of the selected paths. They cost at most
+$R/6$, since their three colours are distinct and each triple specifies
+just one directed path.
+
+For any internal arrow $i\to j$ in $A_1$, take all paths from $i$ to
+$j$ through $A_2$ or all those in the other direction, whichever
+collection is lighter. The two sets of possible middle vertices are
+disjoint, and the former is contained in the out-neighbours of $i$.
+Hence the cost is at most $x_i x_j\min(b/2,r_i)$, where $r_i$ denotes
+out-mass to the other part in the eventual completion. Do the same for
+$A_2$. Every initial square with a present diagonal contains a selected path.
+
+Insert missing cross pairs one at a time. For $i\in A_1,\ j\in A_2$,
+inserting $i\to j$ permits covering every newly formed square by
+taking all paths starting with this arrow, or all paths ending with it.
+The two costs divided by $x_i x_j$ are the current cross out-mass of $j$
+and cross in-mass of $i$. Reversing the arrow gives two further options.
+The four quantities sum to at most $a+b$, so choose an option costing
+at most $(a+b)x_i x_j/4$. This induction produces a cover of the
+completed bipartite tournament. Write $M$ for its weight.
+
+For $i$ in either large part, let $h_i^+$ be its original internal
+out-mass. We have $b_i\le r_i+c+h_i^+$ and therefore
+\[
+ (d-r_i)_+^2\le (b_i-m)^2+2h_i^+(d-r_i)_+.
+\]
+Apply Lemma~\ref{lem:squares} to the completion, using $a+b\ge2d$.
+Multiply its inequality by three. For $i\to j$ internal to $A_1$,
+combine the last display with the cost of the selected paths via
+\[
+ (d-r_i)_++\min(b/2,r_i)\le\max(d,b/2).
+\]
+The analogous bound for $A_2$ and the estimates on $6M$ prove
+\eqref{eq:editcycle}.
+
+\paragraph{Conclusion.}
+Retain two fifths of $3V+R$ and apply \eqref{eq:editcycle} to the
+other three fifths. Since $P=-3d^3/4+3d(a-b)^2/4$, this leaves the
+first two terms of \eqref{eq:orientstable}. It remains to lower-bound
+the error contribution in \eqref{eq:isoedit} after subtracting the
+charges in \eqref{eq:editcycle}. Each unordered erroneous pair occurs
+twice in the expectation. The coefficient of $h_i$ is at least
+\[
+ 1-3h_i-\tfrac95\max(d,a/2)
+      >1-3\cdot.09375-\tfrac95\cdot.237>.015
+\]
+by Lemmas~\ref{lem:threeparts} and \ref{lem:localerrors}. For a missing
+pair between the largest parts, the coefficient of $f_{iJ}$ is at least
+\[
+ (3-9/20)(a+b)-1-3(2h_i+f_{iJ})
+ > (3-9/20)\cdot\tfrac23-1-3\cdot.1875>.015 .
+\]
+For the other missing pairs it exceeds
+$3\cdot.526-1-3\cdot.1875>.015$. This gives $.015D$ and proves
+Theorem~\ref{th:orientstable}. \hfill$\square$

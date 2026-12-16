@@ -1,0 +1,48 @@
+\subsection{All oriented equality cases as layers}\label{sec:orientlayers}
+For a finite support there is a useful explicit form of the equality
+description. In each layer put a positive mass $\rho_j$ in each of three
+classes, with $\sum_j\rho_j=1/3$. Give the layer a sign, corresponding to
+one of the two cyclic orders on the classes. A pair from different
+classes is directed according to the earlier of its two layers, with
+the common layer used in case of a tie. Within each class all pairs
+are missing. Use every allowed triple.
+
+\begin{corollary}\label{cor:orientlayers}
+The equality cases in Theorem~\ref{th:oriented} are precisely these
+ordered layers, allowing arbitrary splitting of colours into twins.
+Consecutive equal signs may be combined.
+\end{corollary}
+\begin{proof}
+Assume equality, and normalize the weight of each class to one.
+For a colour in class $i$ let $t$ be its out-mass in class $i+1$,
+with class subscripts modulo three. Its out-mass in class $i-1$ is
+$1-t$. For vertices of $i$ their out-neighbour sets in $i+1$
+are nested by inclusion, since incomparable sets would give an
+induced directed square. Order each class by nonincreasing $t$,
+and replace the colours by intervals of the corresponding lengths
+in $[0,1]$. The matrix of arrows from $i$ to $i+1$ is then a
+downward closed diagram, up to boundaries of measure zero.
+Indeed row sets are nested and column sums in this matrix equal
+$t$ in class $i+1$. Rows or columns with equal sums coincide.
+
+Let $T_i$ be the step function of $t$ on class $i$. We have
+$T_{i+1}=T_i^*$ almost everywhere, where $f^*(v)$ is the length
+of $\{u:f(u)>v\}$. Transposition twice returns the original
+diagram up to its boundary. Since there are three classes, all
+$T_i$ coincide and are self-transpose. Either the largest value
+is one or the smallest is zero. In fact if the largest is less
+than one, the transpose has a nonempty interval of zeros.
+These two possibilities exclude one another since a positive
+interval of ones gives strictly positive column sums everywhere.
+
+In the first case remove all vertices with $t=1$ in each class,
+and in the second all vertices with $t=0$. The removed masses are
+equal and dictate the forward or reverse sign on every incident
+cross pair. Each remaining colour loses that same mass from its
+out-mass. Thus after renormalization the argument repeats until the
+finite support is exhausted. Conversely, in the displayed construction
+each colour has out-mass $1/3$, and a square with both diagonals
+missing would have to alternate between two classes. Its earliest
+vertex has its two cycle arrows both in or both out. Hence there
+is no such directed square. Theorem~\ref{th:oriented} applies.
+\end{proof}

@@ -86,6 +86,12 @@ def run(opt,extra=None,method=Equations):
         price=(-c-A.right(y))[~ids]
         s[~ids]=np.maximum(opt.slack,np.abs(price))
         x[~ids]=np.minimum(opt.mass,mu*opt.cross/s[~ids])
+        if opt.inflate:
+            # Reopen the old nearly complementary faces when the inserted
+            # rows have large negative prices. Preserve the original basis.
+            p=p+opt.inflate*cone.ones
+            y=y+opt.inflate*.0005*cone.ones
+            s=s+opt.inflate*.012/(.5+x)
         initial=Point(x,p,s,y)
         print('new rows',len(price),'violations',sum(price<0),'worst',min(price),'initial mu',mu,
               'inserted mass',x[~ids].sum(),flush=True)
@@ -125,6 +131,7 @@ def parser():
     p.add_argument('--harmonic',type=int,default=0)
     p.add_argument('--maxek',type=int,default=10)
     p.add_argument('--introduce',default='')
+    p.add_argument('--inflate',type=float,default=0.)
     p.add_argument('--mass',type=float,default=.004)
     p.add_argument('--slack',type=float,default=1.e-5)
     p.add_argument('--cross',type=float,default=.5)

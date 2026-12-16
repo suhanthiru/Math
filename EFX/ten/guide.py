@@ -6,10 +6,11 @@ from itertools import permutations
 import json
 from verify import N,cases,items,state
 
-def subsets(z):
+def subsets(mask):
+    z=mask
     while z:
         yield z
-        z=(z-1)&z
+        z=(z-1)&mask
 
 def word(y,m):
     return ''.join(next((str(i) for i in N if y[i] & (1<<k)),'4') for k in range(10))+(format(m,'x') if m else '')

@@ -1,0 +1,212 @@
+\section{The exact lower bound at a prescribed qubit marginal}\label{sec:lift}
+
+Allow a finite Bob of any dimension and two arbitrary finite
+measurements on him. All optimizations in this section keep the
+qubit marginal fixed. Relabel the qubit outcomes to make
+$x=\Tr\alpha X$ and $z=\Tr\alpha Z$ nonnegative. Write
+$y=\Tr\alpha Y$ and put
+\[
+ \ell=x+z,\qquad s=x^2+z^2,\qquad
+ f(t)=\tfrac12(1+t)\log(1+t)+\tfrac12(1-t)\log(1-t).
+\]
+Thus $f$ is the entropy deficit of a bit with bias $t$ and
+$f'(t)=\operatorname{arctanh}t$. Recall
+$T(s)=\operatorname{arctanh}(\sqrt{s})/\sqrt{s}$, with $T(0)=1$.
+Define the divided difference
+\[
+ A(u,v)=\frac{f'(u)-f'(v)}{u-v},\qquad A(u,u)=\frac{1}{1-u^2}.
+\]
+On the interval $s\le r\le\min\{\ell^2,1-y^2\}$ put
+\begin{align}
+ u_r&=(\ell+\sqrt{2r-\ell^2})/2,\qquad
+ v_r=(\ell-\sqrt{2r-\ell^2})/2,\label{eq:uvlift}\\
+ F(\ell,r,y)&=f(\sqrt{r+y^2})-f(u_r)-f(v_r).\label{eq:Flift}
+\end{align}
+The two numbers in \eqref{eq:uvlift} are nonnegative with sum
+$\ell$ and sum of squares $r$.
+
+\begin{theorem}[Optimal gap given Alice]\label{thm:lift}
+For every qubit marginal $\alpha$ the least possible gap is
+\begin{equation}\label{eq:liftmin}
+ \min_{s\le r\le\min\{\ell^2,1-y^2\}}
+          F(\ell,r,y)-F(\ell,s,y).
+\end{equation}
+The function minimized is convex in $r$. The bound is attained on
+$\mathbb C^2\otimes\mathbb C^4$ with a separable state and the
+standard and Fourier bases on Bob.
+
+For faithful $\alpha$, the following conditions are equivalent.
+\begin{enumerate}
+\item Every extension and every pair of Bob measurements satisfies CQC.
+\item CQC holds for all $2\times4$ extensions with the stated pair of bases.
+\item For every qubit state $\tau$ one has
+\begin{equation}\label{eq:relalpha}
+ D(\tau\Vert\alpha)\ge D(\Delta_X\tau\Vert\Delta_X\alpha)
+                   + D(\Delta_Z\tau\Vert\Delta_Z\alpha).
+\end{equation}
+\item The two absolute biases and the Bloch radius satisfy
+\begin{equation}\label{eq:swapsign}
+                 T(s+y^2)\ \ge\ A(x,z).
+\end{equation}
+\end{enumerate}
+Under \eqref{eq:swapsign}, if $xz>0$, the gap is strictly positive
+for every nonproduct. A pure $\alpha$ forces a product.
+\end{theorem}
+
+When \eqref{eq:swapsign} fails, the best state uses a pair of qubits
+with the same $Y$ component and interchanged $X,Z$ components.
+In particular, a negative gap in the qubit--qutrit problem would
+require the strict reverse of \eqref{eq:swapsign}. The reverse by
+itself gives a construction in dimension $2\times4$.
+
+\subsection{Convexity in the sum and sum of squares}
+
+Use \eqref{eq:uvlift} with $r$ now varying throughout
+$\ell^2/2\le r\le\min(\ell^2,1)$. Write
+\[
+ K(\ell,r)=f(\sqrt r)-f(u_r)-f(v_r).
+\]
+Extend $K$ by zero for $\ell^2\le r\le1$. The resulting domain
+$\{\ell\ge0,\ \ell^2/2\le r\le1\}$ is convex. Define
+$D_0(r,y)=f(\sqrt{r+y^2})-f(\sqrt r)$ for $0\le r\le1-y^2$
+and extend $F$ by $F=K+D_0$ on the common domain.
+
+\begin{lemma}[Convexity of the lifted entropy]\label{lem:lift}
+$K$ is convex and nondecreasing in $\ell$. Its Hessian is positive
+definite for $\ell^2/2<r<\min(\ell^2,1)$. The function $D_0$ is
+jointly convex in $(r,y)$ and nondecreasing in $r$.
+\end{lemma}
+\begin{proof}
+The integral $T(t)=\int_0^1(1-ta^2)^{-1}\,da$ gives
+$TT''>2(T')^2$ for $0\le t<1$ by strict Cauchy--Schwarz.
+Put $b=r+y^2$. The Hessian of $D_0$ has entries
+\[
+ \tfrac12(T'(b)-T'(r)),\qquad yT'(b),\qquad T(b)+2y^2T'(b)
+\]
+in the order $rr,ry,yy$. Its determinant is nonnegative since
+\[
+ \frac1{T'(r)}-\frac1{T'(b)}
+       \ \ge\ 2\int_r^b\frac{dt}{T(t)}
+       \ \ge\ \frac{2y^2}{T(b)}.
+\]
+Also $(D_0)_r=(T(b)-T(r))/2\ge0$. Continuity covers the boundary.
+
+For $K$, abbreviate $u=u_r,\ v=v_r,\ A=A(u,v)$ in the indicated
+open region, so $u>v>0$. Differentiation gives
+\begin{equation}\label{eq:Kgradient}
+ K_\ell=vA-f'(v)=uA-f'(u)>0,\qquad K_r=(T(r)-A)/2 .
+\end{equation}
+Positivity follows from $A>1/(1-v^2)\ge T(v^2)$.
+Both derivatives vanish on approach to $v=0,\ r<1$.
+They extend continuously to $u=v$ for $r<1$ by the divided
+difference formula. It remains to check the Hessian on the open
+region. This suffices by restricting to each line segment in the
+interior, gluing at $r=\ell^2$ with the same derivative, and
+then taking limits.
+
+Let $c_w=(1-w^2)^{-1}$ and $a=(u,v)^t$. Conjugating the Hessian
+by the Jacobian of $(u,v)\mapsto(\ell,r)$ gives
+\begin{equation}\label{eq:liftM}
+ M=\diag(A-c_u,A-c_v)+2T'(r)aa^t .
+\end{equation}
+Indeed the Hessian of the composition has the extra term $2K_r I$.
+The second diagonal entry of $M$ is positive. The determinant
+calculation below proves $\det M>0$.
+\end{proof}
+
+\subsection{Sign of the determinant}\label{sec:liftdet}
+
+The following verification uses a small polynomial test with
+rational coefficients. We give all its bounds and subdivisions.
+Set
+\[
+ p=uv,\quad t=\frac{(u-v)^2}{(1-p)^2},\quad d=1-t,\quad
+ w=\frac{p}{1-p},\quad L=(1-u^2)(1-v^2).
+\]
+Then $0<t<r<1$, $0<w<\sqrt d$, and the subtraction identity
+for $\operatorname{arctanh}$ gives
+\[
+ L=\frac{d}{(1+w)^2},\quad r=\frac{t+2w+2w^2}{(1+w)^2},\quad
+ 1-r=\frac{d-w^2}{(1+w)^2},\quad A=(1+w)T(t).
+\]
+Introduce
+\[
+ g(t)=\frac{1-(1-t)T(t)}t
+     =\int_0^1\frac{1-a^2}{1-ta^2}\,da
+     =\sum_{i\ge0}\frac{2t^i}{(2i+1)(2i+3)},\qquad U=1/g .
+\]
+Here $2T'(t)=g(t)/(1-t)$. As for $T$, the integral proves
+$gg''\ge2(g')^2$, so $U$ is concave with $U'(0)=-3/10$.
+Write $h=g(t)$ and
+\[
+ E=1-th^2,\qquad N=th(1-h)+wE,\qquad
+ j=\frac{g'(t)}h=\frac{2-(3-t)h}{2dth}.
+\]
+Expand the two-by-two determinant in \eqref{eq:liftM} to obtain
+\[
+ L\det M=Z+\frac{B}{(1-r)U(r)},\qquad
+ Z=LA^2-(2-r)A+1=-\frac{tN}{(1+w)d},\qquad
+ B=LAr-r+r^2-2p^2 .
+\]
+Thus we need $R=B/[-Z(1-r)]>U(r)$. Since $r>t$, it suffices
+to show $R>1/h-\eta(r-t)/h$ for any $\eta\le j=-hU'(t)$.
+Multiplication by $(1+w)^2(d-w^2)hN/w$ and collecting powers
+of $w$ gives the equivalent sign test
+\begin{align}
+ P&=(1+w)(a_0+a_1w+a_2w^2+Ew^3)
+       +\eta[2d+(2-t)w](d-w^2)N>0,\label{eq:liftP}\\
+ a_0&=d(1-h)((2-t)h-1),\notag\\
+ a_1&=d(3h-1-(4-t)h^2)+th(1-h),\qquad
+ a_2=1+th-2h^2 .\notag
+\end{align}
+
+For $t\ge15/16$ take $\eta=j$. Since
+$[2d+(2-t)w]/(1+w)\ge2d$ and $N\ge th(1-h)$, substitution gives
+\[
+ P/(1+w)\ge d(1-h)^2+a_1w+
+       [(4h-1)(1-h)-dh^2]w^2+Ew^3.
+\]
+Here $(1-h)/d=(T(t)-1)/t>6/5$, by the first 100 terms of
+$\sum_{i\ge0}t^i/(2i+3)$ at $15/16$. Thus the quadratic
+coefficient is positive and
+$a_1/d\ge 3h-1-49h^2/16+9h/8>0$ by concavity and the endpoint
+values on $[2/3,1]$.
+
+For $0\le t\le15/16$ take $\eta=3h/10$. Use the piecewise linear
+function $H$ obtained by interpolation of the two rows
+\[
+\begin{array}{c|rrrrrr}
+ t&0&3/8&5/8&4/5&9/10&15/16\\ \hline
+ 1000H(t)&667&727&786&847&899&925 .
+\end{array}
+\]
+Then $H(t)-1/200\le g(t)\le H(t)$. For the upper bound check
+the six knots using the first 100 terms and remainder at most
+$t^{100}/201$, then use convexity. For the lower bound take the
+tangent of that truncated series at each interval midpoint and
+compare with $H-1/200$ at the two endpoints.
+
+On each interval substitute $t$ affine in $[0,1]$,
+$h=H(t)-b/200$ with $0\le b\le1$, and $w$ affine on each of
+$[0,1/5],[1/5,2/5],[2/5,1]$. The polynomial \eqref{eq:liftP} in
+the three unit variables has degrees at most $(6,3,4)$.
+The following are the floors of $10^6$ times the smallest
+Bernstein coefficient at those degrees, with intervals in
+increasing order.
+\[
+ \begin{pmatrix}
+ 9986&2749&10862\\
+ 1657&1324&24053\\
+ 316&3988&50643\\
+ 281&9916&65949\\
+ 36&12437&57233
+ \end{pmatrix}
+\]
+For a direct replication, replace each monomial of degree $i$
+in one variable by the coefficient array
+$\binom{k}{i}/\binom{n}{i}$ for $0\le k\le n$ at degree $n$,
+and take products across the variables. The identity follows
+from the binomial theorem. The basis polynomials
+$\binom nk z^k(1-z)^{n-k}$ are nonnegative and sum to one,
+so the 2100 signs prove \eqref{eq:liftP}. This completes
+Lemma~\ref{lem:lift}.

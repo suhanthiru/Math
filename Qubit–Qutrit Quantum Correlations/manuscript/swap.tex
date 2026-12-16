@@ -1,0 +1,125 @@
+\subsection{Reduction to two interchanged biases}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lift}]
+For the lower bound we may use rank-one projective measurements
+on Bob in a common larger space. Indeed, refine any measurement
+by decomposing its effects into rank-one terms $a_j a_j^\dagger$.
+Forgetting the refinement can only decrease the measured
+information by the classical log-sum inequality. The map
+$\psi\mapsto(a_j^\dagger\psi)_j$ is an isometry. Pad both
+isometries with zeros to the same dimension. A unitary carrying
+one isometry to the other exists by completing orthonormal systems,
+so two bases suffice on the same extension. The quantum mutual
+information is unchanged.
+
+Let $q_j$ be the outcome probabilities for $Q$ and $(a_j,b_j,c_j)$
+the corresponding conditional Bloch vectors. Discard terms of
+zero weight. Pinching Bob in $D(\rho\Vert\Delta_X\rho)$ and
+subtracting $D(\alpha\Vert\Delta_X\alpha)$ gives
+\begin{equation}\label{eq:crosslift}
+ G\ge I(X:B)-I(X:R)+I(A:Q)-I(X:Q)-I(Z:Q).
+\end{equation}
+The first difference on the right is nonnegative. Write
+$k(a,b,c)=f(\sqrt{a^2+b^2+c^2})-f(a)-f(c)$.
+By the direct sum entropy formula the last three terms sum to
+$\mathbb E_Q k(a_j,b_j,c_j)-k(x,y,z)$. Let
+$r_0=\mathbb E_Q(a_j^2+c_j^2)$, so $s\le r_0\le1-y^2$.
+By Lemma~\ref{lem:lift},
+\begin{align}
+ \mathbb E_Q k(a_j,b_j,c_j)
+ &=\mathbb E_Q F(|a_j|+|c_j|,a_j^2+c_j^2,b_j)\notag\\
+ &\ge F(\mathbb E_Q(|a_j|+|c_j|),r_0,y)
+ \ \ge\ F(\ell,r_0,y).\label{eq:liftjensen}
+\end{align}
+If $r_0>\ell^2$ the last expression is at least
+$F(\ell,\ell^2,y)$ by monotonicity of $D_0$.
+This proves the lower bound.
+
+Conversely take any $r$ in \eqref{eq:liftmin}.
+As $(u_r-v_r)^2=2r-\ell^2\ge(x-z)^2$, the two vectors
+$(u_r,y,v_r)$ and $(v_r,y,u_r)$ have a convex combination equal
+to $(x,y,z)$. When $u_r>v_r$ the weight of the first is
+$(x-v_r)/(u_r-v_r)$. Denote the two states by $\tau_1,\tau_2$
+and their weights by $p_1,p_2$. Take
+\begin{equation}\label{eq:flagslift}
+ \rho=\sum_{i=1}^2 p_i\tau_i\otimes P_{e_i},\qquad
+ e_1=(1,0,1,0)^t/\sqrt2,\quad e_2=(0,1,0,-1)^t/\sqrt2 .
+\end{equation}
+The standard and Fourier bases on $\mathbb C^4$ are mutually
+unbiased. In each, the two vectors have disjoint supports,
+one on even and one on odd indices starting at zero. Both
+readouts therefore recover the label. The quantum mutual
+information is the Holevo information of the same two qubits.
+It follows that $G=F(\ell,r,y)-F(\ell,s,y)$.
+
+For faithful $\alpha$ with $xz>0$, the interval has positive
+length and $F_r(\ell,s,y)=(T(s+y^2)-A(x,z))/2$ by
+\eqref{eq:Kgradient}, using the right derivative if $x=z$.
+For $xz=0$ the interval is a point and \eqref{eq:swapsign}
+holds since $A(x,z)=T(s)$. Convexity now proves the equivalence
+of conditions 1, 2 and 4.
+
+For condition 3, use a supporting plane of $F$ at $(\ell,s,y)$.
+Put $p=xA(x,z)-f'(x)=zA(x,z)-f'(z)$, which is nonnegative.
+The first-order remainder of $k$ at $(x,y,z)$ is the difference
+of the two sides of \eqref{eq:relalpha}. Indeed for
+$-S(\tau)=\Tr\tau\log\tau$ this remainder is $D(\tau\Vert\alpha)$,
+and the scalar remainders are the two measured relative entropies.
+Thus for $\tau$ with Bloch vector $(a,b,c)$ the difference satisfies
+\begin{align}
+ &D(\tau\Vert\alpha)-\sum_{J=X,Z}D(\Delta_J\tau\Vert\Delta_J\alpha)
+ \notag\\[-2pt]
+ &\qquad\ge p(|a|+|c|-a-c)
+   +\tfrac12\big[T(s+y^2)-A(x,z)\big]\big[(a-x)^2+(c-z)^2\big].
+ \label{eq:swaptangent}
+\end{align}
+Here the quadratic term is the remainder from the change of
+coordinate $r=a^2+c^2$. The derivatives at equal or zero biases
+follow by continuity from the interior, including $x=z=0$.
+This proves $4\Rightarrow3$. Averaging 3 over the $Q$ ensemble
+and using \eqref{eq:crosslift} proves $3\Rightarrow1$.
+
+Finally suppose $xz>0$ and \eqref{eq:swapsign} holds. For any
+$r_0>s$ the last bound in \eqref{eq:liftjensen} is strictly
+greater than $F(\ell,s,y)$. This follows from strict convexity
+along the initial open interval, followed if necessary by
+monotonicity of $D_0$. Hence equality forces $r_0=s$ and
+$a_j=x,\ c_j=z$ almost surely. Strict convexity of
+$b\mapsto f(\sqrt{s+b^2})$ then gives $b_j=y$ as well.
+In particular $I(Z:Q)=0$ so equality requires
+$I(A:B)=I(A:R)=I(X:R)$. In the ensemble given $R$, every
+Alice state must therefore attain equality when pinched in $X$
+relative to $\alpha$. By Lemma~\ref{lem:saturation}, the ratios
+are diagonal in $X$ and commute with $\alpha$. Since $z>0$ they
+are scalar, so $I(A:R)=0$ and the state is a product.
+For a pure marginal, positivity confines the full support to
+that marginal ray tensored with Bob.
+\end{proof}
+
+\begin{corollary}[A sharp threshold on the unmeasured component]
+\label{cor:ycrit}
+Let $t_*\in(0,1)$ be the unique interior solution of
+\[
+ t_*T(t_*)^2+T(t_*)=(1-t_*)^{-1},\qquad
+ y_*=\sqrt{t_*+2/T(t_*)-2}.
+\]
+Then $0.3239828951032<y_*<0.3239828951033$.
+If $|y|\ge y_*$, CQC holds for every extension and all Bob
+measurements. Every smaller value of $|y|$ allows a violation
+with a four-dimensional Bob.
+\end{corollary}
+\begin{proof}
+At fixed $\ell,y$, $F_r$ is nondecreasing. At $r=\ell^2/2$
+its right limit is $[T(r+y^2)-1/(1-r/2)]/2$ for $\ell>0$.
+Nonnegativity there amounts to
+$y^2\ge t+2/T(t)-2$ for $t=r+y^2$.
+The right side is strictly concave since $TT''>2(T')^2$.
+It has derivative $1/3$ at zero and tends to $-1$ at one,
+so its maximum is attained at its unique interior critical point,
+given by the stated equation. The bounds follow by enclosing
+$t_*$ between $0.526884245702121$ and $0.526884245702123$.
+For example use the first 85 terms of $T$ and the tail bound
+$t^{85}/[171(1-t)]$ at these rational endpoints.
+Conversely choose $x=z=\sqrt{1-1/T(t_*)}$. For $|y|<y_*$
+one has $s+y^2<t_*$, so \eqref{eq:swapsign} fails.
+\end{proof}

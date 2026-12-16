@@ -1,0 +1,22 @@
+\begin{example}[A full rank qubit--qutrit application]\label{ex:lift}
+Use the standard and Fourier bases on both systems, and let
+\[
+ M=\begin{pmatrix}2&0\\1+i&2\end{pmatrix},\quad
+ \phi=(|00\rangle+|11\rangle)/\sqrt2,\qquad
+ \rho=\frac15(M\otimes I)
+       \left(\tfrac13 P_\phi+\tfrac19 I_6\right)(M^\dagger\otimes I).
+\]
+The middle factor has qubit marginal $I_2/2$. Thus $\alpha=MM^\dagger/10$
+has trace one and signed biases $(2/5,2/5,-1/5)$ in $X,Y,Z$ order.
+Both tested qubit laws are biased. The Bob laws are
+$(19,16,10)/45$ and, up to ordering,
+$(34,28+2\sqrt3,28-2\sqrt3)/90$. In particular neither is uniform.
+The state is positive definite. The middle factor has a partial
+transpose with eigenvalue $1/9-1/6<0$ on the antisymmetric vector.
+Invertible congruence preserves this negative direction after
+partial transpose. This proves entanglement, since a separable
+state has positive partial transpose term by term.
+Corollary~\ref{cor:ycrit} and the strict part of
+Theorem~\ref{thm:lift} give $G>0$. This example falls outside the
+fair-qubit and equal two-branch hypotheses of~\cite{zq}.
+\end{example}

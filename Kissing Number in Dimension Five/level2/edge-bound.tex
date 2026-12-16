@@ -10,6 +10,8 @@
 \newcommand{\bottomrule}{\hline}
 \renewcommand{\arraystretch}{1.14}
 \raggedbottom
+\let\oldtt\texttt
+\renewcommand{\texttt}[1]{\textup{\oldtt{#1}}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -250,6 +252,7 @@ The bound applies at every degree of a sum-of-squares proof of
 the pointwise constraints. It settles the side of 43 for this pointwise
 kernel, which was left undecided in the numerical tests in \cite{nyam}.
 It supplies neither an upper bound of 42 nor a code with 43 points.
+
 \section{A separate test at fixed cardinality}\label{sec:fixed}
 The variable-size obstructions do not by themselves rule out a proof
 using the hypothesis that there are exactly 43 points. Here we describe
@@ -328,6 +331,7 @@ with integer multipliers on the accumulated union sectors. It uses
 $6,12,3$ unordered subset pairs, respectively, and the corresponding
 weighted error bound.
 
+
 \subsection{A larger family of rooted tests}
 We record more four-point inequalities that include the degree-nine
 family. For a distinguished pair $x,y$ write $t=x\cdot y$,
@@ -343,12 +347,21 @@ $C_0(z,w)=1$, $C_1(z,w)=P_{zw}$ and
 \[
  j C_j=(2j-1)P_{zw} C_{j-1}-(j-1)P_{zz}P_{ww} C_{j-2}\quad(j\ge2).
 \]
-Each $C_j$ is a positive semidefinite kernel. For nonzero projections
-this follows from the addition formula for degree-$j$ spherical
-harmonics in dimension three and multiplication by the $j$th power of
-each length. Equivalently they are the Gram kernels of harmonic tensors
-with a positive normalization. Zero projections follow by continuity.
-The constant kernel at $j=0$ also handles antipodal roots.
+The required kernels $C_0,\ldots,C_3$ are positive semidefinite.
+Here is an elementary verification including singular projections.
+Let $p_z\in\R^3$ have Gram matrix $P$, taking $p_z=0$ for
+antipodal roots. The first two kernels are immediate. Write
+$a=p_z$, $b=p_w$. The Frobenius inner product of
+$aa^\T-\|a\|^2 I/3$ and its analogue for $b$ equals
+$(a^\T b)^2-\|a\|^2\|b\|^2/3=2C_2/3$.
+For the last one use
+\[
+ T(a)_{ijk}=a_i a_j a_k-\frac{\|a\|^2}{5}
+   (a_i\delta_{jk}+a_j\delta_{ik}+a_k\delta_{ij}) .
+\]
+All traces vanish, so the inner product of $T(a)$ with $T(b)$
+is its inner product with $b^{\otimes3}$, namely
+$(a^\T b)^3-3\|a\|^2\|b\|^2(a^\T b)/5=2C_3/5$.
 
 Use the following matrices, for one test function $g$ at a time,
 and all polynomials $f$ in the indicated space:
@@ -399,6 +412,235 @@ $\nu$. For copies of the data in the project, a row $(r,k,L,H,l,h)$
 means $I=[L,H)/256$, $J=[l,h)/256$. The names
 \texttt{star}, \texttt{both}, \texttt{either} denote the three choices
 of $r$, in that order.
+
+
+\begin{theorem}\label{thm:fixed}
+At prescribed size $n=43$, the kernel $(14,20)$ with every marginal
+identity, both degree-nine edge localizers, the 13 blocks in \eqref{tworoot}, and the 48 integer cuts
+in \texttt{certificates/counts1.json} admits a feasible moment table.
+\end{theorem}
+\begin{proof}
+Normalize the positive weights in \texttt{certificates/fix1420.npz}
+to define the probability measure $\nu$ in \eqref{lift}. Treat the
+binary64 data as exact dyadics. Its file digest is
+\begin{center}\ttfamily
+e491edf15dfe591e948c2bbb5290a82f\\
+00c1dd7c7cc7631fc7cc5a71e0438968
+\end{center}
+The table has 28,287 admissible rows. All 60 reduced kernel blocks
+in \eqref{fixed-k} pass after the arithmetic error correction. The
+two edge localizers are positive definite. For these checks run
+\texttt{exact\_fixed.py}. The smallest expectation among the 48
+counting tests, verified in \texttt{countcheck.py}, equals
+\[
+ \frac{197603732808770812738682}{1707384514602371817730995}>0 .
+\]
+All 13 matrices in \eqref{tworoot} through total degree nine
+passed the separate integer test in \texttt{rootexact.py}.
+The counting data have SHA-256
+\begin{center}\ttfamily
+8d249a482634bf3d980953f6efffd245\\
+b2745ca35b75cdc544055899684adac9
+\end{center}
+\end{proof}
+
+
+\section{A separating inequality of total degree eight}
+Consider a second use of the same edge polynomial $h_1$.
+For any $h\ge0$ on $\I$, define
+\begin{equation}\label{centroid}
+ G_h(C)=\Big\|\sum_{z\in C} z\Big\|^2
+          \sum_{e\in\binom C2}h(t_e)\ge0 .
+\end{equation}
+Both factors depend on at most two sites per term, so the product
+fits in the same four-point program. For a marked $e=\{x,y\}$ in
+an atom $A$, multiply $h(t_e)$ by
+\[
+ \begin{cases}
+  2(1+t_e)& A=e,\\
+  1+2(t_{xz}+t_{yz})& A=e\cup\{z\},\\
+  2t_{zw}& A=e\cup\{z,w\}.
+ \end{cases}
+\]
+These expressions collect the terms of the norm square by the union
+of their indices with $e$. In particular a term on pairs is necessary,
+and the polynomial degree is at most $\deg h+1$.
+
+\begin{proposition}\label{prop:centroid}
+For the three base tables above, the sign test \eqref{centroid}
+passes for all nonnegative polynomial weights through degree six.
+All three violate \eqref{centroid} for $h_1$, of degree seven.
+\end{proposition}
+\begin{proof}
+Let $\widehat G(h)$ denote the corresponding linear functional on
+the table. Exact intervals are given here, dividing by the number
+of pairs only for the prescribed-size table.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+File & Lower bound & Upper bound\\
+\midrule
+\texttt{1420.json.gz} & $-4.53014$ & $-4.53013$\\
+\texttt{1422.json.gz} & $-4.57343$ & $-4.57342$\\
+\texttt{fix1420.npz}, per pair & $-0.008510$ & $-0.008509$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The check in \texttt{energyexact.py} groups terms by $e$.
+Independently, \texttt{standalone.py} and \texttt{centroid.py}
+sum over subconfigurations by inclusion-exclusion. For example, for
+the last row the contribution of a four-set $A$ to the per-pair
+average is
+\[
+ \frac1{12}\left[
+ (n-2)(n-3)G_h(A)
+ -(n-2)(n-4)\sum_{|T|=3}G_h(T)
+ +(n-3)(n-4)\sum_{|T|=2}G_h(T)
+ \right],
+\]
+summing over subsets of $A$. This follows from \eqref{lift}. For
+degree six, the two interval localizers have sizes four and three
+and are positive definite in each of the three tests. This proves
+minimality of degree seven for this scalar family on each listed
+table, with no claim about all four-point inequalities.
+\end{proof}
+
+Thus at size 43 the new inequality can cut off a table that survives
+the degree-nine edge family, the kernel $(14,20)$, all cardinality
+identities, and the indicated 48 integer cuts. Removing particular
+tables does not imply that the optimum of the augmented program is
+smaller.
+
+
+\subsection{Unprojected harmonics with the two root sites retained}\label{sec:harm}
+Let $\phi_j(a)$ be the normalized degree-$j$ real spherical harmonic
+feature vector on $S^4$. Its inner product is $Z_j(a^\T b)$, where
+\[
+ Z_0=1,\qquad Z_1(t)=t,\qquad
+ (j+3) Z_{j+1}(t)=(2j+3)t Z_j(t)-j Z_{j-1}(t).
+\]
+This normalization follows from the spherical harmonic addition
+formula in dimension five. One can take the coordinates to be an
+orthonormal harmonic basis divided by the square root of its dimension,
+with probability area measure. This makes the squared lengths one by
+orthogonal invariance and integration. The invariant inner product
+is the normalized zonal polynomial of that degree.
+
+For $\sigma\in\{1,-1\}$ consider the additional nonnegative expression
+\begin{equation}\label{full}
+ \sum_{e=\{x,y\}} g(t)
+ \left\|p(t)(\phi_j(x)+\sigma\phi_j(y))+
+        \sum_{z\notin e} f(t,u_z,v_z)\phi_j(z)\right\|^2 .
+\end{equation}
+Here $f(t,v,u)=\sigma f(t,u,v)$. This parity makes the value independent
+of the orientation chosen for $e$. Use the same two choices of $g$
+as in \eqref{tworoot}, now with $d=9-j$ and $1\le j\le9$.
+The degree of $p,f$ is at most $\lfloor(d-\deg g)/2\rfloor$.
+Include the pure $p$ block even when the alternating space for $f$
+is zero. The 34 blocks use all monomials in the indicated spaces.
+Taking $p=f$ depending on $t$ alone, $j=1$ and $\sigma=1$ gives
+the centroid test with weight $gp^2$. Thus \eqref{full} includes
+all nonnegative polynomial weights through degree eight in
+\eqref{centroid}, by \eqref{even}.
+
+For implementation set $a=\binom{n-2}2^{-1}$, $b=(n-3)^{-1}$.
+For each marked edge of a quadruple use the following scalar form
+multiplied by $g(t)$, with $A\setminus e=\{z,w\}$:
+\begin{align*}
+ 2a(1+\sigma Z_j(t))p^2
+ &+2bp\sum_{q\in\{z,w\}}\big(Z_j(u_q)+\sigma Z_j(v_q)\big) f_q\\
+ &+b(f_z^2+f_w^2)+2Z_j(t_{zw})f_z f_w .
+\end{align*}
+This is exactly the lift \eqref{lift} of the three union sizes.
+For \eqref{tworoot} the two diagonal terms instead contain
+$b C_j(q,q)$, the last term has $C_j(z,w)$, and $p=0$.
+
+
+\subsection{A finite nonimplication without a degree cutoff on the kernel}
+A small example isolates an issue at an antipodal edge.
+
+\begin{proposition}\label{prop:toy}
+At prescribed size five there are nonnegative moments through four
+sites satisfying all marginal identities, every PSD kernel on sets
+of size at most two, \eqref{square} with every nonnegative edge
+weight, and \eqref{tworoot} at every harmonic and polynomial degree.
+They obey \eqref{centroid} for all nonnegative polynomial weights
+of degree at most five, yet violate it for a polynomial of degree six.
+\end{proposition}
+\begin{proof}
+Use the eight sites
+\[
+ x=e_1,\quad y=-e_1,\qquad
+ z_i^\pm=(e_5\pm\sqrt7\,e_{i+1})/\sqrt8,\quad i=1,2,3 .
+\]
+Their distinct-site inner products are $-1,-3/4,0,1/8$.
+Give a five-set weight 10 if it omits at least one of $x,y$. Otherwise
+give it weight $-1$ if it contains exactly one of $z_i^+,z_i^-$ for
+every $i$, and $+1$ in the other cases. The sum of weights is
+$36\cdot10+12-8=364$. Let $m_I$ be the sum of weights on five-sets
+containing $I$. We use $m_I/364$ only up to $|I|=4$.
+
+All 163 such $m_I$ are nonnegative. The size identities follow by
+counting inside each five-set. For the matrix $(m_{e\cup f})_{e,f}$
+on the 28 pairs, all leading principal minors are positive. The
+empty and singleton indices are linear combinations of the pair
+indices by the size identities. Hence the full matrix pairs
+nonnegatively with every PSD kernel on these indices, at any degree.
+
+Fix an edge $e\ne\{x,y\}$. The matrix
+$(m_{e\cup\{z,w\}})_{z,w\notin e}$ on the six remaining sites is positive
+definite. Its possible determinants are $249777000$, $40294875600$
+and $53007339600$, with multiplicities $12,12,3$. This proves the
+required inequalities for every positive kernel on these six sites.
+For the exceptional pair $e=\{x,y\}$ the polynomial $P_{zw}$ is zero,
+so every positive-order term in \eqref{tworoot} vanishes. At order
+zero all legs are $(0,0)$ and only the total of this conditional matrix
+matters. Its total is $36$. The exceptional pair also contributes
+zero to \eqref{square}. This proves both rooted claims.
+
+In the order $-1,-3/4,0,1/8$ the coefficients of the unnormalized
+functional $364\,\widehat G(h)$, summed over marked pairs, are
+$-6,2004,5244,8298$. The two degree-five localizers are positive definite.
+For $h(t)=[t(4t+3)(8t-1)]^2$ only the negative entry survives, giving
+\[
+ \widehat G(h)=-6\cdot81/364=-243/182 .
+\]
+The standard-library script \texttt{energy5.py} verifies the finite
+counts, determinants, and both expansions of the last functional.
+The signed distribution on five-sets is only a description of the
+four-site data. The proposition concerns these tests at size five.
+\end{proof}
+
+
+\section{A rejected sub-43 candidate at (14,24)}\label{sec:reject}
+We include a negative control to distinguish the finite search from a
+pointwise certificate. We found a sampled dual using both matrices
+in \eqref{odd} with $r=3$. Replace its coefficient blocks by products
+of integer factors and their transposes, then apply a common positive
+normalization so the singleton inequality has kernel value $-1$.
+For the particular factors in \texttt{rejected/trial1424.json.gz}
+the resulting objective lies strictly between $42.763645$ and $42.763646$.
+The pointwise constraints fail at each of the following inputs.
+Here $v$ is the full left side of \eqref{dual}, including the edge term.
+The entries are in lexicographic order $12,13,14,23,24,34$ for size four,
+with absent pairs omitted for smaller sizes.
+\begin{center}
+\begin{tabular}{clrr}
+\toprule
+Size & Off-diagonal entries & Lower bound on $10^8v$ & Upper bound\\
+\midrule
+2 & $29/64$ & 11476 & 11477\\
+3 & $(-9,5,1)/16$ & 11262 & 11263\\
+4 & $(2,8,-12,-12,8,-15)/16$ & 305990 & 305991\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script \texttt{reject.py} checks the Gram domains and these strict
+inequalities by integer and rational arithmetic. The pair already
+precludes a repair by changing only the edge coefficients, since every
+$b_h$ vanishes on pairs. The table rejects these particular factors.
+A separate feasibility argument would be needed to rule out every
+other candidate at the same kernel degrees.
 \section{Exact separation and repairs at smaller degrees}\label{sec:other}
 Nyam-Osor's November tables and December update \cite{nyam} supply
 useful controls for \eqref{witness}. Each stored binary64 number in the
@@ -603,6 +845,38 @@ The Rust build checks overflow. For a block of size $s$ we subtract
 $s\epsilon I$ from the integer approximation. Positivity of all leading
 minors by fraction-free elimination proves the enclosed block positive
 definite, since the error has spectral norm at most $s\epsilon$.
+
+
+\paragraph{Rooted tests in fixed-point arithmetic.}
+The program \texttt{auxiliary.py} checks the two kinds of rooted matrices
+using the same $U$ and weight scale. Entries of the monomial basis are
+divided by two after symmetrizing or antisymmetrizing, and $g$ is divided
+by four. These changes give a common positive matrix scaling. Count errors
+in units of $1/U$. For degrees at most 12, ordinary powers of a Gram
+entry incur at most 12 units. The projected entries incur at most 8 units
+by evaluating the displayed products separately. Their exact magnitudes
+are at most one, including for the diagonal. The product of two projected
+diagonals incurs at most 18 units. For the normalized harmonic recurrence
+the next error is at most $2e_j+e_{j-1}+4$ by the bounds on its
+coefficients and $|t|\le1$. For the projected recurrence through order
+four a bound is $2e_j+e_{j-1}+64$, using the exact magnitude bound one
+from the addition formula and the bounds for the arguments just given.
+Both yield fewer than $2^{24}$ units, including for the projected
+diagonal powers. Each scaled basis value incurs fewer than 50 units,
+and the two cardinality coefficients incur at most one each.
+In the formulas after \eqref{full}, each matrix entry for a marked
+edge sums at most four weighted products. Each product uses at most
+one kernel value or the sum of two, at most two basis values, at most
+one cardinality coefficient and one scaled weight and interval factor.
+All factors except sums (at most four) have exact magnitude at most one.
+Propagating the above errors and one unit per product gives less than
+$2^{36}$ units per marked edge. The scaled total weight is below four.
+Accounting for the six marked edges and $n\ge5$, the magnitude of any
+accumulator is less than $4\cdot6\cdot(3/4)\cdot5+1<256$.
+The code subtracts $6m\,2^{36}$ times the block size on each diagonal
+before checking positive definiteness. An additional small exact check
+in \texttt{audit\_aux.py} uses rational determinants and the explicit
+finite Gegenbauer sum, checking all entries independently.
 
 \paragraph{Discovery versus verification.}
 We solved finite moment problems using a primal-dual interior-point

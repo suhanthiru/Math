@@ -1,0 +1,171 @@
+\section{The bound for general oriented pairs}\label{sec:oriented}
+
+Assign to every unordered pair of distinct colours either one of its two
+directions or no arrow. There are no loops. Call a triple \emph{allowed}
+if, on its three slots, no slot is isolated and none has two outgoing
+arrows. Two copies of a colour are nonadjacent and have the same
+relations to a third slot. This rule is the complement of the
+Fon-der-Flaass rule. Throughout this section the actual symmetric
+zero-one rule $A$ is tetrahedron-free and accepts only allowed triples.
+It may omit arbitrary allowed triples. All assertions refer to the
+positive support of the probability law $x$.
+
+\begin{theorem}\label{th:oriented}
+For every such pair assignment and every probability law,
+\[
+                 p=A(x,x,x)\le 5/9.
+\]
+Equality holds exactly for the full allowed rule on a complete
+tripartite orientation with three classes of mass $1/3$, out-mass
+$1/3$ at every colour and no induced directed four-cycle.
+\end{theorem}
+
+An ordinary tetrahedron-free hypergraph with such an assignment
+satisfies the bound on its ordered density with replacement.
+The condition on the assignment can also be expressed in links.
+At every $v$ the set of non-neighbours of $v$, and separately the
+set of out-neighbours of $v$, must be independent in the link of $v$.
+We do not assume every tetrahedron-free hypergraph admits such an
+assignment.
+
+Theorem~\ref{th:oriented} includes the complementary form of the
+Fon-der-Flaass problem. In that problem induced directed four-cycles
+are excluded from the outset, and all allowed triples are used.
+Razborov~\cite[Theorem 2.3]{razFDF} proved the sharp asymptotic bound
+under either a complete multipartite hypothesis or an underlying
+edge-density hypothesis. To see why the cycle matters, suppose all four
+triples on four slots are allowed. Each slot has undirected degree at
+least two and out-degree at most one. Counting arrows gives equality
+everywhere, hence an induced directed four-cycle. Conversely, all four
+triples of such a cycle are allowed. These observations apply even to
+slot sampling with replacement. A directed square cannot have two
+identical colours since opposite vertices would need opposite relations
+to a common neighbour.
+
+Write $N_i$ for the non-neighbours of $i$, including $i$ itself, and
+use the notation
+\[
+ u_i=x(N_i),\quad b_i=x(\{j:i\to j\}),\quad m=1/3,\qquad
+ q_i=\sum_{j\in N_i}x_j x(N_j\setminus N_i).
+\]
+Expectations are with respect to $x$. Set
+\[
+ s=\mathbb E u_i,\quad L=(s-m)/2=\mathbb E(m-b_i),\quad
+ Q=\mathbb E q_i,\quad V=\mathbb E(b_i-m)^2.
+\]
+Let $R$ be the probability that an allowed triple is omitted, and
+$p_i=A(i,x,x)$.
+
+\begin{theorem}[Quantitative form]\label{th:orientstable}
+Suppose every $p_i\ge 5/9-10^{-7}$. There is a partition into three
+classes with masses $a\ge b\ge c>0$. Put $d=1/3-c$.
+Let $D$ be the probability that the two independent draws have an
+arrow within a class or no arrow between classes. Then
+\begin{equation}\label{eq:orientstable}
+ \frac59-p\ \ge\ \frac{d^3}{20}+\frac34d(a-b)^2
+                     +\frac{3}{200}D+\frac25(3V+R).
+\end{equation}
+\end{theorem}
+
+To deduce Theorem~\ref{th:oriented}, maximize the cubic on its
+simplex and restrict to the positive support. Its directional
+derivatives give $p_i=p$ there, so any maximum of at least $5/9$
+is subject to Theorem~\ref{th:orientstable}. Equality requires
+$d=D=V=R=0$. Every equality law is then a maximum on its support.
+The directed-square observation and \eqref{eq:orient} give both
+directions of the stated characterization.
+
+\subsection{Two counts and a five-slot certificate}
+An isolated first slot has conditional probability $u_i^2$.
+An isolated second slot with the first nonisolated has probability
+$q_i$, and similarly for the third. These last two events are disjoint.
+An out-fork is disjoint from isolation, and its source is unique. Thus
+\begin{align}
+ 1-p_i&=u_i^2+2q_i+b_i^2+2\sum_{j\to i}x_j b_j+R_i,\label{eq:localiso}\\
+ \frac59-p&=D_0+3V+R,\qquad
+ D_0=\frac29-s+\mathbb E u_i^2+2Q,\label{eq:globaliso}
+\end{align}
+where $R_i$ conditions $R$ on the first slot. Write
+$\varepsilon=10^{-7}$. Under the hypothesis of
+Theorem~\ref{th:orientstable}, completing squares in
+\eqref{eq:localiso} gives
+\begin{align}
+ (u_i-m)^2+(b_i-m)^2+2q_i
+ &\le \varepsilon+2\sum_{j\to i}x_j(m-b_j)\nonumber\\
+ &\le \varepsilon+L+\sqrt V .\label{eq:localradius}
+\end{align}
+The last inequality uses Cauchy--Schwarz with
+$2\mathbf1_{j\to i}-1$.
+
+\begin{lemma}[Five slots]\label{lem:five}
+Under the same hypothesis,
+\begin{equation}\label{eq:momentbounds}
+ s<.3585,\qquad Q<.00021,\qquad
+ \varepsilon+L+\sqrt V+22Q<.030.
+\end{equation}
+All terminating decimals here and below denote rationals.
+\end{lemma}
+
+\begin{proof}
+We specify the entire certificate convention and the finite checks.
+Take five independent ordered draws $(i,j,k,l,t)$. For an ordered
+pair $ij$ use digit $0$ for a nonedge, $1$ for $i\to j$ and $2$ for
+$j\to i$. Write $[ij]$ for the digit,
+$z(ijk)=[ij]+3[ik]+9[jk]$,
+$f(ijk)=\min(z(ijk),z(ikj))$, and
+$r(ijk;l)=[il]+3[jl]+9[kl]$.
+For each objective $O$ in the table form an unbiased estimator $Y$
+on $(i,j,k)$. Use $\mathbf1_{[ij]=0}$ for $s$,
+$\mathbf1_{[ij]=[ik]=0,\,[jk]\ne0}$ for $Q$, and
+$(\mathbf1_{i\to j}-m)(\mathbf1_{i\to k}-m)$ for $V$.
+For $L$ use $(\mathbf1_{[ij]=0}-m)/2$.
+
+To $Y$ add the following three terms, using integer data specific to
+the row. Here $z=z(ijk)$.
+\begin{align*}
+ &W_{f(ijk)}\big(A(i,l,t)-5/9\big),\\
+ &\langle U_{f(ijk)},U_{f(ilt)}\rangle,\qquad
+ \langle B^z_{r(ijk;l)},B^z_{r(ijk;t)}\rangle .
+\end{align*}
+The two inner products have nonnegative expectations. Condition on the
+first slot or the first three slots, respectively, and use the squared
+norm of a conditional mean. Each $W$ is the difference of the two
+listed integer weights divided by $10^{11}$. Direct checks give
+$0<W\le W_{\max}$. The first expectation is at least
+$-\varepsilon W_{\max}$ by conditioning on $i,j,k$. The vector
+entries are the listed integers divided by $10^9$, with omitted
+blocks equal to zero. Block $(1,0)$ gives $U$ and $(3,z)$ gives
+$B^z$.
+
+\begin{center}\small
+\begin{tabular}{lrl}
+\toprule
+$O$ & $W_{\max}$ & Maximum of the corrected average over the $120$ orders\\
+\midrule
+$s$ & 90 & $8065550235336574687/22500000000000000000$\\
+$Q$ & 4 & $14695895300737/70312500000000000$\\
+$L+21V+22Q$ & 80 & $10083752219517631/562500000000000000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For clarity, these are coefficient maxima on finite hosts, before
+adding $\varepsilon W_{\max}$. There are $3^{10}=59049$ pair
+assignments. Since the coefficient of every edge is positive, it
+suffices to start with all allowed triples and recursively delete
+one of the four triples of a remaining tetrahedron, branching over
+all four choices. This covers every maximal possibility. The program
+\texttt{oriented/labelled.py} does this directly on all labelled
+assignments. A second check, \texttt{oriented/certify.py}, uses
+582 representatives and permits arbitrary omissions of directed
+two-paths with nonadjacent ends, subject to hitting all the squares.
+It checks 4078 resulting hosts before quotienting by any remaining
+automorphisms. Other omissions cannot increase the coefficient.
+It uses the equivalent estimator
+$\mathbf1_{i\to j,\,i\to k}-\mathbf1_{[ij]\ne0}/3+1/9$
+for $V$ after averaging over orders.
+Both checks use integers throughout. The data, digests and replay
+commands accompany this note. Exchangeability of the five draws
+bounds $\mathbb E Y$ by the entry in the last column plus
+$\varepsilon W_{\max}$. Finally use $\sqrt V\le21V+1/84$.
+\end{proof}

@@ -32,7 +32,13 @@ def generate(opt):
         full=x[a:b]
         weights=w[a:b]
         keep=opt.keep if k==4 and opt.keep>0 else len(X)
-        ix=np.sort(np.argsort(-full)[:keep])
+        # Preserve the calibration rows during a warm start.
+        if keep>=len(X):ix=np.arange(len(X))
+        else:
+            orig_pos=np.flatnonzero(weights>0)
+            orig_zero=np.flatnonzero(weights==0)
+            new_sel=orig_zero[np.argsort(-full[orig_zero])[:max(0,keep-len(orig_pos))]]
+            ix=np.sort(np.concatenate([orig_pos,new_sel]))
         active=X[ix];used=[]
         def append(Y,v,count,priority=None,dec=4):
             nonlocal active

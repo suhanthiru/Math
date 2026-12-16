@@ -108,6 +108,18 @@ def assemble(opt):
         extra=np.column_stack([extra,Z])
         B+=W;meta+=m1
         del Z
+    if getattr(opt,'caps',0):
+        from cap import blocks as cap_blocks
+        Z,W,m1=cap_blocks(X,N,opt.caps,R.n+extra.shape[1],v,list(map(int,opt.caplist.split(','))))
+        for b in W:
+            j=b.pos-R.n-extra.shape[1]
+            h=v@Z[:,j:j+b.size]
+            a=np.zeros((b.dim,b.dim))
+            a[b.i,b.j]=a[b.j,b.i]=h/b.scale
+            print('cap',b.lam,'initial min',np.linalg.eigvalsh(a)[0],flush=True)
+        extra=np.column_stack([extra,Z])
+        B+=W;meta+=m1
+        del Z
     if getattr(opt,'buckets',False):
         from grid import columns
         bucket,t=columns([np.empty((0,0)),np.empty((0,1)),np.empty((0,3)),X],v,N)
@@ -125,7 +137,12 @@ def assemble(opt):
     r=-cone.ones.copy()
     r[-1]=0.
     c=np.r_[1.,np.full(len(X),opt.bias/tot)]
-    start=np.r_[opt.offset,v*.98]
+    vstart=v
+    if np.any(v<=0.):
+        # Keep calibration fixed but start new primal entries inside.
+        vstart=np.maximum(v,0.004)
+        vstart*=tot/vstart.sum()
+    start=np.r_[opt.offset,vstart*.98]
     n=len(r)
     if opt.gpu:
         if getattr(opt,'packed',False):
@@ -205,6 +222,8 @@ def parser():
     p.add_argument('--integer',default='')
     p.add_argument('--tensor',type=int,default=0)
     p.add_argument('--buckets',action='store_true')
+    p.add_argument('--caps',type=int,default=0)
+    p.add_argument('--caplist',default='199')
     p.add_argument('--energy',type=int,default=0)
     p.add_argument('--harmonic',type=int,default=0)
     p.add_argument('--maxek',type=int,default=10)

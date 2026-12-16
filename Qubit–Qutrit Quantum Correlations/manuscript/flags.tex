@@ -1,0 +1,134 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=.94in,bottom=.98in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,xcolor}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,allcolors=teal!60!black,
+ pdftitle={How much can complementary qubit measurements overcount?},
+ pdfsubject={The exact lower bound on the CQC gap at a fixed qubit marginal},
+ bookmarksnumbered=true,bookmarksopen=false]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dx}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{1.5pt}
+\setcounter{tocdepth}{1}
+\renewcommand{\arraystretch}{1.12}
+\title{\vspace{-2em}\textbf{How much can complementary qubit\\ measurements overcount?}\\[4pt]
+ \large A sharp correlation bound at every qubit marginal}
+\author{\small Research manuscript \enspace$\cdot$\enspace Draft for independent verification}
+\date{\small 16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a qubit with two complementary readouts and an arbitrary
+finite quantum system with two measurements, we minimize the
+quantum mutual information less the sum of the two measured
+mutual informations. At each fixed qubit marginal the answer is
+the minimum of a convex function of one real variable. Two qubit
+states with interchanged biases and a perfectly readable classical
+label on a four-dimensional system attain it with mutually
+unbiased bases. This gives a necessary and sufficient condition
+on the qubit marginal for nonnegativity for all extensions.
+In particular an absolute Bloch component of at least
+$0.3239828951033$ in the unmeasured direction suffices.
+The largest possible overcount is $0.01619354058275552\ldots$
+nats. We identify all optimizers for basis measurements and give
+independent finite checks for the analytic sign tests and the
+numerical constant. A qutrit cannot attain the global maximum.
+The possibility of a smaller violation with a qutrit is left open.
+\end{abstract}
+
+\section{The two readouts}
+Let Alice and Bob share a state $\rho$ with marginals $\alpha,\beta$.
+The complementary quantum correlations (CQC) question
+of Schneeloch, Broadbent and Howell~\cite{sbh} concerns the sign of
+\[
+ G=I(A:B)-I(Z:Q)-I(X:R),\qquad I(A:B)=S(\alpha)+S(\beta)-S(\rho).
+\]
+Here $S(\sigma)=-\Tr\sigma\log\sigma$ with $0\log0=0$ and natural
+logarithms. Each measured information is the sum of the Shannon
+entropies of the two laws less their joint entropy. For example
+the joint probabilities for $Z,Q$ are
+$\Tr[\rho(P_{z_i}\otimes Q_j)]$ for the qubit projections
+$P_{z_i}=|z_i\rangle\langle z_i|$ and positive effects $Q_j$
+summing to the identity. We abbreviate the measured informations
+to $I_Q,I_R$. Measuring only one side gives a direct sum of
+weighted conditional states. Its entropy is the outcome entropy
+plus the average conditional entropy, by the eigenvalue formula.
+We write $I(A:Q)$ or $I(X:B)$ for the resulting mutual information.
+Write $\Delta_J$ for pinching, the map that sets off-diagonal
+blocks to zero in the measurement basis $J$.
+
+Alice measures two mutually unbiased qubit bases. This means
+every squared cross overlap is $1/2$. A unitary sends the first
+basis to the standard basis. Rephasing the coordinates makes
+the first ray of the other basis $(1,1)^t/\sqrt2$ and orthogonality
+fixes its partner up to phase. Thus we may use Pauli $Z,X$
+and set $Y=-iZX$. A Bloch vector $(a,b,c)$ denotes the state
+$(I+aX+bY+cZ)/2$. The original CQC problem asks for mutually
+unbiased bases also on Bob. We allow general Bob measurements
+for our lower bound and impose complementary bases for attainment.
+
+Wang, Wang and Chen proved CQC for two qubits~\cite{wwc}
+and constructed higher-dimensional counterexamples~\cite{wwcneg}.
+Zhang and Qian~\cite{zq} give counterexamples for a qubit and
+any dimension at least four. Their Section VI proves
+nonnegativity at any qubit marginal with one fair readout,
+even for arbitrary finite Bob measurements. Their Section VII
+treats a special equal mixture for a qubit and a qutrit, and
+Section XI singles out the remaining dimension pair.
+Here we determine the full set of qubit marginals for which
+a counterexample is impossible irrespective of Bob. The
+optimization is over all extensions at the given marginal.
+It therefore permits a four-level label construction even
+when the specific application of the bound is to a qutrit.
+
+\input{entropyfacts}
+
+\paragraph{Equality in a basis measurement.}
+For use in the equality cases we record a pinching criterion.
+\input{saturation}
+\input{lift}
+\input{swap}
+\input{liftexample}
+\input{maxgap}
+
+\paragraph{Reproduction.}
+With Python and the requirements file from the accompanying
+distribution, the checks are run as follows.
+\begin{verbatim}
+python src/check_qubit_lift.py
+python src/check_qubit_lift_poly.py
+python src/check_qubit_optimum.py
+python src/check_qubit_optimum_int.py
+\end{verbatim}
+\begin{thebibliography}{99}
+\bibitem{sbh} J. Schneeloch, C. J. Broadbent and J. C. Howell,
+Uncertainty relation for mutual information,
+\emph{Phys. Rev. A} \textbf{90}, 062119 (2014).
+\arx{1404.6496}.
+\bibitem{wwc} J. Wang, Q. Wang and K. Chen,
+Complementary quantum correlations are universal for qubits
+(2026). \arx{2608.04916v1}.
+\bibitem{wwcneg} J. Wang, Q. Wang and K. Chen,
+When complementary measurements count the same classical bit twice:
+Counterexamples to CQC, ECQC, and complementarity-based certification
+(2026). \arx{2608.03828v3}.
+\bibitem{zq} T. Zhang and L. Qian,
+The complementary quantum correlations conjecture:
+Counterexamples and sufficient conditions (2026).
+\arx{2608.14806v4}.
+\end{thebibliography}
+\end{document}

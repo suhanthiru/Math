@@ -140,28 +140,4 @@ In particular we may use Pauli $Z,X$ and the qutrit standard and
 Fourier bases. We write $Y$ for the remaining Pauli matrix, with
 $ZX=iY$.
 
-\paragraph{Entropy facts used below.}
-We recall a proof of the data processing used for pinchings.
-For $D(P\Vert Q)=\operatorname{Tr}P(\log P-\log Q)$, the scalar
-logarithm integral gives
-\[
- D(P\Vert Q)=\int_0^\infty\left[
- \langle P,(\mathcal L_Q+t\mathcal R_P)^{-1}P\rangle
- -\frac{\operatorname{Tr}P}{1+t}\right]\,dt,
-\]
-where $\mathcal L,\mathcal R$ are left and right multiplication
-and the pairing is Hilbert--Schmidt. For positive definite matrices
-this follows by using the eigenbasis of $Q$ on the left and of $P$
-on the right. The inverse quadratic form is jointly convex in
-$(P,Q)$, by writing it as the supremum over matrices $B$ of
-$2\Re\langle B,P\rangle-\langle B,(\mathcal L_Q+t\mathcal R_P)B\rangle$.
-Pinching is an average of unitary conjugations by phases on the
-blocks, hence decreases $D$. Adding $\varepsilon I$ to both
-matrices and passing to the limit covers support inclusion.
-In the same two eigenbases, scalar $p\log(p/q)\ge p-q$ gives
-$D(P\Vert Q)\ge0$ for states, with equality only for identical
-states. Since $I(A:B)=D(\rho\Vert\alpha\otimes\beta)$, pinching
-either side decreases this mutual information. Also
-$D(\rho\Vert\Delta\rho)=S(\Delta\rho)-S(\rho)$ for a pinching
-$\Delta$, by taking the trace against the block diagonal logarithm.
-These facts include the singular cases by positivity and continuity.
+\input{entropyfacts}

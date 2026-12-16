@@ -52,7 +52,7 @@ def drup(cnf,n,backend,limit):
     if proc.returncode:raise ValueError(proc.stderr.decode(errors='replace')[:500])
     return [list(map(int,line.split())) for line in proc.stdout.splitlines()]
 
-def compact(d,cnf,f,steps):
+def compact_lines(cnf,f,steps):
     gates={v:i+2 for i,v in enumerate(getattr(f,'orders',{}).values())}
     def atom(l):
         if l<0:return -atom(-l)
@@ -90,7 +90,9 @@ def compact(d,cnf,f,steps):
                 r=['A',z]
                 if any(weights[x]!=1 for x in z):r.append([weights[x] for x in z])
         rename[k]=len(lines);lines.append(r)
-    return dict(case=signature(d),order=d['order'],rule=d['rule'],lines=lines)
+    return lines
+def compact(d,cnf,f,steps):
+    return dict(case=signature(d),order=d['order'],rule=d['rule'],lines=compact_lines(cnf,f,steps))
 def emit(path,out,backend='g42',limit=0,validate=False):
     start=time.perf_counter()
     d,_=read_terminal(path)

@@ -6,10 +6,11 @@
 
 In any proposed solution, expand $W$ as three products. Count factors in the resulting 23-term list with multiplicity. A line means the three nonzero points of a two-dimensional linear subspace of $3\times3$ matrices. The following conclusions apply separately in each of the three modes.
 
-- **Any line containing an invertible matrix contains at most three factors.** The two critical line orbits are 482 and 483. Each quotient has rank 19 and admits full lifts with four points on the line, but none of those lifts contains $W$.
+- **Every line contains at most four factors in any length-23 decomposition.** The only case that needed a five-product test was slot 478. In a collision, a line containing four must have at least two rank-one points, hence be of type 478 or 480. The three critical four-product tests use slots 481, 482 and 483.
+- **Any row or column space contains at most six factors in a length-23 decomposition.** The [row proof](rows.md) also gives a bound of four after projection by the center whenever the projected center has matrix rank two modulo that row or column space.
 - **The 98 lines of class 484 contain at most two factors**, even in a general length-23 decomposition. This follows from an exact quotient rank of 21. In particular none is a possible direction line of $W$.
 - **On class 479, three factors force at most twelve low cosets outside the line** for a collision solution. A low coset contains at least one matrix of rank one. This assertion uses the published list of successful profiles with at least thirteen low cosets. With three factors and at least thirteen low cosets, every length-23 lift repeats the rank-one point and has either sixteen or seventeen low cosets outside, counted with multiplicity.
-- **At an invertible center, the 21 projected factors are distinct and at least 17 are low.** Here low refers to cosets modulo the center. A nonzero coset has just two representatives. The proof first reduces to 97 sets of high cosets up to symmetry and then rules out all sets of size at least five by exact completion.
+- **At an invertible center, the 21 projected factors are distinct and at least 17 are low.** Here low refers to cosets modulo the center. A nonzero coset has just two representatives. The proof first reduces to 97 sets of high cosets up to symmetry and then rules out all sets of size at least five by exact completion. Among the low cosets no five rank-one representatives can share a fixed left or right factor.
 
 "Center" means one of $a,b,c$ in the displayed definition below. An invertible center is a matrix of rank three, independently of the tensor rank. All obstructions above allow arbitrary other binary factors. The computation at an invertible center does not address a solution with all three centers singular.
 
@@ -22,9 +23,10 @@ python -B replay.py
 python -B cert484.py
 python -B replay.py --replay --workers 2
 python -B cert484.py --replay --workers 2
+python -B rowcert.py --ungrouped
 ~~~
 
-The first two commands only audit recorded inputs, block coverage, counts and hashes. The last two recompile from source and recompute the searches. For a shorter independent run use `python -B replay.py --replay c479`. Individual runs use the class names shown by `replay.py`. A partial run assumes any lower bounds on which it depends. Digests detect altered results. They do not on their own prove a negative assertion. The computer proofs here are native exhaustive searches, not Lean-certified derivations.
+The first two commands only audit recorded inputs, block coverage, counts and hashes. The last three recompile from source and recompute the searches. For a shorter independent run use `python -B replay.py --replay c479`. Individual runs use the class names shown by `replay.py`. A partial run assumes any lower bounds on which it depends. Digests detect altered results. They do not on their own prove a negative assertion. The computer proofs here are native exhaustive searches, not Lean-certified derivations.
 
 [Preceding project](../README.md) · [Rank-21 proof for class 484](class484.md) · [Run records](proofs) · [Small upper bounds](quotient_uppers) · [Point-lift test](tangent.py)
 
@@ -85,6 +87,18 @@ For each profile, [solve.rs](solve.rs) and [complete.rs](complete.rs) implement 
 
 These are exact rank-one update rules. Representatives of $(v,w)$ under the common change of basis $(vG,G^{-1}w)$ of the ordinary $3\times3$ matrices suffice for the first assignment. Subsequent choices use the residual stabilizer. A null residual on every slice at the last step is the full identity. Positive leaves are rechecked. Search cutoffs produce explicit deferred lists. For the three profiles in class 467 requiring a second pass the full node counts are 10,994, 12,238 and 11,467, all negative.
 
+## Five missing products on a line
+
+Five factors on a line would force rank at most 18 for its quotient. The only possible orbit is slot 478, represented by $\{1,2,3\}$. In that case the multiplicities are $2,2,1$ since no point can occur three times. The exterior list of 18 products is minimal. Write its paired matrices as $Q_i$ and its first factors as $u_i$ modulo the line, and suppose the singleton is $p+q$.
+
+Use a functional $f$ with $f(p)=1,f(q)=0$. A completed lift needs a sum of three paired products in
+$ T(f)+\sum_i f(u_i)Q_i+\operatorname{span}\{Q_i\} . $
+It must have rank exactly three. Lower rank would realize the point quotient by $q$ in at most 20 products. Interchange $p$ and $q$ for the second functional. The two rank-three matrices must share one simple summand, the singleton. For each rank-three matrix exactly 28 simple matrices reduce its rank to two on subtraction. In its three-dimensional column and row spaces, there are seven nonzero first choices and four dual choices pairing to one.
+
+[The profile computation](proofs/c478.json) has 107 buckets and 28,951 canonical profiles. All 36 cutoffs lie in buckets where the extra coset represented by 4 occurs three times, certified by [status478.rs](status478.rs). This would give eight products in the top row, contradicting even the first, purely dimensional, row bound of seven in [rows.md](rows.md). There are 21,886 profiles outside those buckets. No deferred case can yield a lift.
+
+Of the profiles completed in the original pass, 32 admit solutions, producing 1,793 projected lists. [The Gray walk](lift5.rs) gives 176,910 rank-three candidates and no common summand. Independently, [the kernel test](lift5.py) takes the 197 lists left by the elementary row bound. Every rank-three matrix has a kernel plane in a fixed five-dimensional probe. Solving for all 155 planes and checking the resulting ranks gives 19,577 candidates and no common summand. Both algorithms try all three choices of singleton.
+
 ## The four missing products
 
 Suppose four of the 23 first factors lie in a line $L$ of rank bound 19. Its quotient has a minimal length-19 decomposition with nonzero first factors. For fixed representatives $u_i$ write $Q_i=v_iw_i^\mathsf T$. For $f$ nonzero on $L$ form the affine family
@@ -97,12 +111,13 @@ Some point $p$ in $L$ appears twice. None can appear three times by the point ra
 
 | Class | Profiles checked | Profiles admitting completion | Projected lists | Full lifts before deduplication | Distinct lists |
 |---|---:|---:|---:|---:|---:|
+| 481 | 1,767,796 | 12 | 1,053 | 8,943 | 8,943 |
 | 482 | 230,270 | 1 | 162 | 1,212 | 1,212 |
 | 483 | 2,251,132 | 34 | 316 | 3,885 | 2,058 |
 
 [allsol.rs](allsol.rs) exhausts all pair completions of the successful profiles. [lift4.rs](lift4.rs) walks the affine family in Gray order. [crosslift.py](crosslift.py) independently fixes a probe of dimension four. The kernel of every rank-at-most-two matrix meets that probe in dimension at least two. For all 35 planes in the probe the script solves the associated binary linear equations and verifies each candidate's actual rank. It also checks all 729 coefficients of each lift in output order. The table counts lists modulo permutation, after normalizing the projection search. These are not counts of all orbits of the full tensor.
 
-Every $W$ expansion contains a triple with two equal factors in one mode, where the other two modes have complementary repeated factors. The check also detects changes of basis on the repeated pair. If that pair contributes $b c^\mathsf T+d e^\mathsf T$, the third product can use the crossed pairs $(b,e),(d,c)$ or $(b+d,c+e)$. Two independent checkers found no such triple in any lift. Since the other line classes containing an invertible matrix already have rank bound at least 20, all such lines now have capacity at most three in a collision. [geo.py](geo.py) constructs all 43,435 lines and their types.
+Every $W$ expansion contains a triple with two equal factors in one mode, where the other two modes have complementary repeated factors. The check also detects changes of basis on the repeated pair. If that pair contributes $b c^\mathsf T+d e^\mathsf T$, the third product can use the crossed pairs $(b,e),(d,c)$ or $(b+d,c+e)$. Two independent checkers found no such triple in any lift. The nine first-pass cutoffs in 481 closed negatively on a longer second pass. Since the other line classes except 478 and 480 already have rank bound at least 20, all lines with fewer than two rank-one points now have capacity at most three in a collision. [geo.py](geo.py) constructs all 43,435 lines and their types.
 
 ## Three missing products on a class-479 line
 
