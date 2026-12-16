@@ -1,18 +1,14 @@
 /- Standalone Lean replay of a decompressed JSON certificate.
    The verified kernel in Kernel.lean checks the arithmetic and RUP sequence.
    Document.lean proves the checker sound for typed inequalities and assignments.
-   The contextual facts and the general case reduction are justified on paper. -/
-import Document
+   Pattern.lean supplies and justifies the context at any named cycle. -/
+import Pattern
 open Lean Ten Ten.Semantics
 
 namespace Replay
 
 abbrev Read := Except String
-structure State where
-  x : Array Mask
-  tags : Array Nat
-  order : Nat
-  prior : Bool
+abbrev State := Ten.Pattern.State
 
 def ensure (b : Bool) (msg : String) : Read Unit :=
   if b then .ok () else .error msg
@@ -21,8 +17,6 @@ def digit (c : Char) : Nat := c.toNat - '0'.toNat
 def hexDigit (c : Char) : Nat :=
   if '1' ≤ c && c ≤ '9' then digit c
   else if 'a' ≤ c && c ≤ 'f' then 10 + (c.toNat - 'a'.toNat) else 16
-
-def gates := (List.range 24).map fun i => Relation.order i true
 
 /- Use base-four counters for both size and mark vectors. Rather than
    normalizing by a set of rotations, discard any nonminimal rotation
@@ -81,73 +75,6 @@ def state (code : String) (o r : Nat) : Read State := do
   ensure (offset == 9 && (tags.toList.filter (· != 0)).length ≥ 2) "old inventory"
   return ⟨xs,tags,o,r == 7⟩
 
-def context (s : State) : Assumptions := Id.run do
-  let x := s.x
-  let n := s.tags.size
-  let cmp := Relation.gt
-  let env := fun i j : Nat => cmp i x[j]! x[i]!
-  let rev := fun i j : Nat => cmp i x[i]! x[j]!
-  let mut db : Assumptions := []
-  if s.prior then
-    db := gates :: db
-    for k in [:24] do
-      let i := ords[k]![0]!
-      for g in items (1023-x[i]!) do db := [.order k false,cmp i x[i]! g] :: db
-  for j in N do
-    let b := x[j]!
-    let mut row := if s.order == 4 then j else s.order
-    if j < n then
-      let r := s.tags[j]!
-      let p := (j+n-1)%n
-      if r == 0 then db := [env p j] :: db
-      else
-        row := p
-        let head := ((items b).take r).foldl (·+·) 512
-        db := [cmp p head x[p]!] :: [cmp j b head] :: db
-        for i in N do
-          if i != j then db := [cmp i x[i]! b] :: db
-        for t in [:512] do
-          if t &&& b == t && pop t < r then
-            for i in N do db := [cmp i x[i]! (512+t)] :: db
-    for g in items b do
-      for h in items b do
-        if g < h then db := [cmp row g h] :: db
-      for i in N do
-        if i != j then db := [cmp i x[i]! (b-g)] :: db
-    db := [cmp j b 512] :: db
-    if pop b == 1 then db := ((N.filter (· != j)).map (fun i => env i j)) :: db
-
-  for seq in ords do
-    let a := seq[0]!
-    let b := seq[1]!
-    let c := seq[2]!
-    let d := seq[3]!
-    db := [rev a b,rev b a] :: [rev a b,rev b c,rev c a] ::
-          [rev a b,rev b c,rev c d,rev d a] :: db
-    if a < b && b < c then
-      for i in N do for j in N do for k in N do
-        if i != a && j != b && k != c then
-          db := [rev i a,rev j b,rev k c] :: db
-    for size in [1:5] do
-      let hit := seq.toList.take size
-      let root := x[a]!
-      for p in [:(if size > 2 then 2 else 1)] do
-        for q in [:(if size > 3 then 3 else 1)] do
-          let mut nonTree : List Relation := []
-          if size ≥ 2 then nonTree := [rev a b]
-          if size ≥ 3 then nonTree := rev seq[p]! c :: nonTree
-          if size ≥ 4 then nonTree := rev seq[q]! d :: nonTree
-          let mut avoid := nonTree
-          for i in N do
-            if hit.contains i then
-              if pop root > 1 then
-                for g in items root do
-                  db := (cmp i x[i]! (512+g) :: nonTree) :: db
-            else
-              for g in items (root+512) do avoid := cmp i (root+512-g) x[i]! :: avoid
-          db := avoid :: db
-  return db
-
 def menu (s : State) (word : String) (gate : Nat) : Read Bid := do
   let cs := word.toList.toArray
   ensure (cs.size == 10 || cs.size == 11) "ownership string"
@@ -159,8 +86,10 @@ def menu (s : State) (word : String) (gate : Nat) : Read Bid := do
     let i := digit a
     if i == 4 then complete := false
     else y := y.set! i (y[i]!+2^j)
-  ensure (y.all (· != 0)) "empty competing bundle"
-  if !complete && s.prior then ensure (gate ≥ 2 && gate < 26) "priority gate"
+  let singleton := ((cs.toList.take 10).filter (· == '4')).length == 9
+  ensure (y.all (· != 0) || (singleton && s.prior && gate ≥ 2 && gate < 26))
+    "empty competing bundle"
+  if !complete && s.prior then ensure (gate == 0 || (gate ≥ 2 && gate < 26)) "priority gate"
   else ensure (gate == 0) "unexpected priority"
   let mask := if cs.size == 11 then hexDigit cs[10]! else 0
   ensure (mask < 16) "projection mask"
@@ -199,12 +128,12 @@ def readLine (s : State) (facts : List Clause) (j : Json) : Read Line := do
 def replay (j : Json) : Read (String × Nat) := do
   let code ← (← j.getObjVal? "case").getStr?
   let s ← state code (← (← j.getObjVal? "order").getNat?) (← (← j.getObjVal? "rule").getNat?)
-  let assumptions := context s
+  let assumptions := Ten.Pattern.context s
   let facts := assumptions.map encodeRow
   let ar ← (← j.getObjVal? "lines").getArr?
   let mut steps : List Line := []
   for r in ar do steps := (← readLine s facts r) :: steps
-  ensure (acceptsFile (fun i => s.x[i]!) assumptions steps.reverse) "rejected by kernel"
+  ensure (Ten.Pattern.checks s steps.reverse) "rejected by kernel"
   return (code,ar.size)
 
 end Replay

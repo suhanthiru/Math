@@ -91,7 +91,7 @@ def k1():
                     if hypotheses.setdefault(code,b)!=b:raise ValueError('rotation')
                     if not b:outside.add(code)
     if not (len(hypotheses)==142 and len(outside)==87):raise ValueError(Counter(hypotheses.values()))
-    if set(Path('cycles.txt').read_text().split())!=outside:raise ValueError('uncovered cycle')
+    if set((Path(__file__).resolve().parent/'cycles.txt').read_text().split())!=outside:raise ValueError('uncovered cycle')
     print('one free good',len(hypotheses),len(hypotheses)-len(outside),len(outside))
     return outside
 if __name__=='__main__':k2();k1()

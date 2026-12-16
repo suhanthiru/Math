@@ -4,7 +4,7 @@ import argparse, gzip, json, random, subprocess, sys, tempfile
 from itertools import permutations
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
-import verify as V
+import pure as V
 
 def must(cond,reason):
     if not cond:
@@ -43,6 +43,8 @@ def comparisons(n,seed):
         x,_=V.state(code,rng.randrange(5),7)
         for rep in range(n//87+1):
             owner=[0,1,2,3]+[rng.randrange(4+(rep%2)) for _ in range(6)]
+            if rep%13==4:
+                owner=[rng.randrange(4)]+[4]*9
             rng.shuffle(owner)
             y=[sum(1<<g for g in range(10) if owner[g]==i) for i in range(4)]
             if x==y:continue
@@ -52,14 +54,15 @@ def comparisons(n,seed):
             for mask in (0,sum(1<<i for i in changed),sum(1<<i for i in changed if rng.randrange(2))):
                 s=base+(format(mask,'x') if mask else '')
                 for rule in (2,7):
-                    gate=0 if rule==2 or 4 not in owner else rng.randrange(2,26)
+                    if owner.count(4)==9 and rule==2:continue
+                    gate=0 if rule==2 or 4 not in owner or (rep%3==2 and owner.count(4)!=9) else rng.randrange(2,26)
                     c=V.menu(x,rule,s,gate)
                     for which in {order,gate-2 if gate else order}:
                         got=c is None or any(lit(z,which) for z in c)
                         lost=[i for i in changed if totals[i][y[i]]<totals[i][x[i]]]
                         fail=False
                         if 4 in owner:
-                            if rule==2:fail=bool(lost)
+                            if gate==0:fail=bool(lost)
                             else:
                                 first=next(i for i in priority[which] if i in changed)
                                 fail=which+2!=gate or first in lost
@@ -99,6 +102,9 @@ def mutations(path,exe):
         ('invented assumption', ['F',[9000001]]),
         ('reflexive bid',['M',original,2 if doc['rule']==7 else 0]),
         ('missing agent',['M','0000111112',0]),
+        ('empty competitor',['M','4444444444',2]),
+        ('invalid order gate',['M','4444444441',26]),
+        ('invented tree axiom',['F',[V.gt(0,x[0],x[1]),V.gt(1,x[1],x[0])]]),
         ('forged floor',['M',original[:-1]+'02',0]),
         ('negative coefficient',['A',[z,-z],[-1,-1]]),
         ('one negative coordinate',['A',[z],[1]]),
@@ -134,7 +140,7 @@ def mutations(path,exe):
             must(rejected(lambda:V.leaf(data)),('accepted Python',reason))
             if exe:must(not lean(data),('accepted Lean',reason))
         for lst in ([str(file)],[str(file),str(file)]):
-            p=subprocess.run([sys.executable,'-I','-S',str(HERE/'verify.py'),*lst],capture_output=True)
+            p=subprocess.run([sys.executable,'-I','-S',str(HERE/'pure.py'),*lst],capture_output=True)
             must(p.returncode!=0,'inventory omission or duplicate')
     print('Rejected',len(bad),'invalid proof inputs, one incomplete inventory and one duplicate',
           'in both checkers.' if exe else 'in Python.')
@@ -142,7 +148,7 @@ def mutations(path,exe):
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('--exe',type=Path,help='Also run rejection tests against the Lean binary.')
-    p.add_argument('--directory',type=Path,default=HERE/'trimmed')
+    p.add_argument('--directory',type=Path,default=HERE/'certified')
     p.add_argument('--seed',type=int,default=137)
     p.add_argument('--samples',type=int,default=8700)
     opts=p.parse_args()

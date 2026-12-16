@@ -136,6 +136,15 @@ def assemble(opt):
         counts=columns(X,N,opt.integer,tot)
         print('integer cuts',counts.shape[1],'initial minimum',min(v@counts),flush=True)
         extra=np.column_stack([extra,counts])
+    pad=0
+    if getattr(opt,'profiles',''):
+        from profiles import prep,LEVELS
+        levels=LEVELS if opt.profiles=='default' else list(map(int,opt.profiles.split(',')))
+        H,P,zscale,Zq=prep(X,v,N,levels,tot)
+        pad=len(P)
+        extra=np.column_stack([extra,H])
+        opt.star=(levels,Zq,zscale)
+        del H
     cone=Cone(R.blocks+B,R.n+extra.shape[1]+1)
     # max t + bias * sum(x)/tot  subject to
     #    eI - tI + R'x >= 0, sum(x)/tot <=1.
@@ -143,25 +152,25 @@ def assemble(opt):
     e[-1]=1.
     r=-cone.ones.copy()
     r[-1]=0.
-    c=np.r_[1.,np.full(len(X),opt.bias/tot)]
+    c=np.r_[1.,np.full(len(X),opt.bias/tot),np.zeros(pad)]
     vstart=v
     if np.any(v<=0.):
         # Keep calibration fixed but start new primal entries inside.
         vstart=np.maximum(v,0.004)
         vstart*=tot/vstart.sum()
-    start=np.r_[opt.offset,vstart*.98]
+    start=np.r_[opt.offset,vstart*.98,np.full(pad,.08)]
     n=len(r)
     if opt.gpu:
         if getattr(opt,'packed',False):
             from packed import PackedRows
-            out=PackedRows((len(X)+1,n),chunk=opt.chunk,max_gb=opt.vram,block=opt.panel,digits=opt.tensor or 7,slim=opt.slim)
+            out=PackedRows((len(X)+1+pad,n),chunk=opt.chunk,max_gb=opt.vram,block=opt.panel,digits=opt.tensor or 7,slim=opt.slim)
         elif getattr(opt,'tensor',0):
             from tensorrows import TensorRows
-            out=TensorRows((len(X)+1,n),chunk=opt.chunk,max_gb=opt.vram,block=512,digits=opt.tensor)
+            out=TensorRows((len(X)+1+pad,n),chunk=opt.chunk,max_gb=opt.vram,block=512,digits=opt.tensor)
         else:
             from gpuip import SplitRows
-            out=SplitRows((len(X)+1,n),chunk=opt.chunk,max_gb=opt.vram,block=512)
-    else:out=np.empty((len(X)+1,n))
+            out=SplitRows((len(X)+1+pad,n),chunk=opt.chunk,max_gb=opt.vram,block=512)
+    else:out=np.empty((len(X)+1+pad,n))
     def put(sl,A):
         if opt.gpu:out.put(sl,A)
         else:out[sl]=A
@@ -182,6 +191,12 @@ def assemble(opt):
         put(slice(sl.start+1,sl.stop+1),data)
         count+=len(Y)
         if count%5000<len(Y):print('rows',count,flush=True)
+    if pad:
+        for i in range(0,pad,opt.batch):
+            j=min(pad,i+opt.batch)
+            data=np.zeros((j-i,n))
+            data[:,-1-P.shape[1]:-1]=P[i:j]
+            put(slice(len(X)+1+i,len(X)+1+j),data)
     A=out if opt.gpu else Rows(out)
     return X,A,cone,e,c,start,R,L,meta
 
@@ -209,13 +224,18 @@ def run(opt):
         nonlocal best
         if opt.gpu and A.stats:
             print('  timings',*[round(x,2) for x in A.stats[-1]],flush=True)
-        m=z.x[1:].sum()/tot
+        m=z.x[1:1+len(X)].sum()/tot
         d=v+(z.x[0]-opt.offset)*cone.ones;d[-1]=1e3
         merit=cone.min(d)/m
         print('  mass',m,'normalized min eig',merit,'objective gap to test',c@z.x-(opt.offset+opt.bias))
         if merit>best:
             best=merit
-            np.savez(tmp/(opt.name+'-best.npz'),x4=X,w=z.x[1:]/m,k=k,N=opt.N)
+            stars={}
+            if getattr(opt,'profiles',''):
+                levels,Zq,zscale=opt.star
+                stars=dict(levels=np.array(levels),patterns=np.array([(*p,*([-1]*(5-len(p)))) for p in Zq],dtype=np.int32).reshape((-1,5)),
+                           profile_weights=z.x[1+len(X):]*zscale*tot/m)
+            np.savez(tmp/(opt.name+'-best.npz'),x4=X,w=z.x[1:1+len(X)]/m,k=k,N=opt.N,**stars)
         np.savez(tmp/(opt.name+'-state.npz'),k=k,best=best,x=z.x,p=z.p,s=z.s,y=z.y)
         return best>opt.target or (tmp/(opt.name+'.stop')).exists()
     return solve(A,cone,e,c,x0,mu0=opt.mu,pshift=opt.regp,reg=opt.reg,refine=opt.refine,
@@ -231,6 +251,7 @@ def parser():
     p.add_argument('--tensor',type=int,default=0)
     p.add_argument('--buckets',action='store_true')
     p.add_argument('--slices',type=int,default=0)
+    p.add_argument('--profiles',default='')
     p.add_argument('--caps',type=int,default=0)
     p.add_argument('--caplist',default='199')
     p.add_argument('--energy',type=int,default=0)

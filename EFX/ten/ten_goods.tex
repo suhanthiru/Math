@@ -70,7 +70,7 @@ Each residual case has a finite refutation by explicit competing
 allocations, weighted sums of comparisons and Boolean unit propagation.
 The proof files can be checked without an optimization or satisfiability
 solver. Pages 10--14 give additional exchanges and a separate theorem
-about adjoining small goods. Pages 15--16 cover construction and replay.
+about adjoining small goods. Pages 15--17 cover construction, an example and replay.
 
 \head{Relation to earlier work}
 Alkassar, Fouz and Mehlhorn~\cite{AFM} treat up to nine arbitrary goods
@@ -379,30 +379,36 @@ sets is false. Genericity makes sign reversal exact for (5). A clause
 is a disjunction. Repeated literals and false constants may be erased.
 
 \topic{Context records \code{F}.}
-A record must belong to the following collection regenerated for its
-pattern. A unit comparison is a one-literal clause. In this list all
-weak comparisons between distinct sets can be made strict.
+A recorded assumption must be one of the following facts regenerated
+from the pattern. Apart from a single priority clause on page 8, each
+is a one-literal clause.
 \begin{enumerate}
 \setlength{\itemsep}{3pt}\setlength{\topsep}{0pt}
-\item The designated sorting, old \ef{} tests and $u_i>v_i(f)$ hold.
-For every cycle edge record the specified old envy or preference for
-$P_j$. For each claim, $X_j$ is unenvied, $u_j>v_j(P_j)$, and nobody
-prefers $\{f\}\cup T$ for $T\subseteq X_j$ with $|T|<r_j$.
-\item Every singleton has an incoming edge. Forbid every simple old
-cycle and every triple of old edges with distinct heads. These follow
-from acyclicity and the two-source lower bound.
-\item For a directed tree of old edges oriented out from $j$ with
-vertex set $H$, condition the following two assertions on the presence
-of all its edges. Include the one-vertex tree.
+\item Include the specified within-block sorting and all the old
+deletion tests $u_i>v_i(X_j\lessg\{g\})$ with $i\ne j$.
+\item For each ordinary edge $p\to j$ on the cycle include
+$v_p(X_j)>u_p$.
+\item For each claim $p\free{f}j$ on the cycle include $v_p(P_j)>u_p$
+and $u_i>v_i(X_j)$ for every $i\ne j$. For every $i$, including $j$,
+include
+\[
+        u_i>v_i(\{f\}\cup T)
+     \qquad(T\subseteq X_j,\quad |T|<r_j).
+\]
 \end{enumerate}
-First, if $|X_j|\ge2$, no $i\in H$ prefers $\{f,h\}$ with $h\in X_j$.
-This is the safe-pair path exchange. Second, some $i\notin H$ prefers
-a one-good deletion of $X_j\cup\{f\}$. Indeed take a minimum preferred
-subset of this union, which exists by positivity. The path exchange
-excludes every claimant in $H$, including $j$. So the subset is proper
-(the full union improves $j$), and is contained in a one-good deletion.
-Monotonicity proves the assertion. Each conditional clause includes
-the negations of its tree edges.
+The last comparisons express minimality among all agents. All weak
+comparisons used here concern distinct sets, since $X_i$ is nonempty
+and the old bundles are disjoint from one another and from $f$.
+Genericity makes them strict.
+
+\topic{How graph deductions are checked.}
+An envy cycle, for instance, allows a rotation of the old bundles.
+Instead of assuming acyclicity in the files, we encode that rotation as
+a competing allocation. More generally, for a path from $j$ to $i$
+we can explicitly shift the old bundles along the path and give $i$
+a subset of $X_j\cup\{f\}$. Such records let the files derive the
+consequences of reachability. The verifier needs no tree search or
+inference rule about graphs.
 
 \newpage
 \parthead{08 \quad PROOF FILES}{Testing competing allocations}
@@ -413,16 +419,13 @@ choose $X$. There are two rules. Rule 2 works for every priority using
 only Pareto improvements and complete allocations. Rule 7 uses the
 24 permutations in lexicographic order. For $0\le k<24$, literal
 $2+k$ means that permutation $k$ is the actual priority. An additional
-\code{F} clause says that at least one is true. For each permutation
-another family of clauses, conditional on its literal, says its first
-agent $i$ values $X_i$ above every singleton outside $X_i$. Otherwise
-give $i$ that singleton and leave all other agents empty, a partial
-\ef{} improvement. No particular priority is presumed.
+\code{F} clause says that at least one is true. No particular priority
+is presumed.
 
 \topic{Competitor records \code{M}.}
 A word $w_0\cdots w_9$ encodes the assignment of good $g$ to agent
-$w_g$, with digit 4 meaning unassigned. The displayed competitors
-$Y$ have four nonempty bundles. Let $D=\{i:Y_i\ne X_i\}$.
+$w_g$, with digit 4 meaning unassigned. Write $Y$ for this allocation
+and $D=\{i:Y_i\ne X_i\}$.
 An optional eleventh hexadecimal digit gives a projection mask
 $L\subseteq D$. Define
 \[
@@ -435,9 +438,10 @@ the case. All the following alternatives form \emph{one} clause.
 \item Include every deletion failure
 $v_i(Y_j\lessg\{g\})>v_i(B_i)$ for $j\ne i$ and $g\in Y_j$.
 \item For each $i\in L$, include the loss $v_i(X_i)>v_i(Y_i)$.
-\item If $Y$ is partial, require $D\ne\varnothing$. Under rule 2
-include the losses for all $i\in D$. Under rule 7 include the negation
-of the indicated priority literal and the loss for the first member of
+\item For a partial $Y$ require $D\ne\varnothing$. A gate of zero,
+allowed under either rule, includes the losses for every $i\in D$.
+A positive gate, allowed under rule 7 only, includes the negation of
+the indicated priority literal and the loss for the first member of
 $D$ in that permutation.
 \end{itemize}
 To prove this clause, suppose every alternative is false. Every
@@ -447,12 +451,16 @@ A complete $Y$ is immediately impossible. A partial $Y$ improves the
 first changed row, since either all changed rows improve or the indicated
 priority really applies. This contradicts the choice of $X$.
 
-\topic{Why restricting the file format is harmless.}
-The competitor lists need not exhaust the allocations. Each listed
-clause is necessary for a counterexample, so even a subset giving a
-contradiction suffices. In particular we can omit candidates with
-empty bundles or with a different treatment of the other agents'
-utility floors.
+\topic{A useful special case.}
+Give one good to the first agent in a specified permutation, leaving
+the others empty. Such an allocation is always \ef{}. Its guarded
+clause, for a good outside that agent's old bundle and $L=\varnothing$,
+says the first agent must value its old bundle above the singleton
+if that is the actual priority. This is the only form of competitor
+with empty bundles needed in these files.
+
+The lists need not exhaust all allocations. Each clause is necessary
+for a counterexample, so any subset yielding a contradiction suffices.
 
 \newpage
 \parthead{09 \quad PROOF FILES}{Verifying the contradiction}
@@ -715,16 +723,15 @@ is unenvied and $b$ envies $s$. Every one-good deletion of
 $X_b\cup\{f\}$ is safe by the cardinality minimum at $b$, which is
 $|X_b|$. No such deletion can improve $b$ or $s$ by the old path
 $b\to s$. Thus both value every proper subset of $L\lessg T_a$ at
-most at their thresholds. This gives the impossible system of Lemma 10.
-\hfill$\square$
+most at their thresholds. Lemma 10 rules this out.\hfill$\square$
 
 \topic{Ten goods.}
 For a fixed first agent, one can choose the second agent to avoid
 all four patterns
 \code{T1233s012x}, \code{T1242s013x}, \code{T1332s012x},
 \code{T1332s022x} with the outside agent first and $a$ second.
-Both orders of the last two are covered by the proposition. The proof
-needs no bound on the number of goods held by the fixed prefix.
+Both orders of the last two are covered by the proposition. Indeed if each choice of $a$ failed for some final order, pick
+one such order per choice and apply the proposition.
 
 \newpage
 \parthead{14 \quad INDEPENDENT EXTENSION}{Adjoining four small goods}
@@ -795,7 +802,8 @@ entry $w_{ig}$ to
 The binary terms separate subset ties and their total is only 1023.
 Every strict comparison between original subset sums therefore survives.
 An \ef{} answer on the lifted input, restricted to the actual goods,
-satisfies every original test. The program also checks them directly.
+satisfies every original test. The program also checks them directly. See \code{Perturb.lean}
+for the integer argument.
 
 \topic{Making progress.}
 Start with four distinct singletons, one per agent. At every partial
@@ -814,8 +822,8 @@ Try the distinct assignments from that proof file with the actual
 deletion tests. Accept a complete answer or a strict priority improvement.
 \end{enumerate}
 The preceding steps need no oracle for a globally maximal partial
-allocation. If no early exchange is available, the path and order
-conditions in every context clause hold locally. If the last step also
+allocation. If no early exchange is available, the old deletion tests,
+source claims and sorting comparisons hold locally. If the last step also
 failed, every recorded competitor clause would hold, contradicting the
 file. Each nonterminal move strictly increases the priority vector over
 a finite set. No polynomial running time is claimed.
@@ -832,14 +840,68 @@ exercises one exact example per selected name. Those tests are separate
 from the proof, and the counts have no probability interpretation.
 
 \newpage
-\parthead{16 \quad REPRODUCTION}{What the verification establishes}
+\parthead{16 \quad EXAMPLE}{From a repeated favorite to a cycle}
+
+\topic{Removing distinct favorites.}
+Suppose the agents can be assigned distinct goods $h_i$ such that each
+$h_i$ is a favorite in its owner's row. If $R$ is \ef{} on the remaining
+goods, $Y_i=R_i\cup\{h_i\}$ works. For a deletion in $R_j$ combine the
+old inequality with $v_i(h_i)\ge v_i(h_j)$. For deletion of $h_j$,
+there is nothing to show if $R_j$ is empty. Otherwise take any
+$g\in R_j$. Then
+\[
+ v_i(R_j)=v_i(R_j\lessg\{g\})+v_i(g)
+             \le v_i(R_i)+v_i(h_i).
+\]
+For four agents and ten goods the remainder has just six goods.
+This explains the focus on repeated favorites in the original search.
+
+\topic{A local state of the hardest pattern.}
+Here the favorite of $s$ and $b$ is good $0$. Start from the partial
+allocation $X$ below. The example uses the displayed integers directly.
+The cycle comparisons carry over to the tie-breaking rule on page 15.
+\begin{center}\small
+\begin{tabular}{@{}crrrrrrrrrr@{}}
+\toprule
+Agent & 0&1&2&3&4&5&6&7&8&9\\
+\midrule
+$s$&1200&1140&0&0&0&0&0&660&660&120\\
+$a$&0&400&400&400&570&570&0&0&0&120\\
+$b$&1320&0&0&0&400&400&400&0&0&120\\
+$p$&0&0&0&0&0&0&0&600&600&120\\
+\bottomrule
+\end{tabular}
+\end{center}
+\[
+ \begin{array}{c|cccc|c}
+     &s&a&b&p&\text{Free}\\ \hline
+ X&\{0\}&\{1,2,3\}&\{4,5,6\}&\{7,8\}&\{9\}\\
+ Y&\{1,9\}&\{2,3,4,5,6\}&\{0\}&\{7,8\}&\varnothing
+ \end{array}
+\]
+Every old floor is 1200. The only ordinary edges are $b\to s$ and
+$s\to p$. Agent $s$ values $\{1,9\}$ at 1260. Agent $a$ values
+$\{4,5,9\}$ at 1260 and no single old good of $b$ with $9$ suffices
+for any claimant. This gives \code{T1332s012x}. Both claims need good
+$9$ and neither allows the pair substitution.
+
+The displayed $Y$ gives $s,a,b,p$ utilities $1260,1940,1320,1200$.
+Their largest values of any deletion in a different bundle are
+$660,400,1200,120$, respectively. For example, $b$ must still check
+the removal of $2$ from $a$'s bundle, even though $b$ values it at zero.
+Thus the local state admits a complete solution. The file for the
+pattern must handle every allowable valuation, including those for
+which this particular $Y$ fails.
+
+\newpage
+\parthead{17 \quad REPRODUCTION}{What the verification establishes}
 
 \topic{Files and scope.}
-The directory \code{trimmed/} contains the compressed JSON refutations.
+The directory \code{certified/} contains the compressed JSON refutations.
 Run the following commands from the directory containing this note
 and its checkers. The first is sufficient to check the finite part.
 \begin{quote}\small
-\verb|python -I -S verify.py --directory trimmed|\\
+\verb|python -I -S pure.py --directory certified|\\
 \verb|python -I -S lean_replay.py|
 \end{quote}
 The first command uses only Python's standard library. The second runs
@@ -850,9 +912,9 @@ reconstruct the clauses and check the refutation. A missing or duplicated case p
 successful full run. A separate graph enumeration in \code{check\_cycles.py}
 tests the two-label reasoning and the single-label inventory.
 
-\topic{Formal and informal parts.}
-The Lean theorem \code{Ten.Semantics.file\_sound} in
-\code{Document.lean} applies to arbitrary finite traces. For generic
+\topic{Scope of the formal proof.}
+The theorem \code{file\_sound} in \code{Document.lean} applies to
+arbitrary finite traces. For generic
 nonnegative integer scores, a priority containing the agents, and true
 stated context relations, an accepted trace rules out terminality.
 The proof covers the signed comparison encoding, competitor tests,
@@ -860,8 +922,9 @@ projection masks, arithmetic and propagation. The executable runs the
 proved checker natively. The reductions, correspondence of generated
 contexts to those reductions, completeness of the enumeration and
 passage from real values to integers are justified here on paper.
-The readers and execution environments remain trusted. The separate
-bottom-block check is written in Python.
+The readers and execution environments remain trusted. The additional
+Lean files cover the integer tie-break, the seven-good obstruction
+and the four-good token test.
 
 \topic{Discovery.}
 The search interleaved Boolean satisfiability, exact linear feasibility

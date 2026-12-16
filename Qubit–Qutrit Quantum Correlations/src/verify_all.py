@@ -58,6 +58,7 @@ check_shape_example
 check_uniform_example
 check_peak_example
 check_conjugation
+check_score_example
 check_reflections
 check_markov
 check_trace_obstruction
@@ -73,7 +74,8 @@ replay --verify
 separable --verify
 audit_results
 check_single"""
-RUST=['check_planes','binary','rare_verify','check_oblique','oblique_integer']
+RUST=['check_planes','binary','rare_verify','check_oblique','oblique_integer',
+      'commuting_score','check_score']
 def tasks(g):
     for block,group in [(PROOFS,'proof'),(EXAMPLES,'examples'),(REPLAY,'replay')]:
         if group not in g:continue

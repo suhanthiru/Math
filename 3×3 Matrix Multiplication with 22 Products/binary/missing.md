@@ -60,3 +60,64 @@ If there are **no invertible lifts among the chosen representatives**, this redu
 
 For $n=3$ over the binary field there are ordinary length-23 decompositions meeting the three-high bound. [h3point.json](h3point.json) gives explicit examples with repeated $e_{00}$. Use [h3verify.py](h3verify.py) to verify the examples independently of the original catalogue. [h3check.py](h3check.py) checks every repeated rank-one point in the supplied catalogue and regenerates the examples. Occurrences in the catalogue are search evidence only. In particular, equality is **not** an assertion that the central tangent lifts.
 
+## Neighboring factors at equality
+
+**Lemma (arbitrary field, $n\ge3$).** Again take $U=\langle e_{00}\rangle$, assume equality in (1), and let $t\in J$. If $e_0^T A_t^{-1}e_0=0$, then
+$$
+ \operatorname{rank}B_t,\ \operatorname{rank}C_t\ \ge n-1 .
+\tag{3}
+$$
+Equivalently the entire coset of $A_t$ consists of invertible matrices, by the rank-one determinant identity. No assumption on how many other invertible lifts there are is needed.
+
+**Proof.** Put $\alpha_j=e_0^T A_j^{-1}$ and $\gamma_j=C_j e_0$ for $j\in J$. Let $H=\pi(\ker X_0)$. The proof of (1) shows that $H$ has dimension exactly $k-s$. Fix a subset of $s$ indices giving a basis of the $\beta_j$ and let $N$ be the complementary set of free indices. Projection from $H$ to coordinates $N$ is an isomorphism. Indeed, the $k-s$ vectors constructed in that proof project to the unit vectors on $N$. In particular $H$ is spanned by vectors $(\lambda_j\alpha_j u)_j$ with $\sum_j\lambda_j\beta_j=0$.
+
+Suppose first that $\beta_t$ is in the span of the other $\beta_j$. Choose the basis omitting $t$ and let $\lambda$ be the relation with $\lambda_t=1$ and all other free coordinates zero. For every $u\in\ker\alpha_t$ use the vector $v$ from the proof of (1), with blocks $A_j^{-1}u\,\lambda_j$. Then $v\in\ker X_0$, and all free coordinates of $\pi v$ vanish. Hence $\pi v=0$. By (2), $v=Y_1^T w$, and the lower right identity block of $K$ fixes $w=X_1 v$, where $X_1$ is the remaining block of rows of $X$. Writing $B_\lambda=\sum_{j\in J}\lambda_j B_j$, we have $w_{jki}=u_i(B_\lambda)_{jk}$ for $j\ne0$ and row zero of $B_\lambda$ vanishes. Taking the $t$ block of $v=Y_1^Tw$ now gives
+$$
+ A_t^{-1}u=B_\lambda C_t u\qquad (u\in\ker\alpha_t).
+\tag{4}
+$$
+In particular $C_t$ has rank at least $n-1$. If $\beta_t=0$, take $\lambda$ supported on $t$ alone. Then $B_t$ also has rank at least $n-1$. This paragraph works without the scalar hypothesis on $A_t^{-1}$.
+
+It remains to deal with $\beta_t$ independent of the other $\beta_j$. Every relation has $\lambda_t=0$, hence every member of $H$ vanishes in coordinate $t$. For any column vector $z$ take $w$ supported at $j=i'=0$ with entries $z_{k''}$, and let $v=Y_0^T w$ using only the $j=0$ columns. We have
+$$
+ X_0 v=K_{00}w=e_0\otimes h
+$$
+for some $h$. The intersection of $\operatorname{im} X_0$ with $e_0\otimes F^n$ equals $e_0\otimes\langle\beta_j:j\in J\rangle$, by equality in the first dimension bound. Express $h=\sum_j d_j\beta_j$ and put $v'_j=d_j A_j^{-1}e_0$ on $J$ with zero blocks elsewhere. Then $v-v'\in\ker X_0$. Its projected $t$ coordinate is zero. This reads
+$$
+ \gamma_t^T z=d_t\alpha_t e_0=0 .
+$$
+Thus $\gamma_t=0$. Transposing the first mode and exchanging and transposing the last two modes gives the preceding zero-row case with $\gamma_t^T$ in place of $\beta_t$. Its conclusion bounds both ranks. Finally, when $\beta_t$ is dependent and $\gamma_t$ independent of the other $\gamma_j$, the same argument with the modes exchanged applies. When both are dependent, (4) and its transpose give the two bounds. This proves (3).
+
+### A disjoint choice of bases
+
+**Lemma (arbitrary field, $n\ge3$).** Continue to assume equality in (1) for $U=\langle e_{00}\rangle$ and choose **minimum-rank lifts of all terms**. Then for every $i\notin J$,
+$$
+ e_0\in\operatorname{col}(A_i)\ \Longrightarrow\
+ \beta_i=0,\quad\gamma_i\notin\langle\gamma_j:j\in J\rangle ,
+\tag{5}
+$$
+and the transpose statement holds for the row space. In particular, a noninvertible representative cannot have $e_0$ in both its row and column spaces.
+
+**Proof.** For $j\in J$ one has $\alpha_j e_0=0$, since otherwise some $A_j+t e_{00}$ would be singular. In the preceding calculation with $v=Y_0^Tw$ and $v'$ we therefore have $\pi v'=0$ in all coordinates. Hence
+$$
+ \{(\gamma_j^Tz)_{j\in J}:z\in F^n\}\ \subseteq\ H.
+$$
+Choose a basis of the $\beta_j$ on indices $P\subseteq J$ and write $N=J\setminus P$. Projection to $N$ is injective on $H$. It follows that the $\gamma_j$ on $N$ span **all** the $\gamma_j$ on $J$. In particular the sum of the two span dimensions is at most $k$.
+
+Take $i\notin J$ with $L_i w=e_0$. We have $e_0\otimes\beta_i\in\operatorname{im}X_0$, so the intersection calculation above puts $\beta_i$ in the span of the $\beta_j$ on $P$. Choose $d_j$ on $P$ with $\beta_i+\sum_{j\in P}d_j\beta_j=0$ and put $B_*=B_i+\sum_{j\in P}d_jB_j$. Use the vector $v$ with block $w$ at $i$, blocks $d_j A_j^{-1}e_0$ on $P$, and zeros elsewhere. It lies in $\ker X_0\cap\ker\pi$. Thus $v=Y_1^TX_1v$. At $j\in N$ this says $B_*\gamma_j=0$, whereas at $i$ it says $R_i^TB_*\gamma_i=w\ne0$. This proves the assertion on $\gamma_i$.
+
+Finally, let $E$ denote the $i=i'=0$ subblock of $K_{00}$ in physical matrix indices. Its column space lies in the $\beta$ span on $J$ as above. Its row space lies in the $\gamma$ span on $J$ by transposition. Replacing $A_i$ by $A_i+e_{00}$ leaves its rank unchanged. Indeed the perturbation stays in its column space and minimality excludes a decrease. Thus $J$ and both spans stay the same. The change in $E$ is the outer product of $\beta_i$ with $\gamma_i$. Its row space can lie in the $\gamma$ span only if $\beta_i=0$. Transposition proves the row version and the two conclusions are incompatible at a common index. This proves (5).
+
+**Consequences over $\mathbb F_2$.** In a 21-term quotient at a rank-one center with exactly three high factors, choose minimum-rank lifts. For each occurrence of class 482 both neighboring matrices have rank at least two by (3). Class 479 is impossible by (5). For class 481 precisely one of the row and column spaces contains $e_0$. Thus (5) and the next paragraph give the same lower bound of two on both neighboring ranks, even when there are class-482 cosets in the profile. The three representative pairs are $(1,10)$ for 479, $(1,20)$ for 481 and $(1,84)$ for 482. The distinguished rank-one point is unique on each such line. These deductions use no enumeration of successful class-479 profiles.
+
+### Further consequences at a rank-one point
+
+At equality in (1) with $d=1$ the following implications do not require that $J$ be empty.
+
+* If $i\notin J$ and $\beta_i=0$ or $\gamma_i=0$, then $R_i^TB_i C_i L_i=I_{r_i}$. Indeed, when $\beta_i=0$ every vector supported in block $i$ belongs to the left side of (2). Take its image under $X_1$ and use $Y_1^T$ as in (4). This computes precisely the indicated block. Transpose for $\gamma_i=0$. For $i\in J$ the zero-row or zero-column case of (4) gives $\operatorname{rank}(B_i C_i)\ge n-1$.
+* In the binary $3\times3$ case, put $i$ equal to the distinguished transverse term. If $ab=0$ or $ca=0$ as ordinary matrix products, then $bc\ne0$. If in addition $b$ or $c$ has matrix rank one, then $\bar x$ is low and $\operatorname{tr}(xbc)=1$ for **both** lifts. The preceding block identity gives the trace for the rank-one representative. Adding $a$ to $x$ does not change the trace under this hypothesis. These implications require only that the center $a$ have matrix rank one and that exactly three factors be high modulo $a$.
+* In particular, with all three centers of rank one at equality, **at most one of $ab,bc,ca$ is zero**. Indeed any two zero edges contradict the implication at an endpoint of just one of them. If $ab=0$, the other two products are nonzero, both $\bar x$ and $\bar y$ are low, the traces of $xbc$ and $ayc$ are one, and the trace of $abz$ is zero. Thus the sum of the three traces vanishes in the binary field.
+
+* With a rank-one center at equality and at least one rank-one neighbor, a high transverse coset must be of class 483, and then $ab$ and $ca$ are both nonzero. If either were zero the preceding trace argument would require a low transverse coset. For a class-478 transverse coset, either a column or a row space contains $e_0$ and (5) forces $ab=0$ or $ca=0$.
+* In the special case of three rank-one centers, equality in all modes, and all three ordinary products $ab,bc,ca$ nonzero, **every direction line is class 480 or 483**. The other binary line classes through a rank-one point have just been excluded under these hypotheses.
+

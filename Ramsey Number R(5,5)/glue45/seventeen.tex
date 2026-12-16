@@ -1,0 +1,421 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{navy}{RGB}{23,46,67}
+\definecolor{teal}{RGB}{0,99,96}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={An edge in at most seventeen monochromatic fours at order 45}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2ex plus -.5ex}{1ex}{\large\sffamily\bfseries\color{navy}}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1ex plus .3ex}{-.8em}{\normalfont\bfseries\color{teal}}}
+\def\ps@research{\def\@oddhead{\small\sffamily\color{teal}COMPUTATIONAL COMBINATORICS\hfill RAMSEY NUMBERS\quad / \quad DECEMBER 2026}
+\def\@oddfoot{\small\sffamily\color{navy}A necessary condition at order 45\hfill\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\newcommand{\RR}{\mathcal{R}}
+\newcommand{\red}{\mathrm R}
+\newcommand{\blue}{\mathrm B}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\diag}{\operatorname{diag}}
+\begin{document}
+{\color{navy}\sffamily\bfseries\LARGE An edge in at most seventeen\\[2pt] monochromatic fours at order 45\par}
+{\color{teal}\rule{\linewidth}{1.1pt}}
+
+Call a red--blue colouring \emph{clean} if it has no monochromatic
+$K_5$. A graph of type $(i,j)$ has neither a clique of size $i$
+nor an independent set of size $j$. Write $c_e$ and $m_e$ for the
+numbers of monochromatic triangles and four-cliques through edge $e$.
+
+\paragraph{Theorem.}
+In a clean colouring of $K_{45}$ there is an edge $e$ with $m_e\le17$.
+
+\paragraph{Proof strategy.}
+Suppose throughout that $m_e\ge18$ for every edge. For an edge $e$,
+the common neighbours in its own colour induce a graph of type
+$(3,5)$ with $c_e$ vertices and $m_e$ edges. Such a graph has
+maximum degree four and at order nine has at most 17 edges. None
+has order 14. These small enumerations are included in the replay.
+Thus $10\le c_e\le13$.
+
+In either colour the neighbours of a vertex induce a graph of type
+$(4,5)$, with the chosen colour for edges. Each vertex in it belongs
+to at least 18 triangles. Indeed these triangles count the fours
+through the corresponding edge incident to the root. By $R(4,5)=25$,
+both colour degrees lie between 20 and 24 [1]. The classification
+on page 2 gives the following stronger information.
+
+\begin{itemize}
+\item Every red degree is in $\{21,22,23\}$. Call a vertex
+\emph{irregular} if its red degree differs from 22.
+\item At every irregular vertex, the 21 neighbours in its less
+frequent colour induce one of just 24 graphs in that colour.
+There are six with 105 edges, fifteen with 106 and three with 107.
+Every degree in these graphs is ten or eleven.
+\end{itemize}
+
+When there are no irregular vertices, a small parity argument from [2]
+applies. In the other cases we use the signed adjacency matrix twice.
+First we relate the sums of $c_e-10$ to the degree sequence. Then
+we bound the same quantities in a 21-vertex neighbourhood, using
+the parity of integer combinations of rows of the crossing matrix.
+Neighbourhoods in opposite colours must agree on their intersection.
+These constraints give short integer contradictions for all remaining
+degree counts.
+
+\paragraph{Scope.}
+This restricts any possible counterexample to $R(5,5)\le45$.
+It does not exclude edges in fewer than 18 monochromatic fours.
+
+\newpage
+\section{Classifying the two smallest neighbourhood orders}
+Let $X$ have type $(4,5)$, order $n=20$ or $21$, and at least
+18 triangles through every vertex. Choose a maximum-degree vertex
+$x$ and put $C=N_X(x)$, $D=V(X)\setminus(C\cup\{x\})$, $k=|C|$,
+$l=|D|$. Then $C$ has type $(3,5)$ and $D$ has type $(4,4)$.
+Every degree in $X$ is between 10 and $k\le13$. The numbers of
+eligible isomorphism classes for $C$ at $k=10,11,12,13$ are
+$16,79,12,1$. For $D$ at $l=6,\ldots,10$ the counts are
+$84,362,2079,14701,103706$. The checker starts from the empty graph
+and appends a minimum-degree vertex in every possible way, comparing
+by explicit isomorphisms. Deleting such a vertex proves coverage.
+
+We use the split proved in [3, pp.\ 2--4], with the triangle
+threshold lowered to 18. The crossing edge count must lie in both
+$[9k-2e(C),k(k-1)-2e(C)]$ and $[10l-2e(D),kl-2e(D)]$.
+If $k=10$, all degrees are ten and we may choose $x$ so that
+\[
+       6\,\#\{\text{triangles in }D\}
+       \ \ge\ \sum_{i\in C}d_C(i)(3d_C(i)+n-30).
+\]
+The two sides sum to the same value over roots by counting a
+triangle with a vertex adjacent to none of it. This remains valid
+at threshold 18. The Lean file checks this step.
+
+For each $i\in C$ choose a row $T_i\subset D$ of its contacts.
+The link on $\{x\}\cup N_C(i)\cup T_i$ must have type $(3,5)$
+and at least 18 edges. The small catalogue checks that all its
+degrees are in $[2,4]$, giving $5\le|T_i|\le8$. In particular each
+$j\in N_C(i)$ has at least one contact in $T_i$ besides its edge
+to $x$. The checker constructs every possible such link by adding
+the independent vertices of $N_C(i)$ one at a time, keeping all
+submultisets of feasible contacts. It tests the degree bounds,
+forbids independent fives and bounds every edge's common neighbours
+by four. A lexicographically least row tuple under automorphisms of
+$C$ survives all symmetry comparisons, independent of branching order.
+
+\begin{center}\small
+\begin{tabular}{rr|rrr|r}
+$n$&$k$&Root pairs&Nodes&Leaves&Accepted\\\hline
+20&10&41,631&15,611,255&8,923,412&0\\
+20&11&61,976&4,612,725&2,420,728&0\\
+20&12&2,307&35,480&18,573&0\\
+20&13&24&127&104&0\\
+21&10&169,301&1,334,343,793&786,895,047&15\\
+21&11&884,111&2,126,439,713&1,241,673,420&43\\
+21&12&22,370&15,615,410&8,563,233&0\\
+21&13&345&12,789&6,246&0
+\end{tabular}
+\end{center}
+The 58 accepted leaves give 24 isomorphism classes, all of order 21.
+The verifier checks equality with the supplied list in both directions.
+
+\newpage
+\section{A signed matrix identity}
+Put $a_i=d_{\red}(i)-22$, $\epsilon_i=a_i^2$, $D=\diag(a)$,
+$r=\sum_i\epsilon_i$ and $A=\sum_i a_i$. Thus $r$ counts irregular
+vertices and is even by the degree sum. Define $E$ by $E_{ii}=0$
+and $E_{ij}=c_{ij}-10$ otherwise. It has entries in $\{0,1,2,3\}$.
+Write $s=E\1$. Each colour contributes an even number to $s_i$,
+namely twice the edge count of that colour neighbourhood minus
+ten times its order. By $E(4,5,22)=114$ and $E(4,5,23)=122$ in
+[1], each order-22 side contributes at most eight, and an order-23
+side at most fourteen. An order-21 side contributes $L=0,2$ or $4$.
+
+Use the symmetric matrix $S$ with zero diagonal, $-1$ for red and
+$+1$ for blue. Set $J=\1\1^{\mathsf T}$, $Q=S-2D$ and $H=D^2+E$.
+The row sums satisfy $S\1=-2a$. Counting agreements in a pair of
+rows gives
+\[
+ S^2=45I-J+2(SD+DS)+4E,\qquad Q^2=45I-J+4H.
+\]
+For example at a red pair $ij$ the common red count is $10+E_{ij}$
+and the common blue count is $11+E_{ij}-a_i-a_j$. Interchanging
+the colours gives the blue case. Applying $Q^2$ to $\1$, then
+summing, yields
+\[
+ Qa=-\epsilon-s,\qquad s=\epsilon-Sa,\qquad
+ 0\le s_i\le r,\qquad \sum_i s_i=3r.
+\]
+When $r=0$, all $c_e=10$. Row I of the incidence certificate
+[2, pp.\ 1--2] rules out $m_e\ge18$. In brief, equality in its
+sum of local inequalities forces two independent four-sets with
+exactly two common neighbours in every red edge link. Count the
+same incidences by blue four-sets. Each contributes a multiple of
+four, contradicting $2\cdot495\equiv2\bmod 4$.
+
+Assume now $2\le r\le44$. Let $t=\sum_{a_i\ne0}s_i$. Let $X,Y$
+be sums of $E_{ij}$ over unordered pairs of irregular vertices with
+opposite and equal signs respectively. Since $\|Qa\|^2=a^{\mathsf T}Q^2a$,
+\[
+   \sum_i s_i^2+2t+8X-8Y=48r-A^2.                       \tag{1}
+\]
+All edges together have weight $3r/2$. Separating edges by their
+number of irregular ends gives
+\[
+ 0\le X+Y\le 3r/2,\qquad 2(X+Y)\le t\le3r/2+X+Y.       \tag{2}
+\]
+
+\newpage
+\section{Vertices with no excess}
+Since $Q$ commutes with $Q^2$ and $Q\1=-4a$, we have
+\[
+                  QH-HQ=-a\1^{\mathsf T}+\1a^{\mathsf T}.
+\]
+For $i\ne j$ with $s_i=s_j=0$, the two rows of $E$ vanish, so
+\[
+              S_{ij}(\epsilon_j-\epsilon_i)=a_j-a_i .
+\]
+In particular all irregular vertices with zero excess $s_i$ have
+the same sign. Let $Z$ be that set and $z=|Z|$. Let $P$ count
+vertices with $a_i=s_i=0$. If $Z$ is nonempty, interchange the
+colours as necessary to put $a_i=-1$ on $Z$. Every vertex counted
+by $P$ sees every member of $Z$ in red.
+
+Let $p$ and $q$ count vertices with signs $-1$ and $+1$ respectively.
+Then $p+q=r$, $A=q-p$, $z\le p$. If $z=0$ choose $p\ge q$.
+These conventions keep one orientation of every colouring. We have
+\[
+ P\le P_{\max}(z)=
+ \begin{cases}
+ 45 & z=0,\\
+ 21 & z=1,\\
+ 10 & 2\le z\le11,\\
+ 1  & 12\le z\le22,\\
+ 0  & z\ge23.
+ \end{cases}                                             \tag{3}
+\]
+Indeed two members of $Z$ have ten common red neighbours if their
+edge is red and nine if it is blue. Two vertices counted by $P$
+have ten or eleven common red neighbours. The single-vertex bounds
+come from red degrees 21 and 22.
+
+\section{One irregular root}
+For any irregular root $u$ write $U$ for its 21 neighbours in its
+less frequent colour and $W$ for the other 23. Let $b$ be the size
+of its sign class. Write $T,O$ for the numbers in $U$ of the same
+and opposite sign as $u$. The identity $s=\epsilon-Sa$ gives
+\[
+  T-O=b-(r+s_u)/2,\quad 0\le T<b,\quad 0\le O\le r-b,\quad
+                  r-24\le T+O\le21 .                     \tag{4}
+\]
+Every opposite-sign pair contributes to $O$ at exactly one end,
+so $\sum_u O_u=pq$. Its weight is at most one since in that
+endpoint's graph the corresponding degree is ten or eleven.
+
+\newpage
+\section{A bound from the crossing rectangle}
+For calculations at $u$ temporarily orient its less frequent colour
+as red, so $a_u=-1$. Use $a,S$ in this orientation. Put
+$\delta_j=E_{uj}$, $K=\sum_j\delta_j^2$, $L=\sum_{j\in U}\delta_j$,
+and $F=\sum_{\{i,j\}\subset U}E_{ij}$. We will show
+\[
+       \max\{O,\,5(T-O)-19\}\ \le\ F+O\
+                 \le\ (r+L+3s_u)/2-6 .                  \tag{5}
+\]
+Write $B=S[U,U]$ and $M=S[U,W]$. With subscripts denoting restrictions,
+the row sums, column sums and Gram matrix are
+\begin{align*}
+ B\1&=-2\delta_U,& M\1&=\1+2\delta_U-2a_U,\\
+ M^{\mathsf T}\1&=\1-2a_W-2\delta_W,&
+ MM^{\mathsf T}&=45I-2J-B^2+2(BD_U+D_U B)+4E_U .
+\end{align*}
+For the column sums, $y\in W$ has $10+a_y+\delta_y$ red contacts in
+$U$, by counting common blue neighbours of $u,y$. For the Gram
+matrix, subtract the column at $u$ and the columns in $U$ from
+$S^2[U,U]$. Computing $\|M^{\mathsf T}\1\|^2$ both ways gives
+\[
+ 63-4\sum_U\delta_i^2-8\sum_U a_i\delta_i+8F
+       =\sum_W (1-2a_i-2\delta_i)^2 .
+\]
+Exactly $b-1-T$ vertices in $W$ have sign $-1$. Using (4) gives
+\[
+ F+O=r/2-6+(L+K)/2+\sum_i a_i\delta_i .
+\]
+Here $\delta_i^2+2a_i\delta_i\le3\delta_i$ since $\delta_i\le3$,
+and $\delta_i\le1$ when $a_i=1$. This proves the upper bound.
+
+For the lower bound $F\ge0$. Take any $v\in\mathbb Z^{21}$,
+$h\in\mathbb Z$, and $\pi=(\1^{\mathsf T}v+h)\bmod2$ in $\{0,1\}$.
+All 23 entries of $M^{\mathsf T}v+h\1$ have parity $\pi$, so its
+squared norm is at least $23\pi$. Substitution, with $x_i=-a_i$,
+gives
+\[
+ 0\le C+\sum_{i\in U}z_i x_i+\sum_{i<j\text{ in }U} y_{ij}E_{ij},
+\]
+\[
+\begin{aligned}
+ C&=45\|v\|^2-2(\1^{\mathsf T}v)^2-\|Bv\|^2
+     +2h(\1+2\delta_U)^{\mathsf T}v+23(h^2-\pi),\\
+ z_i&=4v_i(h-(Bv)_i),\qquad y_{ij}=8v_i v_j .
+\end{aligned}
+\]
+All coefficients depend only on the graph on $U$ and the chosen
+integer vector. In particular $\delta_i=d_{U}(i)-10$ for $i\in U$.
+
+\newpage
+\section{Checking the integer inequalities}
+For each of the 24 graphs take a positive integer combination of
+the last inequalities. Reuse $C,z_i,y_{ij}$ for the combined
+coefficients. Choose rational $R\ge\max(1,\max_{i<j}y_{ij})$.
+Since $E_{ij}\ge0$, $x_i\in\{-1,0,1\}$ and $\sum_i x_i=T-O$,
+\[
+  5(T-O)-O-F
+  \ \le\ \frac{C+\sum_i\max(0,z_i+5R,-z_i-6R)}{R}.
+\]
+The left hand side is integral. The 381 vectors in
+\texttt{rate5.cert} give a floor of at most 19 for every graph,
+completing (5). The checker tries the lower endpoint for $R$ and
+the admissible values $-z_i/5,-z_i/6$. A single successful value
+suffices. All calculations use integers after clearing denominators.
+
+\section{Matching opposite colours on their intersection}
+Return to the global orientation, with $a=-1$ on $Z$. Write $U_u$
+for the neighbourhood of size 21 at an irregular vertex $u$, always
+using its own less frequent colour as the edge colour. If $u,v$
+have opposite signs and $v\in U_u$, then
+\[
+ U_u\cap U_v
+ =\{i\in U_u\setminus\{v\}:i\text{ is not adjacent to }v\text{ in }U_u\}.
+\]
+The graph on these nine or ten vertices must embed, with colours
+reversed, as an induced subgraph of $U_v$. For a graph $G$ among
+the 24, define three counts.
+
+\begin{itemize}
+\item $N(G)$ counts positions $v$ in $G$ for which such an embedding
+exists into some graph on the list. Thus $O_u\le N(G)$.
+\item $B(G)$ counts degree-ten positions admitting this embedding
+into one of the six ten-regular graphs.
+\item $J(G)$ counts distinct ten-subsets of $G$ obtained as images
+when the source is one of those six graphs.
+\end{itemize}
+Take a positive-sign vertex $y$ with graph $G$. There are at most
+$B'_y=\min(B(G),O_y)$ blue edges from $y$ to $Z$. Indeed every
+$w\in Z$ has a regular graph and $c_{yw}=10$. There are at most
+$J'_y=\min(J(G),p-O_y)$ red edges to $Z$. In this direction the
+source is $U_w$. Two distinct $w$ cannot give the same ten-subset
+of $U_y$, since they would have $y$ and ten more common red neighbours,
+contrary to page 4. Thus
+\[
+ B'_y+J'_y\ge z,\qquad
+ \sum_{a_y=1} B'_y\ge\sum_{w\in Z}(q-O_w),\qquad
+ \sum_{a_y=1} J'_y\ge\sum_{w\in Z}O_w .                  \tag{6}
+\]
+
+\newpage
+\section{The finite degree split}
+For given $r,p$ take an interval $\alpha\le z\le\beta$ of permitted
+counts. At each irregular vertex enumerate its graph, its even
+order-23 contribution in $[0,14]$, and $O$. Set $s$ equal to $L$ plus that
+contribution and compute $T$ by (4). Impose $s\le r$, (4), (5),
+$O\le N(G)$, the sign restriction on $Z$, and $B'_y+J'_y\ge\alpha$
+on the positive side. If $\beta=0$ omit $s=0$ at irregular roots.
+At other vertices allow all even $s$ from zero to $\min(16,r)$.
+
+To specify a short contradiction, the table lists all fourteen
+coordinates of an aggregate vector and the required right side.
+Sums with subscript $-$ or $+$ run over the two signs. Subscript $I$
+denotes all irregular vertices. In a sum over $I$, $b$ always
+denotes the size of the current vertex's sign class. Each of the
+last eleven rows is a lower bound.
+
+\begin{center}\small
+\begin{tabular}{rll}
+&Aggregate&Requirement\\\hline
+1&$\sum_i s_i$&$=3r$\\
+2&$\sum_I O$&$=pq$\\
+3&$\sum_i s_i^2+2t+8X-8Y$&$=48r-(p-q)^2$\\
+4, 5&$z,\ -z$&$\ge\alpha,\ -\beta$\\
+6&$-P$&$\ge-P_{\max}(\alpha)$\\
+7&$\sum_-\min(s,q)-X$&$\ge0$\\
+8&$\sum_+\min(s,p-\alpha)-X$&$\ge0$\\
+9&$\sum_I\min(L,O)-X$&$\ge0$\\
+10&$\sum_I\min(s-L,r-b-O)-X$&$\ge0$\\
+11, 12&$X+Y-t,\ t-2X-2Y$&$\ge-3r/2,\ 0$\\
+13&$\sum_+ B'_y-\sum_Z(q-O)$&$\ge0$\\
+14&$\sum_+ J'_y-\sum_Z O$&$\ge0$
+\end{tabular}
+\end{center}
+Rows 7--10 use the unit bound on opposite-sign edges. Count each
+such edge at its negative end, its positive end, its less frequent
+colour end, or its more frequent colour end, respectively. Vertices
+in $Z$ contribute zero weight. Rows 11--14 are (2) and (6).
+
+A certificate supplies integer weights, nonnegative on rows 4--14.
+Maximise their dot product separately for one vertex of each sign
+and one regular vertex. Multiply by $p,q,45-r$ respectively.
+Add $3r/2$ times the maximum contribution of one unit of edge weight,
+assigned to $X$, to $Y$, or to neither. This permits every actual
+aggregate and may permit extra combinations. A sum strictly less
+than the weighted right side is a contradiction. An empty choice
+set for a required vertex also closes the case.
+
+\newpage
+\section{Results and reproducibility}
+The 24 local graphs appear in \texttt{low21.g6}, indexed from zero.
+The table gives their order-21 contribution $L$ and the three
+intersection counts. Distinct images count once even if there
+are several isomorphisms.
+
+\begin{center}\small
+\begin{tabular}{r|rrrr@{\hspace{.6in}}r|rrrr}
+$G$&$L$&$N$&$B$&$J$&$G$&$L$&$N$&$B$&$J$\\\hline
+0&0&7&0&0&12&2&9&1&3\\
+1&0&14&7&0&13&2&8&0&1\\
+2&0&21&0&0&14&2&7&1&4\\
+3&0&7&0&7&15&2&12&3&4\\
+4&0&0&0&0&16&2&9&0&8\\
+5&0&12&12&36&17&2&6&1&7\\
+6&2&9&2&5&18&2&9&1&5\\
+7&2&11&1&4&19&2&7&1&7\\
+8&2&8&2&4&20&2&8&2&11\\
+9&2&8&1&1&21&4&10&0&2\\
+10&2&10&1&5&22&4&7&1&0\\
+11&2&10&1&3&23&4&7&1&4
+\end{tabular}
+\end{center}
+
+The complete local replay checks 1,182,065 root pairs,
+3,496,671,292 nodes and 2,048,500,763 leaves. The Rust verifier
+rebuilds the small catalogues and every child domain independently
+of the C++ generator. After the identification of the 24 graphs,
+the second Rust verifier checks the crossing inequalities,
+enumerates injections and reads the integer multipliers.
+
+There are 8,118 oriented choices of $(r,p,z)$ with even $r>0$.
+The 1,722 interval cases in \texttt{choices.cert} cover them exactly
+once. Of these, 317 have an empty required class. The other 1,405
+are eliminated by 55 distinct multiplier vectors, with smallest
+integer margin one. A second calculation enumerates target subsets
+of sizes nine and ten, compares by isomorphism and recomputes the
+inequalities one $z$ at a time using Python integers. This exhausts
+the irregular case. With the parity contradiction for $r=0$, the
+theorem follows.
+
+\paragraph{Dependencies.}
+The proof uses the published Ramsey value and two extremal edge
+bounds in [1]. It does not require a catalogue of order 22 or 23,
+a floating-point solver, or either large search in the separate
+conference-case work.
+
+{\small\raggedright
+[1] V. Angeltveit and B. D. McKay, \href{https://arxiv.org/pdf/2409.15709}{$R(5,5)\le46$},
+introduction and table on p.\ 13.\par
+[2] \href{incidence.pdf}{An edge in at most 17 monochromatic fours}, companion note, row I.\par
+[3] \href{ceiling.pdf}{A local triangle bound for the order-45 Ramsey problem}, companion note, pp.\ 2--4.\par}
+\end{document}

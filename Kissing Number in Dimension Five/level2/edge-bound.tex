@@ -33,13 +33,16 @@
 {\noindent\LARGE\bfseries\color{navy} Edge inequalities in the four-point bound\\for five-dimensional kissing codes\par}
 \vspace{8pt}
 \noindent\textbf{Abstract.}
-We test the level-two four-point bound with an extra degree-nine
-inequality rooted at a pair. We give exact finite witnesses showing that
-this method cannot certify an upper bound of 42 at kernel degrees
-$(14,20)$ or $(14,22)$. At $(14,22)$ the pointwise optimum is at least
-$43.06577$, even allowing the whole nonnegative univariate family of
-total degree nine. At $(14,20)$ the obstruction persists through total
-degree eleven. We also test a fixed-cardinality formulation. The known
+We add a degree-nine inequality rooted at a pair to the level-two
+four-point bound for the kissing number in dimension five.
+We give exact finite witnesses that the resulting pointwise problem
+at kernel degrees $(14,24)$ has optimum at least $43.09671$,
+including every nonnegative univariate edge weight of total
+contribution degree at most ten. We also obtain a lower bound above
+43 through total degree twelve.
+This rules out an upper certificate below 43 in these families,
+regardless of the degree of any sum-of-squares slack polynomials.
+We test additional constraints for fixed cardinality. The known
 integer interval remains $40\le\tau_5\le43$ \cite{cr,tomar}.
 
 
@@ -252,6 +255,78 @@ The bound applies at every degree of a sum-of-squares proof of
 the pointwise constraints. It settles the side of 43 for this pointwise
 kernel, which was left undecided in the numerical tests in \cite{nyam}.
 It supplies neither an upper bound of 42 nor a code with 43 points.
+
+
+\subsection{Enlargement to radial bound 24}\label{sec:twentyfour}
+\begin{theorem}\label{thm:twentyfour}
+For the full level-two kernel at $(14,24)$,
+\[
+ \pw_{\deg h\le8}(14,24)\ \ge\
+ \frac{3032661614609607}{70368744177664}>43.09671 .
+\]
+In particular, this lower bound applies to the single degree-nine
+inequality, to all such inequalities simultaneously, and even to all
+polynomial edge weights giving contributions of degree at most ten.
+\end{theorem}
+\begin{proof}
+Use the file \texttt{certificates/1424.json.gz} with respective support
+sizes $1,286,6215,37908$. The two common denominators for the Gram
+entries and the weights are $2^{70}$ and $2^{71}$. The uncompressed
+SHA-256 is
+\begin{center}\ttfamily
+ef90c7aa33b2010fa2c13e71a84fb4b6\\
+08032f1df895479cdf02cad8295ce10a
+\end{center}
+The total weight at the singleton is the displayed rational.
+All $22{,}644$ distinct symmetric-block coordinates are checked using
+Section~\ref{sec:kernel}. The 60 matrices are positive definite including
+the error allowance. Exact evaluation gives
+\[
+ 0.86111<L(h_0)<0.86112,\qquad
+ 0.77716<L(h_1)<0.77717 .
+\]
+Both the two matrices in \eqref{odd} with $r=3$ and the two matrices
+in \eqref{even} with $r=4$ are positive definite. This proves
+\eqref{witness}, so weak duality gives the claimed inequality.
+\end{proof}
+
+The larger table gives a stronger lower bound at $(14,22)$ as well.
+The comparison in Theorem~\ref{thm:larger} uses fewer rows and is
+included as a smaller replication problem. To find the table above,
+we added admissible sites where the dual constraints of the earlier
+finite sample were violated. After solving on the enlarged support we
+varied group weights and added a small measure on pairs. Each iteration
+of this last search uses the negative eigenvectors to give linear
+inequalities in the group weights. Neither optimality of the finite
+solution nor convergence of this search is needed for the proof.
+
+\begin{proposition}\label{prop:moreweights}
+With the same kernel the obstructions extend to
+\[
+ \pw_{\deg h\le9}(14,24)>43.07837,\qquad
+ \pw_{\deg h\le10}(14,24)>43.01618 .
+\]
+\end{proposition}
+\begin{proof}
+For the first claim supplement the data of
+Theorem~\ref{thm:twentyfour} by weight $185623/250000000$ on the 35-point
+code obtained by deleting indices $0,1,4,5,8$ from $D_5$, and weight
+$868197/500000000$ on the 36-point code obtained by deleting indices
+$0,3,6,9$ from $Q_5$. Give the remaining weight to the original data.
+This gives the following singleton mass:
+\[
+ \frac{1515685721686438614263227}{35184372088832000000000}.
+\]
+For the second claim use only the 34-point subset of $Q_5$ in
+Theorem~\ref{thm:main}, with weight $885289/100000000$ and the rest
+on the original data. Its singleton mass is
+\[
+ \frac{302699466448410775115041}{7036874417766400000000}.
+\]
+As before, the two pairs of edge localizers pass by rational Schur
+complements, with $r=4$ in \eqref{odd} and $r=5$ in \eqref{even}.
+\end{proof}
+
 
 \section{A separate test at fixed cardinality}\label{sec:fixed}
 The variable-size obstructions do not by themselves rule out a proof
@@ -467,9 +542,9 @@ of their indices with $e$. In particular a term on pairs is necessary,
 and the polynomial degree is at most $\deg h+1$.
 
 \begin{proposition}\label{prop:centroid}
-For the three base tables above, the sign test \eqref{centroid}
+For the four base tables listed below, the sign test \eqref{centroid}
 passes for all nonnegative polynomial weights through degree six.
-All three violate \eqref{centroid} for $h_1$, of degree seven.
+All four violate \eqref{centroid} for $h_1$, of degree seven.
 \end{proposition}
 \begin{proof}
 Let $\widehat G(h)$ denote the corresponding linear functional on
@@ -482,6 +557,7 @@ File & Lower bound & Upper bound\\
 \midrule
 \texttt{1420.json.gz} & $-4.53014$ & $-4.53013$\\
 \texttt{1422.json.gz} & $-4.57343$ & $-4.57342$\\
+\texttt{1424.json.gz} & $-2.05507$ & $-2.05506$\\
 \texttt{fix1420.npz}, per pair & $-0.008510$ & $-0.008509$\\
 \bottomrule
 \end{tabular}
@@ -500,7 +576,7 @@ average is
 \]
 summing over subsets of $A$. This follows from \eqref{lift}. For
 degree six, the two interval localizers have sizes four and three
-and are positive definite in each of the three tests. This proves
+and are positive definite in each of the four tests. This proves
 minimality of degree seven for this scalar family on each listed
 table, with no claim about all four-point inequalities.
 \end{proof}
@@ -554,6 +630,220 @@ multiplied by $g(t)$, with $A\setminus e=\{z,w\}$:
 This is exactly the lift \eqref{lift} of the three union sizes.
 For \eqref{tworoot} the two diagonal terms instead contain
 $b C_j(q,q)$, the last term has $C_j(z,w)$, and $p=0$.
+
+
+\section{A local count that separates the fixed-size table}\label{sec:cap}
+An upper bound on the number of neighbours in a spherical cap can
+be used as a multiplier. For $x\in C$ put
+\[
+ D_x=\#\{y\in C\setminus\{x\}:x^\T y\le -199/256\},\qquad
+ c=\sum_{y\in C}y.
+\]
+Then $D_x\le4$. Otherwise take five of the indicated neighbours
+and write $s$ for their sum. The angle constraint gives
+$\|s\|^2\le5+2\binom52/2=15$, while
+$(x^\T s)^2\ge25(199/256)^2>15$.
+Consequently both expressions
+\begin{align}
+ \mathcal D_0 &=\frac1n\sum_x(4-D_x)\big(x^\T c-1\big)^2,\label{d0}\\
+ \mathcal D_1 &=\frac1n\sum_x(4-D_x)
+       \big(\|c\|^2-(x^\T c)^2\big)\label{d1}
+\end{align}
+are nonnegative. The second squared length projects off $x$. These
+are four-point inequalities: apart from $x$, there is one label
+from the count and at most two from the squared norm. The threshold
+introduces a discontinuity, which is permitted in a pointwise problem.
+A polynomial sum-of-squares proof using the same partition would
+need to check every region including the threshold boundary.
+
+\begin{proposition}
+The fixed-size table of Theorem~\ref{thm:fixed} violates both
+\eqref{d0} and \eqref{d1}. In the normalization of \eqref{lift},
+\[
+ -13.89844<\widehat{\mathcal D}_0<-13.89843,\qquad
+ -23.47938<\widehat{\mathcal D}_1<-23.47937 .
+\]
+\end{proposition}
+\begin{proof}
+For each unnormalized sum $F$ in \eqref{d0} or \eqref{d1}, the
+value on a singleton is zero. Hence inclusion-exclusion gives the
+following quadruple integrand:
+\[
+ \frac{\binom n4}{n}\left(
+ F(A)-\frac{n-4}{n-3}\sum_{T\in\binom A3}F(T)
+ +\frac{n-4}{n-2}\sum_{T\in\binom A2}F(T)\right).
+\]
+An alternative formula uses ordered distinct $x,y,z,w$ uniformly
+labelled within the quadruple. Let $m=n-1$, $d_y$ be the indicator
+in $D_x$ for $y$, and $a_y$ be $x^\T y$ in the scalar case or
+$y-(x^\T y)x$ in the projected case. The mean is that of
+\begin{align*}
+ m\big(4-d_y-(m-1)d_z\big)\|a_y\|^2
+ &+m(m-1)\big(4-d_y-d_z-(m-2)d_w\big)
+                  \langle a_y,a_z\rangle .
+\end{align*}
+This follows by treating equal and distinct neighbours in the norm
+square separately, and then counting the positions for the indicator.
+The two evaluations in \texttt{defect.py} agree as exact rationals.
+A third check in \texttt{capver.py} uses the following matrix version.
+\end{proof}
+
+In the four-dimensional space orthogonal to $x$, take solid
+harmonics of order $j$ on $p_y=y-(x^\T y)x$. Their normalized Gram
+entries are $U_j/(j+1)$, where
+\[
+ U_0=1,\qquad U_1=2 p_y^\T p_z,\qquad
+ U_j=2(p_y^\T p_z)U_{j-1}-\|p_y\|^2\|p_z\|^2 U_{j-2}.
+\]
+These are the homogeneous forms of the Chebyshev polynomials of
+the second kind, positive semidefinite by the spherical harmonic
+addition formula on $S^3$ and continuity at zero. Replace $a_y$
+in the count by this feature times $f(x^\T y)$, for every polynomial
+$f$ of degree at most $d$. At $j=0$, $f(t)=t$ gives \eqref{d0}.
+At $j=1$, $f=1$ gives \eqref{d1}.
+
+
+\section{Unrestricted weights at fixed size}\label{sec:allweights}
+The most general scalar inequality in \eqref{square} permits every
+nonnegative function of the marked inner product. For a discrete
+table this condition is finite. Group by $s=t_e$ and compute
+\[
+ \beta_s=\frac{\binom n4}{n-3}
+ \int\sum_{\substack{e\in\binom A2\\t_e=s}}
+ \big(d_{e,z}^2+d_{e,w}^2+2(n-3)d_{e,z}d_{e,w}\big)\,d\nu(A).
+\]
+The edge functional on the table is $\sum_s h(s)\beta_s$. Its sign
+for every $h\ge0$ is equivalent to the separate signs of the $\beta_s$,
+as may be seen by testing singleton indicators. Values outside the
+support have coefficient zero.
+
+\begin{theorem}\label{thm:g}
+At prescribed size 43 there is a feasible moment table for all of
+the following constraints simultaneously:
+\begin{itemize}
+\item the $(14,20)$ kernel, with all the marginal identities,
+\item $B_h\ge0$ for every nonnegative function $h:\I\to\R$,
+\item all 13 projected and 34 unprojected degree-nine rooted tests
+of \eqref{tworoot} and \eqref{full},
+\item the 48 count inequalities from Theorem~\ref{thm:fixed},
+\item the four cap matrices at threshold $-199/256$ from
+Section~\ref{sec:cap}, for $0\le j\le 3$ and $\deg f\le3$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+The file \texttt{certificates/g1420c.npz} has $27{,}438$ positive
+weights on admissible Gram matrices.
+All inner products are multiples of $1/128$. Its SHA-256 is
+\begin{center}\ttfamily
+2c15bd3ccd8bd511c7b7c07408f6c0f2\\
+8e0ee67ad46f89beaf630e7121a2fa50
+\end{center}
+Normalize the entries as in \eqref{lift}.
+By exact integer summation, all 193 values of $\beta_s$ are
+positive. The least, at $s=-31/32$, is
+\[
+ \frac{28720045958113337809402585}{2664170274975739074987491328}.
+\]
+The minimum for the count inequalities is
+$50433399522293841183850/853692257301185921855733$.
+The checks use \texttt{allslice.py}, \texttt{countcheck.py},
+\texttt{capver.py}, \texttt{auxiliary.py} and \texttt{gridcheck.py}.
+The last program checks all 60 reduced matrices by exact integers,
+as described in Section~\ref{sec:kernel}.
+\end{proof}
+The table uses a grid only to obtain a finite obstruction. No
+assertion about discretizing actual codes is needed. In particular,
+a dual certificate that excludes all 43-point codes by these
+constraints would have to hold on all of the listed Gram matrices.
+
+\section{From individual counts to their joint distribution}\label{sec:hist}
+Let $D_x(a)$ count the $y\ne x$ with $t_{xy}\le-a$.
+A simple additional test, with no geometric hypothesis on $a$, is
+\begin{equation}\label{cubic}
+  \frac1n\sum_{x\in C}
+        \frac{D_x(a)(D_x(a)-4)(D_x(a)-5)}6 \ \ge\ 0.
+\end{equation}
+The two last factors have the same weak sign at every integer.
+Writing $D$ for the count, the summand is
+$2D-2\binom D2+\binom D3$. Each term uses at most three neighbours
+of one root, so this test has a four-point implementation.
+At $a=182/256$ the exact value on the table in Theorem~\ref{thm:g}
+is
+\[
+ -\frac{13963338359377205581169}{27101341501624949900182}.
+\]
+The same test also removes the $(14,24)$ table in
+Theorem~\ref{thm:twentyfour}, with the normalization of \eqref{cubic}
+using the singleton mass in place of $n$. The exact value there is
+\[
+ -\frac{2173803668606342820667}{6359952370401766539264}.
+\]
+The computations in \texttt{cubic.py} use the binomial expansion on
+the induced rows, and those in \texttt{starcheck.py} also check the
+first result by evaluating all relevant local count patterns.
+
+\begin{lemma}\label{lem:shape}
+Fix $x\in C$. There are at most five $y_i\in C$ with
+$s_i=-x^\T y_i>1/\sqrt2$. Given $k$ such neighbours, and lower
+endpoints $1/\sqrt2<a_i\le s_i$, one has
+\begin{equation}\label{ellipsoid}
+ 2\left((k+1)\sum_{i=1}^k a_i^2-\left(\sum_{i=1}^k a_i\right)^2\right)\le k+1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The orthogonal projections off $x$ have strictly negative pairwise
+inner products. Six vectors in four dimensions have a nonzero
+affine dependence. Equating its positive and negative parts
+would yield a squared norm strictly less than zero. Hence $k\le5$.
+
+The squared norm of $\sum_i y_i$ is at most $k(k+1)/2$.
+Thus $b=(\sum_i a_i)/(k+1)\le\sqrt{k/(2(k+1))}<1/\sqrt2$.
+Put $q_i=a_i-b>0$. Then $\sum q_i=b$ and
+$L=\sum q_i a_i=\sum q_i^2+b^2$. Consequently
+\[
+ L^2\le\Big(-x^\T\sum q_i y_i\Big)^2
+ \le\Big\|\sum q_i y_i\Big\|^2
+ \le(\sum q_i^2+b^2)/2=L/2 .
+\]
+Hence $L\le1/2$, which is \eqref{ellipsoid}.
+\end{proof}
+
+Take disjoint bins covering the heights $s\ge182/256$ and assign
+each site at a boundary to the bin starting there. The last bin
+includes 1. A profile is the multiset of occupied bin labels for
+a single root, with repetitions. By Lemma~\ref{lem:shape} any actual
+profile belongs to the finite list $\mathcal P$ of length at most
+five satisfying \eqref{ellipsoid} on the lower endpoints. For
+$P\in\mathcal P$ and a multiset $T$ of labels define
+\[
+  [P:T]=\prod_i\binom{P_i}{T_i}
+\]
+where the subscripts denote multiplicities.
+Let $p_P$ be the probability of profile $P$ for a uniform random
+root. The linear equations
+\begin{equation}\label{profilelift}
+   m_T=\sum_{P\in\mathcal P} p_P[P:T],\qquad |T|\le3,\qquad
+   p_P\ge0
+\end{equation}
+are necessary. The empty equation is normalization.
+Each left side can be evaluated within four sites. If $T$ has
+length $j$, take a random four-set and choose a root uniformly
+in it. Count the $j$-subsets of the three remaining sites with
+labels $T$. Multiply the mean by
+$\binom{n-1}j/\binom3j$ to get $m_T$. This is sampling without
+replacement within the original neighbourhood.
+Equation~\eqref{profilelift} requires agreement of these moments
+through order three. It does not assert consistency of the
+profiles at different roots.
+
+To eliminate the variables with $|P|\le3$, subtract all
+contributions with $|P|\ge4$ and solve first for the length-three
+probabilities, then for lengths two, one and zero. The diagonal
+entries are one. Equivalently the inverse matrix on these indices
+has entries $(-1)^{|P|-|T|}[P:T]$, by the binomial theorem.
+The numerical search uses this inverse. An exact replay can use
+descending elimination and multiplication back into the original
+equations.
 
 
 \subsection{A finite nonimplication without a degree cutoff on the kernel}
@@ -639,8 +929,8 @@ The script \texttt{reject.py} checks the Gram domains and these strict
 inequalities by integer and rational arithmetic. The pair already
 precludes a repair by changing only the edge coefficients, since every
 $b_h$ vanishes on pairs. The table rejects these particular factors.
-A separate feasibility argument would be needed to rule out every
-other candidate at the same kernel degrees.
+Theorem~\ref{thm:twentyfour} supplies a separate, uniform obstruction
+for the same kernel and the full degree-nine family.
 \section{Exact separation and repairs at smaller degrees}\label{sec:other}
 Nyam-Osor's November tables and December update \cite{nyam} supply
 useful controls for \eqref{witness}. Each stored binary64 number in the
@@ -877,6 +1167,56 @@ The code subtracts $6m\,2^{36}$ times the block size on each diagonal
 before checking positive definiteness. An additional small exact check
 in \texttt{audit\_aux.py} uses rational determinants and the explicit
 finite Gegenbauer sum, checking all entries independently.
+
+\paragraph{An integer check on the grid.}
+For dyadic grids the independent implementation
+\texttt{gridcheck.py} builds the complete pair-by-pair
+matrices in powers of the inner product. Let $D$ be the common
+denominator of the inner products. Multiply the eight quantities
+used in the zonal polynomial evaluation by $4D$, so the four
+cross terms are signed sums of four Gram numerators and the
+remaining terms are $2(D\pm tD)$. Each radial power of degree $j$
+is scaled by $D^j$, a positive diagonal congruence.
+Clear the zonal coefficient denominators separately for every
+$\lambda=(a,b)$. The entry numerator is an integer sum.
+Collect pair-pair terms up to transpose, using twice the appropriate
+coefficient for distinct pairs, and finally add the transpose.
+This yields twice the required symmetric matrix after scaling.
+
+Let $M$ be the sum of the resulting nonnegative integer weights
+before symmetrization, including the factors in \eqref{fixed-k},
+$H$ the largest absolute coefficient sum after clearing denominators
+in this block, and $r=\lfloor(d_2-a-b)/2\rfloor$.
+Before symmetrization the absolute entry bound is
+$M(4D)^{a+b}D^{2r}H$. The product of distinct odd primes in the
+checker exceeds twice the largest such bound. Signed reconstruction
+by the Chinese remainder theorem is therefore unique.
+
+The residue implementation processes 16 primes at once.
+With $R=2^{16}$ and a prime $p<2^{15}$, store $Rx\bmod p$.
+For two stored values $u,v$ set $m=uvp^{-1}\bmod R$. Then
+$h=(uv-mp)/R$ is integral and belongs to $(-p,p/2)$.
+The low halves of the two products agree, so subtracting the high
+halves suffices, followed by reduction modulo $p$. This multiplies
+in the indicated representation. Boundary tests check these operations
+against ordinary integer arithmetic. A separate small computation
+compares every reconstructed entry with a direct evaluation using
+Python integers. The final positive definiteness check uses all
+leading minors with exact division.
+
+
+\paragraph{Formal scope.}
+The file \texttt{WeakDual.lean} proves the scalar weak-duality step for
+a finite list of atoms with nonnegative integer weights. Separate natural
+numbers encode the positive and negative parts of every row. After
+clearing denominators this proves the step for rational data. In
+particular \texttt{floor1422}, \texttt{floor1424} and
+\texttt{floor1424deg12} check the comparisons with 43 for
+Theorems~\ref{thm:larger} and~\ref{thm:twentyfour} and the final
+claim of Proposition~\ref{prop:moreweights} from mass equalities. The trace, cut signs and
+row inequalities enter as hypotheses. Lean 4.4 reports only
+\texttt{propext} for these proofs. Neither the matrix calculations nor
+the real-variable argument are formalized in this file.
 
 \paragraph{Discovery versus verification.}
 We solved finite moment problems using a primal-dual interior-point

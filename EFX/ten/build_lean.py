@@ -48,10 +48,10 @@ def main():
         run([leanc,'-O2','-c',source,'-o',target])
         return target
     objects=[compile_module(mod) for mod in ('Kernel','Semantics','Interpretation','Document')]
-    run([leanc,'-O2',*objects,compile_module('Replay'),'-o',args.output.absolute()])
+    run([leanc,'-O2',*objects,compile_module('Pattern'),compile_module('Replay'),'-o',args.output.absolute()])
     block=[compile_module(mod) for mod in ('Bottom','BottomReplay')]
     run([leanc,'-O2',*objects,*block,'-o',args.bottom_output.absolute()])
-    for mod in ('Seven','Perturb'):
+    for mod in ('Seven','Perturb','Progress'):
         run([lean,'-o',tmp/(mod+'.olean'),mod+'.lean'])
     names = subprocess.check_output([args.output.absolute(),'--list'],text=True,env=env,cwd=base).splitlines()
     if len(names)!=87 or len(set(names))!=87:

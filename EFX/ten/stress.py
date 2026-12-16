@@ -128,7 +128,7 @@ def bottom(rounds):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
-    p.add_argument('--directory',type=Path,default=HERE/'trimmed')
+    p.add_argument('--directory',type=Path,default=HERE/'certified')
     p.add_argument('--bottom',type=int,default=120)
     a=p.parse_args()
     local(a.directory)

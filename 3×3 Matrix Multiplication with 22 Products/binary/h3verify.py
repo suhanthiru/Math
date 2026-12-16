@@ -28,6 +28,9 @@ def main():
             if 1 in span(rows(transpose(a))):assert b&7==0
             if rk(a)==2:
                 if rk(a^1)==2:assert (1 in span(rows(a)))!=(1 in span(rows(transpose(a))))
+                if rk(a^1)==2:assert min(rk(b),rk(c))>=2
+                if rk(a^1)==3 and (b&7==0 or transpose(c)&7==0):
+                    assert min(rk(b),rk(c))>=2
                 h.append(483 if rk(a^1)==3 else 481)
         assert sorted(h)==obj['labels']
         assert sum(1 for a,b,c in s if rk(a)==2)==3

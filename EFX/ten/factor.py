@@ -10,7 +10,7 @@ HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 from verify import state,menu,leaf,need
 
-def reduce_proof(data,caching=True):
+def reduce_proof(data,caching=True,selective=False):
     old=data['lines']
     x,_=state(data['case'],data['order'],data['rule'])
     db=[]
@@ -19,6 +19,11 @@ def reduce_proof(data,caching=True):
     seen={}
     root={}
     shorter={}
+    uses = Counter()
+    if selective:
+        for r in old:
+            if r[0]=='R':
+                uses.update(r[2])
 
     def add(c,r):
         if c in seen:return seen[c]
@@ -28,7 +33,7 @@ def reduce_proof(data,caching=True):
         if len(c)==1:root[next(iter(c))]=k
         return k
 
-    def project(k):
+    def project(k,old_index):
         # Resolve away available permanent units once. All descendants
         # now use the smaller clause and never repeat those unit steps.
         if not caching:return k
@@ -46,7 +51,8 @@ def reduce_proof(data,caching=True):
             if -l in root:remove.append(l)
         if remove:
             s=q.difference(remove)
-            src=add(s,['R',sorted(s),[root[-l] for l in remove]+[src]])
+            if not selective or len(s)<=1 or (uses[old_index]-1)*len(remove)>=2*len(s)+4:
+                src=add(s,['R',sorted(s),[root[-l] for l in remove]+[src]])
         shorter[k]=len(root),src
         return src
 
@@ -58,7 +64,7 @@ def reduce_proof(data,caching=True):
         false=set(c)
         steps=[]
         for j in refs:
-            k=project(original[j])
+            k=project(original[j],j)
             if not db[-1]:return len(db)-1
             lits=db[k]-false
             if not lits:
@@ -104,13 +110,13 @@ def stats(d):
     z=d['lines']
     return len(z),sum(len(r[2]) for r in z if r[0]=='R'),sum(len(r[1]) for r in z if r[0]=='R')
 
-def one(path,dest,rounds):
+def one(path,dest,rounds,selective):
     start=time.perf_counter()
     blob=path.read_bytes()
     data=json.loads(gzip.decompress(blob))
     log=[(len(blob),stats(data))]
     for j in range(rounds):
-        z=reduce_proof(data,caching=True)
+        z=reduce_proof(data,caching=True,selective=selective)
         next_blob=gzip.compress(json.dumps(z,separators=(',',':')).encode('ascii'),6,mtime=0)
         log.append((len(next_blob),stats(z)))
         if len(next_blob)>=len(blob):break
@@ -130,9 +136,14 @@ if __name__=='__main__':
     p.add_argument('files',nargs='*',type=Path)
     p.add_argument('--src',type=Path,default=HERE/'trimmed')
     p.add_argument('--out',type=Path,default=HERE/'factored')
-    p.add_argument('--rounds',type=int,default=2)
+    p.add_argument('--rounds',type=int,default=1)
+    p.add_argument('--selective',action='store_true')
+    p.add_argument('--min-bytes',type=int,default=0)
+    p.add_argument('--skip',action='store_true')
     args=p.parse_args()
     paths=args.files or sorted(args.src.glob('T*.json.gz'),key=lambda f:f.stat().st_size)
     for path in paths:
-        one(path,args.out,args.rounds)
+        if path.stat().st_size<args.min_bytes:continue
+        if args.skip and (args.out/path.name).exists():continue
+        one(path,args.out,args.rounds,args.selective)
         gc.collect()

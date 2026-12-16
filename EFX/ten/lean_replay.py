@@ -9,7 +9,7 @@ import time
 def main():
     here = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser()
-    parser.add_argument('--directory', type=Path, default=here/'trimmed')
+    parser.add_argument('--directory', type=Path, default=here/'certified')
     parser.add_argument('--exe', type=Path, default=here/'local'/'replay.exe')
     parser.add_argument('--partial',action='store_true',help='Development only. Permit an incomplete list.')
     opt = parser.parse_args()

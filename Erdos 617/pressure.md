@@ -223,3 +223,13 @@ The last script contains the modified check from [joint payments](joint.md), so 
 * The check uses $\tau=\max(0.150,\sqrt{B/2})$ with the square root rounded up, and $g$ rounded up. In the proof one may always take the exact $g=B/(2\tau)$ and use its upper rounding in the lower bounds on list lengths and upper bounds on losses. The possible $\sigma$ in thousandths are $160,180,185,195,205,210$. Take $b_0=0.300$ or $2\sigma$. A successful choice on a box must handle both pairs and single vertices. In particular, the choice precedes any information from the payment procedure. The calculations of $\lambda,\eta,V$ and the repair bound are independent of $\sigma,b_0$.
 * The repair inequality (8) of the earlier note is checked with 32, 96 or 192 intervals. For (22), the lower bound on $D_L$ is rounded down before evaluating the estimates for $\rho/d$. In (24) the program uses 48 or 200 intervals for the larger weight. For two affected lists the probability of including the second is rounded up. The denominator $y_0$ in the protection estimate uses one unit below its upward rounding, as does the subtraction involving $v_0y_0$ in (25).
 * The check splits the range of $X_*$ for pairs. For single points it splits both that range and the interval of $b$ under fixed flags. Inequalities (16), (17) and the separate clique check are used with the modifications just described. All comparisons for finding independent representatives require strict success. The arithmetic does not test the graph arguments or establish their hypotheses.
+
+## Reproduction
+
+Run **python -B pressure.py** with assertions enabled. The complete run in increasing order of $h$ on 16 December passed all ten values $2\le h\le11$. Counting recursive checks, including boxes subsequently subdivided, the last cumulative row was
+
+| Boxes tested | Repair bounds | Pair tests passed | Pair intervals | Single intervals | Protected successes | Fine checks |
+|---:|---:|---:|---:|---:|---:|---:|
+| 18,923 | 15,434 | 11,408 | 576,814 | 425,875 | 19,214 | 0 |
+
+The smallest slack recorded by the final scoring checks was at least $1438/600000000000$. This is a lower bound on the recorded comparisons only. The [program output](development/pressure_run.txt) gives the running totals. The proof additionally uses the earlier estimates, including the separate [ranked calculation](ranked.md) and [partition bounds](curved.md).

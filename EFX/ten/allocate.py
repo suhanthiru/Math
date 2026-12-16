@@ -86,7 +86,7 @@ def row_tables(row):
     return tuple(a), trim
 
 class Instance:
-    def __init__(self, raw, folder=HERE/'trimmed'):
+    def __init__(self, raw, folder=HERE/'certified'):
         self.raw = raw
         self.folder = Path(folder)
         self.v, self.trim = zip(*(row_tables(tuple(row)) for row in lift(raw)))
@@ -127,7 +127,7 @@ class Instance:
 
     def improve_path(self, x, roots=N):
         # This also detects rotations along old cycles, a preferred pool
-        # subset, and every forbidden tree used by the proof context.
+        # subset, and every old path exchange.
         u=self.value(x)
         free=ALL-sum(x)
         for j in roots:
@@ -281,14 +281,14 @@ class Instance:
         verify_original(self.raw,out)
         return out
 
-def allocate(rows,trace=None,folder=HERE/'trimmed'):
+def allocate(rows,trace=None,folder=HERE/'certified'):
     return Instance(parse(rows),folder).solve(trace)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('file',nargs='?',type=Path,help='JSON profile, default standard input')
     p.add_argument('--trace',action='store_true',help='Include steps on the padded generic profile')
-    p.add_argument('--directory',type=Path,default=HERE/'trimmed')
+    p.add_argument('--directory',type=Path,default=HERE/'certified')
     a=p.parse_args()
     rows=json.loads(a.file.read_text(encoding='utf-8-sig') if a.file else sys.stdin.read(),
                     parse_float=Fraction)

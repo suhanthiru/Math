@@ -67,6 +67,9 @@ def make(X,N,v,degree,start=0,build=True):
                 L=np.linalg.solve(np.linalg.cholesky(sc[:,None]*T*sc+1e-6*np.eye(b.dim)),np.diag(sc))
                 ev=np.linalg.eigvalsh(L@M@L.T)[0]
                 if ev<=0:bad.append((float(ev),t,k,sign))
+                # A very thin initial bin can have a large signed cross
+                # moment. Bound only the initial violation, not the data.
+                if ev<-.4:L/=np.sqrt(-ev/.4)
                 if build:pieces.append((I,b.vec(L@Z@L.T)))
                 meta.append((t,k,sign,L))
     print('angular slices',len(cells),'blocks',len(blocks),'variables',n-start,'failing',len(bad),flush=True)

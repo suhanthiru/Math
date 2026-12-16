@@ -1,5 +1,5 @@
 """Replay the entire proof twice and create a receipt tied to the proof bytes.
-Run after build_lean.py. For a standalone check see verify.py instead.
+Run after build_lean.py. For a standalone check see pure.py instead.
 """
 import argparse, ast, gzip, hashlib, json, subprocess, sys, time, os
 from collections import Counter
@@ -24,7 +24,7 @@ def run(base,cmd,log):
 def main():
     base=Path(__file__).resolve().parent
     p=argparse.ArgumentParser()
-    p.add_argument('--directory',type=Path,default=base/'trimmed')
+    p.add_argument('--directory',type=Path,default=base/'certified')
     p.add_argument('--exe',type=Path,default=base/'local'/'replay.exe')
     p.add_argument('--receipt',type=Path,default=base/'receipts')
     p.add_argument('--table',action='store_true',help='Update LaTeX counts on success')
@@ -35,7 +35,7 @@ def main():
     before=proof_files(root)
     if len(before)!=87:raise SystemExit('Need exactly 87 compressed proofs.')
     python=[sys.executable,'-I','-S','-u']
-    seconds_py=run(base,python+['verify.py','--directory',str(root)],target/'python.txt')
+    seconds_py=run(base,python+['pure.py','--directory',str(root)],target/'python.txt')
     seconds_lean=run(base,python+['lean_replay.py','--directory',str(root),'--exe',str(a.exe.resolve())],
                      target/'lean.txt')
     if before!=proof_files(root):raise RuntimeError('Proof directory changed during a replay')
@@ -61,8 +61,9 @@ def main():
     if set(data)!=set(lean) or len(data)!=87:raise ValueError('Incomplete replay')
     manifest={'cases':data,'statistics':by_shape,'python_seconds':seconds_py,'lean_seconds':seconds_lean,
               'source_sha256':{n:digest(base/n) for n in
-                 ['Kernel.lean','Semantics.lean','Interpretation.lean','Document.lean','Replay.lean',
-                  'verify.py','lean_replay.py','build_lean.py','replay_all.py']}}
+                 ['Kernel.lean','Semantics.lean','Interpretation.lean','Document.lean','Pattern.lean','Replay.lean',
+                  'Bottom.lean','BottomReplay.lean','Perturb.lean','Seven.lean','Progress.lean',
+                  'pure.py','lean_replay.py','build_lean.py','replay_all.py']}}
     (target/'manifest.json').write_text(json.dumps(manifest,sort_keys=True,indent=2)+'\n')
     if a.table:
         rows=[r'\newcommand{\proofcounts}{%']

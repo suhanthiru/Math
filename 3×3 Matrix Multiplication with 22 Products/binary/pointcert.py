@@ -12,6 +12,7 @@ ROOT=Path(__file__).resolve().parent
 JOBS={'foura':('wrun',65,78,16,352,96,10000),
       'rowfourb':('rowrun',48,65,16,416,96,16000),
       'rowone':('rowrun',1,2,16,416,16,10000),
+      'fasttwo':('fastpoint',3,10,16,416,32,10000),
       'rowtwo':('rowrun',3,10,16,416,32,10000),
       'rowthree':('rowrun',16,30,16,416,64,10000),
       'twozero':('sing',0,4,16,416,32,10000),

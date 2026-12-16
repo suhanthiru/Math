@@ -13,7 +13,7 @@ sys.path.insert(0,str(HERE))
 from allocate import N,Instance,need,parse,signal,allocate,verify_original
 from circuits import roots,lives,name
 
-def profile(pattern,priority,k=1):
+def profile(pattern,priority,k=1,include_early=False):
     cycle,off=pattern
     n=len(cycle)
     sizes=[s for s,_ in cycle]+list(off)
@@ -32,7 +32,7 @@ def profile(pattern,priority,k=1):
         if r:
             for g in block[:r]:rows[i][g]=1140//r
         else:
-            if len(block)==1 and i==priority[0]:return None
+            if len(block)==1 and i==priority[0] and not include_early:return None
             for g in block:rows[i][g]=1320//len(block)
     return parse([rows[i] for i in priority]), [x[i] for i in priority]
 
@@ -47,9 +47,8 @@ def exercise(folder,partial,deep):
     for pat in roots():
         key=name(pat)
         for priority in permutations(N):
-            sample=profile(pat,priority)
-            if sample is None:continue
-            raw,x=sample
+            raw,x=profile(pat,priority,include_early=True)
+            early=any(v>sum(raw[0][h] for h in signal(x[0])) for v in raw[0])
             inst=Instance(raw,folder)
             need(inst.accepts(x),'old EFX')
             need(inst.improve_path(x) is None,'an old path is affordable')
@@ -61,13 +60,13 @@ def exercise(folder,partial,deep):
                 counts['pending']+=1
                 continue
             check_step(inst,x,y)
-            expected=key if lives(pat) else 'cycle'
+            expected='first-priority singleton' if early else key if lives(pat) else 'cycle'
             need(how==expected,(key,how,priority))
             if deep:
                 verify_original(raw,inst.solve(seed=x))
-            counts['certificate' if lives(pat) else 'direct']+=1
+            counts['early' if early else 'certificate' if lives(pat) else 'direct']+=1
             done.add(key)
-    need(len(done | missing)==142,'pattern mismatch')
+    need(len(done | missing)==142 and sum(counts.values())==24*142,'pattern mismatch')
     print('Prescribed patterns',len(done),'of 142',dict(counts),'deep',deep)
     if missing:print('Pending',len(missing),' '.join(sorted(missing)))
 
@@ -102,7 +101,7 @@ def fuzz(folder,n):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
-    p.add_argument('--directory',type=Path,default=HERE/'trimmed')
+    p.add_argument('--directory',type=Path,default=HERE/'certified')
     p.add_argument('--partial',action='store_true')
     p.add_argument('--deep',action='store_true')
     p.add_argument('--random',type=int,default=200)

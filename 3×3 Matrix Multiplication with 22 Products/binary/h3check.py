@@ -11,6 +11,7 @@ from pathlib import Path
 def list_types():
     hist=Counter();ct=Counter();first={}
     L=line_table()
+    hits=Counter()
     for k,s in enumerate(reps()):
         for h,m in enumerate(zip(*s)):
             for p,n in Counter(m).items():
@@ -20,11 +21,22 @@ def list_types():
                 hist[H]+=1
                 if H==3:
                     ct[types]+=1
+                    if 482 not in types:
+                        for a,b,c in rotate(s,h):
+                            if a!=p and L[tuple(sorted((a,p,a^p)))][0]==481:
+                                assert min(rk[b],rk[c])>=2
+                                hits[rk[b],rk[c]]+=1
+                            if a!=p and L[tuple(sorted((a,p,a^p)))][0]==483:
+                                # Test the dependent-row argument of (4) by lifting
+                                # only this high coset to its invertible member.
+                                if not mul(p,b) or not mul(c,p):
+                                    assert min(rk[b],rk[c])>=2
                     if types not in first:
                         g,j=transporter(p,p,[1])
                         w=[action(g,j,I,t)for t in rotate(s,h)]
                         assert len(verify(w,[]))==23
                         first[types]=[k,h,g,j,w]
+    print('class 481 neighbors',sorted(hits.items()))
     print('counts',sorted(hist.items()),flush=True)
     print('equality',sorted(ct.items()),flush=True)
     for t,(k,h,g,j,w) in sorted(first.items()):

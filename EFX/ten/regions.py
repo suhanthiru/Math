@@ -84,6 +84,6 @@ def exercise(folder,mode):
 if __name__=='__main__':
     a=argparse.ArgumentParser()
     a.add_argument('--mode',choices=['census','shared','all'],default='shared')
-    a.add_argument('--directory',type=Path,default=HERE/'trimmed')
+    a.add_argument('--directory',type=Path,default=HERE/'certified')
     p=a.parse_args()
     exercise(p.directory,p.mode)
