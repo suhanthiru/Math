@@ -90,7 +90,7 @@ def check_unions():
         require(v==Counter({'1':const,'D':diag,**{r:off for r in e}}),'union coefficient')
         upper=a*(const+diag*sum(C)-b*len(e)*off)+int(k==1)
         if k>=3:upper+=eta*len(e)*(k-2)*E
-        require(upper<0,'pointwise sign')
+        require(upper<=-Q(3,17778488896000)<0,'pointwise sign')
         print('union',k,'strict slack at least',-upper)
     print('PASS continuous augmented upper certificate',M,'positive multiplier',eta)
 if __name__=='__main__':

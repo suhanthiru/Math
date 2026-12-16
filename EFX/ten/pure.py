@@ -200,10 +200,13 @@ def leaf(d,header=state):
     need(clauses and not clauses[-1],'missing final contradiction')
     return stats
 
-def check_file(path):
+def check_file(path,bank=None):
     raw=gzip.decompress(Path(path).read_bytes())
     d=json.loads(raw)
     stats=leaf(d)
+    if bank is not None:
+        words=list(dict.fromkeys(r[1][:10] for r in d['lines'] if r[0]=='M'))
+        bank[d['case']]=[d['order'],sorted(words,key=lambda s:s.count('4'))]
     return d['case'],stats,hashlib.sha256(raw).hexdigest()
 def main():
     a=argparse.ArgumentParser()
@@ -211,13 +214,16 @@ def main():
     a.add_argument('--directory',type=Path)
     a.add_argument('--direct',action='store_true',help='Check the 173 other cycles, including ordinary cycles.')
     a.add_argument('--partial',action='store_true',help='Allow a strict subset for development')
+    a.add_argument('--moves',type=Path,help='Export just the verified assignments of all 87 cases.')
     ps=a.parse_args()
+    if ps.moves and (ps.partial or ps.direct):a.error('--moves requires the full residual inventory')
+    bank={} if ps.moves else None
     target=all_cycles-cases if ps.direct else cases
     folder=ps.directory or Path(__file__).resolve().parent/('direct' if ps.direct else 'certified')
     paths=ps.files or sorted(folder.glob('*.json.gz'))
     done=set();total=Counter();t=time.perf_counter()
     for path in paths:
-        key,stats,h=check_file(path)
+        key,stats,h=check_file(path,bank)
         need(key in target and key not in done,'unknown or duplicate case')
         done.add(key);total.update(stats)
         print(key,dict(stats),h,flush=True)
@@ -226,4 +232,10 @@ def main():
         print('INCOMPLETE',len(target-done),'missing')
         if not ps.partial:raise SystemExit(1)
     else:print('PASS. All designated cycles are excluded.')
+    if ps.moves:
+        blob=json.dumps(bank,sort_keys=True,separators=(',',':')).encode('ascii')
+        tmp=ps.moves.with_suffix('.pending')
+        tmp.write_bytes(gzip.compress(blob,compresslevel=9,mtime=0))
+        tmp.replace(ps.moves)
+        print('Exported',sum(len(m) for _,m in bank.values()),'distinct physical moves in',len(bank),'files')
 if __name__=='__main__':main()

@@ -69,8 +69,8 @@ Total &142&55&87\\
 Each residual case has a finite refutation by explicit competing
 allocations, weighted sums of comparisons and Boolean unit propagation.
 The proof files can be checked without an optimization or satisfiability
-solver. Page 10 gives a shorter proof with more files. Pages 11--18 add
-exchanges and a theorem about small goods. Pages 19--23 cover
+solver. Page 10 gives a shorter proof with more files. Pages 11--20 add
+exchanges and a theorem about small goods. Pages 21--25 cover
 construction, an example, formalization and replay.
 
 \head{Relation to earlier work}
@@ -565,7 +565,7 @@ The same contradiction applies. No assumption about how many
 claims can share the free good is needed in this argument.
 
 \topic{Reproduction.}
-In addition to the 87-case check on page 23, run
+In addition to the 87-case check on page 25, run
 \begin{quote}\small
 \verb|python -I -S earlier.py| \quad and \quad
 \verb|python -I -S pure.py --direct|.
@@ -684,65 +684,147 @@ This would again improve the priority vector. Hence $G$ also beats
 $z$, proving the assertion.\hfill$\square$
 
 \newpage
-\parthead{13 \quad ADDITIONAL EXCHANGE}{Putting a shared favorite pair first}
+\parthead{13 \quad ADDITIONAL EXCHANGE}{Four allocations for a three-cycle}
 
-\topic{Proposition 9a.}
-In the setup of Proposition 9, $b$ cannot precede both $a$ and $p$.
-If $s$ has first priority, the favorite good of $p$ belongs to
-$\{r,f\}$. Its value to $p$ exceeds that of every pair in $E$.
+\topic{Proposition 9a (local form).}
+Take four agents, any finite number of goods and a partial \ef{}
+allocation. Let $X_s=\{z\}$ and use a free good $f$.
+For $i=a,b$ split $X_i=R_i\more Q_i$ into nonempty parts, and put
+$P_i=R_i\cup\{f\}$. Assume $X_a,X_b$ are unenvied, $P_a$ is safe and
+\[
+ v_s(P_a)>u_s\ge v_s(P_b),\quad
+ v_a(P_b)>u_a\ge v_a(P_a),\quad v_b(z)>u_b.
+\]
+Set $D=Q_a\cup R_b$ and $E=Q_a\cup X_b$, optionally adding to $E$
+any other free goods separately below every old floor. Let $\delta_i(T)$
+be the largest value of a proper subset in row $i$, with zero for
+$\varnothing$. A set $T\subseteq E$ is \emph{eligible} if
+\[
+  \delta_s(T)\le u_s,\qquad\delta_b(T)\le v_b(z),\qquad
+  \delta_p(T)\le u_p .
+\]
+Here $p$ is the fourth agent. Let $B,C$ maximize $v_a,v_p$ respectively
+among eligible sets. Suppose $v_a(B)\ge\delta_a(P_a)$.
+
+Then a partial \ef{} allocation strictly improves $b$ and either strictly
+improves $s$ or leaves $s$ unchanged. In the second outcome $p$ receives
+a proper subset $t$ of $P_a$ valued above $z$, every eligible set and
+every individual good in $X_p$. The rule permits ties.
 
 \emph{Proof.}
-Suppose the first agent is $s$ or $b$. Let $H,Y$ be the favorite
-one-good deletions of $D$ for $b,p$ respectively. In $p$'s row let
-$C$ be the favorite pair of $E$, $w$ the favorite good of $X_p$,
-and $t$ the better of $r,f$. Write $U>_i V$ for $v_i(U)>v_i(V)$.
-Use the first applicable line, with $z,w,t$ denoting singletons.
-
+Let $t$ maximize $v_p$ on proper subsets of $P_a$ and let $W$ maximize
+$v_p$ on all $T\subseteq X_p$ with $\delta_a(T)\le v_a(B)$.
+Use the first applicable line below. Symbols $G,H$ are defined as needed
+on the next page. We write $T\ge_i U$ for $v_i(T)\ge v_i(U)$.
 \begin{center}\small
 \begin{tabular}{@{}lcccc@{}}
 \toprule
 Condition & $s$ & $a$ & $b$ & $p$\\
 \midrule
-$B>_a G$ & $P_a$ & $B$ & $z$ & $X_p$\\
-$z>_b H$ and $X_p>_p Y$ & $P_a$ & $D$ & $z$ & $X_p$\\
-$z>_b H$ & $P_a$ & $G$ & $z$ & $Y$\\
-$C>_p t$ and $C>_p w$ & $P_a$ & $G$ & $z$ & $C$\\
-$w>_p C$ and $w>_p t$ & $P_a$ & $B$ & $z$ & $w$\\
-$z>_p t$ & $P_a$ & $G$ & $H$ & $z$\\
+$W\ge_p t$ and $v_p(W)\ge\delta_p(B)$ & $P_a$ & $B$ & $z$ & $W$\\
+$C\ge_p t$ & $P_a$ & $G$ & $z$ & $C$\\
+$z\ge_p t$ & $P_a$ & $G$ & $H$ & $z$\\
 Otherwise & $z$ & $G$ & $H$ & $t$\\
 \bottomrule
 \end{tabular}
 \end{center}
-
-In every row $b$ improves. In the first six $s$ improves too.
-The first three are the exchanges on page 12. In particular $Y$
-improves $p$ in line three. Later $G>_a B$ and $H>_b z$.
-The displayed choice makes $p$ tolerate every deletion, since
-deleting from $H$ leaves at most two goods of $E$. Agent $a$
-covers $r,f$ and every pair in $E$. Also $s$ values $H$ below
-its floor. Thus every chosen allocation is \ef{}.
-
-Maximality excludes the first six rows. Now $t$ beats $C,w,z$,
-making $t$ the global favorite of $p$. The last row keeps $s$
-unchanged, so $b$ cannot precede both $a$ and $p$.\hfill$\square$
-
-\topic{Choice of priority.}
-Suppose the four first choices have multiplicities $2,1,1$. Put the
-two agents sharing a favorite first, in either order. In this setup,
-both $s$ and $b$ have favorite $z$, since $s$ owns it and $b$ envies
-it while every other individual good is bounded by its old floor.
-Thus the first two agents would be $s,b$ in some order, contrary to
-Proposition 9a. This excludes the five residual patterns
-\begin{center}\small
-\texttt{T1233s012x}\quad\texttt{T1242s012x}\quad\texttt{T1323s011x}\\
-\texttt{T1332s011x}\quad\texttt{T1332s012x}.
-\end{center}
-Of the 57,624 remaining names on page 19, exactly 48,684 have
-this form. Ties can be perturbed toward the named favorites.
-\code{paired\_first.py} uses the seven moves and at most 82 proof files.
+In line one $s,b$ improve and tolerate all deletions by eligibility,
+old \ef{} and safety. The threshold for $B$ and the definition of $W$
+cover $a$'s tests. The two displayed conditions cover $p$'s tests.
 
 \newpage
-\parthead{14 \quad VARYING PRIORITY}{Three partitions with one leftover}
+\parthead{14 \quad ADDITIONAL EXCHANGE}{Why the four choices suffice}
+
+If the first line fails then $\delta_a(X_p)>v_a(B)$, since otherwise
+$W$ would attain $u_p$, enough by safety and eligibility. Take an
+inclusion-minimal $G\subseteq X_p$ with $v_a(G)>v_a(B)$.
+Thus $v_p(G)\le v_p(W)$ by minimality. If line two applies,
+$C\ge_p W$ as well, since $C\ge_p B$ and line one failed. Hence $p$
+covers $G,P_a$. Agent $a$ covers $P_a,C$ since $B\ge_a C$.
+As before, $s,b$ improve and tolerate the other bundles.
+
+Otherwise $t$ beats $C,W$ for $p$. We have
+$v_s(Q_a)<v_s(f)$ and $v_a(Q_a)\ge v_a(f)$ by cancellation. Hence
+\[
+       v_s(D)<u_s,\qquad v_a(D)>u_a\ge\delta_a(X_p)>v_a(B).
+\]
+Choose an inclusion-minimal $H\subseteq D$ violating at least one of
+the three bounds $v_s(H)\le u_s$, $v_b(H)\le v_b(z)$ and $v_p(H)\le u_p$.
+It exists since $D$ is ineligible. By minimality $H$ is eligible.
+Since $v_p(H)\le v_p(C)<v_p(t)\le u_p$ and $s$ tolerates $D$,
+we get $v_b(H)>v_b(z)$.
+
+In either last line $p$ covers $G,H$ and all deletions of $P_a$.
+Agent $a$ covers $H$ and all deletions of $P_a$. Old safety and the
+bound on $D$ handle $s,b$. Bundles are disjoint in every line.
+In the last line $t$ beats $z,C,W$ in row $p$, proving the final
+claim since every singleton of $X_p$ qualified for $W$.\hfill$\square$
+
+\topic{When the threshold is automatic.}
+For claims of Lemma 2 on $s\free{f}a\free{f}b\to s$ the hypotheses
+on comparisons hold by the path exchanges. In particular $v_s(P_b)
+\le u_s$. Both $Q_a$ and $R_b$ are eligible. We have
+$v_a(Q_a)\ge v_a(f)$ and $v_a(R_b)>v_a(R_a)$. If $|R_a|=1$ this
+proves the threshold.
+
+For $|Q_a|=1$ every old good of $a$ beats $f$ in that row. Indeed
+replacing any one by $f$ is safe by minimality, so cannot improve
+$a$. Hence $\delta_a(P_a)=v_a(R_a)$. Finally suppose $|Q_a|=2$,
+$|R_b|=1$. Fix $e\in Q_a$. Replacing $e$ and any $g\in R_a$ by
+$f$ is safe for the same reason, so $v_a(g)+v_a(e)\ge v_a(f)$.
+Thus the eligible pair $R_b\cup\{e\}$ covers every deletion of $P_a$.
+
+\newpage
+\parthead{15 \quad ADDITIONAL EXCHANGE}{Putting the shared pair first}
+
+\topic{Corollary 9b.}
+At a ten-good maximum as in Lemma 6, with a residual cycle
+$s\free{f}a\free{f}b\to s$ and a singleton at $s$, agent $b$ cannot
+precede both $a$ and $p$.
+
+\emph{Proof.}
+The threshold argument covers all sizes. Indeed if $|R_a|,|Q_a|\ge2$,
+then $a$ holds at least four goods, so $|X_b|=|X_p|=2$ and
+$|R_a|=|Q_a|=2$. Thus one of the four exchanges applies.
+Each improves $b$, the first three also improve $s$, and the last
+leaves $s$ fixed. The asserted priority would contradict maximality.
+\hfill$\square$
+
+\topic{Eliminating a family.}
+Both $s$ and $b$ have favorite $z$. For $s$ this follows from the
+old deletion tests and the free-good ceiling. Agent $b$ envies $s$ and
+covers every other good at its old floor. If the first choices have
+multiplicities $2,1,1$, put the two agents sharing a favorite first in
+either order. This puts $b$ ahead of $a,p$ in any such cycle, excluding
+all nine residual cases
+\begin{center}\small
+\texttt{T1233s012x}\quad\texttt{T1242s012x}\quad\texttt{T1242s013x}\\
+\texttt{T1323s011x}\quad\texttt{T1332s011x}\quad\texttt{T1332s012x}\\
+\texttt{T1332s022x}\quad\texttt{T1422s011x}\quad\texttt{T1422s021x}.
+\end{center}
+Of the 57,624 names on page 21, exactly 48,684 have this form.
+Ties can be perturbed toward the prescribed favorites. The separate
+proof uses 78 files with 1,260,486 records, checked by
+\code{paired\_first.py --verify}.
+
+\topic{An extra restriction.}
+With $s$ first only the last line can survive the priority comparison.
+When $|R_a|=1$, $p$'s favorite belongs to $P_a$ by Proposition 9a.
+When $|X_p|=2$, $a$'s favorite belongs to $X_p$. Indeed
+$\delta_a(X_p)>v_a(B)$ excludes all goods in $E$ and $P_a$.
+If $v_a(z)\ge\delta_a(X_p)$, give $(P_a,z,H,X_p)$ to $(s,a,b,p)$.
+Eligibility of $H$ and $v_a(H)\le v_a(B)$ give all deletion bounds,
+contradicting maximality. Thus when both size conditions hold there
+are exactly three distinct favorites.
+
+\topic{Separate verification.}
+\code{Four.lean} proves the exchange on arbitrary finite masks with
+monotone integer scores. \code{Prices.lean} derives its bounds from
+the local additive comparisons, including the replacement inequalities
+on page 14. The argument above applies directly over the reals.
+
+\newpage
+\parthead{16 \quad VARYING PRIORITY}{Three partitions with one leftover}
 
 The next argument relates different lexicographic maxima. It independently
 excludes the simultaneous occurrence of several of the larger cases.
@@ -792,7 +874,7 @@ $(\binom73\binom43)^2=19{,}600$ choices. A triple gets conflicting
 bounds in 12,886 choices. Repartitioning six goods suffices for the rest.
 
 \newpage
-\parthead{15 \quad VARYING PRIORITY}{Three choices of the next agent}
+\parthead{17 \quad VARYING PRIORITY}{Three choices of the next agent}
 
 \topic{Proposition 11.}
 Fix any number of agents $n\ge3$ with positive generic additive values
@@ -845,7 +927,7 @@ Both orders of the last two are covered by the proposition. Indeed if each choic
 one such order per choice and apply the proposition.
 
 \newpage
-\parthead{16 \quad VARYING PRIORITY}{The case of unequal leftovers}
+\parthead{18 \quad VARYING PRIORITY}{The case of unequal leftovers}
 
 \topic{Lemma 12 (at most one large parcel).}
 Let $|L|\le7$ and let each of three rows give a partition
@@ -909,10 +991,10 @@ $T_i$ & $U_i$ & Individual values in row $i$ & $\theta_i$ & $v_i(T_i)$ & $v_i(U_
 Every required low set meets its bound. The first row has $u_1=3$.
 
 \newpage
-\parthead{17 \quad VARYING PRIORITY}{Consequences for the ten-good cases}
+\parthead{19 \quad VARYING PRIORITY}{Consequences for the ten-good cases}
 
 \topic{Corollary 13.}
-Fix the first agent $p$. As on page 15, choose each other agent $a$
+Fix the first agent $p$. As on page 17, choose each other agent $a$
 in turn for second priority. In each order suppose the last three
 agents form a cycle
 \[
@@ -933,7 +1015,7 @@ included. Thus $z$ is common to the three choices and $L=G\lessg
          T_a=X_a,\qquad U_a=P_b,\qquad D_a=Q_b,\qquad
          \theta_a=v_a(z).
 \]
-As on page 15 both sets are high for $a$, and $T_a$ is low for the
+As on page 17 both sets are high for $a$, and $T_a$ is low for the
 other two. Every subset of $X_b\cup\{f\}$ of size at most $|P_b|$
 is safe by minimality. None can improve $b$ or $s$ by the path
 $b\to s$, so it is low for both. Apply Lemma 12.\hfill$\square$
@@ -962,7 +1044,7 @@ problem. \code{Wider.lean} checks the numerical implications of (7) and
 the final contradiction using the two low triples.
 
 \newpage
-\parthead{18 \quad INDEPENDENT EXTENSION}{Adjoining four small goods}
+\parthead{20 \quad INDEPENDENT EXTENSION}{Adjoining four small goods}
 
 \topic{Theorem 14 (computer-assisted).}
 Given any \ef{} allocation among four additive agents, adjoin at most
@@ -1018,7 +1100,7 @@ goods with a common bottom four directly. The first six admit \ef{}
 by the source count on page 3, since $4+(k+1)+k\ge7$ for $k\ge1$.
 
 \newpage
-\parthead{19 \quad CONSTRUCTION}{Obtaining an allocation from the proof}
+\parthead{21 \quad CONSTRUCTION}{Obtaining an allocation from the proof}
 
 \topic{Rational values.}
 The program \code{allocate.py} clears denominators separately in each
@@ -1068,7 +1150,7 @@ exercises one exact example per selected name. Those tests are separate
 from the proof, and the counts have no probability interpretation.
 
 \newpage
-\parthead{20 \quad EXAMPLE}{From a repeated favorite to a cycle}
+\parthead{22 \quad EXAMPLE}{From a repeated favorite to a cycle}
 
 \topic{Removing distinct favorites.}
 Suppose the agents can be assigned distinct goods $h_i$ such that each
@@ -1121,11 +1203,12 @@ $120,660,600,1200$, respectively. In particular, $b$ must check
 the removal of $4$ from $a$'s bundle even though $b$ values it at
 zero. The script \code{example.py} checks $Y$ directly and verifies
 that after tie-breaking the five steps lead to this same cycle with
-no further safe path move. The proof file must cover all valuations
-of this pattern and may use a different successful allocation.
+no further safe path move. Among the $4^{10}$ complete allocations,
+\code{all\_example.py} counts 1,200 satisfying (1) and 13,369 passing
+the test restricted to positive-value deletions.
 
 \newpage
-\parthead{21 \quad FORMAL REDUCTION}{Checking coverage before symmetry}
+\parthead{23 \quad FORMAL REDUCTION}{Checking coverage before symmetry}
 
 The Lean proof follows page 10. It can use any collection of typed
 files. A file consists of a state and a list of proof lines.
@@ -1149,7 +1232,7 @@ There are 126 ordered size vectors and
 ordered triples of vectors. We do not test whether each is realizable.
 There are 40,824 triples with one of the three shapes on page 1.
 These counts concern partial allocations and arrows. They have a
-different meaning from the 57,624 preference regions on page 19.
+different meaning from the 57,624 preference regions on page 21.
 
 \topic{The witness for a vector.}
 Require a state and an agent permutation $\rho$ with the right size
@@ -1176,7 +1259,7 @@ the 24 orders. The old maximum now satisfies the state's assumptions.
 The verified refutation contradicts maximality.
 
 \newpage
-\parthead{22 \quad FORMAL REDUCTION}{Real values through binary prefixes}
+\parthead{24 \quad FORMAL REDUCTION}{Real values through binary prefixes}
 
 \topic{What is formalized.}
 The theorem \code{Ten.four\_ten} in \code{Solution.lean} says that
@@ -1228,7 +1311,7 @@ comparisons are unchanged. Thus the allocation satisfies (8) on the
 active goods, including every deletion of a zero-value good.
 
 \newpage
-\parthead{23 \quad REPRODUCTION}{What the verification establishes}
+\parthead{25 \quad REPRODUCTION}{What the verification establishes}
 
 \topic{Files and scope.}
 The directory \code{certified/} contains the compressed JSON refutations.
@@ -1249,8 +1332,8 @@ tests the two-label reasoning and the single-label inventory.
 \topic{Scope of the formal proof.}
 The second command adds the 15 preliminary shapes and the 173
 direct cycles. It checks all 275 sets of lines, retaining each state
-for the final coverage check on page 21. The two parts are the finite
-premise of the Lean theorems on page 22. \code{Progress.lean} also
+for the final coverage check on page 23. The two parts are the finite
+premise of the Lean theorems on page 24. \code{Progress.lean} also
 proves that some competitor in the matching file itself works whenever
 its context is realized. The more economical paper proof on pages
 2--9 uses only the 87 residual cases.
@@ -1259,7 +1342,7 @@ The Lean kernel checks the implications. The finite premise is
 evaluated by native execution, so this requires trust in the reader,
 compiler and execution environment. Python checks the same proof
 lines independently. The identification of binary prefixes with real
-values uses the elementary real arithmetic on page 22.
+values uses the elementary real arithmetic on page 24.
 
 \topic{Discovery.}
 The search interleaved Boolean satisfiability, exact linear feasibility

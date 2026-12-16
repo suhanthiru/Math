@@ -1,0 +1,130 @@
+"""Discovery LP on vertex profiles and contacts to the exceptional zero rows."""
+from collections import Counter
+from itertools import product
+from functools import lru_cache
+from math import gcd
+import os,sys,ast
+os.environ['OPENBLAS_NUM_THREADS']='1'
+sys.path.insert(0,'../.solver')
+import highspy as hs
+import numpy as np
+
+# Root profile mode. The exact proof will need the certificate of the Gram bound.
+cost=int(sys.argv[1]) if len(sys.argv)>1 else 19
+doubled=int(sys.argv[2]) if len(sys.argv)>2 else 1
+edgecap=int(sys.argv[3]) if len(sys.argv)>3 else 21
+def pc(z):
+    return 45 if not z else 21 if z==1 else 10 if z<12 else 1 if z<23 else 0
+def prepare(r,p,z):
+    q=r-p
+    sizes=[z,p-z,q,45-r,3*r//2]
+    rhs=[3*r,p*q,48*r-(p-q)**2,21*z,0,0,9*z*(z-1),(2*r-24)*z,
+         -pc(z),0,0,0,0,-3*r//2,0,0,0]
+    # equalities first. Then aggregate >= constraints.
+    groups=[set() for _ in sizes]
+    upper=1+doubled
+    for side,k in enumerate([p,p,q]):
+        if not sizes[side]:continue
+        n=r-k
+        for low in range(0,5,2):
+            for high in range(0,15,2):
+                s=low+high
+                if (side==0)!=(s==0) or s>r:continue
+                d=(k-n-s)//2
+                for o in range(min(n,edgecap)+1):
+                    t=o+d
+                    if t<0 or t>=k or not r-24<=t+o<=21:continue
+                    # Sum of E weights in the rare neighbourhood plus opposite vertices.
+                    f=r//2-6+(low+3*s)//2
+                    if doubled:f+=min(o,low//2,1 if low==2 else 0)+min(high//2,n-o)
+                    if max(o,5*d-cost)>f:continue
+                    if side==2:
+                        bottom=max(0,z-o)
+                        top=min(n-o,z)
+                    else:
+                        bottom=max(0,t-(p-z-int(side!=0)))
+                        top=min(z-int(side==0),t)
+                    for a in range(bottom,top+1):
+                        # a red neighbours in Z. The blue ones in Z cannot bear excess.
+                        if side<2:
+                            ol=o;oh=n-o
+                            same=t-a
+                        else:
+                            ol=o-z+a;oh=n-o-a
+                            same=t
+                        if ol<0 or oh<0:continue
+                        x=min(low,upper*ol);y=min(high,upper*oh)
+                        # at most one double incidence in a low neighbourhood
+                        if low==4:x=min(x,ol)
+                        elif low==2:x=min(x,ol+1)
+                        else:x=0
+                        if side==2:x,y=y,x
+                        groups[side].add((s,o,s*s+2*s,a,
+                               (a if side!=2 else 0)-(t if side==0 else 0),
+                               (a if side==2 else 0)-(o if side==0 else 0),
+                               a*(a-1)-(a if side==0 else 0),
+                               s*a+(2*o if side==0 else 0),
+                               0,x if side<2 else 0, x if side==2 else 0,
+                               y if side<2 else 0,y if side==2 else 0,-s,s,
+                               min(s,upper*(ol+oh)) if side<2 else 0,
+                               min(s,upper*(ol+oh)) if side==2 else 0))
+    for s in range(0,min(16,r)+1,2):
+        d=(p-q-s)//2
+        # t and o count red contacts in p and q for a regular root
+        for o in range(q+1):
+            t=o+d
+            if not 0<=t<=p or not r-22<=o+t<=22:continue
+            for a in range(max(0,t-p+z),min(t,z)+1):
+                if not s and a!=z:continue
+                groups[3].add((s,0,s*s,a,0,0,a*(a-1),s*a,-int(not s),0,0,0,0,0,0,0,0))
+    groups[4]=[(0,0,8,0,0,0,0,0,0,-1,-1,0,0,1,-2,-1,-1),
+               (0,0,8,0,0,0,0,0,0,0,0,-1,-1,1,-2,-1,-1),
+               (0,0,-8,0,0,0,0,0,0,0,0,0,0,1,-2,0,0),(0,)*17]
+    for g,n in zip(groups,sizes):
+        if not g and n:return None
+    # Every zero-row root u in the negative class has prescribed weighted
+    # incidence to the excess neighbours of EACH vertex i. Sum over u in Z.
+    for i,group in enumerate(groups):
+        fixed=set()
+        for row in group:
+            s,o,_,a=row[:4]
+            target=z*(s//2-int(i>=2))+(a if i==3 else 0)
+            if i==4:target=0
+            if not 0<=target<=z*s:continue
+            diff=tuple(s*max(0,j-a)-max(0,s*j-target) for j in range(1,z+1))
+            fixed.add(row+diff+(-int(s>0 and a==0),))
+        groups[i]=fixed
+        if sizes[i] and not fixed:return None
+    rhs.extend([0]*z+[-(1 if z>=16 else 4 if z>=14 else 45)])
+    return np.array(rhs,dtype=np.int64),np.array(sizes),[np.array(sorted(g),dtype=np.int64) if g else np.zeros((1,len(rhs)),dtype=np.int64) for g in groups]
+
+def works(spec,alpha):
+    target,sizes,groups=spec
+    return alpha@target>sum(k*(g@alpha).max() for k,g in zip(sizes,groups))
+def find(spec):
+    target,sizes,groups=spec
+    u=hs.Highs();u.setOptionValue('threads',1);u.setOptionValue('output_flag',False)
+    n=len(target);b=len(sizes)
+    lo=np.array([-1.]*8+[0.]*(n-8)+[-hs.kHighsInf]*b)
+    hi=np.array([1.]*n+[hs.kHighsInf]*b)
+    u.addCols(n+b,np.r_[-target,sizes],lo,hi,0,[],[],[])
+    for k,g in enumerate(groups):
+        h=np.zeros((len(g),n+b))
+        h[:,:n]=g;h[:,n+k]=-1
+        i,j=np.nonzero(h)
+        u.addRows(len(g),np.full(len(g),-hs.kHighsInf),np.zeros(len(g)),len(i),np.r_[0,np.cumsum(np.count_nonzero(h,axis=1))],j,h[i,j])
+    u.run()
+    if u.getModelStatus()!=hs.HighsModelStatus.kOptimal:raise RuntimeError(u.getModelStatus())
+    print('deficit',-u.getObjectiveValue())
+    mult=u.getSolution().row_dual
+    j=0
+    for i,g in enumerate(groups):
+        for row in g:
+            if abs(mult[j])>1e-6:print('group',i,'qty',round(-mult[j],3),'data',*row[:4],'prices',*row[9:13])
+            j+=1
+if __name__=='__main__':
+    for t in sys.argv[4:]:
+        a,b,c=map(int,t.split(','))
+        print('case',a,b,c)
+        spec=prepare(a,b,c)
+        if spec:find(spec)

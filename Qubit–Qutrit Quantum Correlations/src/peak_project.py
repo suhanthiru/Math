@@ -50,10 +50,10 @@ def solve(T,b):
         x[j]=(b[i]-sum(x[k]*t for k,t in r[i].items()))/r[i][j]
     print('rank',len(seq),'of',m,flush=True)
     return x
-def project(file,k,prec,output,second):
+def project(file,k,prec,output,second,cone=False):
     Z=np.load(file)
     p=Fr(*map(int,Z['major']))
-    T,b,S=system(p,second)
+    T,b,S=system(p,second,cone)
     div=prec*k.denominator
     iv=np.rint(div*Z['x']).astype(np.int64)
     y=prec*(k.denominator*b[0]+k.numerator*b[1])
@@ -67,6 +67,10 @@ def project(file,k,prec,output,second):
     print('denominator',d//c,'min eigenvalues',eig,flush=True)
     if min(eig)<=0:raise ArithmeticError('not definite')
     out=dict(peak=str(p),cost=str(k),second=second,h=d//c,blocks=[A.tolist() for A in V])
+    if cone:
+        if second:raise ValueError('invalid cone variant')
+        out['cone']=out.pop('peak')
+        out.pop('second')
     Path(output).write_text(json.dumps(out,separators=(',',':'))+'\n',encoding='ascii')
 if __name__=='__main__':
     p0=argparse.ArgumentParser()
@@ -75,5 +79,6 @@ if __name__=='__main__':
     p0.add_argument('--out',default='tmp/peak.json')
     p0.add_argument('--prec',type=int,default=1000000)
     p0.add_argument('--second',action='store_true')
+    p0.add_argument('--cone',action='store_true')
     x0=p0.parse_args()
-    project(x0.file,Fr(x0.cost),x0.prec,x0.out,x0.second)
+    project(x0.file,Fr(x0.cost),x0.prec,x0.out,x0.second,x0.cone)

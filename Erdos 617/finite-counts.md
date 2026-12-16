@@ -18,7 +18,7 @@ $$
  k\ge7 & kB(r)+B(r+1)-3r+4
  \end{array}
 $$
-An exclusion proves the indicated edge floor at this order for subsequent steps. When the floor exceeds $A(kr)$ use $N_k\le kr-1$. At $k=4$ also check order $4r-1$ at limit $A(4r-1)$, giving $N_4\le4r-2$. These are conditional steps at indices smaller than the least index in the finite proof. The tests of the order bounds and of the lower bound $W_*$ on missing pairs in every $r$-set use the earlier hypotheses separately at each step. In particular, [the color-counting argument](skipped.md) is used only when an independent $k$-set outside the $r$-set is guaranteed.
+For $r\ge29$ cap the value in this table by $A(kr)+1$ before applying the test. An exclusion proves the indicated edge floor at this order for subsequent steps. When the floor exceeds $A(kr)$ use $N_k\le kr-1$. At $k=4$ also check order $4r-1$ at limit $A(4r-1)$, giving $N_4\le4r-2$. These are conditional steps at indices smaller than the least index in the finite proof. The tests of the order bounds and of the lower bound $W_*$ on missing pairs in every $r$-set use the earlier hypotheses separately at each step. In particular, [the color-counting argument](skipped.md) is used only when an independent $k$-set outside the $r$-set is guaranteed.
 
 For one remaining parameter set write $n=kr+x$ with $x\in\{-1,0,1\}$, minimum degree $w+a$, edge cap $M$ and
 $$
@@ -281,11 +281,22 @@ For each $b'$ take the maximum of this bound and the visitor's table entry. Add 
 
 ## 6. Further restrictions and reproduction
 
-The current program also uses the [degree bound on a clique](clique-degrees.md), [extra group and label tests](finite-extra.md), and the [opposite-direction bounds](oriented.md). These are additional necessary conditions. Apply the bound on the private cliques before choosing the pivot excesses and again after fixing them. In the recursion check the available partner incidences, run the single-row and transfer tests, and reduce the miss ceilings using both directions of assignment. With the new ceilings repeat the single-row test and use the prefix calculation of Section 5. In the last step try the deletion of centers by partner type.
+The current program also uses the [degree bound on a clique](clique-degrees.md), [extra group and label tests](finite-extra.md), and the [opposite-direction bounds](oriented.md). These are additional necessary conditions. Apply the bound on the private cliques before choosing the pivot excesses and again after fixing them. In the recursion check the available partner incidences, run the single-row and transfer tests, and reduce the miss ceilings using both directions of assignment. With the new ceilings repeat the single-row and matching tests, try the deletion of centers by partner type, then use the transfer and prefix calculations of Section 5. In the prefix calculation one can stop increasing $b'$ once none of the table entries uses the protected-payment bound to improve the charge. That bound is nonincreasing and $b'$ itself is added to the cost.
 
 From this directory run `python -B verify_finite.py 25 26 27` with Python 3.10 or newer and a recent stable Rust compiler supporting integer square root. The Python driver generates all the order and degree tests. It compiles the row test into a temporary directory with overflow checks enabled, and the Rust program reads the parameters from standard input. An unresolved case stops the verification. The induction is justified by the graph arguments, so reproducing a run checks only the stated integer calculation.
 
-The six pivot counters count deficit lists reaching row construction, lists after the first price tests, full pivot assignments reached, assignments passing the first incidence checks, assignments entering the directed-count tests, and assignments reaching the second pass on the rows. The seven trace counters count joint row choices reached, choices passing replacement and light-incidence checks, those passing the incidence matrix and first one-row tests, those passing the first transfer tests, those passing the group tests and the second one-row check, those passing the more precise transfer calculation, and those passing the final test. These counts depend on which tests are enabled and the order in which they run.
+The six pivot counters count deficit lists reaching row construction, lists after the first price tests, full pivot assignments reached, assignments passing the first incidence checks, assignments entering the directed-count tests, and assignments reaching the second pass on the rows. The current eight trace counters count joint row choices at successive stages.
+
+1. All joint row choices reached.
+2. Those passing replacement and light-incidence checks.
+3. Those also passing the incidence matrix and first one-row tests.
+4. Those passing [variable matching](variable-matching.md) on the preliminary miss bounds.
+5. Those passing the group tests and second one-row check.
+6. Those passing variable matching on the revised miss bounds.
+7. Those passing the test with one possible center per group.
+8. Those passing both the preliminary and the more precise transfer calculations.
+
+The counts depend on which tests are enabled and the order in which they run.
 
 An earlier run for $r=26$ before the extra restrictions passed all 30 parameter sets. It used five trace counters, with the last one counting survivors after the prefix transfer test. Its counters were
 
@@ -298,7 +309,7 @@ Thus the proposed exclusion at 26 colors follows subject to the reductions in th
 
 ## Recheck through 27 colors
 
-The updated implementation also applies [variable matching](variable-matching.md) after the test with one possible center per group. The eighth counter counts choices passing this additional test. In the run below this last test was unnecessary because the seventh counter was already zero. A Python general case is counted once in the parameter total but only the Rust cases contribute to the counter arrays.
+The older implementation in this run used seven trace counters. Its last four stages were the preliminary transfers, the group tests with the second one-row check, the more precise transfer calculation and the test with one possible center per group. It did not require variable matching. A Python general case is counted once in the parameter total but only the Rust cases contribute to the counter arrays.
 
 ```
  r  sets  general   pivot counts                                trace counts

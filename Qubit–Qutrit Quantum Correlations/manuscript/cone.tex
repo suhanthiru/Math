@@ -1,0 +1,103 @@
+\section{A condition on the diagonal of the square root}
+\label{sec:cone}
+Let $S=\sqrt\beta$ and $S_0=S-(\Tr S)I/3$. The next criterion
+involves only the marginal and one measurement basis. It is
+invariant under rescaling the traceless part of the square
+root. The quantity $\|S-\Delta_R S\|_2^2$ is also the sum
+of the Wigner--Yanase skew informations of the three outcome
+projections, a coherence measure studied by Yu~\cite{yu}.
+
+\begin{theorem}\label{thm:cone}
+For a qubit and qutrit, either of the conditions
+\[
+ \|\Delta_R S_0\|_2^2\ge\frac{11}{17}\|S_0\|_2^2,\qquad
+ \|\Delta_Q S_0\|_2^2\ge\frac{11}{17}\|S_0\|_2^2
+\]
+implies CQC, strictly for nonproducts with $xz\ne0$.
+More precisely put $u^2=\|\Delta_R S_0\|_2^2$ and
+$v^2=\|S-\Delta_R S\|_2^2$. For $u^2\ge r v^2$ and the
+corresponding $l$ in the table below we have
+\begin{equation}\label{eq:cone}
+ \mathcal K_\beta(H)\ge V_Q(H)+l V_R(H),\qquad
+ 2G\ge(l-43/200)V_{ZR}\quad(xz\ne0)
+\end{equation}
+for all traceless Hermitian tangents $H$ supported on
+$\beta$. The exchanged version holds as well.
+\[
+ \begin{array}{ccccrc}
+ r=A/B& r/(1+r)&l&\kappa&h&\text{data in \texttt{inputs/}}\\\hline
+ 11/6&11/17&11/51&40/11&6600000&\texttt{cone.json}\\
+ 2&2/3&10/41&31/10&6000000&\texttt{cone2.json}\\
+ 3&3/4&3/8&5/3&1800000&\texttt{cone3.json}
+ \end{array}
+\]
+\end{theorem}
+\begin{proof}
+Use the proof of Theorem~\ref{thm:peak} from
+\eqref{eq:peakfisher}, with $l=1/(1+\kappa)$.
+The polynomial $P$ to be proved nonnegative is the same
+as there. Replace the condition $L\ge0$ by
+\[
+ L=B\left(3\sum a_i^2-\left(\sum a_i\right)^2\right)
+                  -6A\sum|c_i|^2\ge0 .
+\]
+For $S=\sqrt\beta$ this says exactly $u^2\ge r v^2$.
+The following modifications of the six lists in
+Section~\ref{sec:peak} describe the complete certificate.
+The alphabet and order of loops are unchanged.
+\begin{itemize}
+\item For the letters $d,\bar d$ at degree $n=2$ skip
+the tuple $(a_0,a_0)$. For a retained pair of diagonal letters
+replace $a_i a_j$ by $a_i a_j-a_0^2$.
+\item For $f_1=f,f_2=g$, set $f_0=0$. Let $I$ be the set of
+indices incident to the tuple of $n$ letters from $S$.
+Here $a_j$ contributes $j$, and $c_j,\bar c_j$ each contribute
+the two indices other than $j$. Keep a term with $f_i$ exactly
+if $i\in I$ and $i>\min I$. Replace $f_i$ by $f_i-f_{\min I}$.
+\item Use the original monomial before replacement to decide
+its weight, retention under complex conjugation, and position
+in the lists. Take the indicated sums and differences with its
+conjugate after replacement.
+\end{itemize}
+With the six matrices $B_j$ from each row, now of orders
+$27,21,50,3,3,9$, the identity is again
+\[
+ hP=\sum_{j=1}^3 v_{2,j}^\dagger B_j v_{2,j}
+     +L\sum_{j=1}^3 v_{1,j}^\dagger B_{3+j}v_{1,j}.
+\]
+All six matrices are positive definite in every row.
+The verification in \path{src/check_cone_poly.py} expands
+the two sides as polynomials, comparing all 485 nonzero
+coefficients and checking the characteristic coefficients.
+The independent \path{src/check_cone.py} uses 4950 integer
+grid points in each row and fraction-free positive pivots
+as in Section~\ref{sec:peak}. This proves \eqref{eq:cone}
+and the strictness argument is unchanged.
+\end{proof}
+
+\begin{example}
+Use \eqref{eq:threeexamples} with
+\[
+ S=\frac1{\sqrt{63}}\begin{pmatrix}6&1&0\\1&3&0\\0&0&4\end{pmatrix},
+ \quad \beta=S^2,\quad D_1=D_0,\quad
+ (a,c,e,g,h)=(16,24,64,48,54).
+\]
+Here the diagonal test holds for $Q$ with ratio $7/3$.
+The two qutrit laws are $(37,10,16)/63$ and $(3,2,2)/7$,
+and their matched bias lists are
+\[
+ (11/296,103/160,127/256),\qquad (-1/24,19/48,13/24).
+\]
+Both have three distinct entries and fail the spacing
+condition. The purity $629/1323$ exceeds $4/9$.
+The trace is one and, for $24192\rho$, the leading minors are
+\[
+\begin{gathered}
+ 7368,\quad 16806672,\quad 76374475776,\quad 275285778405120,\\
+ 112011766115819472,\quad90807242387418819612 .
+\end{gathered}
+\]
+The determinant after partial transpose is
+$-266424879445126829028$. See
+\path{src/check_triangle_examples.py} for the integer check.
+\end{example}

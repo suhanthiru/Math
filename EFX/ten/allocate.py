@@ -13,6 +13,7 @@ from math import lcm
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+DEFAULT = HERE/'moves.json.gz' if (HERE/'moves.json.gz').is_file() else HERE/'certified'
 N = tuple(range(4))
 ALL = 1023
 ITEMS = tuple(tuple(1 << g for g in range(10) if (b >> g) & 1) for b in range(1024))
@@ -62,9 +63,25 @@ def verify_original(raw, allocation):
                 need(own >= other, f'Failed original deletion at {(i,j,h)}')
     return 4*m
 
+@lru_cache(maxsize=1)
+def bank(path):
+    """Optional compact output of pure.py --moves. The final answer is
+    always checked directly on the original unmodified input values.
+    """
+    data=json.loads(gzip.decompress(path.read_bytes()))
+    need(isinstance(data,dict) and len(data)==87,'Incomplete move bank')
+    for key,(row,words) in data.items():
+        need(type(row) is int and 0<=row<=4 and type(words) is list and
+             all(type(u) is str and len(u)==10 and set(u)<=set('01234') for u in words),
+             'Bad move bank entry '+key)
+    return data
+
 @lru_cache(maxsize=87)
 def plans(folder, code):
     """Read only the physical assignments from one checked proof."""
+    if folder.is_file():
+        order,words=bank(folder)[code]
+        return order,tuple(words)
     path = folder/(code+'.json.gz')
     data = json.loads(gzip.decompress(path.read_bytes()))
     need(data['case']==code, 'File and case disagree')
@@ -86,7 +103,7 @@ def row_tables(row):
     return tuple(a), trim
 
 class Instance:
-    def __init__(self, raw, folder=HERE/'certified'):
+    def __init__(self, raw, folder=DEFAULT):
         self.raw = raw
         self.folder = Path(folder)
         self.v, self.trim = zip(*(row_tables(tuple(row)) for row in lift(raw)))
@@ -276,14 +293,14 @@ class Instance:
         verify_original(self.raw,out)
         return out
 
-def allocate(rows,trace=None,folder=HERE/'certified'):
+def allocate(rows,trace=None,folder=DEFAULT):
     return Instance(parse(rows),folder).solve(trace)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('file',nargs='?',type=Path,help='JSON profile, default standard input')
     p.add_argument('--trace',action='store_true',help='Include steps on the padded generic profile')
-    p.add_argument('--directory',type=Path,default=HERE/'certified')
+    p.add_argument('--directory',type=Path,default=DEFAULT,help='Proof directory or a compact moves.json.gz bank')
     a=p.parse_args()
     rows=json.loads(a.file.read_text(encoding='utf-8-sig') if a.file else sys.stdin.read(),
                     parse_float=Fraction)

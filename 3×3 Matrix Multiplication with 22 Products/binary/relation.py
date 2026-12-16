@@ -21,7 +21,7 @@ def extras(s,h,line):
                 if s[i][0]>>pivot&1:b^=s[i][h]
             assert b and pair(a,b)==coordinates([pair(t[0],t[h])for t in s],delta)
             out.append((a,b,delta))
-    assert sum(d.bit_count()==1 for a,b,d in out)==19
+    assert sum(d.bit_count()==1 for a,b,d in out)==len(s)
     return out
 
 def check(s,line,counts,seen,full):

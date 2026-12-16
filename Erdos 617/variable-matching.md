@@ -59,3 +59,15 @@ $$
 where $p_{\max}$ is the largest single miss bound at a partner with $u_i>0$. The corresponding term for restoring a single double still applies when it gives a positive lower bound. Taking any subset of possible choices for the $u_i$ is sufficient as long as a successful choice is checked at **every** allowed deleted count.
 
 For example let $r=28,\ W_*=10,\ d_e=10,\ c_e=16,\ z_e=5,\ h_e=4,\ P_e\le43$. Here $N=7,\ b=1$. At $z=2$ the remaining order is only 27, but the first bound still gives $W(Y')\ge135-120+45-43=17$. This permits matching tests allowing both of two nonlight partners to use a deletion.
+
+## Accounting for the missing pairs already in the partner row
+
+Suppose $M_i$ is an upper bound on the total number of missing pairs in $C_i$ together with the $c_i$ assignments. Use, for example, the sum of the separate bounds on the marks and on the additional pairs from [the group calculations](finite-extra.md). For a proposed matching of size $v$ the $2v$ endpoints span at least $T(2v,k)$ edges. The old assignments may miss all the new endpoints. Therefore an upper bound for all missing pairs after adjoining the endpoints is
+$$
+ v(w-d_i+Q_i)+ M_i + B(c_i+2v)-B(c_i)-T(2v,k).
+$$
+In the formula for $Q_i$ one may consequently replace $P_i+B(m')-T(m',k)$ by
+$$
+ \min\{P_i+B(m')-T(m',k),\, M_i+B(m')-B(c_i)-T(2v,k)\}.
+$$
+This only increases the threshold. It uses the group bound even when $c_i\le d_i$. Before the group bounds are available one uses only the original expression.

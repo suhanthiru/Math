@@ -1,0 +1,156 @@
+\section{Optimizing a Fisher measurement subject to one flat ray}
+\label{sec:flat}
+Fix a qutrit ray $q$ and set $P=P_q$. In this section a basis
+$R$ is called flat to $q$ if $|\langle q,r\rangle|^2=1/3$ for
+every $r\in R$. This leaves the other two rays of $Q$ unspecified.
+Every such $R$ belongs to an allowed basis pair. Indeed rephase
+its vectors to make the coordinates of $q$ positive, then take
+the Fourier basis in these coordinates for $Q$.
+
+We give a formula with just one real optimization variable for
+the largest Fisher information a measurement of this type can
+retain. It also identifies exactly when a positive uniform
+loss factor is possible in the crossed direction for a fixed
+marginal.
+
+Let $\beta>0$, $H=H^\dagger$, $\Tr H=0$ and set
+$p=\Tr\beta P$, $A=p(1-p)$ and $V_P(H)=(\Tr HP)^2/A$.
+Consider the seven-dimensional real space
+\[
+ \mathcal W=\{F=F^\dagger:\Tr F=\Tr PF=0\}.
+\]
+On it write
+\begin{align*}
+ M(F)&=\Tr\beta F^2-(\Tr\beta F)^2,&
+ J(F)&=3\Tr PF^2-\Tr F^2,& h(F)&=\Tr HF.
+\end{align*}
+We use the same letters for matrices and column vectors of
+these quadratic and linear forms in any real basis.
+
+\begin{theorem}\label{thm:flat}
+For any such $H$,
+\begin{equation}\label{eq:flat}
+ \max_{R\text{ flat to }q} V_R(H)
+ =\inf_{t:\,M+tJ\succ0} h^T(M+tJ)^{-1}h .
+\end{equation}
+The parameter interval is bounded and contains zero.
+At a singular endpoint the limiting value is allowed.
+Moreover a constant $c>0$ in the inequality
+\begin{equation}\label{eq:flatloss}
+ \mathcal K_\beta(H)-V_R(H)\ \ge\ c V_P(H)
+ \qquad\text{for all $H$ and all $R$ flat to $q$}
+\end{equation}
+exists exactly when at least one of the following conditions holds.
+\begin{enumerate}
+\item $p=1/3$.
+\item No unit eigenvector $r$ of $\beta$ satisfies
+$|\langle q,r\rangle|^2=1/3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The possible traceless observables diagonal in some such $R$
+are precisely the zeros of $J$ in $\mathcal W$. Necessity
+follows by flatness. In the other direction, $q$ has the same
+expectations as $I/3$ on $I,F,F^2$. Every spectral projection
+of $F$ is a polynomial in $F$ of degree at most two. Thus the
+squared norm of the projection of $q$ onto an eigenspace is its
+dimension divided by three. Choose an orthonormal basis of the
+eigenspace in which this projection has equal coordinates. This
+also handles a repeated eigenvalue.
+In the decomposition $q\oplus q^\perp$ the form $J$ is
+\[
+ J\left(\begin{pmatrix}0&u^\dagger\\u&T\end{pmatrix}\right)
+                =\|u\|^2-\Tr T^2,\qquad \Tr T=0,
+\]
+so it is indefinite. For fixed $R$ the best quotient
+$h(F)^2/M(F)$ for nonzero traceless diagonal observables is
+$V_R(H)$ by weighted Cauchy--Schwarz and the choice of the
+measured score. The variance form $M$ is positive definite.
+
+We recall the homogeneous S-lemma with equality, a special
+case of the results in~\cite{xia}. If $B,J$ are real quadratic
+forms and $J$ is indefinite, then $B$ is nonnegative on $J=0$
+exactly when $B+tJ\succeq0$ for some $t\in\mathbb R$.
+To prove sufficiency substitute $J=0$. For necessity take any
+$u,v$ with $J(u)=1,J(v)=-1$. An orthogonal rotation of this
+pair in its two argument slots preserves both sums of values,
+$J(u)+J(v)$ and $B(u)+B(v)$. There is a rotation making the
+first $J$ value zero by continuity, and the other value is then
+zero as well. Thus $B(u)+B(v)\ge0$. Take $t$ between the
+supremum of $-B(u)$ over the first level and the infimum of
+$B(v)$ over the second. Rescaling proves the assertion.
+
+Apply this fact to $B=mM-hh^T$ for the optimal quotient
+$m>0$. We obtain $m(M+tJ)\succeq hh^T$ after rescaling the
+multiplier. On the positive definite interval this matrix
+inequality is equivalent to $m\ge h^T(M+tJ)^{-1}h$. A singular
+endpoint can be approached by taking convex combinations with
+$M$, increasing the bound $m$ by at most the reciprocal of the
+weight of $M+tJ$ as a factor. Conversely the inverse expression
+always bounds the constrained quotient. For $m=0$, the null
+cone of the indefinite $J$ spans the space, so $h=0$. To see
+the spanning claim, rotate any pair of opposite normalized
+levels as above and undo the rotation. This proves
+\eqref{eq:flat}, including the interval assertions by
+indefiniteness and $M\succ0$.
+
+For the second part put $F_0=F-I\Tr\beta F$ and write
+\[
+ B(F)=M(F)-\Tr F_0\Omega_\beta(F_0),\qquad
+ g(F)=\Tr F\Omega_\beta(P-pI),\qquad
+ b=\Tr (P-pI)\Omega_\beta(P-pI).
+\]
+Here $B\succeq0$, with kernel precisely $[\beta,F]=0$, by
+the scalar logarithmic mean comparison and its equality case.
+For $0<c<1$, \eqref{eq:flatloss} holds exactly when
+\begin{equation}\label{eq:flatsec}
+ B-\frac{c}{A-cb}\,gg^T+tJ\succeq0
+          \qquad\text{for some real }t .
+\end{equation}
+In fact substitute
+$V_R(H)=\max_F(2\Tr HF-M(F))$ on a fixed measurement
+diagonal and use the same formula for $cV_P(H)$ with
+$dP$ and cost $d^2 A/c$. Maximizing over traceless $H$
+in the dual of $\mathcal K_\beta$ gives
+\[
+ B(F)+(A/c-b)d^2-2d\,g(F)\ge0
+                     \qquad(J(F)=0,\ d\in\mathbb R).
+\]
+The dual test is centered by subtracting the $\beta$ expectation,
+and $b\le A$. Minimize in $d$ and apply the homogeneous S-lemma.
+
+If $p\ne1/3$ and a flat eigenvector exists, use
+$F=P_r-I/3$. It satisfies $J(F)=B(F)=0$ but
+$g(F)=\langle r|\beta|r\rangle(1/3-p)\ne0$.
+This is impossible in \eqref{eq:flatsec}. If no such
+eigenvector exists the kernel of $B$ misses $J=0$ except at
+zero. Indeed a nonscalar commuting $F$ with a repeated
+eigenvalue has a simple eigenvector flat to $q$, and with
+distinct eigenvalues its entire eigenbasis is flat and
+diagonalizes $\beta$. By compactness $g(F)^2$ is bounded by
+a constant times $B(F)$ on $J=0$, which suffices for small $c$.
+
+The remaining case $p=1/3$ follows with the uniform choice
+$c=1/6$ from Corollary~\ref{cor:onefair} below.
+\end{proof}
+
+For computation, diagonalize $M^{-1/2}JM^{-1/2}$. The objective
+is $\sum_i u_i^2/(1+t\lambda_i)$ for its eigenvalues $\lambda_i$
+and the transformed components of $M^{-1/2}h$.
+At an interior minimum the derivative equation says
+$J((M+tJ)^{-1}h)=0$. At an endpoint with finite minimum, take
+the inverse on the range instead. The one-sided derivative
+implies that a vector in the kernel can be added to restore
+$J=0$, since the kernel has the required sign of $J$ and is
+orthogonal to this inverse vector in the whitened coordinates.
+This recovers an optimizing basis as in the proof. The program
+\path{src/flat_fisher.py} implements both cases.
+For example if $\beta=pP+(1-p)(I-P)/2$, write $h_0=(I-P)Hq$
+and let $H_0$ be the traceless part of the compression of $H$
+to $q^\perp$. Then
+\[
+            \max_R V_R(H)=(2\|h_0\|+\|H_0\|_2)^2
+\]
+over the same bases, since $M(F)=\|u\|^2$ on $J(F)=0$ and
+the two directions of $u,T$ can be chosen independently.

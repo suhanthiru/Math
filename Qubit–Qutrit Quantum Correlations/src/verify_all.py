@@ -37,6 +37,13 @@ check_peak
 check_peak_poly
 check_peak inputs/peak68.json
 check_peak_poly inputs/peak68.json
+check_cone inputs/cone.json
+check_cone_poly inputs/cone.json
+check_cone inputs/cone2.json
+check_cone_poly inputs/cone2.json
+check_cone inputs/cone3.json
+check_cone_poly inputs/cone3.json
+check_triangle
 check_uniform --independent --table
 check_threshold --arb --table
 check_field
@@ -60,7 +67,9 @@ check_peak_example
 check_conjugation
 check_score_example
 check_skew_curve
+check_triangle_examples
 check_region
+flat_fisher
 check_reflections
 check_markov
 check_trace_obstruction

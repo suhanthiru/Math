@@ -7,7 +7,7 @@ from pathlib import Path
 from collections import Counter
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
-from verify import gt,need,normalize,arithmetic,propagate,ints
+from pure import gt,need,normalize,arithmetic,propagate,ints
 
 def tests(k,word):
     need(type(word)==str and len(word)==4+k and sorted(word[:4])==list('0123')

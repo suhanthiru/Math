@@ -1,0 +1,111 @@
+\section{Arbitrary missing links with designated subsets}\label{sec:receiver}
+
+Here the link of a forward singleton can change with the singleton.
+The proof uses neither a block partition of its missing pairs nor
+a numerical bound for general three-graphs.
+
+\begin{theorem}\label{th:receiver}
+Suppose the three classes $A_i$ have equal mass. Use the conditional
+probability measure in each of them. Suppose there are sets
+$S_i\subseteq A_i$ of a common conditional mass $a\in[0,1]$ with
+the following properties.
+\begin{enumerate}
+\item A pair from $S_i$ has no completion in $A_{i+1}$.
+\item Any pair from $A_i$ with a completion in $A_{i-1}$ has no
+completion in $A_{i+1}$. Its completions in $A_{i-1}$ have total
+conditional mass at most $a$.
+\item For each $i$ the union of the sets of completions in $A_{i-1}$
+of pairs from $S_i$ has conditional mass at most $a$.
+\end{enumerate}
+All other choices are arbitrary subject to tetrahedron-freeness.
+Then $p\le5/9$, with equality precisely in the two-layer examples of
+Theorem~\ref{th:cliques} with the $S_i$ as the blocks.
+
+In particular these assumptions hold if all transversals are present,
+pairs from $S_i$ have no forward completions and all backward singletons
+belong to the corresponding $S_{i-1}$.
+\end{theorem}
+
+We first prove a counting estimate. In a single class let the designated
+subset be $S$ of mass $a$ and let $B$ be its complement of mass $b$.
+Write $H$ for the internal triple rule, $M$ for its density, and
+$M_{PQR}$ for its integral over $P\times Q\times R$, without further
+normalization. Suppose $G$ is a symmetric zero-one graph containing
+$S^2$ and covering every edge of $H$. Write
+\begin{align*}
+ e&=\int G=a^2+2F+E,\qquad F=\int_{S\times B} G,\qquad E=\int_{B^2}G,\\
+ d_y&=\int_B G_{yz}\,dz,\qquad
+ U=\int_S d_x^2\,dx,\qquad V=\int_B d_y^2\,dy,\\
+ L&=\int_{B^2}G_{yz}\min(d_y,d_z)\,dy\,dz .
+\end{align*}
+Then
+\begin{equation}\label{eq:receiver}
+        (1-a)e-\frac{M-M_{SSS}}{3}\ \ge\ U+\frac L6.
+\end{equation}
+In particular the right hand side is strictly positive if $F+E>0$.
+
+For the proof define
+\[
+ W_y=\int_{S^2}(1-H_{ijy})\,di\,dj,\qquad
+ X_{yz}=\int_S H_{iyz}\,di,\qquad
+ W=\int_B W_y\,dy,\qquad X=\int_{B^2}G_{yz}X_{yz}\,dy\,dz.
+\]
+Two independent slots of $S$ both completing the pair $yz$ force
+at least one of the other two triples to be absent. Consequently
+$X_{yz}^2\le W_y+W_z$. For a marked pair in $B$ with
+$0<d_y\le d_z$ we have
+\[
+ X_{yz}+\frac{d_y}{2}
+ \le \frac{d_y+d_z}{2}+\frac{W_y}{2d_y}+\frac{W_z}{2d_z}.
+\]
+Indeed $2d_z X_{yz}\le d_z^2+X_{yz}^2$. Interchange the endpoints
+if needed and integrate on the marked pairs to get
+$X+L/2\le V+W$. Vertices of zero $B$-degree contribute no marked
+pair and their omitted $W_y$ are nonnegative.
+
+For an unmarked pair $yz$ in $B$, its completions in $S$ must use a
+marked pair to $y$ or to $z$. Bounding that union on all of $B^2$
+gives $M_{SBB}\le X+2bF-U$. We also have
+\[
+ M_{SSB}=a^2 b-W,\qquad
+ M_{BBB}\le 3bE-3V+T,\qquad
+ T=\int_{B^3} G_{ij}G_{ik}G_{jk}\le L .
+\]
+The last two bounds use inclusion-exclusion and the common neighbourhood
+of a pair. Substitution proves \eqref{eq:receiver}.
+
+\begin{proof}[Proof of Theorem~\ref{th:receiver}]
+Fix $A_i$, with $S=S_i$, and a singleton in the next class. Its graph
+$G$ of missing pairs satisfies the hypotheses of \eqref{eq:receiver}
+by the first assumption and tetrahedron-freeness. Write $R$ for the
+conditional backward density on $A_i,A_i,A_{i-1}$. We have
+\begin{equation}\label{eq:receiverreverse}
+ R+M_{SSS}/3\le a e.
+\end{equation}
+Indeed, pairs outside $S^2$ contribute at most $a(e-a^2)$ by the
+second assumption. For $S^2$, enlarge the set in the last assumption
+to mass $a$, splitting atoms if necessary. For each singleton in it,
+the missing pairs on $S$ cover every edge internal to $S$. The union
+bound therefore gives at least $M_{SSS}/(3a)$ missing pair mass
+on $S^2$ when $a>0$, strictly more if $M_{SSS}>0$ by the wedge
+estimate in Section~\ref{sec:palette}. Integrate over the enlarged
+set. The case $a=0$ is immediate.
+
+Adding \eqref{eq:receiver} and \eqref{eq:receiverreverse} in the
+appropriate directions gives $e-M/3-R\ge U+L/6$. Average over the
+forward singleton and sum over classes as in Section~\ref{sec:cliques}.
+Equality forces all transversals, $M_{SSS}=0$ and every graph $G$
+equal to $S^2$ on the support. Equality in the two estimates then
+requires all internal triples on exactly two members of $S$ and all
+backward completions of mass $a$ on $S^2$. Two such completions must
+form a missing forward pair of $A_{i-1}$, by the four-slot test.
+They therefore lie in $S_{i-1}$, using also repeated draws. This
+gives the claimed description.
+\end{proof}
+
+The integer audit \texttt{transversal/receiver.py} covers all
+three-colour internal rules, pair covers and designated cliques with
+two positive integer laws, and a further 2000 weighted instances up
+to seven colours. The file \texttt{lean/Receiver.lean} proves the
+per-edge estimate and the final algebraic implication, after the
+counting inequalities, over ordered fields.
