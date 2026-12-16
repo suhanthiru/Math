@@ -1,0 +1,9 @@
+4 verified minima [(0, 1)] perfect matchings tested 0
+6 verified minima [(0, 2)] perfect matchings tested 0
+8 verified minima [(0, 5)] perfect matchings tested 0
+10 verified minima [(0, 17), (2, 1)] perfect matchings tested 4
+12 verified minima [(0, 80), (2, 4)] perfect matchings tested 24
+14 verified minima [(0, 475), (2, 34)] perfect matchings tested 294
+16 verified minima [(0, 3848), (2, 211), (3, 1)] perfect matchings tested 2415
+18 verified minima [(0, 39687), (2, 1609), (3, 5)] perfect matchings tested 24438
+Exceptions identified: petersen tietze

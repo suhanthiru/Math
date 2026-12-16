@@ -1,0 +1,138 @@
+% Small vector diagrams. Uses only LaTeX's standard picture commands.
+\definecolor{leaf}{RGB}{0,103,99}
+\definecolor{rust}{RGB}{156,58,28}
+\definecolor{rail}{RGB}{34,38,43}
+\newcommand{\vertexdot}[2]{\put(#1,#2){\color{rail}\circle*{4.3}}}
+\newcommand{\flankpic}[3]{%
+\begin{picture}(155,76)%
+  \linethickness{1.15pt}%
+  {\color{ink}\put(49,42){\line(1,0){57}}}%
+  {\color{#1}%
+  \put(19,62){\line(3,-2){30}}%
+  \put(26,68){\makebox(0,0){$#2$}}}%
+  {\color{#3}%
+  \put(19,22){\line(3,2){30}}%
+  \put(26,16){\makebox(0,0){\ifx#2B$C$\else$B$\fi}}}%
+  {\color{leaf}\put(106,42){\line(3,2){30}}%
+   \put(129,68){\makebox(0,0){$B$}}}%
+  {\color{rust}\put(106,42){\line(3,-2){30}}%
+   \put(129,16){\makebox(0,0){$C$}}}%
+  \put(77.5,51){\makebox(0,0){\color{ink}$e_i:A$}}%
+  \put(53,32){\makebox(0,0){$u$}}%
+  \put(102,32){\makebox(0,0){$v$}}%
+  \vertexdot{49}{42}\vertexdot{106}{42}%
+  \put(77.5,9){\makebox(0,0){$\epsilon_i=\ifx#2B+1\else-1\fi$}}%
+\end{picture}}
+\newcommand{\balancefigure}{%
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}\small
+\flankpic{leaf}{B}{rust}%
+\begin{picture}(90,76)%
+\put(45,53){\makebox(0,0){$B\leftrightarrow C$}}%
+\put(45,42){\makebox(0,0){$\longleftrightarrow$}}%
+\put(45,29){\makebox(0,0){through $u$}}%
+\end{picture}%
+\flankpic{rust}{C}{leaf}
+\caption{The two upper edges flank $e_i$ on the chosen circuit.
+Switching on the $BC$ component of $u$ reverses the sign when that
+component misses $v$. Every position of color $A$ stays fixed.}
+\label{fig:swap}
+\end{figure}}
+
+\newcommand{\diamondshape}[1]{%
+\put(#1,0){\begin{picture}(0,0)%
+{\color{leaf}\linethickness{1.9pt}%
+\put(0,12){\line(1,1){22}}\put(0,12){\line(-1,1){22}}%
+\put(0,56){\line(1,-1){22}}\put(0,56){\line(-1,-1){22}}%
+\put(-22,34){\line(1,0){44}}}%
+\vertexdot{-22}{34}\vertexdot{22}{34}%
+\vertexdot{0}{12}\vertexdot{0}{56}%
+\end{picture}}}
+\newcommand{\ladderfigure}{%
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}\small
+\begin{picture}(390,69)%
+{\color{rail}\linethickness{.8pt}%
+ \put(45,12){\line(1,0){300}}%
+ \put(45,56){\line(1,0){300}}}%
+\diamondshape{45}\diamondshape{345}%
+{\color{leaf}\linethickness{1.9pt}%
+ \multiput(95,12)(50,0){5}{\line(0,1){44}}}%
+\multiput(95,12)(50,0){5}{\circle*{4.3}}%
+\multiput(95,56)(50,0){5}{\circle*{4.3}}%
+\end{picture}
+\caption{The diamond construction for $t=5$. The thick teal edges
+are removable. Each opposed pair of horizontal rail edges forms a
+two-edge cut. Using only the two outside rungs of the ladder gives
+a ten-edge perimeter with exactly two removable edges.}
+\label{fig:diamond}
+\end{figure}}
+
+\newcommand{\markfigure}{%
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}\small
+\begin{picture}(390,106)%
+{\color{ink}\linethickness{2pt}%
+\put(121,87){\line(1,0){148}}%
+\put(121,19){\line(1,0){148}}}%
+{\color{leaf}\linethickness{1.1pt}%
+\qbezier(269,87)(315,53)(269,19)%
+\put(303,55){\makebox(0,0)[l]{$P$ path}}%
+\put(292,82){\makebox(0,0){$B$}}\put(292,24){\makebox(0,0){$B$}}}%
+{\color{rust}\linethickness{1.1pt}%
+\qbezier(121,87)(75,53)(121,19)%
+\put(87,55){\makebox(0,0)[r]{$Q$ path}}%
+\put(98,82){\makebox(0,0){$C$}}\put(98,24){\makebox(0,0){$C$}}}%
+{\color{rail}\linethickness{1pt}%
+\qbezier[46](121,87)(212,69)(269,19)%
+\put(196,40){\makebox(0,0){retained $BC$ arc}}}%
+\put(121,98){\makebox(0,0){$u$}}%
+\put(269,98){\makebox(0,0){$v$}}%
+\put(121,7){\makebox(0,0){$\bar v$}}%
+\put(269,7){\makebox(0,0){$\bar u$}}%
+\put(195,97){\makebox(0,0){\color{ink}$A$}}%
+\put(195,8){\makebox(0,0){\color{ink}$A$}}%
+\vertexdot{121}{87}\vertexdot{269}{87}%
+\vertexdot{121}{19}\vertexdot{269}{19}%
+\end{picture}
+\caption{The perimeter is the alternating circuit $W$. The two heavy
+edges are marked. After the exchange the dotted arc joins them in
+the same complementary circuit. Each curved side stands for a path,
+with its end colors indicated.}
+\label{fig:marks}
+\end{figure}}
+
+\newcommand{\treenode}[2]{%
+\put(171,#1){\begin{picture}(0,0)%
+  \put(0,-11){\color{ink}\linethickness{.6pt}\framebox(48,22){$P_{#2}$}}%
+  \vertexdot{0}{0}\vertexdot{48}{0}%
+\end{picture}}}
+\newcommand{\treefigure}{%
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}\small
+\begin{picture}(390,183)%
+{\color{rail}\linethickness{1.4pt}%
+ \put(87,92){\line(3,2){84}}\put(87,92){\line(1,0){84}}%
+ \put(87,92){\line(3,-2){84}}%
+ \put(303,92){\line(-3,2){84}}\put(303,92){\line(-1,0){84}}%
+ \put(303,92){\line(-3,-2){84}}}%
+{\color{leaf}\linethickness{1.2pt}%
+ \put(195,47){\line(0,1){34}}\put(195,103){\line(0,1){34}}%
+ \put(195,159){\line(0,1){16}}\put(195,9){\line(0,1){16}}%
+ \put(195,9){\line(1,0){150}}\put(195,175){\line(1,0){150}}%
+ \put(345,9){\line(0,1){166}}%
+ \put(278,163){\makebox(0,0){ring}}}%
+\treenode{148}{1}\treenode{92}{2}\treenode{36}{3}%
+\vertexdot{87}{92}\vertexdot{303}{92}%
+\put(75,92){\makebox(0,0)[r]{$T$}}%
+\put(315,92){\makebox(0,0)[l]{$T$}}%
+\end{picture}
+\caption{The construction for a three-leaf star. Each box stands for
+an eight-vertex pole, with the two leaves at ports $0,2$ and the
+ring at $1,3$. Only the edges of the two stars are black.}
+\label{fig:trees}
+\end{figure}}

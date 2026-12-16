@@ -1,0 +1,25 @@
+D singular 411224 by depth [5504, 20160, 0, 40640, 25920]
+peak 5/8 1 0 3/2 13/8 nonseed exceptions Counter({4: 160, 3: 80})
+cases 3 80
+solved Counter({'one cap': 80}) unfinished 0
+cases 4 3120
+solved Counter({'one cap': 3120}) unfinished 0
+L singular 319208 by depth [5440, 22464, 0, 26048, 27648]
+peak 5/8 1 0 3/2 13/8 nonseed exceptions Counter({4: 352, 3: 112})
+cases 3 112
+solved Counter({'one cap': 112}) unfinished 0
+cases 4 4144
+solved Counter({'one cap': 4144}) unfinished 0
+Q singular 253344 by depth [4024, 23280, 1020, 16900, 27260]
+peak 5/8 1 7/9 3/2 5/2 nonseed exceptions Counter({4: 490, 3: 100})
+cases 3 100
+solved Counter({'one cap': 100}) unfinished 0
+cases 4 3750
+solved Counter({'one cap': 3600, 'three caps': 150}) unfinished 0
+R singular 203316 by depth [3960, 24840, 1020, 12348, 22300]
+peak 5/8 1 7/9 3/2 5/2 nonseed exceptions Counter({4: 550, 3: 108})
+cases 3 108
+solved Counter({'one cap': 108}) unfinished 0
+cases 4 4050
+solved Counter({'one cap': 3960, 'three caps': 90}) unfinished 0
+PASS. No 41-code shares 36 or more points with any of the four seeds.

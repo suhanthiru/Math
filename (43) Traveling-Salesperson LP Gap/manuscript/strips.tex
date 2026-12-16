@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\input{preamble}
+\title{\bfseries Replacing paths by weighted strips\\[5pt]
+\large Local reductions for the subtour LP four-thirds conjecture}
+\author{Research note \quad$\cdot$\quad exact finite tables included}
+\date{\limdate}
+\hypersetup{pdftitle={Replacing paths by weighted strips}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study a reduction that splits each vertex of a unit path into
+two vertices joined by a unit rung. Between successive pairs one
+may distribute the unit weight among four links. The two terminal
+incidences can be arbitrary. For at least three pairs this operation
+preserves the compulsory-walk version of the $4/3$ bound. For
+an ordinary walk distribution, which can leave gaps in the path,
+we give necessary and sufficient conditions to retain the exterior
+and require every rung. For $h\ge2$ steps the conditions are automatic
+if both ends are balanced and each interior state has weight at
+least $1/(4h)$. A one-step strip requires two additional tests
+on diagonal pairs of links. The proof combines an exact three-column calculation
+with an induction that reserves gaps for later steps. We also give
+a direct proof for balanced steps. Rungs may be subdivided arbitrarily.
+\end{abstract}
+
+\section{Statements and scope}
+Let $x\in\SP$ be a nonnegative vector on the edges of the complete
+graph on $n\ge3$ vertices, with degree two everywhere and every
+nonempty proper cut of weight at least two. Pair cuts imply
+$x_e\le1$. A unit has weight one. A walk on the support is a connected
+spanning multigraph of even degrees. An ordinary law has expected
+multiplicity at most $4x_e/3$ on every edge. A compulsory law
+additionally uses every unit in every row.
+
+For any symmetric nonnegative metric $c$ write $C$ for the optimum
+tour cost and $L$ for the subtour LP minimum. An ordinary law gives
+$C\le4cx/3$ by shortcutting. Conversely if the inequality holds at
+$x$ for every metric, an ordinary law exists by separation. Indeed
+reduce all positive multiplicities to one or two by subtracting pairs.
+If no such law exists, separating $(4/3)x$ from the upward closure
+of the convex hull of the finitely many walks gives nonnegative
+edge costs $a$ with every walk more expensive than $4ax/3$.
+Take shortest-path closure on the support. Every tour expands to
+a walk with unchanged cost whereas $cx\le ax$. A small uniform
+positive off-diagonal perturbation preserves strict violation.
+This argument applies pointwise. At a fixed metric an LP-relative
+upper bound follows when the point in question is optimal.
+
+Compulsory laws are relevant by the subdivision limit of
+\cite{AF,n8}. To recall the argument, replace each unit by a path
+of $h$ units. Such subdivisions preserve feasibility. Cuts separating
+old vertices still pay the old cut, while cuts separating only new
+vertices cross a path at least twice. A compulsory law lifts by
+copying each multiplicity. Conversely from an ordinary law on the
+subdivision first reduce positive multiplicities to one or two.
+Along an old unit we see a single path, a doubled path, or a
+doubled path with just one gap by parity and connectivity.
+Suppress these to one copy in the first case and two in the other
+cases. Filling the gap only improves connectivity. This gives a
+compulsory law on the old support with budget excess at most $2/h$
+on a unit by averaging over its $h$ segments. Compactness as
+$h\to\infty$ gives the claimed equivalence at unrestricted orders.
+
+\paragraph{The operation.}
+Let $y$ be feasible and contain a simple path of $h$ units on
+$d=h+1$ vertices called columns, with a nonempty exterior.
+There are no additional edges internal to the path vertex set.
+All attachments are at its ends by degree. Split each column
+into two vertices joined by a unit \emph{rung}. Replace each
+original path edge by a nonnegative $2\times2$ matrix of links
+of total weight one, called a \emph{step}. Reassign the terminal
+attachments, allowing an old edge to divide between the two new
+vertices. Require the resulting point $x$ to have degree two at
+every vertex. Zero entries represent absent edges. Optionally
+subdivide rungs by distinct unit paths with new internal vertices.
+Call the strip balanced if every step has both row sums and both
+column sums equal to $1/2$.
+
+\begin{theorem}\label{thm:weighted}
+For $d\ge3$ an arbitrary such strip preserves the compulsory law.
+In fact only the original path edges need be required in the input.
+Every lifted row uses all rungs, the total multiplicity across each
+step equals the corresponding original multiplicity after reduction,
+and the other originally compulsory edges are respected.
+\end{theorem}
+
+\begin{theorem}\label{thm:gaps}
+For $d\ge3$ a balanced strip preserves an ordinary law. Its rungs
+may still be required in every row.
+\end{theorem}
+
+The main strengthening, \cref{thm:adaptive} in \cref{sec:adaptive},
+gives a sharp local criterion even for unbalanced steps. It depends
+on the two terminal parity laws and the probability of a single path.
+\cref{thm:one} gives the corresponding test at $d=2$.
+
+\begin{theorem}\label{thm:two}
+For $d=2$ with unsubdivided rungs the following two versions hold.
+An arbitrary strip has an ordinary law if the reduced law uses the
+unit link in every row. A balanced strip has an ordinary law even
+if that link can be omitted.
+\end{theorem}
+
+The lifting arguments are constructive. A law of polynomial size
+and rational bit complexity can be taken to one of polynomial
+size and bit complexity. Subtracting pairs from an old walk
+preserves parity and support. When a terminal link was divided,
+assign its actual copies to the new incidences proportionally to
+their weights. This preserves the aggregated exterior and respects
+each individual budget. An exterior edge remaining a unit has no
+other positive member in its bundle.
+
+\begin{lemma}\label{lem:cuts}
+Contraction of the strip to the path and the reverse operation both
+preserve feasibility. No integrality is needed.
+\end{lemma}
+\begin{proof}
+Suppress rung subdivisions, lifting any cut by crossing a subdivided
+path exactly once when its endpoints are separated. Contract each
+unit rung and sum parallel weights. The degree becomes $2+2-2=2$
+and each cut lifts. In the other direction split vertices one at
+a time, temporarily aggregating weights at unsplit neighbors. The
+external degrees of the new pair are one each. For a cut separating
+the pair and splitting the exterior of the pair, round both to
+each side in turn. The average rounded cost is the cost away from
+the pair plus one, at most the original cost including the rung.
+If all other vertices lie on one side, use the singleton degree
+instead. This proves all cut bounds. Restore subdivisions as above.
+\end{proof}
+
+\paragraph{Obstructions ruled out.}
+An ordinary violation of minimum order has no balanced strip
+of \cref{thm:gaps} or the balanced case of \cref{thm:two}.
+Otherwise the smaller order would supply the requisite law.
+In the compulsory problem minimize excess $|\supp x|-n$ first.
+A strip of \cref{thm:weighted} with any step or terminal edge
+actually divided is impossible. Contracting the strip cancels
+the rung edges against the removed vertices and decreases excess
+by the number of additional positive links. If no edge was divided
+the change just subdivides a path. These conclusions do not require
+the contracted point to be extreme.
+
+There is a separate restriction when the original point is extreme.
+Identify the two groups at each column with two states, labeling
+the departing vertex $a$ and the opposite arriving vertex with
+the same state $a\in\{0,1\}$. Degree two gives conservation of
+weight at every internal state. The step links form a layered flow.
+With the terminal incidences fixed its positive graph must be an
+undirected forest. A cycle would allow small signed perturbations
+in both directions, adding along a cyclic traversal and subtracting
+against it. This preserves the marginals at the ends and the flow
+balances everywhere. Both perturbed points are feasible by
+\cref{lem:cuts}, contrary to extremality. In particular, if both
+states have positive mass in every column then each step has at
+least two edges and all together there are at most $2d-1$. All
+but at most one step are matchings and the exceptional one has
+at most three positive entries.
+
+\input{weighted}
+\input{adaptive}
+\input{one-step}
+\input{equal}
+\input{strip-checks}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

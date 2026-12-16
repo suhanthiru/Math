@@ -1,0 +1,2 @@
+THREE n=18 k=9 all=3742158 nonempty=395452 cuts=418090 fast=254870 individual=0 missed=0 rows=415578 terms=2945047 pivots=13514516 slow=1583100 seconds=730.03
+THREE_OK n=18 k=9 all=3742158 nonempty=395452 cuts=418090 one=376956 dist=415578 terms=2945047 maxterms=21 maxmass=5772 seconds=330.91

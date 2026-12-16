@@ -1,0 +1,256 @@
+\section{Scalar verification for the maximally mixed plane}
+\label{sec:fieldcheck}
+This appendix proves \eqref{eq:trscalar}. The constants and stopping
+tests below suffice to reproduce the finite parts without an input file.
+
+\subsection{Curvature on the qubit curve}
+For fixed $b>0$ write $u=u_b(t)$, $s=t^2+u^2$,
+$D=1-t^2-\delta(s)u^2$, $p(t)=\sqrt{1-t^2}$ and $F(s)=1/T(s)$.
+Use $X_0=\tanh b$. In the interior, differentiating $b=uT(s)$
+and using the inverse Hessian in Lemma~\ref{lem:weighted} gives
+\begin{align}
+ u'&=-(1-\delta)ut/D,&
+ s'&=2t(1-s)/D,&
+ g_b''(t)&=\frac{\delta u^2}{(1-t^2)D}.
+ \label{eq:curve}
+\end{align}
+For the last formula the second derivative of the minimum before
+subtracting $f(t)$ is the reciprocal of the $tt$ entry $D$ of
+the inverse Hessian. Also $1/3\le\delta<1$ and $\delta$ increases.
+Indeed it is the mean of $y^2$ on $[0,1]$ with density proportional
+to $(1-sy^2)^{-1}$. Increasing $s$ reweights the law by an
+increasing function, so the claim follows by nonnegative covariance
+of two increasing functions. This proves $D>0$.
+
+Two useful bounds are
+\begin{equation}\label{eq:ub}
+ X_0 p(t)\le u_b(t)\le X_0 F(t^2).
+\end{equation}
+The ratio $u_b(t)/p(t)$ increases with $|t|$ by \eqref{eq:curve},
+and equals $X_0$ at zero. For the other bound observe that
+\[
+ \frac{\partial\log u_b(t)}{\partial\log b}
+   =\left(1+b^2\frac{2T'(s)}{T(s)^3}\right)^{-1}.
+\]
+For $k=\operatorname{arctanh}\sqrt s$, the last quotient of $T$
+functions equals $(\sinh k\cosh k-k)/k^3$, increasing by its
+power series. Thus this logarithmic derivative is no larger than
+at $t=0$. Letting $b\downarrow0$ in $u_b(t)/X_0$ gives $F(t^2)$.
+
+We use the following uniform lower bound.
+\begin{lemma}\label{lem:curve}
+For $0<b<\infty$, $|t|<1$,
+\[
+ g_b''(t)\ge\frac{X_0^2}{(1-t^2)^{3/2}}
+               \left(\frac13+\frac{t^2}{30}+\frac{X_0^2}{5}\right).
+\]
+\end{lemma}
+\begin{proof}
+We have $1/X_0^2\ge1/b^2+2/3$, equivalently
+$(1-b^2/3)\sinh^2 b\le b^2$, by comparing successive
+coefficients. Since $u/b=F(s)$ and $X_0\le u/p(t)$, it is
+enough by \eqref{eq:curve} to prove, with $w=1-t^2$,
+\[
+ \delta(s)w^{3/2}\big(F(s)^2+2u^2/3\big)
+ \ge D\left[\left(\tfrac13+\tfrac{t^2}{30}\right)w+u^2/5\right].
+\]
+Take $t\ne0$ by continuity, and put $v=u^2/t^2$,
+$C=\cosh k,S=\sinh k$, $k=\operatorname{arctanh}\sqrt s$.
+Then $F=S/(k C)$, $w=(1+v C^2)/((1+v)C^2)$,
+$D=(k+v SC)/((1+v)kC^2)$. Square the inequality of
+nonnegative quantities and clear denominators. The desired sign is
+$W\ge0$ for
+\begin{align*}
+ W={}&(1+v)(k C-S)^2 C^4\big(1+v(1+2k^2/3)\big)^2(1+v C^2)^3\\
+ &-k^4(k+v SC)^2
+ \left[\left((1+v)C^2/3+S^2/30\right)(1+v C^2)
+               +v(1+v)S^2 C^2/5\right]^2 .
+\end{align*}
+Here every coefficient of $v^i k^n$ is nonnegative. The following
+is a short exact audit. For each $i=0,\ldots,6$ expand the coefficient
+of $v^i$ as $\sum_{j,h}c_{jh} k^j e^{hk}$ using $C,S=(e^k\pm e^{-k})/2$.
+One has $0\le j\le8$, $|h|\le12$ and $c_{j,-h}=(-1)^j c_{jh}$.
+For even $n$ the derivative at zero is
+$\sum_{j\le n,h}c_{jh}(n)_j h^{n-j}$, with $(n)_j$ the falling
+factorial, $0^0=1$. The finite check gives zero through order
+eight and positive values from ten through 254, for the even
+orders. Odd terms vanish. Here are the first nonzero derivatives,
+the indices $(H,m)$ of the lexicographically largest $(h,j)$
+present, and upper bounds on the ratio described below, scaled
+by 1000.
+\[
+\begin{array}{c|rrrrrrr}
+ i&0&1&2&3&4&5&6\\\hline
+ n=10&56640&192000&493440&1186560&1669440&1132800&291840\\
+ H&6&8&10&12&12&12&12\\
+ m&2&2&2&2&4&6&6\\
+ \text{bound}&48&63&79&95&126&97&97
+\end{array}
+\]
+At $n=256$ sum the absolute negative contributions with $h>0$
+and divide by $c_{mH}(n)_m H^{n-m}$. Each such ratio is
+nonincreasing subsequently since $h(n+1-m)\le H(n+1-j)$ at
+256 and $h\le H$. The $h=0$ terms are gone, and negative
+frequencies contribute the same sum as positive ones at even orders.
+Thus all remaining even derivatives are positive. The entire series
+converges for every finite $k$. The rational expansions and
+independent integer binomial check, the latter starting its tail
+at 192, are \path{src/check_field.py} and
+\path{src/check_field_independent.py}.
+\end{proof}
+
+\subsection{A quadratic inequality}
+It suffices to take $b>0$, $a>|d|$, $a<1$ and $z\le x$.
+These parameters are dense in the required domain for finite
+fields. One can first slightly increase $b$ to make $z<x$,
+then perturb $a,d$. Write
+\[
+ \ell=|d|,\quad r=\ell/a,\quad A=p(a),\quad L=p(\ell),\quad
+ B=\sqrt{1-X_0^2},\quad Z_0=\frac{1+d/a}2,\quad V_0=1-Z_0 .
+\]
+Thus $z=aZ_0$, $v=(a-d)/2=aV_0$. Put $C=p(z)$ and
+\[
+ U=x/X_0,\quad Y=1-x^2,\quad k=\frac1{10-4(x^2+z^2)},\qquad
+ j=\frac{J}{X_0^2 v^2},\quad
+ g=\frac{u_b(d)-u_b(a)}{12 X_0 va},\quad t_*=\frac{S_*}{18a^2}.
+\]
+In the variables $X_0v,ay$, the difference in \eqref{eq:trscalar}
+is the quadratic form with matrix
+\begin{equation}\label{eq:fieldmat}
+ \begin{pmatrix}
+ j-kU^2 & -(g-kUZ_0 Y)\\
+ -(g-kUZ_0 Y)&t_*-kZ_0^2Y^2
+ \end{pmatrix}.
+\end{equation}
+
+We first show $g\ge kUZ_0 Y$. The function $u_b(t)$ is concave
+as a function of $t^2$. Indeed $F''\le0$ since $TT''\ge2(T')^2$
+by Cauchy--Schwarz in $T=\int_0^1(1-s y^2)^{-1}\,dy$.
+With dots denoting derivatives in $t^2$, the identity $u=bF(s)$
+gives
+\[
+ (1-2bu F')\ddot u=b F''(1+2u\dot u)^2+2bF'\dot u^2\le0.
+\]
+At zero,
+$-\dot u=X_0(1-\delta(X_0^2))/(2F(X_0^2))\ge X_0/3$
+by \eqref{eq:curve} and $T(s)\le1+s/(3(1-s))$ from its series.
+Thus $u_b(d)-u_b(a)\ge4X_0 zv/3$, giving $g\ge Z_0/9$.
+By \eqref{eq:ub}, $C\le U\le F(z^2)\le1-z^2/3$.
+The inequality $9(1-z^2/3)(1-x^2)\le10-4(x^2+z^2)$
+proves the claimed sign.
+
+\subsection{Bounding the matrix entries}
+There are just three independent parameters $A,r,X_0\in[0,1]$
+for either sign of $d$. We give bounds without the implicit
+function $u_b$.
+
+\paragraph{The commutator term.}
+Let $N=\sqrt{(L^2-X_0^2 F(\ell^2)^2)_+}$ and set
+\begin{align*}
+ H&=1/\sqrt{1+AB},\qquad K=r/\sqrt{1+LB},\\
+ m_0&=\begin{cases}
+ H+K & (d\ge0),\\
+ \max\{H-r/\sqrt{1+N},(1-r)/\sqrt{1+LB}\}&(d<0),
+ \end{cases}\\
+ D_1&=\frac{B^4}{1+X_0^2}(\sqrt{1+N}-\sqrt{1+AB})_+^2,\\
+ D_2&=\big(X_0 L/\sqrt{1+LB}-A-\sqrt{1+LB}+1\big)_+^2,\\
+ S_0&=m_0^2+\frac{H^2 K^2}{H^2+K^2}+\frac{\max(D_1,D_2)}{a^2}.
+\end{align*}
+Then $18t_*\ge S_0$. Indeed $A_b(a)\le AB$ and
+$N\le A_b(d)\le LB$ by \eqref{eq:ub}. In the difference case
+use also $A_b(a)\le A_b(d)$ by \eqref{eq:curve}. This bounds
+the first two terms of \eqref{eq:trS}. For the last term,
+minimizing over $U'$ gives $(R')^2(1-x^2)^2/(1+x^2)\ge D_1$
+since $x\le X_0$. Alternatively, each $(R'+\sigma U')^2$ is at
+least $(|U'|-|R'|)_+^2$, and the two weights sum to $1+x^2$.
+Use $u_b(a)\le A$, $u_b(d)\ge X_0 L$, $1\le R_1\le R_2\le
+\sqrt{1+LB}$ to get $D_2$.
+
+\paragraph{Two curvature bounds.}
+Put $h_0=z^2+v^2/6$, $E=1/3+X_0^2/5+h_0/30$, $M=C+(A+L)/2$.
+Then
+\begin{equation}\label{eq:Jn}
+ j\ge j_1=\frac E M\left(1+\frac{4z^2}{(A+L)^2}\right),\qquad
+ j\ge j_2=\frac{1/3+X_0^2/5+X_0^4/7+X_0^6/9}{2(1-h_0)} .
+\end{equation}
+Integrate Lemma~\ref{lem:curve} against
+$(v-|t-z|)_+/2$, the kernel for the midpoint Jensen difference.
+The mean of $t^2$ with this triangular weight is $h_0$.
+Reweighting by $(1-t^2)^{-3/2}$ increases this mean by nonnegative
+covariance. The factor is the second derivative of $-p(t)$.
+Hence $J\ge X_0^2 E(C-(A+L)/2)$. Rationalizing gives $j_1$,
+using $L^2-A^2=4zv$.
+
+For $j_2$, both $s\ge X_0^2$ and $u/p(t)\ge X_0$, so
+\[
+ \frac{(1-t^2)g_b''(t)}{X_0^2}
+ \ge\frac{\delta(X_0^2)}{1-X_0^2\delta(X_0^2)}
+ =\frac{T(X_0^2)-1}{X_0^2}.
+\]
+Use the same triangular weight, convexity of $1/(1-t^2)$
+in $t^2$ and the first four terms of the last series.
+
+\paragraph{An upper bound on the difference.}
+Define for $0<y\le1$
+\[
+ \kappa(y)=\frac{2}{3-\min\{1,X_0^2 F(1-y^2)^2/y^2\}},\quad
+ \bar\kappa=\frac{\kappa(A)+\kappa(\sqrt{AL})}2,\quad
+ P=1-(1-\bar\kappa)A/L .
+\]
+The ratio of the logarithmic derivatives of $u_b(t)$ and $p(t)$
+is $(1-\delta)/(1-\delta u_b(t)^2/p(t)^2)$ by
+\eqref{eq:curve}. For $p(t)\ge y$ this is at most $\kappa(y)$,
+since $\delta\ge1/3$ and $u_b/p$ is increasing on $[0,1)$,
+with the upper bound \eqref{eq:ub} at $p(t)=y$.
+Split the integral in $\log p$ from $\log A$ to $\log L$ at
+the midpoint. Thus $u_b(a)/u_b(d)\ge(A/L)^{\bar\kappa}$.
+By convexity $q^{\bar\kappa-1}\ge1+(1-\bar\kappa)(1-q)$
+for $0<q\le1$. This gives
+\[
+ u_b(d)-u_b(a)\le X_0 F(\ell^2)(1-A/L)P,\qquad
+ g\le g_1=\frac{F(\ell^2)P}3
+     \min\left\{\frac{Z_0}{L(A+L)},\frac1{4a^2 V_0}\right\}.
+\]
+The two alternatives use $1-A/L=4zv/[L(A+L)]$ and
+$1-A/L\le1$, respectively.
+
+\subsection{Finite cover}
+For each box it suffices to prove
+\[
+ p_*=\max(j_1,j_2)-kU^2>0,\qquad
+ q_*=S_0/18-k Z_0^2 Y^2>0,\qquad
+ (g_1-kUZ_0Y)_+^2<p_*q_* .
+\]
+This implies positivity in \eqref{eq:fieldmat} by the sign
+already proved. In all formulas we use $C\le U\le F(z^2)$,
+$x=X_0U$, $x^2\le 1-z^2$ and $x^2+z^2\le1$.
+Discard boxes with $z^2>1/2$ or $z^2>X_0^2 F(z^2)^2$,
+since $z\le x$. At vanishing lower bounds of denominators
+we may discard positive contributions, use the other alternative
+of a minimum or subdivide. In $\kappa$ the value $1$ always
+gives a valid upper bound.
+
+The program \path{src/check_tracial.py} starts with the closed
+unit cube in $A,r,X_0$ for each sign. On failure it bisects,
+cycling coordinates in this order. It uses integers in units of
+$2^{-64}$, floor and ceiling on products and quotients, and
+integer square roots. To upper bound $F(s)$, evaluate
+$1/\sum_{i=0}^{12}s^i/(2i+1)$ at the lower endpoint.
+For the second term in $S_0$ use $r^2/(1+LB+r^2(1+AB))$
+with the same lower value of $r^2$ in numerator and denominator
+by monotonicity. For $kY^2$ take the upper value of $z^2$ and
+the lower value of $x^2$, since it is decreasing in $x^2$.
+All tests compare outward bounds, with no point sampling.
+
+The nonnegative sign requires 6,797 terminal boxes, including
+660 discarded by orientation. The negative sign requires 159,320,
+including 1,838 discarded. The depths are 19 and 23.
+An independent check in \path{src/check_tracial_arb.py}
+uses Arb at 128 bits, cycling $r,X_0^2,A$. It uses
+$\operatorname{arctanh}$ at positive lower endpoints,
+the full series for $j_2$ there, ordinary interval arithmetic
+for $kY^2$ and, when available,
+$(1-q^{\bar\kappa})/(1-q)$ as an alternative to $P$ at $q=A/L$.
+The two counts are 12,186 and 160,528 at depths 19 and 23.
+Both programs regenerate the partitions and stop with an error
+on any uncovered box.

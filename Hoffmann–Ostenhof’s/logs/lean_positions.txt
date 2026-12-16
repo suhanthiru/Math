@@ -1,0 +1,6 @@
+ℹ [17/24] Replayed ShortCycles
+info: .\.\.\.\ShortCycles.lean:64:0: 'Removable.Cubic.short_cycle' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+ℹ [23/24] Built Positions
+info: .\.\.\.\Positions.lean:71:0: 'Removable.Cubic.beyond_pair' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+info: .\.\.\.\Positions.lean:72:0: 'Removable.Cubic.beyond_three' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Build completed successfully.

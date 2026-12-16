@@ -1,0 +1,47 @@
+[
+  {
+    "check": "W[i,j] > 0",
+    "control": "negative edge",
+    "where": "matrices"
+  },
+  {
+    "check": "value terms",
+    "control": "positive but unbalanced flow",
+    "where": "matrices"
+  },
+  {
+    "check": "d*opt",
+    "control": "false reciprocal by 2^-160",
+    "where": "rowcheck"
+  },
+  {
+    "check": "negative characteristic",
+    "control": "balanced rescaling by 1+2^-160",
+    "where": "psd"
+  },
+  {
+    "check": "negative characteristic",
+    "control": "positive diagonal with determinant -2^-240",
+    "where": "psd"
+  },
+  {
+    "check": "poly(cls.left)",
+    "control": "wrong real-root interval",
+    "where": "reset"
+  },
+  {
+    "check": "a>=0",
+    "control": "negative square weight",
+    "where": "verify"
+  },
+  {
+    "check": "points ==",
+    "control": "false terminal derivative",
+    "where": "verify"
+  },
+  {
+    "check": "assert rhs ==",
+    "control": "spurious square vanishing on the extremizer",
+    "where": "verify"
+  }
+]

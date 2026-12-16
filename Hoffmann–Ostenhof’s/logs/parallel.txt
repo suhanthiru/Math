@@ -1,0 +1,4 @@
+All six basis vectors annihilated. Pair coordinates and class size verified.
+All 41 mask bounds verified. Denominators {3: 15360, 4: 2048, 5: 512, 6: 256, 7: 128}
+Distinct rank-five spans 4343 minima [44, 13, 8, 9, 8, 7, 6] global 154
+Forced parallel triples for gap patterns ['2,2,10', '2,3,9', '2,4,8', '2,5,7', '2,6,6', '3,3,8', '3,4,7', '3,5,6']

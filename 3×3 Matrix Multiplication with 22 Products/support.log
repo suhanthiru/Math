@@ -1,0 +1,24 @@
+drop 1 nodes 2033 root [118] unresolved 0
+drop 2 nodes 4886 root [10, 12, 246] unresolved 0
+drop 3 nodes 2766 root [354] unresolved 0
+drop 4 nodes 1816 root [10] unresolved 0
+drop 5 nodes 4092 root [10, 246, 253] unresolved 0
+drop 6 nodes 1813 root [0] unresolved 0
+drop 7 nodes 2207 root [20] unresolved 0
+drop 8 nodes 5186 root [20, 24, 492] unresolved 0
+drop 9 nodes 4237 root [20, 492, 506] unresolved 0
+drop 10 nodes 2246 root [128] unresolved 0
+drop 11 nodes 2199 root [600] unresolved 0
+drop 12 nodes 2033 root [226] unresolved 0
+drop 13 nodes 4773 root [226, 232, 610] unresolved 0
+drop 14 nodes 2212 root [216] unresolved 0
+drop 15 nodes 5308 root [226, 610, 631] unresolved 0
+drop 16 nodes 1739 root [236] unresolved 0
+drop 17 nodes 4924 root [236, 239, 374] unresolved 0
+drop 18 nodes 5385 root [236, 374, 398] unresolved 0
+drop 19 nodes 314 root [108] unresolved 0
+drop 20 nodes 1212 root [472] unresolved 0
+drop 21 nodes 1277 root [266] unresolved 0
+drop 22 nodes 1235 root [502] unresolved 0
+drop 23 nodes 1624 root [728] unresolved 0
+total nodes 65517 unresolved 0

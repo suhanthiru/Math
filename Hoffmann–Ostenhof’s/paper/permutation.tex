@@ -1,0 +1,145 @@
+\subsection{Two-circuit factors and parity}\label{sec:perm}
+
+Here is another use of Smith's theorem. A \emph{permutation
+$2$-factor} consists of two chordless circuits. The complementary
+matching joins the circuits, so they have equal length. These are
+the factors defining cycle permutation graphs. See Goedgebeur,
+Renders and Van Overberghe \cite{GRV}, including their treatment of
+graphs with more than one permutation factor. For a simple cubic
+graph write $\mathcal M$ for the set of complementary matchings
+of its permutation factors. We count edge sets, without dividing by
+automorphisms.
+
+\begin{theorem}\label{thm:perm}
+Suppose a connected counterexample has a $2$-factor with exactly two
+circuits. Every such factor is a permutation factor with even
+circuits, and
+\[
+ \#\{M\in\mathcal M:e,f\in M\}\equiv0\pmod 2
+ \quad\text{for all edges }e,f,\text{ allowing }e=f .
+\]
+In particular $|\mathcal M|\ge32$, with equality requiring the
+structure of Proposition~\ref{prop:labels}. The adjacency eigenvalue $1$
+has multiplicity at least six. If its multiplicity is exactly six,
+there are exactly $32$ such factors and the $1$-eigenspace has a
+basis of sign vectors on disjoint supports, zero off their supports.
+On identifying each support to a single vertex and ignoring loops
+and multiplicities, one gets a star or a tree with two adjacent
+degree-three vertices and four leaves.
+\end{theorem}
+
+Thus a connected Tait-colorable cubic graph with a two-circuit factor
+has a white edge if even one of these requirements fails. No
+restriction on the girth is needed.
+
+\begin{lemma}\label{lem:near}
+Let $G$ be a simple non-Hamiltonian cubic graph. Fix $e=uv$.
+Consider all $2$-factors with exactly two circuits joined by $e$.
+Their number is even. For an edge $f$ disjoint from $e$, the number
+of these factors omitting $f$ has the same parity as the number of
+Hamiltonian circuits in $G-\{u,v\}$ containing $f$.
+\end{lemma}
+\begin{proof}
+Use one crosswise reconnection at $e$ as in
+Proposition~\ref{prop:reconnect}, retaining the names $p,q$ of
+the two new edges. For this argument $e$ need not be black or $G$
+colorable. If $u,v$ have a common neighbor, that neighbor would
+have to be on both circuits and has degree one after removing $u,v$.
+Both counts are zero. Otherwise the reconnection is loopless, and
+we keep any parallel edges.
+
+A Hamiltonian circuit of the reconnection cannot use exactly one of
+$p,q$, since expanding that edge through $u,e,v$ would give a
+Hamiltonian circuit in $G$. Those using neither are precisely the
+Hamiltonian circuits of $G-\{u,v\}$. Those using both correspond
+bijectively to the factors in the lemma. Indeed, undo the two
+connections and insert the two paths through $u$ and $v$ separately.
+The result consists of one or two circuits. The first possibility
+is excluded and in the second the paths are in different circuits.
+Conversely each such factor becomes a Hamiltonian circuit by joining
+the two circuits crosswise. Smith's theorem applied to $p$ gives
+the even total. Applied to $f$ it gives the parity assertion for
+factors containing $f$, hence also for those omitting it.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:perm}]
+The graph is simple and non-Hamiltonian. A factor with two odd
+circuits has a joining edge by connectedness and makes it white
+by Lemma~\ref{lem:factor}. With both circuits even, any chord is
+white. This gives the first assertion. Also $G-\{u,v\}$ has no
+Hamiltonian circuit for any $uv\in E(G)$. Such a circuit could be
+colored alternately with two colors, assigning the third to every
+remaining edge of $G-uv$. This gives a Klein flow, since each of
+$u,v$ now has two equal incident values. Applying
+Lemma~\ref{lem:near} proves the desired parity. The case of distinct
+adjacent $e,f$ is immediate.
+
+There is also a proof of the parity using Lemma~\ref{lem:flanks}.
+Take all Tait colorings as $\mathcal P$. We have $c=2$, and the
+two definitions of $\mathcal M$ agree. Theorem~\ref{thm:32}
+gives the bound of $32$. In fact it applies within each Kempe
+class realizing such a factor.
+
+Each matching gives a sign vector constant on each circuit with
+opposite signs on the two. Both choices are eigenvectors of the
+adjacency matrix for eigenvalue $1$, since every vertex has exactly
+two neighbors of its own sign. The sign vector determines the
+matching as the edges of opposite signs. In a real space of dimension
+$d$ one can choose $d$ coordinates which determine every vector,
+by taking independent rows of a basis matrix. Thus
+$64\le2|\mathcal M|\le2^d$.
+
+Suppose $d=6$. There are exactly $32$ matchings. By
+Proposition~\ref{prop:labels} there are at most six slopes. There
+must be at least six since the directions span a five-space.
+The six disjointly supported vectors in its proof give the claimed
+basis. Only the first two shapes can have just six vertices, and
+in the second case the dimension condition requires two leaves on
+each side.
+\end{proof}
+
+\begin{proposition}\label{prop:permlift}
+There are connected simple nonbipartite cubic graphs of arbitrarily
+large girth with an even permutation $2$-factor and simple adjacency
+eigenvalue $1$.
+\end{proposition}
+\begin{proof}
+Start with two six-circuits indexed by $0,\ldots,5$ in order.
+Join the first to the second by the permutation interchanging
+$4,5$ and fixing the other indices. There is a five-circuit through
+the joining edges at $3,4$. For a check on the eigenvalue, put
+$B=I-A(C_6)$ and let $P$ be the corresponding permutation matrix.
+Deleting the last row and column of
+$\left(\begin{smallmatrix}B&-P\\-P^{\mathsf T}&B\end{smallmatrix}\right)$
+gives determinant $-4$. The sign vector already gives one eigenvector.
+
+We describe one step increasing the girth. Orient and number the
+edges from zero. Give edge $j$ weight $w_j=3^j$. Introduce a
+variable $z$ in $I-A(G)$, replacing the two entries $-1$ at that
+edge by $-z^{w_j}$ and $-z^{-w_j}$ in forward and reverse order.
+The determinant is a nonzero Laurent polynomial. Indeed, choose a
+direction on each of the two factor circuits. Their successor
+permutation contributes a monomial unique in the expansion. The
+signed weights with coefficients $0,\pm1$ have unique sums by
+considering the largest differing digit. The nonzero digits of our
+term already prescribe a successor for every vertex.
+
+Choose an odd prime $p$ larger than the sum of the weights and
+such that no nonidentity $p$th root of unity is a zero of the
+determinant. This excludes only finitely many primes. Replace each
+vertex $u$ by $(u,i)$, $i\in\mathbb Z/p\mathbb Z$, and each oriented
+edge $u\to v$ by the edges from $(u,i)$ to $(v,i+w_j)$.
+On vectors of the form $f(u,i)=z^i h(u)$ for $z^p=1$, the lifted
+$I-A$ acts by the matrix just described. These spaces sum directly
+to the entire complex vector space by the geometric sum formula
+for roots of unity. Only $z=1$ supplies a kernel, of dimension one.
+
+Every old circuit has nonzero signed sum modulo $p$, so its lift
+is a single circuit of $p$ times its original length. In particular
+the two even circuits lift to a permutation factor, the graph stays
+connected, and an odd circuit stays odd. The lift is simple and
+cubic. A circuit no longer than the old girth would project to
+a closed walk without immediate reversals, necessarily a circuit
+of the old girth. Its nonzero signed sum precludes closure upstairs.
+Iteration proves the proposition.
+\end{proof}

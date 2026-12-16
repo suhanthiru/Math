@@ -1,0 +1,153 @@
+\subsection{A test using four probability tables}\label{sec:collinear}
+
+In addition to the two tables in the question, consider the crossed
+settings $X,Q$ and $Z,R$. For each outcome $j$ of $M=Q,R$ with
+probability $b_{Mj}>0$, form the pair of conditional biases
+\[
+ u_{Mj}=(z_{Mj},x_{Mj})
+     =\big(\mathbb E[Z\mid M=j],\mathbb E[X\mid M=j]\big).
+\]
+These are points of the closed unit disk. Each list has mean
+$(z,x)$, with the weights $b_{Mj}$. All the data here are ordinary
+probabilities. In particular the test requires no estimate of
+Alice's $Y$ component or of unmeasured entries of Bob's matrices.
+
+\begin{theorem}[Collinear conditional biases]\label{thm:collinear}
+If the points in the two lists together lie on an affine line, CQC
+holds. It is strict for every nonproduct with both Alice readouts
+biased. In particular every two-term product mixture satisfies
+the hypothesis, but entangled states can satisfy it as well.
+\end{theorem}
+
+We first give a quantitative test without the line assumption.
+For $N=Z,X$ write $n_{Mj}$ for the corresponding coordinate,
+$n$ for its mean, and $J_{NM}=I(N:M)$. Let
+\begin{align*}
+ k_{NM}(t)&=\sum_j b_{Mj}(n_{Mj}-t)_+-(n-t)_+,\\
+ B_N&=\int_{-1}^1
+ \max\left\{k_{NQ}, k_{NR},
+ \frac{k_{NQ}+k_{NR}}{c}\right\}(t)\,\frac{dt}{1-t^2},
+ \qquad c=\sqrt{8/3},\\
+ E_M&= h(\sqrt{z^2+x^2})-\sum_j b_{Mj} h(\|u_{Mj}\|)
+                                      -J_{ZM}-J_{XM}.
+\end{align*}
+The integral of a maximum here is elementary. The numerator is
+piecewise affine with finitely many pieces and vanishes at both
+endpoints.
+
+\begin{proposition}\label{prop:four}
+For every qubit--qutrit state,
+\begin{equation}\label{eq:four}
+ G\ \ge\ \max\{E_Q+B_X-I_R,\ E_R+B_Z-I_Q\}.
+\end{equation}
+In particular a violation requires both
+\begin{equation}\label{eq:imbalance}
+ I(X:Q)<\frac{c-1}{1-5c/23}\, I(X:R),\qquad
+ I(Z:R)<\frac{c-1}{1-5c/23}\, I(Z:Q).
+\end{equation}
+The common factor is strictly less than one.
+\end{proposition}
+\begin{proof}
+Write $H_N=\Tr_A[(N\otimes I)\rho]$, so that
+$-\beta\preceq H_N\preceq\beta$ and $\Tr H_N=n$.
+Put $k_N(t)=\Tr(H_N-t\beta)_+-(n-t)_+$. One has
+\begin{equation}\label{eq:scalarI}
+ I(N:B)=\int_{-1}^1 k_N(t)\frac{dt}{1-t^2},\qquad
+ J_{NM}=\int_{-1}^1 k_{NM}(t)\frac{dt}{1-t^2}.
+\end{equation}
+Indeed \eqref{eq:hingeD} equals
+$\int_0^\infty[\Tr(\tau-v\beta)_+-(1-v)_+]\,dv/v$
+by separating at one and using the trace for $v<1$.
+Apply this to $\tau=(\beta\pm H_N)/(1\pm n)$ with weights
+$(1\pm n)/2$. For the plus sign set $t=(1+n)v-1$ and for the
+minus sign $t=1-(1-n)v$. The two integrands have factors
+$1/[2(1+t)]$ and $1/[2(1-t)]$, with the common numerator $k_N$,
+which is zero outside $[-1,1]$. Constant readouts give zero
+directly. Passing to the diagonals proves the classical formula.
+By \eqref{eq:Ksum} applied to $W=H_N$ with bound one,
+\[
+ k_{NM}\le k_N,\qquad k_{NQ}+k_{NR}\le c k_N.
+\]
+Thus $I(N:B)\ge B_N$.
+
+In the ensemble on Alice given $M$ we may average each state
+with its complex conjugate to lower bound $I(A:M)$, by joint
+convexity of relative entropy. This drops just the $Y$ component,
+so $I(A:M)\ge E_M+J_{ZM}+J_{XM}$. Crossed pinching gives
+$I(A:B)\ge I(A:Q)+I(X:B)-J_{XQ}$ and its transpose. This proves
+\eqref{eq:four}. By Lemma~\ref{lem:weighted},
+$E_Q\ge-(5/23)J_{XQ}$, while $B_X\ge(J_{XQ}+J_{XR})/c$.
+The resulting necessary condition and its transpose are
+\eqref{eq:imbalance}. The strict numerical comparison is just
+$28c<46$, by squaring.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:collinear}]
+If one measured information vanishes, data processing suffices.
+For a nonproduct with both biases nonzero, strictness in that case
+follows from the saturation argument of Theorem~\ref{thm:equality}.
+Otherwise write the common line as
+\[
+ u(t)=(z,x)+t(d_Z,d_X),\qquad u_{Mj}=u(t_{Mj}).
+\]
+Both $d_N$ are nonzero. Work on the smallest closed interval
+containing the $t_{Mj}$. It contains zero in its interior and the
+whole segment lies in the disk. Put
+\begin{align*}
+ K_M(t)&=\sum_j b_{Mj}(t_{Mj}-t)_+-(-t)_+,\\
+ K(t)&=\max\{K_Q(t),K_R(t),(K_Q(t)+K_R(t))/c\},\\
+ g_N(t)&=-h(n+t d_N),\qquad f(t)=-h(\|u(t)\|),\qquad
+ m(t)=\min\{g_Z''(t),g_X''(t)\}.
+\end{align*}
+Changing variables gives $B_N=\int K g_N''$ and
+$J_{NM}=\int K_M g_N''$. Indeed
+$k_{NM}(n+t d_N)=|d_N|K_M(t)$, also for negative slopes by
+the common mean. The change of variables uses
+$g_N''=d_N^2/[1-(n+t d_N)^2]$.
+The integral form of Taylor's formula and the two choices of
+weights $(1,18/23)$ and $(18/23,1)$ in Lemma~\ref{lem:weighted}
+give
+\[
+ E_M=\int K_M(f''-g_Z''-g_X'')\ge-\tfrac5{23}\int K_M m.
+\]
+These integrals are valid up to pure endpoints. For each convex
+function the Taylor remainder from zero is the integral of its
+nonnegative curvature times the distance to the endpoint, by
+continuity and monotone convergence as the endpoint is approached.
+
+Add the two lower bounds in \eqref{eq:four}. The coefficients of
+$g_Z''$ and $g_X''$ from $B_Z-I_Q$ and $B_X-I_R$ are nonnegative,
+so that
+\begin{align*}
+ 2G&\ge\int\left(2K-\tfrac{28}{23}(K_Q+K_R)\right)m\\
+   &\ge \left(\tfrac2c-\tfrac{28}{23}\right)
+                        \int(K_Q+K_R)m>0.
+\end{align*}
+The integral is positive because the lists are nonconstant
+and both coordinate curvatures are positive.
+For two product terms all conditional qubit states are mixtures
+of the same two states, which proves the inclusion.
+\end{proof}
+
+\begin{example}[Entanglement invisible in the line condition]
+Let $q_0,q_1,q_2$ be standard, $u=(q_1+q_2)/\sqrt2$, and
+$e_+,e_-$ real orthonormal eigenvectors of $(Z+X)/\sqrt2$ in
+eigenvalue order $+1,-1$. Put
+\[
+ \psi=\tfrac{\sqrt3}2 e_+\otimes q_0+\tfrac i2 e_-\otimes u,
+ \qquad \rho=\tfrac9{10}P_\psi+\tfrac1{10}\tfrac{I_6}{6}.
+\]
+Every effect of $Q$ and $R$ compressed to $(q_0,u)$ is real.
+The relative factor $i$ therefore makes the interference term
+invisible to both real Alice readouts. Every conditional point has
+$z_{Mj}=x_{Mj}$, and $x=z=9/(20\sqrt2)$. The two informations
+are positive since the two Schmidt rays on Bob have distinct laws
+in each setting and the conditional biases vary. For instance the
+$Q$ columns have both signs of bias, while the two kinds of $R$
+columns have different ratios of the two Schmidt probabilities.
+The state is faithful and entangled. Its partial transpose has
+eigenvalue $1/60-9\sqrt3/40<0$ by the two Schmidt coefficients,
+whereas every product and thus every separable state has positive
+semidefinite partial transpose. This example lies outside both the
+two-term and classical-qutrit theorems.
+\end{example}

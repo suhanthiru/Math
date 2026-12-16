@@ -1,0 +1,106 @@
+\subsection{Nineteen realizable words}\label{sec:forced}
+Activate only the input terms
+\[
+ 2ABDFH,\qquad ABEG+ABEGH,\qquad
+ ACDG+ACDGH,\qquad ACEF+ACEFH.
+\]
+These are the four stars in order. Star \(0\) has levels \(0,2\).
+Each other star has levels \(0,1,2\), taking the region containing
+\(H\) first. All active regions meet at \(A\). The list of positive
+terms on the first page shows that the only possible proper positive
+superset of a star region is its own enlargement by \(H\). This gives
+\(2\cdot 3^3=54\) realizable words below \(p_A\). Their distances are
+the sums of the absolute level differences.
+
+Write \(e_i\) for unit mass on star \(i\), so \(2e_0\) uses the whole
+first input. Let \(i,j,k\) run through the permutations of \(1,2,3\).
+The following words suffice.
+\begin{center}
+\small
+\begin{tabular}{@{}clcr@{}}
+\toprule
+Word & Levels as a vector & Useful demand & Number\\
+\midrule
+\(V\)&\(e_1+e_2+e_3\)&\(H\) three times&1\\
+\(P_{ij}\)&\(2e_i+e_j\)&edge \(ij\) three times&6\\
+\(S_{ij}=S_{ji}\)&\(2e_0+e_i+e_j\)&\(H\) four times&3\\
+\(Q_{ij}\)&\(2e_0+2e_i+e_j\)&edge \(0i\) four times&6\\
+\(R_j\)&\(2e_i+e_j+2e_k\)&edge \(ik\) four times&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here a demand is the input overlap in \eqref{eq:cover}. An edge of the
+tetrahedron stands for its party label in Figure~\ref{fig:tetra}.
+
+\begin{prop}\label{prop:forced}
+Allow real counts of right terms in \([0,\beta_j]\). For any contraction
+on these 19 words and the pins,
+\[
+ \frac13\ \le\ f_{ABDGH}(P_{12})\ \le\ \frac23 .
+\]
+Consequently no integral choice of the output at every word is possible.
+\end{prop}
+\begin{proof}
+The interval rule restricts the output to the \(A\)-slots. Write
+\(t_0,t_1,t_2,t_3\) for the triangle counts, in order
+\(ACEG,ACDFH,ABEFH,ABDGH\).
+The universal count from \(ABCDEFGH\) is at most two.
+Put \(h=f_{ABH}\), and define
+\[
+ a_1=t_1,\qquad a_2=t_2+h,\qquad a_3=t_3+h,
+ \qquad b_{ij}=t_k(P_{ij}) .
+\]
+Only the universal slots, the three split colors \(t_1,t_2,t_3\)
+and \(h\) contain \(H\). Since each split color is at most one,
+the \(H\) demands give
+\begin{equation}
+ \sum_{i=1}^3 a_i(V)\ge1,\qquad a_i(S_{ij})+a_j(S_{ij})\ge1 .
+ \label{eq:h19}
+\end{equation}
+Indeed at \(S_{ij}\) discard up to two universal units and up to one
+of \(t_k\). Each pair of \(a\)'s counts \(h\) at least once.
+
+At \(P_{ij}\) only the universal slots and triangles \(0,k\) can cover
+edge \(ij\). Hence \(t_0(P_{ij})+b_{ij}\ge1\). At \(Q_{ij}\) at most
+one of the five output units can miss edge \(0i\). The masses \(t_0\)
+and \(a_i\) all miss it. This is why \(h\), which covers \(01\), is
+included only in \(a_2,a_3\). Since
+\(P_{ij},S_{ij}\le Q_{ij}\), order gives
+\[
+ t_0(P_{ij})+a_i(S_{ij})\le1,
+ \qquad b_{ij}\ge a_i(S_{ij}).
+\]
+Thus \(b_{ij}+b_{ji}\ge1\).
+
+At \(R_j\) at most one output unit can miss \(ik\). Triangles \(i,k\)
+and \(h\) miss that edge. Comparing \(R_j\) with \(P_{ij},P_{kj},V\)
+gives the two bounds
+\begin{equation}
+ b_{ij}+b_{kj}\le1,\qquad b_{ij}+a_i(V)\le1.
+ \label{eq:r19}
+\end{equation}
+The three lower bounds on unordered pairs of \(b\)'s and the three
+upper bounds on column sums both count all six entries once. All six
+bounds are equalities. Thus for \(u=b_{12}\),
+\[
+ (b_{ij})_{1\le i,j\le3}=
+ \begin{pmatrix}
+ - & u & 1-u\\
+ 1-u & - & u\\
+ u & 1-u & -
+ \end{pmatrix}.
+\]
+The second inequality in \eqref{eq:r19} now bounds every \(a_i(V)\)
+by \(\min(u,1-u)\). Equation~\eqref{eq:h19} implies
+\(1\le3\min(u,1-u)\). Finally \(b_{12}=t_3(P_{12})\) is the specified
+output at the input with exactly \(ABEG,ABEGH,ACDGH\) active.
+\end{proof}
+
+For integral values, the ones in the matrix would form a directed
+three-cycle. Each vertex would then have an outgoing one, forcing every
+\(a_i(V)\) to vanish. For multiplier \(m\), writing \(z\) for the
+integer count at \(P_{12}\) gives \(m\le3z\le2m\). The two exact sums
+in \file{T8_interval.json} use 92 and 72 distinct inequalities,
+respectively. The program \file{star_sums.py} constructs these sums
+from the proof. At \(m=2\) they force \(z=1\). These bounds alone do
+not rule out every odd multiplier.

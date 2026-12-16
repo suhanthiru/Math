@@ -1,0 +1,7 @@
+AUDIT 6 2 half 2 best 10/9 indices [1] LP optimal 2 seconds 0.0
+AUDIT 7 3 half 3 best 9/8 indices [2] LP optimal 3 seconds 0.01
+AUDIT 8 13 half 12 best 8/7 indices [2] LP optimal 13 seconds 0.12
+AUDIT 9 56 half 42 best 7/6 indices [3] LP optimal 56 seconds 0.36
+AUDIT 10 462 half 208 best 20/17 indices [293] LP optimal 455 seconds 2.82
+AUDIT 11 4973 half 1023 best 19/16 indices [488] LP optimal 4604 seconds 49.71
+FILE cert/envelopes.jsonl 16 maximum order 21 best fixed-point ratio 5/4

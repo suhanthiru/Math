@@ -1,0 +1,258 @@
+\section{An annulus calculation at short returns}\label{sec:returns}
+
+We next locate positive curvature in the interior of a smallest
+square patch. This section treats short paths to the rim. Its
+calculation uses neither the minimality of the patch nor any
+parity assumption. We count the boundary angle at a vertex by
+the number $s$ of incident triangles, so $s=d-1$ on a boundary.
+
+A \emph{return} in a patch is a path off the rim between two rim
+vertices, having no other contact with the rim. We allow coincident
+ends, requiring a simple closed path in that case. Close the path
+through the capping disk. Call the return essential if the closed
+curve is noncontractible in the torus. The choice of closing arc
+does not affect this condition.
+
+\begin{theorem}\label{thm:returns}
+Suppose a square patch has at least $34$ triangles. All interior
+degrees are at least six. Either one or two rim vertices have
+degree four, and the others have degree at least five. If there
+is an essential return of length at most four, the patch admits
+a word of type $\B$ or $\C$.
+\end{theorem}
+
+\subsection{Two boundary circles}
+
+Cut along the return, of length $r$. The result is an annulus.
+Indeed the closed curve in the torus is nonseparating, so the cut
+in the punctured torus leaves a connected surface of Euler
+characteristic zero. If the ends coincide, first separate them very
+slightly in the boundary order, splitting the sectors at that vertex
+into three intervals. Equivalently cut the capped torus along the
+simple closed path, then remove the cap touching one boundary in
+a point, splitting that occurrence of the point in two. The other
+copy remains a single vertex. There is at least one triangle in
+each sector. The cut annulus is simplicial, since only vertex and
+edge copies were made and its two copies of each cut edge are on
+different circles. Its perimeters are
+\[
+                   p=r+j,\qquad q=r+4-j,\qquad 0\le j\le2,\quad p\ge3.
+\]
+In particular $p+q\le12$ and $q\le8$. The case $j=0$ is just the
+coincident-end case.
+
+There is no edge joining the boundary circles. Otherwise cut once
+more along this edge, obtaining a disk of perimeter at most fourteen.
+As before the disk is simplicial. All interior degrees are at least
+six, so Lemma~\ref{lem:area} gives at most $14^2/6<33$ triangles.
+The sum of $d-6$ over interior vertices of the annulus is at most
+four. Indeed on the patch it is $18-\sum_Q s$, which is at most four
+by the rim hypotheses, and cutting can only lower this sum.
+
+\subsection{Reducing the annulus}
+
+On either circle remove a boundary vertex of angle one, erasing one
+triangle. We call this an ear removal. If no such vertex is present on
+that circle, one can also remove an angle-two vertex whose third
+neighbor lies in the interior. The two triangles form a rhombus
+and the third neighbor takes the old vertex's place on the circle.
+These operations preserve simpliciality and never increase a perimeter.
+An ear on a triangular boundary would fill the boundary triangle and is
+impossible. For the rhombus the two new boundary edges already exist
+and go to an interior vertex. Interior degrees at remaining interior
+vertices are unchanged. Continue until neither operation is available.
+
+For the enumeration we fix a priority on each circle, breaking
+remaining ties arbitrarily. Among the available ears choose the least
+rooted angle list in lexicographic order, reading from the chosen
+vertex in the lesser of the two directions. Use the same priority
+among available rhombi in the absence of ears. This convention
+commutes with reflection. Choices between circles can be arbitrary.
+
+\begin{lemma}\label{lem:core}
+The remaining annulus is one of the following.
+\begin{enumerate}
+\item A cyclic strip of triangles, each with one edge on a boundary
+circle and the other two edges joining the two circles.
+\item A cylinder of unit equilateral triangles in straight rows, with
+the same number of edges on every row.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+There is no chord between nonconsecutive vertices on one circle.
+Such a chord cuts off a disk. Take an innermost such disk, so that
+there is no further chord within it. The disk curvature formula
+\[
+               \sum_{\partial}(3-s)+\sum_{\rm int}(6-d)=6
+\]
+requires at least one vertex strictly along its boundary arc with
+angle at most two, since the endpoints contribute at most four.
+Its angle is the same in the annulus. If two, its third neighbor
+must be interior by the choice of disk. Either way there is a move.
+
+If edges join the circles, cut along all of them. The disks between
+successive such edges have two intervening paths on the circles,
+possibly of length zero on one side. A vertex strictly within either
+path has angle at least three in the disk. Otherwise it admits a
+move or has a joining edge. If both paths have positive length, none
+of the four endpoints can have angle one, since its ear would give
+another joining edge. The total possible boundary curvature is at
+most four. If one path has length zero and the other has length
+greater than one, the two endpoints of the latter still have angle
+at least two, and the single remaining corner contributes at most
+two. This is again impossible. Thus one path is a single edge and
+the other is a point. Its triangle disk is a single triangle by
+the curvature formula. This proves the strip description.
+
+If no edge joins the two circles, every angle is at least three.
+The annular curvature sum is zero, so all boundary angles are
+three and all interior degrees six. Double the annulus along its
+geodesic boundaries. The resulting flat torus is tiled by unit
+equilateral triangles. Its universal cover is the Euclidean plane
+with the triangular lattice, and the lifted boundaries are parallel
+straight lattice lines. The strips between consecutive lines,
+modulo translation along the lines, give precisely the cylinders in
+the second statement.
+\end{proof}
+
+\subsection{A finite list of boundary data}
+
+The following procedure takes account of unboundedly many possible
+operations. All terms of the finite calculation are specified here.
+Orient both circles in the same direction around the annulus. A
+cyclic strip with perimeters $n,m$ has a word of $n$ ones and $m$
+zeros. At a one advance the first circle one step, at a zero the
+second. The vertices before each step are joined by an edge. These
+ordered pairs cannot repeat, by simplicity. Thus a strip is generated
+by any such binary cycle, rejecting a run of all $n$ ones or all $m$
+zeros. Use one representative per rotation and reflection. Count
+the angle of a vertex as two plus the number of steps on the other
+circle while paused there. In a straight cylinder the initial angles
+are all three. Below we use two data sets for the cylinder, according
+to parity of its height in rows.
+
+Independently on each side start from this initial circle. Record
+its cyclic list of angles, the surviving original positions, all
+chords on the circle, and the accumulated excess of the interiors
+created on that side. Initially there are no chords and this excess
+is zero. Invert the two moves as follows.
+\begin{enumerate}
+\item Insert an angle one in an edge. The edge becomes a chord.
+\item Replace an angle $s\ge4$ by a new angle two, deleting all
+chords incident with the replaced vertex. Add $s-4$ to the excess,
+since the old vertex now has degree $s+2$.
+\end{enumerate}
+In both moves increase the two adjacent angles by one. The new
+vertex is a fresh position. Never exceed the target perimeter or
+excess four. Require that the move could have been chosen in the
+priority convention, with the following relaxation. When checking
+a rhombus move, exclude all ears and compare priority only with
+angle-two positions which are fresh and incident with no chord.
+These are certainly removable, since a fresh vertex has no edge to
+the other circle. The relaxation allows other moves as well and so
+cannot lose an annulus. Chords arise only from inserted ears.
+All these tests are on the circle \emph{after} the inverse move.
+
+Take the closure of this directed graph of states, identifying
+identical lists with identical auxiliary data. The lists are bounded,
+since an insertion increases the sum by three, while a replacement
+cannot increase it. One may use indices and keep all rotations.
+The code inserts a new position just before index $i$, putting the
+new position at $i$, or replaces the position at $i$.
+At the two target perimeters try every offset independently, reading
+the cut path on edges $0,\ldots,r-1$ of both lists in this common
+direction. Drop a pair if any original joining edge survives. For the
+straight cylinders we omit this rejection. Write $f,g$ for the two
+angle lists after shifting. Require
+\[
+              f(i)+g(i)\ge6\qquad(0<i<r).
+\]
+The four angles of the rim consist of $f(i)$ for $r<i<p$ and $g(i)$
+for $r<i<q$, together with
+\[
+  \begin{cases}
+     f(0)+g(0),\quad f(r)+g(r),&j>0,\\
+     f(0)+g(0)+g(r),&j=0 .
+  \end{cases}
+\]
+Require their stated lower bounds, exactly one or two threes, and
+the total excess bound. One can discard side states having no
+directed path to any of the surviving pairs.
+
+\subsection{Propagating color relations}
+
+A strip supplies a binary relation between its two boundary words.
+Interleave the words according to the steps of the strip.
+The sum must vanish and the partial sums, including zero, must
+miss some Klein label. This is exactly the condition to color the
+joining edges, since each new color is obtained by adding the next
+letter to the old color.
+
+For a straight cylinder of circumference $n$, let $C$ be this
+relation for a single alternating row. We can use $C$ for an odd
+number of rows and $CC^{\mathsf T}$ for an even positive number,
+as \emph{subsets} of the available words. Indeed all rows advance
+alternately, and the initial index in each next circle can be shifted
+to use either $C$ or $C^{\mathsf T}$. Every word has a partner under
+$C$. This last finite check tries all $3^n$ words, $3\le n\le6$,
+using the same strip test. Hence two additional rows can simply
+repeat any chosen word. Final offsets are unrestricted.
+
+On either circle carry a relation $R$ from its initial words to
+its current words. Start with identity. On adding an ear replace
+one color $x$ by the two other colors in either order. On adding
+a rhombus swap two unequal colors. Replace two equal colors by
+two copies of either other color. These rules follow by trying
+the common edge of the two triangles in the second move.
+Take both possibilities when there are two.
+The new relation is given by Boolean composition.
+
+At each state reached by this propagation store the new relation
+unless a previously stored relation there is a subset of it.
+Process every stored relation once, trying every retained move.
+This is a finite procedure because the word spaces are finite.
+By monotonicity of composition, induction on the number of moves
+shows that every actual history has a stored relation contained
+in its true relation at the same state. Thus a successful test for
+all pairs of stored relations suffices. More explicitly, for each
+retained pair of terminal states with offsets, and each choice of
+a stored relation on both sides, require two current words such that
+\begin{enumerate}
+\item their initial words can be chosen compatibly across the strip
+or cylinder,
+\item their first $r$ letters agree in order, and
+\item the $j$ remaining letters of the first word followed by the
+$4-j$ remaining letters of the second in reverse order have type
+$\B$ or $\C$.
+\end{enumerate}
+Matching the first $r$ letters is sufficient for regluing. Colors
+are on edges, so there is no additional compatibility test at
+identified vertices.
+
+The first implementation uses one relation for each of the two
+possible boundary sums up to relabeling, zero or one, comparing
+for inclusion in both at once. The second assigns actual colors
+to the cyclic sequence of joining edges, reading the unique missing
+color on each triangle. It fixes the initial word on the first
+circle up to global color permutation, and starts the second circle
+with \emph{all} partners of that word. It then propagates these
+sets by explicitly coloring the added triangles. Thus the second
+side already includes the strip relation when testing containment.
+Finally it intersects the possible triples of initial first word,
+return word and full rim word. This accounts for different counts
+of relation tests. In both calculations every test succeeds.
+
+\begin{center}
+\input{returncounts}
+\end{center}
+
+Here starts count binary strips and the two cylinder parities
+before filtering. States count the two side graphs together before
+trimming, separately for every start. Terminal pairs include the
+two offsets. The programs \file{src/short.rs} and
+\file{src/return_audit.rs} agree on the first three counts and
+the number of states after trimming for each individual start.
+\file{src/returns.py} checks this agreement and regenerates
+the start list independently. This proves Theorem~\ref{thm:returns}.
+\hfill$\square$

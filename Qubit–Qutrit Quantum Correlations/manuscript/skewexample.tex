@@ -1,0 +1,35 @@
+\begin{example}[A test that needs the skew-Hermitian part]\label{ex:oddskew}
+Let $q=(1,0,0)^t,\ r=(1,1,1)^t/\sqrt3$ and $w=(0,1,-1)^t/\sqrt2$.
+Consider the two-product mixture
+\[
+ \rho=\tfrac12 P_{|0\rangle}\otimes P_r+
+       \tfrac12\frac{I+X/2-2Z/3}{2}\otimes P_w .
+\]
+Here $\beta=(P_r+P_w)/2$, $H=P_w/4$, $x=1/4$, $z=1/6$.
+The Fourier measurement distinguishes the branches perfectly,
+so $L_X=0$. On the other hand the three standard conditional
+pairs $(x_i,z_i)$ are $(0,1),(3/10,0),(3/10,0)$.
+Consequently $E_*=-2k_0(1/4,1/6)<0$.
+
+In the odd tests, let $D=\diag(A_i z_i)$ and
+$X_0=\diag(x_i)$. The full matrix tested is
+\[
+ W=P(I-X_0)D-D(I+X_0)T_-=\tfrac12 A_1[\beta,P_q].
+\]
+In particular the real Hilbert--Schmidt pairing of $W$ with
+\emph{every} Hermitian matrix is zero. Even a complex multiple
+of the real symmetric difference of the two $X$ score matrices
+cannot see this term, since the commutator here is real
+skew-symmetric. Restricting the variational bound to these
+tests leaves a strictly negative right side. In contrast, take
+$J=[0,1]$ and constant weight 1, and test the two opposite
+entries between $q$ and $v=(0,1,1)^t/\sqrt2$. The entries have
+modulus $1/(6\sqrt2)$, the two denominators are $1/4$ and $n=1$.
+This yields $\mathcal R\ge1/27$, using the variational argument
+before \eqref{eq:wloss} or its limit from faithful states.
+Indeed $2k_0(1/4,1/6)<1/27$ by summing the series from degree
+four and bounding it by
+$(1/16+1/36)^2/(6(1-1/16-1/36))$.
+This is a failure of a restricted proof strategy on a state
+already covered by Theorem~\ref{thm:line}.
+\end{example}

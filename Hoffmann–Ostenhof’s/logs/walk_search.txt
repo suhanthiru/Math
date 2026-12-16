@@ -1,0 +1,40 @@
+E:\Projects\Math\Hoffmann–Ostenhof’s\code\find_walks.py:50: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  sol=so.linprog(c,A_eq=A,b_eq=np.r_[pop,np.zeros(len(eq))],
+48 optimum 0.324767117329368 solver seconds 0.97
+p 48 minima -33364102 -15222589 32790979 lower bound 316780 max |weight| 34604734
+49 optimum 2.1992576777107473 solver seconds 0.95
+p 49 minima -360179 -164386 349553 lower bound 17933 max |weight| 411531
+50 optimum 3.647420505800794 solver seconds 0.95
+p 50 minima -366164 -166081 349959 lower bound 31840 max |weight| 442134
+51 optimum 5.392569252986722 solver seconds 1.09
+p 51 minima -442246 -190090 407012 lower bound 48882 max |weight| 509612
+52 optimum 7.670450784404628 solver seconds 1.11
+p 52 minima -447283 -294447 509061 lower bound 68128 max |weight| 531943
+53 optimum 9.738963853875157 solver seconds 1.02
+p 53 minima -445172 -181153 390353 lower bound 92160 max |weight| 526106
+54 optimum 11.589695755946405 solver seconds 1.19
+p 54 minima -454760 -186662 395837 lower bound 108500 max |weight| 534878
+55 optimum 13.439153439153415 solver seconds 1.34
+p 55 minima -576138 -211376 470299 lower bound 128775 max |weight| 674233
+56 optimum 16.445537596626863 solver seconds 1.25
+p 56 minima -578503 -215517 470412 lower bound 155110 max |weight| 676479
+57 optimum 18.500000000000195 solver seconds 1.49
+p 57 minima -590000 -215000 470000 lower bound 185000 max |weight| 692500
+58 optimum 19.999999999999964 solver seconds 1.59
+p 58 minima -590000 -225000 475000 lower bound 200000 max |weight| 692500
+59 optimum 20.499999999999996 solver seconds 1.64
+p 59 minima -590000 -210000 455000 lower bound 205000 max |weight| 687500
+60 optimum 19.999999999999794 solver seconds 1.31
+p 60 minima -590000 -220000 460000 lower bound 200000 max |weight| 692500
+61 optimum 18.73504273504266 solver seconds 1.31
+p 61 minima -607864 -223932 465682 lower bound 171970 max |weight| 711624
+62 optimum 16.7852760736197 solver seconds 1.17
+p 62 minima -578282 -207302 432779 lower bound 159164 max |weight| 674233
+63 optimum 14.357160243407733 solver seconds 1.22
+p 63 minima -603265 -212154 442278 lower bound 131272 max |weight| 707015
+64 optimum 11.16331456154461 solver seconds 1.34
+p 64 minima -579040 -198423 414697 lower bound 97996 max |weight| 680611
+65 optimum 7.340088663711327 solver seconds 1.56
+p 65 minima -591776 -206969 423337 lower bound 64720 max |weight| 695720
+66 optimum 2.70625662778356 solver seconds 1.25
+p 66 minima -575822 -200071 406019 lower bound 16648 max |weight| 675759

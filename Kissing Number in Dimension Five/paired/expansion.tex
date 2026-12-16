@@ -1,0 +1,32 @@
+\subsection{A strict neighborhood constraint}
+For five exact pairs, let $U$ be the remaining 33 points. In the graph
+on $U$ joining points with $t<-1/2-1/160000$, every vertex has degree
+at least two. Indeed, if $u$ has at most one neighbor, discard that
+neighbor if present and adjoin $-u$. Retain 43 points including the
+six exact pairs. Their inner products obey the enlarged intervals above,
+contradicting the certificate. The graph has at least 33 edges and is
+triangle-free, since three pairwise inner products below $-1/2$ make the
+squared norm of the sum negative.
+
+Write $I(t)$ for the indicator of $(-1+10^{-10},-1/2-1/160000)$.
+The exclusion of a sixth near pair makes $I$ the edge indicator here.
+For every nonnegative function $f$ on the range of inner products,
+\[
+ \sum_{\substack{u,v,w\in U\\\text{all distinct}}}
+ f(u\cdot v)I(u\cdot w)
+ \ \ge\
+ \sum_{\substack{u,v\in U\\u\ne v}}
+ f(u\cdot v)\bigl(2-I(u\cdot v)\bigr).
+\]
+Both sums are ordered. This linear constraint on the typed pair and
+triple distributions follows by fixing $u,v$ and counting the remaining
+neighbors of $u$. Taking $f=I$ gives at least 66 ordered triples
+with both indicated edges.
+
+More generally form the graph with threshold $t<-1/2-10^{-6}$.
+Every nonempty independent set $S$ satisfies $|N(S)|>|S|$.
+Otherwise replace the external neighborhood $N(S)$ by $-S$.
+This gives at least 43 points with at least six antipodal pairs and all
+distinct inner products at most $1/2+10^{-6}$. The latter case is excluded
+by the same certificate with a uniform enlargement
+(\texttt{python paired/verify\_pairs.py --extra 1/1000000}).

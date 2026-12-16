@@ -1,0 +1,220 @@
+\section{Closing an annulus along a digon}\label{sec:seam}
+
+We give a further restriction on Theorem~\ref{thm:five}. The argument
+works for a broader class of torus maps with parallel edges.
+Throughout this section a triangulation may have repeated edges. Call
+it \emph{reduced} if it has no loop, no digon bounding a disk and no
+triangle bounding a disk with more than one face. A digon is a simple
+closed curve of two distinct edges. We count triangles, including
+multiplicities of faces.
+
+The dual of a reduced torus triangulation satisfies the cut assumptions
+of Theorem~\ref{thm:torus}, by the boundary argument of
+Lemma~\ref{lem:star}. In particular if it is uncolorable and has more
+than ten vertices, we can use the Petersen island. Recall two points
+from the proof of that lemma.
+\begin{enumerate}
+\item The four dual cut edges in the triangulation consist of two
+vertex-disjoint essential digons. They bound two annuli, one containing
+the eight triangles of the island. Indeed each side in the thickening
+argument has genus zero and two marked circles with two marks each.
+The two arcs of each circle lead to the two vertices of its digon.
+\item Remove the island and pair the four ends as in
+Lemma~\ref{lem:island}. The resulting graph is bridgeless and
+uncolorable. Each pair must join the two different circles. Otherwise
+capping the circles separately gives a plane drawing. In terms of the
+triangulation one therefore identifies the two digon boundaries of the
+remaining annulus by the prescribed edge correspondence. Either
+correspondence can be made by an orientation-reversing boundary map,
+since the circles have only two edges. Thus this is a triangulation
+of a torus with precisely the restored cubic dual.
+\end{enumerate}
+
+\begin{lemma}[Three edges between two vertices]\label{lem:theta}
+Suppose a reduced torus triangulation contains three edges from $h$
+to $k$ with open disk complement, and all multiple edges have $h$ or
+$k$ as an endpoint. If its cubic dual is uncolorable then it has ten
+triangles.
+\end{lemma}
+\begin{proof}
+Cut along the three edges. The resulting hexagon has corners
+$h,k,h,k,h,k$ in cyclic order, treating the six occurrences as distinct
+in the disk. Opposite edges correspond. Indeed the three edges have
+the same cyclic order at their two ends in a one-face orientable
+embedding, as is seen by tracing the darts.
+
+If there are more than ten triangles use the two disjoint digons
+above. They use $h$ and $k$ separately. They open into two disjoint
+paths of length two in the hexagon, one joining two copies of $h$
+and one joining two copies of $k$. Each has an interior middle vertex,
+and it cannot return to the same copy since there is no disk digon.
+For each take the shorter arc of the hexagon between its ends. Both
+arcs have length two. Their middle vertices are opposite. In fact
+these vertices have different parity, and if adjacent the ends of
+the two paths alternate.
+
+\input{fig_theta}
+
+The paths now cut off two disks of perimeter four, with another disk
+between them. The two edges of the short arc of one disk identify
+with the two of the other. Thus one side of the four-cut consists
+of the two four-sided disks joined across two edges, with two cut
+ends on each disk. This side cannot be the Petersen island. In that
+island two edges cannot separate the terminals two and two. Both
+would have to be cycle edges of the eight-cycle, and their deletion
+would split the cycle into two intervals each containing two terminals.
+Some chord between opposite nonterminals would still connect them.
+
+The other side must then be the island. Restoring the two edges
+between circles joins the disks by two more edges, since the two
+cut ends on each disk came from a single digon. But each disk
+realizes at least two of the three nonconstant types
+$\A,\B,\C$. This follows from both planar diagonal tests and the
+impossibility of a support contained in $\AD$ by noncrossing switches.
+Any permutation of the four positions permutes these three types,
+so one type matches. This colors the restored graph, a contradiction.
+Theorem~\ref{thm:torus} gives the remaining possibility.
+\end{proof}
+
+\begin{theorem}[Digon bound]\label{thm:seam}
+Let $T$ be a reduced torus triangulation with an essential digon $L$
+on $h,k$. Suppose every multiple edge is incident with $h$ or $k$.
+Whenever a digon contains just one of $h,k$, suppose it crosses $L$
+there, in the sense of alternating half-edges. If the dual is
+uncolorable then $T$ has ten or eighteen triangles.
+\end{theorem}
+\begin{proof}
+For more than ten triangles choose the two disjoint digons of a
+Petersen island as above. One uses $h$, the other $k$. By the crossing
+condition the two edges of $L$ run through different annuli. In the
+annulus left after removing the island there is consequently an edge
+from $h$ to $k$ joining its boundary circles.
+
+Identify the boundary digons to obtain the torus $T_0$ with the
+restored cubic graph. Any loop would have to come from an edge
+between the two boundary circles and so would be essential. This
+is impossible. The dual is bridgeless, and deleting the dual edge
+of any essential loop makes it planar, contradicting the apex
+theorem as in Lemma~\ref{lem:loop}. In particular the images of
+$h,k$ are distinct. The glued digon and the surviving edge of $L$
+give three parallel edges with disk complement, since cutting an
+annulus along an arc between its boundaries leaves a disk. All
+repetitions in $T_0$ are incident with one of the two images, the
+only vertices involved in the gluing.
+
+We check that $T_0$ remains reduced. Lift a disk bounded by a digon
+or triangle to the infinite cylinder made of consecutive copies of
+the annulus. Number the boundary circles by consecutive integers.
+Two different open strips cannot contain vertices of the lifted
+boundary, since every two vertices of this boundary are adjacent.
+An edge between vertices of the same numbered circle must be a
+circle edge. Any other such arc in a strip would cut off a disk
+digon there, which would already be present in $T$. If one vertex
+is in an open strip, all the others are in its closure. If all
+vertices are on numbered circles, their levels differ by at most
+one. Thus the boundary lies in one closed strip, and the disk lies
+there too, since the two ends of the cylinder are unbounded.
+Its image in the original annulus before gluing would violate
+reduction in $T$ unless it is one triangle.
+Lemma~\ref{lem:theta} now gives ten triangles in $T_0$. The island
+added eight.
+\end{proof}
+
+\subsection{The annulus of a five-cut}
+
+Return to $R$ from Section~\ref{sec:nine}, whose boundary triangles
+have distinct vertices $w,b,a$ and $w',d,c$. Write $r$ for its number
+of triangles. Choose any vertex on each boundary. On that boundary
+attach one new triangle along the two edges incident with the chosen
+vertex. This leaves a digon, one of whose edges is new. Glue the two
+digons in either of the two orientable ways.
+
+\begin{lemma}\label{lem:ears}
+If any one of these eighteen triangulations has no rainbow coloring
+then $r+2\le26$.
+\end{lemma}
+\begin{proof}
+The digon used in gluing is the seam $L$. Any loop would join
+different boundary circles before gluing, so is essential. All
+loops would then be essential, giving a bridgeless dual by the
+boundary argument. The apex theorem rules this out as before.
+
+We use the same infinite cylinder as in Theorem~\ref{thm:seam}.
+Before gluing, the only parallel edges in the annulus with the two
+new triangles are the boundary digons. In particular an edge between
+the two vertices of one numbered circle lies on it. As in that
+proof, a disk digon or triangle lifts to a single closed strip.
+There is no disk digon. A triangle disk avoiding both new faces
+consists of a single triangle, by reduction in $X$. If a disk
+contains one new triangle it uses its new edge on the disk boundary.
+It cannot contain both new triangles. Indeed the two new boundary
+edges in the strip have four distinct endpoints. For a nontrivial
+disk the remaining path of length two, together with the two old
+edges of the new triangle, bounds a four-sided disk in $R$. To see
+this, if the middle vertex of the path is the chosen vertex, the
+two edges are just the old edges of the new triangle, by simplicity
+in $R$. Otherwise all four vertices are distinct. This four-sided
+disk has at most four faces, by the chord and wheel argument of
+Theorem~\ref{thm:four}.
+
+Replace nontrivial triangle disks by single faces. This removes at
+most four triangles per new face. In detail, replacement introduces
+no new edge, so each subsequent triangle disk already had the same
+boundary on the original torus. The total removed inside a maximal
+one is bounded by its original size minus one. Equivalently expand
+the final faces back into their original disks. These have disjoint
+interiors, and at most two contain new faces.
+The replacements preserve colorability in both directions by planar
+four-coloring.
+
+Both edges of $L$ survive, since the disk triangles lift to a single
+strip and cannot have a circle edge strictly inside. All multiple
+edges are incident with the images of the two boundary vertices.
+If a digon uses just one of these images, its two edges came from
+different boundary circles to the same interior vertex, by simplicity
+of $R$. Thus it crosses $L$. Deleting edges interior to disk triangles
+preserves this property. The reduced triangulation therefore has at
+most eighteen faces by Theorem~\ref{thm:seam}. Adding back at most
+eight proves the bound.
+\end{proof}
+
+\begin{corollary}\label{cor:through}
+In a smallest example of order $|Y|>34$, an independent cyclic
+five-cut containing $m$ has a side which is a pentagon or the three
+paths of lengths $2,3,3$. In the second case the disk $D$ of
+Section~\ref{sec:nine} is the six-wheel.
+\end{corollary}
+\begin{proof}
+The six- and eight-triangle disks other than the wheel are
+excluded as follows. In the five-position support on the annulus side,
+position $4$ is the edge $m$. The other positions are, in order,
+$wb,w'c,w'd,wa$. If $m$ can have the same color as position $i$,
+then the two singleton positions must avoid $4,i$. The following
+table gives an $i$ for which this is impossible using only the
+upper bound $C(M)$ computed from the indicated disk.
+\begin{center}
+\begin{tabular}{lcl}
+\toprule
+Disk & $i$ & $C(M)$\\
+\midrule
+chord $04$ & 2 & $12,14,23,34$\\
+chord $35$ & 3 & $03,04,23,24$\\
+chord $13$ & 0 & $01,03,14,34$\\
+chord $02$ & 1 & $01,04,12,24$\\
+$H_{14}$ & 0 & $02,04,24$\\
+$H_{25}$ & 1 & $13,14,34$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The equality of colors in question is exactly the extension test
+obtained by joining the two indicated ends by one edge and joining
+the remaining three to a new cubic vertex. The last three colors are
+automatically distinct by parity. In the six-ended fragment before
+restoring $x$, this groups the ends into $\{ab,cd,i\}$ and its
+complement. Each group uses two ends on one boundary and one on the
+other. Put one new triangle on each of the two same-boundary pairs.
+Glue the two resulting digons with each new edge identified to an
+old edge on the opposite boundary. This realizes precisely the two
+groups in Lemma~\ref{lem:ears}. Failure gives $r+2\le26$. Since
+$|Y|=r+d+2$ with $d\le8$, this is impossible.
+\end{proof}

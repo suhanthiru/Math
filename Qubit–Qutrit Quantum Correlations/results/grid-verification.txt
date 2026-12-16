@@ -1,0 +1,2 @@
+exact congruence and rank check: 111
+VERIFIED 4950 integer grid identities at coefficient 2

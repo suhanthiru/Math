@@ -1,0 +1,105 @@
+\subsection{A stronger estimate uniform in the prior}\label{sec:uniform}
+Here is a refinement of Corollary~\ref{cor:unequal} that tracks
+the two label informations separately. The constant given by this
+method is smallest at equal weights. Appendix~\ref{sec:tri}
+does better at that weight by studying more than total variation.
+
+\begin{theorem}\label{thm:uniform}
+In the setting of Corollary~\ref{cor:unequal}, let $w=p(1-p)$ and
+\[
+ K=4h(1/\sqrt2)-\sqrt{8/3}\,(4h(1/2)-2\log 2),
+ \qquad J=\tfrac{13}{60}-\tfrac3{10}\log 2 .
+\]
+Then for every $p\in[0,1]$,
+\[
+ G\ge w\left[K+J(1-2p)^2\right]\ge 0.25663355\, w
+ \quad\text{in nats}.
+\]
+\end{theorem}
+
+\begin{proof}
+For nonnegative weights $\lambda,\mu$ the variation bound in
+Lemma~\ref{lem:TV} has the sharper form
+\begin{equation}\label{eq:wtv}
+ \lambda d_Q+\mu d_R\le \sqrt B\,D(\lambda,\mu),\qquad
+ D(\lambda,\mu)=\sqrt{\lambda^2+\tfrac23\lambda\mu+\mu^2}.
+\end{equation}
+Indeed the spectral diameter of $\lambda P_q-\mu P_r$ is
+$D(\lambda,\mu)$. For the plus sign it is
+$\tfrac12(\lambda+\mu+\sqrt{(\lambda+\mu)^2-8\lambda\mu/3})$,
+at most $D(\lambda,\mu)$ by the root mean square bound.
+The other steps in that lemma are unchanged.
+In the problem here $B=1$. Write $q=1-p$, assume $p,q>0$ and put
+\[
+ X_p=h(p)-q\log 2,\qquad X_q=h(q)-p\log 2 .
+\]
+The two-product formula and \eqref{eq:twocaps} give
+$G\ge h(\sqrt{1-2w})-D(X_p,X_q)$.
+
+We use a common integral for all three terms. For $0\le t<1$,
+\[
+ \frac{h(t)}{1-t^2}=\int_0^1\frac{du}{(1+u)(1-t^2u^2)} .
+\]
+To verify this, expand in $t^2$. The constant coefficient of
+the integral is $\log 2$, and consecutive coefficients decrease
+by $\int_0^1 u^{2k-2}(1-u)\,du=1/[2k(2k-1)]$ for $k\ge1$.
+Thus $X_p/w$ is the integral of
+$F_p(s)=(1+p s)/(1-p^2s)$ against $du/(1+u)$, with $s=u^2$.
+The triangle inequality for the norm $D$ shows that $G/w$ is
+at least the integral, with this same measure, of
+\[
+ L_p(s)=\frac{2}{1-(1-2w)s}-D(F_p(s),F_q(s)).
+\]
+We claim that for $0\le s\le1$,
+\begin{equation}\label{eq:kernel-prior}
+ L_p(s)\ \ge\ L_{1/2}(s)+(1-2p)^2s(1/2-4s/5).
+\end{equation}
+Its two integrals on the right are $K$ and $(1-2p)^2J$.
+For the constant term this uses equality in the norm comparison
+at $p=1/2$, since the two coordinates coincide. The power series
+in the preceding corollary or interval evaluation gives
+$0.25663355<K<0.25663356$ and $J>0$. At $p=0,1$ both sides of
+the theorem's bound vanish.
+
+\paragraph{Rational check of \eqref{eq:kernel-prior}.}
+Set $x=(1-2p)^2$, so that $w=(1-x)/4$, and form the polynomials
+\begin{align*}
+ A&=1-(1+x)s/2,& B_0&=1-s/2,&
+ V&=1-s/4,& R&=1+s/2,\\
+ L&=A+w^2s^2,& M&=2+ws(2-s),&
+ N&=2s+ws^2 .
+\end{align*}
+Then $F_p+F_q=M/L$, $F_p-F_q=(2p-1)N/L$.
+Set $Z_0=xs[1-A B_0(1/2-4s/5)]\ge0$. The desired comparison is
+\[
+ \sqrt{\frac{2M^2+xN^2}{3L^2}}
+       \le\sqrt{8/3}\,\frac R V+\frac{Z_0}{A B_0} .
+\]
+Square both sides. In the cross term on the right replace
+$2\sqrt{8/3}$ by the smaller $13/4$. Clearing denominators leaves
+the sufficient polynomial inequality $P\ge0$, where
+\begin{align*}
+ P={}&\tfrac83(RA B_0L)^2+
+     \tfrac{13}4 R V A B_0 L^2 Z_0+(V L Z_0)^2\\
+     &-\tfrac13(2M^2+xN^2)(A B_0 V)^2 .
+\end{align*}
+The following small coefficient check certifies the sign on the
+unit square. Write $P/(xs)=\sum c_{ij}x^i s^j$, of bidegree
+$(7,13)$. All 112 numbers
+\[
+ b_{kl}=\sum_{i\le k,\,j\le l} c_{ij}
+           \binom{7-i}{k-i}\binom{13-j}{l-j},
+ \qquad 0\le k\le7,\quad 0\le l\le13
+\]
+are nonnegative, with six zeros and least positive entry
+$18711/1310720$. These are the coefficients after substituting
+$x=a/(1+a)$, $s=b/(1+b)$ and multiplying by
+$(1+a)^7(1+b)^{13}$. Thus the sign follows, including the
+boundary by continuity. The exact table is in
+\path{results/uniform.txt}. To check it without a symbolic algebra
+package, \path{src/check_uniform.py} interpolates $P$ on
+$\{0,\ldots,8\}\times\{0,\ldots,14\}$ using rational forward
+differences, verifies divisibility by $xs$, and applies the displayed
+binomial sums. Its \texttt{--independent} option instead expands
+the substituted polynomial directly and compares every entry.
+\end{proof}

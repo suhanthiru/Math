@@ -1,0 +1,8 @@
+4 {'all': 1, 'colorable': 1, 'white_but_no_even_chord': 0, 'white_but_no_chord': 0}
+6 {'all': 2, 'colorable': 2, 'white_but_no_even_chord': 0, 'white_but_no_chord': 0}
+8 {'all': 5, 'colorable': 5, 'white_but_no_even_chord': 0, 'white_but_no_chord': 0}
+10 {'all': 19, 'colorable': 17, 'white_but_no_even_chord': 0, 'white_but_no_chord': 0}
+first exception even KsX@?gQA?H_Y 2 (0, 3)
+first exception any KsX@?gQA?H_Y 2 (0, 3)
+12 {'all': 85, 'colorable': 80, 'white_but_no_even_chord': 4, 'white_but_no_chord': 4}
+14 {'all': 509, 'colorable': 475, 'white_but_no_even_chord': 19, 'white_but_no_chord': 14}

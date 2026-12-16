@@ -1,0 +1,13 @@
+5 6 [(1, 6)] all minima, root distances >=2, 0 near-perfect matchings tested
+7 24 [(1, 24)] all minima, root distances >=2, 0 near-perfect matchings tested
+9 90 [(1, 90)] all minima, root distances >=2, 0 near-perfect matchings tested
+11 399 [(1, 398), (2, 1)] all minima, root distances >=2, 32 near-perfect matchings tested
+13 2019 [(1, 2014), (2, 5)] all minima, root distances >=2, 248 near-perfect matchings tested
+15 13107 [(1, 13065), (2, 42)] all minima, root distances >=2, 3162 near-perfect matchings tested
+17 112566 [(1, 112236), (2, 327), (3, 3)] all minima, root distances >=2, 36115 near-perfect matchings tested
+19 1240800 [(1, 1238197), (2, 2581), (3, 22)] all minima, root distances >=2, 420837 near-perfect matchings tested
+verified 1369011 occurrences
+order-24 split 5 19 7444800 ordered half-occurrence pairs
+order-24 split 7 17 2701584 ordered half-occurrence pairs
+order-24 split 9 15 1179630 ordered half-occurrence pairs
+order-24 split 11 13 805581 ordered half-occurrence pairs

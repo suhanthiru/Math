@@ -1,0 +1,258 @@
+\subsection{A path congruence}\label{sec:dyadic}
+
+The loss of full rank on paths does not end the divisibility
+argument. In fact the lower bound of Proposition~\ref{prop:path}
+can be raised by a factor of sixteen.
+
+\begin{theorem}\label{thm:dyadic}
+On a path of twelve edges suppose that none of the ten internal
+edges is exposed in a Kempe class. Then the size of the class, up
+to permutations of color names, is divisible by $1024$. In
+particular this holds for every Kempe class of a counterexample.
+\end{theorem}
+\begin{proof}
+Index the path from $0$ through $11$. Use the same masks and signs
+as on a circuit, taking the sum only over positions $1$ through
+$10$. The $882$ nonzero entries in \texttt{path\_mod.txt}, in
+the triple format of Section~\ref{sec:short}, give
+\[
+ \sum_{i=1}^{10}\epsilon_i(w) W(i,D_i(w))\equiv8\pmod{8192}
+\]
+on every proper word. Run the same verification loop as for the
+circuit scores with $n=12$, retaining all $6144$ linear words,
+including those with equal end letters, and testing the indicated
+residue in place of positivity. The check is also formalized in Lean.
+
+The sum of the scores over the class is zero by
+Lemma~\ref{lem:balance}. Each coloring up to names contributes the
+same score six times, so the sum over representatives is zero in
+the integers. The congruence proves the assertion. In an all-black
+graph a path of the required length exists by the girth bound.
+\end{proof}
+
+\section{What would happen at length fourteen}\label{sec:fourteen}
+
+Fix a Kempe class and a circuit $C$ of length fourteen. For two edges
+of $C$ their distance will mean the smaller of their two index
+differences around $C$, in $\{1,\ldots,7\}$. For this section only,
+write $N$ for the size of the class up to color names.
+
+\begin{theorem}\label{thm:fourteen}
+Suppose no edge of $C$ is exposed in the class. Then
+\[
+       61440\mid N,\qquad N\ge184320.
+\]
+The counts of individual words on $C$, up to names, are invariant
+under all rotations and reflections of $C$. There is a set
+$D\subseteq\{2,3,4,5,6,7\}$ containing $3$ and at least five members
+in all, with the following property. For every pair of positions at
+a distance in $D$, some coloring of the class uses a color at
+precisely those two positions on $C$.
+\end{theorem}
+
+For a coloring with the last property, remove the edges of that color
+from the graph. The other edges of $C$ form two paths belonging to
+distinct components of the resulting even factor, since otherwise
+the two positions would be chords. Thus both distinguished edges
+join the same two components. Also, adding their common color around
+$C$ gives a flow with zeros precisely at these two edges.
+
+\begin{corollary}\label{cor:pairs}
+On an all-black fourteen-circuit there are at least $63$ unordered
+pairs of edges whose joint deletion preserves a nowhere-zero $4$-flow.
+For each edge there are at least nine partners. Among them are two
+consecutive positions, each of which, in a possibly different
+coloring of any prescribed Kempe class, joins the same two components
+as the original edge in the complement of their common color.
+\end{corollary}
+\begin{proof}
+Among the eleven nonadjacent positions at most one distance is
+excluded, which costs at most two positions. Nine of eleven
+consecutive positions must include two consecutive ones. Counting
+the incidences gives $14\cdot9/2=63$ pairs.
+\end{proof}
+
+The rest of this section proves Theorem~\ref{thm:fourteen}. We give
+the finite algebra in detail so that one can reimplement the check.
+The entire verification in \texttt{code/fourteen.py} uses integer
+arithmetic and \texttt{certificates/fourteen.json}.
+
+\subsection{Six coordinates}
+
+Normalize a word by naming the colors $0,1,2$ in order of first
+appearance. Let $x_w$ be the number of representatives inducing
+the normalized word $w$. The $2731$ normalized proper words index
+the columns of a matrix $A$. There is a row for each position $i$
+and occurring mask $M$, with entry $\epsilon_i(w)$ if $D_i(w)=M$
+and zero otherwise. There are $233$ masks per position, so the
+matrix has $3262$ rows. By conditional balance $Ax=0$.
+
+The rank is at least $2725$ over the rationals. Here is a smaller
+verification of this calculation than elimination on the full matrix.
+Work modulo the prime $127$. A shift $R$ rotates one place and
+renormalizes. The kernel is shift-invariant. Since the polynomial
+$X^{14}-1$ has fourteen distinct roots in this field, the kernel
+splits into the spaces $x_{Rw}=z x_w$ for the fourteen roots $z$.
+For an orbit of length $a$, keep one variable if $z^a=1$ and otherwise
+none. A retained variable contributes to the mask rows at position
+zero by summing the entries of its orbit in order, multiplied by
+$1,z,\ldots,z^{a-1}$. Rows at the other positions then follow by
+shifting. Modular elimination gives
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Roots $z$ & Number & Columns per root & Rank per root\\
+\midrule
+$1$&1&202&196\\
+$2,4,8,16,32,64$&6&201&201\\
+$63,95,111,119,123,125,126$&7&189&189\\
+\bottomrule
+\end{tabular}
+\end{center}
+One may insert columns one by one, eliminating the least remaining
+mask by a previously stored column with pivot one whenever possible.
+The total nullity is six. A nonzero minor modulo $127$ proves the
+rational rank bound.
+
+Let $L=1854040$. The certificate supplies a row $H_w\in\mathbb Z^6$
+for each of $133$ dihedral representatives, indexed by the least
+normalized rotation or reversed rotation in lexicographic order.
+Use its row for every word in the orbit. For each of the six columns
+the signed row sums at position zero vanish for all $233$ masks.
+These checks imply $AH=0$ by rotation. If a color occurs just twice
+at distance $d$, the row is $L$ times the coordinate vector for $d$,
+in the order $2,\ldots,7$. Each such coordinate occurs. These
+elementary checks prove independence and hence
+\[
+             x_w=H_w m/L,\qquad m=(m_2,\ldots,m_7)^{\mathsf T}.
+\]
+Here $m_d$ is the count for each individual normalized word with a
+color occurring twice at distance $d$. In particular $m$ is integral
+and nonnegative. This also proves the claimed symmetry, without
+assuming any symmetry of the graph. Summing all $2731$ rows gives
+\begin{equation}\label{eq:count14}
+ \frac{N}{30720}=\frac{a m}{92702},
+ \qquad a=(162,1837,-26,1864,1754,877).
+\end{equation}
+
+\subsection{Simultaneous switches}
+
+Fix a mask $M$ of size $k\ge2$ for the positions of one color on $C$.
+There are $k$ nonempty runs of the two other colors between successive
+members of $M$. On each run the two letters alternate. For clarity,
+use masks starting at position zero and write their bits in increasing
+position order. Name the marked color $0$ and start the first run
+with $2$. For the other runs the corresponding bits of a number
+$v=0,\ldots,2^{k-1}-1$ in increasing significance specify the starting
+letter, $2$ for zero and $1$ for one. Normalize again to index $x$.
+Write $x(M,v)$ for the resulting count.
+
+In a coloring, partition the runs according to their components in
+the two unmarked colors. Consecutive runs, including the last and
+first, are in different blocks, or the intervening edge would be
+exposed. For each such partition take all sets of indices obtained
+from a fixed $v$ by flipping any selection of blocks other than
+the first block, flipping all bits of a chosen block. Call these
+sets \emph{cubes}. They are precisely the orbits on indices for
+a fixed partition and these flips. The numbers of distinct possible
+cubes at $k=2,\ldots,7$ are $1,1,9,31,195,1149$.
+
+For a related counting rule on the boundary of a six-pole see
+\cite[Lemma~2.2]{Ulyanov}. Here the objects being switched are
+components of an even factor of the whole graph.
+For a fixed full matching of the marked color, the other two colors
+can be interchanged independently on all their components, staying
+in the class. Modulo names the first run fixes the global interchange.
+Components not meeting the circuit give equal multiplicities to
+all members of the cube. Thus $(x(M,v))_v$ is a nonnegative
+\emph{integral} combination of the indicator vectors of cubes.
+In particular, for every integer function $f$ on the indices,
+\begin{equation}\label{eq:cube}
+ \sum_{v\in Q} f(v)\ge0\ \text{for all cubes }Q
+ \quad\Longrightarrow\quad \sum_v f(v)x(M,v)\ge0 .
+\end{equation}
+There is also a congruence version, with both inequalities replaced
+by congruence to zero modulo a common modulus.
+
+\subsection{Integrality and positivity}
+
+Start with $m\in\mathbb Z^6$ and impose $H_w m\equiv0\pmod L$ for
+all rows. The resulting lattice has the following basis, writing the
+six basis vectors as rows.
+\[
+ B=\begin{pmatrix}
+ 2&0&0&0&0&232336\\
+ 0&2&0&8&0&41626\\
+ 0&0&2&0&0&129804\\
+ 0&0&0&10&0&142150\\
+ 0&0&0&0&2&185400\\
+ 0&0&0&0&0&370808
+ \end{pmatrix}.
+\]
+The index is $59329280$. The class sizes from \eqref{eq:count14}
+on these vectors have greatest common divisor $30720$.
+
+For five runs use the function with successive values
+\[
+       (3,3,1,1,1,3,3,1,2,0,2,0,0,0,0,0).
+\]
+Its sum is zero modulo four on every one of the $31$ cubes. Apply
+this congruence to the six masks
+\[
+\begin{array}{lll}
+ \texttt{10100100100100}&\texttt{10100100101000}&\texttt{10100101001000}\\
+ \texttt{10101001001000}&\texttt{10101001010000}&\texttt{10101010001000}.
+\end{array}
+\]
+In other words impose $\sum_v f(v)H_{w(M,v)}m\equiv0\pmod{4L}$.
+These six tests give the lattice with basis $2B$. In particular
+$N$ is divisible by $61440$ and all word counts are even.
+
+For reproducibility, each lattice calculation begins with the
+current basis, initially the identity. Evaluate the new linear
+form on its six vectors. By the extended Euclidean algorithm apply
+unimodular row operations to leave only the first evaluation
+nonzero modulo the modulus $h$. For evaluations $a',b'$ with
+$g=\gcd(a',b')>0$, use the two rows $(u,v)$ and $(-b'/g,a'/g)$
+where $ua'+vb'=g$. Multiply the first basis vector by
+$h/\gcd(h,\text{first evaluation})$. This retains exactly the
+solutions of the congruence. Ordinary integer row reductions put
+the resulting basis in the displayed form.
+
+Put $R=N/30720$. The certificate verifies the following seventeen
+inequalities by \eqref{eq:cube}.
+\begin{align*}
+    m_d&\le b_d R,\qquad b=(32,27,17,29,37,47),\\
+    2m_3&\ge R,\\
+    2(m_i+m_j)&\ge R \qquad(i<j,\quad i,j\in\{2,4,5,6,7\}).
+\end{align*}
+Specifically, express an inequality as $u m\ge0$ by clearing
+the denominator $92702$ in \eqref{eq:count14}. The certificate gives
+a positive integer $s$ and functions $f_M$ for selected masks.
+Check their cube sums and
+\[
+             \sum_{M,v} f_M(v) H_{w(M,v)}\le s u
+\]
+coordinate by coordinate. This proves the inequality by $m\ge0$.
+Since $R>0$, distance $3$ occurs and at most one other distance
+is missing. This proves the pair assertion.
+
+It remains to exclude $N=61440,122880$. Divide $m$ and $x$ by two.
+The divided word counts are integers and still satisfy all real
+inequalities above. Write $m/2=2z$ using the basis $B$, and
+$r=N/61440$. We need only enumerate
+\[
+     a z=46351r,\qquad 0\le 2z_d\le b_d r,\qquad
+     H_w(2z)/L\in\mathbb Z_{\ge0}\quad\text{for every row}.
+\]
+For $r=1,2$ there are respectively one and ten possibilities.
+To verify this, loop over $z_2,z_3,z_4$ in their ranges. The equation
+determines $z_5$ modulo $877$ since $1864$ is a unit modulo $877$,
+and then fixes $2z_6+z_7$. Test each remaining pair in range against
+the rows. Four more functions in the certificate, each with
+nonnegative sums on all its cubes, give a negative sum on at least
+one test for each of these eleven vectors. This contradicts
+\eqref{eq:cube}. Since $N$ is positive and divisible by $61440$,
+Theorem~\ref{thm:fourteen} follows.
+
+\input{parallel}

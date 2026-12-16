@@ -1,0 +1,168 @@
+\section{Deleting a unit or opening a three-unit cut}\label{sec:opening}
+
+Call a law balanced on a unit if it uses that edge once with
+probability $2/3$ and twice with probability $1/3$. Call a unit
+deletable in a law if, in every row, removing all copies of that
+edge leaves a connected graph. We first apply this to fixed
+terminals, following Wang \cite{Wang}.
+
+\begin{proposition}\label{prop:binarymark}
+In cases \textup{(i)}--\textup{(iii)} of \cref{thm:binary},
+and for the nine and twelve walks of \cref{thm:nine} and
+\cref{thm:twelve}, any specified unit can be made deletable.
+The law is balanced on every unit. These assertions also hold
+for \cref{thm:triple} under test \eqref{eq:P} throughout.
+\end{proposition}
+\begin{proof}
+For the local laws of \cref{sec:single} and \cref{sec:sixth}
+use \cref{lem:glue} starting at a triangle adjacent to either
+endpoint of the specified unit. It fills a bundle there.
+Both other bundles are positive, so remain connected after this
+deletion. Each later split adds a positive bundle joining its
+two parts, preserving connectivity after deletion. The same
+argument works for \cref{thm:triple} with \eqref{eq:P} throughout
+and the indicated choice of central triangle. In the two games
+start at an endpoint of the unit. Its other bundle is positive,
+and the first step assigns a positive third bundle. Again there
+is a connection even after deletion. In each construction the
+totals at assignment are one or two with the required mean.
+For the triple construction one can use the one-column form of
+the allocation at a chain, even for rational unequal block masses.
+\end{proof}
+
+For $n\ge3$, let $g$ be feasible for the standard $s,t$ path
+relaxation, with degrees one at $s,t$, two elsewhere and the
+cut bound reduced to one precisely on cuts separating them.
+Add the unit $st$ to form $x\in\SP(V)$, which also proves
+$g_{st}=0$. If \cref{prop:binarymark} applies to $x$, remove this
+unit. Shortcuts of an Euler trail in the single case, retaining
+its ends, and of a circuit in the double case give
+\[
+                     2P+C\le 4cg,
+\]
+where $P$ is the minimum Hamilton path cost from $s$ to $t$ and
+$C$ the minimum tour cost. This applies to the path LP optimum
+if such a $g$ is optimal.
+
+\subsection{The geometry of three unit edges}
+
+Suppose the support cut between red and blue leaves consists of
+exactly three units. In the hierarchy let $P_i$ be the tree path
+of unit $i$, for $1\le i\le 3$.
+
+\begin{lemma}\label{lem:fork}
+These three paths are vertex-disjoint. There is a unique nonleaf
+$o$ whose three branches contain one entire path each. In each
+of the three bundles at $o$ there is red weight $1/2$ and
+blue weight $1/2$, with no mixed link. In particular no such
+cut exists when $qx$ is integral for an odd $q$.
+\end{lemma}
+\begin{proof}
+A tree edge shared by two paths would give a tight support
+cut consisting just of those two units. Taking its symmetric
+difference with the given cut gives a support cut of weight
+one, impossible. Sharing a vertex would force a shared edge
+because the tree has maximum degree three. Contract the three paths
+in the tree and take their median. It is outside those paths.
+Indeed, if one path separated the other two, a tree edge of
+this path could split the other two paths from one another,
+while separating the endpoints of its own unit. Both shores of
+this tight cut would contain red and blue endpoints of a full
+unit. On a shore with a full unit and one split endpoint, the
+part of the color \emph{without} the split endpoint needs at
+least one same-color link weight leaving the shore, by its cut
+bound two. The opposite shore requires the other color in the
+same way. Together with the split unit this costs at least
+three. To see the required tree edge exists, the two attachments
+on the middle path are distinct by the degree bound, and any
+edge between the attachments works.
+
+Thus the median is the stated junction $o$. In any of its
+branches, red and blue each have exactly one unit of outgoing
+weight. Each needs at least one by the cut bound on that
+color in the branch, and the two weights sum to two. The
+three resulting degree-one equations in each color force
+the three half weights.
+\end{proof}
+
+Call the path from $o$ to the first vertex of $P_i$ the $i$th
+arm. Each cut along it again has red and blue weight one leaving
+its descendant shore. At an intermediate triangle the third
+branch contains no endpoint of a cut unit. It is monochromatic,
+since otherwise each color would need outgoing weight at least
+two on a cut of weight two. At the end of the arm the two
+branches away from $o$ have one endpoint each and are again
+monochromatic. A second color would need outgoing weight two
+in addition to the unit of the first. It follows that with the
+tree rooted at $o$, the two incoming bundles at every triangle
+on an arm are exactly the red and blue groups. At an intermediate
+triangle the new bundle has the color of the monochromatic
+branch. At the end the new bundle is the cut unit itself.
+
+\begin{theorem}\label{thm:binarythree}
+Under the hypotheses of \cref{thm:twelve}, for any specified cut
+of three units the twelve walks can be chosen to induce connected
+subgraphs on both shores in every row. All three units are then
+deletable in the same law. The same conclusion holds with $3q$
+walks if $qx$ is integral and \eqref{eq:P} holds at every nonroot
+branch when rooted at $o$.
+\end{theorem}
+\begin{proof}
+At the junction use $q$ blocks, naming rows $1,2,3$. In each row
+$i$ use a two-edge path with middle branch $i$ in each color.
+A half-weight group has $q/2$ labels. Use one of them on both rows
+of that group in a block, using each label in two blocks.
+Each label thus has four copies. A central bundle has total
+zero in one row, so we verify connectivity separately below.
+
+At the start of arm $i$ the red and blue totals have the same
+nonzero color $T_i$, odd in the rows other than $i$. No individual
+label has color $T_i$ in any block. An active one is used in
+row $i$ and in one other row. Consequently both predicates of
+\cref{sec:twelve} accept every possible initial request when
+$q=4$, and the activity bound holds. Apply \cref{lem:future}
+normally down each arm and in the attached monochromatic
+subtrees. In the other case use \cref{lem:two-cells} with the
+integral construction of \cref{sec:triples}. Each pending pair
+has nonzero common color and the required load bounds. Neither
+rule requires positivity of the individual bundles previously
+used at the junction.
+
+At a mixed triangle the two incoming groups have parity $T_i$
+blockwise. Every new bundle has this same parity and is positive.
+Along the arm the two groups on the next cut are the intact
+old group of the opposite color and the new bundle. Thus the
+parity on the arm persists and the unit at the end is doubled
+in row $i$ and single otherwise. The agreements on all remaining
+cuts imply even degrees as before. To see connectivity keep the
+red and blue parts of each mixed branch separate. Each color is
+connected on this quotient initially by its central path.
+At an intermediate split a positive new bundle joins the two
+parts in the split color. At the end of the arm there is just one
+part of each color, and the cut unit joins them. Every remaining
+split takes place in one color and has a positive new bundle.
+Hence both shores finish connected. Every unit is used and the
+label counts are unchanged from the required totals.
+\end{proof}
+
+The shore laws can be used separately. In each supported row one
+of the three ports is doubled, uniformly over the choice of port.
+To join shores from different points, condition on the same doubled
+port after any prescribed bijection. The parities match, connected
+shores join, and the expected internal loads are preserved.
+
+The Lean file \file{lean/Ports.lean} proves the two numerical
+cut implications used in \cref{lem:fork} and checks the three
+path choices, degree totals and color distinction at the junction
+in \cref{thm:binarythree}. Identifying the cuts from the tree
+and composing the remaining laws are outside the formal proof.
+
+For a separate implementation check, the program
+\file{src/binary_ports.py} with options \texttt{--all --save}
+tested 234\,657 individual marks on 45\,049 archived points of
+denominators two, three and four. It used the four-label algorithm
+also for halves. It found 1\,475 three-unit cuts, all in the even
+denominators, and verified internal connectivity on both shores
+for all twelve rows in each case. These rows and 36 single-mark
+examples can be replayed with \texttt{--check}. The tests concern
+the archive described below and are not needed for either proof.

@@ -1,0 +1,245 @@
+\documentclass[11pt]{article}
+\input{preamble}
+\input{ranges}
+\title{\bfseries Sparse subtour points and compulsory walks\\[5pt]
+\large A finite computation, a sharp bound away from three-unit cuts,\\
+and applications to fixed terminals}
+\author{Research note \quad$\cdot$\quad exact certificates and source included}
+\date{\limdate}
+\hypersetup{pdftitle={Sparse subtour points and compulsory walks}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the symmetric metric traveling salesperson problem at fixed
+support excess $k=|\supp x|-n$ of a subtour point $x$.
+Using two exact enumerations of weights and an integer verifier for
+walk distributions, we obtain a $4/3$ bound for $k\le\closedrange$.
+For extreme points of excess $4\le k\le\closedrange$ whose support has
+no cut consisting of exactly three unit edges, we obtain the sharp smaller
+constant $(4k-10)/(3k-7)$. We give extremal ladders for every $k\ge4$.
+For every $k\ge17$ we give a different family exceeding that formula
+and compute its exact compulsory ratio, which approaches $4/3$
+exponentially fast even with connected fractional subgraph.
+A second certificate test yields the joint inequality $2P+C\le4L_{st}$
+when a path optimum has at most $n+\pathrange$ positive edges.
+It also permits repeated composition across two and three edges.
+The order is unbounded in these results. The unrestricted four-thirds
+upper bound remains open.
+\end{abstract}
+
+\section{Statement and comparisons}
+
+Let $V$ have $n\ge3$ elements. For $S\subseteq V$ let $\de S$ denote
+the cut of $S$, and put $x(D)=\sum_{e\in D}x_e$. We use
+\[
+ \SP(V)=\{x\in\mathbb R_+^{\binom V2}:
+ x(\de v)=2\ (v\in V),\
+ x(\de S)\ge2\ (\varnothing\ne S\subsetneq V)\}.
+\]
+Every coordinate is at most one by the pair cuts.
+For a symmetric nonnegative metric $c$, let $C(c)$ be the minimum tour
+cost and $L(c)=\min_{x\in\SP(V)}cx$. The conjecture is
+$C(c)\le(4/3)L(c)$ for all such instances. Equivalently require
+$C(c)\le(4/3)cx$ simultaneously for every feasible $x$. Only an optimal
+$x$ immediately gives the LP-relative ratio for its instance. A
+counterexample would need $3C(c)>4cx$ for some feasible $x$.
+
+Write $G=(V,\supp x)$ for the simple support,
+$k=|E(G)|-n$ for the excess and $U=\{e:x_e=1\}$ for the units.
+A \emph{three-unit cut} consists of exactly three support edges, all
+belonging to $U$. A \emph{walk} means an integer multiplicity vector on
+$E(G)$ giving a connected spanning even multigraph.
+Throughout we can reduce positive multiplicities to one or two by
+subtracting pairs without affecting support or parity. Write
+$\beta(x)$ for the least $\alpha$ such that a distribution of walks
+uses every unit in every outcome and satisfies $\E W\le\alpha x$.
+The graph is connected, so this minimum is finite and attained.
+Shortcutting a cheapest Euler walk gives $C(c)\le\beta(x)cx$.
+
+\begin{theorem}\label{thm:sparse}
+Every feasible $x$ of excess at most $\closedrange$ satisfies
+$\beta(x)\le4/3$. Consequently $C(c)\le(4/3)L(c)$ whenever some
+optimal subtour solution has at most $n+\closedrange$ positive edges.
+\end{theorem}
+
+\begin{theorem}\label{thm:sharp}
+For $4\le k\le\closedrange$, among extreme points of excess exactly $k$
+without a three-unit cut,
+\[
+ \max_x\beta(x)=\sup_{x,c}\frac{C(c)}{cx}
+ =\rho_k\coloneqq \frac{4k-10}{3k-7}.
+\]
+Here $n$ is unrestricted, $c$ is a positive metric, and the points
+in the supremum satisfy the same hypotheses as in the maximum.
+An extreme point with a three-unit cut and excess at most
+$\closedrange$ has $\beta(x)=4/3$.
+\end{theorem}
+
+Indeed every walk using the three units crosses their cut an even
+number of times, at least four. This proves the last lower bound.
+It does not assert equality for an individual metric.
+The smaller constant is a statement about extreme points. In a
+decomposition of a nonvertex, new units and new three-unit cuts may appear.
+
+For distinct $s,t$, the standard path relaxation has $s,t$ degrees one,
+all other degrees two, and cut lower bounds one on separating cuts and
+two on other nonempty proper cuts. Write $L_{st}(c)$ for its minimum
+and $P(c)$ for the cheapest Hamilton path with these prescribed ends.
+
+\begin{theorem}\label{thm:marked}
+If some optimal standard path solution has at most $n+\pathrange$
+positive edges then
+\[
+                    2P(c)+C(c)\le4L_{st}(c).
+\]
+More generally the same inequality holds with $cg$ on the right in
+place of $L_{st}(c)$ for every feasible path point $g$ in that support range.
+\end{theorem}
+
+\paragraph{Baseline.}
+Cook, Hougardy and Petrich \cite{CHP,Bonndata} give exact finite-order
+gap computations through order 16 and on half-integral extreme points
+through order 18. Their general order-16 list has $6\,165\,914\,700$
+weighted isomorphism classes. Here the outer parameter is $k$.
+Villa, Vercesi, Barta and Mastrolilli \cite{n8} treat $k\le8$, extending
+the $n+6$ result, and Naser \cite{Naser} also reports $k\le8$.
+Barta, Mastrolilli, Vercesi and Villa \cite{AF} identify the asymptotic
+problem on growing unit paths using compulsory walks. We use that
+principle, and give a finite length expression to transfer sharpness.
+Wang \cite[Theorems 4.2 and 6.3]{Wang} proves the marked-core criterion
+and the joint path inequality for path excess at most six or order at
+most 13. Our tests additionally impose balanced marginals on \emph{all}
+units and a simultaneous deletion property on a prescribed three-unit
+cut. Fischetti \cite{Fischetti} and Wang have stronger restrictions on
+the number of equal-weight walks in their bounded-denominator results.
+We use general rational distributions. Our statements concern ratios
+to relaxation values. An approximation guarantee only against the optimal
+tour would not establish them.
+
+\section{Paths of units and the finite range}\label{sec:path}
+
+\begin{lemma}[Suppression]\label{lem:suppress}
+Subdividing units preserves feasibility, extremality in both directions,
+and excess. Each nonintegral feasible point reduces by suppressing
+degree-two vertices to a feasible point with simple support of minimum
+degree three. Every three-unit cut survives as a three-unit cut on
+reduction, and every such cut in the reduced point lifts.
+\end{lemma}
+\begin{proof}
+A cut separating old vertices crosses every subdivided edge separating
+those vertices at least once. A cut separating only new vertices has
+at least two crossings of a unit path. Conversely every old cut lifts
+by crossing each separated path exactly once. In a feasible convex
+decomposition, zeros and units are fixed. Thus path contraction projects
+any decomposition to the old one and any old decomposition lifts. The
+excess is unchanged.
+
+The support is biconnected. Every component after deleting an articulation
+would require at least two of that vertex's weighted degree, which is
+impossible. Degree two forces both incident edges to be units.
+Outside the integral cycle case, suppress maximal paths of such vertices.
+A path returning to its starting vertex would already give a cycle
+of units, hence the whole graph. A second unit path with the same
+endpoints would do the same. A direct positive edge parallel to a
+longer path would give more than $|S|-1$ induced weight on the path
+vertex set $S$, violating its cut. If $S=V$ the degrees force a tour.
+
+For a three-unit cut count crossings of each path modulo two. There must
+be surviving vertices on each side since the total number of crossings
+is odd. After suppression the cut still has odd size at most three
+and consists of units. Size one contradicts feasibility. Thus the three
+crossings are on distinct paths. In the reverse direction choose one
+crossing on each selected path.
+\end{proof}
+
+We call the reduced point a \emph{core}. To cover arbitrary feasible
+points on a support face, first decompose into vertices of that face.
+It is a face of $\SP(V)$ because only zeros are imposed. No positive
+coordinate is added, and original units are fixed. Suppress separately
+in each extreme point, then copy each compulsory multiplicity down its
+entire path. This proves the reduction for \cref{thm:sparse}.
+A tour has the immediate unit law consisting of that tour.
+
+\begin{lemma}\label{lem:range}
+A nonintegral extreme core of order $r$ and excess $k$ has
+$k+3\le r\le2k$. In particular $k\ge3$.
+\end{lemma}
+\begin{proof}
+The support has $m=r+k$ edges. Minimum degree three gives $3r\le2m$.
+The tight cut rows restricted to the support have rank $m$, since
+otherwise a small two-sided perturbation preserves all tight constraints
+and respects the strict ones. Orient all tight shores away from one
+fixed root. A maximal laminar family of tight shores spans these cut rows.
+To see this choose a shore $A$ with row outside the span crossing as few
+members of the family as possible. If it crosses none it could be added.
+For a member $B$ crossing $A$, intersection and union are tight by cut
+submodularity. No positive edge joins the two differences. Thus the
+two old rows sum to the two new ones, and some new row is outside
+the span. Neither new shore crosses $B$. A member laminar with both $A$
+and $B$ stays laminar with both new shores, contradicting minimality.
+A laminar family of nonempty subsets of $r-1$ points has size at most
+$2r-3$, by adjoining the ground set and singletons and counting internal
+nodes. Therefore $r+k\le2r-3$.
+\end{proof}
+
+\begin{lemma}[Finite subdivision formula]\label{lem:finite}
+Replace each unit $e$ by a path of length $h_e\ge1$ to get $x(h)$.
+For a reduced walk $w$ on the original support, with units optional, put
+\[
+ D_e(w)=
+ \begin{cases}
+  2(1-1/h_e)& e\in U,\ w_e=0,\\
+  w_e& \text{otherwise}.
+ \end{cases}
+\]
+Then
+\[
+ \sup_c\frac{C(c)}{c x(h)}
+ =\min_{\nu}\max_{e\in E(G)}\frac{\E_\nu D_e(w)}{x_e},
+\]
+where $\nu$ ranges over distributions on these walks.
+The values increase weakly with the lengths and have supremum $\beta(x)$.
+\end{lemma}
+\begin{proof}
+For the upper bound give each path its positive multiplicity throughout.
+For zero omit a uniform segment and double the others. Both stubs, if
+nonempty, attach to old endpoints. This is a connected even lift
+with the displayed expected loads per segment.
+
+By finite minimax the right side is
+$\max_{a\ge0,\ ax=1}\min_w aD(w)$.
+On each path assign cost $a_e/h_e$ per segment, using $a_e$ on unchanged
+edges. Take shortest-path closure. A tour expands to a closed spanning
+walk of the same cost. Reduce multiplicities to at most two.
+Parity is constant along each path. If even, it is intact and doubled or
+has exactly one gap, since two gaps isolate vertices. Suppress intact paths
+and discard stubs to obtain a connected spanning even multigraph on the
+old vertices. Its cost under $D$ equals the reduced cost. Thus $C$ is
+at least $\min_w aD(w)$ whereas the cost of $x(h)$ is at most one.
+Adding a positive constant to all off-diagonal distances and taking a
+limit handles zero distances. Equivalently compare $C$ directly to
+$(\min_w aD(w))\,cx(h)$ before the perturbation.
+
+At infinite lengths replace every omitted unit by a double, preserving
+connectivity and parity. This is precisely the compulsory problem.
+The finite and limiting values differ by at most
+$2/\min_{e\in U}h_e$ when $U$ is nonempty, by the same comparison
+of the objective for each distribution. For $U=\varnothing$ the
+formula already gives $\beta(x)$.
+\end{proof}
+
+This also proves the equivalence of the unrestricted conjecture with
+the compulsory upper bound on all cores. For example a strict compulsory
+violation by $\epsilon>0$ suffices after taking all lengths greater
+than $2/\epsilon$. A witness to the compulsory value $4/3$ alone does
+not yield a finite violating metric.
+
+\input{sparse-enum}
+\input{ladder}
+\input{thin}
+\input{marked}
+\input{envelope}
+\input{sparse-checks}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

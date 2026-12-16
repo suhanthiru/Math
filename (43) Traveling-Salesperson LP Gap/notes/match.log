@@ -1,0 +1,8 @@
+MATCH 6 orbits {3: 1} full {3: 1} seconds 0.16
+MATCH 7 orbits {4: 1} full {4: 2} seconds 0.1
+MATCH 8 orbits {4: 4, 5: 4} full {4: 13, 5: 4} seconds 0.11
+MATCH 9 orbits {5: 14, 6: 18} full {5: 19, 6: 21} seconds 0.11
+MATCH 10 orbits {5: 26, 6: 125, 7: 158} full {5: 93, 6: 146, 7: 167} seconds 0.24
+MATCH 11 orbits {6: 294, 7: 1372, 8: 1792} full {6: 391, 7: 1454, 8: 1841} seconds 1.85
+MATCH 12 orbits {6: 279, 7: 5050, 8: 19693} full {6: 629, 7: 5586, 8: 20278} seconds 8.42
+MATCH 13 orbits {7: 7997, 8: 91787} full {7: 9479, 8: 95211} seconds 55.36

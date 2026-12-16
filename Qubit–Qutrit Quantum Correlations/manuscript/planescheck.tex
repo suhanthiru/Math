@@ -1,0 +1,94 @@
+\section{Certificates for the general qubit measurements}
+\label{sec:planescheck}
+
+Here are the finite tests in Sections~\ref{sec:pearson}
+and~\ref{sec:allplanes}. All inputs are given explicitly.
+For the symmetric Hessian use the polynomial
+\[
+ (2-s)\left(\frac1{10}+\sum_{i=0}^{16}\frac{s^i}{2i+1}\right)-2
+\]
+on $0\le s\le1$. Its strict positivity is sufficient.
+
+For the two-variable signs use $0\le R\le1$ and the following
+three boxes and parameters. The small case can use the smaller
+$\lambda$ also for \eqref{eq:pearcriterion}.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$D$ & $u$ & $g$ & $\lambda$ & $q=\min v^2$\\
+\midrule
+$[0,9/64]$ & $1/25$ & $27/125$ & $(4+tm)/128$ & $0$\\
+$[9/64,1]$ & $0$ & $43/200$ & $(4+tm)/128$ & $49/576$\\
+$[9/64,1]$ & $0$ & $43/200$ & $1/8$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In all boxes $t=1-D,\ m=1-R,\ s=1-tm$. Use
+$C=\sum_{i=0}^5 s^i/(2i+3)$ for the first row and $1/3$ otherwise.
+Use $b,T_0,H,J,K_0,L$ from the proof of Lemma~\ref{lem:weakangle}.
+The first sign check is positivity of
+$[H(T_0-1)-T_0 L]/R$ after cancelling the polynomial factor.
+It gives the desired non-strict comparison even at $R=0$.
+
+For \eqref{eq:planepoly} set
+\begin{align*}
+ D_0&=CRu-g(u+CD),\qquad W=Htm\lambda ,\\
+ A&=tJ+8W,\quad P=L-W,\quad B^2=DRtK_0^2,\quad B\ge0,\\
+ D_1&=mD_0+\lambda(8P-tJ).
+\end{align*}
+The required sign is
+$A-2Bv+Pv^2>0$ on $\sqrt q\le v\le\sqrt8$, with $m,t>0$.
+Direct expansion gives
+\[
+          JL-DRK_0^2=m^2 H D_0,\qquad
+          AP-B^2=HtmD_1 .
+\]
+Here $H>0$. Thus if $D_0,J$ are positive we can omit the
+nonnegative $W(8-v^2)$ and use positive definiteness.
+Alternatively $P,D_1$ positive suffice directly. Otherwise one
+can check both endpoint signs, comparing $A+qP$ with
+$2B\sqrt q$ and $tJ+8L$ with $2B\sqrt8$ by squaring with positive
+left sides. In addition to those signs it suffices that
+$P\le0$, or $B\ge\sqrt8 P$, or $B\le\sqrt q P$, since then
+the minimum occurs at an endpoint. Another sufficient test with
+the endpoint signs is $A>\sqrt8 B$: in barycentric coordinates
+on $[0,\sqrt8]$ all three quadratic coefficients are positive.
+If $D_1>0$ and the endpoints are positive, either $P>0$
+or concavity suffices.
+
+\paragraph{Rational verification.}
+The program \path{src/check_planes.py} maps each box affinely
+to the unit square and converts polynomials to tensor Bernstein
+coefficients. In degree $n$ the coefficients of $x^j$ are
+$\binom ij/\binom nj$ for $i=0,\ldots,n$, by the binomial theorem.
+Common positive factors are cleared.
+On a subbox take a sign only if all these integer coefficients
+are strictly positive. Bisect the first coordinate if its width
+times $0.7$ for the first row or $1.15$ otherwise is at least
+the second width. Successive additions of neighboring coefficients
+give the halves by midpoint subdivision after clearing powers
+of two. The two determinant identities are also tested symbolically.
+The symmetric curvature bound takes three intervals.
+All three transverse comparisons hold without subdivision.
+For the quadratic signs there are $16,5,12$ terminal boxes of
+maximum depths $8,4,11$.
+
+\paragraph{Independent integer verification.}
+The program \path{src/check_planes.rs} evaluates intervals directly
+in units of $2^{-47}$. Multiplication uses signed 128-bit integers
+with overflow checks and division rounded outwards.
+For the transverse comparison it instead tests positivity of
+\[
+   H[T_0(b-1)+C+u]-D T_0[bH-(b-mC)^2],
+\]
+which is $b$ times the cancelled polynomial above.
+It uses the square root of the interval for $tDR$ and bounds
+$B=\sqrt{tDR}\,K_0$, checking $K_0\sqrt{tDR}\ge0$ wherever used.
+Besides the determinant and endpoint tests it permits a positive
+mixed coefficient on $[\sqrt q,\sqrt8]$, namely
+$A+\sqrt{8q}P-(\sqrt q+\sqrt8)B>0$.
+Bisect $D$ when three times its width exceeds twice the width
+of $R$, otherwise bisect $R$. This gives $9{,}129$, $1{,}582$
+and $805$ terminal boxes, at maximum depths $19,17,19$.
+The symmetric bound takes 95 intervals. Neither calculation
+reads a partition or floating-point sign from the other.

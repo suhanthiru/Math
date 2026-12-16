@@ -1,0 +1,144 @@
+\subsection{How small the remaining side has to be}\label{sec:nine}
+
+Consider the remaining pair of essential triangles $wab,w'cd$.
+Cutting along them gives two annuli. Indeed cutting one nonseparating
+curve gives an annulus, in which the other is essential. The band
+$Q$ joins the two boundary circles of one annulus along $ab$ and $cd$.
+Removing the band leaves a disk $D$ with the six \emph{distinct}
+boundary vertices
+\[
+            (0,1,2,3,4,5)=(w,b,c,w',d,a).
+\]
+Call the other annulus $R$. Its oriented boundaries can be read as
+$wab$ and $w'cd$. On the cubic side $D$ has one split vertex $y$ at
+edges $1,4$ and $R$ has the other split vertex $x$. Hence the
+projection of Section~\ref{sec:hex} again applies at $D$. Number the
+five ends of the fragment from $R$ in the \emph{same} order as on
+$D$, including $m$ last.
+
+\input{fig_strip}
+
+The five-end support of $R$ with $x$ restored is nonempty. To see
+this, identify $b,c$ to $h$ by a band from one annular boundary to
+the other, shrinking its seam to a point. More explicitly, attach a
+strip to short intervals centered at $b,c$ with orientation respected,
+then contract the segment joining their midpoints in the strip. The
+new boundary walk is $h,w,a,h,d,w'$. This construction can be
+understood just by filling this walk with a disk in the ribbon map.
+The sectors at $h$ are the two old link intervals separated by the
+two sectors of the filling. The surface is a torus after filling,
+since joining the two circles gives a punctured torus.
+Use the triangle $ahd$ and cone the remaining pentagon to a fresh
+center. There is no loop, since $bc$ belongs to $Q$ and is absent
+in $R$. The new edge $ad$ is likewise absent there. All repetitions
+are doubles at $h$. By Lemma~\ref{lem:star}, we can color this map.
+The colors on $ab$ and $cd$ differ by the triangle at $h$. Thus
+$x$ can be restored, with their sum on $m$ as required.
+
+For an allowed set $M$ of five-position pairs, let $C(M)$ be the
+graph obtained from its complement in $K_5$ by repeatedly deleting
+edges incident with points of degree one. The result is independent
+of the deletion order, since no subgraph having minimum positive
+degree at least two can lose any of its edges. If $M$ is the actual
+projection set of $D$, the support of the restored annulus is contained
+in $C(M)$ by the switching argument on five ends. In particular
+$C(M)$ is nonempty.
+
+First suppose $D$ chordless. In addition to the 45 disk tests use
+21 more. Identify each nonadjacent pair of vertices across the
+exterior. There are three identifications giving two triangles, and
+six leaving a digon and a quadrilateral. Test each of the latter
+with both diagonals separately and with the four-wheel. The digon
+only requires the same label at the identified corners, and no loop
+is created in the chordless disk. For each of the $2^{10}$ masks $M$,
+apply $\mathcal K$ to the words with no projection or projection in $M$,
+just as for the star. Exactly 170 masks survive all 66 tests. The
+following table lists \emph{all} those with $C(M)$ nonempty.
+Here $H$ is the six-wheel. The disk $H_{ij}$ has two adjacent centers
+with common neighbors $i,j$ on the rim, with one center triangulating
+each of the two rim arcs between them. We use it for opposite $i,j$.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+$M$ & $C(M)$ & replacement\\
+\midrule
+$01,03,04,12,23,24$ & $13,14,34$ & $H_{25}$\\
+$01,02,03,04,12,23,24$ & $13,14,34$ & $H_{25}$\\
+$01,03,12,14,23,34$ & $02,04,24$ & $H_{14}$\\
+$01,03,12,13,14,23,34$ & $02,04,24$ & $H_{14}$\\
+$02,04,13,14,24,34$ & $01,03,12,23$ & $H$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each row the replacement has projection disjoint from $C(M)$.
+For $H$, use the at-most-three-labels test. For $H_{ij}$, give the
+centers distinct labels absent on their respective arcs including
+endpoints. The replacements use fresh interior vertices and add no
+chords. They therefore give simple patches. They cannot permit a
+coloring restoring $m$, so have support $\AD$. By minimality $D$ had
+at most eight triangles in the first place.
+
+If $D$ has chords, split it along all of them. Each remaining cell
+is a triangle or a chordless disk of perimeter four or five. The
+triangle is a single face. The other two cells must be wheels. Indeed
+the wheel replacements for disks avoiding $Q$ in
+Sections~\ref{sec:four} and \ref{sec:five} required only that the disk
+was chordless. No independence condition on its exterior was used.
+Consequently all chorded cases are obtained by dissecting the hexagon
+and coning the nontriangular cells. They also have at most eight
+triangles.
+
+Here are details verifying the small end of the calculation. A
+chordless hexagonal disk with $d$ triangles has $(d-4)/2$ interior
+vertices. With one it is $H$. With two they must be adjacent, with
+two common boundary neighbors. This follows by following the third
+vertex across the six rim edges, since a change requires a triangle
+on the interior edge and that edge has only two sides. Neither gap
+between the changes can have length one, which would give an interior
+vertex of degree three. This adds nine possibilities to the 45
+dissections counting $H$. For each possibility perform the following
+finite test.
+\begin{enumerate}
+\item Discard a disk with a chord $15$ or $24$, as these edges already
+occur in $Q$. Require the four triangles on edges $0,2,3,5$ to be
+distinct by independence. Attach $y$ to the triangles on $1,4$,
+requiring a simple graph.
+\item For each of the 31 words, try all four labels on each interior
+vertex and keep the word if all edges have distinct endpoint labels.
+Form the mask $M$ of its nonzero projections over the retained words.
+Reject if $C(M)$ is empty.
+\end{enumerate}
+The counts, in order of $d=4,6,8$, are $(14,28,12)$ initially,
+$(6,17,12)$ after step 1 and $(6,5,2)$ after step 2.
+The six disks on four triangles have diagonal sets
+\[
+\begin{array}{lll}
+02,25,35 & 03,13,35 & 02,03,35\\
+04,13,14 & 03,04,13 & 02,03,04 .
+\end{array}
+\]
+On six triangles there are $H$ and the four disks with just one
+chord from $\{04,35,13,02\}$. On eight triangles only $H_{14}$
+and $H_{25}$ remain. In each four-triangle case the inner dual is
+a path whose ends are joined through $y$. In each six-triangle case
+adding $y$ gives the three paths of lengths $2,3,3$ and $y$ belongs
+to a five-cycle. For the last two cases the centers, say $s,t$,
+are joined along two triangular faces. In $H_{14}$, starting at
+$y$, one five-cycle goes through the triangles on $bc$, on $bst$,
+on $dst$ and on $da$, then returns to $y$. The other case follows
+by reflection. This proves Theorem~\ref{thm:five}. The calculations
+are in \file{src/hex_disk.py}, with every small adjacency list in
+\file{results/hex_disk.json}.
+
+\begin{corollary}\label{cor:nine}
+In the closure of a smallest $\AD$ patch, every cyclic cut of size
+at most five has a side on at most nine vertices.
+\end{corollary}
+\begin{proof}
+The only remaining case is a dependent five-cut. Move a vertex with
+at most one internal edge to the other side. No cycle is destroyed.
+This must leave a four-cut by Lemma~\ref{lem:reduced}. Its square
+side cannot be the enlarged side because the original side already
+contained a cycle in a triangle-free graph. Thus the original side
+that lost a vertex had five vertices.
+\end{proof}

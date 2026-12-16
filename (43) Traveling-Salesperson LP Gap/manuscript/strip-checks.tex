@@ -1,0 +1,95 @@
+\section{Construction and verification}
+Each new conditional choice can be implemented by matching probability
+intervals. In particular, proportional assignments of many terminal
+copies need no product support. Intersect one common unit interval
+with the cumulative probability intervals of all the choices.
+The resulting list has length at most the sum of their lengths.
+Likewise choose all the step matchings in the balanced proof with
+one common uniform variate independent of the exterior.
+For the weighted propagation, at each step match masses within
+the finitely many parity states and split the blank rows according
+to residual capacities. This adds a bounded number of rows per step.
+The last fixed-dimensional polytope requires only a constant-size
+linear program. Alternatively after any step reduce support by
+preserving used edge means and the pending state marginals in a
+basic feasible mixture. These systems have polynomially many
+constraints and bounded integer row data. Rational probabilities
+have polynomial bit size by the basic solution determinant bound,
+or by using products of the successive local allocation denominators.
+For arbitrary real inputs the existence statements follow from the
+same finite convex hulls.
+
+The accompanying commands use paths relative to the project root.
+\begin{verbatim}
+python src/check_strip.py
+python src/check_gap_strip.py
+python src/check_one_step.py
+python src/gap_test.py --length 3 4 5 7 13 31 --sample 0
+lean lean/Strip.lean
+lean lean/Adaptive.lean
+lean lean/Glue.lean
+\end{verbatim}
+The Python checkers require only the standard library. The first recomputes
+the three vertex sets by determinants and audits the data in
+\file{cert/strip.jsonl}, \file{cert/strip2.jsonl} and
+\file{cert/branch.jsonl}. The discovery program
+\file{src/strip_laws.py} uses integer double description and an
+LP solver to propose the laws, followed by rational reconstruction.
+It is not needed for verification. The second checker independently
+computes the vertex set for \cref{lem:6507}, using nonnegative
+equations as described there, and checks the gap archive.
+The third checks the shorter table of \cref{thm:one} with the
+same elimination code and separate equations. Discovery commands are
+\begin{verbatim}
+python src/gap_strip.py 0 --far 2 --extras 4 --all
+python src/one_step.py --level 3 --limit 2
+\end{verbatim}
+Use \texttt{--output} and the corresponding compressed filename
+to write new tables. These two discovery scripts need SciPy.
+The fourth check above exercises the longer construction on rational
+inputs with $p<2/3$. For each $h$, modify the two-step input domain
+by imposing $h(2-3p)\le6g$ in place of $3t\le1$.
+Use each vertex satisfying $p<2/3$ to seed one strip by inserting
+intermediate weights and choosing compatible couplings.
+The code decomposes the final two steps by exact successive
+subtractions of compatible table vertices, and reconstructs
+every physical edge on the full strip. These are tests of the
+construction, with no claim to enumerate all longer strips.
+The six runs give $8\,146$, $8\,547$, then $8\,694$ inputs
+at each remaining length, or $51\,469$ in total.
+
+For the
+inductive part of \cref{thm:adaptive}, the group interval and pair
+allocations can be made by elementary rational operations. The
+input probabilities to the next step are determined by the prescribed
+gap mass, the two terminal bit marginals and pair choices, with
+a constant number of states. Alternatively use a basic feasible
+allocation of those constant-size tables at each step. The
+coefficients of each constraint matrix are bounded integers, so the
+new denominator divides the previous common denominator times a
+bounded determinant after clearing the original input denominators.
+
+With Lean 4.37.0, the file \file{lean/Strip.lean} verifies parity
+for both modes of the balanced rule, separation and fit of the
+gap reservations, the $h=2$ gap adjustment and the allocation
+inequalities at all integral scalings. In the latter calculation
+total mass is $3w$, $q$ is mass per gap position, and the allocated
+masses are $a=w-q$ and $b=p-2a$. The file
+\file{lean/Adaptive.lean} checks the integer-scaled residual
+capacity lemma, the simultaneous pair maxima, the within-row
+inequality and the propagation arithmetic of \cref{thm:adaptive},
+including the local parity formula.
+The file \file{lean/Glue.lean}
+also verifies the permutation matching step for equal integer
+histograms after row replication. These proofs cover local arithmetic
+and matching. The graph arguments, gap redistribution and coverage
+by signed minors are mathematical arguments and executable checks
+outside those Lean theorems.
+
+\paragraph{Limits of the reductions.}
+The extension test fixes the original exterior and requires positive
+rungs. Its failure would still allow changing the exterior distribution
+or, with unsubdivided rungs, using some zero rung multiplicities.
+Positive rungs in the two-column case may require the extra
+diagonal conditions of \cref{thm:one}. No conclusion about
+a general subtour point follows from the presence of a unit alone.

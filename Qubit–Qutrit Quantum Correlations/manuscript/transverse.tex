@@ -1,0 +1,226 @@
+\section{Neighborhoods of the nonproduct equality states}\label{sec:transverse}
+We next show that the equalities in Theorem~\ref{thm:equality} do not
+produce violations by arbitrarily small perturbations, except possibly
+at products. The perturbations can change both marginals and the rank.
+
+Write the state and its $Z$ pinching as
+\[
+ \rho=\begin{pmatrix}P&C\\ C^\dagger&T\end{pmatrix},\qquad
+ \sigma=P\oplus T,\qquad
+ p=\Tr P,\quad q=\Tr T,\quad c=\Tr C,\quad \beta=P+T.
+\]
+Use $L$ for the logarithmic mean, set to zero if an argument is zero.
+Let $P_i,T_j$ be the respective eigenvalues in eigenbases $(u_i),(v_j)$.
+Use $B'_{ij}=\langle u_i,Bv_j\rangle$ for a matrix between these bases.
+Assume $pq>0$ and put $b_j=\langle r_j,\beta r_j\rangle>0$ for the
+$R$ outcomes, omitting zeros. Define
+\begin{align}
+ \mathcal E(C)&=\sum_{P_i T_j>0}\frac{|C'_{ij}|^2}{L(P_i,T_j)},&
+ \Delta&=\max\left\{\frac{|c|^2}{pq},
+       \max_j\left(\frac{2\Re\langle r_j,C r_j\rangle}{b_j}\right)^2\right\},
+ \label{eq:delta}\\
+ \kappa(P,T)&=\sup_{w,F}
+ \frac{\sum_{ij}L(P_i,T_j)|(wI+F)'_{ij}|^2}
+ {L(p,q)|w|^2+\Tr\beta F^2/2} . \label{eq:kappa}
+\end{align}
+The supremum uses $w\in\mathbb C$ and Hermitian $F$ diagonal in $R$
+with $\Tr\beta F=0$, over positive denominators. It is a real
+generalized eigenvalue problem of dimension at most four. A zero
+outcome affects neither form. Positivity of $\rho$ forces
+$C'_{ij}=0$ if $P_i T_j=0$.
+
+\begin{theorem}[Stability at one informative setting]\label{thm:transverse}
+For $\Delta<1$,
+\begin{equation}\label{eq:transverse}
+ G(\rho)\ge G(\sigma)+
+       \mathcal E(C)\left(1-\frac{\kappa(P,T)}{1-\Delta}\right).
+\end{equation}
+For every nonproduct equality state $\sigma$ of the form
+\eqref{eq:equality}, one has $\kappa(P,T)<1$.
+Consequently each nonproduct equality state in
+Theorem~\ref{thm:equality} has a relative open neighborhood in the
+\emph{entire} state space on which CQC holds. In these neighborhoods
+equality requires the same one-setting form, up to the fixed exchange
+of settings.
+\end{theorem}
+
+\subsection{The finite estimate}
+The exact difference in gaps is
+\[
+ G(\rho)-G(\sigma)=
+ D(\rho\Vert\sigma)-D(\rho_A\Vert\Delta_Z\rho_A)-I_R .
+\]
+The first term is at least $\mathcal E(C)$. Indeed the Schur expansion
+as in \eqref{eq:det}, now with unscaled matrices and
+$M_s=(P+sI)^{-1/2}C(T+sI)^{-1/2}$, gives a sum with coefficients
+$1/n$. Keep the first term and integrate
+$[(P_i+s)(T_j+s)]^{-1}$ to get $1/L(P_i,T_j)$. For the marginal
+the same series has squared singular value
+$|c|^2/[(p+s)(q+s)]\le\Delta$, hence is at most
+$|c|^2/[(1-\Delta)L(p,q)]$ by a geometric series. The $R$ conditional
+$X$ biases $x_j=2\Re\langle r_j,C r_j\rangle/b_j$ lie in
+$[-\sqrt\Delta,\sqrt\Delta]$, where $-h$ has second derivative at
+most $1/(1-\Delta)$. Thus
+\[
+ (1-\Delta)\big[D(\rho_A\Vert\Delta_Z\rho_A)+I_R\big]\le
+ |c|^2/L(p,q)+\tfrac12\sum_j b_j(x_j-2\Re c)^2 .
+\]
+The last expression is the supremum of
+$(\Re\Tr C^\dagger(wI+F))^2$ divided by the denominator of
+\eqref{eq:kappa}, by real Euclidean duality. Weighted Cauchy--Schwarz
+bounds it by $\kappa\mathcal E(C)$, proving \eqref{eq:transverse}.
+Here $G(\sigma)=I(Z:B)_\sigma-I(Z:Q)_\sigma\ge0$.
+
+\subsection{A scalar estimate for the logarithmic mean}
+Put
+\[
+ f(d)=1-2L((1+d)/2,(1-d)/2)=1-1/T(d^2),\qquad -1\le d\le1 ,
+\]
+where $T(\cdot)$ on this line is the function of Section~\ref{sec:qubit}.
+Use continuous endpoint values. In particular $f(0)=0$ and
+$f(\pm1)=1$.
+\begin{lemma}\label{lem:mean}
+The function $f$ is strictly convex. For $a,t>0$, $a+t=1$, real
+$h_0,h_1$ and $d,e\in[-1,1]$, one has, with $z=ad+te$,
+\begin{equation}\label{eq:mean}
+ f(z)(ah_0+th_1)^2\le
+ af(d)h_0^2+tf(e)h_1^2+\frac{at}{3}(d+e)^2(h_0-h_1)^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $|d|<1$ approximate $T(d^2)=\int_0^1(1-u^2d^2)^{-1}du$
+by equal-weight midpoint sums. With $A$ diagonal in the squared
+midpoints, $v$ the unit constant vector and $b=A^{1/2}v$, write
+$B=A-bb^\dagger$. Then $0\preceq B\preceq I$. For the midpoint
+sum $T_N=v^\dagger(I-d^2A)^{-1}v$ the rank-one inverse formula gives
+\[
+ 1-T_N^{-1}=d^2 b^\dagger(I-d^2B)^{-1}b .
+\]
+Indeed $T_N=1+d^2 b^\dagger(I-d^2A)^{-1}b$. Therefore $f$ is a
+pointwise limit of nonnegative combinations of
+$f_\lambda(d)=d^2/(1-\lambda d^2)$, $0\le\lambda\le1$, with total
+weight $\|b\|^2\to1/3$. Since $f_\lambda(d)-d^2$ is convex by
+its series, $f(d)-d^2/3$ is convex, proving strictness for $f$.
+
+For a single $f_\lambda$ use $N_0=ad^2+te^2+2de$.
+Here $1+\lambda N_0=a(1-\lambda e^2)+t(1-\lambda d^2)
++\lambda(d+e)^2>0$ in the interior. The Jensen difference is
+\[
+ J=af_\lambda(d)+tf_\lambda(e)-f_\lambda(z)
+  =\frac{at(d-e)^2(1+\lambda N_0)}
+  {(1-\lambda d^2)(1-\lambda e^2)(1-\lambda z^2)} .
+\]
+In the variables $ah_0+th_1$ and $h_0-h_1$, the quadratic form
+$af_\lambda(d)h_0^2+tf_\lambda(e)h_1^2-f_\lambda(z)(ah_0+th_1)^2$
+has leading coefficient $J$, off-diagonal entry
+$at(f_\lambda(d)-f_\lambda(e))$, and last coefficient
+$at(tf_\lambda(d)+af_\lambda(e))$. When $d\ne e$, completing
+the square leaves the last coefficient
+$-atN_0/(1+\lambda N_0)$ by substitution. This is at least
+$-at(d+e)^2$ since $N_0/(1+\lambda N_0)\le N_0\le(d+e)^2$.
+When $d=e$ the original form is nonnegative. Average these
+inequalities with the weights just obtained and pass to the limit.
+Continuity includes the endpoints.
+\end{proof}
+
+\subsection{Strictness at every nonproduct equality state}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:transverse}]
+Assume \eqref{eq:equality}. Diagonalize $\beta,D$ simultaneously,
+writing their eigenvalues as $\beta_i,d_i$, so
+$P_i=\beta_i(1+d_i)/2$, $T_i=\beta_i(1-d_i)/2$ and
+$z=p-q=\sum_i\beta_i d_i$. The $d_i$ are nonconstant on the
+positive weights. In particular $pq>0$, and every $b_j>0$.
+Indeed for rank two a zero $b_j$ would make the kernel of $\beta$
+an $R$ eigenray invariant under $D$, forcing the $Q$-diagonal $D$
+to be scalar. Rank one cannot occur.
+
+Set $\gamma(u,v)=u+v-2L(u,v)$. The imaginary part of $w$ in
+\eqref{eq:kappa} decouples in this eigenbasis since $F$ is Hermitian.
+For it the strict inequality follows from
+$\sum_i\beta_i f(d_i)>f(z)$ by Lemma~\ref{lem:mean}.
+For real $w$ put $H=wI+F$. Then $w=\Tr\beta H$.
+By subtracting the numerator from the denominator and doubling,
+strictness reduces to
+\begin{equation}\label{eq:offdiag}
+ \sum_{ij}\gamma(P_i,T_j)|H_{ij}|^2
+        > f(z)(\Tr\beta H)^2,\qquad H\ne0 .
+\end{equation}
+Here we used $\sum_{ij}(P_i+T_j)|H_{ij}|^2=\Tr\beta H^2$.
+
+If $D$ has simple spectrum we can use $Q$ as the common eigenbasis.
+Then $H$ is Hermitian circulant, so its diagonal entries all agree.
+Strict Jensen proves \eqref{eq:offdiag} from just the diagonal
+terms unless the common entry is zero. In that case equality would
+imply $PH=HT$ since $\gamma(u,v)=0$ precisely for $u=v$.
+
+In the remaining case let $d_0=d$ be the simple eigenvalue of $D$
+and $d_1=d_2=e$ the repeated one. In the common eigenbasis the
+first ray is a $Q$ ray, and the other two are rotated within its
+orthogonal complement. Put
+\[
+ a=\beta_0,\quad t=\beta_1+\beta_2,\quad h_0=H_{00},\qquad
+ h_1=(\beta_1 H_{11}+\beta_2 H_{22})/t .
+\]
+Both weights are positive. In $Q$ coordinates the three diagonal
+entries of $H$ are $h_0$ and every off-diagonal entry has the same
+modulus $m$. The complementary two-dimensional block has eigenvalues
+$h_0\pm m$. Consequently
+\[
+ |h_1-h_0|\le m,\qquad |H_{01}|^2+|H_{02}|^2=2m^2 .
+\]
+For each $j=1,2$ the mean estimate \eqref{eq:simpson} in scalar
+form gives
+\begin{align*}
+ \gamma(P_0,T_j)+\gamma(P_j,T_0)
+ &\ge \tfrac23\big[(\sqrt{P_0}-\sqrt{T_j})^2+
+                         (\sqrt{T_0}-\sqrt{P_j})^2\big]\\
+ &\ge a(d+e)^2/6 .
+\end{align*}
+For the second line write the sum of squares as
+$\|\sqrt a\,u-\sqrt{\beta_j}\,v\|^2$, for the two unit square-root
+probability vectors of binary laws with biases $d,-e$. Projecting
+off $v$ bounds this below by $a(1-\langle u,v\rangle^2)$, which
+is at least $a(d+e)^2/4$ by Cauchy--Schwarz applied to
+$\sum_i |u_i-v_i|(u_i+v_i)$.
+The left side of \eqref{eq:offdiag} is therefore at least
+\[
+ af(d)h_0^2+tf(e)h_1^2+\tfrac a3(d+e)^2m^2 .
+\]
+Lemma~\ref{lem:mean} suffices, with strictness if $(d+e)m\ne0$
+since $t<1$. When $m=0$ use strict Jensen for a nonzero constant
+$H$. When $d+e=0$, $f(d)=f(e)>f(z)$, so equality can occur only
+if $\Tr\beta H=0$ and the whole left side vanishes. Again $PH=HT$.
+
+Finally, $PH=HT$ and its adjoint imply $[\beta,H]=0$ and
+$\beta(DH+HD)=0$. A nonzero scalar restriction of $H$ to the
+support would force $D$ to vanish there. A nonscalar restriction
+is impossible by the anticommutation argument of
+Theorem~\ref{thm:equality} with $F$ replaced by $H$. A zero
+restriction implies $\Tr\beta H^2=0$ and hence $H=0$ since all
+$b_j>0$. This proves \eqref{eq:offdiag} and hence $\kappa<1$
+by compactness.
+
+In a neighborhood of this state all the $b_j,p,q$ stay positive.
+The numerator form in \eqref{eq:kappa} is continuous, including at
+zero eigenvalues, by continuity of the logarithmic mean (or by
+taking convergent subsequences of diagonalizing unitaries).
+Writing $F$ as a diagonal observable minus its $\beta$ mean gives
+a continuous parametrization using two fixed independent contrasts.
+The denominator is positive definite, so $\kappa$ is continuous.
+At the reference state $\Delta=0$. Thus $\kappa+\Delta<1$ persists
+in a neighborhood, proving the claim by \eqref{eq:transverse}.
+When $C=0$ use Theorem~\ref{thm:equality}. Products form a closed
+set and can be excluded by shrinking the neighborhood.
+\end{proof}
+
+\begin{corollary}\label{cor:limits}
+Any sequence of violations converging to a state with a fair qubit
+readout must converge to a product. In particular, on each compact set
+$I(A:B)\ge \eta>0$, some uniform strip $\min(|x|,|z|)<\delta_\eta$
+obeys CQC.
+\end{corollary}
+\begin{proof}
+Continuity forces a fair-readout limit of violations to be an
+equality state. Apply Theorems~\ref{thm:equality} and
+\ref{thm:transverse} and use sequential compactness.
+\end{proof}

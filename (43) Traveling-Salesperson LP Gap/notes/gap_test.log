@@ -1,0 +1,7 @@
+PROPAGATION_OK 3 input pool 8146 tested 8146 peak 55 {'max': 2828, 'within': 5210, 'blend': 108}
+PROPAGATION_OK 4 input pool 8547 tested 8547 peak 66 {'within': 8096, 'max': 7574, 'blend': 1424}
+PROPAGATION_OK 5 input pool 8694 tested 8694 peak 66 {'within': 12583, 'max': 11568, 'blend': 1931}
+PROPAGATION_OK 7 input pool 8694 tested 8694 peak 71 {'within': 20929, 'max': 18954, 'blend': 3587}
+PROPAGATION_OK 13 input pool 8694 tested 8694 peak 94 {'blend': 8549, 'max': 41313, 'within': 45772}
+PROPAGATION_OK 31 input pool 8694 tested 8694 peak 129 {'within': 120152, 'max': 107778, 'blend': 24196}
+LIFT_TEST_OK {'max': 190015, 'within': 212742, 'blend': 39795, 'instances': 51469}

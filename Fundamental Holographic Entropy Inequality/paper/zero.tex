@@ -1,0 +1,13 @@
+\subsection{Arbitrarily many parties}
+\begin{cor}
+For every \(n\ge8\) there is a superbalanced facet with the same obstruction as \(T_8\) and least realizable multiplier two.
+\end{cor}
+\begin{proof}
+Use balanced zero-lifting \cite[Thm.~5 and surrounding discussion]{avis}. Here is a direct rank argument. Append a fresh terminal \(Z\) with no incidence in any term. Validity follows by treating \(Z\) and \(O\) as a single terminal. The additional pin duplicates the purifier. Neither the full problem nor pairwise compatibility changes. Superbalance persists.
+
+Old tight graphs with \(Z\) isolated give \(2^n-2\) independent rows with \(S(IZ)-S(I)=0\). For the \(2^n\) difference coordinates, including \(I=\varnothing\), assign the old named terminals the star weights \(1,2,\ldots,2^{n-1}\) in powers of two. Write \(W=2^n-1\) and \(w_I\) for subset sums. Assign \(Z\) weight \(W\) and \(O\) weight \(2t\) for \(t=0,\ldots,W\). Then
+\[
+ S(I)=w_I,\qquad S(IZ)-S(I)=W-2(w_I-t)_+.
+\]
+Balance makes these graphs tight. In subset-sum order, consecutive row differences are twice the indicators of successive final segments starting at \(1,\ldots,W\). The row at \(t=W\) is a nonzero constant. They span all \(2^n\) difference coordinates. This proves rank \(2^{n+1}-2\) and can be iterated. The same construction starting with full-rank old graphs instead of tight ones proves full dimensionality by induction from one named terminal.
+\end{proof}

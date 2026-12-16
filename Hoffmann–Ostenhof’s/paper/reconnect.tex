@@ -1,0 +1,79 @@
+\subsection{Two reconnections at a black edge}\label{sec:reconnect}
+
+Call $f$ a \emph{partner} of $e$ if some even 2-factor has two
+distinct circuits joined by both $e$ and $f$, with $e\ne f$ outside
+the factor. Denote the set of such edges by $P(e)$. The two edges
+must be disjoint. Color the factor alternately and give the remaining
+matching one color $a$. On each of the two circuits choose an arc
+from an end of $e$ to an end of $f$. Adding $a$ around the circuit
+made of these arcs and $e,f$ gives a flow with exactly two zeros.
+Thus partnership implies joint removability. Corollary~\ref{cor:pairs}
+requires the stronger property of partnership.
+
+Let $e=uv$ be black. Write $p_0,q_0$ for the other edges at $u$,
+and $p_1,q_1$ for the other edges at $v$, taking either order at $v$.
+Remove $u,v$ and join the outer ends of $p_0,p_1$ by $p$ and of
+$q_0,q_1$ by $q$. Call this graph $H$. The two orders give two
+reconnections. Neither creates a loop since $e$ belongs to no digon
+or triangle by Theorem~\ref{thm:short}. Keep any parallel edges.
+
+\begin{proposition}\label{prop:reconnect}
+Each reconnection has half as many Tait colorings as $G$. In every
+one, $p,q$ have distinct colors. The following tests hold for either
+reconnection, with exposure taken over all colorings.
+\begin{enumerate}
+\item For a black edge $f$ of $G$ disjoint from $e$, its copy in $H$
+is white exactly when $G-\{e,f\}$ admits a nowhere-zero $4$-flow.
+It is exposed in $H$ exactly when $f\in P(e)$ in $G$.
+\item The new edge $p$ is white exactly when $G-\{p_0,p_1\}$ admits
+a nowhere-zero $4$-flow. If both $p_0,p_1$ are black in $G$, then $p$
+is exposed in $H$ exactly when $p_1\in P(p_0)$ in $G$. The same holds
+with the two letters exchanged.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Equal colors on $p,q$ would give a flow after deleting $e$.
+Consequently every coloring of $H$ lifts uniquely by giving the
+old edges the corresponding colors $b,c$ and $e$ the third color
+$a$. Each coloring of $G$ descends to just one reconnection.
+The $bc$-circuit through $u$ misses $v$, since $e$ is black.
+Switching on it gives an involution interchanging the two orders.
+This proves the count.
+
+Take the exterior with the four ports in order $p_0,q_0,p_1,q_1$
+and delete $f$ there. Its states can only have types $0,1$.
+Indeed types $2,3$ would extend across $u,v,e$ and make $f$ white.
+By Lemma~\ref{lem:four} the set is empty or is exactly $\{0,1\}$.
+A nonempty set means that $e,f$ can be jointly deleted, and its
+constant type gives a flow on either reconnection minus $f$.
+Conversely, a flow there gives a state. For deletion of $p$, the
+two surviving old edges $q_0,q_1$ and $e$ have to agree when
+$p_0,p_1$ are deleted. This is precisely the edge $q$ condition in
+$H-p$, in both directions.
+
+For the chord tests compare an $H$ coloring with its lift to $G$.
+The $ab$ and $ac$ circuits in $G$ simply shorten at the paths
+$p_0,e,p_1$ and $q_0,e,q_1$, respectively. The two $bc$ circuits
+through $u,v$ merge into one via $p,q$. All other circuits of the
+respective pairs are unchanged. Since $f$ was black, the only way
+it can become a chord is to have color $a$ and join the two merged
+circuits. Conversely, for a coloring witnessing $f\in P(e)$,
+switch one of those two circuits if needed to obtain the specified
+reconnection. The two components remain the same before merging.
+
+Finally, $p$ is a chord precisely when the outer ends of $p_0,p_1$
+belong to one $ac$ circuit in $G$. The inner ends are already
+together on the $ac$ circuit of $e$. If $p_0,p_1$ are black, the
+outer circuit must be different from the inner one. Conversely
+a coloring witnessing their partnership gives $p_0,p_1$ the same
+color and hence descends to the prescribed reconnection. The
+outer ends are then together, proving the assertion.
+\end{proof}
+
+In particular the two reconnections agree on the white and exposed
+statuses of all surviving old black edges. A useful equivalent form
+of pair conclusion in Proposition~\ref{prop:parallel}
+is that each reconnection at each edge of an all-black fourteen-circuit
+must turn all eleven surviving positions into exposed edges. The
+reconnection closing the remaining path also exposes its closing
+edge, since the two old edges adjacent to the deleted one were partners.

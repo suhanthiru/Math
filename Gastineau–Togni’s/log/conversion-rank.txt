@@ -1,0 +1,29 @@
+Checked 102400 rows
+Checked 204800 rows
+Checked 307200 rows
+Checked 409600 rows
+Checked 512000 rows
+Checked 614400 rows
+Checked 716800 rows
+Checked 819200 rows
+Checked 921600 rows
+Checked 1024000 rows
+Checked 1126400 rows
+n, valid blank, optimal blank, optimal input, positive, joint root runs
+3 1 1 1 0 0
+4 3 3 3 0 0
+5 4 4 4 1 1
+6 11 11 11 0 0
+7 21 21 21 4 4
+8 60 60 60 1 2
+9 148 148 148 22 28
+10 457 453 457 13 30
+11 1353 1322 1353 140 200
+12 4565 4446 4565 113 320
+13 15530 14914 15530 1110 1824
+14 56973 54484 56973 1097 3584
+15 214763 203091 214763 10590 19502
+16 848895 799190 848895 11882 44638
+Total 1142784 1078148 1142784 24973 70133
+Exceptions 1 Petersen, 1 Tietze
+All conversions valid. Moves [('Petersen', 1), ('Tietze', 1), ('Tietze expansion', 28), ('active choice', 178), ('adjacent defects', 107960), ('boundary alternatives', 5), ('dense free', 28), ('dense to sparse', 102), ('fixed center', 14), ('forbidden edge', 1), ('foreign defect', 27089), ('incompatible offers', 26136), ('intersecting cycles', 1234), ('isolated triangle', 2433), ('linked square', 1525), ('lower marks', 7240), ('marked choice', 37571), ('promote link', 316), ('promote mark', 17462), ('restricted 0', 2740), ('restricted 1', 2995), ('root triangle', 162), ('separate alternating paths', 1344402), ('table 0-142', 23), ('table 0-25-14', 1), ('table 02415', 9), ('table 0241635', 1), ('table 02513', 1), ('table 02514', 5), ('triangle', 1239839), ('two ports', 24), ('two-step mark', 3602), ('whole run', 8)]

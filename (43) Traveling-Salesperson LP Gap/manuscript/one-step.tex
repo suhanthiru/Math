@@ -1,0 +1,151 @@
+\section{A sharp rule for one step}\label{sec:one}
+
+For the case $h=1$ there is a further possible obstruction.
+The two terminal bits can disagree too often across a heavily
+weighted matching. Here too a small table gives an exact test.
+
+Keep the exterior incidences as in \cref{thm:adaptive}. In an
+even row call the link \emph{optional} if deleting it leaves the
+entire reduced graph connected and no positive use of the step
+is required in this row. Count such a row in mode 2, even if the
+link was originally used twice. Count all other even rows in
+mode 1. This convention amounts to erasing the old link whenever
+permitted in even rows, before the construction. Thus $p,t,g$ are
+the probabilities of a single, a required double and an optional
+step. Let $g_{00}=p_{200}$ be the optional mass with both exterior
+bits zero. As before $i,j$ are the bits of group 1 at each end.
+For $z=0,1$ define
+\[
+ D_z=\sum_{a\xor b\xor z=1} A_{ab},
+ \qquad M_z=\PP(i\xor j\xor (z\,{\bf1}_{\rm single})=1).
+\]
+Here $D_0$ is the off-diagonal weight of the step and $D_1$ its
+diagonal weight.
+
+\begin{theorem}\label{thm:one}
+An extension preserving the exterior, requiring both rungs, and
+respecting the required step uses exists exactly when
+\eqref{eq:terminal} holds and for $z=0,1$,
+\begin{align}
+  3M_z &\le 2+4D_z,\label{eq:diag}\\
+  3M_z+6g_{00} &\le 3p+6g+4D_z.\label{eq:diag2}
+\end{align}
+When possible, the extension can use one link in each single row
+and zero or two in every even row, counting repetitions.
+\end{theorem}
+\begin{proof}
+Reduce positive multiplicities to one or two. Write $N$ for the
+total step load in a row, $N_z$ for its count on the links of $D_z$,
+and $H$ for the number of doubled rungs. The XOR of the rung
+doubling bits is $i\xor j$ plus the parity of the link count on
+the off-diagonal. This follows from the two physical endpoint
+equations of \cref{lem:tables}. Since $N$ is odd precisely in a
+single row, the parity of $H+N_z$ is the event defining $M_z$.
+The mean of $H$ is at most $2/3$. This proves \eqref{eq:diag}.
+Also $N$ is at least one in a single row and at least two in mode 1.
+In an optional row of type $00$ one has $H+N\ge2$, since $N=0$
+then requires doubling both rungs. Such rows never contribute to
+$M_z$. Hence
+\[
+  M_z+p+2t+2g_{00}\le\E(H+N_z+N)\le 2+4D_z/3.
+\]
+This proves \eqref{eq:diag2}, and \eqref{eq:terminal} follows as
+before.
+
+For sufficiency take the twelve state masses and four entries
+of $A$. Require nonnegativity, both sums one,
+$3(p+2t)\le4$, the last three inequalities of \eqref{eq:outside},
+the four exterior upper bounds, \eqref{eq:terminal}, and
+\eqref{eq:diag}--\eqref{eq:diag2}. The exterior counting arguments
+apply because every optional row has a connected exterior after
+erasure. Order the row sums and the column sums with smaller
+weight second. Both diagonal inequalities are included, so this
+relabeling is harmless.
+
+The integer procedure of \cref{lem:6507} gives $1\,454$ vertices.
+There are $7\,806$ terms in \file{cert/one_step_limit.jsonl.gz},
+at most nine per vertex and total mass at most 72 per vertex.
+Each term gives its coefficient, state, four step multiplicities
+in row-major order and two rung multiplicities. The independent
+checker \file{src/check_one_step.py} verifies the vertex set,
+all parities, connectivity, masses and loads on the actual
+four vertices. Both rungs are positive. In mode 2 a zero step
+is allowed because the exterior already connects the columns.
+In all other rows the internal graph is connected.
+The largest total step count is two. Mix these laws on a convex
+decomposition and condition on the actual state as before.
+\end{proof}
+
+\begin{corollary}\label{cor:diagonal}
+If the old link is required throughout, precisely
+\eqref{eq:diag} is needed. The step works for every allowable
+disaggregated exterior law with a required link if and only if
+for both $z=0,1$,
+\begin{equation}\label{eq:light}
+ D_z\ge 1/4\quad\text{or}\quad m_z:=\min_{a\xor b=z} A_{ab}\le 1/4 .
+\end{equation}
+This includes any step for which both $D_z$ are at least $1/4$.
+If all four entries are $1/4$,
+even an ordinary law suffices to require both rungs.
+\end{corollary}
+\begin{proof}
+For a required step $p\ge2/3$ and $g=0$. At either end
+$o_i+o_{1-i}\ge p$, so the exterior upper bounds imply
+\eqref{eq:terminal}. Also \eqref{eq:diag} implies
+\eqref{eq:diag2}. For $D_z\ge1/4$ use $M_z\le1$. Otherwise
+the event defining $M_z$ is a disagreement between an exterior
+left bit for group $a$ and a right bit for group $b$ with
+$a\xor b=z$. One may take either such pair, because complementing
+both groups toggles both bits in single rows only. By the exterior
+upper bounds and the union bound,
+\[
+  3M_z\le 4\big(\textstyle\sum_j A_{aj}+\sum_i A_{ib}\big)
+        =4D_z+8A_{ab}.
+\]
+Choose the smaller of the two entries.
+
+For the reverse assertion about all exterior laws take a single
+triangle with the required link as one side, and the tour as its
+only walk. Split the ends of that side as prescribed. For fixed
+$a\xor b=z$, denote the fractional masses of the two exterior
+groups by $u,v$. The probability of assigning the single copy
+to the first group can range over
+$[\max(0,1-4(1-u)/3),\min(1,4u/3)]$, and similarly for the
+second. For two Bernoulli variables of given probabilities the
+largest disagreement is the minimum of the sum of the probabilities
+and two minus that sum, by using opposite ends of a unit interval.
+Optimizing over the two intervals therefore gives
+\[
+  \max M_z=\min(1,4(u+v)/3,4(2-u-v)/3)
+          =\min(1,4(D_z+2m_z)/3).
+\]
+If both alternatives in \eqref{eq:light} fail this exceeds
+$(2+4D_z)/3$. The triangle thus realizes an obstructing exterior
+assignment within the individual budgets. This does not preclude
+a different assignment on the same graph.
+
+In the uniform case the terminal tests are automatic,
+$D_z=1/2$, and $M_z\le1-g_{00}$. Thus
+$M_z+2g_{00}-p-2g\le t-g+g_{00}\le t\le2/3$ as required.
+\end{proof}
+
+Consequently a compulsory violation of minimum excess cannot
+contain a two-column strip satisfying \eqref{eq:light} if the
+split increases excess. For quarter-integral entries the only
+exceptions to \eqref{eq:light} are the two half-valued matchings.
+The bound with a required step only uses $p\ge2/3$, the exterior
+upper bounds and the diagonal test. It also follows from the same
+table when a four-vertex pattern serves as a local parity gadget
+without a prescribed exterior graph. Indeed $g=0$ and
+$t\le1/3$ imply all three additional exterior counting bounds
+used in that table.
+
+For a boundary example showing why \eqref{eq:diag2} enters the
+calculation, take a diagonal matching of weights $1/2,1/2$
+and mass $1/3$ on each of $(1,0,1),(1,1,0),(2,0,0)$.
+The terminal and exterior bounds and \eqref{eq:diag} all hold.
+But $M_0=2/3$ and $g=g_{00}=1/3$ violate \eqref{eq:diag2}.
+In concrete terms, the intact doubles use all the step budget.
+The optional rows then require two doubled rungs, spending
+the entire doubling budget before the mismatches of the intact
+rows are paid for. This tests the boundary polytope only.

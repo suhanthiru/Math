@@ -1,0 +1,45 @@
+{
+  "counts": {
+    "additional_primitive": 50,
+    "balance": 3,
+    "changed_face": 523,
+    "curve": 590,
+    "equal_curvature": 49,
+    "joint": 389,
+    "negative_p": 114,
+    "ordered_checks": 31308,
+    "oscillatory_enclosed": 202,
+    "progress_pairs": 187,
+    "runs": 640,
+    "singular_p": 24,
+    "switch_brackets": 48,
+    "zero_or_two": 117
+  },
+  "dimensions": [
+    2,
+    3,
+    7,
+    17,
+    37
+  ],
+  "horizons": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    8,
+    11
+  ],
+  "ratios": [
+    "0",
+    "1/17592186044416",
+    "1/8",
+    "1/4",
+    "3/8",
+    "2/3",
+    "19/20",
+    "137438953471/137438953472",
+    "1"
+  ]
+}

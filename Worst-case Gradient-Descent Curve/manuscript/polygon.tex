@@ -1,0 +1,25 @@
+% The exact normalized coordinates of Figure 3. One unit is the same on both axes.
+\begin{tikzpicture}[x=4.37cm,y=4.37cm,font=\footnotesize]
+\definecolor{copper}{HTML}{B45525}
+\coordinate (O) at (0,0);
+\coordinate (B) at ({4/15},{3/5});
+\coordinate (C) at ({4/15},{-1/5});
+\coordinate (A) at ({4/5},{3/5});
+\coordinate (D) at ({4/5},{-1/5});
+\coordinate (T) at ({4/15},0);
+\fill[accent!18] (O)--(B)--(C)--cycle;
+\fill[copper!11] (B)--(A)--(D)--(C)--cycle;
+\draw[ink!36,->] (-.045,0)--(.92,0);
+\draw[ink!36,->] (0,-.255)--(0,.69);
+\draw[accent,line width=.85pt] (O)--(B)--(C)--cycle;
+\draw[copper,line width=.85pt] (B)--(A)--(D)--(C);
+\draw[ink!80,dashed] (O)--(A);
+\draw[ink!80,dashed,->] (A)--(.281,-.179);
+\node[accent] at (.163,.204) {$K$};
+\node[copper] at (.643,.114) {$D+Y$};
+\fill[ink] (A) circle (1.9pt) node[above right] {$x_0$};
+\fill[ink] (C) circle (1.9pt) node[below] {$x_1$};
+\fill[ink] (O) circle (1.6pt) node[below left] {$0$};
+\fill[accent] (B) circle (1.45pt) node[above] {$u_0$};
+\fill[accent] (T) circle (1.45pt) node[below right] {$d$};
+\end{tikzpicture}

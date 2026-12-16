@@ -1,0 +1,20 @@
+p 48 minima -33364102 -15222589 32790979 lower bound 316780 max |weight| 34604734
+p 49 minima -360179 -164386 349553 lower bound 17933 max |weight| 411531
+p 50 minima -366164 -166081 349959 lower bound 31840 max |weight| 442134
+p 51 minima -442246 -190090 407012 lower bound 48882 max |weight| 509612
+p 52 minima -447283 -294447 509061 lower bound 68128 max |weight| 531943
+p 53 minima -445172 -181153 390353 lower bound 92160 max |weight| 526106
+p 54 minima -454760 -186662 395837 lower bound 108500 max |weight| 534878
+p 55 minima -576138 -211376 470299 lower bound 128775 max |weight| 674233
+p 56 minima -578503 -215517 470412 lower bound 155110 max |weight| 676479
+p 57 minima -590000 -215000 470000 lower bound 185000 max |weight| 692500
+p 58 minima -590000 -225000 475000 lower bound 200000 max |weight| 692500
+p 59 minima -590000 -210000 455000 lower bound 205000 max |weight| 687500
+p 60 minima -590000 -220000 460000 lower bound 200000 max |weight| 692500
+p 61 minima -607864 -223932 465682 lower bound 171970 max |weight| 711624
+p 62 minima -578282 -207302 432779 lower bound 159164 max |weight| 674233
+p 63 minima -603265 -212154 442278 lower bound 131272 max |weight| 707015
+p 64 minima -579040 -198423 414697 lower bound 97996 max |weight| 680611
+p 65 minima -591776 -206969 423337 lower bound 64720 max |weight| 695720
+p 66 minima -575822 -200071 406019 lower bound 16648 max |weight| 675759
+Possible (s,b,u,h,t,p): [(20, 14, 0, 14, 0, 24), (20, 14, 0, 14, 0, 25)] and final union excluded.

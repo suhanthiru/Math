@@ -1,0 +1,18 @@
+Exporting ['AuditRate'] to statement.ndjson
+{'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '797c613eb9b6d4ec95db23e3e00af9ac6657f24b', 'version': '4.24.0'}} 91848016 bytes
+Exporting ['AuditFull', 'THG', 'AuditRetention', 'AuditPrimitive', 'AuditProx', 'AuditGeometry', 'EdgeWitness', 'AuditGapSharp', 'AuditGapSwitch'] to joint.ndjson
+{'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '797c613eb9b6d4ec95db23e3e00af9ac6657f24b', 'version': '4.24.0'}} 173506112 bytes
+The complete mathlib-only target stream is the prefix of the joint stream.
+Exact closed goal types and proof bodies found. Axioms ['propext', 'Classical.choice', 'Quot.sound']
+SHA256 0879171f051ac5e7e8df13fd30cd180bc7001b468d52a8e35d400c929f823480
+Running independent type checker on joint.ndjson
+Checked 28255 declarations with no errors
+theorem Referee.original_checked : Referee.Conjecture3 := _
+
+theorem Referee.sharp_checked : Referee.Sharp := _
+
+theorem Referee.all_checked : Referee.AllCases := _
+Running independent type checker on negative-control.ndjson
+Rejected altered proof term, exit 101
+Expected failure of definitional equality of the purported proof type.
+Independent recheck passed for 62 explicit theorems.

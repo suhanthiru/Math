@@ -1,0 +1,10 @@
+Ranks mod 127 [root, columns, rank] [[1, 202, 196], [2, 201, 201], [4, 201, 201], [8, 201, 201], [16, 201, 201], [32, 201, 201], [63, 189, 189], [64, 201, 201], [95, 189, 189], [111, 189, 189], [119, 189, 189], [123, 189, 189], [125, 189, 189], [126, 189, 189]]
+All six basis vectors annihilated. Pair coordinates and class size verified.
+Index 59329280 class-size gcd 30720 basis [[2, 0, 0, 0, 0, 232336], [0, 2, 0, 8, 0, 41626], [0, 0, 2, 0, 0, 129804], [0, 0, 0, 10, 0, 142150], [0, 0, 0, 0, 2, 185400], [0, 0, 0, 0, 0, 370808]]
+After the cube congruence each word count is even and the class-size gcd is 61440
+Numbers of possible cubes for 2..7 runs [1, 1, 9, 31, 195, 1149]
+Verified 17 inequalities.
+class size 61440 excluded all 1 possible halved solutions
+class size 122880 excluded all 10 possible halved solutions
+Class size is at least 184320 up to names.
+All tests for length fourteen passed.

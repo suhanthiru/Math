@@ -1,0 +1,149 @@
+\subsection{The entire deletion pattern at length fourteen}\label{sec:parallel}
+
+The six-dimensional description gives more than the pair bound in
+Corollary~\ref{cor:pairs}. We first state the result in terms of flows.
+
+\begin{theorem}\label{thm:match14}
+Let $C$ be a circuit of length fourteen in a cubic graph with a Tait
+coloring. Suppose every edge of $C$ is black. For
+$\varnothing\ne J\subseteq E(C)$,
+\[
+ G-J\text{ admits a nowhere-zero }4\text{-flow}
+ \quad\Longleftrightarrow\quad
+ J\text{ is a matching and }|J|\ge2 .
+\]
+\end{theorem}
+
+Here is the stronger coloring assertion which yields the theorem.
+Within one coloring, call a set of edges \emph{parallel between
+two circuits} if they have one color and all join the same two
+distinct circuits of the remaining colors. The word parallel in
+this phrase refers to the graph obtained by contracting the circuits.
+A set $I$ is a \emph{mask} if it consists of all occurrences on $C$
+of one color.
+
+\begin{proposition}\label{prop:parallel}
+Suppose no edge of $C$ is exposed in a fixed Kempe class of size $N$
+up to color names.
+\begin{enumerate}
+\item Every matching of size $k\ge3$ on $C$ occurs as a mask in
+at least $N/b_k$ colorings up to names, where
+\[
+             (b_3,b_4,b_5,b_6,b_7)=(15360,2048,512,256,128).
+\]
+\item At least $154$ of the $294$ four-edge matchings on $C$ occur
+as masks parallel between two circuits. For each prescribed pair
+at distance $d=2,3,4,5,6,7$ there are respectively at least
+$13,8,9,8,7,6$ such masks containing that pair.
+\item Each three-edge matching with two positions at distance at
+most three is parallel between two circuits in some coloring.
+In a different coloring it is a mask joining three circuits in a
+triangle.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:match14} from Proposition~\ref{prop:parallel}]
+A singleton is excluded by hypothesis. If two deleted edges are
+adjacent, their common vertex has degree one in $G-J$. For a
+matching of size at least three use part~1 and add the color of
+the mask to the Klein flow around all of $C$. Exactly the prescribed
+edges become zero. For a matching of size two, use part~2,
+taking the two prescribed edges and one connecting arc on each of
+the two circuits. Adding their common color along this circuit
+gives exactly the two required zeros.
+\end{proof}
+
+\begin{lemma}[Pair balance]\label{lem:pairbalance}
+Fix two positions $i,j$ of a mask $M$. In the sum of
+$\epsilon_i\epsilon_j$ over colorings giving this mask, the
+colorings in which the two edges are not parallel between two
+circuits contribute zero.
+\end{lemma}
+\begin{proof}
+Regard each edge of $M$ as joining the components of the two
+other colors through its ends. There are no loops by nonexposure.
+If the two unordered endpoint pairs differ, one component meets
+precisely one of the two edges. Switch on such a component, chosen
+by a fixed tie-breaking order on the components. This choice is
+unchanged by the switch. Exactly one sign changes. As before one
+can count named colorings and divide the sum by six.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:parallel}]
+For part~1 it suffices to consider the $41$ masks up to rotations
+and reflections. With the notation of \eqref{eq:count14}, the desired
+inequality is $u m\ge0$ for
+\[
+           u=\sum_v H_{w(M,v)}-\frac{614400}{b_k}\,a .
+\]
+The multiplier is integral since $614400=30720L/92702$. Use the
+certificate functions in \texttt{parallel.json} just as in
+\eqref{eq:cube}. For each target the sum of the weighted $H$ rows
+is at most a positive integral multiple of $u$ coordinatewise.
+Part~1 follows. For a mask of size three, the three runs are
+necessarily on three different components, since cyclically
+consecutive runs have different components. This gives the
+triangle assertion in part~3.
+
+For $M$ a mask and $i,j\in M$, put
+\[
+ R(M;i,j)=\sum_{w:D_i(w)=M}\epsilon_i(w)\epsilon_j(w) H_w .
+\]
+The sum is over normalized words. If $R(M;i,j)m\ne0$, the two edges
+are parallel between two circuits in some coloring with this mask,
+by Lemma~\ref{lem:pairbalance}. In particular suppose $i,j$ are
+the first and third of three consecutive occurrences in the cyclic
+order of $M$. In the contracted graph the three steps have the form
+$A,B,A,B$, since there are no loops. Thus all three edges are
+parallel between two circuits. For a mask of size four, the last
+edge closes this walk and all four join the same two circuits.
+
+Here is a small elimination proving the quantitative assertion in
+part~2. Take the $84$ four-edge masks containing position zero and
+form $R$ for the first and third occurrences starting there. There
+are $16$ distinct rows. For a fixed mask either choice of opposite
+pair gives the same product. Indeed the product of all four signs
+is one, since the total number of internal steps of the four
+alternating runs is $14-8$. Divide the nonzero integral column $m$
+by the greatest common divisor of its entries and reduce modulo
+$1009$, giving a nonzero column. A row which vanished over the
+integers still vanishes on this column. The rows have rank six
+modulo $1009$. Thus the span of the vanishing rows can be extended
+to dimension five using the $16$ rows.
+
+For reproduction, enumerate all five-element subsets of those rows
+and discard dependent ones. For each remaining set compute a nonzero
+normal by modular elimination. Keep the four-edge masks with
+nonzero dot product against the normal. Among the $4343$ distinct
+spans, the minima of the numbers kept are as follows.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Additional required position & None & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+Available masks & 84 & 28 & 21 & 22 & 22 & 22 & 22\\
+Minimum kept & 44 & 13 & 8 & 9 & 8 & 7 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the span extending the vanishing rows, every kept mask has
+nonzero integral product with $m$. Apply the bound with each
+position as origin. This gives $14\cdot44/4=154$ different masks
+and the claimed bounds per pair.
+
+Finally, represent a prescribed triple by its three cyclic gaps,
+in nondecreasing order, possible by rotation and reflection. These
+gaps sum to fourteen, are at least two and have minimum at most
+three. There are eight possibilities. For each use the rows $R$
+for all masks of size at least four where the three prescribed
+positions are consecutive occurrences, pairing the outer two.
+If none of the required parallel triples occurs, all these rows
+annihilate $m$. The certificate gives an integral combination of
+the rows plus weighted $H$ rows as in \eqref{eq:cube} whose six
+entries are strictly negative. The dot product with $m$ must be
+nonnegative by the cube tests, a contradiction. In
+\texttt{code/parallel.py} the masks are ordered by their increasing
+tuples of positions, then by the first of the three occurrences.
+The script verifies all inequalities and the elimination using
+integer arithmetic.
+\end{proof}

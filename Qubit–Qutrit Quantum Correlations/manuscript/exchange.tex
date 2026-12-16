@@ -1,0 +1,158 @@
+\subsection{Full-rank extensions and exchange of the settings}
+There is a way to attach the remaining Bob dimension to the
+plane theorem. It uses a classical label that is available before
+Bob chooses his measurement.
+
+\begin{lemma}[Orthogonal Bob blocks]\label{lem:blocks}
+Suppose $\rho=\bigoplus_k p_k\rho_k$ for orthogonal subspaces on
+Bob. Use the same ambient measurements on each block. Write
+$\chi,J_Z,J_X$ for the qubit ensemble formed by the marginals
+$(\rho_k)_A$ with probabilities $p_k$. Then
+\[
+ G(\rho)\ge\sum_k p_k G(\rho_k)+\chi-J_Z-J_X.
+\]
+In particular CQC is preserved on taking such a sum of valid
+states if their Alice marginals commute.
+\end{lemma}
+\begin{proof}
+The quantum information is $\sum p_k I(A:B)_{\rho_k}+\chi$ by
+the direct-sum entropy formula. Giving Bob the label $k$ in addition
+to his measured outcome increases each measured information by a
+nonnegative conditional mutual information. The enlarged
+information is $J_Z+\sum p_k I_Q(\rho_k)$ or its $X,R$ counterpart.
+For commuting marginals write the qubit biases as $u_k$ times a
+common unit Bloch vector $n$. The curvature of the negative
+entropy along this line is $1/(1-u^2)$. The sum of the two
+measured curvatures is
+\[
+ \frac{n_z^2}{1-u^2n_z^2}+\frac{n_x^2}{1-u^2n_x^2}
+     \le\frac{n_z^2+n_x^2}{1-u^2}\le\frac1{1-u^2}.
+\]
+Jensen and continuity finish the proof.
+\end{proof}
+
+\begin{corollary}[Fourier exchange]\label{cor:fourier}
+In the standard and Fourier bases every state invariant under
+conjugation by $F_2\otimes F_3$ satisfies CQC. The conclusion also
+holds if the two measurement tables are unchanged by this conjugation
+and its powers, and one marginal commutes with the corresponding
+Fourier unitary. Invariance can be imposed in any local coordinates
+realizing the two measurements as standard and Fourier.
+\end{corollary}
+\begin{proof}
+On the qutrit, $F_3^2$ exchanges coordinates $1,2$. Its negative
+eigenspace is the line $w=(0,1,-1)/\sqrt2$, and its positive
+eigenspace is the plane $W$ in Proposition~\ref{prop:plane}.
+As $F_2^2=I$, invariance under the square gives a direct sum.
+On $W$, $F_3$ is the Hermitian unitary
+\[
+ \begin{pmatrix}1/\sqrt3&\sqrt{2/3}\\
+                 \sqrt{2/3}&-1/\sqrt3\end{pmatrix}.
+\]
+It is the normalized sum of the two Bob binary observables, just
+as $F_2$ is the normalized sum of the Alice observables. Thus the
+plane block satisfies Theorem~\ref{thm:plane}. The other block
+is a product and both Alice marginals commute with $F_2$, so
+Lemma~\ref{lem:blocks} applies.
+In the more general case average over all four powers of the
+unitary. This is pinching into its eigenspaces, by summing the
+fourth roots of unity. With one invariant marginal, the averaged
+product of marginals is the product of the averaged marginals.
+Data processing therefore decreases quantum mutual information
+while the hypothesis preserves the measured terms.
+\end{proof}
+
+\begin{theorem}[An arbitrary state on the remaining line]\label{thm:attach}
+Fix $W=\operatorname{span}\{q,r\}$ and a unit $w\perp W$.
+Let $\Psi$ on $\mathbb C^2\otimes W$ obey CQC and have identical
+coarse binary tables, with the distinguished outcomes $q,r$ matched.
+Either Alice outcome labeling may be flipped in making this comparison.
+For any qubit state $\tau$ and any $0\le\lambda\le1$,
+\[
+   \rho=\lambda\Psi+(1-\lambda)\tau\otimes P_w
+   \quad\Longrightarrow\quad G(\rho)\ge\lambda G(\Psi)\ge0.
+\]
+In particular the plane block can be any state commuting with the
+exchange parity in Theorem~\ref{thm:plane} with $b^2=1/3$.
+\end{theorem}
+\begin{proof}
+Assume $0<\lambda<1$ and write $a=1-\lambda$. The line gives the
+undistinguished outcome in both binary measurements, followed by
+the same fair split as on the plane. In the plane block let $d$
+be the common probability of this undistinguished outcome. Since
+$\|P_q+P_r\|=1+1/\sqrt3$,
+\[
+ d\ge (1-1/\sqrt3)/2>11/60 .
+\]
+Let $u=(u_Z,u_X)$ and $v=(v_Z,v_X)$ be the two vectors of signed
+qubit biases for $\Psi_A$ and $\tau$ after relabeling. Let $c$
+give the two plane-block qubit biases conditional on Bob's
+undistinguished outcome in the corresponding settings.
+Both $u$ and $c$ have equal coordinates.
+
+For the block ensemble of Lemma~\ref{lem:blocks} we may project the
+two qubit vectors onto the measured plane when lower bounding $\chi$.
+Indeed averaging each state with its complex conjugate in the
+standard basis preserves the two biases and decreases $\chi$ by
+joint convexity of relative entropy and invariance under conjugation.
+Lemma~\ref{lem:chord} and $\det(u,c)=0$ now give
+\[
+ J_Z+J_X-\chi\le\frac{11}{120}a\lambda\,\det(u,v)^2
+             \le\frac{11}{120}a\lambda\|v-c\|^2.
+\]
+
+Retain the two conditional label informations discarded in
+Lemma~\ref{lem:blocks}. For $J=Z,X$ the undistinguished outcome
+has mass $a+\lambda d$, with posterior block weights proportional
+to $a,\lambda d$. The two conditional biases are $v_J,c_J$.
+The entropy Jensen difference times the mass is at least
+\[
+ \frac{a\lambda d}{2(a+\lambda d)}(v_J-c_J)^2,
+\]
+by $-h''(s)\ge1$. The sum pays the displayed defect bound, proving
+the claim including the trivial endpoints.
+\end{proof}
+
+For example mix the entangled state of Section~\ref{sec:plane}
+on the standard plane of Proposition~\ref{prop:plane} with
+$\tau\otimes P_w$, where $\tau=(I+Z/2)/2$, in any strictly
+positive proportions. The state has full rank and remains
+entangled by the negative partial transpose on the plane.
+The two block marginals on Alice do not commute.
+
+There is also a sufficient condition allowing coherences between
+$W$ and its orthogonal complement. Suppose the two nondistinguished
+columns in each original table have identical conditional qubit
+readout laws within that table, ignoring zero columns. Pinching Bob
+into $W,W^\perp$ leaves the measured informations unchanged.
+Indeed the two columns merge and then split fairly, by the
+compressed effects on the two blocks. The distinguished probabilities
+are unchanged. Since pinching decreases quantum information,
+Theorem~\ref{thm:attach} applies whenever the normalized plane block
+satisfies its hypotheses.
+
+\paragraph{A limitation of averaging.}
+Even allowing all nine choices of $q,r$, one cannot always select
+a plane pinching that decreases $G$. Take
+\[
+ u=(10,0,-3,0,-9i,1+3i)^{\mathsf T},\qquad
+       \rho=(I_6+9uu^\dagger)/1806.
+\]
+This state is positive definite, $\|u\|^2=200$, and its $X,Z$
+biases are $-54/1806,162/1806$. For every plane pinching
+$\mathcal P$ as above one has
+\[
+ 0.1754<G(\rho)<0.1755,\qquad G(\mathcal P\rho)-G(\rho)>0.0083.
+\]
+To check this, on Bob's standard coordinates use the involutions
+$(J_{ab}v)_j=\omega^{2b(j-a)} v_{2a-j}$, indices modulo three.
+They are the translates of the exchange of coordinates $1,2$ by
+$X_3^a Z_3^b$ in Appendix~\ref{sec:tri}, so their positive
+eigenspaces give all nine planes. The pinching averages $\rho$
+with its conjugate by $I\otimes J_{ab}$. For
+$u'=(I\otimes J_{ab})u$ the two Gram eigenvalues before adding
+the identity and normalizing are
+$9(200\pm|u^\dagger u'|)/2$. These and the two tables give the
+displayed bounds by the 192- and 256-bit interval evaluations in
+\path{src/check_reflections.py}. The obstruction concerns the
+averaging step only.

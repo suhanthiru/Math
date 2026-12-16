@@ -1,0 +1,124 @@
+\section{Six-root tests from the second derivative}\label{sec:hess}
+\begin{lemma}\label{lem:curv}
+Let $x$ maximize the weighted probability $p$ as in Section~\ref{sec:replay}.
+For vertices $y_0,\ldots,y_5$ in its positive support, possibly with
+repetitions, set $Q_{ij}=\sum_l x_l A(y_i,y_j,l)$. Then
+$p\,\mathbf 1\mathbf 1^{\mathsf T}-Q$ is positive semidefinite.
+\end{lemma}
+\begin{proof}
+Write $A(u,v,w)$ also for the trilinear extension to vectors. Given
+real numbers $z_i$, set $a=\sum_i z_i$, $u=\sum_i z_i e_{y_i}$ and
+$v=u-ax$. For both signs of sufficiently small $t$, $x+tv$ is feasible,
+since $v$ has zero sum and vanishes off the support. The sum of the
+values at $x\pm tv$ is $2p+6t^2 A(v,v,x)$ and cannot exceed $2p$.
+Stationarity gives $A(u,x,x)=ap$. Thus
+\[
+ 0\ge A(v,v,x)=z^{\mathsf T}Qz-a^2p .
+\]
+This works for every $z$, including those with nonzero sum.
+\end{proof}
+
+\subsection{Concrete inequality}
+Let $F=10^{12}$. Each new test in \texttt{candidate.json} consists of a
+six-vertex mask $J$, a signed integer vector $z$ of length six and a
+positive integer $q$. The direction is $z/1000$ and the weight is $q/F$.
+For a seven-slot host $H$ define two scores $Z$ and $Y$ by the following
+single formula, with the sum over all listed tests and all deleted slots $v$.
+\[
+ \binom{Z(H)}{Y(H)}
+ =
+ \frac1{7\cdot10^6 F}
+ \sum_{(J,z,q)}\sum_v
+ \frac{q}{|\operatorname{Aut}J|}
+ \sum_{\theta:J\simeq H-v}
+ \binom{
+  2\sum_{i<j}z_i z_j\,\mathbf1_{\{\theta(i),\theta(j),v\}\in E(H)}
+ }{(\sum_i z_i)^2}.
+\]
+The inner sum is zero when there is no isomorphism. Conditional on the six
+remaining draws, all matching maps and weights are fixed. The seventh
+draw has law $x$, so the mean of the upper entry is $z^{\mathsf T}Qz$
+for $y_i=X_{\theta(i)}$. The diagonal vanishes. Lemma~\ref{lem:curv}
+therefore gives $\E Z\le p\,\E Y$.
+
+Replace each $w$ by $w'=w+\delta(w)$ according to the integer
+dictionary \texttt{delta}, keyed by the original signed value. This
+preserves equivariance. Denote the resulting sums by $W'_b,W'$.
+The three numbers in \texttt{shift}, in order $k=1,3,5$, are
+\[
+ (s_1,s_3,s_5)=(4089608,4677748,5095102).
+\]
+Put $\lambda_k=1+s_k/F$. The new rational Gram factors are the original
+rows multiplied by $(F+s_k)/(FS)$. Thus no spectral tolerance is involved.
+Define
+\begin{align*}
+ U_*&=e(H)/35+\sum_{k\in\{1,3,5\}}\lambda_k^2 L_k(H)
+       + W'_b/(105C)-Z(H),\\
+ V_*&=1+W'/(105C)-Y(H).
+\end{align*}
+The signs follow by subtracting the two expectations.
+\[
+ \E U_*-p\,\E V_*=
+ \sum_k\lambda_k^2\E L_k+\E(pY-Z)\ge0 .
+\]
+In particular the denominator must be checked after the curvature adjustment.
+
+\subsection{Integer verification and proof of Theorem~\ref{thm:main}}
+Use $T=DF^2$ and write $\widehat Z=7\cdot720\cdot10^6 FZ$,
+$\widehat Y=7\cdot720\cdot10^6 FY$. These are integers since each
+automorphism order divides $720$. With
+$w_0=T/(105C)$ and $h_0=T/(7\cdot720\cdot10^6 F)$, both integers,
+the checker forms
+\begin{align*}
+ N_H&=(T/35)e(H)+\sum_k(F+s_k)^2(D L_k)+w_0 W'_b-h_0\widehat Z,\\
+ D_H&=T+w_0 W'-h_0\widehat Y.
+\end{align*}
+Both exhaustive implementations give the following exact extrema.
+\[
+ \min_H D_H=52948988023589397852000000000000000000000000>0,
+ \qquad
+ \max_H\frac{N_H}{D_H}=B_* .
+\]
+All comparisons use integer cross multiplication. Thus
+$U_*\le B_*V_*$ on every possible sampled host. Taking expectations
+and dividing by $\E V_*>0$ proves $p\le B_*$. Maximality over the simplex
+bounds all other weights, and the uniform-weight limit and cyclic
+construction complete the proof. \hfill$\square$
+
+The sole maximizing class has mask $1073740800$ in our degree-sorted
+census. It consists of all triples with two vertices in a fixed set of
+five and one in the other two. The Python census uses the isomorphic
+mask $17112825840$. The following intermediate integers permit a
+local check, also performed by expanding all $5040$ permutations.
+\begin{center}
+\begin{tabular}{lr@{\qquad}lr}
+\toprule
+Term & Value & Term & Value\\
+\midrule
+$D L_1$&$-3461074256792084400$ & $W'_b$ & $-596724439640$\\
+$D L_3$&$2271811324583010000$ & $W'$ & $-648511656890$\\
+$D L_5$&$1711076862860258400$ & $\widehat Z$ & $-5457888845798400$\\
+$e(H)$&$20$ & $\widehat Y$ & $1676694186403200$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Discovery}
+We used the $12\,000$ largest initial ratios $U/V$ as a working set.
+The linear program starts with $1850$ of these hosts. At the fixed
+reference $r=0.5573027$ it minimizes an upper envelope of
+$(U_*-rV_*)/V$, varying the $64$ weight corrections, three multipliers
+$\lambda_k^2$ and nonnegative test weights. For each six-type $J$, average
+$r\mathbf1\mathbf1^{\mathsf T}-A_v$ over occurrences weighted by the
+current dual solution, where $A_v$ is the link adjacency matrix in
+the coordinates of $J$. A negative eigenvector suggests a new test.
+We rounded unit directions at scale $1000$, inserted batches of at
+most $32$ tests and added violated host constraints. The run generated
+$1216$ columns, of which $544$ on $321$ types survived with positive
+integer weights. We rounded the square roots of the three Gram multipliers
+at scale $F$. Only the final full census, independent of the working set,
+reference, rounding and optimizer, certifies the bound. We make no claim
+of optimality even within this relaxation. To isolate the effect of the
+second derivative, setting $Y=Z=0$ while retaining the same adjusted
+Gram and degree data gives a maximum of approximately $0.557303039718$.
+Thus these tests improve the bound even with the other terms fixed.

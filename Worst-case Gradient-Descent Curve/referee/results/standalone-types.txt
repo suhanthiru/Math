@@ -1,0 +1,386 @@
+theorem Referee.Class.covers.{u_1} :
+  forall {E : Type u_1} [inst._@.AuditDomain.4075502808._hygCtx._hyg.3 : NormedAddCommGroup E]
+    [inst._@.AuditDomain.4075502808._hygCtx._hyg.6 : InnerProductSpace Real E] {D : Set E} {f : E → Real}
+    {μ L : Real} {s : E} [inst._@.AuditDomain.4075502808._hygCtx._hyg.26 : FiniteDimensional Real E],
+  Referee.Class D f μ L → LT.lt (OfNat.ofNat 0) L → Membership.mem D s → (forall (y : E),
+    Membership.mem D y → LE.le (f s) (f y)) →
+  (forall (a : E),
+  Exists (fun (u : E) => Referee.Support D f a u)) :=
+  _
+
+theorem Referee.Class.actual.{u_1} :
+  forall {E : Type u_1} [inst._@.AuditDomain.3994286573._hygCtx._hyg.3 : NormedAddCommGroup E]
+    [inst._@.AuditDomain.3994286573._hygCtx._hyg.6 : InnerProductSpace Real E] {D : Set E} {f : E → Real}
+    {μ L : Real} {s : E} [inst._@.AuditDomain.3994286573._hygCtx._hyg.26 : FiniteDimensional Real E],
+  Referee.Class D f μ L → LT.lt (OfNat.ofNat 0) L → Membership.mem D s → (forall (y : E),
+    Membership.mem D y → LE.le (f s) (f y)) →
+  (forall {x u : E},
+  Referee.Support D f x u → HasGradientAt f u x) :=
+  _
+
+theorem Referee.same_values.{u_1} :
+  forall {E : Type u_1} [inst._@.AuditEquiv.2433953872._hygCtx._hyg.3 : NormedAddCommGroup E]
+    [inst._@.AuditEquiv.2433953872._hygCtx._hyg.6 : InnerProductSpace Real E] {μ L h R : Real} {N : Nat}
+    [inst._@.AuditEquiv.2433953872._hygCtx._hyg.32 : FiniteDimensional Real E],
+  LE.le (OfNat.ofNat 0) μ → LT.lt (OfNat.ofNat 0) L → Eq (Referee.Values E μ L h R N)
+    (setOf
+      (fun (v : Real) =>
+      Exists
+        (fun (f : E → Real) =>
+        Exists
+          (fun (s : E) =>
+          Exists
+            (fun (x : E) =>
+            And (Differentiable Real f)
+              (And (StrongConvexOn Set.univ μ f)
+                (And
+                  (forall (y z : E),
+                  LE.le (Norm.norm (HSub.hSub (gradient f y) (gradient f z)))
+                    (HMul.hMul L (Norm.norm (HSub.hSub y z))))
+                  (And (forall (y : E), LE.le (f s) (f y))
+                    (And (LE.le (Norm.norm (HSub.hSub x s)) R)
+                      (Eq
+                        (Norm.norm
+                          (gradient f
+                            (Nat.iterate
+                              (fun (y : E) => HSub.hSub y (HSMul.hSMul (HDiv.hDiv h L) (gradient f y))) N
+                              x))) v)))))))))) :=
+  _
+
+theorem Referee.denominator :
+  forall {κ h : Real} (N : Nat),
+  LT.lt (OfNat.ofNat 0) κ → LE.le κ (OfNat.ofNat 1) → LE.le (OfNat.ofNat 0) h → LE.le h
+      (OfNat.ofNat 2) →
+  Ne (HSub.hSub (OfNat.ofNat 1) (HMul.hMul κ h)) (OfNat.ofNat 0) → Ne
+    (HAdd.hAdd (HSub.hSub κ (OfNat.ofNat 1))
+      (HPow.hPow (HSub.hSub (OfNat.ofNat 1) (HMul.hMul κ h)) (Neg.neg (Nat.cast N)))) (OfNat.ofNat 0) :=
+  _
+
+theorem Referee.answer_forms (μ L h R : Real) (N : Nat) :
+  Eq (Referee.answer μ L h R N)
+    (let κ : Real := HDiv.hDiv μ L;
+    let P : Real :=
+      ite (Eq κ (OfNat.ofNat 0))
+        (HDiv.hDiv (OfNat.ofNat 1) (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (Nat.cast N) h)))
+        (ite (Eq (HSub.hSub (OfNat.ofNat 1) (HMul.hMul κ h)) (OfNat.ofNat 0)) (OfNat.ofNat 0)
+          (HDiv.hDiv κ
+            (HAdd.hAdd (HSub.hSub κ (OfNat.ofNat 1))
+              (HPow.hPow (Inv.inv (HSub.hSub (OfNat.ofNat 1) (HMul.hMul κ h))) N))));
+    HMul.hMul (HMul.hMul L R) (Max.max P (HPow.hPow (abs (HSub.hSub (OfNat.ofNat 1) h)) N))) :=
+  _
+
+theorem Referee.regular_denominator :
+  forall {κ h : Real} (N : Nat),
+  LE.le (OfNat.ofNat 0) κ → LE.le κ (OfNat.ofNat 1) → LE.le (OfNat.ofNat 0) h → LE.le h
+      (OfNat.ofNat 2) →
+  (let p : Real := HSub.hSub (OfNat.ofNat 1) (HMul.hMul κ h);
+  LE.le (OfNat.ofNat 1)
+    (HAdd.hAdd (HPow.hPow p N)
+      (HMul.hMul h (Finset.sum (Finset.range N) (fun (i : Nat) => HPow.hPow p i))))) :=
+  _
+
+theorem Referee.polynomial_matches :
+  forall {μ L h R : Real} {N : Nat},
+  LT.lt (OfNat.ofNat 0) N → LT.lt (OfNat.ofNat 0) L → LE.le (OfNat.ofNat 0) μ → LE.le μ L → LE.le
+      (OfNat.ofNat 0) h →
+  LE.le h (OfNat.ofNat 2) → Eq (Referee.polynomial μ L h R N) (Referee.answer μ L h R N) :=
+  _
+
+theorem Referee.zero_iterations.{u_1} :
+  forall {E : Type u_1} [inst._@.AuditRate.3297964125._hygCtx._hyg.3 : NormedAddCommGroup E]
+    [inst._@.AuditRate.3297964125._hygCtx._hyg.6 : InnerProductSpace Real E]
+    [inst._@.AuditRate.3297964125._hygCtx._hyg.12 : FiniteDimensional Real E] {μ L : Real},
+  LE.le (OfNat.ofNat 0) μ → LT.lt (OfNat.ofNat 0) L → (forall (h R : Real),
+  Eq (Referee.Values E μ L h R (OfNat.ofNat 0))
+    (Referee.Values E μ L (OfNat.ofNat 0) R (OfNat.ofNat 1))) :=
+  _
+
+theorem Referee.zero_rate (μ L h R : Real) :
+  Eq (Referee.polynomial μ L h R (OfNat.ofNat 0))
+    (Referee.polynomial μ L (OfNat.ofNat 0) R (OfNat.ofNat 1)) :=
+  _
+
+theorem Referee.Source.class_iff.{u_1} :
+  forall {E : Type u_1} [inst._@.AuditSource.96648488._hygCtx._hyg.3 : NormedAddCommGroup E]
+    [inst._@.AuditSource.96648488._hygCtx._hyg.6 : InnerProductSpace Real E] {F : E → WithTop Real}
+    {μ L : Real},
+  Iff (Referee.Source.Smooth F μ L)
+    (Referee.Class (Referee.Source.domain F) (Referee.Source.value F) μ L) :=
+  _
+
+theorem Referee.Source.subgradient_iff.{u_1} :
+  forall {E : Type u_1} [inst._@.AuditSource.1245049949._hygCtx._hyg.3 : NormedAddCommGroup E]
+    [inst._@.AuditSource.1245049949._hygCtx._hyg.6 : InnerProductSpace Real E] {F : E → WithTop Real}
+    {x u : E},
+  Iff (Referee.Source.subgradient F x u)
+    (Referee.Support (Referee.Source.domain F) (Referee.Source.value F) x u) :=
+  _
+
+theorem Referee.Source.finite.{u_1} :
+  forall {E : Type u_1} [inst._@.AuditSource.1088375812._hygCtx._hyg.3 : NormedAddCommGroup E]
+    [inst._@.AuditSource.1088375812._hygCtx._hyg.6 : InnerProductSpace Real E] {F : E → WithTop Real}
+    {s : E} {μ L : Real} [inst._@.AuditSource.1088375812._hygCtx._hyg.36 : FiniteDimensional Real E],
+  LT.lt (OfNat.ofNat 0) L → Referee.Source.Smooth F μ L → (forall (y : E), LE.le (F s) (F y)) → And
+    (forall (x : E), Eq (F x) (WithTop.some (Referee.Source.value F x)))
+    (Differentiable Real (Referee.Source.value F)) :=
+  _
+
+theorem Referee.Source.lift_iff.{u_1} :
+  forall {E : Type u_1} [inst._@.AuditSource.687367278._hygCtx._hyg.3 : NormedAddCommGroup E]
+    [inst._@.AuditSource.687367278._hygCtx._hyg.6 : InnerProductSpace Real E] {μ L : Real}
+    {f : E → Real},
+  Iff (Referee.Source.Smooth (fun (y : E) => WithTop.some (f y)) μ L) (Referee.Class Set.univ f μ L) :=
+  _
+
+theorem Referee.Source.same_outcomes :
+  forall {μ L h R : Real} {N d : Nat},
+  LE.le (OfNat.ofNat 0) μ → LT.lt (OfNat.ofNat 0) L → Eq (Referee.Source.Outcomes d N μ L h R)
+    (Referee.Values (Referee.Space d) μ L h R N) :=
+  _
+
+theorem Referee.Source.rhs_eq :
+  forall {μ L h : Real} (N : Nat),
+  LT.lt (OfNat.ofNat 0) L → LE.le (OfNat.ofNat 0) μ → LE.le μ L → LE.le (OfNat.ofNat 0) h → LE.le
+      h (OfNat.ofNat 2) →
+  (forall (R : Real),
+  Eq (Referee.Source.rhs μ L h R N) (Referee.polynomial μ L h R N)) :=
+  _
+
+theorem Referee.Scope.regular :
+  forall {μ L h : Real},
+  Referee.Scope.Regular μ L h → (forall (R : Real) (n : Nat),
+  Eq (Referee.Scope.fraction μ L h R n) (Referee.polynomial μ L h R n)) :=
+  _
+
+theorem Referee.Scope.extension_limit.{u_1} :
+  forall {α : Type u_1} {l : Filter α} {u v w z : α → Real} {μ L h R : Real} (n : Nat),
+  LT.lt (OfNat.ofNat 0) L → LE.le (OfNat.ofNat 0) μ → LE.le μ L → LE.le (OfNat.ofNat 0) h → LE.le
+      h (OfNat.ofNat 2) →
+  Filter.Tendsto u l (nhds μ) → Filter.Tendsto v l (nhds L) → Filter.Tendsto w l (nhds h) →
+  Filter.Tendsto z l (nhds R) → Filter.Eventually
+      (fun (i : α) => Referee.Scope.Regular (u i) (v i) (w i)) l →
+  Filter.Tendsto (fun (i : α) => Referee.Scope.fraction (u i) (v i) (w i) (z i) n) l
+    (nhds (Referee.Source.rhs μ L h R n)) :=
+  _
+
+theorem Referee.Scope.singular_approach :
+  forall {μ L h : Real} (R : Real) (n : Nat),
+  LT.lt (OfNat.ofNat 0) L → LE.le (OfNat.ofNat 0) μ → LE.le μ L → LE.le (OfNat.ofNat 0) h → LE.le
+      h (OfNat.ofNat 2) →
+  Or (Eq μ (OfNat.ofNat 0))
+      (Eq (HSub.hSub (OfNat.ofNat 1) (HMul.hMul (HDiv.hDiv μ L) h)) (OfNat.ofNat 0)) →
+  And
+    (Filter.Eventually (fun (t : Real) => Referee.Scope.Regular (Referee.Scope.inward μ L t) L h)
+      (nhdsWithin (OfNat.ofNat 0) (Set.Ioi (OfNat.ofNat 0))))
+    (Filter.Tendsto (fun (t : Real) => Referee.Scope.fraction (Referee.Scope.inward μ L t) L h R n)
+      (nhdsWithin (OfNat.ofNat 0) (Set.Ioi (OfNat.ofNat 0))) (nhds (Referee.Source.rhs μ L h R n))) :=
+  _
+
+theorem Referee.Scope.segment.{u_1} :
+  forall {E : Type u_1} [inst._@.AuditScope.3861075355._hygCtx._hyg.3 : NormedAddCommGroup E]
+    [inst._@.AuditScope.3861075355._hygCtx._hyg.6 : InnerProductSpace Real E] {T : E → E} {d : E},
+  (forall (a b : E),
+    LE.le (HPow.hPow (Norm.norm (HSub.hSub (T a) (T b))) (OfNat.ofNat 2))
+      (Inner.inner Real (HSub.hSub (T a) (T b)) (HSub.hSub a b))) →
+  Eq (T (OfNat.ofNat 0)) (OfNat.ofNat 0) → Eq (T d) (OfNat.ofNat 0) → (forall {t : Real},
+  Membership.mem (Set.Icc (OfNat.ofNat 0) (OfNat.ofNat 1)) t → Eq (T (HSMul.hSMul t d))
+    (OfNat.ofNat 0)) :=
+  _
+
+theorem Referee.Scope.radial.{u_1} :
+  forall {E : Type u_1} [inst._@.AuditScope.828097319._hygCtx._hyg.3 : NormedAddCommGroup E]
+    [inst._@.AuditScope.828097319._hygCtx._hyg.6 : InnerProductSpace Real E] {T : E → E} {d y : E},
+  (forall (a b : E),
+    LE.le (HPow.hPow (Norm.norm (HSub.hSub (T a) (T b))) (OfNat.ofNat 2))
+      (Inner.inner Real (HSub.hSub (T a) (T b)) (HSub.hSub a b))) →
+  Eq (T (OfNat.ofNat 0)) (OfNat.ofNat 0) → Eq (T d) (OfNat.ofNat 0) → Eq
+      (HPow.hPow (Norm.norm (T y)) (OfNat.ofNat 2)) (Inner.inner Real (T y) (HSub.hSub y d)) →
+  LT.lt (OfNat.ofNat 0) (Inner.inner Real (T y) d) → Not
+    (DifferentiableAt Real (fun (t : Real) => T (HSMul.hSMul t d)) (OfNat.ofNat 1)) :=
+  _
+
+theorem Referee.Scope.mixed.{u_1} :
+  forall {E : Type u_1} [inst._@.AuditScope.1791895795._hygCtx._hyg.3 : NormedAddCommGroup E]
+    [inst._@.AuditScope.1791895795._hygCtx._hyg.6 : InnerProductSpace Real E] {e : E → E} {κ a b : Real}
+    {u v : E},
+  LT.lt κ (OfNat.ofNat 1) → (forall (x y : E),
+    LE.le (OfNat.ofNat 0)
+      (Inner.inner Real (HSub.hSub (HSub.hSub (e x) (e y)) (HSMul.hSMul κ (HSub.hSub x y)))
+        (HSub.hSub (HSub.hSub x y) (HSub.hSub (e x) (e y))))) →
+  Eq (e (OfNat.ofNat 0)) (OfNat.ofNat 0) → Eq (e (HAdd.hAdd u v)) (HAdd.hAdd u v) → Eq
+      (e (HAdd.hAdd (HSMul.hSMul (HAdd.hAdd (OfNat.ofNat 1) a) u) (HSMul.hSMul b v)))
+      (HAdd.hAdd (HSMul.hSMul (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul κ a)) u) (HSMul.hSMul b v)) →
+  Ne u (OfNat.ofNat 0) → Eq (Inner.inner Real u v) (OfNat.ofNat 0) → LT.lt (OfNat.ofNat 0) a → Not
+    (DifferentiableAt Real (fun (t : Real) => e (HSMul.hSMul t (HAdd.hAdd u v))) (OfNat.ofNat 1)) :=
+  _
+
+theorem Referee.Omission.margin :
+  forall {p r : Real} {N : Nat},
+  LT.lt (OfNat.ofNat 0) p → LE.le p (OfNat.ofNat 1) → LT.lt (OfNat.ofNat 0) r → LT.lt r p → LE.le
+      (OfNat.ofNat 3) N →
+  Eq
+      (HMul.hMul (HPow.hPow r N)
+        (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) r) (Referee.Omission.S p N))))
+      (OfNat.ofNat 1) →
+  LT.lt (HMul.hMul (HDiv.hDiv p r) (Referee.Omission.S p N))
+    (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) r) (Referee.Omission.S p N))) :=
+  _
+
+theorem Referee.Omission.reduced (k : Real) (i j : Referee.Omission.Datum) :
+  Eq (Referee.Omission.raw k i j)
+    (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (HPow.hPow (HSub.hSub (OfNat.ofNat 1) k) (OfNat.ofNat 2)))
+      (Referee.Omission.dot (HSub.hSub (Referee.Omission.Datum.t i) (Referee.Omission.Datum.t j))
+        (Referee.Omission.Datum.w i))) :=
+  _
+
+theorem Referee.Omission.follows :
+  forall {p r k : Real} {N : Nat},
+  LT.lt (OfNat.ofNat 0) p → Eq p
+      (HSub.hSub (OfNat.ofNat 1) (HMul.hMul k (HAdd.hAdd (OfNat.ofNat 1) r))) →
+  (forall (α η : Real) (i : Nat),
+  LT.lt i N → Referee.Omission.step (HAdd.hAdd (OfNat.ofNat 1) r) k (Referee.Omission.data p r α η N i)
+    (Referee.Omission.data p r α η N (HAdd.hAdd i (OfNat.ofNat 1)))) :=
+  _
+
+theorem Referee.Omission.missing :
+  forall {p r α η k : Real} {N : Nat},
+  LT.lt (OfNat.ofNat 0) p → LT.lt (OfNat.ofNat 0) r → LT.lt r (OfNat.ofNat 1) → Eq (HMul.hMul r α)
+      (HMul.hMul p (Referee.Omission.S p N)) →
+  LT.lt (OfNat.ofNat 0) α → LT.lt (OfNat.ofNat 0) η → LT.lt
+      (HMul.hMul (HMul.hMul p η) (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow α (OfNat.ofNat 2))))
+      (HMul.hMul (HMul.hMul α r) (HSub.hSub (OfNat.ofNat 1) r)) →
+  LT.lt k (OfNat.ofNat 1) → (forall (i j : Nat),
+  Iff
+    (LT.lt
+      (Referee.Omission.raw k (Referee.Omission.data p r α η N i) (Referee.Omission.data p r α η N j))
+      (OfNat.ofNat 0)) (And (Eq i (OfNat.ofNat 0)) (LE.le (OfNat.ofNat 2) j))) :=
+  _
+
+theorem Referee.Omission.excess :
+  forall {p r α η : Real} {N : Nat},
+  LT.lt (OfNat.ofNat 0) p → LT.lt (OfNat.ofNat 0) r → LT.lt (OfNat.ofNat 0) N → Eq
+      (HMul.hMul (HPow.hPow r N)
+        (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) r) (Referee.Omission.S p N))))
+      (OfNat.ofNat 1) →
+  LT.lt (OfNat.ofNat 0) η → LT.lt
+      (HMul.hMul (HMul.hMul (HAdd.hAdd p r) η) (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow α (OfNat.ofNat 2))))
+      (HSub.hSub
+        (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) r) (Referee.Omission.S p N)))
+        α) →
+  (forall (k : Real),
+  LT.lt
+    (HMul.hMul (HPow.hPow (HPow.hPow r N) (OfNat.ofNat 2))
+      (Referee.Omission.sq (Referee.Omission.pos (Referee.Omission.data p r α η N (OfNat.ofNat 0)))))
+    (Referee.Omission.sq (Referee.Omission.grad k (Referee.Omission.data p r α η N N)))) :=
+  _
+
+theorem Referee.Omission.strict_relaxation :
+  forall {p r k : Real} {N : Nat},
+  LE.le (OfNat.ofNat 0) k → LT.lt k (OfNat.ofNat 1) → LT.lt (OfNat.ofNat 0) r → LT.lt r
+      (OfNat.ofNat 1) →
+  Eq p (HSub.hSub (OfNat.ofNat 1) (HMul.hMul k (HAdd.hAdd (OfNat.ofNat 1) r))) → LT.lt r p → LE.le
+      (OfNat.ofNat 3) N →
+  Eq
+      (HMul.hMul (HPow.hPow r N)
+        (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) r) (Referee.Omission.S p N))))
+      (OfNat.ofNat 1) →
+  Exists
+    (fun (D : Nat → Referee.Omission.Datum) =>
+    And
+      (forall (i : Nat),
+      LT.lt i N → Referee.Omission.step (HAdd.hAdd (OfNat.ofNat 1) r) k (D i)
+        (D (HAdd.hAdd i (OfNat.ofNat 1))))
+      (And
+        (forall (i : Nat),
+        LE.le i N → And (LE.le (OfNat.ofNat 0) (Referee.Omission.raw k (D i) Referee.Omission.origin))
+          (LE.le (OfNat.ofNat 0) (Referee.Omission.raw k Referee.Omission.origin (D i))))
+        (And
+          (forall (i : Nat),
+          LE.le i N → (forall (j : Nat),
+          LE.le j N → Iff (LT.lt (Referee.Omission.raw k (D i) (D j)) (OfNat.ofNat 0))
+            (And (Eq i (OfNat.ofNat 0)) (LE.le (OfNat.ofNat 2) j))))
+          (LT.lt
+            (HMul.hMul (HPow.hPow (HPow.hPow r N) (OfNat.ofNat 2))
+              (Referee.Omission.sq (Referee.Omission.pos (D (OfNat.ofNat 0)))))
+            (Referee.Omission.sq (Referee.Omission.grad k (D N))))))) :=
+  _
+
+theorem Referee.Single.straddle :
+  And
+    (GT.gt
+      (Referee.Single.prog
+        (HSub.hSub (OfNat.ofNat 1)
+          (HMul.hMul (HDiv.hDiv (OfNat.ofNat 16) (OfNat.ofNat 125))
+            (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 2))))) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 8)))
+    (LT.lt
+      (Referee.Single.prog
+        (HSub.hSub (OfNat.ofNat 1)
+          (HMul.hMul (HDiv.hDiv (OfNat.ofNat 5) (OfNat.ofNat 39))
+            (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 2))))) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 8))) :=
+  _
+
+theorem Referee.Single.signs :
+  forall {k : Real},
+  LE.le (HDiv.hDiv (OfNat.ofNat 16) (OfNat.ofNat 125)) k → LE.le k
+      (HDiv.hDiv (OfNat.ofNat 5) (OfNat.ofNat 39)) →
+  And
+    (forall (i j : Fin (OfNat.ofNat 5)),
+    Ne i j → Not (And (Eq i (OfNat.ofNat 3)) (Eq j (OfNat.ofNat 1))) → LT.lt (OfNat.ofNat 0)
+      (Referee.Single.Q k (Referee.Single.A i) (Referee.Single.A j)))
+    (LT.lt (Referee.Single.Q k (Referee.Single.A (OfNat.ofNat 3)) (Referee.Single.A (OfNat.ofNat 1)))
+      (OfNat.ofNat 0)) :=
+  _
+
+theorem Referee.Single.envelope :
+  forall {k : Real},
+  LE.le (HDiv.hDiv (OfNat.ofNat 16) (OfNat.ofNat 125)) k → LE.le k
+      (HDiv.hDiv (OfNat.ofNat 5) (OfNat.ofNat 39)) →
+  (forall (R : Real),
+  LE.le (OfNat.ofNat 0) R → LE.le
+    (Referee.answer k (OfNat.ofNat 1) (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 2)) R (OfNat.ofNat 3))
+    (HMul.hMul R (HDiv.hDiv (OfNat.ofNat 2060602) (OfNat.ofNat 16479727)))) :=
+  _
+
+theorem Referee.Single.violation :
+  forall {k : Real},
+  LE.le (HDiv.hDiv (OfNat.ofNat 16) (OfNat.ofNat 125)) k → LE.le k
+      (HDiv.hDiv (OfNat.ofNat 5) (OfNat.ofNat 39)) →
+  And (Eq (Referee.Single.Jet.x (Referee.Single.A (OfNat.ofNat 4))) (OfNat.ofNat 0))
+    (And (Eq (Referee.Single.Jet.g (Referee.Single.A (OfNat.ofNat 4))) (OfNat.ofNat 0))
+      (And (Eq (Referee.Single.Jet.f (Referee.Single.A (OfNat.ofNat 4))) (OfNat.ofNat 0))
+        (And
+          (Eq (Referee.Single.Jet.x (Referee.Single.A (OfNat.ofNat 1)))
+            (HSub.hSub (Referee.Single.Jet.x (Referee.Single.A (OfNat.ofNat 0)))
+              (HSMul.hSMul (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 2))
+                (Referee.Single.Jet.g (Referee.Single.A (OfNat.ofNat 0))))))
+          (And
+            (Eq (Referee.Single.Jet.x (Referee.Single.A (OfNat.ofNat 2)))
+              (HSub.hSub (Referee.Single.Jet.x (Referee.Single.A (OfNat.ofNat 1)))
+                (HSMul.hSMul (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 2))
+                  (Referee.Single.Jet.g (Referee.Single.A (OfNat.ofNat 1))))))
+            (And
+              (Eq (Referee.Single.Jet.x (Referee.Single.A (OfNat.ofNat 3)))
+                (HSub.hSub (Referee.Single.Jet.x (Referee.Single.A (OfNat.ofNat 2)))
+                  (HSMul.hSMul (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 2))
+                    (Referee.Single.Jet.g (Referee.Single.A (OfNat.ofNat 2))))))
+              (And
+                (forall (i j : Fin (OfNat.ofNat 5)),
+                Ne i j → Not (And (Eq i (OfNat.ofNat 3)) (Eq j (OfNat.ofNat 1))) → LT.lt (OfNat.ofNat 0)
+                  (Referee.Single.Q k (Referee.Single.A i) (Referee.Single.A j)))
+                (And
+                  (LT.lt
+                    (Referee.Single.Q k (Referee.Single.A (OfNat.ofNat 3))
+                      (Referee.Single.A (OfNat.ofNat 1))) (OfNat.ofNat 0))
+                  (LT.lt
+                    (Referee.answer k (OfNat.ofNat 1) (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 2))
+                      (Norm.norm (Referee.Single.Jet.x (Referee.Single.A (OfNat.ofNat 0)))) (OfNat.ofNat 3))
+                    (Norm.norm (Referee.Single.Jet.g (Referee.Single.A (OfNat.ofNat 3)))))))))))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+

@@ -1,0 +1,10 @@
+n=5 m=5 dense=138 square-free-links=22 stuck=10
+n=5 m=7 dense=336 square-free-links=78 stuck=30
+n=5 m=9 dense=120 square-free-links=60 stuck=10
+n=5 m=11 dense=0 square-free-links=0 stuck=0
+n=7 m=7 dense=7536 square-free-links=1416 stuck=120
+n=7 m=9 dense=30720 square-free-links=7022 stuck=28
+n=7 m=11 dense=29520 square-free-links=10356 stuck=0
+n=9 m=9 dense=729000 square-free-links=146196 stuck=108
+n=9 m=11 dense=4253040 square-free-links=963750 stuck=0
+n=11 m=11 dense=108863280 square-free-links=22431548 stuck=4

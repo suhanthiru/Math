@@ -1,0 +1,8 @@
+sides=3036 first_representatives=66 new_options=16524
+sides processed 500 tests 6438803 seconds 11.66
+sides processed 1000 tests 11727694 seconds 22.07
+sides processed 1500 tests 18786594 seconds 32.27
+sides processed 2000 tests 25898396 seconds 43.61
+sides processed 2500 tests 31100699 seconds 54.34
+sides processed 3000 tests 38300982 seconds 66.29
+FOUR_OK common=36028054 special=2862772 tests=38890826 future_pairs=11239448714 inspected=1536029473 longest=2140 seconds=67.00

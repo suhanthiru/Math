@@ -1,0 +1,9 @@
+Q=4 sides=3036 internal=690 init=1387909
+orbits=30103
+variants=34260
+REGROUP round=1 alive=3621497 orbits=9262 removed=5595799 root=1 elapsed=10.393
+REGROUP round=2 alive=1944701 orbits=4348 removed=1676796 root=1 elapsed=17.362
+REGROUP round=3 alive=1412357 orbits=2979 removed=532344 root=1 elapsed=23.655
+REGROUP round=4 alive=686073 orbits=1380 removed=726284 root=1 elapsed=32.526
+REGROUP round=5 alive=18449 orbits=43 removed=667624 root=1 elapsed=38.300
+REGROUP round=6 alive=0 orbits=0 removed=18449 root=0 elapsed=44.591

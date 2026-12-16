@@ -1,0 +1,64 @@
+% Requires amsmath, amssymb. This subsection may be included verbatim.
+\subsection{A restriction on the five paired lines}
+Let $P=\{\pm p_i:1\le i\le5\}$ and $U=X\setminus P$, with $|U|=33$.
+We obtain the necessary condition
+\[
+ E:=\sum_{i<j}(p_i\cdot p_j)^2\ \ge\ \frac{245}{3788}\ >\ \frac1{16}.
+\]
+This rules out, in particular, five orthogonal paired lines.
+In the typed program the sum of $t^2$ over the 40 unordered non-antipodal
+$PP$ pairs must therefore be at least $245/947$. This is a linear
+constraint on the pair distribution.
+
+\paragraph{Proof.}
+Assign a sign to each of the five inner products $p_i\cdot x$ for $x\in U$,
+assigning zero to the positive side. Since $33>2^5$, two distinct points
+$u,v$ have the same signs. Write $r=u\cdot v=\tfrac12-q$ with $q\ge0$.
+Put $M=\sum_i p_i p_i^{\mathsf T}$, $A=u^{\mathsf T}Mu$ and $B=v^{\mathsf T}Mv$.
+Because $\operatorname{tr}M=5$ and $\|M-I\|_F^2=2E$, every real symmetric
+five-by-five matrix $L$ satisfies
+\[
+ \operatorname{tr}L-\operatorname{tr}(ML)
+ \le \sqrt{2E\,W(L)},\qquad
+ W(L)=\operatorname{tr}(L^2)-(\operatorname{tr}L)^2/5.
+\]
+This is Cauchy--Schwarz with the scalar part of $L$ removed.
+
+Set $T=uu^{\mathsf T}+vv^{\mathsf T}$ and
+$H=T+(u-v)(u-v)^{\mathsf T}$.
+For each $i$ put $a_i=2|p_i\cdot u|$, $b_i=2|p_i\cdot v|$.
+Both lie in $[0,1]$ since both signs of $p_i$ are in the code.
+The common sign pattern gives
+\[
+ 2\Gamma:=5-2\operatorname{tr}(MH)
+ =\sum_i (1-a_i^2-b_i^2+a_i b_i).
+\]
+The summand is at least $a_i(1-a_i)$, as the difference is
+$(1-b_i)(1+b_i-a_i)\ge0$. It is also at least $b_i(1-b_i)$.
+
+If at least four $a_i$ are at least $2/5$, then
+$1-a_i^2\le(7/2)a_i(1-a_i)$ on these indices. Hence
+$4A=\sum_i a_i^2\ge4-7\Gamma$. Taking $L=H-(4/7)uu^{\mathsf T}$ gives
+$\operatorname{tr}(ML)\le5/2-4/7$. The same argument applies if at least
+four $b_i$ are at least $2/5$, interchanging $u,v$.
+Otherwise each list has at most three such entries. On smaller entries
+$a_i^2\le(2/3)a_i(1-a_i)$ and likewise for $b_i$.
+Thus $A+B\le3/2+(2/3)\Gamma$ and for $L=H+(3/2)T$ we have
+$\operatorname{tr}(ML)\le5/2+9/4$.
+
+The two cases give the respective lower bounds $d$ for
+$\operatorname{tr}L-\operatorname{tr}(ML)$ and values of $W$ below.
+They follow by $\operatorname{tr}(xx^{\mathsf T}yy^{\mathsf T})=(x\cdot y)^2$.
+\[
+\begin{array}{c|c|c}
+ L & d & W(L)\\\hline
+ H-(4/7)uu^{\mathsf T} & 1/2+2q
+ & 947/490+(142/35)q+(242/35)q^2\\
+ H+(3/2)T & 5/4+2q
+ & 477/40-(33/10)q+(257/10)q^2
+\end{array}
+\]
+In each row $d^2-2cW(L)$ has zero constant term and positive
+coefficients of $q,q^2$, for $c=245/3788$ and $125/1908$, respectively.
+Since $d>0$, Cauchy--Schwarz forces $E\ge c$ in each case. The first
+constant is smaller, proving the claim. \hfill$\square$

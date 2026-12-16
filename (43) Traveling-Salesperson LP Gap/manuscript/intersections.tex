@@ -1,0 +1,148 @@
+\section{Connecting parity sets and inserting intersections}\label{sec:cross}
+
+Write $\kappa(D)$ for the number of components of the spanning
+subgraph with edge set $D$, counting isolated vertices. We allow
+parallel edges with distinct labels in this section.
+
+\begin{lemma}[Expected component criterion, cf.\ Wang \cite{Wang}]
+\label{lem:rank}
+Let $F$ be a random even edge set in a connected graph and let
+$b_e\ge0$ be connector capacities. There are conditional choices of
+$J$ with $F\cup J$ connected and $\PP(e\in J)\le b_e$ if and only if
+\begin{equation}\label{eq:rank}
+          \E[\kappa(B\cup F)-1]\le\sum_{e\notin B} b_e
+                    \quad\text{for every }B\subseteq E .
+\end{equation}
+The result also holds with an additional fixed set of present
+edges, included for connectivity on both sides of the argument.
+\end{lemma}
+\begin{proof}
+Even if $B$ is free, joining the resulting components requires that
+many edges outside $B$. Conversely, give all edges nonnegative
+prices $a$. For fixed $F$, contract its components and take a
+minimum-price tree. Its price equals
+\[
+   \int_0^\infty
+     \bigl(\kappa(F\cup\{e:a_e\le t\})-1\bigr)\,dt
+\]
+by the order in which Kruskal's algorithm merges components. Taking
+expectations and integrating \eqref{eq:rank} bounds this by $ab$.
+If $b$ were outside the upward closure of the compact convex set
+of achievable expected connector vectors, strict separation would
+give nonnegative prices violating this inequality. Fixed edges can
+simply be contracted.
+\end{proof}
+
+Take $F$ once and $J$ twice. To stay within the $4/3$ budget use
+\[
+           b_e=(4x_e/3-\PP(e\in F))/2.
+\]
+On a compulsory unit already preload one or two copies according to
+odd or even parity and take zero remaining capacity, provided that
+this prepayment fits its budget. For a rational law of polynomial
+support the conditional trees can be found in polynomial time.
+For example use a tree polytope on each contracted graph with
+capacities shared in expectation. A polynomial extended formulation
+directs the tree from a root with indegree one elsewhere, zero at the
+root, and one independent unit flow from the root to each other
+vertex bounded by the arc variables. The resulting undirected edge
+sums have total $r-1$ on $r$ vertices and at most $|S|-1$ inside
+every nonempty $S$, by the entering flow or the root. They are
+therefore in the spanning-tree polytope. Decompose there, or
+for a given metric choose a cheapest conditional tree and a cheapest
+row by the same averaging argument.
+
+\begin{theorem}[Intersections of paths]\label{thm:cross}
+Let $x\in\SP$ have any walk distribution with expected multiplicities
+at most $4x/3$. Let $F$ be its odd set. For each new vertex $v$
+choose a set $A_v$ of distinct nonunit links with
+\begin{equation}\label{eq:survive}
+       x(A_v)=1,\qquad
+       \PP(F\cap A_v=\varnothing)\le \sum_{e\in A_v} b_e .
+\end{equation}
+Replace each link $e$ by a path with the same weight on every
+segment, visiting all new vertices with $e\in A_v$ exactly once,
+in any order. The new point is feasible after aggregation and has
+a walk distribution with the same multiplier. Its odd labels are
+precisely the entire paths of $F$ before aggregation. Any old
+compulsory units remain compulsory.
+\end{theorem}
+\begin{proof}
+Each new degree is two. If a cut separates old vertices each old
+separated link crosses at least once. Otherwise choose a new vertex
+on the opposite side. The paths through it must each cross at least
+twice, with total weight one. This proves feasibility. For an
+aggregated unit made from parallel segments, compulsory use does
+not follow from the statement.
+
+Give each segment of $e$ capacity $b_e$. Treat old compulsory units
+as already present as above. Fix any free set $B$ of segments and
+let $m_e$ count the nonfree segments on track $e$. On the old
+graph take as free every link with $m_e=0$. The number of components
+of the new free and odd graph meeting old vertices is at most the
+number in the corresponding old graph. The latter minus one has
+expectation at most $\sum_{m_e>0} b_e$, by necessity in
+\cref{lem:rank} applied to the starting law. Indeed after removing
+pairs down to multiplicity one or two the doubled noncompulsory
+edges there supply connectors within the capacities.
+
+Every component not meeting an old vertex must be a component of
+$B$ alone. Any odd path touching it would connect it to an endpoint.
+For each component of $B$ with no old vertex fix one $v$ in it.
+Its probability of surviving is at most the left probability
+in \eqref{eq:survive}. Charge the right-hand capacities for it.
+Each track $e$ is charged at most $(m_e-1)_+$ times. Deleting its
+$m_e$ nonfree segments leaves exactly that many path pieces separated
+from both endpoints, including singleton pieces, and different
+charged components require distinct pieces.
+The combined charge is at most $\sum_e m_e b_e$, proving
+\eqref{eq:rank} on the new graph. Double the connectors. The lifted
+parity is even at every vertex, and summing the budgets over
+parallel labels proves the claim.
+\end{proof}
+
+For $D=|A_v\cap F|$, \eqref{eq:survive} is equivalent, given
+$x(A_v)=1$, to $\PP(D=1)-\E(D-2)_+\ge2/3$.
+For a pair it just asks for different parity with probability at
+least $2/3$. In particular there is no need for the various sets
+$A_v$ to be disjoint or nested.
+
+\subsection{Color certificates}\label{sec:color}
+
+In a quartic graph with a proper four-edge-coloring, choose one
+of the six pairs of colors uniformly. The selected two-factor is
+an even set with law $U$ at every vertex. For each such factor
+contract its cycles and suppose that there are six edge-disjoint
+spanning trees in the resulting multigraph. For a single vertex
+we permit six empty trees. Equivalently every partition into $r$
+parts has at least $6(r-1)$ crossing links by the Nash-Williams--Tutte
+theorem \cite{Schrijver}. Double a uniformly chosen tree.
+Each edge is odd with probability $1/2$ and otherwise has
+conditional probability at most $1/6$ of being doubled. Thus its
+mean is at most $2/3$. This is a center serving arbitrary rooted
+descendants.
+
+A second certificate for a simple quartic $H$ selects a vertex
+$w$ and pairs its four incident edges to smooth it into two links.
+Supply a coloring as above of the smoothed graph, giving the two
+links different colors. Insert $w$ back by \cref{thm:cross} using
+two tracks of weight $1/2$. Different parity occurs with probability
+$4/6$. The law at $w$ is $S(h,1/3)$ with $h$ the through pairing.
+The other vertices retain $U$. The argument of \cref{thm:cross}
+also applies to a labeled quartic starting graph with parallel
+edges, using capacity $1/12$ per half-edge. Here neither of the
+two tracks is compulsory. Alternatively one can use the proof
+of \cref{thm:cross} directly on these capacities, with no aggregation
+until the end. Two certificates at the \emph{same} $w$ with different
+through pairings avoid any one forbidden choice there. This suffices
+if its child is binary, by \cref{lem:binary}, or if it has no child.
+More generally a single such certificate suffices if its through
+pairing is known to be permitted.
+
+\paragraph{A limitation.}
+Consider a quartic graph on $2r+1$ vertices with an independent
+set of size $r$. There are exactly two edges on the complement.
+Every two-factor uses exactly one of them, by summing degrees.
+If these edges meet at $w$, a distribution of two-factors cannot
+give $U$ there. The smoothing rule and the more general local
+tables make it unnecessary to assume such a law always exists.

@@ -1,0 +1,45 @@
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1.04in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,enumitem,microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,
+  pdfauthor={Research note},pdfdisplaydoctitle=true}
+\makeatletter
+\newcommand{\cref}[1]{\expandafter\typedref#1\@nil}
+\def\typedref#1:#2\@nil{\csname kind#1\endcsname~\ref{#1:#2}}
+\def\kindsec{Section}
+\def\kindthm{Theorem}
+\def\kindlem{Lemma}
+\def\kindprop{Proposition}
+\def\kindcor{Corollary}
+\def\kindtab{Table}
+\def\kindfig{Figure}
+\makeatother
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\SP}{\mathrm{SEP}}
+\newcommand{\xor}{\mathbin{\oplus}}
+\newcommand{\de}{\delta}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\lam}{\lambda}
+\newcommand{\MC}{\mathcal C}
+\newcommand{\MW}{\mathcal W}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\fracb}{\tfrac43}
+\newcommand{\limdate}{15 December 2026}
+\setlist{topsep=4pt,itemsep=2pt,leftmargin=*}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{0pt plus .2pt}
+\clubpenalty=10000
+\widowpenalty=10000

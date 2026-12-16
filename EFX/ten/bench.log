@@ -1,0 +1,37 @@
+01023456 failed Traceback (most recent call last):
+  File "E:\Projects\Math\EFX\ten\discover.py", line 151, in <module>
+    run(code,args)
+  File "E:\Projects\Math\EFX\ten\discover.py", line 119, in run
+    if terms in used: raise ValueError('earlier clause failed')
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: earlier clause failed
+
+01023045 budget 299 600 0 24.699
+01021345 budget 293 586 0 25.09
+01023445 budget 288 576 0 25.072
+01021435 budget 277 554 0 25.274
+01023145 budget 285 570 0 25.499
+012,023,34,56 failed Traceback (most recent call last):
+  File "E:\Projects\Math\EFX\ten\discover.py", line 151, in <module>
+    run(code,args)
+  File "E:\Projects\Math\EFX\ten\discover.py", line 119, in run
+    if terms in used: raise ValueError('earlier clause failed')
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: earlier clause failed
+
+01012345 budget 266 532 0 25.232
+012,021,34,56 unsat 38 76 76 0.4
+0123,0123,0123,0123 budget 299 600 0 13.96
+0123456789,02,34,56 failed Traceback (most recent call last):
+  File "E:\Projects\Math\EFX\ten\discover.py", line 151, in <module>
+    run(code,args)
+  File "E:\Projects\Math\EFX\ten\discover.py", line 119, in run
+    if terms in used: raise ValueError('earlier clause failed')
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: earlier clause failed
+
+01010101 budget 74 148 0 25.218
+012,023,031,041 budget 207 414 0 25.235
+0123456789,014,014,014 budget 216 432 0 25.067
+0123456789,012,012,012 budget 149 298 0 25.335
+0123456789,01,01,01 budget 122 244 0 25.745

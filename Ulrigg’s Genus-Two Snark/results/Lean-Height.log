@@ -1,0 +1,4 @@
+'Height.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Height.step' depends on axioms: [propext, Quot.sound]
+'Height.gray_add' depends on axioms: [propext]
+'Height.chooseFive' depends on axioms: [propext, Classical.choice, Quot.sound]

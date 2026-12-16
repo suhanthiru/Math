@@ -1,0 +1,44 @@
+224 small test instances [(('free', False), 2), (('free', True), 222), (('ordinary', False), 14), (('ordinary', True), 210), (('root', False), 2), (('root', True), 222)]
+Dense words: 310 orbits: 16 chord variants: 33
+petersen 10 15 CNF exactly matched 300 clauses, 585 RUP additions through empty
+tietze 12 18 CNF exactly matched 387 clauses, 1260 RUP additions through empty
+4 1 1 OK VF2+BLISS
+6 2 70 OK VF2+BLISS
+8 5 19320 OK VF2+BLISS
+10 19 11166120 OK VF2+BLISS
+12 85 11543439600 OK VF2+BLISS
+14 509 19491385914000 OK VF2+BLISS
+16 4060 50233275604512000 OK VF2+BLISS
+18 41301 187663723374359232000 OK VF2+BLISS
+verified 1369011 occurrences
+cubic n=4 by_r=[1] failures=0 far_fail=0
+one-edge-deleted n=4 by_r=[6] failures=0 far_fail=0
+two-edges-deleted n=4 by_r=[15] failures=0 far_fail=0
+side n=5 by_r=[0, 6] failures=0 far_fail=0
+cubic n=6 by_r=[2] failures=0 far_fail=0
+one-edge-deleted n=6 by_r=[18] failures=0 far_fail=0
+two-edges-deleted n=6 by_r=[72] failures=0 far_fail=0
+side n=7 by_r=[0, 24] failures=0 far_fail=0
+cubic n=8 by_r=[5] failures=0 far_fail=0
+one-edge-deleted n=8 by_r=[60] failures=0 far_fail=0
+two-edges-deleted n=8 by_r=[329] failures=0 far_fail=0
+side n=9 by_r=[0, 90] failures=0 far_fail=0
+cubic n=10 by_r=[17, 0, 2] failures=1 far_fail=0
+one-edge-deleted n=10 by_r=[255, 29] failures=0 far_fail=0
+two-edges-deleted n=10 by_r=[1904, 70] failures=0 far_fail=0
+side n=11 by_r=[0, 398, 1] failures=0 far_fail=0
+cubic n=12 by_r=[80, 0, 5] failures=1 far_fail=0
+one-edge-deleted n=12 by_r=[1440, 86] failures=0 far_fail=0
+two-edges-deleted n=12 by_r=[12598, 297] failures=0 far_fail=0
+side n=13 by_r=[0, 2014, 5] failures=0 far_fail=0
+cubic n=14 by_r=[475, 0, 34] failures=0 far_fail=0
+one-edge-deleted n=14 by_r=[9975, 678, 6] failures=0 far_fail=0
+two-edges-deleted n=14 by_r=[102978, 3037, 8] failures=0 far_fail=0
+side n=15 by_r=[0, 13065, 42] failures=0 far_fail=0
+cubic n=16 by_r=[3848, 0, 211, 1] failures=0 far_fail=0
+one-edge-deleted n=16 by_r=[92352, 4805, 87] failures=0 far_fail=0
+side n=17 by_r=[0, 112236, 327, 3] failures=0 far_fail=0
+cubic n=18 by_r=[39687, 0, 1609, 5] failures=0 far_fail=0
+side n=19 by_r=[0, 1238197, 2581, 22] failures=0 far_fail=0
+Build completed successfully (29 jobs).
+All requested checks completed.

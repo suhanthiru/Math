@@ -1,0 +1,18 @@
+systems k 6 299
+systems k 4 9
+systems k 2 1
+systems k 5 31
+systems k 3 1
+num cols 131
+(119, 178) 580 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+dual Optimization terminated successfully. (HiGHS Status 7: Optimal) 40.553921568627416 101
+num cols 248
+(166, 310) 1235 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+dual Optimization terminated successfully. (HiGHS Status 7: Optimal) 153.16406250000003 134
+systems k 7 2017
+num cols 783
+(359, 915) 4219 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+support 132 132
+num cols 1838
+(567, 2042) 11385 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+support 204 204

@@ -1,0 +1,6 @@
+CENTER_CHECK n=15 total=755643 uniform=754917 triples=0 exceptions=726 terms=19198186 peak=31 seconds=49.89
+15 extra 200 {1: 1, 2: 917, 0: 3} 178.37
+15 extra 400 {1: 1, 2: 1870, 0: 3} 331.1
+15 extra 600 {1: 1, 2: 2770, 0: 5} 486.35
+EXTRA_GENERATED 15 726 {1: 2, 2: 3320, 0: 7} 590.9
+EXTRA_CHECK 15 {'terms': 89148, 'witnesses': 3329, 'families': 726, 'one_box': 9, 'records': 726, 'graphs': 726} total 755643 OK 7.453

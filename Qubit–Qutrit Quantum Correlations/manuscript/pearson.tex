@@ -1,0 +1,250 @@
+\section{A projective measurement and a general qubit measurement}
+\label{sec:pearson}
+
+We need a way to compare the information from a sharp binary
+readout with that from a measurement with more outcomes.
+We first give a result depending only on the measurement pair.
+The proof also gives a test depending on the observed table,
+which we will use on arbitrary qutrit planes.
+
+\begin{theorem}\label{thm:pearson}
+On two qubits, take complementary projective measurements $Z,X$
+on Alice, a projective basis $q,q'$ on Bob and any second
+measurement with effects $M_j\ge0,\ \sum M_j=I$ on Bob. Write
+$r_j=\langle q|M_j|q\rangle,\ s_j=\langle q'|M_j|q'\rangle$.
+If
+\begin{equation}\label{eq:pearson}
+                  \sum_j\frac{(s_j-r_j)^2}{r_j}\le\frac12 ,
+\end{equation}
+then CQC holds for every state. We allow interchanging $q,q'$ to
+obtain this condition. A simultaneous zero contributes zero and
+a positive numerator over zero is infinite. The inequality is
+strict for nonproducts with both qubit biases nonzero.
+\end{theorem}
+
+For a second projective basis the sum is $4c^2/(1-c^2)$ for
+the Bloch inner product $c$, so the same angle range is recovered.
+
+
+\subsection{The conditional bias as a score}
+
+Let $M=(M_i)$ be a finite measurement on Bob in one of the
+settings, say $X$. We use the conclusion of Jo~\cite{jo}
+on binary accessible information. See also~\cite{dallarno}.
+Write $f_i=\mathbb E[X\mid M=i]$ and $F=\sum_i f_iM_i$.
+Then
+\begin{equation}\label{eq:sharpen}
+                  I(X:M)\le I(X:\operatorname{spec} F),
+\end{equation}
+where the right side uses the spectral projections of $F$.
+For a proof, let $P_\pm$ be the two subnormalized Bob states
+for $X$, and let $p_\pm$ be their traces. In the formula for
+mutual information the log likelihoods are
+$\log[(1\pm f_i)/(2p_\pm)]$. For positive $u_i$,
+\[
+           \sum_i (\log u_i) M_i\preceq \log\left(\sum_i u_i M_i\right).
+\]
+Indeed $\sum_i (u_i+t)^{-1}M_i\succeq
+(\sum_i u_iM_i+tI)^{-1}$ by compressing the diagonal operator
+through the isometry $v\mapsto(\sqrt{M_i}v)_i$, using the
+variational formula for the inverse. Integrate in $t$ as in
+the scalar log formula. Apply this bound for each sign and
+trace against $P_\pm$. After taking spectral projections the
+result is bounded above by their measured mutual information,
+since the proposed conditional probabilities on an eigenspace
+of eigenvalue $f$ are $(1\pm f)/2$, and the actual probabilities
+maximize the expected log likelihood. Endpoint zeros can be
+treated by first replacing $f_i$ by $(1-\epsilon)f_i$.
+This proves \eqref{eq:sharpen}. We can also refine the projections.
+
+For a nonconstant list with positive outcome weights, $F$
+is nonscalar since, with $K=K_X$ from Lemma~\ref{lem:metric},
+$\Tr KF$ equals the positive variance of $f_i$. From now on
+Bob is a qubit. Shift and scale the scores so that
+\[
+ F=\sum_i v_i M_i,\qquad \Tr F=0,\quad F^2=I,\qquad
+ N=\sum_i v_i^2 M_i-F^2\succeq0 .
+\]
+Indeed $N=\sum_i(v_i I-F)M_i(v_i I-F)$.
+Here and below affine rescaling can have either sign.
+Writing $V_X$ for the variance of the \emph{original} biases,
+we have
+\begin{equation}\label{eq:metricpovm}
+ 2L_X\ge \mathcal K_\beta(K)-V_X,\qquad
+ V_X=\frac{(\Tr KF)^2}{\Tr\beta(F^2+N)-(\Tr\beta F)^2}.
+\end{equation}
+The fraction is the squared covariance of the original and
+rescaled scores divided by the variance of the latter.
+The proof of Lemma~\ref{lem:metric} applies to finite POVMs:
+the measured positive mass of a Hermitian matrix $B$ is its
+pairing with the effect $\sum_{i:\Tr M_iB>0}M_i\preceq I$.
+Similarly all crossed pinching lower bounds without a remainder
+hold for a POVM on Bob by the same isometry as above followed
+by a projective measurement on the outcome index. The original
+quantum mutual information and $I(X:B)$ are invariant under that
+isometry. When a quantum output index is discarded, data processing
+follows from the relative entropy formula in Section~\ref{sec:intro}
+by averaging conjugations by a shift and a phase on that index.
+
+\subsection{A test for one sharp measurement}
+
+Take $q,q'$ as the first Bob basis, $M$ as the second measurement,
+and $F,N$ as above for the $X$ table. Keep the notation
+$d,t,P_0,V,\zeta,\eta$ of Section~\ref{sec:oblique}, derived from
+$q,q'$ and Alice's $X$ blocks. Write
+\[
+       c=|\langle q|F|q\rangle|,\quad
+       v=\sqrt{1-c^2}/c,\quad
+       m=1-|\zeta|^2,\quad \nu=\Tr\beta N/c^2 .
+\]
+We use $v,\nu$ only for $c>1/3$. In particular $v^2<8$.
+
+\begin{lemma}\label{lem:weakangle}
+Assume $\beta$ has rank two and both measured informations are
+positive. It suffices for CQC that $c\le1/3$ or, for $c>1/3$, that
+one of the following two conditions hold:
+\begin{align}
+ & v\ge7/24,\qquad \nu\ge t m(4+t m)(8-v^2)/128,
+       \label{eq:planecriterion}\\
+ & \nu\ge t m(8-v^2)/8 .\label{eq:pearcriterion}
+\end{align}
+The inequality is strict if $xz\ne0$.
+\end{lemma}
+
+First, this implies Theorem~\ref{thm:pearson}. Cases of a single
+positive measured information follow from data processing.
+Equality for a nonproduct would force Alice to be diagonal
+in the retained setting by Lemma~\ref{lem:saturation}, applied
+to the qubits conditioned on Bob's readout. A rank-one $\beta$
+gives a product. For $c>1/3$, by \eqref{eq:pearson} and
+Cauchy--Schwarz,
+\[
+ 4c^2=\left(\sum_i(s_i-r_i)v_i\right)^2
+ \ \le\ \tfrac12\left(\sum_i r_i v_i^2-
+                      \big(\sum_i r_i v_i\big)^2\right)
+ =\tfrac12(1-c^2+N_{11}).
+\]
+In the Schur complement at $q$, $\beta\succeq
+((1+d)/2)m P_q\succeq (tm/4)P_q$.
+Consequently $\nu\ge t m(8-v^2)/4$, more than required.
+
+\begin{proof}[Proof of Lemma~\ref{lem:weakangle}]
+If $c\le1/3$ use \eqref{eq:sharpen} and Theorem~\ref{thm:oblique},
+with the strictness extension below. Take $c>1/3$.
+The zero-bias cases follow from~\cite{zq}, so assume $xz\ne0$.
+The bounds of Lemmas~\ref{lem:odd} and~\ref{lem:oblchord} use
+the second measurement only through $L_X$, and remain valid.
+The case $V=0$ is as in Theorem~\ref{thm:oblique}. Take $V>0$.
+
+Choose a phase making $\zeta=r\ge0$. Use real $h,y,l,j$ and put
+\[
+ \eta=h+iy,\qquad
+ \frac Fc=\begin{pmatrix}1&l+ij\\l-ij&-1\end{pmatrix},\qquad
+ l^2+j^2=v^2 ,
+\]
+changing the sign of $F$ if needed. Set
+$D=d^2,\ R=r^2,\ s=1-tm,\ e=\sqrt t-drl$.
+For $0<C\le (T(s)-1)/s$ the qubit calculation of
+Lemma~\ref{lem:oblbob} gives, with
+$\mathcal L=\mathcal K_\beta(K)-V_X$,
+\begin{equation}\label{eq:sharpnoise}
+ \frac{\mathcal L}V\ \ge\
+  1+\frac{h^2}{m}+y^2+C\big[(r-dh)^2+s y^2\big]
+       -\frac{(e+lh+jy)^2}{e^2+ml^2+j^2+\nu}.
+\end{equation}
+Indeed the cross product squared divided by $V$ is
+$(r-dh)^2+s y^2$. The numerator before squaring in
+\eqref{eq:metricpovm}, divided by $cP_0\sqrt t$, is $e+lh+jy$,
+and the denominator divided by $c^2$ is $e^2+ml^2+j^2+\nu$.
+
+We need the following two bounds:
+\begin{align}
+ |d|\ge3/8&\quad\Longrightarrow\quad \mathcal L/V>43/200 ,
+ \label{eq:pearbig}\\
+ |d|\le3/8&\quad\Longrightarrow\quad
+              \mathcal L/V+|\eta|^2/25>27/125 .
+ \label{eq:pearsmall}
+\end{align}
+To check them let $u,g,C$ take the values
+\[
+ (0,43/200,1/3),\qquad
+ \left(1/25,27/125,\sum_{i=0}^{5}\frac{s^i}{2i+3}\right)
+\]
+respectively. Minimize the right side of \eqref{eq:sharpnoise}
+plus $u(h^2+y^2)$ over $h,y$. Write
+\[
+ b=1+m(u+CD),\qquad T_0=1+Cs+u,\qquad
+ H=(1-g)b+CR(1+mu).
+\]
+The minimum less $g$ is
+\begin{equation}\label{eq:planecompletion}
+ \frac{H}{b}-
+ \frac{(e+mCdr l/b)^2}
+ {e^2+m(1-1/b)l^2+(1-1/T_0)j^2+\nu}.
+\end{equation}
+Indeed the positive quadratic is minimized at
+$h=mCdr/b,\ y=0$ with coefficients $b/m,T_0$.
+Use $-w^2/Z=\min_a(Za^2-2aw)$ for $Z>0$ to include the
+subtraction, minimizing first over $h,y$ and then over $a$.
+The final denominator is positive since $b,T_0>1$ and
+if $l=j=0$ then $e=\sqrt t>0$.
+
+Multiply \eqref{eq:planecompletion} by $b$ times its final
+denominator. The required sign is that of
+\[
+ tJ-2K_0dr\sqrt t\,l+L l^2+H(1-1/T_0)j^2+H\nu ,
+\]
+where
+\begin{align*}
+ J&=CR(1+mu)-gb,\qquad K_0=J+Cm,\\
+ L&=CD+um\big[CDR^2+m(1+CR)\big]
+             -g\big[bDR+m^2(CD+u)\big].
+\end{align*}
+Appendix~\ref{sec:planescheck} verifies $H(1-1/T_0)\ge L$
+and the strict positivity of
+\begin{equation}\label{eq:planepoly}
+  tJ-2|K_0|\sqrt{DRt}\,v+L v^2+H t m\,\lambda(8-v^2) .
+\end{equation}
+It uses $\lambda=(4+tm)/128$ on $7/24\le v\le\sqrt8$
+and also down to $v=0$ in the small-$|d|$ case.
+For large $|d|$ it additionally verifies $\lambda=1/8$
+on $0\le v\le\sqrt8$. This proves both signs under either
+hypothesis.
+
+For $|d|\ge3/8$, \eqref{eq:pearbig} and \eqref{eq:odd} finish
+the proof. Otherwise use $B_*$ of Lemma~\ref{lem:oblchord}.
+For $B_*>0$, multiply \eqref{eq:pearsmall} by
+$\min(1,25B_*/3)$, using also $\mathcal L\ge0$. It follows that
+\[
+ \frac{2L_X+\mathcal R}V>
+            \min\{27/125,9B_*/5\}
+       \ \ge\ \min\{43/200,9B_*/5\} .
+\]
+This gives $G>0$. For $B_*=0$ use the strict chord bound.
+
+\paragraph{Strictness at singular joint states.}
+This argument and that for Theorem~\ref{thm:oblique} need only
+$\beta$ invertible. Here are details of the limiting step, also
+proving the asserted extension of that theorem. All metric
+comparisons involving $\beta$ hold directly. The lower bound
+$2G\ge 2L_X+E_*+V|\eta|^2 B_*/3$ passes to the limit unless
+one of the quotients in $B_*$ has a zero denominator. We may
+suppose $V>0$ and $E_*\le0$ since the other cases follow
+already from $2G\ge2L_X+E_*$. In particular $|\bar z|>0$.
+Both $P_{11}+(T_-)_{22}$ and $P_{22}+(T_-)_{11}$ are positive,
+since otherwise $|x_1|=|x_2|=1$ and both transverse vectors
+vanish. A zero denominator thus requires $D_0=D_1=0$ in the
+notation of Lemma~\ref{lem:oblchord}. Then $z'_1=z'_2\ne0$
+and $x_1=-x_2$, so $m_1=m_2>0$. But $|x|<|x_1|$ in this case,
+which gives $E_*>0$ by strict monotonicity of $k_0$ in the first
+absolute coordinate. Nor can $B_*=0$: this would give
+\[
+    \sqrt{1-x_1^2}\,m_1(1-a_J x_2^2)=
+    \sqrt{1-x_2^2}\,m_2(1-a_J x_1^2)
+\]
+for the different $a_J=\int_J u^4du/\int_J u^2du$.
+A zero common constant term would force both transverse vectors
+to vanish. Otherwise equality of the coefficients again gives
+$x_1=-x_2,\ m_1=m_2$. All needed bounds therefore pass by
+continuity, retaining strictness from the final scalar comparisons.
+\end{proof}

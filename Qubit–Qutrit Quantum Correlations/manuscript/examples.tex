@@ -1,0 +1,147 @@
+\section{Examples and a failed proof by crossed pinchings}\label{sec:examples}
+\paragraph{A full-rank two-term example.}
+Let $\tau_0=(I+Z/2)/2$, $\tau_1=(I+X/2)/2$ and take
+$\eta_0=I_3/6+P_{q_0}/2$, $\eta_1=I_3/6+P_{r_0}/2$,
+where $q_0,r_0$ are the first standard and Fourier vectors.
+Use $p=1/3$ in Theorem~\ref{thm:line}. Both pairs of factors
+are positive definite and noncommuting. The Alice means are
+$z=1/6$, $x=1/3$. Each table has positive mutual information
+since its two conditional row laws and two conditional column laws
+differ. In particular the commutativity condition of
+Theorem~\ref{thm:cq} is unnecessary here. A simple pure-factor
+example from the same theorem uses $p=1/3$, $|0\rangle,|+\rangle$
+and $q_0,r_0$.
+
+\paragraph{A full-rank example near nonproduct equality.}
+In the ordered Bob basis $q_0,(q_1+q_2)/\sqrt2,(q_1-q_2)/\sqrt2$
+use the blocks of Section~\ref{sec:transverse} given by
+\[
+ P=\diag(12,6,3)/40,\qquad T=\diag(4,10,5)/40,\qquad
+ C=(I+P_{r_0})/100 .
+\]
+These define a positive definite state since $\|C\|=1/50<3/40$.
+Both qubit biases are nonzero ($z=1/20$, $x=2/25$), both tables
+are informative and the two centered Bob coefficients are linearly
+independent and noncommuting. At $C=0$ the ratio observable $D$ of
+\eqref{eq:equality} is $\diag(1/2,-1/4,-1/4)$ in $Q$.
+The $R$ probabilities are $2/5,3/10,3/10$, so
+$\Delta=1/100$. In \eqref{eq:kappa} one has $\kappa<99/100$,
+giving $G>0$ by Theorem~\ref{thm:transverse}.
+
+To check the last strict inequality use the coordinates
+$\Re w,\Im w$ and the $R$ contrasts $(3,-2,-2),(0,1,-1)$.
+Subtract the numerator form from $99/100$ times the denominator.
+The first and third coordinates form a block
+$\left(\begin{smallmatrix}A&B\\ B&C_1\end{smallmatrix}\right)$,
+and the other two form scalar blocks $A,D_1$. Indeed the first
+contrast is $5P_{r_0}-2I$, real in the ordered basis, and the
+second has purely imaginary entries confined to the off-diagonal
+positions involving the last basis vector. With
+$L_{ij}=L(P_i,T_j)$ the three diagonal entries of the first
+contrast are $f_i=(-1/3,4/3,-2)_i$. Thus, for $u=99/100$,
+\begin{align*}
+ A&=uL(p,q)-\sum_i L_{ii},&
+ B&=-\sum_i f_i L_{ii},\\
+ C_1&=3u-\sum_i f_i^2 L_{ii}-50(L_{01}+L_{10})/9,&
+ D_1&=3u/10-[2(L_{02}+L_{20})+L_{12}+L_{21}]/3 .
+\end{align*}
+The interval checks in \path{src/checks.py} give $A>0.018$,
+$D_1>0.011$, $AC_1-B^2>9\,10^{-6}$.
+
+\paragraph{Where the two-qubit proof stops.}
+The crossed estimates of Wang, Wang and Chen~\cite{wwc} include
+\begin{align}
+ G&\ge I(A:Q)+I(X:B)-I(X:Q)-I_Q-I_R=:B_1,\label{eq:b1}\\
+ G&\ge I(A:R)+I(Z:B)-I(Z:R)-I_Q-I_R=:B_2.\label{eq:b2}
+\end{align}
+They follow by pinching as in Theorem~\ref{thm:equality}. On two
+qubits the two differences $I(A:Q)-I_Q$ and $I(X:B)-I_R$
+each cover half of $I(X:Q)$. On a qutrit no universal positive
+multiple of the second readout is guaranteed by the information
+lost at the first. Indeed the two orthogonal rays $q_0$ and
+$(q_1+q_2)/\sqrt2$ carry a binary label perfectly in $Q$ and
+have different $R$ laws. This refutes the required estimate with
+the readouts exchanged, which is equivalent by the basis symmetry.
+A stronger obstruction is that \emph{both} right sides above
+can be strictly negative at the same state.
+
+\begin{proposition}\label{prop:plane}
+Let $W$ be the plane with ordered orthonormal basis
+$q_0,(q_1+q_2)/\sqrt2$. In those coordinates set
+\[
+ D=Z,\qquad F=(2\sqrt2 X-Z)/3,\qquad
+ \rho(a,t)=\tfrac14\big[(I+a(Z+X))\otimes I+
+                 t(Z\otimes D+X\otimes F)\big]
+\]
+on $\mathbb C^2\otimes W$, extended by zero. At $a=t=1/5$,
+\[
+ -1.4287\,10^{-5}<B_1=B_2<-1.4286\,10^{-5},
+ \qquad 0.001185<G<0.001186 .
+\]
+At $a=1/5$, $t=10^{-4}$, both crossed estimates are again negative,
+whereas Corollary~\ref{cor:radius} proves strict CQC.
+\end{proposition}
+\begin{proof}
+On $W$ the measurements amount to the binary projective
+measurements of $D,F$, respectively, followed by a fair independent
+split of the minus outcome. This follows by compressing the
+basis projections. In particular the plus projections are those
+of $q_0$ and $r_0=(q_0+q_1+q_2)/\sqrt3$. These two observables
+have Bloch inner product $-1/3$. This is the familiar two-dimensional
+compression of a complementary pair~\cite{qian,ep}.
+
+The four eigenvalues on the support are
+\[
+ (1\pm\sqrt{2/3}\,t\ \pm\sqrt{2a^2+4t^2/3})/4
+\]
+with independent signs. To see this, rotate to the normalized sum
+and difference axes on both qubits. The correlation terms become
+$\sqrt{2/3}\,t\,Z\otimes Z$ and $2t\,X\otimes X/\sqrt3$,
+and the marginal term becomes $\sqrt2\,a\,Z\otimes I$.
+The first commutes with the other two, which anticommute.
+This gives unit trace and strict positivity on the support in both
+cases. The marginals are $(I+a(Z+X))/2$ and $I_W/2$.
+Conditioned on Alice's $Z$ or $X$, Bob's states are diagonal in
+the corresponding compressed basis. Therefore
+\[
+ I(Z:B)=I_Q=I_R=I(X:B)
+     =h(a)-\tfrac12[h(a+t)+h(a-t)].
+\]
+With $f(x,z)=h(x)+h(z)-h(\sqrt{x^2+z^2})$, conditioning instead on
+Bob gives
+\[
+ B_1=B_2=
+ \tfrac12[f(a-t/3,a+t)+f(a+t/3,a-t)]-f(a,a).
+\]
+These expressions give the intervals in the statement by
+Appendix~\ref{sec:repro}. For $t=10^{-4}$ they give
+$-1.031\,10^{-11}<B_1=B_2<-1.030\,10^{-11}$ and
+$6.001\,10^{-11}<G<6.002\,10^{-11}$.
+
+Here is a separate analytic sign test for the latter point.
+In \eqref{eq:mu} the split outcomes have identical conditional
+effects on $W$, so averaging their scores leaves the numerator
+unchanged and can only reduce the denominator.
+For the two remaining directions use $\delta=\delta(2a^2)$
+from Section~\ref{sec:qubit}. The normalized $2\times2$ test matrix
+has diagonal $1-\delta a^2/(1-a^2)$ and off-diagonal
+$(1-\delta)a^2/[3(1-a^2)]$. Indeed on a centered Pauli test the
+logarithmic mean gives the inverse qubit Hessian $M$ of
+Lemma~\ref{lem:weighted}, and the cross factor on $W$ is $-1/3$.
+Equivalently this follows by taking the two eigenvalues of the
+qubit marginal in \eqref{eq:mu}. The series for $T$ gives
+$1/3\le\delta\le1$ by comparison with $1/(1-s/3)$ and
+$1/(1-s)$, respectively. Hence
+\[
+ \mu=1-\frac{(4\delta-1)a^2}{3(1-a^2)}\le1-\frac1{216}.
+\]
+Also $\varepsilon\le 2t/(1-\sqrt2\,a)<1/431$, which
+satisfies the radius condition.
+\end{proof}
+
+Both examples in Proposition~\ref{prop:plane} have two independent
+correlation directions and noncommuting conditional Bob matrices.
+The two biases are nonzero. The two one-sided information losses
+in the sufficient condition of Iqbal~\cite{iqbal} vanish here while
+$\log2-S(\alpha)>0$. Thus even the small example illustrates the
+additional scope of the radius result.

@@ -1,0 +1,39 @@
+\subsection{A related valid inequality}\label{sec:eight}
+The following lift illustrates why the rank calculation matters.
+Define the normal \(W_8\) by the following sides, in the convention of \S\ref{sec:maps}.
+\begin{align*}
+ L_W={}&ABC+2ADE+2AFG+CDG+CEF+2CEG+ABCH\\
+ &+ABEG+ACDG+ACEF+BDFH+BDGH+BEFH+BEGH\\
+ &+CDFH+CEGH+2DEFG+2ABDFH+ABEGH+ACDGH+ACEFH\\
+ &+BCDEF+BCDEG+2BCDFG+2BCEFG,\\
+ R_W={}&B+3C+2E+3G+AB+2AD+2AF+BE+BH+CD+CE+CH\\
+ &+2DF+2DG+2EF+EG+FH+ABH+BDH+EGH+3ACEG\\
+ &+2BCFG+ABDGH+ABEFH+ACDFH+3BCDEFG\\
+ &+BCDEFGH+2ABCDEFGH .
+\end{align*}
+It has 25 positive and 28 negative supports, of total weights 32 and 44. With \(H\) isolated one obtains \(V'_7\) by collecting, and the Bell values vanish by direct evaluation. The pair \(ABC,ABCH\) splits one matching. The relevant stars have regions
+\[
+ 2ABDFH,\quad ABEG+ABEGH,\quad ACDG+ACDGH,\quad ACEF+ACEFH .
+\]
+In particular the distinguished split stars have indices \(1,2,3\). The 26-word check in \file{wcheck.py} exchanges indices 0 and 3 in the query words and keeps the actual output capacities in their original order. It verifies realizability, the 325 ambient distances and the reduction to the six coverage constraints. Exhausting the finite domains gives a second check of the contradiction.
+
+\begin{prop}\label{prop:W}
+The normal \(W_8\) is valid, with least multiplier two on the merged realizable domain. There is no unscaled map on either domain for any ordinary integer presentation.
+\end{prop}
+\begin{proof}
+Lemma~\ref{lem:embed} gives the lower bound. For the upper bound, \file{W8.bits.gz} gives 88 output bits at every one of the \(354{,}176\) compatible inputs. The check covers all nine pins and \(2{,}840{,}704\) weighted edges, with every left weight doubled. By the shortest paths of \S\ref{sec:maps} this proves contractivity. The graph argument proves \(2W_8\ge0\), hence \(W_8\ge0\).
+\end{proof}
+
+We found 251 independent tight graphs for \(W_8\). This gives a rank
+lower bound and leaves its facet status undecided. A useful way to
+compare the coefficients is to put
+\[
+ D(I;X,Y,Z)=IX+IY+IZ+IXYZ-I-IXY-IXZ-IYZ.
+\]
+Direct expansion gives
+\[
+ T_8=W_8-D(BE;F,G,H)+D(BCFG;D,E,H).
+\]
+Both corrections vanish when \(H\) is isolated. The identity records
+the search directions. Validity of the resulting normal was certified
+directly in \S\ref{sec:cert}.

@@ -1,0 +1,176 @@
+\section{Few branching vertices, with unrestricted exchanges}\label{sec:branch}
+
+Root $D$ at the vertex in condition \textup{(iv)}. Call a vertex of
+degree three in $D$ a branch vertex. At a nonroot triangle write $L,R$
+for the two bundles on the parent cut and $K$ for the new bundle between
+its child parts. A child part may be a single leaf. The assigned totals
+on $L,R$ have a common parity $T$. We use two input conditions.
+\begin{align}
+ &\PP(T=1)\ge2/3, \label{eq:basic}\\
+ &\PP\big(W(S)\text{ odd}\big)\le2/3
+       \quad\text{for every }S\subseteq L\cup R. \label{eq:strong}
+\end{align}
+The first condition is called basic. A strong input satisfies both.
+Throughout, assigned links obey their mean bounds. We give $K$ positive
+multiplicity and parity $T$ in every row. The connectivity and degree
+argument of \cref{lem:glue} then applies, with no change of previously assigned
+multiplicities. With two singleton children it suffices to use a single
+link on $K$ for $T=1$ and a double otherwise, sampling proportionally
+to $x$. Its expected total is $2-\PP(T=1)\le4/3$.
+
+\subsection{Extending a chain}
+
+Suppose just one child part is nonsingleton. Name the old bundle at
+that part $L$. Its next triangle repartitions $L\cup K$ as two bundles
+$L_0\cup K_0,L_1\cup K_1$ each of weight one. Thus $x(K_i)=x(L_{1-i})$.
+Use a single link in $K_i$ precisely when $W(L_{1-i})$ is odd,
+choosing proportionally to $x$ within the group.
+This requires expected multiplicity at most
+$\E W(L_{1-i})\le4x(K_i)/3$. A zero group is never needed.
+In rows with no such link, use a double somewhere in $K$.
+The residual capacities pay for all these doubles, because after filling
+the blanks the total mean is $2-\PP(T=1)\le4/3$.
+The parity of each new bundle on the next cut is $T$.
+
+This rule preserves strong input as well. Preselect one representative
+link per nonempty group independently of all previous outcomes.
+Conditional on these choices the parity of any subset of the new cut
+is a binary linear function of the old parities, hence the parity of a
+fixed subset of the old cut. Doubles do not enter the calculation.
+Averaging over the choices proves \eqref{eq:strong}.
+
+\subsection{A branch followed by chains}
+
+Suppose both children are nonsingletons. Split each child conceptually
+into the two parts prescribed by its next triangle. These are four
+vertices in two columns. Join the two vertices of each column by a
+temporary edge called a rung. The central bundle $K$ gives a $2\times2$
+matrix $A$ of link weights between the columns with $\sum A_{uv}=1$.
+
+Number physical vertices $0,1$ at each column. Entry $A_{uv}$ goes
+from left vertex $u$ to right vertex $1-v$. Index the groups of $L$
+by the opposite of their physical vertex and the groups of $R$ by
+their physical vertex. Tightness gives the masses of $L_0,L_1,R_0,R_1$
+as the row sums and then the column sums of $A$. Call these four masses
+$b$. Write $t=1-T$, and let $i,j$ be the parities of $L_1,R_1$.
+For $s=(t,i,j)$ let $p_s$ be its probability and
+\[
+ o_{0ij}=(1-i,i,1-j,j),\qquad o_{1ij}=(i,i,j,j).
+\]
+The vector $o_s$ is the vector of group parities, in the order of $b$.
+The input hypotheses imply
+\begin{align}
+ &p,A\ge0,\quad \sum_s p_s=\sum_{uv}A_{uv}=1,\qquad
+ 3\sum_{ij}p_{1ij}\le1,\qquad 3\sum_s p_so_s\le4b,\label{eq:branch1}\\
+ &3\PP(i\ne j)\le2,\qquad 3\PP(i\ne j\xor T)\le2.\label{eq:branch2}
+\end{align}
+The last two inequalities apply \eqref{eq:strong} to $L_1$ together
+with each of the two groups on the right.
+
+\begin{lemma}[Four-vertex certificate]\label{lem:four}
+Every input satisfying \eqref{eq:branch1}--\eqref{eq:branch2}
+admits a joint law with first marginal $p$ on the states $s$, using
+both rungs positively and connecting all four vertices internally.
+The four degrees are even after adding the indicated exterior parities.
+The mean use of each entry $uv$ is at most $4A_{uv}/3$, and each rung
+is used once or twice with mean at most $4/3$.
+\end{lemma}
+\begin{proof}
+This is a finite rational calculation. Homogenize by replacing the
+common sum one by $\sum p_s$ and adding seven nonnegative slack
+coordinates. The eight equality rows in 19 nonnegative variables have
+rank eight. A nonzero vector has $\sum p_s>0$. An extreme ray is
+characterized by nullity one on its positive support. Indeed two independent
+null vectors there permit a two-sided perturbation, and any decomposition
+is confined to that support by nonnegativity. Extend the positive
+columns to rank eight by adding independent columns. There are now
+nine columns with a one-dimensional kernel. Thus all rays occur by
+taking the signed eight-column minors of each of the $\binom{19}9$
+submatrices, discarding zero or mixed-sign vectors and normalizing.
+A nonzero minor also certifies the asserted rank.
+
+The program \file{src/check_strip.py} performs these operations in
+integers and obtains 134 distinct vertices. It compares the list exactly
+with \file{cert/branch.jsonl}. For each vertex a row of the certificate
+gives the joint law as positive integer weights, normalized by their sum.
+The state index is $4t+2i+j$ and a central entry has index $2u+v$.
+On each outcome the checker adds external parities in physical order
+$((o_s)_2,(o_s)_1,(o_s)_3,(o_s)_4)$ using one-based subscripts,
+counts the incident copies, tests parity and checks connectivity on
+the four vertices. It verifies the state histogram, rung bounds and
+four entry bounds by cross multiplication. These tests hold on every
+listed vertex. Mixing the laws in any convex representation of the
+input proves the lemma.
+\end{proof}
+
+Use the law conditional on the realized $s$ and assign only the central
+entries, choosing actual links proportionally in each cell.
+Internal connectivity implies positive use of $K$. Summing the degrees
+on one column gives parity $T$ for $K$. The two rungs stand for the
+two future bundles. The parity needed at either endpoint is already
+determined by the assigned links. Since a rung has values one and two
+and mean at most $4/3$, its odd probability is at least $2/3$. This is
+exactly \eqref{eq:basic} for the corresponding child. Under the branching
+hypothesis no further branch occurs below either child.
+Only the basic chain rule is needed there.
+
+\subsection{Initialization and complexity}
+
+At each corner of the central triangle partition the two incident bundles
+according to the next triangle, or keep the two original bundles at a leaf.
+Name the two groups by bits zero and one. Orient the three bundles
+cyclically and at each corner complement the bit names on the incoming
+bundle only. For each bit the incoming mass now equals the outgoing mass
+because the original group and the incoming bundle each had weight one.
+The links give a circulation through three cyclic layers with two states
+each. Decompose this circulation into directed simple cycles by repeatedly
+subtracting a cycle's minimum weight. Each cycle has length three or six.
+Normalize each to total one per layer. This is a convex combination
+since each layer has total weight one.
+
+For each normalized cycle take two labels of weight $1/2$ on each
+bundle, duplicating its arc if the cycle has length three. An arc can keep
+its physical link name. In the original bit names the prescribed groups
+at a corner have two labels each. Apply the two-label rule of
+\cref{sec:single}, orienting the marks to realize each prescribed partition.
+For clarity its 18 rows have the corner singleton table
+$\left(\begin{smallmatrix}4&2\\2&4\end{smallmatrix}\right)$,
+two rows for each pair alone and two for neither. Every single label
+and its complement have odd count eight. Every two-label subset has
+odd count eight or twelve. The prescribed two groups both have odd
+count twelve by exchange invariance. Thus every child has strong input.
+These facts survive identification of labels, since each physical
+subset pulls back to a subset of labels. The mean loads are correct
+by averaging over the circulation decomposition.
+
+For polynomial size, first process the chains down to the first branch
+or terminal in each component. Keep a mixture of blocks of 18 rows,
+with the conditional strong property in each block. At a chain step
+refine each block by preselecting its two representatives for all rows,
+and one common label for blank doubles according to residual capacity.
+The latter distribution is computed over the mixture. These choices
+give only polynomially many refinements per block. After a step take
+a basic feasible mixture of the available blocks subject to the mean
+bounds on all assigned links. Each block separately still has the
+strong property on every pending boundary, so this compression loses
+no required condition. The block coefficients in the constraints are
+averages of 18 bounded integral rows.
+
+Next perform the at most three branch steps, retaining the previous rows
+and splitting them according to the finite conditional laws. Decomposition
+in the fixed polytope of \cref{lem:four} is a constant-size linear program.
+After these steps use ordinary rows and compress by the assigned-link
+bounds and one basic inequality per pending boundary. The same operation
+works after each remaining chain step. Each feasible mixture LP has
+polynomially many constraints and bounded integer row data after a
+constant scaling. Basic solutions have polynomial bit length by the
+determinant bound. The intervening refinements use polynomial rational
+arithmetic. Taking a cheapest final row proves the algorithmic claim.
+
+If $D$ has at least two vertices, its number of degree-one vertices
+is two more than its number of branch vertices. Each degree-one vertex
+exhibits a distinct unit between two adjacent singleton parts. Thus at
+most five units imply at most three branch vertices. Choose the middle
+one if there are three, on the tree obtained by suppressing degree-two
+vertices. With fewer, take a branch vertex if available. A one-vertex
+tree is immediate. This proves part \textup{(iv)} of \cref{thm:binary}.

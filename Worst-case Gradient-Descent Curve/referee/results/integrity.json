@@ -1,0 +1,23 @@
+{
+  "archive_sha256": "e334a5a897788da199008777f585c7ad299c2905d00e55cd95a7aaecb0bde121",
+  "folders": {
+    "(root)": 5,
+    "lean": 35,
+    "manuscript": 9,
+    "notes": 2,
+    "output": 1,
+    "results": 129,
+    "src": 21
+  },
+  "lean_inputs_including_replay": 31,
+  "pdf_sha256": "7d5eba28b67851f7265bf2d0d53d855d87a64e651e89c4050e9476e1f8e32b86",
+  "textual_scan_excluding_replay": [
+    [
+      "lean/THG/Local.lean",
+      32,
+      "macro \"ip_norm\" : tactic =>"
+    ]
+  ],
+  "verified_hashes": 201,
+  "zip_entries": 202
+}

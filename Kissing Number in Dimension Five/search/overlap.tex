@@ -1,0 +1,110 @@
+\section{How many seed points could survive?}
+
+\noindent\textbf{Proposition (computer-assisted).}
+Let $S$ be any isometric copy of $D_5,L_5,Q_5$ or $R_5$ on the unit
+sphere. If $C$ is a kissing configuration of at least 41 points in
+dimension five, then $|C\cap S|\leq 35$.
+
+\paragraph{Reduction.}
+Scale both configurations to radius $\sqrt{200}$ and rotate the seed to
+its standard coordinates $a_1,\ldots,a_{40}$. Use the construction in
+Section 2 of Cohn and Rajagopal, arXiv:2412.00937. Start with permutations
+of $(\pm10,\pm10,0,0,0)$. For $L_5$ replace the top layer by
+$(\pm5,\pm5,\pm5,\pm5,10)$ with an odd number of minus signs. For $Q_5$
+and $R_5$ respectively, in $D_5$ and $L_5$ replace the layer of coordinate
+sum 20 by the layer of sum $-20$ translated by $(8,8,8,8,8)$.
+
+Let $B$ index the missing seed points, and suppose $k=|B|\leq4$.
+At least $k+1$ points of $C$ outside the seed must then lie in
+\[
+ P_B=\{x\in{\bf R}^5:a_i\cdot x\leq100\text{ for }i\notin B\}.
+\]
+This polytope is bounded. Indeed, both implementations check
+$\sum_i a_i=0$ and $\sum_i a_i a_i^T=1600I$.
+In a unit recession direction $u$, put $t_i=u\cdot a_i/\sqrt{200}$.
+Only deleted indices could have $t_i>0$. Thus
+$8=\sum_i t_i^2\leq\sum_i |t_i|=2\sum_{t_i>0}t_i\leq 8$.
+Equality would require four distinct seed points in direction $u$.
+
+\paragraph{Vertex enumeration.}
+For each of the $\binom{40}{5}=658008$ choices of five seed rows,
+solve $a_i\cdot x=100$ when the rows are independent. Record the solution
+$v$ under its violation set $D(v)=\{i:a_i\cdot v>100\}$, dropping sets of
+size greater than four. The list with $D(v)\subseteq B$ contains every
+vertex of $P_B$, since a vertex has five independent tight constraints.
+Extra points on the list are feasible and harmless.
+Call a listed point exceptional if $\|v\|^2\geq200$ and it is not a seed
+point. The computation finds no exceptional point with $|D(v)|\leq2$.
+Whenever no exceptional point occurs for a given $B$, strict convexity of
+the squared norm shows that only seed points can be on the sphere in
+$P_B$. It suffices to examine the supersets $B$ of exceptional violation
+sets.
+
+\paragraph{Cap certificate.}
+A cap $w\cdot x>c$ on the sphere of radius $\sqrt{200}$ contains at most
+$m$ points of a kissing configuration provided $w\ne 0$, $c>0$ and
+\[
+ (m+1)c^2\ \geq\ 100(m+2)\|w\|^2 .
+\]
+Indeed, the squared norm of a sum of $m+1$ code points is bounded by
+$100(m+1)(m+2)$, but its projection on the cap axis would exceed
+$(m+1)c/\|w\|$. For a set of indices $J$, use
+$w=10^4\sum_{j\in J}a_j$ and
+$c=1+\lfloor\sqrt{100(m+2)\|w\|^2/(m+1)}\rfloor$.
+
+For each remaining $B$, let $\mathcal D$ be the distinct exceptional
+violation sets contained in $B$. First use one cap with
+$J=\bigcup\mathcal D$ and $m=k$. When this test fails, the computation
+checks that $k=4$ and $\mathcal D$ has exactly two triples $T,U$.
+For the two indices $i$ belonging to exactly one of $T,U$, use the caps
+$a_i\cdot x>174$, each of capacity one since $174^2>150\cdot200$.
+Add one cap of capacity two, with $J=T\cup U$ if $|\mathcal D|=2$
+and $J=T\cap U$ otherwise. The total capacity is four.
+
+To check a cover, intersect $P_B$ with the closed complements of the
+caps. After each cut retain the surviving vertices and intersect the
+cutting plane with every crossing segment whose endpoints share at least
+four active constraints. This includes all crossing edges, since an edge
+is one-dimensional. Additional intersections are feasible points.
+At an interior point of a crossing segment the old active inequalities
+are exactly those tight at both ends. At the end every retained point has
+squared norm less than 200 or equals a seed point. Thus all nonseed
+points on the sphere lie in the tested caps, contradicting the required
+$k+1$ points. The replay counts are
+\[
+\begin{array}{c|r|r|r|r}
+ &\text{singular choices}& k=3,\ \text{one cap}
+ & k=4,\ \text{one cap} & k=4,\ \text{three caps}\\ \hline
+ D_5&411224&80&3120&0\\
+ L_5&319208&112&4144&0\\
+ Q_5&253344&100&3600&150\\
+ R_5&203316&108&3960&90
+\end{array}
+\]
+The cap columns count deletion sets. This proves the proposition.
+
+\paragraph{Arithmetic and replay.}
+Run \texttt{node search/vertices.mjs} and
+\texttt{python search/check.py} independently. The latter skips final
+cut intersections between endpoints already in the closed ball, whose
+interiors are strictly inside. Both compute a normal $u$ to the four
+row differences using alternating minors, with the sign chosen so that
+$h=u\cdot a_i>0$. The solution is $100u/h$. The determinant expansions
+have absolute partial sums bounded by $24\cdot20^4$, so dot products
+against the seed have absolute partial sums bounded by $50\cdot24\cdot20^4$.
+These fit exactly in both implementations. In JavaScript, the
+additional tests $50\|u\|^2$ and $h^2$ use the sharper Hadamard bounds
+$|u_j|\leq(2\sqrt{200})^4$ and $h\leq(\sqrt{200})^5$,
+since $h$ is the absolute determinant of the five original rows.
+Both tests are below $2^{53}$. The clipping and cap tests use
+arbitrary-precision integers.
+
+\paragraph{Covering consequence.}
+For $B=\varnothing$ both replays find
+$\max_{x\in P_B}\|x\|^2/200=5/8$ for each seed. Rescaling to unit radius
+gives $\min_{\|y\|=1}\max_{s\in S}y\cdot s=\sqrt{2/5}$ by taking the
+boundary point of $P_B$ on each ray. If a new unit point is added while
+all 40 seed points move, some seed point must move by angle at least
+$\pi/3-\arccos\sqrt{2/5}$. The proposition concerns exact coincidences
+and leaves configurations with smaller overlaps open.
+

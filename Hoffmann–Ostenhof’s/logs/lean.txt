@@ -1,0 +1,8 @@
+✔ [12/18] Built Table:c.o
+✔ [13/18] Built Table:dynlib
+✔ [14/18] Built Weights
+✔ [15/18] Built Weights:c.o
+✔ [16/18] Built Weights:dynlib
+ℹ [17/18] Built ShortCycles
+info: .\.\.\.\ShortCycles.lean:64:0: 'Removable.Cubic.short_cycle' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Build completed successfully.

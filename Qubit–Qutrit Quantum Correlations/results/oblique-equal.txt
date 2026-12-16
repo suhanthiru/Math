@@ -1,0 +1,7 @@
+Bob far=true leaves=67 depth=10
+Bob far=false leaves=301126 depth=26
+equal bins=true
+chord case=0 leaves=8822 max depth=18
+1 500000 [Pair(29527900160, 30064771072), Pair(68182605824, 68719476736), Pair(21474836480, 22280142848), Pair(64424509440, 64961380352)]
+chord case=1 leaves=535320 max depth=31
+INDEPENDENT OBLIQUE CHECK PASSED

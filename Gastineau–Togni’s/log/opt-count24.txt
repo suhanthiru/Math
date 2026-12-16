@@ -1,0 +1,9 @@
+Counts by witness size [(2, 1588708), (3, 2185), (4, 7)]
+Labeled counts by witness size [(2, 214219450673080189719782400000), (3, 31010301953815619635200000), (4, 7169895267425130240000)]
+By (number of bridges, witness size) [((1, 2), 1550346), ((1, 3), 2), ((2, 2), 37486), ((2, 3), 94), ((3, 2), 864), ((3, 3), 1956), ((3, 4), 1), ((4, 2), 12), ((4, 3), 131), ((4, 4), 1), ((5, 3), 2), ((5, 4), 5)]
+bridges 1 classes 1550348 labeled 212561622238155251019678720000
+bridges 2 classes 37580 labeled 1646449508182213859604480000
+bridges 3 classes 2821 labeled 41721115638944901519360000
+bridges 4 classes 144 labeled 666800259870537112320000
+bridges 5 classes 7 labeled 8482692992446632960000
+All bridge-mass identities passed. 1590900 classes, 214250468144929272764547840000 labeled graphs.

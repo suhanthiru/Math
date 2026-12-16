@@ -1,0 +1,176 @@
+[
+  {
+    "points": 3,
+    "k": 1,
+    "mode": "unit",
+    "reduced": false,
+    "variables": 1,
+    "clauses": 1,
+    "edges": 2,
+    "seconds": 0.016,
+    "status": "SAT",
+    "check": {
+      "points": 3,
+      "edges": 2,
+      "pairs": 3
+    },
+    "file": "n5_2_unit.json.gz",
+    "name": "n5_2_unit",
+    "row": 2,
+    "proof_scale": 1
+  },
+  {
+    "points": 8,
+    "k": 1,
+    "mode": "unit",
+    "reduced": false,
+    "variables": 1,
+    "clauses": 1,
+    "edges": 12,
+    "seconds": 0.063,
+    "status": "SAT",
+    "check": {
+      "points": 8,
+      "edges": 12,
+      "pairs": 28
+    },
+    "file": "n5_0_unit.json.gz",
+    "name": "n5_0_unit",
+    "row": 0,
+    "proof_scale": 1
+  },
+  {
+    "points": 8,
+    "k": 1,
+    "mode": "unit",
+    "reduced": false,
+    "variables": 1,
+    "clauses": 1,
+    "edges": 12,
+    "seconds": 0.047,
+    "status": "SAT",
+    "check": {
+      "points": 8,
+      "edges": 12,
+      "pairs": 28
+    },
+    "file": "n5_1_unit.json.gz",
+    "name": "n5_1_unit",
+    "row": 1,
+    "proof_scale": 1
+  },
+  {
+    "points": 32,
+    "k": 1,
+    "mode": "unit",
+    "reduced": false,
+    "variables": 51,
+    "clauses": 106,
+    "edges": 80,
+    "seconds": 0.063,
+    "status": "SAT",
+    "check": {
+      "points": 32,
+      "edges": 80,
+      "pairs": 496
+    },
+    "file": "n5_4_unit.json.gz",
+    "name": "n5_4_unit",
+    "row": 4,
+    "proof_scale": 1
+  },
+  {
+    "points": 64,
+    "k": 1,
+    "mode": "unit",
+    "reduced": false,
+    "variables": 343,
+    "clauses": 735,
+    "edges": 176,
+    "seconds": 0.094,
+    "status": "SAT",
+    "check": {
+      "points": 64,
+      "edges": 176,
+      "pairs": 2016
+    },
+    "file": "n5_3_unit.json.gz",
+    "name": "n5_3_unit",
+    "row": 3,
+    "proof_scale": 1
+  },
+  {
+    "points": 192,
+    "k": 1,
+    "mode": "unit",
+    "reduced": false,
+    "variables": 4817,
+    "clauses": 10529,
+    "edges": 704,
+    "seconds": 0.141,
+    "status": "SAT",
+    "check": {
+      "points": 192,
+      "edges": 704,
+      "pairs": 18336
+    },
+    "file": "n5_6_unit.json.gz",
+    "name": "n5_6_unit",
+    "row": 6,
+    "proof_scale": 2
+  },
+  {
+    "points": 512,
+    "k": 1,
+    "mode": "unit",
+    "reduced": false,
+    "variables": 25231,
+    "clauses": 56287,
+    "edges": 2304,
+    "seconds": 0.578,
+    "status": "SAT",
+    "check": {
+      "points": 512,
+      "edges": 2304,
+      "pairs": 130816
+    },
+    "file": "n5_7_unit.json.gz",
+    "name": "n5_7_unit",
+    "row": 7,
+    "proof_scale": 1
+  },
+  {
+    "points": 8192,
+    "k": 1,
+    "mode": "unit",
+    "reduced": false,
+    "variables": 1482615,
+    "clauses": 3420543,
+    "edges": 47104,
+    "seconds": 27.609,
+    "status": "timeout",
+    "name": "n5_5_unit",
+    "row": 5,
+    "proof_scale": 3
+  },
+  {
+    "points": 1024,
+    "k": 1,
+    "mode": "equal",
+    "reduced": false,
+    "variables": 156521,
+    "clauses": 347429,
+    "edges": 5120,
+    "seconds": 7.046,
+    "status": "SAT",
+    "check": {
+      "points": 1024,
+      "edges": 5120,
+      "pairs": 0
+    },
+    "file": "n5_5_equal.json.gz",
+    "name": "n5_5_equal",
+    "row": 5,
+    "proof_scale": 3
+  }
+]

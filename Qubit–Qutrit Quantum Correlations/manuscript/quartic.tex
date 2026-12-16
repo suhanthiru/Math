@@ -1,0 +1,267 @@
+\section{Beyond the Hessian at products with fair readouts}\label{sec:quartic}
+The strict radius in Corollary~\ref{cor:radius} can collapse if an
+Alice readout becomes fair. It is particularly important to handle
+$\alpha=I/2$: both settings can then contribute independent zero
+directions to the quadratic difference. We use the dual formulation
+and resolve the joint degeneracy at fourth order.
+
+\begin{theorem}[Products with positive outcome probabilities]\label{thm:quartic}
+Let $\alpha$ be any positive definite qubit state, and suppose
+$\beta$ assigns positive probability to every ray in both qutrit
+bases. Then $\alpha\otimes\beta$ has an ordinary neighborhood of
+validity of CQC. Neither qubit bias is required to be nonzero, and
+$\beta$ need not be invertible. In particular this holds at
+\emph{every full-rank product}.
+\end{theorem}
+
+Throughout the proof $\alpha,\beta$ may vary in a small compact
+neighborhood of the stated marginals, so $\alpha$ is bounded away
+from singularity and the six qutrit probabilities are bounded below.
+As in Section~\ref{sec:dual}, center $D,F$ in $\beta$ and write
+$d=\|D\|_2$, $f=\|F\|_2$. Then $V_D,V_F$ are comparable to $d^2,f^2$,
+respectively. For $\sigma=\alpha\otimes\beta$, define the deficit
+\[
+ J=1-\Tr\exp(\log\sigma+\log U+\log V)
+\]
+with $U,V$ of Section~\ref{sec:dual}. We use positive definite
+$\beta$ in this formula and allow singular limits. It suffices to
+show $J\ge0$ for all sufficiently small $d,f$, uniformly in this
+neighborhood. Indeed for faithful states near the stated product,
+both tables have all entries bounded below and their likelihoods
+in the proof of Proposition~\ref{prop:dual} tend to one. Boundary
+states then follow by continuity. We give three preparatory facts.
+
+\subsection{The commuting directions}
+Write $D\circ F=(DF+FD)/2$.
+\begin{lemma}\label{lem:quarticsign}
+If $[\beta,D]=[\beta,F]=0$, and both centered observables are
+nonzero, then
+\[
+ |C|\le\tfrac13\sqrt{V_D V_F},\qquad
+ \Tr\beta\big[(pI+D)\circ(qI+F)\big]^2> p^2q^2
+       \quad(p,q\in\mathbb R).
+\]
+\end{lemma}
+\begin{proof}
+If $\beta=I/3$, the first claim follows from unbiasedness, and
+$\Tr\beta [(pI+D)\circ(qI+F)]=pq$. The variance is positive:
+the off-diagonal entries in $Q$ of the Jordan product are
+$(p+(D_{ii}+D_{jj})/2)F_{ij}$ for $i\ne j$. They cannot all
+vanish since a nonscalar circulant $F$ has all off-diagonal entries
+nonzero.
+
+Otherwise $\beta$ has a simple eigenray, a common eigenray of
+$D,F$. By the argument in Theorem~\ref{thm:equality} both
+observables are scalar plus a multiple of a single basis projection,
+say $P_u,P_v$, and the common eigenray $w$ is perpendicular to both.
+They have no other common eigenray. Thus $\beta$ is
+$t(I-P_w)/2+(1-t)P_w$ with $0<t\le1$.
+The absolute correlation coefficient is $|(2/3-t)/(2-t)|\le1/3$.
+For the second claim, divide each affine observable by its nonzero
+projection coefficient. We must compare
+$\Tr\beta[(mI+P_u)\circ(nI+P_v)]^2$ to
+$(m+t/2)^2(n+t/2)^2$. The difference divided by $t$ is
+\[
+ (1/2-t/4)(m^2+n^2)+(2/3-t)mn+
+          (1/3-t^2/4)(m+n)+1/9-t^3/16 .
+\]
+This follows by using $\Tr P_uP_v=1/3$ on the plane. The coefficient
+of $((m-n)/2)^2$ is $1/3+t/2>0$. As a quadratic in $(m+n)/2$
+at $m=n$ the leading coefficient is $5/3-3t/2>0$. Its product
+with the constant minus the square of half the linear coefficient is
+\[
+ (4-3t)(16-24t+18t^2-9t^3)/864>0 .
+\]
+The cubic decreases on $[0,1]$ to $1$. This proves strictness.
+\end{proof}
+
+\subsection{A uniform quadratic estimate}
+Let
+\[
+ Q_0=(x^2+y^2)V_D+(z^2+y^2)V_F+L_D+L_F .
+\]
+The quadratic part $J_2$ in $D,F$ is
+$(W-\Tr H\Omega_\sigma(H))/2$ in the notation of
+Section~\ref{sec:anchors}. We claim there is a constant $c_0>0$
+such that
+\begin{equation}\label{eq:coercive}
+ J_2\ge c_0 Q_0 .
+\end{equation}
+In fact \eqref{eq:simpson} gives
+$J_2\ge\mathcal D/[3(1+a)]$ with $\mathcal D$ in \eqref{eq:cost}.
+If the claim fails take a sequence with $Q_0>0$ and
+$\mathcal D=o(Q_0)$, passing to convergent marginal subsequences.
+Here $a$ stays bounded below by a positive number.
+
+When $a\le1/3$, the proof of Theorem~\ref{thm:acc} leaves
+$a^2(1+a)(L_D+L_F)$ unused. Hence $L_D+L_F=o(Q_0)$, and the
+commutator estimate makes $yM=o(Q_0)$. Since the real cross
+coefficient is bounded by $(1+3a)\sqrt{V_D V_F}$, it follows
+also that $y^2(V_D+V_F)=o(Q_0)$. When $a\ge1/3$, the proof of
+\eqref{eq:imag} has a uniform margin: the $p$ coefficients have
+positive minima and the continuous sum $\sqrt{2p_D}+\sqrt{2p_F}$
+is strictly greater than $1+a$ on the compact parameter range.
+Indeed the vertex computation there uses $39a^2-30a+7>0$.
+Thus the right side of \eqref{eq:imag} is at most a fixed factor
+less than one times the left side. This gives the same two
+little-oh conclusions.
+
+Now $xD/\sqrt{Q_0}$ and $zF/\sqrt{Q_0}$ are bounded. Take limits.
+Both commute with the limiting $\beta$, since the squared commutator
+norms with $S$ tend to zero. Their variances sum to one.
+If either vanishes the limiting real cross term is zero. Otherwise
+$K=C$ on the limiting pair and Lemma~\ref{lem:quarticsign} bounds
+the absolute cross term, after division by $Q_0$, by
+$(1+3a)/6\le2/3$ in the limit. This contradicts
+$\mathcal D/Q_0\to0$ and proves \eqref{eq:coercive}.
+
+\subsection{Controlling the Taylor expansion uniformly}
+We record some details because $\log\beta$ can be unbounded in
+this argument. With $P=\log U+\log V$ expand the exponential trace
+in $P$. Terms of degree $k$ are integrals of
+\[
+ \Tr\sigma^{t_0}P\sigma^{t_1}\cdots P\sigma^{t_k}
+\]
+over $t_i\ge0$, $\sum t_i=1$, with volume $1/k!$ in the first
+$k$ coordinates. This follows by iterating
+$e^{t(A+P)}=e^{tA}+\int_0^t e^{(t-v)A}P e^{v(A+P)}\,dv$,
+which is obtained by differentiating the product in the integrand
+before insertion of $P$. Each factor $\sigma^t$ has norm at most
+one. Expanding both logarithms by their power series gives a
+convergent double series in $d,f$ with coefficients bounded by
+$C_1^{i+j}$ at bidegree $(i,j)$ for a common constant $C_1$.
+The coefficients are continuous in $\beta$ up to the boundary
+by dominated convergence in the integrals. The same bounds, with
+a larger constant, hold for the first two partial derivatives
+in $x,y,z$ on compact subballs: $\sigma^t=\alpha^t\otimes\beta^t$
+and $\alpha^t$ has uniformly bounded derivatives there for
+$0\le t\le1$, by the logarithm integral and exponential series.
+
+The terms of degree at least three in $D$ alone are
+\begin{equation}\label{eq:purerem}
+ O\big(d[(x^2+y^2)V_D+L_D]\big),
+\end{equation}
+and similarly for $F$. To verify this let $B=(Z-zI)\otimes D$.
+Compare the expansion using $P=\log(I+B)$ to the commuting expansion
+$\Tr\sigma e^P=\Tr\sigma(I+B)=1$. In an eigenbasis of $\sigma$,
+a term of order $n$ is a sum of cyclic products of entries of $B$.
+Each carries a weight $\prod_{j=1}^n \lambda_{i_j}^{s_j}$ with
+$s_j\ge0$, $\sum s_j=1$, inserting zero exponents inside consecutive
+powers of $B$. Replacing the weight by $\sum_j s_j\lambda_{i_j}$
+gives $\Tr\sigma B^n$ on summing the products, by cyclicity.
+
+The difference of the two weights is bounded by a universal
+constant times $(\max_j\sqrt{\lambda_{i_j}}-
+\min_j\sqrt{\lambda_{i_j}})^2$. Indeed divide by the largest eigenvalue.
+If the smallest normalized square root is at most $1/2$, the bound
+is immediate. Otherwise the eigenvalues lie in $[1/4,1]$ and the
+claim follows by Taylor expansion of the logarithm about their
+weighted mean, using $|\log''|\le16$ and that the exponential is
+$1$-Lipschitz on the negative half-line. The squared range of square
+roots is at most the product of the sums of absolute successive
+differences along the two disjoint arcs of the cycle joining a
+minimum and maximum. Multiplying by the cyclic entry product
+therefore gives at most
+$n^2\|[\sqrt\sigma,B]\|_2^2\|B\|_{\rm op}^{n-2}$ in absolute value,
+since the two selected edges are distinct. There are at most $6^n$
+index strings and at most $2^n$ compositions of $n$ from the log
+series, with all absolute scalar coefficients and simplex volumes
+at most one. Sum for $n\ge3$ and use
+\[
+ \|[\sqrt\sigma,B]\|_2^2
+ \le C_2\big[(x^2+y^2)V_D+L_D\big],
+\]
+which follows by expanding the product commutator and using the
+formula for $\sqrt\alpha$ in Section~\ref{sec:anchors}. This proves
+\eqref{eq:purerem}.
+
+\subsection{When both directions survive}
+\begin{proof}[Proof of Theorem~\ref{thm:quartic}]
+Suppose $J<0$ along a sequence with $d,f\to0$. Cases $df=0$
+follow by single-setting data processing and the Gibbs variational
+formula, so assume $df>0$. Put $Q_*=Q_0+d^2f^2$. Write $J_{ij}$
+for the sum of the terms of bidegree $(i,j)$ in the two scores.
+We claim
+\begin{equation}\label{eq:expansion}
+ J=J_2+J_{21}+J_{12}+J_{22}+o(Q_*).
+\end{equation}
+The constant and linear terms vanish. Use \eqref{eq:purerem} for
+the pure terms. For parity, conjugation by $X$ acts on
+$(x,y,z,D,F)$ as $(x,-y,-z,-D,F)$, and conjugation by $Z$ acts
+as $(-x,-y,z,D,-F)$. Thus $J_{ij}/(d^i f^j)$ is bounded, up to
+the geometric coefficient bound above, by
+\[
+ \begin{cases}
+ |x|+|yz| & i\text{ even},\ j\text{ odd},\\
+ |z|+|xy| & i\text{ odd},\ j\text{ even},\\
+ |y|+|xz| & i,j\text{ odd},\\
+ 1 & i,j\text{ even}.
+ \end{cases}
+\]
+For example in the first case subtract the value at $x=0$ and
+bound the difference by a first derivative. At $x=0$ the function
+is odd in $y$ and $z$ separately, so a mixed second derivative
+gives the product bound. The other cases follow in the same manner.
+All terms with $i,j\ge2$ except $(2,2)$ sum to $o(d^2f^2)$.
+For $(i,1)$ with $i\ge3$ odd, $|y|d^3f$ is bounded by a constant
+times $d Q_*$, and $|xz|d^3f$ by a constant times $d^2Q_*$.
+For even $i\ge4$ use $(|x|+|yz|)d^2f=O(Q_*)$.
+Interchanging roles proves \eqref{eq:expansion}.
+
+If $df/\sqrt{Q_*}\to0$, both cubic terms are
+$O(df\sqrt{Q_*})$ by these same bounds. Then
+\eqref{eq:coercive} contradicts $J<0$. Otherwise pass to a
+subsequence where $Q_*=O(d^2 f^2)$. Then
+\[
+ |x|=O(f),\quad |z|=O(d),\quad |y|=O(\min(d,f)),\quad
+ L_D+L_F=O(d^2 f^2).
+\]
+Take limits $D/d\to D_0$, $F/f\to F_0$, $z/d\to p$, $x/f\to q$,
+$\beta\to\beta_0$. The normalized limiting observables have positive
+variances and commute with $\beta_0$. Write
+$\langle B\rangle=\Tr\beta_0 B$. In \eqref{eq:cost} $a\to1$.
+The terms $y^2(V_D+V_F)+2(L_D+L_F)+2yM$ are nonnegative by
+$|M|\le\sqrt{2 L_D V_F}$. Using \eqref{eq:simpson} yields
+\[
+ \liminf \frac{6J_2}{d^2 f^2}\ \ge\
+ q^2\langle D_0^2\rangle+p^2\langle F_0^2\rangle+
+                         4pq\langle D_0F_0\rangle .
+\]
+
+For the three other terms in \eqref{eq:expansion}, divide by
+$d^2f^2$. Only the first derivative in $x$ of the $(2,1)$ coefficient
+at the origin, its $z$ counterpart for $(1,2)$, and the value at
+the origin of the $(2,2)$ coefficient survive. Indeed the $yz$
+remainder divided by $f$ and the $xy$ remainder divided by $d$
+tend to zero. By the continuity proved above evaluate these
+coefficients directly at the limiting commuting-with-$\beta_0$ pair.
+Their sum, multiplied by six, is
+\begin{equation}\label{eq:cubic}
+ 2q\langle D_0^2 F_0\rangle+2p\langle D_0 F_0^2\rangle+
+       \langle(D_0\circ F_0)^2\rangle .
+\end{equation}
+Here is a check of the expansion. Scale $z=p,\ x=q,\ D=D_0,\ F=F_0$
+by a common small variable and set $y=0$. Factor out
+$I/2\otimes\beta_0$. With $R=pI+D_0,\ S=qI+F_0$ the first two
+coefficients in the exponent are $H_1=ZR+XS$ and
+$H_2=-(R^2+S^2)/2$, suppressing tensor symbols. In the fourth-order
+normalized trace the exponent's fourth coefficient has no mixed
+score term. Pairing its third coefficient with $H_1$ also gives no
+mixed term, since those contributions contain $ZX$ or $XZ$.
+Thus the mixed part of the fourth-order exponential trace is that of
+\[
+ \tfrac12 H_2^2+\tfrac12 H_1^2 H_2+\tfrac1{24}H_1^4
+\]
+under the normalized trace. Since $H_1^2=R^2+S^2+iY[R,S]$,
+the negative of that mixed trace is the mixed part of
+$\langle(R\circ S)^2\rangle/6$, by cyclicity against $\beta_0$.
+Removing the quadratic score contribution gives \eqref{eq:cubic}.
+
+Combining these terms and using centering gives
+\[
+ \liminf\frac{6J}{d^2 f^2}
+ \ge\langle[(pI+D_0)\circ(qI+F_0)]^2\rangle-p^2q^2>0
+\]
+by Lemma~\ref{lem:quarticsign}. This final contradiction proves
+the theorem.
+\end{proof}

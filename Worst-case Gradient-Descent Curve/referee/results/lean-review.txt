@@ -1,0 +1,37 @@
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+AuditTarget b0c0ea6611b31f603745d41af8372c471a79abbe62c9c1e26df1390101f93f39 without THG
+AuditDomain 50d0898f61a7f47e25975ccbedbd03575323c7169e5fb92f3d85f27f5c8655e2 without THG
+AuditEquiv 65820262d6f99b3998669e56f627daab1b4f7ea8dd637e6fefc1bf8ba4895146 without THG
+AuditRate 7e5787cfa8e22ec4f5c73af05bea809b5e86f4ed03fbe00e188333be29433b5a without THG
+AuditSolution cd4f82facb4d95f211f5900ab146fe9ca4e58619dcf4ea3d82c37b7c219b998b with THG
+'Referee.Class.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Class.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.same_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.sharp_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.original_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditFull 5a69f1e445d054dbbfbc0a35b75c93029404bca13a55055529a45749aec4154d with THG
+'Referee.regular_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.polynomial_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.zero_iterations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.all_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+EdgeWitness cd0503c9796d9e5e6cd4968b93f103aec311541a97ef47d05e6a55cfd399917b without THG
+'Referee.Edges.local_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditHistory 6a4dd2d74e4637bc6861009eadeedc8db66622c57aef5a4cff2f1b3b30bb05e8 with THG
+'Referee.weights_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.exact_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditPrimitive e39c2bd4c98f4806a68d42da76b338960c67d6cf01885ebed3598e8c242683c1 with THG
+'Referee.history_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.primitive_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditRetention e7fcd331578335976e166a000243e24a69602e26833a0ddf6ea0dd438b4a7620 with THG
+'Referee.positive_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditProx 6d27882d5fd721039697abe1ff64de15c82dffda3c95bb26878bee7811741e79 with THG
+'Referee.prox_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.prox_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditGeometry cbb4d1f3a8ae7207b5fd1f65eb04c0dcc99f775e805c03dbbc6af81446f593fc without THG
+'Referee.Face.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Face.widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Face.diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 12 audit modules compiled.

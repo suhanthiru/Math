@@ -1,0 +1,286 @@
+\section{A second argument for even interior degrees}\label{sec:evenfamily}
+
+We give an independent check on a special case of
+Theorem~\ref{thm:interior}. This proof uses Lemma~\ref{lem:before}
+and the short paths of Section~\ref{sec:parity}. It does not require
+the annulus calculation or the local tests of
+Sections~\ref{sec:returns} and \ref{sec:rim}.
+
+\begin{theorem}\label{thm:odd}
+If any patch of support $\AD$ exists, every one of minimum order
+among \emph{all} such patches has an interior vertex of odd degree.
+\end{theorem}
+
+Suppose for contradiction that $X$ is a smallest $\AD$ patch with
+even interior. All its degrees are even by Theorem~\ref{thm:parity}.
+Write $n=|V(Y)|$, so $X$ has $n-2$ triangles.
+Lemma~\ref{lem:before} applies, since there is no interior five.
+
+Now every interior degree is at least six. The degree sum forces
+at least one corner of degree four, say $a$. Its link has the form
+$b,u,v,d$ with $u,v$ interior. Thus $ac$ is absent. Adding $ac$
+makes a simple triangulation $T_0$ with $n$ triangles. If only $a$
+had degree four, every other degree before the addition would have
+been six. The resulting single five and seven are impossible by
+the residue argument of Lemma~\ref{lem:defects}. Thus exactly two
+corners have degree four. There is one degree eight elsewhere and
+all remaining degrees are six. In $T_0$ the total positive defect
+is at most three.
+
+\subsection{Forcing a bounded area}\label{sec:evenarea}
+
+We show that
+\begin{equation}\label{eq:108}
+                              n\le108 .
+\end{equation}
+The point is to have short paths in two independent directions.
+We spell out the changes needed to apply case (ii) of
+Section~\ref{sec:parity} without its width assumption.
+
+Use the six triangles at and across the link of $a$ as there,
+with $p,q,r$ across $bu,uv,vd$. Their outer walk together with the
+rest of the rim is still
+\[
+                       b,p,u,q,v,r,d,c .
+\]
+It can repeat vertices but has eight distinct edges. To check this,
+$p=c$ or $r=c$ would give degree three at $b$ or $d$.
+The coincidences $p=v,q=b$ would each close a link of degree
+three at $u$, and similarly for $q=d,r=u$ at $v$. Equality $p=q$
+or $q=r$ would close a link of degree four at $u$ or $v$.
+None of $p,q,r$ is $a$. With these exclusions the only possible
+repeated edge would require $p=d,r=b$. It would traverse $bd$
+twice in the same direction on the oriented boundary, impossible
+since the two incident triangles are distinct. The deleted faces
+therefore form a polygon with possibly identified boundary vertices,
+and no other identifications. Its open interior is a disk. In the
+graph of the remaining edges, $u,v$ lose three edges each and
+$b,d$ lose two each. All other degrees stay even, omitting $a$.
+
+Use $K$ and $w$ as before, with $w$ on the original capped surface.
+Neither connectivity of $K$ nor nonvanishing of $w$ on $K$ is
+needed. Lemma~\ref{lem:prescribe} in case (ii) applies unchanged.
+In the parity count for an independent set put a fictitious $S$
+in \emph{each} sector of the deleted polygon. Every boundary of
+size three or five still concerns old triangles in the original
+patch, so the same disk arguments apply. The unmatched paths and
+homology test of Section~\ref{sec:paritymatch} take place in the
+original patch. As there, a component of $U$ carrying genus one
+would give a coloring. A planar component $H$ again requires two
+essential boundary walks. Each has at least three edges and their
+total length is at most eight. An odd one has odd intersection
+with the total unmatched class $z$, again giving a coloring.
+Thus if $U$ is nonempty, $H$ gives a triangulated annulus with
+two essential boundary squares. There is no other component or
+boundary circle, since each needs at least three more edges.
+
+\paragraph{The annulus of triangles.}
+In this case $\ell=h=0$ in the slot count, so every exposed side of
+$H$ faces an $S$ or the deleted polygon, also labeled $S$. The two
+squares are simple in the torus, since a closed four-edge trail
+in a simple graph cannot repeat a vertex. They need not be disjoint
+in the torus, but the annulus of triangles has separate boundary
+copies. The functional $w$ is nonzero on each boundary since $H$
+has an odd cycle. In particular the boundary curvatures
+$\sum (4-d_H)$ are both odd. Indeed a push along a boundary inside
+the annulus traverses $d_H-2$ dual edges at each vertex. The
+curvatures sum to a nonnegative number by Euler's formula, as all
+interior degrees are at least six. Choose a boundary with positive
+curvature.
+
+The two boundaries are joined by an edge in the annulus. Suppose
+their distance were at least two. A chord of the chosen square
+cuts off a triangular disk on one side and hence a single triangle,
+by interior degrees at least six. This gives a vertex of degree one
+in $H$, contrary to strict expansion. Without a chord, concatenate
+the paths of neighbors off the boundary as in Lemma~\ref{lem:area}.
+The resulting walk has length at most three and is essential,
+being homologous to that boundary by the removed triangles. Thus
+it is a simple triangle in the interior. The new boundary of the
+remaining annulus still has positive curvature. Indeed along the
+intervening band the two boundary curvatures sum to zero, and
+the two degrees at each vertex of the frontier sum to its full
+degree plus two. Repeating the neighbor-path count on the triangle,
+which has no chord and is not a face, gives an essential walk of
+length at most two. The count remains valid if this walk touches
+the other boundary. This is impossible.
+
+Cutting along the joining edge makes a disk of perimeter ten.
+If the two squares are disjoint in the torus, the complementary
+annulus has a joining edge as well. In fact at any vertex of either
+square its exterior sequence of faces in the map with the deleted
+polygon alternates, beginning and ending at $S$. The number of
+these faces is odd. Hence the exterior degree there is even.
+The odd curvature on each square implies it contains an odd number
+of the two odd vertices $u,v$. Each square therefore contains one,
+and $uv$ joins them through the deleted polygon. If the squares
+touch, splitting the exterior sectors already gives disks of total
+perimeter eight. Equivalently the complementary annulus of a small
+regular neighborhood is cut across at each shared vertex of the
+two simple boundary cycles. All cuts just described are along edges
+or at vertices of $T_0$. In all cases Lemma~\ref{lem:area} bounds
+the total by $2\cdot10^2/3$, sufficient for \eqref{eq:108}.
+
+\paragraph{The short cycle and its transverse path.}
+If $U$ is empty, the marks again form the four-edge path $P$ from
+$v$ to $u$. To see that $W=P+uv$ is still essential, extend
+the types $I,S$ to the entire original map. Give the three triangles
+at $a$ type $I$, and the other three and $Q$ type $S$. The equal
+pairs now occur on $P$ and $ua,av$. On closed dual walks in the
+original patch their intersection parity is $w$, which is nonzero.
+This edge set differs from $W$ by a triangle boundary.
+
+Use the annulus of Sections~\ref{sec:parityannulus}
+and \ref{sec:paritypaths} with $k=4$. The polygon rule still gives
+a differential even at a repeated corner. It requires just the sum
+of the increments on each face walk, with distinct edges, and this
+sum is still zero. The two detours are directed walks and therefore
+paths by acyclicity on the cut surface. Thus all the height changes
+and the upper bound ten on the sum of the two transverse costs still
+apply. In the absence of a coloring we get two transverse paths
+of even costs with sum at most ten. One has length at most four.
+Take a subpath joining the two boundary circles with no internal
+vertex on the boundary. Cutting the annulus along it gives a single
+disk in $T_0$ of perimeter at most $2(5+4)=18$. This last cut uses
+the original triangulation inside the polygons, with $ac$ in $Q$.
+The area is at most $18^2/3=108$ by Lemma~\ref{lem:area}, proving
+\eqref{eq:108}.
+
+\subsection{An auxiliary torus with two neighboring fives}
+
+We reduce \emph{both} placements of the corners of degree four to
+the same geometric problem. Construct a simple torus triangulation $T$
+with a distinguished edge $e_*$ as follows.
+
+If the two corners are opposite, take $T=T_0$ with $e_*=ac$.
+If the two corners are adjacent, choose them as $a,b$. Their links
+are $b,u,v,d$ and $c,p,u,a$. The vertices $u,v,p$ are interior,
+with $p\ne v$ since otherwise $u$ has degree three. Delete $a,b$.
+The five triangles
+\[
+                    bcp,\ bpu,\ abu,\ auv,\ avd
+\]
+are removed. Cone the resulting pentagon $c,p,u,v,d$ to a fresh
+center $y$ and take $e_*=yu$. This removes no edge of the pentagon
+and leaves a simple torus. The center has degree five. On $c,p,v,d$
+the old degrees are restored. At $u$ the degree is one less than
+in $X$. If $u$ had degree eight, there would be just one five and
+one seven, impossible. In both placements $T$ has precisely two
+fives, the ends of $e_*$, one eight and all remaining degrees six.
+Its triangle count $N$ is $n$ or $n-2$, respectively.
+
+There is a half-turn of $T$ exchanging the fives and fixing the
+eight. In the notation of Section~\ref{sec:geometry}, $1/f$ now
+has one double pole, at the eight, and two simple zeros. The
+same evenness argument gives the isometry. At the eight it moves
+through four sectors and hence preserves the triangulation.
+By simplicity $e_*$ is taken to itself with its ends exchanged.
+The two triangles at $e_*$ are exchanged, so the other two corners
+are distinct and neither is the eight. Delete the edge and the two
+incident open triangles, obtaining a square patch $Z$. Its opposite
+corners have degrees four and four, the other two six and six.
+There are no positive interior defects in $Z$.
+
+To justify a simple sphere enumeration even when $Z$ is different
+from $X$, we check the small cuts directly. Any nonempty set of
+triangles of $Z$ has boundary at least three. At boundary three
+or four its boundary is a simple separating cycle. If it is the
+disk side, Lemma~\ref{lem:area} or the disk curvature formula gives
+at most two triangles. Suppose the disk instead contains the square
+hole. Cone that square to a new vertex. The total positive defect
+inside the disk is at most four, coming from the center and the
+two fours. Thus the coned disk has at most four triangles for a
+boundary triangle, eight for a boundary square. The former case is
+impossible, by parity and the four triangles of the cone. In the
+latter case there are at most four old triangles. With two of them
+there is just one interior vertex before coning. Its degree is at
+least four, so it needs at least three triangles, impossible. With
+four old triangles there are two interior vertices among six vertices.
+They must both be rim fours, as all other degrees are at least six.
+There are seven nonboundary edges, so the two interior vertices must
+be adjacent. But the two fours were made by deleting the unique
+edge $e_*$ joining them. Hence no such disk contains any old triangle.
+This proves in particular that a proper subset of four or more old
+triangles has boundary at least five.
+
+Apply the sphere construction of Section~\ref{sec:sphere} to $Z$.
+The four fixed points are the midpoint of $e_*$, the eight and
+two others, each an ordinary vertex or edge midpoint. Let $f_0$
+be the number of these last two which are midpoints. The end of a
+spike cannot itself be a rim end, since that would give a degree
+three at a rim vertex as in Proposition~\ref{prop:decoration}.
+The suppressed cubic sphere graph has no cut of size at most two.
+Indeed a bridge would lift on the side away from the root to
+a nonempty set of old triangles with boundary at most two.
+For a two-cut, the side away from the root in the sense of the
+lifting argument has at least two cubic vertices and therefore
+lifts to at least four old triangles with boundary at most four.
+In detail, assign the site to the side containing a chosen root
+end and both copies of each suppressed vertex to one endpoint
+side of its edge. A crossing root counts twice, and each other
+crossing edge at most twice. A loop would imply a bridge.
+There are more than two vertices by $n\ge36$. Hence the primal
+sphere $G$ is simple.
+
+The root is ordered, starting with the orbit of the rim fours.
+Use the degree rule of \eqref{eq:degree} with new right sides
+$3,5$ at the root and six elsewhere except for the following
+ordinary fixed vertices. There is a single fixed four, the image
+of the eight, and $2-f_0$ fixed threes. None is incident with an
+arrow, and no two ordinary fixed vertices are adjacent. Such an
+edge would lift to two edges with the same ends. We allow arrows
+at the second root end in the enumeration. The first has no
+capacity for one. The size bound is
+\[
+        |V(G)|=\frac{N+6-2f_0}{4}\ \le\
+        \left\lfloor\frac{108+6}{4}\right\rfloor=28 .
+\]
+
+\subsection{The finite verification for the parity case}
+
+Both disk generators of Section~\ref{sec:sphere} run with the option
+\texttt{--cfg even\_cap} at compilation. The first places triangles
+one at a time using the upper degrees $3,5,6,\ldots,6$. It permits
+at most eight units of deficit from these degrees on completed
+vertices, the total on a sphere. Choose a nonroot four to be fixed,
+then use two pairs each contributing two units at its first entry
+and one at its second. An equal pair means a fixed three. The other
+pairs must be edges, with distinct tails and no repeated underlying
+edge. Use every unit of deficit and keep the fixed vertices free of
+arrows. The second generator starts with stars of degrees three and
+$3,4$ or $5$. They have the two common facial neighbors, with zero,
+one or two further neighbors at the second end. The three-three case
+is already closed, and otherwise the unfilled disk is a triangle
+or a quadrilateral. Complete links as before. Try pairs first in
+decreasing order of first entry and infer the fixed four from the
+residual deficit. These procedures give the same 897 canonical rooted
+records, with reflection closure. Root reversal is not required since
+the two targets differ.
+
+Exactly 59 records have an edge between ordinary fixed vertices.
+All others lift to weak torus maps of the required degrees. We
+include the split on the opposite pairs of $Z$ and four more tests
+per sphere. For the latter, try either four as $y$, writing the rim
+$y,p,u,v$ in either direction. The link of $y$ in $Z$ reads $p,c,d,v$.
+Remove $y$ and restore the five triangles displayed above with two
+new vertices $a,b$. Use opposite pairs at the resulting square.
+These choices include the original patch for either placement of the
+two fours. Counts are given before any isomorphism reduction of the
+lifts.
+\[
+\begin{array}{c|rrr|r}
+ f_0 &0&1&2&\text{total}\\\hline
+ \text{retained spheres}&43&304&491&838\\
+ \text{cubic closures}&215&1520&2455&4190
+\end{array}
+\]
+For each graph a proper three-edge-coloring is certified by a
+perfect matching with even complementary circuits. The program
+\file{src/tait.rs} seeks witnesses by assigning edge colors,
+choosing an edge with fewest available colors. A stalled search
+cannot certify anything. The independent check in \file{src/even.py}
+requires an explicit successful witness for \emph{every} graph.
+The file \file{results/parity-spheres.gz} gives each record and five
+strings in the large-graph format of Section~\ref{sec:lift}, or
+the fixed-edge rejection. This contradicts the choice of $X$ and
+proves Theorem~\ref{thm:odd}.\hfill$\square$

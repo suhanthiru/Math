@@ -1,0 +1,8 @@
+starting 10 at row 0 counts [0, 0, 0, 0, 0, 0, 0, 0]
+starting 12 at row 2 counts [120, 60, 0, 0, 0, 0, 0, 0]
+starting 14 at row 7 counts [480, 72, 0, 0, 0, 0, 0, 0]
+starting 16 at row 41 counts [3336, 90, 8, 8, 0, 0, 0, 0]
+starting 18 at row 253 counts [23688, 152, 59, 19, 0, 0, 0, 0]
+starting 20 at row 1867 counts [198000, 922, 581, 47, 0, 0, 0, 0]
+starting 22 at row 15926 counts [1885080, 5604, 4014, 180, 0, 0, 0, 0]
+counts [20987064, 43216, 32374, 1546, 0, 0, 0, 0]

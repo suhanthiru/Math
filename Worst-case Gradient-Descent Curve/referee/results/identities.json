@@ -1,0 +1,322 @@
+{
+  "polynomial denominator": {
+    "indeterminates": 0,
+    "rational": false
+  },
+  "printed denominator at nonzero k,p": {
+    "indeterminates": 2,
+    "rational": false
+  },
+  "polynomial numerator transformation": {
+    "indeterminates": 2,
+    "rational": false
+  },
+  "Huber gradient": {
+    "indeterminates": 0,
+    "rational": false
+  },
+  "Huber recursion": {
+    "indeterminates": 0,
+    "rational": false
+  },
+  "Huber joins at breakpoint": {
+    "indeterminates": 0,
+    "rational": false
+  },
+  "odd split strict defect": {
+    "indeterminates": 3,
+    "rational": true
+  },
+  "other end of switch bracket": {
+    "indeterminates": 0,
+    "rational": false
+  },
+  "step bracket missing factor example": {
+    "indeterminates": 0,
+    "rational": false
+  },
+  "slack with upper model": {
+    "indeterminates": 6,
+    "rational": true
+  },
+  "directed concatenation": {
+    "indeterminates": 8,
+    "rational": true
+  },
+  "opposite edges": {
+    "indeterminates": 6,
+    "rational": true
+  },
+  "adjacent formula": {
+    "indeterminates": 4,
+    "rational": true
+  },
+  "initial telescope": {
+    "indeterminates": 4,
+    "rational": false
+  },
+  "terminal value slack": {
+    "indeterminates": 5,
+    "rational": true
+  },
+  "terminal distance slack": {
+    "indeterminates": 4,
+    "rational": true
+  },
+  "upper relaxation": {
+    "indeterminates": 0,
+    "rational": false
+  },
+  "lower relaxation": {
+    "indeterminates": 7,
+    "rational": true
+  },
+  "gradient contraction": {
+    "indeterminates": 4,
+    "rational": true
+  },
+  "terminal factor": {
+    "indeterminates": 3,
+    "rational": false
+  },
+  "left transfer": {
+    "indeterminates": 7,
+    "rational": false
+  },
+  "loss prefix": {
+    "indeterminates": 0,
+    "rational": false
+  },
+  "retained terminal discrepancy": {
+    "indeterminates": 2,
+    "rational": false
+  },
+  "history obstruction": {
+    "indeterminates": 4,
+    "rational": false
+  },
+  "a recurrence": {
+    "indeterminates": 2,
+    "rational": false
+  },
+  "prefix turnover": {
+    "indeterminates": 3,
+    "rational": false
+  },
+  "T recurrence": {
+    "indeterminates": 1,
+    "rational": true
+  },
+  "auxiliary strictly positive factor": {
+    "indeterminates": 0,
+    "rational": false
+  },
+  "B difference": {
+    "indeterminates": 4,
+    "rational": false
+  },
+  "B positive split": {
+    "indeterminates": 4,
+    "rational": false
+  },
+  "D difference": {
+    "indeterminates": 3,
+    "rational": true
+  },
+  "products S": {
+    "indeterminates": 0,
+    "rational": false
+  },
+  "products T": {
+    "indeterminates": 3,
+    "rational": true
+  },
+  "link at j+1": {
+    "indeterminates": 4,
+    "rational": true
+  },
+  "link at 1": {
+    "indeterminates": 0,
+    "rational": false
+  },
+  "backward link": {
+    "indeterminates": 5,
+    "rational": true
+  },
+  "end link": {
+    "indeterminates": 0,
+    "rational": false
+  },
+  "last gradient coefficient": {
+    "indeterminates": 2,
+    "rational": true
+  },
+  "W minus Z": {
+    "indeterminates": 5,
+    "rational": false
+  },
+  "W increment": {
+    "indeterminates": 6,
+    "rational": false
+  },
+  "cross telescope": {
+    "indeterminates": 9,
+    "rational": false
+  },
+  "single step of history": {
+    "indeterminates": 11,
+    "rational": true
+  },
+  "successive diagonals": {
+    "indeterminates": 6,
+    "rational": true
+  },
+  "unrestricted far coefficient": {
+    "indeterminates": 0,
+    "rational": false
+  },
+  "adjacent missing and reverse terms": {
+    "indeterminates": 0,
+    "rational": false
+  },
+  "all adjacent mixed terms": {
+    "indeterminates": 0,
+    "rational": false
+  },
+  "independent interior diagonal": {
+    "indeterminates": 7,
+    "rational": false
+  },
+  "independent first diagonal": {
+    "indeterminates": 0,
+    "rational": false
+  },
+  "independent last diagonal": {
+    "indeterminates": 0,
+    "rational": false
+  },
+  "independent gradient total": {
+    "indeterminates": 3,
+    "rational": true
+  },
+  "pair model relation": {
+    "indeterminates": 2,
+    "rational": false
+  },
+  "pair lower slack": {
+    "indeterminates": 3,
+    "rational": true
+  },
+  "pair upper slack": {
+    "indeterminates": 3,
+    "rational": true
+  },
+  "terminal budget": {
+    "indeterminates": 5,
+    "rational": false
+  },
+  "square comparison": {
+    "indeterminates": 4,
+    "rational": false
+  },
+  "region gradient": {
+    "indeterminates": 4,
+    "rational": true
+  },
+  "region next position": {
+    "indeterminates": 4,
+    "rational": false
+  },
+  "region value": {
+    "indeterminates": 3,
+    "rational": true
+  },
+  "gap maximization": {
+    "indeterminates": 4,
+    "rational": true
+  },
+  "gap maximizer in cap": {
+    "indeterminates": 3,
+    "rational": true
+  },
+  "double horizon": {
+    "indeterminates": 2,
+    "rational": true
+  },
+  "proximal gap": {
+    "indeterminates": 4,
+    "rational": true
+  },
+  "proximal maximizer in cap": {
+    "indeterminates": 0,
+    "rational": false
+  },
+  "envelope lower": {
+    "indeterminates": 5,
+    "rational": true
+  },
+  "prox value outside": {
+    "indeterminates": 3,
+    "rational": true
+  },
+  "four-point orientation": {
+    "indeterminates": 8,
+    "rational": false
+  },
+  "mode recurrence": {
+    "indeterminates": 4,
+    "rational": false
+  },
+  "mode inverse initial": {
+    "indeterminates": 0,
+    "rational": false
+  },
+  "mode inverse next": {
+    "indeterminates": 4,
+    "rational": false
+  },
+  "radius and branch mixture": {
+    "indeterminates": 4,
+    "rational": true
+  },
+  "primitive signed Q": {
+    "indeterminates": 3,
+    "rational": true
+  },
+  "primitive single step": {
+    "indeterminates": 5,
+    "rational": false
+  },
+  "primitive terminal terms": {
+    "indeterminates": 5,
+    "rational": true
+  },
+  "primitive comparison": {
+    "indeterminates": 4,
+    "rational": false
+  },
+  "extension lower interpolation": {
+    "indeterminates": 3,
+    "rational": false
+  },
+  "extension upper interpolation": {
+    "indeterminates": 4,
+    "rational": false
+  },
+  "extension separation": {
+    "indeterminates": 4,
+    "rational": false
+  },
+  "mixed sampled data": {
+    "indeterminates": 6,
+    "rational": false
+  },
+  "one added affine piece": {
+    "indeterminates": 4,
+    "rational": false
+  },
+  "gradient diameter ball": {
+    "indeterminates": 3,
+    "rational": false
+  }
+}

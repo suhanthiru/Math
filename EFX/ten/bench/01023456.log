@@ -1,0 +1,8 @@
+01023456 0 0 0.226 0.004 
+Traceback (most recent call last):
+  File "E:\Projects\Math\EFX\ten\discover.py", line 151, in <module>
+    run(code,args)
+  File "E:\Projects\Math\EFX\ten\discover.py", line 119, in run
+    if terms in used: raise ValueError('earlier clause failed')
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: earlier clause failed

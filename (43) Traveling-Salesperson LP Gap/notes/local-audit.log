@@ -1,0 +1,10 @@
+rooted5 {'terms': 27, 'witnesses': 4, 'families': 4, 'one_box': 4, 'records': 1, 'graphs': 1} max W 12 seconds 0.02
+rooted6 {'terms': 56, 'witnesses': 10, 'families': 4, 'one_box': 1, 'records': 1, 'graphs': 1} max W 12 seconds 0.02
+rooted7 {'terms': 205, 'witnesses': 23, 'families': 12, 'one_box': 10, 'records': 3, 'graphs': 2} max W 36 seconds 0.02
+rooted8 {'terms': 691, 'witnesses': 81, 'families': 40, 'one_box': 24, 'records': 10, 'graphs': 5} max W 54 seconds 0.03
+rooted9 {'terms': 1938, 'witnesses': 214, 'families': 176, 'one_box': 163, 'records': 44, 'graphs': 14} max W 120 seconds 0.05
+rooted10 {'terms': 12283, 'witnesses': 1276, 'families': 992, 'one_box': 896, 'records': 248, 'graphs': 49} max W 216 seconds 0.37
+rooted11 {'terms': 76779, 'witnesses': 6991, 'families': 6752, 'one_box': 6648, 'records': 1688, 'graphs': 227} max W 468 seconds 2.16
+rooted12 {'terms': 658357, 'witnesses': 55703, 'families': 52376, 'one_box': 51159, 'records': 13094, 'graphs': 1354} max W 1368 seconds 25.11
+rooted13 {'terms': 6705185, 'witnesses': 459456, 'families': 456064, 'one_box': 454463, 'records': 114016, 'graphs': 9722} max W 8058 seconds 308.49
+OK {'terms': 7455521, 'witnesses': 523758, 'families': 516420, 'one_box': 513368, 'records': 129105, 'graphs': 11375}

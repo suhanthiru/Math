@@ -1,0 +1,10 @@
+{
+  "classification": {
+    "radius_cap": 84,
+    "oscillatory": 96,
+    "curvature_cap": 60
+  },
+  "active_count_changed": 128,
+  "ordered_pairs": 9200,
+  "scalar_representatives": 300
+}

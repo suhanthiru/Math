@@ -1,0 +1,81 @@
+\subsection{Larger centers}\label{sec:large}
+
+\begin{proposition}\label{prop:large}
+Every prime piece of order 17 can be used as a center if every
+direct child is a doubled triangle. A center vertex may also
+remain unexpanded. Every prime piece of order 18 can serve
+as a center with arbitrary requests.
+\end{proposition}
+\begin{proof}
+We check all connected simple quartics of these orders.
+On each graph one of the following applies.
+\begin{enumerate}
+\item A proper four-edge-coloring gives the six two-factors
+of \cref{sec:color}. Check the six-tree inequalities for all six.
+\item Two smoothings of the same vertex with distinct pairings
+each give such a coloring on the smaller multigraph. The two
+new links in each smoothing must have different colors.
+Choose a pairing allowed by the binary child, or either if
+there is no child. This is the second rule of \cref{sec:color}.
+It gives $U$ away from the smoothed vertex. By \cref{lem:binary}
+the first binary split there produces $U$ again.
+\item An explicit set of between two and $r-2$ vertices on the
+order-$r$ graph has at most four outgoing edges. Such a graph
+cannot be prime and needs no law.
+\item The graph is handled separately, first trying the two-factor
+check of \cref{prop:center} and then a local table with no parent.
+\end{enumerate}
+The first three tests are implemented in \file{src/check_color.c}.
+It reconstructs every graph. In a color test it checks the
+four colors at each vertex, using two repeated colors at the
+designated vertex in the smoothing case, and reconstructs the
+paired links there. For each pair of colors it contracts the
+selected components and checks all partitions as in the center
+calculation above.
+
+\begin{table}[ht]
+\centering\small
+\caption{Coverage of connected quartics in the additional orders.
+The last two columns divide the graphs sent for separate checks.
+A successful color test need not be on a prime graph.}
+\label{tab:larger}
+\begin{tabular}{rrrrrrr}
+\toprule
+Order & Connected & Proper & Smoothed & Cut & Factors & Tables\\
+\midrule
+17&86\,221\,634&0&83\,155\,554&3\,066\,076&1&3\\
+18&985\,870\,522&957\,204\,970&0&28\,665\,484&31&37\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The program \file{src/large_extra.py} checks the entire remaining
+list in order. The local tables have 31 terms in total at
+order 17 and 548 at order 18. The restriction on direct children
+is needed here only for the smoothed certificates, which occur
+only at order 17. The accepted counts in \cref{tab:larger} add to the
+input size in each row.
+
+For these larger streams, \file{src/fastcanon.c} implements
+the same canonical search with an initial invariant refinement.
+At each vertex it counts the adjacent pairs in its neighborhood
+and the numbers of vertices with at least $j$ common neighbors
+for $j=1,2,3,4$. It then performs five rounds updating a color
+from the old color and the sum of neighbor colors by a fixed
+integer function. This is invariant under relabeling even if
+two different signatures give the same color. At the end of
+the canonical search the automorphism order is counted using
+the full code. For the distinctness test, a deterministic
+64-bit function of the full code suffices. We sort these values
+in 32 disjoint buckets, across all streams of a given order.
+Every adjacent pair must differ. A collision would cause rejection.
+The successful distinctness test therefore proves absence of
+isomorphic repetitions without a probability qualification.
+The labeled sum over the input agrees with the recurrence above.
+At order 17 this sum is $28\,797\,215\,441\,570\,535\,960\,000$.
+At order 18 it is $5\,993\,001\,571\,565\,164\,940\,784\,000$.
+\end{proof}
+
+\newcommand{\largerootproof}{For orders 17 and 18 the budget
+\eqref{eq:mass} leaves no room for another prime piece. In particular
+all direct children are binary, and \cref{prop:large} applies.}

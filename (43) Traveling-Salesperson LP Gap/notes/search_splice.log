@@ -1,0 +1,17 @@
+NEW splice fixed 0 9/8 n 20 denom 3 {'a': 11, 'b': 11, 'ta': 3861, 'tb': 572, 'i': 8, 'j': 10, 'cross': [(6, 13), (6, 12), (9, 18), (3, 18), (8, 14)], 'method': 'splice', 'serial': 0, 'trial': 3, 'binary': False, 'units': 9, 'excess': 13}
+NEW splice true 0 9/8 n 20 denom 3 {'a': 11, 'b': 11, 'ta': 3861, 'tb': 572, 'i': 8, 'j': 10, 'cross': [(6, 13), (6, 12), (9, 18), (3, 18), (8, 14)], 'method': 'splice', 'serial': 0, 'trial': 3, 'binary': False, 'units': 9, 'excess': 13}
+NEW splice force 0 6/5 n 20 denom 3 {'a': 11, 'b': 11, 'ta': 3861, 'tb': 572, 'i': 8, 'j': 10, 'cross': [(6, 13), (6, 12), (9, 18), (3, 18), (8, 14)], 'method': 'splice', 'serial': 0, 'trial': 3, 'binary': False, 'units': 9, 'excess': 13}
+splice 1 elapsed 2.57
+NEW splice fixed 2 23/20 n 17 denom 6 {'a': 8, 'b': 11, 'ta': 2, 'tb': 2646, 'i': 2, 'j': 3, 'cross': [(5, 10), (2, 10), (2, 16), (1, 11)], 'method': 'splice', 'serial': 2, 'trial': 6, 'binary': False, 'units': 8, 'excess': 10}
+NEW splice true 2 23/20 n 17 denom 6 {'a': 8, 'b': 11, 'ta': 2, 'tb': 2646, 'i': 2, 'j': 3, 'cross': [(5, 10), (2, 10), (2, 16), (1, 11)], 'method': 'splice', 'serial': 2, 'trial': 6, 'binary': False, 'units': 8, 'excess': 10}
+NEW splice force 2 4/3 n 17 denom 6 {'a': 8, 'b': 11, 'ta': 2, 'tb': 2646, 'i': 2, 'j': 3, 'cross': [(5, 10), (2, 10), (2, 16), (1, 11)], 'method': 'splice', 'serial': 2, 'trial': 6, 'binary': False, 'units': 8, 'excess': 10}
+NEW splice fixed 3 20/17 n 18 denom 6 {'a': 9, 'b': 11, 'ta': 3, 'tb': 4300, 'i': 4, 'j': 7, 'cross': [(0, 16), (5, 15), (5, 9), (4, 9)], 'method': 'splice', 'serial': 3, 'trial': 7, 'binary': False, 'units': 10, 'excess': 10}
+NEW splice true 3 20/17 n 18 denom 6 {'a': 9, 'b': 11, 'ta': 3, 'tb': 4300, 'i': 4, 'j': 7, 'cross': [(0, 16), (5, 15), (5, 9), (4, 9)], 'method': 'splice', 'serial': 3, 'trial': 7, 'binary': False, 'units': 10, 'excess': 10}
+splice 21 elapsed 19.77
+splice 41 elapsed 41.99
+splice 61 elapsed 63.99
+splice 81 elapsed 79.63
+splice 101 elapsed 100.03
+splice 121 elapsed 118.19
+splice 141 elapsed 133.49
+SAMPLE splice cases 160 seed 331427 forced? True best {'fixed': ('20/17', 3), 'true': ('20/17', 3), 'force': ('4/3', 2)} summary {3: 13, 6: 104, 'binary': 117, 4: 26, 12: 7, 10: 3, 2: 5, 15: 2, 'positive': 1} seconds 152.53

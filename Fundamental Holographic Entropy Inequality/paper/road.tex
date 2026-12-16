@@ -1,0 +1,59 @@
+\section{Which features explain the obstruction?}\label{sec:more}
+The preceding example resolves the existence question. We next separate
+two effects. The first is the effect of the left presentation, holding
+the normal fixed. The second is a parity obstruction to integer
+contractibility. Both can be studied without assuming that a
+computational inventory of facets is complete.
+
+\begin{center}
+\small\sffamily
+\begin{tabularx}{.99\linewidth}{@{}Xlcc@{}}
+\toprule
+Primitive normal & Left terms & Full cube & Realizable words\\
+\midrule
+\(T_8\) & Merged & \no & \no\\
+ & Split into units & \no & \no\\
+\addlinespace[3pt]
+\(F_7,V_7,V'_7\) & Merged & \ok & \ok\\
+ & Split into units & \no & \ok\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\noindent Every entry refers to unit right terms at multiplier one.
+For the seven-party examples the negative entry is a failure of
+extendibility to unrealizable input words. In the notation of
+\cite[App.~A]{comb}, the answers to \(\maptype{f}{Ln}{Rs}\)
+and \(\maptype{f}{Ls}{Rs}\) differ. Thus the choice between the
+two formulations can matter even on a facet. By the same zero-lifting
+argument, this separation persists for every \(n\ge7\).
+
+\heading{An explicit full-cube upper bound}
+For any integer normal let \(d=\operatorname{lcm}_i\alpha_i\).
+Suppose \(g\) is a realizable map at multiplier \(m\). For the full
+unit inputs of the primitive normal, count and then fold by
+Lemma~\ref{lem:fold}. At a resulting point \(x\), define \(d\)
+realizable inputs
+\[
+ u_i^{(t)}(x)=\alpha_i\,\mathbf 1\{d x_i\ge t\alpha_i\},
+ \qquad t=1,\ldots,d .
+\]
+Indeed an active region had positive count and all its supersets were
+full. All thresholds fix the pins. Coordinate by coordinate one has
+\(\sum_t|u_i^{(t)}(x)-u_i^{(t)}(y)|=d|x_i-y_i|\).
+Concatenating \(g(u^{(t)}(x))\) therefore gives a full map at
+multiplier \(md\) with the primitive unit input bits held fixed.
+This common-threshold construction \cite{ext,hec} gives 12 for
+\(T_8\) on the 38-bit cube, and hence on its merged 27-bit subcube.
+The function \file{t8_query.py} evaluates it using the certificate
+of \S\ref{sec:cert}.
+
+\heading{Other results}
+Theorem~\ref{thm:five} gives a complete criterion through five named
+parties, for all integer normals and all positive-integer magnitudes.
+Its proof combines a cancellation lemma with an integral generation
+theorem. Theorem~\ref{thm:V} gives the missing rank witnesses for
+\(V_7,V'_7\). Theorem~\ref{thm:even} determines exactly the possible
+multipliers for twelve further examples. Theorem~\ref{thm:triple}
+and Corollary~\ref{cor:triplefacet} identify a sufficient condition
+on the negative supports in any dimension. The final section reports
+the controls, six-party catalogue checks and verification procedures.

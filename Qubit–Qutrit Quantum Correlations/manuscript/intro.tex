@@ -1,0 +1,167 @@
+\section{Problem and scope}\label{sec:intro}
+For a state $\rho$ with marginals $\alpha=\rho_A,\ \beta=\rho_B$
+write $S(\rho)=-\operatorname{Tr}\rho\log\rho$. Denote the Shannon
+entropy by $H$, use natural logarithms throughout, and set
+$0\log0=0$. For two orthonormal bases on a space of dimension $d$,
+mutual unbiasedness means that every squared cross overlap is $1/d$.
+Each party has an ordered pair of such bases. Label Alice's settings
+$Z,X$ and Bob's $Q,R$, respectively. The complementary quantum
+correlations (CQC) question of Schneeloch, Broadbent and
+Howell~\cite{sbh} asks whether
+\begin{equation}\label{eq:CQC}
+ G=I(A:B)_\rho-I_Q-I_R\ \ge\ 0,\qquad
+ I(A:B)_\rho=S(\alpha)+S(\beta)-S(\rho).
+\end{equation}
+Here $I_Q=I(Z:Q)$ and $I_R=I(X:R)$. For example, $I_Q$ is the
+row entropy plus the column entropy minus the joint entropy of
+$p_{ij}=\operatorname{Tr}\rho(P_{z_i}\otimes P_{q_j})$, where
+$P_v=|v\rangle\langle v|$. Measuring just one party leaves a
+classical--quantum state. We use $I(A:Q)$ and $I(Z:B)$ for the
+mutual informations of such states. The entropy of a direct sum
+$\bigoplus_i p_i\tau_i$ is $H(p)+\sum_i p_i S(\tau_i)$, directly
+from its eigenvalues.
+
+\paragraph{Position in the dimension classification.}
+If a dimension is one, all terms vanish. Wang, Wang and Chen prove
+CQC for two qubits~\cite{wwc} and give equal-dimension
+counterexamples for $d\ge3$~\cite{wwcneg}. Zhang and Qian~\cite{zq}
+give violations for every pair with both dimensions at least three,
+and for $2\times n$ with $n\ge4$, up to exchange. This classification
+concerns validity for all states and all choices of bases. One
+violating choice suffices to exclude a dimension pair. In their
+Section V, the $2\times5$ case uses a separate full-rank numerical
+certificate. Their Section XI singles out $2\times3$.
+
+For any finite Bob and arbitrary finite-outcome Bob POVMs, Theorem VI.1
+of~\cite{zq} suffices if either of Alice's two complementary rank-one
+readouts is fair. For a qutrit, Corollary VII.6 gives $G>1/32$ nat
+for equal weights on $|0,u\rangle$ and $|+,v\rangle$, $u\perp v$,
+when the qubit readouts are the corresponding Pauli measurements.
+An anonymous candidate manuscript~\cite{ep} reports the sharp bound
+$8/3$ for the sum of triangular discriminations on an orthonormal
+qutrit pair and a gap of at least $0.1005$ nat for that equal mixture.
+Its discrimination bound uses a different statistic from the
+total variations below. Appendix~\ref{sec:tri} gives a separate
+quartic identity for its sharp constant and an exact tradeoff
+for two oppositely oriented threshold tests. Together they improve
+the equal-weight estimate to $G>0.1215$ nat. We use neither
+its certificate nor the numerical $2\times5$ input of~\cite{zq}.
+
+\paragraph{Uniform exclusions.}
+Use $x=\Tr\alpha X$ and $z=\Tr\alpha Z$ for the two signed
+qubit biases, labeling the outcomes by $+1,-1$.
+Theorems~\ref{thm:strip} and~\ref{thm:rare} and
+Corollary~\ref{cor:uniformproduct} together give a constant
+$\varepsilon>0$ such that
+\[
+ \min\{|x|,|z|,I(A:B)_\rho\}<\varepsilon
+   \quad\Longrightarrow\quad I_Q+I_R\le I(A:B)_\rho .
+\]
+The constant is independent of the state and the bases. Its
+existence is proved by compactness. This addresses a difficulty
+with numerical searches, where the smallest apparent violations
+tend to accumulate at products and fair readout laws.
+
+\paragraph{Families and proof structure.}
+Theorem~\ref{thm:line} removes the restrictions on the weights and
+the four local states in the two-term mixture. Its main step,
+Lemma~\ref{lem:line}, holds with any finite Bob.
+Theorem~\ref{thm:cq} allows three classical labels on Bob with
+arbitrary conditional qubit states. Theorem~\ref{thm:collinear}
+uses only the four possible joint readout tables. It gives a
+second proof for every two-term mixture and also applies to
+entangled states. Theorem~\ref{thm:equality}
+classifies saturation in the fair-readout result.
+Theorem~\ref{thm:acc} proves the product-anchor test of~\cite{qian}
+and Corollary~\ref{cor:radius} makes it a finite sufficient condition.
+These two conclusions use the certified Theorem~\ref{thm:cov}.
+Theorem~\ref{thm:transverse} gives a separate analytic neighborhood
+at every nonproduct saturation point with a fair readout.
+Theorems~\ref{thm:edge}, \ref{thm:quartic} and~\ref{thm:support}
+address rank changes and degenerate products. They restrict
+possible product limits of violations to nine exceptional qutrit
+rays. Sections~\ref{sec:small} and~\ref{sec:strip} handle these
+rays when at least one bias tends to zero. With two nonzero
+limiting biases the remaining ratio is an explicit optimization
+on two qubits. Theorem~\ref{thm:rare} bounds it strictly below
+one by using different costs for increasing and decreasing a bias.
+Theorem~\ref{thm:plane} treats a symmetry class on qutrit planes
+at arbitrary strength of correlation. Its interval certificate
+is described in Appendix~\ref{sec:planecheck}.
+Corollary~\ref{cor:fourier} extends this result to full-rank
+states invariant under Fourier exchange.
+Theorem~\ref{thm:tracial} gives a determinant bound on the
+same planes with maximally mixed plane marginal and
+Corollary~\ref{cor:commuting} proves CQC when the two conditional
+bias observables commute with the qutrit marginal.
+Theorem~\ref{thm:minima} restricts negative local minima to rank six
+or rank four on one of those nine planes, with every joint cell
+positive. Theorem~\ref{thm:oblique} then rules out the rank-four
+case altogether. It proves the inequality for every two-qubit
+state when one pair of axes is orthogonal and the other has absolute
+inner product at most $1/3$.
+Theorem~\ref{thm:binary} proves CQC for arbitrary states with
+one selected outcome in each qutrit measurement, by combining a
+weighted bound for the information within one merged column
+with this plane method. Equivalently it proves the full-table
+claim on the class of states in Corollary~\ref{cor:degenerate}.
+Theorem~\ref{thm:moment} gives a separate test with all three
+columns distinct. After making the two qubit biases positive,
+a violation requires their conditional values to have negative
+covariance for both qutrit measurements.
+For pure factors Appendix~\ref{sec:two} gives a separate proof.
+For the orthogonal family of~\cite{zq}, Theorem~\ref{thm:uniform}
+gives $G\ge0.25663355\,p(1-p)$ nats for every mixing weight $p$.
+Theorem~\ref{thm:endpoint} identifies the minimizing rays for
+sufficiently small minority weight and gives the first two
+terms of the least gap.
+The results leave open general mixed states with both
+Alice readouts biased and multiple directions of correlation.
+Propositions~\ref{prop:dual} and~\ref{prop:gibbs} give two equivalent
+formulations, one as a trace inequality and one as an entropy
+maximization with only four interaction parameters.
+
+\paragraph{Fixed bases.}
+Let $F_d$ have entries $d^{-1/2}e^{2\pi i jk/d}$ for
+$0\le j,k<d$. Map the first basis to the standard basis by a local
+unitary. The matrix of the second has equal entry moduli. Adjust
+row phases, which preserve the first basis rays, and column phases,
+which do not affect projectors, until the first row and column are
+positive. After multiplying by $\sqrt d$, each remaining row sums
+to zero by orthogonality. For $d=2$ this forces $(1,-1)$. For
+$d=3$ the two other entries are the two nontrivial cube roots of
+unity, since two unit complex numbers summing to $-1$ have real
+part $-1/2$ each. The two rows must be distinct. Thus, up to
+permutations, the pair is standard/Fourier. This reduction acts
+separately on each party, and the corresponding unitary conjugation
+of the state is a bijection preserving its three entropies.
+Relabeling rows or columns preserves classical mutual information.
+In particular we may use Pauli $Z,X$ and the qutrit standard and
+Fourier bases. We write $Y$ for the remaining Pauli matrix, with
+$ZX=iY$.
+
+\paragraph{Entropy facts used below.}
+We recall a proof of the data processing used for pinchings.
+For $D(P\Vert Q)=\operatorname{Tr}P(\log P-\log Q)$, the scalar
+logarithm integral gives
+\[
+ D(P\Vert Q)=\int_0^\infty\left[
+ \langle P,(\mathcal L_Q+t\mathcal R_P)^{-1}P\rangle
+ -\frac{\operatorname{Tr}P}{1+t}\right]\,dt,
+\]
+where $\mathcal L,\mathcal R$ are left and right multiplication
+and the pairing is Hilbert--Schmidt. For positive definite matrices
+this follows by using the eigenbasis of $Q$ on the left and of $P$
+on the right. The inverse quadratic form is jointly convex in
+$(P,Q)$, by writing it as the supremum over matrices $B$ of
+$2\Re\langle B,P\rangle-\langle B,(\mathcal L_Q+t\mathcal R_P)B\rangle$.
+Pinching is an average of unitary conjugations by phases on the
+blocks, hence decreases $D$. Adding $\varepsilon I$ to both
+matrices and passing to the limit covers support inclusion.
+In the same two eigenbases, scalar $p\log(p/q)\ge p-q$ gives
+$D(P\Vert Q)\ge0$ for states, with equality only for identical
+states. Since $I(A:B)=D(\rho\Vert\alpha\otimes\beta)$, pinching
+either side decreases this mutual information. Also
+$D(\rho\Vert\Delta\rho)=S(\Delta\rho)-S(\rho)$ for a pinching
+$\Delta$, by taking the trace against the block diagonal logarithm.
+These facts include the singular cases by positivity and continuity.

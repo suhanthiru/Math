@@ -1,0 +1,135 @@
+\section{Which embeddings have to be excluded?}\label{sec:setup}
+
+All surfaces are connected and orientable unless otherwise specified.
+Maps are cellular. A \emph{snark} here is a bridgeless cubic graph without a proper
+three-edge-coloring (a Tait coloring), as in \cite{U}. No girth or cyclic
+connectivity condition is imposed at the outset. All graphs giving the
+maps in question are connected. A loop in a connected cubic graph would
+force a bridge.
+
+Call a map \emph{weak} if each facial walk is a cycle and each pair of
+distinct faces shares at most one edge. A polyhedral map also requires
+the intersection to be empty, one vertex, or one edge with its endpoints.
+At a cubic vertex two distinct incident faces already share an edge there.
+Thus a weak cubic map is polyhedral. With vertices of degree four, the
+distinction is essential.
+
+\subsection{The precise operation}
+
+Take disjoint graphs $Y,S_1,\ldots,S_k$, $k\geq 1$. Choose a matching
+$x_i y_i$ in $Y$ and, in each $S_i$, two edges $a_1a_2,b_1b_2$ with
+four distinct endpoints (suppressing the index $i$). Contract the matching
+to get $Y'$ with sites $z_i$. Subdivide each selected edge of $S_i$ and
+identify the two subdivision vertices to get $S'_i$ with a site $z'_i$.
+The precise hypotheses of Ulrigg's Lemma~2 \cite{U} are as follows.
+\begin{enumerate}
+\item $Y'$ is simple. The $k+1$ modified graphs have weak maps of
+genera $g_0,g_1,\ldots,g_k$.
+\item At $z_i$ distinguish the two ends from $x_i$ and the two from
+$y_i$. At $z'_i$ distinguish the ends of the first cut edge from those
+of the second. The two pairs alternate at both sites or at neither.
+\item At each $z'_i$, two faces opposite there have no common edge
+anywhere. This extra requirement applies on the $S'_i$ side only.
+\end{enumerate}
+The two edges in each pair can be named in either order. The two pairs
+on the arm can be interchanged. Choose the names to match the four ends
+in reverse boundary order, with the $x_i$ ends going to the $a$'s and
+the $y_i$ ends to the $b$'s. One can reflect an entire arm. In the
+original graphs this deletes $x_i,y_i$ and the two selected arm edges
+and joins the four corresponding dangling ends. The sites in $Y'$ need
+not be nonadjacent. An edge between sites becomes an edge between arms.
+
+\input{fig_join}
+
+For clarity, the topological count in a single step is
+\[
+ (V,E,F)=(V_1+V_2-2,\ E_1+E_2-4,\ F_1+F_2-4).
+\]
+Each joining circle has four distinct incident faces. Each affected
+face joins one path on either side using two new edges, so is simple.
+Adjacent new faces share just their joining edge. Opposite new faces
+can share an edge only from the first piece. Intersections with
+unaffected faces retain the original bound. This proves the weak
+conditions inductively, and the final map is cubic. The genera add.
+
+Write the three colors as $1,2,3$, the nonzero vectors of
+$\mathbb F_2^2$, with addition given by bitwise exclusive-or. At a cubic
+vertex the three colors are distinct exactly when their sum is zero.
+In any Tait coloring of a putative product, the four colors across the
+last join sum to zero by summation on one side. If the two $a$ colors
+agree, the two $b$ colors agree too, giving a coloring of the last arm
+by restoring the cut edges. Otherwise both pairs have the same nonzero
+sum. Use that sum on the restored edge $x_i y_i$ to color the preceding
+graph. Induction proves noncolorability when all inputs are snarks.
+
+\subsection{The sphere and the two alternatives}\label{sec:annulus}
+
+The following argument for two sites is due to the December follow-up
+notes \cite[{\ttfamily ANNULUS.md}]{notes}. We include it because it
+also applies to disks arising inside an arbitrary proposed first piece.
+
+\begin{lemma}[Two sites in the sphere]\label{lem:annulus}
+Let a connected bridgeless plane graph be cubic except at at most two
+vertices of degree four. It admits a nowhere-zero Klein flow in which
+at each such vertex the colors at opposite ends are different.
+One may therefore undo a contraction whose two prescribed pairs are
+opposite at each site.
+\end{lemma}
+
+\begin{proof}
+A starting flow is obtained by properly four-coloring the faces and
+taking differences across edges. The dual has no loops, and parallel
+edges impose only one inequality, so the Four Color Theorem \cite{FCT}
+applies. The sums telescope. At a site a balanced word is, up to
+renaming colors and cyclic shifts, $1111$, $1212$ or $1122$.
+Only the last is good, meaning that both opposite pairs are unequal.
+
+Remove disks at the sites, keeping all ends. Edges of any two chosen
+colors give disjoint paths and cycles. An edge directly between sites
+can itself be a path. Exchanging the two colors on a path preserves all
+cubic conditions. At a site an even number of switched ends preserves
+balance.
+
+Suppose all four ends at a bad site $X$ have the chosen colors.
+If there is a returning path at $X$, there is one with adjacent ends.
+In fact an arc between opposite ends separates the remaining two ends
+in the capped disk. At most one side contains the other hole, so on the
+other side the lone end cannot be paired. If there is no return, all
+four paths must go to the other site $Y$, preserving cyclic adjacency
+as is seen by cutting the annulus along one of them. Switching any two
+adjacent ends at $X$ repairs it.
+
+For monochromatic $X$, choose the second color to omit some color at
+$Y$, unless $Y$ is monochromatic in the same color. A return then
+repairs $X$ alone. If all four paths go through in the exceptional
+case, two adjacent paths repair both sites. With just one site a return
+is automatic.
+
+For alternating $X$, use its two colors. A return again suffices. With
+four through paths, if $Y$ is bad, switch two adjacent paths. If $Y$ is
+good, switch the two paths with the same color at $Y$. They are adjacent
+at both sites. This repairs $X$ and makes $Y$ monochromatic. The previous
+paragraph repairs $Y$ while preserving $X$. This proves the lemma.
+\end{proof}
+
+At a nonalternating site the split can be drawn in a small disk.
+Restoring all such splits first gives a contraction of a subset of the
+original matching. Bridgelessness persists since a bridge would lift
+to a cut of size one. Lemma~\ref{lem:annulus} therefore excludes a
+planar $Y'$ with one or two contractions of a snark. A single
+subdivision site on the sphere is impossible for a snark arm as well.
+For nonalternating order the two edges can be restored in the disk.
+For alternating order, one needs the two opposite pairs equal. In a
+starting balanced coloring this holds unless the word is good. In that
+case the two-color paths in the disk pair adjacent ends. Switching on
+one path makes the word monochromatic or alternating. This proves the
+special one-crossing assertion used here directly.
+
+Consequently the only genus splits allowed by the sum and the individual
+lower bounds are
+\[
+  (g_0,g_1)=(1,1) \qquad\text{and}\qquad
+  (g_0,g_1,g_2)=(0,1,1).
+\]
+The second is excluded for every choice of the arms by
+Lemma~\ref{lem:annulus}. We next focus on the first.

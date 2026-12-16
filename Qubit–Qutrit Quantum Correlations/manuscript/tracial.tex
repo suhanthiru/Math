@@ -1,0 +1,164 @@
+\section{A quantitative plane bound and commuting conditional biases}
+\label{sec:tracial}
+
+We now remove the exchange symmetry on the plane under a condition
+on just one marginal. No conditions on the two measured tables, on
+Alice's marginal or on hidden correlations are needed.
+
+\begin{theorem}\label{thm:tracial}
+For $W=\operatorname{span}\{q,r\}$ with $q\in Q,r\in R$, every
+state with $\rho_B=\Pi_W/2$ satisfies CQC. More generally for two
+qubits it suffices that Alice's Bloch axes be orthogonal, Bob's
+axes have absolute inner product at most $1/3$, and his marginal
+be $I/2$. In the case of inner product $-1/3$, write $D,F$
+for Bob's two sign observables and put
+\[
+ u=(z,x)=(\langle Z\rangle,\langle X\rangle),\qquad
+ s=(v,w)=(\langle Z\otimes D\rangle,\langle X\otimes F\rangle).
+\]
+Then, in nats,
+\begin{equation}\label{eq:detmargin}
+ G\ \ge\ \frac{\det(u,s)^2}{10-4\|u\|^2}.
+\end{equation}
+On $W$ use the signs giving $+1$ to $q,r$, respectively.
+\end{theorem}
+
+For example in Proposition~\ref{prop:plane} replace the two
+coefficients $a,a$ by $1/4,1/8$ and the coefficients $t,t$ by
+$1/5,1/10$. The sum of the four absolute coefficients is below
+one, so the state is faithful on its support. The bias magnitudes
+differ and no exchange of the two tables by relabeling is possible.
+The two correlation directions are independent.
+
+\subsection{A comparison with a common transverse field}
+Use $f(t)=\log 2-h(t)$, $-1\le t\le1$. For a field $b\ge0$ and
+$|t|<1$ let $u_b(t)$ minimize
+\[
+ f\big(\sqrt{u^2+t^2}\big)-f(t)-bu
+ \qquad (u^2+t^2\le1),
+\]
+and denote the minimum by $g_b(t)$. Put
+\[
+ s=t^2+u_b(t)^2,\qquad A_b(t)=\sqrt{1-s},\qquad
+ H_b(t)=\frac{t}{\sqrt{1+A_b(t)}}.
+\]
+The minimum is unique, with $b=u_b(t)T(s)$ by the positive Hessian
+and divergence of the radial derivative at the boundary.
+Use continuous limits at $|t|=1$.
+The state $\tau_b(t)=(I+u_b(t)X+t Z)/2$ has
+$\log\tau_b(t)=c(t)I+bX+tT(s)Z$ for some scalar $c(t)$.
+
+For the two qubits let $D,F$ be Bob's signs, and write $c$ for
+their Bloch inner product. Up to local basis changes all four
+measurements are real. Average the state with its complex conjugate.
+This cannot increase quantum mutual information, by joint convexity
+of relative entropy with the common Bob marginal. It preserves both
+tables. Thus take $\rho$ real and faithful, the latter by mixing in
+white noise. Exchange the two settings and change Alice's signs
+as necessary so $0\le z\le x$. Let $a,d$ be the
+two conditional $Z$ biases given $D$, ordered so
+$a\ge |d|$ after a possible simultaneous sign change of $D,F$.
+These operations preserve the squared determinant in
+\eqref{eq:detmargin} and the signed overlap $c$. Thus
+$z=(a+d)/2$, $v=(a-d)/2$. Take $b=xT(x^2+z^2)$, so $u_b(z)=x$.
+Put $t_+=a,t_-=d$, and set
+\[
+ A=\sum_{\epsilon=\pm}\tau_b(t_\epsilon)\otimes P^D_\epsilon,\qquad
+ V=I+e(X-xI)\otimes F ,
+\]
+where $P^D_\epsilon$ are the spectral projections. Choose $V$ to be
+the joint-to-product probability ratio in the $X,F$ setting, which
+has this form since Bob is fair. In particular $e=w/(1-x^2)$
+and $\Tr\rho\log V=I_R$.
+
+\begin{lemma}\label{lem:field}
+With the notation just introduced and
+$J=(g_b(a)+g_b(d))/2-g_b(z)$, one has
+\begin{align}
+ G&\ge J-\log\big(\tfrac12\Tr e^{\log A+\log V}\big)
+ \ \ge J-\frac{ce}{2}(u_b(a)-u_b(d))+
+                 \tfrac14\|[\sqrt A,\sqrt V]\|_2^2 .
+ \label{eq:field}
+\end{align}
+\end{lemma}
+\begin{proof}
+Because the coefficient of $X$ in the block logarithms is the
+same, pairing $\log A$ with $\rho$ uses only the two $Z$ biases
+and the marginal $x$. In detail,
+\[
+ \Tr\rho\log A=
+ \tfrac12\sum_{\pm}\big[-h(t_\pm)+g_b(t_\pm)\big]+bx .
+\]
+At the mean, $-S(\rho_A)=-h(z)+g_b(z)+bx$. It follows that
+$G=J+D(\rho\Vert A/2)-I_R$. The variational formula gives the
+first bound. By the two-factor case of \eqref{eq:strip4},
+\[
+ \tfrac12\Tr e^{\log A+\log V}\le
+ \tfrac12\Tr(\sqrt A\sqrt V)^2
+ =1+\tfrac{ce}{2}(u_b(a)-u_b(d))
+     -\tfrac14\|[\sqrt A,\sqrt V]\|_2^2 .
+\]
+Here $\Tr P^D_\epsilon F=\epsilon c$. Use $-\log t\ge1-t$.
+\end{proof}
+
+Write $H_1=H_b(a),H_2=H_b(d)$ and $R_i=\sqrt{1+A_b(t_i)}$,
+with $t_1=a,t_2=d$. Set $R'=R_1-R_2$,
+$U'=u_b(a)/R_1-u_b(d)/R_2$, $X_0=\tanh b$. Define
+\begin{equation}\label{eq:trS}
+ S_*=(H_1+H_2)^2+\frac{H_1^2H_2^2}{H_1^2+H_2^2}
+       +\frac12\sum_{\sigma=\pm1}(1-\sigma x)^2(R'+\sigma U')^2,
+\end{equation}
+using zero for $0/0$. The key scalar estimate, for all real $y$, is
+\begin{equation}\label{eq:trscalar}
+ J-\frac{u_b(d)-u_b(a)}6\,y+\frac{S_*}{18}\,y^2
+ \ \ge\ \frac{(xv-z(1-x^2)y)^2}{10-4(x^2+z^2)}.
+\end{equation}
+We prove it for $0\le z\le u_b(z)=x$ in Appendix~\ref{sec:fieldcheck}
+using a hyperbolic inequality and a rational interval cover with
+independent verification.
+
+\begin{proof}[Proof of Theorem~\ref{thm:tracial}]
+It suffices to treat the two-qubit version by the compression in
+Proposition~\ref{prop:plane}. In Alice's $X$ basis, write the two
+diagonal blocks of $\sqrt A$ as $r_s I+\ell_sD$ for signs
+$s=\pm1$, and the common off-diagonal block as $h_0 I+j_0D$.
+The qubit square root formula gives
+\[
+ 4h_0=H_1+H_2,\qquad 4j_0=H_1-H_2,\qquad
+ 4\ell_s=R_1-R_2+s\big(u_b(a)/R_1-u_b(d)/R_2\big).
+\]
+Indeed $\sqrt{\tau_b(t)}=(\tau_b(t)+A_b(t)I/2)/\sqrt{1+A_b(t)}$.
+The corresponding diagonal blocks of $\sqrt V$ are
+$A_s I+B_s F$ where $A_s^2+B_s^2=1$ and $2A_sB_s=e(s-x)$,
+$A_s>0$. Thus $|B_s|\ge |e(s-x)|/2$ and
+$|B_+-B_-|\ge |e|$. For $e=0$ the inversion of signs is unnecessary.
+
+The diagonal blocks of the commutator contribute
+\[
+ 2(1-c^2)\sum_s\ell_s^2B_s^2
+ \ \ge\ \frac{(1-c^2)e^2}{32}
+        \sum_s (1-sx)^2(R'+sU')^2
+\]
+to the last term of \eqref{eq:field}, since
+$\|[D,F]\|_2^2=8(1-c^2)$.
+
+With $\Delta A=A_+-A_-$ and $\Delta B=B_+-B_-$, the off-diagonal
+blocks contribute
+\begin{align*}
+ &(h_0^2+j_0^2)(\Delta A)^2+
+  4c h_0j_0\,\Delta A\Delta B+(h_0^2+c^2j_0^2)(\Delta B)^2\\
+ &\hspace{8em}+(1-c^2)j_0^2(B_++B_-)^2 .
+\end{align*}
+This follows by expanding in $I,D,(F-cD)/\sqrt{1-c^2}$ and
+$[D,F]/(2i\sqrt{1-c^2})$ on Bob. Minimize over $\Delta A$
+and omit the last square. The result is at least
+\[
+ e^2\left[(1-c^2)h_0^2+c^2
+       \frac{(h_0^2-j_0^2)^2}{h_0^2+j_0^2}\right].
+\]
+Since $1-c^2\ge8c^2$, both contributions together are at least
+$c^2e^2 S_*/2$. Apply \eqref{eq:trscalar} with $y=-3ce$
+in \eqref{eq:field}. The bound is nonnegative and for $c=-1/3$
+its right side equals \eqref{eq:detmargin}. Continuity includes
+all ranks.
+\end{proof}

@@ -1,0 +1,37 @@
+ℹ [6/38] Replayed Arithmetic
+info: .\.\.\.\Arithmetic.lean:39:0: 'Removable.Interval.first' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\Arithmetic.lean:40:0: 'Removable.Interval.second' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\Arithmetic.lean:63:0: 'Removable.Interval.shores' does not depend on any axioms
+ℹ [7/38] Replayed Exchange
+info: .\.\.\.\Exchange.lean:40:0: 'Removable.Exchange.circuit' depends on axioms: [propext, Quot.sound]
+ℹ [8/38] Replayed EdgeExample
+info: .\.\.\.\EdgeExample.lean:122:0: 'Removable.Example.edgewise' depends on axioms: [propext, Quot.sound]
+ℹ [9/38] Replayed Splice
+info: .\.\.\.\Splice.lean:128:0: 'Removable.Cubic.klein_iff_tait' depends on axioms: [propext]
+info: .\.\.\.\Splice.lean:129:0: 'Removable.Cubic.white_iff_suppressed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [12/38] Replayed Five
+info: .\.\.\.\Five.lean:86:0: 'Removable.Five.negative' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+info: .\.\.\.\Five.lean:105:0: 'Removable.Five.stars' depends on axioms: [propext]
+info: .\.\.\.\Five.lean:265:0: 'Removable.Five.positive' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+info: .\.\.\.\Five.lean:284:0: 'Removable.Five.cuts' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+ℹ [15/38] Replayed Six
+info: .\.\.\.\Six.lean:108:0: 'Removable.Six.proper' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+info: .\.\.\.\Six.lean:126:0: 'Removable.Six.stars' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\Six.lean:211:0: 'Removable.Six.cuts' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+info: .\.\.\.\Six.lean:384:0: 'Removable.Six.positive' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+info: .\.\.\.\Six.lean:385:0: 'Removable.Six.internal' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+ℹ [16/38] Replayed Matching
+info: .\.\.\.\Matching.lean:113:0: 'Removable.Cubic.single_iff_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Matching.lean:114:0: 'Removable.Cubic.white_of_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Matching.lean:254:0: 'Removable.Cubic.white_iff_single_or_exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [32/38] Replayed ShortCycles
+info: .\.\.\.\ShortCycles.lean:64:0: 'Removable.Cubic.short_cycle' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+ℹ [35/38] Replayed Positions
+info: .\.\.\.\Positions.lean:71:0: 'Removable.Cubic.beyond_pair' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+info: .\.\.\.\Positions.lean:72:0: 'Removable.Cubic.beyond_three' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+ℹ [36/38] Replayed Results
+info: .\.\.\.\Results.lean:26:0: 'Removable.Cubic.short_cycle_flow' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+info: .\.\.\.\Results.lean:27:0: 'Removable.Cubic.short_cycle_coloring' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+ℹ [37/38] Replayed PathCount
+info: .\.\.\.\PathCount.lean:138:0: 'Removable.Cubic.path_count' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Build completed successfully.

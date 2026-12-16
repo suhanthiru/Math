@@ -1,0 +1,63 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.04in,headheight=15pt,headsep=16pt,footskip=28pt]{geometry}
+\usepackage{microtype,booktabs,array,tabularx,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142D41}
+\definecolor{teal}{HTML}{00655D}
+\definecolor{rust}{HTML}{9D411E}
+\definecolor{faint}{HTML}{EBF4F3}
+\hypersetup{colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal,
+ pdftitle={A holographic facet without an unscaled integer contraction},
+ pdfsubject={An eight-party example and exact certificates}}
+\urlstyle{same}
+\setlist{leftmargin=1.65em,itemsep=.15em,topsep=.35em}
+\setlength{\parindent}{1.22em}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{1.3em}
+\renewcommand\arraystretch{1.12}
+\newcommand{\HEC}{\mathcal H}
+\newcommand{\cube}{\{0,1\}}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\RRR}{\mathcal R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\lhs}{\mathrm L}
+\newcommand{\rhs}{\mathrm R}
+\newcommand{\wt}[1]{\lvert #1\rvert}
+\newcommand{\dist}{\mathrm d}
+\newcommand{\pin}{\mathsf p}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\bits}{\mathsf{bits}}
+\newcommand{\ok}{\textcolor{teal}{\bfseries Yes}}
+\newcommand{\no}{\textcolor{rust}{\bfseries No}}
+\newcommand{\maptype}[3]{(\mathsf{#1},\mathsf{#2},\mathsf{#3})}
+\newcommand{\heading}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{ink}#1.}\enspace}
+\newtheoremstyle{result}{7pt}{7pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{5pt}{}
+\theoremstyle{result}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{example}[thm]{Example}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink} A holographic facet without an unscaled integer contraction}
+\fancyhead[R]{\small\sffamily\color{teal}\thepage}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink} Research note \enspace / \enspace December 2026}
+\fancyfoot[R]{\footnotesize\sffamily\color{teal} Graph model}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\thetitle}{A holographic facet without an unscaled integer contraction}

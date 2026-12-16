@@ -1,0 +1,143 @@
+\section{An arbitrary weighted strip with a compulsory path}
+
+Use the group labels of the flow description. The left exterior
+incidences arrive, the right exterior incidences depart. At a
+column the incoming group $j$ is at the opposite vertex from the
+departing group $j$. Their total fractional weights are equal.
+All parities below are computed modulo two.
+
+After reduction, the old path multiplicity is constant along the
+path, since neighboring multiplicities have the same parity and
+each is one or two. Write it $1+t$ with $t\in\{0,1\}$.
+We have $\PP(t=1)\le1/3$. Encode group 1's parity on any cross
+section by a bit $i$. Group 0 has parity $1-i$ for $t=0$ and
+$i$ for $t=1$. This applies at the ends by the original degree
+parities, even if the exterior uses many copies.
+At a column with incoming and outgoing bits $i,j$, the choice
+\[
+                       1+(i\xor j\xor t)
+\]
+copies of the rung makes both degrees even. At the terminals each
+group has probability of odd multiplicity at most $4/3$ times its
+fractional weight by the exterior budgets.
+
+\paragraph{Propagation.}
+If there are more than three columns left, keep the outgoing bit
+equal to the incoming bit at the first column. This doubles the
+rung exactly when $t=1$. For $t=0$ use a single in the odd group.
+For $t=1$ with both groups odd use one copy in each group.
+For the remaining rows use a double in one group. The initial
+singles cost each group precisely its old odd probability, within
+budget by the incoming bounds. The sum of the two residual budgets
+covers all required doubles since the total load is
+$1+\PP(t=1)\le4/3$. Allocate these rows accordingly. Within each
+group choose the outgoing links proportionally to their weights.
+Groups of zero weight receive no copies. The arrival loads at the
+next column are within budget, so their odd probabilities satisfy
+the same inequalities. Continue until three columns remain.
+This requires no independence of the two exterior ends.
+
+\subsection{The terminal calculation}
+Let $s=(t,i,j)\in\{0,1\}^3$ describe the mode and the incoming
+and final exterior bits of the remaining columns, with probabilities
+$p_s$. The four indicators for odd terminal groups are
+\[
+       o_{0ij}=(1-i,i,1-j,j),\qquad
+       o_{1ij}=(i,i,j,j).
+\]
+For three columns write $A,B$ for the two step matrices in order
+of departing and arriving groups. Let $b$ be the two row sums of
+$A$ followed by the two column sums of $B$. The following
+inequalities and equations are necessary for the calculation.
+\begin{align}
+ &p,A,B\ge0,\quad
+ \textstyle\sum p=\sum A=\sum B=1,\quad A_{01}+A_{11}=B_{10}+B_{11},
+ \label{eq:cons}\\
+ & 3\textstyle\sum_{ij}p_{1ij}\le1,\qquad
+     3\textstyle\sum_s p_s o_s\le4b .
+ \label{eq:budget}
+\end{align}
+With two columns use only $A$, omit the middle balance equation,
+and take the row and column sums of $A$ for $b$.
+
+\begin{lemma}\label{lem:tables}
+For any data in \eqref{eq:cons}--\eqref{eq:budget} there is a
+distribution on the boundary state and internal multiplicities
+with state marginal $p$, correct degrees modulo two counting
+the boundary bits, and a connected internal graph in every row.
+Each rung has mean at most $4/3$ and each step link mean at most
+$4/3$ times its entry. With three columns the rung multiplicities
+are positive and each step uses exactly $1+t$ copies. With two
+columns the rung multiplicities may vanish. In this latter case
+one may also require positive rung multiplicities provided
+\begin{equation}\label{eq:extra}
+    3\PP(i\ne j)\le2,\qquad 3\PP(i\ne j\xor(1-t))\le2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The finite witness and the proof of its coverage follow.
+Homogenize by replacing 1 with $\sum p$, removing the trivial
+normalization, and introduce a nonnegative slack per inequality.
+In the three-column case the system has eight rows and 21 columns.
+In the two-column cases it has six rows and 17 columns, or eight
+and 19 with \eqref{eq:extra}. Any nonzero feasible vector has
+$\sum p>0$. Its normalization is a vertex exactly when the
+columns on its positive support have nullity one. Indeed otherwise
+we can perturb in both directions on the support, and conversely
+a convex decomposition is confined to that support.
+
+In each case the $r$ rows have full rank as witnessed by a nonzero
+$r$-column minor. Extend the support of a ray by columns until the
+rank is $r$. The kernel stays one-dimensional. Thus enumeration
+of every $(r+1)$-column choice suffices. On each choice form the
+signed vector of its $r$-column minors. Discard all-zero and
+mixed-sign vectors, take absolute values and normalize by the
+gcd on the coordinates other than slacks. Collapse repetitions.
+This yields the vertex counts of \cref{tab:strip} using integers.
+
+\begin{table}[ht]
+\centering\small
+\caption{Verified weighted tables. Mass is the sum of the positive
+integer coefficients in one law before normalization.}
+\label{tab:strip}
+\begin{tabular}{lrrrr}
+\toprule
+File & Vertices & Terms & Most terms & Largest mass\\\midrule
+\file{strip2.jsonl} & 134&412&5&24\\
+\file{strip.jsonl} & 404&1\,264&6&36\\
+\file{branch.jsonl} & 134&478&6&36\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+One table is supplied per vertex. A term consists of its positive
+integer weight, the state number $4t+2i+j$, a list of step links
+with repetitions, and rung multiplicities. Link $4q+2a+b$ connects
+departing group $a$ of column $q$ to incoming group $b$ of column
+$q+1$, starting with $q=0$. In physical vertex numbering the two
+ends are $2q+a$ and $2q+3-b$. The checker \file{src/check_strip.py}
+increments the two degrees for each copy, adds the exterior
+indicators in physical order and checks that all degrees are even.
+It computes connectivity on the actual vertices, checks rung
+requirements and the three-column step counts, and checks every
+state mass and load by integer cross multiplication.
+It removes the corresponding vertex from the independently
+enumerated set, requiring exact exhaustion.
+
+For general inputs take a convex decomposition into these vertices
+in the indicated fixed polytope. Mix the laws. Every load bound
+and the marginal constraint are linear, proving the claim.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:weighted} and the first part of \cref{thm:two}]
+After propagation if necessary, use the law of \cref{lem:tables}
+conditional on the observed state. This preserves the full exterior
+distribution. The graph replacing the old path is internally
+connected and all degrees are even. In the three-column case each
+rung is present, so its multiplicity can be copied along its
+subdivisions. A step link of weight one is the sole link in that
+step and is compulsory there. These facts prove the assertions.
+The additional two-column version with \eqref{eq:extra} also
+allows rung subdivisions. Those two inequalities are genuine
+extra hypotheses in this proof.
+\end{proof}

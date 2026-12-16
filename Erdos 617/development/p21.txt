@@ -1,0 +1,75 @@
+Testing 21 3 63 23 693 21 1 15
+Testing 21 4 84 23 966 21 2 11
+Testing 21 4 84 24 966 21 2 11
+Testing 21 5 106 23 1185 20 3 8
+Testing 21 5 105 22 1221 19 2 8
+Testing 21 5 105 23 1221 19 2 8
+Testing 21 5 105 24 1221 21 2 8
+Testing 21 6 127 23 1481 19 2 6
+Pivot 6 127 23 5
+Testing 21 6 127 24 1481 20 2 6
+Testing 21 6 126 22 1431 18 1 6
+Testing 21 6 126 23 1431 18 1 6
+Testing 21 7 148 23 1701 18 1 4
+Testing 21 7 147 22 1641 17 0 4
+Testing 21 7 147 23 1641 17 0 4
+Testing 21 8 169 23 1911 17 1 4
+Testing 21 8 168 22 1851 16 0 4
+Testing 21 8 168 23 1851 16 0 4
+Testing 21 9 190 23 2121 16 1 3
+Testing 21 9 189 22 2061 15 0 3
+Testing 21 10 211 23 2331 15 1 2
+         19361563 function calls (18811166 primitive calls) in 34.855 seconds
+
+   Ordered by: cumulative time
+   List reduced from 84 to 45 due to restriction <45>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000   34.872   34.872 p21.py:734(verify)
+       16    0.001    0.000   34.871    2.179 p21.py:779(exclude)
+        1    0.346    0.346   34.118   34.118 p21.py:674(feasible)
+      965    7.777    0.008   25.489    0.026 p21.py:346(detailed_test)
+      922    0.668    0.001   14.523    0.016 p21.py:300(detailed_choices)
+     3225    1.093    0.000   11.199    0.003 p21.py:207(prefix_cost)
+73589/40882    5.191    0.000    9.117    0.000 p21.py:192(visitor_floor)
+10270200/10046713    6.984    0.000    9.043    0.000 {built-in method builtins.min}
+     4585    0.147    0.000    5.978    0.001 p21.py:121(choices)
+     2738    2.853    0.001    4.385    0.002 p21.py:131(simple_choices)
+    32207    0.218    0.000    2.129    0.000 p21.py:705(<genexpr>)
+     1512    0.015    0.000    1.911    0.001 p21.py:464(reduced)
+      175    0.777    0.004    1.422    0.008 p21.py:150(triple_bounds)
+  2591438    1.394    0.000    1.394    0.000 {method 'get' of 'dict' objects}
+54533/4151    0.195    0.000    1.333    0.000 p21.py:457(scalable)
+223032/31287    0.771    0.000    1.288    0.000 p21.py:462(<genexpr>)
+2258514/2252189    1.128    0.000    1.183    0.000 {built-in method builtins.max}
+     2696    0.689    0.000    0.833    0.000 p21.py:475(combine)
+     6500    0.252    0.000    0.802    0.000 p21.py:270(conflict_test)
+  3723/29    0.396    0.000    0.751    0.026 p21.py:745(removal)
+   739/19    0.001    0.000    0.749    0.039 p21.py:769(floor)
+3726/1829    0.009    0.000    0.748    0.000 p21.py:775(<genexpr>)
+32039/32033    0.271    0.000    0.659    0.000 p21.py:102(coarse_price)
+   186660    0.512    0.000    0.616    0.000 {built-in method builtins.sum}
+     2696    0.271    0.000    0.573    0.000 p21.py:429(swap_test)
+   334440    0.466    0.000    0.565    0.000 {built-in method builtins.sorted}
+   388672    0.362    0.000    0.463    0.000 p21.py:15(B)
+   214219    0.277    0.000    0.294    0.000 p21.py:135(<genexpr>)
+41980/4763    0.165    0.000    0.284    0.000 p21.py:37(weights)
+  837/330    0.003    0.000    0.259    0.001 p21.py:846(group_max)
+      101    0.181    0.002    0.252    0.002 p21.py:823(group_limit)
+    95980    0.217    0.000    0.217    0.000 {method 'count' of 'tuple' objects}
+   567508    0.210    0.000    0.210    0.000 {built-in method builtins.len}
+     4659    0.061    0.000    0.204    0.000 p21.py:54(light_test)
+    54942    0.041    0.000    0.175    0.000 p21.py:440(<genexpr>)
+       81    0.122    0.002    0.152    0.002 p21.py:856(group_edges)
+     8503    0.021    0.000    0.146    0.000 {built-in method builtins.any}
+      780    0.093    0.000    0.134    0.000 p21.py:396(single_swap)
+   443519    0.123    0.000    0.123    0.000 {method 'items' of 'dict' objects}
+    39198    0.057    0.000    0.122    0.000 p21.py:757(<genexpr>)
+   388672    0.102    0.000    0.102    0.000 {built-in method math.comb}
+   163562    0.059    0.000    0.099    0.000 p21.py:116(<genexpr>)
+   293687    0.087    0.000    0.087    0.000 p21.py:461(<genexpr>)
+    34787    0.028    0.000    0.082    0.000 p21.py:23(T)
+   179955    0.074    0.000    0.074    0.000 {method 'append' of 'list' objects}
+
+
+surveyed 20 parameters {}

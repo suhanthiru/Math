@@ -1,0 +1,70 @@
+planted mutual repair result 4 moves [('active choice', 2), ('fixed center', 1), ('mutual repair', 1)]
+planted forbidden edge result 2 moves [('boundary alternatives', 1), ('forbidden edge', 1)]
+planted whole run result 2 moves [('whole run', 1)]
+planted fixed center result 3 moves [('fixed center', 1), ('marked choice', 1)]
+planted five-edge attempt result 0 moves [('five-edge attempt', 1), ('separate alternating paths', 3)]
+planted dense to sparse result 2 moves [('active choice', 1), ('dense to sparse', 1)]
+planted marked choice result 1 moves [('marked choice', 1)]
+planted active choice result 2 moves [('active choice', 2)]
+planted transfer attempt result 1 moves [('marked choice', 1), ('separate alternating paths', 2), ('transfer attempt', 1)]
+planted two marks test result 0 moves [('separate alternating paths', 1)]
+planted consecutive centers test result 0 moves [('incompatible offers', 1), ('separate alternating paths', 2)]
+planted consecutive links test result 0 moves [('incompatible offers', 1), ('separate alternating paths', 2)]
+planted near links test result 1 moves [('separate alternating paths', 2)]
+planted triple test result 0 moves [('incompatible offers', 1), ('separate alternating paths', 2)]
+oriented dense tests 578 [('ordinary', 468), ('pack', 80), ('petersen', 2), ('reduce', 18), ('tietze', 10)]
+random partial inputs on connected subgraphs 2448
+minimum seed leaf preserved size 1
+minimum seed link preserved size 4
+minimum seed transfer preserved size 4
+minimum seed triple preserved size 3
+4 1 cubic inputs processed
+6 2 cubic inputs processed
+8 5 cubic inputs processed
+10 19 cubic inputs processed
+12 85 cubic inputs processed
+14 509 cubic inputs processed
+16 4060 cubic inputs processed
+18 41301 cubic inputs processed
+Moves including tests with prescribed colors
+Petersen 2
+Tietze 1
+Tietze expansion 87
+active choice 1674
+adjacent defects 11678
+boundary alternatives 1
+dense free 172
+dense to sparse 938
+five-edge attempt 3
+five-edge promotion 2
+fixed center 2
+forbidden edge 1
+foreign defect 3543
+incompatible offers 39
+intersecting cycles 40
+linked square 4697
+marked choice 71
+mutual repair 1
+promote link 1274
+promote mark 26
+separate alternating paths 58473
+table 0-142 18
+table 0-25-14 165
+table 0-25164 48
+table 02415 80
+table 0241635 36
+table 0246135 6
+table 0247136 30
+table 024715836 36
+table 02513 35
+table 02514 74
+table 0257136 30
+table 025714836 36
+table 026835174 36
+table 0369147a258 4
+table 03715 53
+transfer attempt 1
+triangle 80645
+two ports 53
+two-step mark 5
+whole run 1

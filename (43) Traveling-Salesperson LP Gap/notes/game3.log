@@ -1,0 +1,5 @@
+Q=3 sides=126 internal=63 init=3556
+orbits=392
+round=1 alive=10848 orbits=221 removed=5028 root=1 elapsed=0.002
+round=2 alive=10695 orbits=210 removed=153 root=1 elapsed=0.005
+round=3 alive=10695 orbits=210 removed=0 root=1 elapsed=0.007

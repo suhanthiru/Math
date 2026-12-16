@@ -1,0 +1,9 @@
+k=0 nf=1 all=1048576 pass=0 strong-free=0 nodes=0 largest=0
+k=1 nf=1 all=524288 pass=1762 strong-free=2 nodes=8 largest=5
+k=2 nf=10 all=2621440 pass=48959 strong-free=46 nodes=98 largest=3
+k=3 nf=64 all=8388608 pass=485262 strong-free=4833 nodes=11247 largest=89
+k=4 completed 19999 cases
+k=4 completed 39999 cases
+k=4 completed 59999 cases
+k=4 completed 79999 cases
+k=4 nf=285 all=18677760 pass=2387641 strong-free=99955 nodes=443615 largest=423

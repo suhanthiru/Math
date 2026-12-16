@@ -1,0 +1,8 @@
+Q=4 sides=3036 internal=690 init=1387909
+orbits=30103
+PROFILE=1 round=1 9217296 3621497 roots=2/2 elapsed=5.382
+PROFILE=1 round=2 4109439 2522473 roots=2/2 elapsed=10.436
+PROFILE=1 round=3 1627469 1566505 roots=2/2 elapsed=15.313
+PROFILE=1 round=4 1122537 1025249 roots=2/2 elapsed=20.250
+PROFILE=1 round=5 482661 564513 roots=2/2 elapsed=24.663
+PROFILE=1 round=6 96 12320 roots=0/2 elapsed=28.719

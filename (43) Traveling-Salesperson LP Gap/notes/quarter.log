@@ -1,0 +1,13 @@
+QUARTER samples 3 8 verified
+QUARTER samples 4 8 verified
+QUARTER samples 8 8 verified
+QUARTER samples 16 8 verified
+QUARTER samples 25 8 verified
+QUARTER samples 51 8 verified
+QUARTER samples 113 8 verified
+QUARTER samples 257 8 verified
+QUARTER Bonn 8 denom=4 0 {} seconds 0.01
+QUARTER Bonn 9 denom=4 1 {'adjacent single swaps': 1} seconds 0.01
+QUARTER Bonn 10 denom=4 46 {'adjacent single swaps': 38, 'not a binary hierarchy': 8} seconds 0.03
+QUARTER Bonn 11 denom=4 1011 {'adjacent single swaps': 752, 'not a binary hierarchy': 259} seconds 0.53
+QUARTER Bonn 12 denom=4 19784 {'adjacent single swaps': 13154, 'not a binary hierarchy': 6617, 'verified': 13} seconds 12.17

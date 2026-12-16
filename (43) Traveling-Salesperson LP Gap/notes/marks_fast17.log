@@ -1,0 +1,2 @@
+MARKED n=17 k=9 all=9497528 nonempty=9497528 marks=66912841 one=954949 individual=53656220 missed=0 rows=54611169 terms=601083693 pivots=2117909732 slow=28439285 seconds=16404.44
+MARK_OK n=17 k=9 all=9497528 nonempty=9497528 marks=66912841 one=954955 dist=54611169 terms=601083693 maxterms=24 maxmass=87108 seconds=992.01

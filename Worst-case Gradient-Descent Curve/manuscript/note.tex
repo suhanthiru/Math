@@ -1,0 +1,438 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.04in,headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{162A3D}
+\definecolor{accent}{HTML}{006763}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+ pdftitle={The worst-case final gradient norm of fixed-step gradient descent},
+ pdfsubject={A proof of Taylor--Hendrickx--Glineur Conjecture 3}]{hyperref}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{The worst-case final gradient norm}}
+\fancyhead[R]{\small\color{ink}Fixed-step gradient descent}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Q}{Q}
+\newcommand{\hp}{\widehat p}
+\newcommand{\hr}{\widehat r}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[1]
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\bfseries\color{accent} RESEARCH NOTE\hfill 15 DECEMBER 2026}\par
+\vspace{0.45em}\hrule height 0.75pt
+\vspace{1.05em}
+\noindent{\LARGE\bfseries\color{ink}The worst-case final gradient norm\\[3pt]of fixed-step gradient descent\par}
+\vspace{0.55em}
+\noindent{\large A proof of Taylor--Hendrickx--Glineur's Conjecture 3\par}
+\vspace{1.05em}
+\noindent\textbf{Abstract.}
+We prove the exact worst-case bound on the final gradient norm in terms of the initial distance, for every horizon and every ratio $\mu/L\in[0,1]$. A positive interpolation certificate at the crossing of two scalar rates extends to both branches by relaxing one curvature bound. Up to the crossing, a one-dimensional example can match both the final gap and the gradient norm of any run. We classify the maximizing runs, prove sharp square-root stability and determine where a run fixes the objective.
+
+\section{The exact curve}\label{sec:target}
+Let $L>0$, $0\le\mu\le L$, $\kappa=\mu/L$ and $R\ge0$. Write $\FF_{\mu,L}$ for differentiable $\mu$-strongly convex functions on $\R^d$ whose gradient is $L$-Lipschitz. For a minimizer $x_*$, consider
+\[
+   \nn{x_0-x_*}\le R,\qquad
+   x_{i+1}=x_i-\frac hL\nabla f(x_i),\quad 0\le i<N .
+\]
+Write $f_*=f(x_*)$ and use the Euclidean norm. Put $p=1-\kappa h$, $r=h-1$ and
+\begin{equation}\label{eq:poly}
+ G_N(p)=\sum_{i=0}^{N-1}p^i,\qquad
+ P_N=\frac{p^N}{p^N+hG_N(p)},\qquad
+ \Gamma_N=\max\{P_N,|r|^N\}.
+\end{equation}
+An empty sum is zero and zeroth powers are one. We include the elementary case $\mu=L$ set aside in \cite[Def.~1]{THG}.
+
+\begin{theorem}[Conjecture 3 of \cite{THG}]\label{thm:main}
+For every $N\ge0$, $0\le h\le2$ and every fixed $d\ge1$,
+\begin{equation}\label{eq:main}
+ \max_{\substack{f\in\FF_{\mu,L},\ x_*\in\arg\min f\\ \nn{x_0-x_*}\le R}}\,
+        \nn{\nabla f(x_N)}= LR \Gamma_N.
+\end{equation}
+One dimension suffices. The same result holds in any nonzero real Hilbert space.
+\end{theorem}
+
+\vspace{0.35em}
+\noindent\begin{minipage}{\linewidth}
+\centering
+\begingroup\tikzset{every picture/.style={scale=.94}}\input{curve.tex}\endgroup
+\par\smallskip
+\raggedright\small
+\textbf{Figure 1.} For $N=3$, $\kappa=1/4$, the solid curve attains its minimum at $h_*\simeq1.43479$. The right panel combines the examples on perpendicular axes from $x_0=(0.8,0.6)$, as in Section~\ref{sec:eq}.
+\end{minipage}
+\subsection{The formula and earlier work}\label{sec:prior}
+The normalized step is $h$, and $\kappa$ is the reciprocal condition number. For $\kappa>0$ and $p\ne0$, $(1-p)G_N=1-p^N$ shows that $P_N$ is exactly the fraction
+$\kappa/(\kappa-1+p^{-N})$ of \cite[\S4.1.3, (11)]{THG}. At $\kappa=0$ it is $1/(1+Nh)$. Formula \eqref{eq:poly} covers $p=0$ too. Its denominator is $1+(p+r)G_N(p)\ge1$ since $p+r=h(1-\kappa)\ge0$ and $G_N(p)\ge0$ on $[-1,1]$. If $p\le0$, then $|p|\le r$ and $P_N\le |r|^N$. In particular a negative first entry at odd $N$ is harmless. Take the maximum \emph{before} squaring.
+
+The interpolation theorem and performance estimation problem (PEP) of Taylor, Hendrickx and Glineur \cite[Thms.~4--5]{THG} led to the conjecture and to both lower examples. Several closely related results have different initial or terminal data.
+
+\emph{Even horizons.}
+For $N=2k$ the upper bound already follows by using the function gap at the midpoint. In the notation of \eqref{eq:poly}, Kim \cite[Thms.~1.3 and 1.5]{Kim} and Rotaru, Glineur and Patrinos \cite[Thms.~2.2--2.3]{RGP} give
+\[
+ \frac{2(f(x_k)-f_*)}{L}\le \Gamma_{2k}\nn{x_0-x_*}^2,\qquad
+ \frac{\nn{\nabla f(x_{2k})}^2}{L^2}
+       \le \Gamma_{2k}\frac{2(f(x_k)-f_*)}{L}.
+\]
+Thus multiplication and a square root give exactly $\Gamma_{2k}$. Splitting $2k+1$ into $k$ and $k+1$ instead gives $\sqrt{\Gamma_{2k}\Gamma_{2k+2}}$. This is sharp if both factors use the oscillatory branch, since the quadratic then attains the product. For $0<h\le1$ and $\kappa<1$ it is strictly loose. Indeed all three factors use the first branch. With $N=2k+1$ and $a_j=1/P_j$, \eqref{eq:s} below gives $a_N^2-a_{N-1}a_{N+1}=h^2(1-\kappa)p^{-N-1}>0$.
+
+\emph{The convex case.}
+For $\kappa=0$, Wang et al.\ \cite[Thm.~3.1 and Rem.~3.1]{WMYZ} proved the corresponding proximal residual bound for $0<h\le\sqrt2$. It applies to the gradient since $f/L$ is the Moreau envelope of $((f/L)^*-\nn{\cdot}^2/2)^*$, where a superscript star denotes convex conjugation. Grimmer, Shu and Wang \cite[Ex.~2]{GSW} singled out the constant schedule compatible with $s$-composability. Zhao \cite{Zhao} and Chikhi \cite[Thm.~2]{Chikhi} proved its composability. Chikhi \cite[Thm.~3]{Chikhi} determined the unique optimal constant step and value, using the matching upper bound where $(h-1)^N(1+Nh)=1$ and lower bounds elsewhere. Subsequently Jones \cite{Jones} proved the entire convex curve, including equality cases and a proximal version, with a Lean formalization. His construction uses a family of quadratic roots on the oscillatory branch and a scaling argument on the other branch.
+
+\emph{Positive lower curvature.}
+The function-gap and gradient estimates above settle all even horizons. For $h\ge 2/(1+\kappa)$ the usual distance contraction alone suffices. The gradient result in Zhang and Jiang \cite[Thm.~3.3]{ZJ} uses an initial function gap. Appendix~\ref{sec:primitive} connects our certificate to their primitive schedules. The remaining issue in these comparisons is the odd-horizon curve with an initial distance bound. Our proof works uniformly in $N$ and $\kappa$. It extends the factorized interpolation weights of \cite[\S4]{Chikhi} to nonzero lower curvature. As in \cite[Prop.~2.1]{Kim}, one can relax a curvature constraint. The smaller-step side needs a correction of known sign. The larger-step side may require an auxiliary \emph{negative} lower curvature.
+
+\subsection{Attaining examples and the switch}\label{sec:lower}
+The cases $N=0$ or $h=0$ follow from $\nn{\nabla f(x_0)}\le LR$, with equality on $Lx^2/2$. If $R=0$ the sequence is stationary. When $\mu=L$ the two quadratic models of $f$ coincide, so $f(x)=f_*+L\nn{x-x_*}^2/2$. Its factor is $|r|^N$, as in \eqref{eq:poly}. For $h=2$, cocoercivity makes the distance nonincreasing and $Lx^2/2$ attains the factor one. In fact for $h>2$, comparison to a step of length $2/L$ and the triangle inequality give distance growth at most $1+(h-2)=h-1$ per step. The same quadratic is then sharp with factor $(h-1)^N$. We henceforth suppose $N\ge1$, $R>0$, $0<h<2$ and $\kappa<1$.
+
+For $p>0$ put
+\begin{equation}\label{eq:s}
+ S_j(p)=\sum_{\ell=1}^j p^{-\ell},\qquad
+ a_j(p,r)=1+(1+r)S_j(p).
+\end{equation}
+Then $P_N=1/a_N(p,r)$. From $x_0=R$ on the real line the two objectives are
+\begin{equation}\label{eq:examples}
+ f_{1,\tau}(x)=
+ \begin{cases}
+ Lx^2/2,& |x|\le\tau,\\
+ \mu x^2/2+(L-\mu)(\tau|x|-\tau^2/2),& |x|\ge\tau,
+ \end{cases}
+ \qquad f_2(x)=Lx^2/2 .
+\end{equation}
+Both are in the class by their continuous piecewise linear derivatives. With $\tau=R/a_N$, the first trajectory satisfies
+\[
+ x_i=\tau a_{N-i},\qquad
+ \nabla f_{1,\tau}(x_i)=L\tau p^{i-N}.
+\]
+Indeed $1+(1-p)S_j=p^{-j}$ and $p a_{j+1}=a_j+p+r$, so the formulas follow by substitution. In particular $x_N=\tau$. The second trajectory is $x_i=(-r)^iR$. For the lower bound in a Hilbert space use either example on a line and $L\nn{\cdot}^2/2$ on the orthogonal complement.
+
+For $0<h\le1$, $P_N>|1-h|^N$ since $p>1-h$ and $a_N(1-h,r)=(1-h)^{-N}$ for $h<1$. On $[0,2/(1+\kappa)]$ the first branch $P_N$ decreases strictly since $S_N$ is positive and nondecreasing in $h$. From $h=1$ on, $(h-1)^N$ increases strictly. At the right endpoint, $p=r$ and $r^Na_N(r,r)>1$ for $0<\kappa<1$, by \eqref{eq:s}. The same strict inequality holds at $\kappa=0$, $r=1$. For $h\ge 2/(1+\kappa)$ the denominator in \eqref{eq:poly} is at least one and $|p|\le r$. Consequently the unique positive switch $h_*$ lies in $(1,2/(1+\kappa))$ and solves
+\begin{equation}\label{eq:balance}
+ (h_*-1)^N \bigl(1+h_* S_N(1-\kappa h_*)\bigr)=1.
+\end{equation}
+It is the unique minimizer even over all positive steps, since $f_2$ gives a factor at least one for $h\ge2$. For $N\ge1$, $R>0$ and $\kappa=1$ the minimizing step is $1$.
+
+Write $H=2/(1+\kappa)$ and make the dependence of $P_N$ on $h$ explicit. By strict decrease on $[1,H]$,
+\begin{equation}\label{eq:bracket}
+ 1+P_N(H)^{1/N}< h_* <
+ \min\{H,\,1+P_N(1)^{1/N}\}.
+\end{equation}
+Here $0\le\kappa<1$. For $\kappa>0$ this gives
+$P_N(H)^{-1}=(\kappa-1)/\kappa+\kappa^{-1}((1+\kappa)/(1-\kappa))^N$.
+The lower step estimate printed after Conjecture~3 on p.~22 of the author manuscript \cite{THG} appears to omit the second factor $\kappa^{-1}$. Its base would be $-2/9$ at $N=2$, $\kappa=1/4$. This issue is separate from the conjectured rate.
+
+\emph{Dependence on $N$ and $\kappa$.}
+For fixed $\kappa<1$, the switch increases strictly with $N$. Indeed, at the $(N+1)$-step switch the prefix inequality of Lemma~\ref{lem:weights} below gives $r^N a_N>1$. For fixed $N$ the switch decreases strictly with $\kappa$, since $S_N(1-\kappa h)$ increases strictly where $p>0$ (compare at the switch for the larger $\kappa$). It tends to one as $\kappa\uparrow1$ by the bracket. For $0<\kappa<1$ write $c=(h_*-1)/(1-\kappa h_*)$. Balance gives
+\[
+ c^N=\frac{\kappa}{1-(1-\kappa)(1-\kappa h_*)^N},\qquad h_*=\frac{1+c}{1+\kappa c}.
+\]
+Thus $c\to1$ and $h_*\to H$ as $N\to\infty$. For $\kappa=0$, \eqref{eq:bracket} gives the same limit $H=2$ and the one-step switch is $\sqrt2$.
+
+
+\section{Reduction to a history inequality}\label{sec:red}
+Translate the minimizer to the origin and subtract the minimum value. In the proof, rescale the objective to $F=(h/L)(f-f_*)$, put $F_i=F(x_i)$, $g_i=\nabla F(x_i)$ and use unit steps $x_{i+1}=x_i-g_i$. The lower and upper curvatures are $m=1-p$ and $h=1+r$. Write $b=h-m=p+r>0$. We will also use these letters for relaxed curvature bounds on the \emph{same} data. In particular we allow $m<0$ in the auxiliary argument.
+
+\subsection{Interpolation}
+For $d=x_i-x_j$, $e=g_i-g_j$ define the directed slack
+\begin{equation}\label{eq:q}
+ Q_{ij}^{p,r}=2(F_i-F_j-\ip{g_j}{d})-m\nn{d}^2-\frac1b\nn{e-md}^2.
+\end{equation}
+It is nonnegative whenever $F$ satisfies the two first-order quadratic bounds with curvatures $m,h$. To see this even for $m<0$, subtract $m\nn{x}^2/2$ and the affine tangent of the resulting function at $x_j$. The resulting convex function has minimum zero and upper curvature $b$. Applying its upper model at $x_i$ with displacement $-(e-md)/b$ gives \eqref{eq:q}. For $0\le m<h$ these inequalities on all ordered pairs are also sufficient for interpolation \cite[Thm.~4]{THG}. Only necessity is used in the upper bound.
+
+With $V_{ij}=hd-e$ and $U_{ij}=e-md$, expansion gives
+\begin{align}
+ Q_{ik} &= Q_{ij}+Q_{jk}+\frac{2}{b}\ip{V_{ij}}{U_{jk}},
+ \label{eq:concat}\\
+ Q_{ij}+Q_{ji}&=\frac{2}{b}\ip{V_{ij}}{U_{ij}}. \label{eq:pair}
+\end{align}
+Superscripts are suppressed when unambiguous. For $1\le j\le N$, let
+\[
+ V_j=V_{j-1,j}=r g_{j-1}+g_j,\qquad
+ U_j=U_{j-1,j}=p g_{j-1}-g_j .
+\]
+The choice of unit steps makes these expressions independent of the absolute positions. In particular
+\begin{equation}\label{eq:adj}
+ Q_{j-1,j}=2(F_{j-1}-F_j)+(r-1)\nn{g_{j-1}}^2-b^{-1}\nn{V_j}^2 .
+\end{equation}
+
+\subsection{Separating the initial distance from the history}
+For $p>0$ write $S_j=S_j(p)$, $a_j=a_j(p,r)$ and $w_i=p^{-i-1}$. Define
+\begin{equation}\label{eq:history}
+ \HH_N(p,r)=2b\sum_{i<N}w_i(F_i-F_N)-r\sum_{i<N}w_i\nn{g_i}^2
+                 -S_N a_N\nn{g_N}^2 .
+\end{equation}
+Here and below $i<N$ in a sum means $0\le i<N$. The identity
+\[
+ h\bigl(p\nn{x_i}^2-\nn{x_{i+1}}^2\bigr)
+ = bQ_{*i}+2bF_i-r\nn{g_i}^2
+\]
+follows from $x_*=g_*=0$ and $F_*=0$. Multiply by $w_i$ and sum. Whenever $\HH_N(p,r)\ge0$, this yields the stronger joint estimate
+\begin{equation}\label{eq:joint}
+ h\nn{x_0}^2\ge h p^{-N}\nn{x_N}^2+2b S_N F_N+S_N a_N\nn{g_N}^2 .
+\end{equation}
+Suppose the true objective is convex and $h$ is its actual upper bound. Then $h\nn{x_N}\ge\nn{g_N}$ and $2hF_N\ge\nn{g_N}^2$, the latter by the upper model with displacement $-g_N/h$. These facts hold even when the $p$ used in \eqref{eq:joint} corresponds to a \emph{relaxed} negative lower bound. Since $p^{-N}+bS_N=a_N$ and $1+hS_N=a_N$, we get
+\begin{equation}\label{eq:finish}
+ \nn{g_N}\le \frac{h}{a_N}\nn{x_0}.
+\end{equation}
+
+At convex balance ($p=1$, $a_N=r^{-N}$), dividing \eqref{eq:history} by $h$ recovers Chikhi's expression \cite[(5)]{Chikhi}. For $h>h_*$ the direct extension of $\HH_N(p,r)\ge0$ with the original $p>0$ is false. Indeed, for $F(x)=h\nn{x}^2/2$ all $Q_{*i}$ and both terminal slacks vanish, and
+\begin{equation}\label{eq:obstruction}
+ \HH_N(p,r)=h\bigl(1-a_N^2r^{2N}\bigr)\nn{x_0}^2<0 .
+\end{equation}
+This identifies why the coefficient must change to the right of the switch.
+
+\section{A positive certificate at balance}\label{sec:balance}
+We now work with any parameters satisfying
+\begin{equation}\label{eq:balanced}
+ N\ge1,\qquad 0<r<1,\qquad r<p,\qquad
+ a_N=t_N,\qquad t_j=r^{-j}.
+\end{equation}
+There is no restriction $p\le1$ here. Define $T_j=(t_j^2-1)/(1+r)$. The basic identities are
+\begin{equation}\label{eq:rec}
+ p S_{j+1}=1+S_j,\quad p a_{j+1}=a_j+b,\quad
+ r t_{j+1}=t_j,\quad r^2 T_{j+1}=T_j+1-r .
+\end{equation}
+
+\begin{lemma}[Weights]\label{lem:weights}
+Under \eqref{eq:balanced}, $a_j>t_j$ for $0<j<N$. Starting with $v_1=1$, set
+\begin{equation}\label{eq:scale}
+ v_{j+1}=v_j\frac{a_j-t_j}{a_j+t_j}\quad (1\le j<N),\qquad
+ K=\frac b{2(1+r)} .
+\end{equation}
+For $1\le j\le N$ define
+\begin{equation}\label{eq:weights}
+ A_j=\frac{1+t_j}{v_j},\quad C_j=\frac{a_j-1}{v_j},\quad
+ B_j=K v_j(a_j-1),\quad D_j=K v_j(t_j-1).
+\end{equation}
+Set $A_0=C_0=B_{N+1}=D_{N+1}=0$. Both $A,C$ increase strictly, and $B,D$ decrease strictly on their indicated ranges. All four are positive at $1,\ldots,N$. Moreover
+\begin{align}
+ A_j B_j-C_j D_j&=bS_j,& 2A_jD_j&=bT_j, \label{eq:products}\\
+ p C_j-r A_j&=A_{j-1}+C_{j-1} &&(1\le j\le N), \label{eq:linkac}\\
+ B_{j-1}-D_{j-1}&=p B_j+rD_j &&(2\le j\le N),\qquad B_N=D_N . \label{eq:linkbd}
+\end{align}
+\end{lemma}
+\begin{proof}
+The successive differences of $r^j a_j$ have signs given by
+\[
+ p(r^{j+1}a_{j+1}-r^j a_j)=r^j\bigl(rb-(p-r)a_j\bigr).
+\]
+The parenthesis decreases strictly. Since $r^j a_j$ starts and ends at one, it is strictly above one at all interior indices. Thus $v_j>0$ and decreases strictly, giving the assertions for $A,C$.
+
+To check $B,D$, use $p>r$ to obtain
+\[
+ (1-r)S_j<t_j-1,\quad a_j-t_j<2rS_j,\quad
+ w_j<t_{j+1}\qquad (1\le j<N).
+\]
+Summing $p^{-\ell}<r^{-\ell}$ gives the first inequality, which implies the second. Clearing the common factor $K v_j/(a_j+t_j)$ from the two successive differences gives, respectively,
+\begin{align*}
+ (a_j-1)(a_j+t_j)-(a_{j+1}-1)(a_j-t_j)
+   &=(1+r)\bigl(2t_jS_j-w_j(a_j-t_j)\bigr)>0,\\
+ (t_j-1)(a_j+t_j)-(t_{j+1}-1)(a_j-t_j)
+   &=(1+r)t_{j+1}\bigl(t_j-1-(1-r)S_j\bigr)>0 .
+\end{align*}
+The products in \eqref{eq:products} are immediate. By \eqref{eq:rec},
+$p C_j-r A_j=(a_{j-1}-t_{j-1})/v_j$, giving \eqref{eq:linkac} also for $j=1$. Similarly $pB_j+rD_j=K v_j(a_{j-1}+t_{j-1})$. This gives \eqref{eq:linkbd}, whose endpoint equality is precisely balance.
+\end{proof}
+
+\begin{lemma}[Exact history certificate]\label{lem:history}
+For $x_{j+1}=x_j-g_j$ and parameters satisfying \eqref{eq:balanced},
+\begin{equation}\label{eq:cert}
+ \HH_N(p,r)=
+ \sum_{0\le i<j\le N}\left[
+ (A_{i+1}-A_i)(B_j-B_{j+1})Q_{ij}+
+ (C_{i+1}-C_i)(D_j-D_{j+1})Q_{ji}\right].
+\end{equation}
+In particular, interpolation implies $\HH_N(p,r)\ge0$.
+\end{lemma}
+\begin{proof}
+Set
+\begin{align*}
+ P_j^+ &=\sum_{i<j}(A_{i+1}-A_i)Q_{ij},&
+ P_j^- &=\sum_{i<j}(C_{i+1}-C_i)Q_{ji},\\
+ Z_j&=\sum_{\ell=1}^j A_\ell V_\ell,&
+ W_j&=\sum_{\ell=1}^j C_\ell U_\ell .
+\end{align*}
+These four quantities are zero at $j=0$. Write $\Delta P_j=P_j-P_{j-1}$. Because the increments $V_\ell$ and $U_\ell$ sum to $V_{ij}$ and $U_{ij}$ over $i<\ell\le j$, \eqref{eq:concat} gives
+\begin{align}
+ \Delta P_j^+ &= A_j Q_{j-1,j}+\tfrac2b\ip{Z_{j-1}}{U_j},\nonumber\\
+ \Delta P_j^- &= C_j Q_{j,j-1}+\tfrac2b\ip{W_{j-1}}{V_j}.
+ \label{eq:cut}
+\end{align}
+For example, the coefficient of $V_\ell$ in $\sum_{i<j-1}(A_{i+1}-A_i)V_{i,j-1}$ is $A_\ell$. Also \eqref{eq:linkac} gives
+\[
+ W_j-Z_j=-(A_j+C_j)g_j
+\]
+by telescoping. Multiply the two lines of \eqref{eq:cut} by $B_j,D_j$ and add. Replace $Q_{j,j-1}$ by $2\ip{U_j}{V_j}/b-Q_{j-1,j}$. The result is $bS_jQ_{j-1,j}+2M_j/b$, where
+\[
+ M_j=B_j\ip{Z_{j-1}}{U_j}+D_j\ip{W_j}{V_j}.
+\]
+Substitute $W_j=Z_{j-1}+r A_jg_{j-1}-C_j g_j$ and put $Y_j=(B_j-D_j)\ip{Z_j}{g_j}$ for $j\ge1$, $Y_0=0$. Since
+$B_j U_j+D_j V_j=(pB_j+rD_j)g_{j-1}-(B_j-D_j)g_j$,
+\eqref{eq:linkbd} and $Z_0=0$ give
+\begin{align*}
+ M_j+Y_j-Y_{j-1}
+ &=A_jD_j\ip{r g_{j-1}-g_j}{V_j}
+       +(A_jB_j-C_jD_j)\ip{g_j}{V_j}\\
+ &=\tfrac b2 T_j\bigl(r^2\nn{g_{j-1}}^2-\nn{g_j}^2\bigr)
+       +b S_j\ip{g_j}{V_j}.
+\end{align*}
+Inserting \eqref{eq:adj} now cancels every mixed product. Explicitly,
+\begin{align*}
+ &B_j\Delta P_j^++D_j\Delta P_j^-+\tfrac2b(Y_j-Y_{j-1})\\
+ &=2bS_j(F_{j-1}-F_j)
+ +\bigl([b(r-1)-r^2]S_j+r^2T_j\bigr)\nn{g_{j-1}}^2
+ +(S_j-T_j)\nn{g_j}^2 .
+\end{align*}
+The coefficient in parentheses is $-r w_{j-1}-(S_{j-1}-T_{j-1})$ by \eqref{eq:rec}. Sum over $j=1,\ldots,N$. On the left $Y_N=0$ and summation by parts gives the right side of \eqref{eq:cert}. On the right, $\sum_{j=1}^N S_j(F_{j-1}-F_j)=\sum_{i<N}w_i(F_i-F_N)$, and balance gives $S_N-T_N=-S_Na_N$. This proves the identity.
+\end{proof}
+
+\section{Reaching the full curve}\label{sec:transfer}
+We return to the true parameters $p=1-\kappa h$, $r=h-1$ with $0<h<2$, $0\le\kappa<1$. We keep the unit step and relax one curvature bound at a time.
+
+\subsection{Up to the switch}
+If $h\le h_*$ then $p>0$ and $r<p$. There exists $\hr\in(0,p)$ with $\hr\ge r$ such that
+\[
+ \hr^N a_N(p,\hr)=1 .
+\]
+Indeed the left side increases strictly as a function of $\hr\ge0$. At $\max(0,r)$ it is at most one, and at $p$ it is greater than one since $p^N a_N(p,p)=1+2p^{N+1}S_N(p)$. Thus Lemma~\ref{lem:history} applies with upper curvature $1+\hr$ and unchanged lower curvature. It gives $\HH_N(p,\hr)\ge0$.
+
+To recover the original $r$, subtract the two history expressions and use $1+(1-p)S_N=p^{-N}$. One obtains the exact identity
+\begin{align}
+ (p+\hr)\HH_N(p,r)
+ &= (p+r)\HH_N(p,\hr) +(\hr-r)\mathcal L_N,\label{eq:move}\\
+ \mathcal L_N
+ &=p\sum_{i<N}w_i\nn{g_i}^2-p^{-N} S_N\nn{g_N}^2\nonumber\\
+ &=\sum_{j=1}^N p^{-j}S_j\bigl(p^2\nn{g_{j-1}}^2-\nn{g_j}^2\bigr).
+ \label{eq:loss}
+\end{align}
+The last equality follows from $pS_j=1+S_{j-1}$. Every summand is nonnegative by the \emph{original} interpolation inequalities. Indeed, \eqref{eq:pair} gives
+\begin{equation}\label{eq:contraction}
+ p^2\nn{g_{j-1}}^2-\nn{g_j}^2
+ =p\bigl(Q_{j-1,j}+Q_{j,j-1}\bigr)
+   +\frac{p-r}{p+r}\nn{U_j}^2 .
+\end{equation}
+Consequently $\HH_N(p,r)\ge0$. Applying \eqref{eq:finish} and undoing the scaling gives the first branch.
+
+\subsection{From the switch onward}
+If $h\ge h_*$ then $0<r<1$. Select $\hp>r$ with
+\[
+             r^N a_N(\hp,r)=1 .
+\]
+There is a unique solution since the left side is strictly decreasing in $\hp>0$, is greater than one at $r$, and tends to $r^N<1$. Also $\hp\ge p$. This is immediate for $p\le r$, and follows from $r^Na_N(p,r)\ge1$ otherwise. The original data still satisfy \eqref{eq:q} with lower bound $1-\hp$ and unchanged upper bound $h$. Lemma~\ref{lem:history} gives $\HH_N(\hp,r)\ge0$. Now \eqref{eq:finish} gives the factor $1/a_N(\hp,r)=r^N$. This argument also covers $p=0$ and $p<0$ without taking inverse powers of $p$. It completes the proof of Theorem~\ref{thm:main}.
+
+\begin{corollary}[A joint terminal bound]\label{cor:joint}
+For $0<h<2$, $\kappa<1$ and $N\ge1$, put $q=p$ on the first branch and $q=\hp$ on the second. With $S=S_N(q)$ and $a=1+hS=1/\Gamma_N$,
+\begin{equation}\label{eq:strong}
+ q^{-N}\nn{x_N-x_*}^2+\frac{2(q+r)S}{L}(f(x_N)-f_*)
+       +\frac{hSa}{L^2}\nn{\nabla f(x_N)}^2\le \nn{x_0-x_*}^2 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+This is \eqref{eq:joint} in the original units. At $\kappa=0$ on the first branch this is the potential of Jones \cite{Jones}, and at balance it is \cite[Thm.~2]{Chikhi}.
+\end{proof}
+
+\section{All attaining trajectories}\label{sec:eq}
+\begin{proposition}\label{prop:rigidity}
+Suppose $N\ge1$, $0<h<2$, $\kappa<1$ and $R>0$. Work in the unit-step coordinates of Section~\ref{sec:red}. Every maximizing trajectory has $\nn{x_0}=R$, $x_N=g_N/h$, and
+\begin{equation}\label{eq:rigid}
+ g_i=p^i u+(-r)^i v\qquad(0\le i\le N),\qquad u\perp v .
+\end{equation}
+Below $h_*$ one has $v=0$, and above $h_*$ one has $u=0$. At $h_*$ all orthogonal mixtures with the stated initial radius occur. This describes the sampled trajectory. The values $F_i$ are fixed by $2hF_N=\nn{g_N}^2$ and $Q_{iN}=0$, and Appendix~\ref{sec:extensions} determines where the run fixes the objective.
+\end{proposition}
+\begin{proof}
+Equality forces saturation of the radius constraint and both terminal estimates in \eqref{eq:joint}, since their coefficients are strictly positive. In particular $x_N=g_N/h$. For example, cocoercivity gives $\ip{x_N}{g_N}\ge\nn{g_N}^2/h$, so equality of the norms forces equality of the vectors.
+
+All coefficients in \eqref{eq:cert} are strictly positive. The history inequality used at the auxiliary parameters must be tight, by \eqref{eq:joint} and, on the first branch, \eqref{eq:move}. Hence every directed slack among the iterates vanishes at those parameters. The two identities
+\begin{align}
+ Q_{ij}^{p,\hr}-Q_{ij}^{p,r}
+ &=\frac{\hr-r}{(p+r)(p+\hr)}\nn{U_{ij}}^2,\label{eq:uppergap}\\
+ Q_{ij}^{\hp,r}-Q_{ij}^{p,r}
+ &=\frac{\hp-p}{(p+r)(\hp+r)}\nn{V_{ij}}^2\label{eq:lowergap}
+\end{align}
+follow by expansion. Below the switch $\hr>r$, so every $U_j$ is zero. Above it $\hp>p$, so every $V_j$ is zero. In both cases the original slacks also vanish. This proves the claimed recurrences away from balance.
+
+At balance, put $Z_i=h x_i-g_i$ and $W_i=g_i-mx_i$. Since all slacks vanish, \eqref{eq:concat} gives
+$\ip{Z_i-Z_j}{W_j-W_k}=0$ for every $i,j,k$. Fixing $j=0$ shows that the spans of all $V_j$ and all $U_j$ are orthogonal. The identity $b g_{j-1}=V_j+U_j$ puts $g_{j-1}$ in their sum, as does $g_j=V_j-rg_{j-1}$. Since $U_j=pg_{j-1}-g_j$ and $V_j=rg_{j-1}+g_j$, the first component is multiplied by $p$ and the second by $-r$ at each step. This proves \eqref{eq:rigid}.
+
+Finally $x_i=g_N/h+\sum_{j=i}^{N-1}g_j$ fixes the positions. At balance the first component of $x_0$ is $p^Na_Nu/h$ and the second is $v/h$. On the corresponding orthogonal lines take the sum of the two objectives in \eqref{eq:examples}, using the first component's initial length divided by $a_N$ as its breakpoint. Omit a zero component. This realizes every such mixture and shows that two dimensions can be necessary to describe an extremal trajectory. Appendix~\ref{sec:stable} quantifies this description.
+\end{proof}
+
+\input{consequences.tex}
+\input{verification.tex}
+\begin{thebibliography}{10}\small\raggedright\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{ALM}
+D.~Azagra, E.~Le Gruyer and C.~Mudarra.
+Explicit formulas for $C^{1,1}$ and $C^{1,\omega}_{\mathrm{conv}}$ extensions of $1$-jets in Hilbert and superreflexive spaces.
+\arxiv{1706.02235v4}, 2017.
+
+\bibitem{Chikhi}
+S.~Chikhi.
+Last-iterate performance of gradient descent and relaxed proximal point via $s$-composability.
+\arxiv{2609.13765v2}, 2026.
+
+\bibitem{GSW}
+B.~Grimmer, K.~Shu and A.~L.~Wang.
+Composing optimized stepsize schedules for gradient descent.
+\arxiv{2410.16249v2}, 2025.
+
+\bibitem{Jones}
+J.~D.~Jones.
+\href{https://github.com/JD-Jones-ASES/thg-gradient-curve/tree/134788107eb28be0459555383a482a350bc953a4}{Sharp last-iterate bounds and extremal trajectories}.
+Proof and Lean project, \code{thg-gradient-curve}, revision \code{1347881}, 2026.
+
+\bibitem{Kim}
+J.~Kim.
+A proof of the exact convergence rate of gradient descent.
+\arxiv{2412.04427v2}, 2025.
+
+\bibitem{RGP}
+T.~Rotaru, F.~Glineur and P.~Patrinos.
+Exact worst-case convergence rates of gradient descent: a complete analysis for all constant stepsizes over nonconvex and convex functions.
+\arxiv{2406.17506v2}, 2026.
+
+\bibitem{THG}
+A.~B.~Taylor, J.~M.~Hendrickx and F.~Glineur.
+Smooth strongly convex interpolation and exact worst-case performance of first-order methods.
+\emph{Mathematical Programming} \textbf{161} (2017), 307--345.
+\href{https://doi.org/10.1007/s10107-016-1009-3}{doi:10.1007/s10107-016-1009-3}.
+\href{https://optimization-online.org/wp-content/uploads/2015/03/4814.pdf}{Author manuscript}, \S4.1.3.
+
+\bibitem{WMYZ}
+B.~Wang, S.~Ma, J.~Yang and D.~Zhou.
+Relaxed proximal point algorithm: tight complexity bounds and acceleration without momentum.
+\arxiv{2410.08890}, 2024.
+
+\bibitem{ZJ}
+Z.~Zhang and R.~Jiang.
+Accelerated concatenation of stepsize schedules for smooth strongly convex gradient descent.
+\arxiv{2611.05242}, 2026.
+
+\bibitem{Zhao}
+J.~Zhao.
+Constant steps are $s$-composable: an exact interpolation certificate for gradient descent.
+\arxiv{2609.11784}, 2026.
+\end{thebibliography}
+\clearpage
+\input{stability.tex}
+\clearpage
+\input{primitive.tex}
+\clearpage
+\input{extensions.tex}
+\end{document}

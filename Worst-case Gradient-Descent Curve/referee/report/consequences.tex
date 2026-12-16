@@ -1,0 +1,150 @@
+\pg{The dual claim and stability}
+\head{Proposition 8}
+Fix rational interior parameters. In scalar Gram coordinates $(x_0,g_0,\ldots,g_N)$, the objective difference in the paper is
+$h\nn{x_0}^2-(h\G^2)^{-1}\nn{g_N}^2$. The star slacks and history coefficients have the right units by the history and distance identities. I recomputed
+\begin{align*}
+ 2h F_N-\nn{g_N}^2&=h Q_{N*}+\tfrac{m}{b}\nn{h x_N-g_N}^2,\\
+ h^2\nn{x_N}^2-\nn{g_N}^2&=h(Q_{N*}+Q_{*N})+
+                 (1+2m/b)\nn{h x_N-g_N}^2 .
+\end{align*}
+These use the true $m\ge0$. The distance star terms may use the relaxed lower curvature. The two relaxation identities on the preceding page convert those slacks to actual slacks plus positive squares.
+
+At balance, the formulas are rational directly. Otherwise strict relaxation supplies all $N$ adjacent squares of one type, which determine $(g_1,\ldots,g_N)$ from $g_0$. The terminal discrepancy determines $x_0$ because $h>0$. A rational nonzero attaining vector lies in the kernel, so this kernel is exactly one-dimensional. Freeze the zero weights, impose value cancellation and kernel annihilation, and define the matrix by coefficient matching. These equations have rational coefficients, including the target. A real solution implies a rational affine parametrization by elimination. Approximate its free coordinates by rationals. The remaining weights stay positive and the matrix stays positive definite on the fixed orthogonal complement. This proves existence without any strict feasibility assumption on the whole dual. Uniqueness in \S7 concerns only the prescribed one-square family.
+
+\head{Theorem 9, retaining terms}
+Let $e_i=g_i/h$, $\Delta=R^2-\G^{-2}\nn{e_N}^2$ and $(q,t)$ be the balanced pair. If $\nu$ is the minimum individual weight, the correct factor is $\omega=(q+r)\nu/(q+t)>0$. Cocoercivity gives $\nn{x_N}^2-\nn{e_N}^2\ge\nn{x_N-e_N}^2$. Thus
+\[
+ \Delta\ge R^2-\nn{x_0}^2+q^{-N}\nn{x_N-e_N}^2+
+                \frac{\omega}{h}\sum_{i\ne j} Q_{ij}^{q,t}.
+\]
+The sum excludes the minimizer. \code{Referee.retain} proves this after multiplying by $h^2$, with $a_N(q,r)$ in place of $\G^{-1}$. The scalar equality between them follows by the choice of branch. No unscaled slack can be substituted into this formula.
+
+\head{Strict branches}
+The relaxation squares give $\Delta\ge\chi\sum_{i=1}^N\nn{e_i-\rho e_{i-1}}^2$ with $\chi=h\omega(q-p+t-r)/[(p+r)(q+t)]$, where $\rho=p$ or $-r$. The factor $h$ comes from $h^2$ in the squared increment divided by $h$ above. Telescoping with $|\rho|\le1$ gives $\sqrt{N/\chi}\sqrt\Delta$. This argument degenerates at the switch.
+
+\pg{Stability at the switch and primitive schedules}
+\head{Theorem 9, balance}
+Set $v_i=r e_{i-1}+e_i$, $u_i=p e_{i-1}-e_i$ and $\epsilon^2=(1-\kappa)\Delta/\omega$. A direct sign check gives
+\[
+ Q_{i-1,j}+Q_{i,j-1}-Q_{i-1,j-1}-Q_{ij}=2h^2\ip{v_i}{u_j}/b .
+\] Each slack lies between zero and $h\Delta/\omega$ and there are two terms of each sign, so $|\ip{v_i}{u_j}|\le\epsilon^2$. Taking the inner product of the two expressions for
+\[
+ v_{i+1}-p v_i=-(u_{i+1}+r u_i)
+\]
+bounds its norm by $2\epsilon$. Either discard $v_1$ when $\nn{v_1}\le\epsilon$, or project $u_1$ off $v_1$. The total perturbation is at most $\epsilon$, also for $\epsilon=0$. Using $b e_0=v_1+u_1$ and $b e_i=pv_i-ru_i$ recovers the stated constant $K=(2N+1/b)\sqrt{(1-\kappa)/\omega}$. The proof uses consecutive pairs only after all directed cross terms are controlled.
+
+\head{Radius and sharpness}
+Back substitution costs at most $D\sqrt\Delta$ in positions, with $D=q^{N/2}+(1+hN)K$. The adjusted radius differs by at most $(1+D)\sqrt\Delta$. Scaling the breakpoint with the run preserves the class and changes each sample by at most this difference. For zero adjusted radius, choose any maximizing line in the nonzero space. The bound $1+2D$ follows since $D\ge K$. Adding a quadratic direction with $\kappa<\nu<1$, $h\nu\ne1$ gives terminal discrepancy proportional to the added radius and deficit proportional to its square with a strictly positive coefficient. This excludes any larger exponent.
+
+At the switch, $F(p,r)=r^Na_N(p,r)$ has $F_p<0<F_r$. Along the true parameters its derivative is $F_r-\kappa F_p>0$. The relaxation size is therefore comparable to $|h-h_*|$ on either side. The finitely many balanced weights remain positive and continuous. The other scalar example violates the winning recurrence by $b\nn{e_0}$ with a positive limit for fixed $R>0$. This and the linear deficit give the matching inverse-square-root blowup. A finite constant at the switch is consistent because the set of maximizers enlarges there.
+
+\head{Proposition 10 and Corollary 11}
+In \arx{2611.05242}{5}{Zhang--Jiang, Definition 2}, $Q_{i,\star}=-LJ_i/2$. Multiplication by $2/L$ and substitution of $J_N$ cancels the terminal discrepancy and leaves $A_N=1+\kappa\sigma$. For a positive constant step, $I_{*i}=(p+r)h J_i$ and the budget difference is exactly $\HH_N/h$. The quadratic gives $h(1-a_N^2 r^{2N})\nn{x_0}^2$ for the history. For $p>1$ and $|r|^Na_N\le1$, the balancing upper root still lies below one since $a_N(p,1)>1$. The transfer needs no minimum. The derivative of $hS_N$ is $Np^{-N-1}>0$. The zero step is separate.
+
+For nonconstant primitive schedules with $\kappa\ge0$, the comparison uses $A_N(1+\beta)=1+\beta a$. The backward recursion has $p_i\sigma_i=h_i+\sigma_{i+1}$, so $x_i=z+(1+\sigma_i)s$ and $e_i=(1+\kappa\sigma_i)s$ give exactly the required updates. I checked the seven-edge, two-square example independently, obtaining $\sigma=19/2$.
+
+\pg{Where the objective is determined}\label{sec:where}
+\head{Theorem 12}
+The statement fixes the minimizer and minimum value as well as the attaining run. Retain that proviso, especially at $\kappa=0$. With $L=1$, write $f=\kappa\nn{\cdot}^2/2+(1-\kappa)g$. Since $\kappa<1$, the two quadratic models for $f$ are equivalent to the convex unit-smooth models for $g$. From Proposition~5 the shifted gradients and points satisfy
+\[
+ u_i=d+(-r)^i w,\quad y_i=x_i-u_i=(a_{N-i}-1)d,\quad
+ g(x_i)=\ip{d}{y_i}+\nn{u_i}^2/2.
+\]
+Here $d\perp w$. If $d=0$ set $y_i=0$ without evaluating $a_{N-i}$ at $p\le0$. When $w\ne0$, $0<r<1$ and $N\ge1$, so the convex hull of the gradients before adjoining zero is exactly $D=[d-rw,d+w]$. The two hulls after adjoining the minimizer data are $K=\operatorname{conv}(\{0\}\cup D)$ and $Y=[0,y_0]$.
+
+\head{Envelopes}
+For $u=\nabla g(x)$ the two directed inequalities give
+\[
+ \tfrac12\nn u^2+\ip z{x-u}\le g(x)
+ \le\ip u x-\tfrac12\nn u^2+\ip{d-u}y,\qquad z\in K,\quad y\in Y.
+\]
+The values at the samples can be written with either $u_i$ or $d$ in the linear term since $y_i$ is parallel to $d$. Completing both squares gives the two envelopes. The lower envelope is the unit Moreau envelope of the support function of $K$, and the upper is that of $\ip d\cdot+\iota_Y$. The projection inequalities give gradients $\Pi_K x$ and $x-\Pi_Y(x-d)$, respectively. The difference of the affine-quadratic expressions is
+\[
+ \tfrac12\nn{x-y-z}^2+\ip{d-z}y.
+\]
+Both terms vanish at every prescribed sample with $z=u_i$, $y=y_i$, including the minimizer. Thus both envelopes interpolate. Any differentiable function between them touches at the same points with the same gradients.
+
+\head{Width and diameter}
+Write $z=\lambda v$, $v\in D$, $0\le\lambda\le1$, and $y=s d$, $0\le s\le a_N-1$ when $d\ne0$. If $\lambda+s\le1$, $z+y\in K$. Otherwise $\lambda v+(1-\lambda)d\in D$ and $(\lambda+s-1)d\in Y$. In either case there is a decomposition with $\ip{d-z'}{y'}=0$. This also holds when either mode vanishes. Therefore the minimum difference equals $\delta^2/2$ for $\delta=\operatorname{dist}(x,K+Y)$, and the optimizing gradients differ by exactly $\delta$. Cocoercivity against the nearest contact point puts all gradients in a common ball of radius $\delta/2$. The diameter assertion does not require that the entire ball be attainable.
+
+\head{Corollary 13}
+The affine function proposed in the proof dominates the support function at $x-u$ by the lower bound. Its value at each $y_i$ is at most $\ip d{y_i}$ by the upper bound. Thus the maximum has the required subgradients, including at zero. This verifies sufficiency even if the new point equals a sample. The widths in physical units acquire the factor $L-\mu$.
+
+\pg{Failed relaxations and exact adversarial examples}\label{sec:witness}
+\head{Dropping nonadjacent pairs}
+Use $L=1$, $\mu=1/8$, $h=3/2$, $N=3$, $R=131$. Consider the following data, with candidate raw gradients $e_i$ and minimizer data zero.
+\[
+\begin{array}{c|r@{,\ }r|r@{,\ }r|r}
+ &\multicolumn{2}{c|}{2x_i}&\multicolumn{2}{c|}{e_i}& f_i\\
+ \hline
+ 0&262&0&47&39&3663\\
+ 1&121&-117&8&-33&1593\\
+ 2&97&-18&21&3&699\\
+ 3&34&-27&15&-7&141
+\end{array}
+\]
+They satisfy $x_{i+1}=x_i-\tfrac32e_i$. Put $d=x_i-x_j$ and $v=e_i-e_j$. In the original units set $Q^{\rm raw}_{ij}=2(f_i-f_j-\ip{e_j}d)-\nn v^2-\tfrac17\nn{d-v}^2$. In row and column order $0,1,2,3,*$, I obtain
+\[
+ 28 Q^{\rm raw}=\begin{pmatrix}
+ 0&6&-3449&-12277&66380\\
+ 4962&0&19&-4813&43298\\
+ -89&2539&0&22&22943\\
+ 13259&-10609&22&0&39\\
+ 916&94&179&3819&0
+ \end{pmatrix}.
+\]
+Every triple consisting of the minimizer and two consecutive iterates satisfies all six directed constraints strictly. Each triple separately admits an interpolant by \paper{9}{THG Theorem 4}. Yet $\G=2197/17389>1/8$, $\nn{e_3}^2=274$, and
+\[
+ 274\cdot17389^2-131^2\cdot2197^2=18\,516\,705>0.
+\]
+Both directions of the pair $(0,2)$ fail. No single objective realizes these data. The Lean theorem \code{Referee.Edges.local_failure} checks the step equations, selected strict slacks, the norm comparison and those two failures in $\R^2$. A separate rational calculation checks the whole table. Five positive definite Gram examples are also supplied. The companion note proves a planar obstruction near every switch for $N\ge3$, even if only the tests $Q^{\rm raw}_{0j}\ge0$ for $2\le j\le N$ are omitted. Its page~5 shows that one other inequality, $Q^{\rm raw}_{31}\ge0$, can be indispensable by itself. These data refute only the relaxations.
+
+\head{Extending Theorem 6 by changing $a$}
+Set $(N,\kappa,h,L,R)=(1,1/4,8/5,1,1)$. Here $p=r=3/5$. Substituting $a=1/\G=5/3$ and $\beta=1/3$ into the pair test permits $s=21/44$, $z=9/44$ and $2\phi=9/22$. In reality, writing $x_*=0$,
+\[
+ p^2\nn{x_0}^2-\nn{x_1}^2=h^2\ip{e_0-\kappa x_0}{x_0-e_0}\ge0.
+\]
+The two star inequalities give the sign. Smoothness at the minimizer gives $2\phi\le9/25<9/22$. Keeping $a=1/P$ instead excludes the attaining quadratic. This is why the branch restriction matters.
+
+\head{Stationarity alone}
+For $F(x)=-x^2/2$, $p=2$, $h=1$, $x_0=1$, the origin is stationary and the history test passes. Yet $|g_1|=2>1/a_1=2/3$. The terminal convex estimates would fail for this auxiliary objective.
+
+\pg{How far does the proximal gap claim extend?}\label{sec:prox}
+The first sentence of Corollary~7 covers $0\le h\le2$. Its later gap statement follows from a region description valid through the switch. Here is an independent check that the qualification matters, using a genuine admissible objective. This test concerns the proximal gap only.
+
+\head{One-step check}
+Absorb $\lambda$ into the penalty $\psi$ and put $\beta=\lambda\delta$, $\kappa=\beta/(1+\beta)$. Take $x_*=0$, $\psi(0)=0$, $P=\operatorname{prox}_{\psi}$, $\nn{x_0}\le R$, $h=1+r$ and
+\[
+ h\ge\frac{2}{1+\kappa},\qquad\text{equivalently}\qquad r(1+2\beta)\ge1 .
+\]
+Then the exact maximum of $\Delta=\psi(Px_1)$ after one update is
+\[
+ \boxed{\displaystyle \max\Delta=\frac{r^2 R^2}{2(2+\beta)}} .
+\]
+In fact for $w=Px$, proximal optimality gives $x-w\in\partial\psi(w)$. Applying strong convexity at $w$ and at zero yields
+\[
+ \tfrac{\beta}{2}\nn w^2\le\psi(w)\le\ip x w-(1+\beta/2)\nn w^2
+ \le \frac{\nn x^2}{2(2+\beta)} .
+\]
+Thus $\ip x w\ge(1+\beta)\nn w^2$. With $w_0=Px_0$, the update $x_1=-r x_0+(1+r)w_0$ gives
+\[
+ \nn{x_1}^2\le r^2\nn{x_0}^2+(1+r)\bigl[1-r(1+2\beta)\bigr]\nn{w_0}^2\le r^2R^2 .
+\]
+Apply the preceding upper bound to $x=x_1$. To attain it, let $\tau=rR/(2+\beta)$ and take
+\[
+ \psi(u)=\tfrac{\beta}{2}u^2-\tau u+\iota_{(-\infty,0]}(u),\qquad
+ P(x)=\min\{0,(x+\tau)/(1+\beta)\}.
+\]
+This proper closed $\beta$-strongly convex penalty is minimized at zero. From $x_0=R$ one gets $w_0=0$, $x_1=-rR$, $w_1=-\tau$ and $\psi(w_1)=(1+\beta/2)\tau^2$ as required. A one-dimensional realization suffices.
+
+\head{Exact separation}
+Set $R=\lambda=1$, $\beta=1/3$, $\kappa=1/4$ and $h=8/5$. Here $h_*=4/3$, $r=p=3/5$ and $\tau=9/35$. With $a=1+h/p=11/3$ and $a'=1/\Gamma_1=5/3$,
+\[
+ \frac{1}{2a(2+\beta a)}=\frac{27}{638}
+ <\frac{27}{350}=\max\Delta<
+ \frac{27}{230}=\frac{1}{2a'(2+\beta a')}.
+\]
+Both natural continuations would be incorrect as exact maxima. The first would even fail as an upper bound. The corollary is correct with the first-branch qualifier inherited from the preceding sentence. I recommend repeating it explicitly.
+
+\head{Formal scope}
+\code{AuditBoundary.lean} checks the general upper bound from proximal optimality, the domain, closed epigraph, strong convexity, minimizing map and attained value of the ray example, and the strict comparisons. The supplement on page~\pageref{sec:gap} also handles the interval between $h_*$ and $2/(1+\kappa)$.

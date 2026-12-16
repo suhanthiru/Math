@@ -1,0 +1,9 @@
+{
+  "trajectories": {
+    "progress": 20,
+    "tie": 20,
+    "oscillation": 26
+  },
+  "switch_limits": 16,
+  "sharpness_examples": 33
+}

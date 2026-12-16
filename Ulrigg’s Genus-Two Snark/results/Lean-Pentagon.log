@@ -1,0 +1,4 @@
+'Pent.parity' depends on axioms: [propext]
+'Pent.rims' depends on axioms: [propext]
+'Pent.disk' depends on axioms: [propext, Quot.sound]
+'Pent.predecessor' depends on axioms: [propext, Classical.choice, Quot.sound]

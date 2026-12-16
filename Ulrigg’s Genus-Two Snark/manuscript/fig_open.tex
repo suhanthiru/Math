@@ -1,0 +1,54 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[graph,scale=.92]
+\foreach \dx in {0,5}{
+  \begin{scope}[xshift=\dx cm]
+   \coordinate (c) at (1.16,1.32);
+   \coordinate (d) at (-1.16,1.32);
+   \coordinate (p) at (1.66,-.48);
+   \coordinate (l) at (-1.66,-.48);
+   \coordinate (u) at (0,-1.67);
+   \draw (c)--(p)--(u)--(l)--(d)--cycle;
+   \ifnum\dx=0
+      \coordinate (a) at (-.62,.18);
+      \coordinate (b) at (.62,.18);
+      \fill[mist] (d)--(a)--(b)--(c)--cycle;
+      \draw (l)--(a)--(u)--(b)--(p);
+      \draw[forte] (d)--(a)--(b)--(c)--cycle;
+      \node[vtx] at (a) {};
+      \node[vtx] at (b) {};
+      \node at (-.48,.43) {$a$};
+      \node at (.48,.43) {$b$};
+      \node[text=sea] at (0,.78) {$Q$};
+   \else
+      \coordinate (y) at (0,0);
+      \foreach \w in {c,p,u,l,d}\draw[forte] (y)--(\w);
+      \node[vtx] at (y) {};
+      \node at (0,.36) {$y$};
+   \fi
+   \foreach \w/\t/\ang in {c/c/58,d/d/122,p/p/0,l/\ell/180,u/u/-90}
+      \node[vtx,label={[font=\small]\ang:$\t$}] at (\w) {};
+  \end{scope}
+}
+\draw[-{Stealth[length=2.2mm]},draw=rust,line width=.82pt] (2.07,.45)--(2.93,.45);
+\node[panel] at (2.5,-2.49) {Adjacent corners of degree four};
+\begin{scope}[xshift=10.25cm]
+  \foreach \i in {0,...,7}\coordinate (s\i) at ({112.5-45*\i}:1.74);
+  \draw (s0)--(s1)--(s2)--(s3)--(s4)--(s5)--(s6)--(s7)--cycle;
+  \draw[forte,-{Stealth[length=2.3mm]}] (s1)--(s2);
+  \draw[forte,-{Stealth[length=2.3mm]}] (s6)--(s5);
+  \draw[cut,-{Stealth[length=2.3mm]}] (s3)--(s4);
+  \draw[cut,-{Stealth[length=2.3mm]}] (s0)--(s7);
+  \foreach \i/\t in {0/b,1/a,2/c,3/b,4/d,5/c,6/a,7/d}{
+     \node[vtx] at (s\i) {};
+     \node at ({112.5-45*\i}:2.06) {$\t$};
+  }
+  \node[panel] at (0,-2.49) {Cut along both diagonals};
+\end{scope}
+\end{tikzpicture}
+\caption{The two local pictures in Sections~\ref{sec:complete}
+and \ref{sec:tetra}. Left, the five triangles and $Q$ are replaced
+by a cone. Right, identify arrows of the same color in the same
+direction. The four unmarked sides give the rim in reverse order.}
+\label{fig:open}
+\end{figure}

@@ -1,0 +1,12 @@
+labeled multigraphs 2 loopless {'graphs': 1, 'tests': 4, 'colorable': 1}
+labeled multigraphs 2 loops {'graphs': 1, 'tests': 4, 'colorable': 0}
+labeled multigraphs 4 loopless {'graphs': 10, 'tests': 70, 'colorable': 10}
+labeled multigraphs 4 loops {'graphs': 37, 'tests': 259, 'colorable': 0}
+labeled multigraphs 6 loopless {'graphs': 760, 'tests': 7600, 'colorable': 670}
+labeled multigraphs 6 loops {'graphs': 3960, 'tests': 39600, 'colorable': 0}
+through 4 {'initial': 1, 'all_deletions': 6}
+through 6 {'initial': 3, 'all_deletions': 24, 'cyclic_3_cuts': 1, 'shore_deletion_queries': 20}
+through 8 {'initial': 8, 'all_deletions': 84, 'cyclic_3_cuts': 8, 'shore_deletion_queries': 228, 'cyclic_2_cuts': 1}
+through 10 {'initial': 27, 'all_deletions': 369, 'cyclic_3_cuts': 47, 'shore_deletion_queries': 1636, 'cyclic_2_cuts': 6}
+through 12 {'initial': 112, 'all_deletions': 1899, 'cyclic_3_cuts': 290, 'shore_deletion_queries': 12124, 'cyclic_2_cuts': 39}
+classes (cut size, white ports, some black internal edge) [(3, 3, False), (3, 2, True), (2, 0, False), (2, 0, True), (3, 1, True), (3, 3, True)]

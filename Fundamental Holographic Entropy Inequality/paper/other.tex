@@ -1,0 +1,54 @@
+\section{Two tests in arbitrary dimension}\label{sec:other}
+
+\subsection{When the right side has no crossing triple}
+Two splits cross when all four intersections of their sides are nonempty. With every displayed region oriented away from \(O\), this says the regions overlap without either containing the other. The following construction makes no restriction on the number of left terms. The underlying geometry is related to absolute retracts of bipartite graphs \cite{ducoffe}. The same combinatorial hypothesis appears in the Karzanov--Lomonosov multiflow locking theorem \cite[Thm.~2]{locking}. We give a direct argument for integer maps.
+
+\begin{thm}\label{thm:triple}
+Suppose the negative supports of \(Q\) contain no three pairwise crossing splits. Then \(Q\) is valid if and only if all its Bell values are nonnegative. If valid, \(2Q\) has a full unit map. So does \(Q\) itself if its Bell values are all even, or more generally if adjoining the parity split \(P(Q)\) to the negative supports still creates no crossing triple.
+\end{thm}
+\begin{proof}
+Necessity follows from the Bell edge graphs. First assume that all Bell values are even and nonnegative. We can discard the case of no outputs. The pins define a nonexpanding partial map on the full unit cube, since their pairwise distance differences are precisely the Bell values. The two masses have the same parity at each pin. Use the compatible unit output box \(K\) of Lemma~\ref{lem:fold}, a connected graph with unit edges and the ambient metric.
+
+Assume a parity-preserving partial map into \(K\). To assign a new input \(x\), denote the earlier outputs by \(y_i\) and the corresponding input distances from \(x\) by \(r_i\). We have \(d(y_i,y_j)\le r_i+r_j\). Minimize over \(z\in K\) the integer
+\[
+ M(z)=\max_i\{d(z,y_i)-r_i\}.
+\]
+All the quantities inside the maximum have the same parity, namely \(|z|-|x|\) modulo two.
+
+Suppose the minimum \(M\) is positive. For each index attaining the maximum at a minimizer \(z\), let \(D_i\) consist of unit directions of legal first steps from \(z\) toward \(y_i\) on a shortest path in \(K\). Each \(D_i\) is nonempty. For two active indices,
+\[
+ d(z,y_i)+d(z,y_j)=r_i+r_j+2M>d(y_i,y_j).
+\]
+The coordinatewise median of \(z,y_i,y_j\) therefore differs from \(z\). It lies in \(K\), so a first step toward the median belongs to both \(D_i,D_j\).
+
+Any two distinct directions within a single \(D_i\) belong to crossing splits. For disjoint supports, being able to increase both would contradict compatibility of \(y_i\), decreasing both would contradict compatibility of \(z\), and moving in opposite directions would prevent the increasing step. For nested supports, reflect the coordinate of the larger support. The forbidden combination is again simultaneous positivity in the reflected coordinates. A coordinate cannot have two directions toward the same target.
+
+Hence each \(D_i\) has size at most two. Pairwise intersecting nonempty sets of size at most two either have a common element or include the three pairs on three elements. In the second case the three underlying splits would cross pairwise. In the first, taking one common step lowers each active deficit by one. All other deficits were at most \(M-2\) by parity, so the maximum decreases. Both alternatives contradict the hypotheses.
+
+Thus \(M\le0\). If the parity of \(z\) needs correction, \(M\) is negative and any adjacent point of \(K\) works. This completes the extension, one input at a time. Applying this result to \(2Q\) establishes the general validity and scale-two assertions. If \(P(Q)\ne\varnothing\), every Bell evaluation on a pair separated by \(P(Q)\) is odd, hence at least one. Append the output split \(P(Q)\). The resulting Bell values are even and nonnegative. Under the stated crossing condition apply the construction and drop this last bit.
+\end{proof}
+
+\begin{cor}\label{cor:triplefacet}
+In every dimension, a facet with no crossing triple on the right admits an unscaled full unit contraction. For \(n\ge2\) it is either subadditivity on a terminal pair or superbalanced.
+\end{cor}
+\begin{proof}
+If \(b_{ij}>0\), subtract \(\tfrac12 b_{ij}J_{ij}\). All Bell values remain nonnegative. Any new negative supports can only be singleton splits, which cross nothing. By Theorem~\ref{thm:triple}, clearing denominators if necessary, the residual is valid. Extremality forces the facet to be proportional to \(J_{ij}\), which has a full unit proof. Otherwise all Bell values vanish, and Theorem~\ref{thm:triple} applies directly. A one-party facet is single-entropy nonnegativity.
+\end{proof}
+For a general valid inequality with no crossing triple on the right, the scale-two bound can be sharp even if the inputs are merged. Equation~(23) of \cite{real}, examined below, has two negative terms and the extra parity split crosses both of them.
+
+\subsection{Projecting additional constraints to one interval}\label{sec:projection}
+Here is a way to test possible lifted facets before attempting a global map. It applies also to real-valued output masses. If three prescribed pairs have all three distances tight, the median of their inputs must go to the median of their outputs. Indeed the input median lies on all three pair intervals, and contractivity and equality force the same for the output. In a box their intersection is a singleton. On realizable endpoint words the median stays realizable. Starting with pins this gives further forced endpoint pairs, which can themselves be used in the same rule.
+
+\begin{lem}\label{lem:projection}
+Reflect coordinates so that one forced pair is \(0\mapsto0\), and let \(u\mapsto w\) be another with \(|u|=|w|\). For a forced pair \(a\mapsto b\) of endpoint words let \(a'=a\wedge u\) denote the componentwise minimum. On the interval of available words \(0\le x\le u\), given mass preservation and contractivity there, all distance requirements to \(a\mapsto b\) are equivalent to the single inequality
+\[
+ \langle f(a'),b\rangle_\wedge\ \ge\
+ |a'|-\tfrac12(|a|-|b|),
+\]
+provided \(a'\) is present and \(0\mapsto0\), \(u\mapsto w\) are respected.
+\end{lem}
+\begin{proof}
+At \(a'\) the inequality is just \(d(f(a'),b)\le d(a',a)\). For every \(x\) in the interval, the coordinatewise projection \(a'\) lies between \(x\) and \(a\). Apply the triangle inequality through \(f(a')\). For the realizable problem \(a'\) is the median of \(0,a,u\), hence present.
+\end{proof}
+
+On an interval of the realizable domain, mass and order suffice for contraction because the domain contains shortest paths through the coordinatewise minimum. An endpoint \(b\) makes the left side of Lemma~\ref{lem:projection} linear in the output counts. This yields a small linear feasibility test, or an integer test if the counts are required to be integral. Success on one interval need not supply compatible choices on another.

@@ -1,0 +1,55 @@
+\begin{example}[Failure of monotonicity without entropy maximization]
+\label{ex:radial}
+The derivative criterion above requires the Gibbs condition. Even
+for faithful states with both biases nonzero, a line from the
+product of the marginals can have strictly negative derivative
+of the gap.
+
+Use the isometry $U$ with columns $(1,0,0)^t,(0,1,1)^t/\sqrt2$,
+and $w=(0,1,-1)^t/\sqrt2$. Set
+\[
+ a=1/64,\quad b=\sqrt2 a,\quad \lambda=999/1000,\qquad
+ c=\sqrt{1/2+\sqrt2/3},\quad s=1/(6c).
+\]
+With $\alpha=(I+a(X+Z))/2$, let
+\begin{align*}
+ 4\sigma(t)&=2\alpha\otimes I+
+ t\big[Z\otimes(cZ+sX)+X\otimes(cX-sZ)-Y\otimes Y\big],\\
+ \rho(t)&=\lambda(I\otimes U)\sigma(t)(I\otimes U)^\dagger
+                   +(1-\lambda)\alpha\otimes P_w.
+\end{align*}
+This starts at a product and both marginals are fixed.
+The two Bob Pauli axes in the correlation terms are just a
+rotation, since $c^2+s^2=1$. After undoing it, apply conjugate
+local rotations preserving the Bell ray
+$(|00\rangle+|11\rangle)/\sqrt2$ to align the bias with $Z$.
+The four eigenvalues $e_i(t)$ of $\sigma(t)$ are then
+\[
+        (1-t\pm b)/4,\qquad (1+t\pm\sqrt{4t^2+b^2})/4.
+\]
+All are positive on $[0,19/20]$. The two measurements give
+identical conditional laws up to splitting. Indeed the compressed
+Fourier sign is $(2\sqrt2 X-Z)/3$, whose pairing with the rotated
+$X$ axis is $c$. With $p=\lambda/2$, the two biases in each
+table are $u=a+ct$ and $v=a-pct/(1-p)$ with probabilities
+$p,1-p$. Thus
+\begin{align*}
+ G(t)&=\lambda\Big(h(b)+\log2+\sum_i e_i(t)\log e_i(t)\Big)
+             -2\big(h(a)-p h(u)-(1-p)h(v)\big),\\
+ G'(t)&=\lambda\Big(\sum_i e_i'(t)\log e_i(t)
+                  -c(\operatorname{arctanh}u-\operatorname{arctanh}v)\Big).
+\end{align*}
+At $t=19/20$ the bounds are
+\[
+   0.08355<G(t)<0.08357,\qquad -0.07131<G'(t)<-0.07129 .
+\]
+They are enclosed directly and independently on the six-dimensional
+matrix in \path{src/check_radial.py}. For a purely scalar check,
+enclose square roots by bisection to $10^{-15}$, take out powers
+of two to leave log arguments in $[1,2]$, and use
+$\log v=2\operatorname{arctanh}((v-1)/(v+1))$. The first 20 odd
+terms have tail at most $2\cdot3^{-41}/(41(1-1/9))$.
+The state need not maximize entropy for its measured data.
+In particular the correlation along the remaining Pauli axis
+is unconstrained by those data.
+\end{example}

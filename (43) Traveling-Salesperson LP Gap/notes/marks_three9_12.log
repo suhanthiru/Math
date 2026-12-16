@@ -1,0 +1,8 @@
+THREE n=12 k=9 all=24190 nonempty=0 cuts=0 fast=0 individual=0 missed=0 rows=0 terms=0 pivots=0 slow=0 seconds=0.85
+THREE_OK n=12 k=9 all=24190 nonempty=0 cuts=0 one=0 dist=0 terms=0 maxterms=0 maxmass=0 seconds=2.12
+THREE n=13 k=9 all=316742 nonempty=1771 cuts=1771 fast=1636 individual=0 missed=0 rows=1771 terms=13098 pivots=32834 slow=647 seconds=9.41
+THREE_OK n=13 k=9 all=316742 nonempty=1771 cuts=1771 one=1771 dist=1771 terms=13098 maxterms=13 maxmass=144 seconds=30.80
+THREE n=14 k=9 all=1834656 nonempty=29025 cuts=29043 fast=23025 individual=0 missed=0 rows=29042 terms=197645 pivots=673440 slow=35965 seconds=81.71
+THREE_OK n=14 k=9 all=1834656 nonempty=29025 cuts=29043 one=29008 dist=29042 terms=197645 maxterms=16 maxmass=396 seconds=84.49
+THREE n=15 k=9 all=5766150 nonempty=178470 cuts=178961 fast=126120 individual=0 missed=0 rows=178896 terms=1153794 pivots=4720201 slow=354497 seconds=163.71
+THREE_OK n=15 k=9 all=5766150 nonempty=178470 cuts=178961 one=178044 dist=178896 terms=1153794 maxterms=18 maxmass=639 seconds=253.71

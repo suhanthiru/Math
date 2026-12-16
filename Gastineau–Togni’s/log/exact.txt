@@ -1,0 +1,3 @@
+petersen IheA@GUAo 10 15 line diameter 3 UNSAT
+tietze KhCA@GUAsOO` 12 18 line diameter 3 UNSAT
+224 small test instances [(('free', False), 2), (('free', True), 222), (('ordinary', False), 14), (('ordinary', True), 210), (('root', False), 2), (('root', True), 222)]

@@ -1,0 +1,127 @@
+\subsection{Counting the order-24 graphs}\label{sec:count24}
+
+The side certificates suffice for Proposition~\ref{prop:census}.
+We also determined the number of graphs they cover at order 24,
+counting a graph with several bridges just once.
+
+\begin{prop}\label{prop:24}
+There are $1\,590\,900$ isomorphism classes of connected simple
+cubic graphs on 24 vertices having a bridge. The minimum number
+of special edges in a \pk-packing edge-coloring is two for
+$1\,588\,708$ classes, three for $2\,185$ classes and four for
+the remaining seven. Table~\ref{tab:24} refines these counts.
+\end{prop}
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Bridges & $\res=2$ & $\res=3$ & $\res=4$ & Classes & Labeled graphs \\
+\midrule
+1 & $1\,550\,346$ & 2 & 0 & $1\,550\,348$ & $212\,561\,622\,238\,155\,251\,019\,678\,720\,000$\\
+2 & $37\,486$ & 94 & 0 & $37\,580$ & $1\,646\,449\,508\,182\,213\,859\,604\,480\,000$\\
+3 & 864 & $1\,956$ & 1 & $2\,821$ & $41\,721\,115\,638\,944\,901\,519\,360\,000$\\
+4 & 12 & 131 & 1 & $144$ & $666\,800\,259\,870\,537\,112\,320\,000$\\
+5 & 0 & 2 & 5 & $7$ & $8\,482\,692\,992\,446\,632\,960\,000$\\
+\midrule
+Total & $1\,588\,708$ & $2\,185$ & 7 & $1\,590\,900$ & $214\,250\,468\,144\,929\,272\,764\,547\,840\,000$\\
+\bottomrule
+\end{tabular}
+\caption{The bridge census at order 24. The three resistance columns
+count isomorphism classes. The total number of classes agrees with
+Haythorpe~\cite[Table~1.1]{Haythorpe}.}
+\label{tab:24}
+\end{table}
+
+\begin{proof}
+For each split $s+(24-s)$ take representatives on the smaller side
+and all occurrences on the larger side. Join the two roots. Compute
+an isomorphism class of the resulting graph with the joining edge
+undistinguished. Keep the first occurrence of each class. The file
+\file{results/bridges24.tsv} gives $s$, both zero-based side indices,
+the bridge count and the automorphism order in each case. Thus every
+representative has a reconstructible optimal coloring by
+Proposition~\ref{prop:census}. We added the two side costs,
+and separately reconstructed the joined colorings and checked them
+by line-graph walks.
+
+For an independent count use $p$ numbered external incidences, called
+ports, on $n$ specified vertices. A vertex may carry several ports.
+Its ordinary degree plus its number of ports must be three. The number
+of such simple graphs, allowing disconnection, is
+\[
+ T(n,p)=\sum_{\substack{a+b+c+d=n\\b+2c+3d=p}}
+ \frac{n!}{a!\,b!\,c!\,d!}\,
+ \frac{p!}{2^c6^d}\, A(c,b,a).
+\]
+Here $a,b,c,d$ count the vertices with zero, one, two and three
+ports. The two coefficients choose the sets of vertices and distribute
+the ports. The four residual degrees are $3,2,1,0$.
+
+Let $B_k(n,p)$ count the connected objects with a distinguished
+\emph{set} of $k$ bridges. For $k=0$ subtract from $T(n,p)$ the sum
+\[
+ \sum_{m=1}^{n-1}\sum_{q=0}^p
+ \binom{n-1}{m-1}\binom pq B_0(m,q)T(n-m,p-q),
+\]
+again separating the component of the first vertex. For $k>0$,
+\[
+ kB_k(n,p)=\sum_{m=1}^{n-1}\sum_{q=0}^p
+ \binom{n-1}{m-1}\binom pq
+ \sum_{i=0}^{k-1} B_i(m,q+1)B_{k-1-i}(n-m,p-q+1).
+\]
+Indeed distinguish one marked bridge and cut it. Put the side
+containing the first vertex first. On each side one additional named
+port records the cut endpoint. The other marked bridges remain
+bridges, and joining any such two sides is the unique inverse.
+This also explains why the inner sum needs no ordering factor.
+
+Writing $b_r$ for the number of connected labeled cubic graphs on 24
+vertices with exactly $r$ bridges, we have
+$B_k(24,0)=\sum_{r=k}^{23}\binom rk b_r$.
+Solve in descending order from $k=23$ to $1$. The resulting nonzero
+values are exactly those in the last column. We verified that the
+representatives are pairwise nonisomorphic by BLISS and checked each
+bridge count and each automorphism order, using VF2 for the latter.
+For each $r$ their sum of $24!/\lvert\Aut(G)\rvert$ is $b_r$.
+Thus the labeled count verifies coverage independently of the
+generation procedure.
+\end{proof}
+
+\subhead{The seven graphs of resistance four}
+Theorem~\ref{thm:beta} also counts the seven graphs without any
+enumeration of the other graphs. Recall that $D$ is $K_4$ with one
+edge subdivided. Attach a copy of $D$ by a bridge
+at its subdivision vertex whenever a five-vertex branch is specified.
+Start with one of the following graphs, completing its indicated
+degrees to three by attaching branches.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Take $P-v$ and attach three five-vertex branches, one at
+each port.
+\item Take a square and attach a five-vertex branch at each vertex.
+\item Take a triangle with one pendant edge. Attach five-vertex
+branches, two at the pendant vertex and one at each triangle vertex
+of degree two.
+\item Take a single edge and attach two branches at each end.
+Three branches have five vertices. The fourth is one of the four
+seven-vertex sides in $\mathcal H$.
+\end{enumerate}
+Indeed $\beta=13$, so at resistance four the difference in
+Theorem~\ref{thm:beta} is one. A cubic piece would be the whole
+graph, excluding $P,T$. In the tree of pieces, the vertices for
+$D$ and for a member of $\mathcal H$ are leaves. Singletons and
+$P-v$ have degree three, and a cycle of length $h$ has degree $h$.
+A piece $P-v$ requires three copies of $D$ and leaves no room for
+singletons, giving (a). A cycle requires four copies of $D$ and
+$4-h$ singletons, giving (b) and (c). A piece in $\mathcal H$
+requires three copies of $D$ and two singletons, giving (d).
+The four choices in (d) have different triangle counts. In the
+other cases the orders of the pieces already distinguish the
+graphs. The same theorem gives resistance four in every case.
+
+For a separate
+check, \file{proofs/extreme24.tsv} gives the seven graphs and their
+four-edge witnesses. The program \file{src/extremal.py} verifies the
+colorings and the component descriptions after testing each edge
+individually for being a bridge.

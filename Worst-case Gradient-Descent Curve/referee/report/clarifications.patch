@@ -1,0 +1,126 @@
+--- a/manuscript/note.tex
++++ b/manuscript/note.tex
+@@ -49,5 +49,5 @@
+ 
+ \section{The exact curve}\label{sec:target}
+-Let $L>0$, $0\le\mu\le L$, $\kappa=\mu/L$ and $R\ge0$. Write $\FF_{\mu,L}$ for differentiable $\mu$-strongly convex functions on $\R^d$ whose gradient is $L$-Lipschitz. For a minimizer $x_*$, consider
++Throughout take $d\ge1$, $0<L<\infty$, $0\le\mu\le L$, $\kappa=\mu/L$ and $R\ge0$. Write $\FF_{\mu,L}$ for differentiable $\mu$-strongly convex functions on $\R^d$ whose gradient is $L$-Lipschitz. For a minimizer $x_*$, consider
+ \[
+    \nn{x_0-x_*}\le R,\qquad
+@@ -60,10 +60,10 @@
+  \Gamma_N=\max\{P_N,|r|^N\}.
+ \end{equation}
+-An empty sum is zero and zeroth powers are one. We include the elementary case $\mu=L$ set aside in \cite[Def.~1]{THG}.
++An empty sum is zero and zeroth powers are one. Appendix~\ref{sec:domain} relates this class to \cite[Def.~1]{THG}. We also include $\mu=L$.
+ 
+ \begin{theorem}[Conjecture 3 of \cite{THG}]\label{thm:main}
+ For every $N\ge0$, $0\le h\le2$ and every fixed $d\ge1$,
+ \begin{equation}\label{eq:main}
+- \max_{\substack{f\in\FF_{\mu,L},\ x_*\in\arg\min f\\ \nn{x_0-x_*}\le R}}\,
++ \max_{\substack{f\in\FF_{\mu,L},\ x_*\in\arg\min f\\ x_0\in\R^d,\ \nn{x_0-x_*}\le R}}\,
+         \nn{\nabla f(x_N)}= LR \Gamma_N.
+ \end{equation}
+@@ -86,5 +86,5 @@
+ 
+ \emph{Even horizons.}
+-For $N=2k$ the upper bound already follows by using the function gap at the midpoint. In the notation of \eqref{eq:poly}, Kim \cite[Thms.~1.3 and 1.5]{Kim} and Rotaru, Glineur and Patrinos \cite[Thms.~2.2--2.3]{RGP} give
++For $N=2k$, $k\ge1$, use the gap at the midpoint. First take $0<h<2$, $\kappa<1$ with $p\ne0$, $h\ne1$. In the notation of \eqref{eq:poly}, Kim \cite[Thms.~1.3 and 1.5]{Kim} and Rotaru, Glineur and Patrinos \cite[Thms.~2.2--2.3]{RGP} give
+ \[
+  \frac{2(f(x_k)-f_*)}{L}\le \Gamma_{2k}\nn{x_0-x_*}^2,\qquad
+@@ -92,8 +92,8 @@
+        \le \Gamma_{2k}\frac{2(f(x_k)-f_*)}{L}.
+ \]
+-Thus multiplication and a square root give exactly $\Gamma_{2k}$. Splitting $2k+1$ into $k$ and $k+1$ instead gives $\sqrt{\Gamma_{2k}\Gamma_{2k+2}}$. This is sharp if both factors use the oscillatory branch, since the quadratic then attains the product. For $0<h\le1$ and $\kappa<1$ it is strictly loose. Indeed all three factors use the first branch. With $N=2k+1$ and $a_j=1/P_j$, \eqref{eq:s} below gives $a_N^2-a_{N-1}a_{N+1}=h^2(1-\kappa)p^{-N-1}>0$.
++Multiplication and a square root give $\Gamma_{2k}$. Singular steps follow by continuity for each fixed objective. Section~\ref{sec:lower} covers endpoints and equal curvature. For zero steps in a block use $2(f-f_*)/L\le\nn{x-x_*}^2$ or $\nn{\nabla f}^2/L^2\le2(f-f_*)/L$. Splitting $2k+1$ into $k$ and $k+1$ instead gives $\sqrt{\Gamma_{2k}\Gamma_{2k+2}}$. This is sharp if both factors use the oscillatory branch, since the quadratic then attains the product. For $0<h\le1$ and $\kappa<1$ it is strictly loose. Indeed all three factors use the first branch. With $N=2k+1$ and $a_j=1/P_j$, \eqref{eq:s} below gives $a_N^2-a_{N-1}a_{N+1}=h^2(1-\kappa)p^{-N-1}>0$.
+ 
+ \emph{The convex case.}
+-For $\kappa=0$, Wang et al.\ \cite[Thm.~3.1 and Rem.~3.1]{WMYZ} proved the corresponding proximal residual bound for $0<h\le\sqrt2$. It applies to the gradient since $f/L$ is the Moreau envelope of $((f/L)^*-\nn{\cdot}^2/2)^*$, where a superscript star denotes convex conjugation. Grimmer, Shu and Wang \cite[Ex.~2]{GSW} singled out the constant schedule compatible with $s$-composability. Zhao \cite{Zhao} and Chikhi \cite[Thm.~2]{Chikhi} proved its composability. Chikhi \cite[Thm.~3]{Chikhi} determined the unique optimal constant step and value, using the matching upper bound where $(h-1)^N(1+Nh)=1$ and lower bounds elsewhere. Subsequently Jones \cite{Jones} proved the entire convex curve, including equality cases and a proximal version, with a Lean formalization. His construction uses a family of quadratic roots on the oscillatory branch and a scaling argument on the other branch.
++For $\kappa=0$, Wang et al.\ \cite[Thm.~3.1 and Rem.~3.1]{WMYZ} proved the corresponding proximal residual bound for $0<h\le\sqrt2$. It applies to the gradient since $f/L$ is the Moreau envelope of $((f/L)^*-\nn{\cdot}^2/2)^*$, where a superscript star denotes convex conjugation. Grimmer, Shu and Wang \cite[Ex.~2]{GSW} singled out the constant schedule compatible with $s$-composability. Zhao \cite{Zhao} and Chikhi \cite[Thm.~2]{Chikhi} proved its composability. Chikhi \cite[Thm.~3]{Chikhi} determined the unique optimal constant step and value, using the matching upper bound where $(h-1)^N(1+Nh)=1$ and lower bounds elsewhere. Subsequently Jones \cite{Jones} proved the entire convex curve, including equality cases and a proximal version, with a Lean formalization. His construction uses a family of quadratic roots on the oscillatory branch and a scaling argument on the other branch. Liu \cite[App.~A.1]{Liu} also obtains the first branch and its joint potential by rescaling Chikhi's inequality.
+ 
+ \emph{Positive lower curvature.}
+@@ -101,5 +101,5 @@
+ 
+ \subsection{Attaining examples and the switch}\label{sec:lower}
+-The cases $N=0$ or $h=0$ follow from $\nn{\nabla f(x_0)}\le LR$, with equality on $Lx^2/2$. If $R=0$ the sequence is stationary. When $\mu=L$ the two quadratic models of $f$ coincide, so $f(x)=f_*+L\nn{x-x_*}^2/2$. Its factor is $|r|^N$, as in \eqref{eq:poly}. For $h=2$, cocoercivity makes the distance nonincreasing and $Lx^2/2$ attains the factor one. In fact for $h>2$, comparison to a step of length $2/L$ and the triangle inequality give distance growth at most $1+(h-2)=h-1$ per step. The same quadratic is then sharp with factor $(h-1)^N$. We henceforth suppose $N\ge1$, $R>0$, $0<h<2$ and $\kappa<1$.
++The cases $N=0$ or $h=0$ follow from $\nn{\nabla f(x_0)}\le LR$, with equality on $Lx^2/2$. If $R=0$ the sequence is stationary. For $N=0$ or $R=0$ all steps minimize the worst-case norm. When $\mu=L$ the two quadratic models of $f$ coincide, so $f(x)=f_*+L\nn{x-x_*}^2/2$. Its factor is $|r|^N$, as in \eqref{eq:poly}. For $h=2$, cocoercivity makes the distance nonincreasing and $Lx^2/2$ attains the factor one. In fact for $h>2$, comparison to a step of length $2/L$ and the triangle inequality give distance growth at most $1+(h-2)=h-1$ per step. The same quadratic is then sharp with factor $(h-1)^N$. We henceforth suppose $N\ge1$, $R>0$, $0<h<2$ and $\kappa<1$.
+ 
+ For $p>0$ put
+@@ -193,5 +193,5 @@
+ \end{equation}
+ 
+-At convex balance ($p=1$, $a_N=r^{-N}$), dividing \eqref{eq:history} by $h$ recovers Chikhi's expression \cite[(5)]{Chikhi}. For $h>h_*$ the direct extension of $\HH_N(p,r)\ge0$ with the original $p>0$ is false. Indeed, for $F(x)=h\nn{x}^2/2$ all $Q_{*i}$ and both terminal slacks vanish, and
++At convex balance ($p=1$, $a_N=r^{-N}$), dividing \eqref{eq:history} by $h$ recovers Chikhi's expression \cite[(5)]{Chikhi}. For $h>h_*$ the direct extension of $\HH_N(p,r)\ge0$ with the original $p>0$ is false. Indeed, for $F(x)=h\nn{x}^2/2$ and $x_0\ne0$ all $Q_{*i}$ and both terminal slacks vanish, and
+ \begin{equation}\label{eq:obstruction}
+  \HH_N(p,r)=h\bigl(1-a_N^2r^{2N}\bigr)\nn{x_0}^2<0 .
+@@ -346,5 +346,5 @@
+ \end{corollary}
+ \begin{proof}
+-This is \eqref{eq:joint} in the original units. At $\kappa=0$ on the first branch this is the potential of Jones \cite{Jones}, and at balance it is \cite[Thm.~2]{Chikhi}.
++This is \eqref{eq:joint} in the original units. At $\kappa=0$ on the first branch this is the potential of Jones \cite{Jones}, and at convex balance it is \cite[Thm.~2]{Chikhi}.
+ \end{proof}
+ 
+@@ -402,4 +402,9 @@
+ A proof of the exact convergence rate of gradient descent.
+ \arxiv{2412.04427v2}, 2025.
++
++\bibitem{Liu}
++K.~Liu.
++Terminal and periodic extrapolation in gradient descent.
++\arxiv{2612.21818v1}, 2026.
+ 
+ \bibitem{RGP}
+@@ -436,3 +441,29 @@
+ \clearpage
+ \input{extensions.tex}
++\clearpage
++\section{Finite smoothness and the effective domain}\label{sec:domain}
++For completeness, we give the equivalence used in Section~\ref{sec:target}. Work on $\R^d$ with finite $L>0$, a proper closed convex function $f$, a minimizer $s$, and the condition
++\[
++ \nn{u-v}\le L\nn{x-y}\quad
++ (u\in\partial f(x),\ v\in\partial f(y))
++\]
++from \cite[Def.~1]{THG}. The condition implies at most one subgradient at each point. We check existence everywhere as well.
++
++Put $c=3L$. For each $x$ choose a minimizer $Px$ of
++$f(y)+c\nn{y-x}^2/2$. It exists by lower semicontinuity and coercivity, since $f$ is bounded below by $f(s)$. For any $y$ in the effective domain and $t\in(0,1]$, test optimality against $Px+t(y-Px)$, bound its function value by convexity and divide by $t$. This gives
++\[
++ f(y)\ge f(Px)+\ip{c(x-Px)}{y-Px}-\tfrac{ct}{2}\nn{y-Px}^2 .
++\]
++Letting $t$ go to zero shows $c(x-Px)\in\partial f(Px)$.
++
++For any prescribed $a\in\R^d$ put $Tx=a+x-Px$. The assumption on the subgradients implies
++\[
++ 3\nn{Tx-Ty}\le\nn{Px-Py}
++ \le\nn{x-y}+\nn{Tx-Ty}.
++\]
++Thus $T$ is a contraction of ratio at most $1/2$. At its fixed point $x$ we have $Px=a$. Consequently $f$ is finite at every $a$ and has a subgradient there. The two supporting inequalities give
++\[
++ 0\le f(y)-f(x)-\ip{u}{y-x}\le\ip{v-u}{y-x}\le L\nn{y-x}^2,
++\]
++so $f$ is differentiable with $L$-Lipschitz gradient. Conversely, for an everywhere differentiable convex function the subdifferential is the singleton containing its gradient, and continuity gives a closed epigraph. The remaining strong convexity condition in \cite[Def.~1]{THG} is precisely convexity after subtracting $\mu\nn{\cdot}^2/2$. This establishes equivalence with the class used here under the initial condition.
+ \end{document}
+--- a/manuscript/consequences.tex
++++ b/manuscript/consequences.tex
+@@ -57,5 +57,5 @@
+ The final residual $e_N$ uses one additional proximal evaluation after $N$ updates.
+ \begin{corollary}\label{cor:prox}
+-Given $\nn{x_0-x_*}\le R$ and $0\le h\le2$, the exact worst-case residual norm is $R\Gamma_N$ using this $\kappa$. Under the hypotheses of Theorem~\ref{thm:pairs} the attainable pairs $(s,\Delta)=(\nn{e_N},\lambda(\psi(w_N)-\psi(x_*)))$ satisfy exactly \eqref{eq:region} with $\phi=\Delta+s^2/2$. In particular
++Given $\nn{x_0-x_*}\le R$ and $0\le h\le2$, the exact worst-case residual norm is $R\Gamma_N$ using this $\kappa$. Under the hypotheses of Theorem~\ref{thm:pairs} the attainable pairs $(s,\Delta)=(\nn{e_N},\lambda(\psi(w_N)-\psi(x_*)))$ satisfy exactly \eqref{eq:region} with $\phi=\Delta+s^2/2$. For $N\ge1$ and $0<h\le h_*$,
+ \[
+  \max\Delta=\frac{R^2}{2a(2+\beta a)} .
+@@ -63,5 +63,5 @@
+ \end{corollary}
+ \begin{proof}
+-Use $f(x)=\min_w\{\lambda\psi(w)+\nn{x-w}^2/2\}$. At $y$ write $w=\operatorname{prox}_{\lambda\psi}(y)$ and $e=y-w$. Using $w$ at $x$ gives the upper model of curvature one. For the lower model minimize over $u$
++The proximal subproblem has a unique minimizer by closedness, coercivity and strict convexity. Use $f(x)=\min_w\{\lambda\psi(w)+\nn{x-w}^2/2\}$. At $y$ write $w=\operatorname{prox}_{\lambda\psi}(y)$ and $e=y-w$. Using $w$ at $x$ gives the upper model of curvature one. For the lower model minimize over $u$
+ \[
+  \lambda\psi(w)+\ip{e}{u-w}+\tfrac\beta2\nn{u-w}^2+\tfrac12\nn{x-u}^2.
+--- a/manuscript/verification.tex
++++ b/manuscript/verification.tex
+@@ -28,5 +28,5 @@
+ 
+ \paragraph{Algebraic replay.}
+-Run \code{python src/replay.py} to check 33 explicit certificates, including irrational switches. Each file specifies example data, nonnegative interpolation weights and a sum of squared linear forms. The checker expands the slacks, tests feasibility and complementarity, and matches every function-value and Gram coefficient. A polynomial modulus and a sign-changing rational interval specify each algebraic root. Rational interval refinement proves the signs. 
++Run \code{python src/replay.py} to check 33 explicit certificates, including irrational switches. Each file specifies example data, nonnegative interpolation weights and a sum of squared linear forms. The checker expands the slacks, tests feasibility and complementarity, and matches every function-value and Gram coefficient. Example gradients $e_i$ are raw, while the square vectors act on $g_i=h e_i$. The Lean slack $I$ equals $bQ$ in the unit-step notation. A polynomial modulus and a sign-changing rational interval specify each algebraic root. Rational interval refinement proves the signs.
+ 
+ \paragraph{Formal proof.}

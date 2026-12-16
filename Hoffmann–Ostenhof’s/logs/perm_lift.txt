@@ -1,0 +1,5 @@
+Six-circuit example, cofactor -4
+Cofactor at 1, determinants at the other 18 roots modulo 191 [104, 147, 161, 15, 111, 182, 91, 94, 190, 15, 15, 190, 94, 91, 182, 111, 15, 161, 147]
+Vertices 1216 girth 14 bipartite False
+Same-sign counts for this factor [266, 342]
+Hamiltonian witnesses 6 single deletions 1824

@@ -1,0 +1,80 @@
+BOUND n=7 k=4 target=6/5 pure=0 fallback=0
+n=7 k=4 points=2 no-extra=2 fail=0 terms=10 pivots=18 prices=0 seconds=0.00
+NO_THREE n=7 k=4 load=6/5 at=0
+OK n=7 k=4 points=2 denom<=2 three-unit=0 extra-double=0 terms=10 maxterms=5 maxmass=5 saturated=0 seconds=0.00
+BOUND n=8 k=4 target=6/5 pure=2 fallback=0
+n=8 k=4 points=13 no-extra=12 fail=0 terms=61 pivots=151 prices=1 seconds=0.00
+NO_THREE n=8 k=4 load=6/5 at=0
+OK n=8 k=4 points=13 denom<=2 three-unit=2 extra-double=1 terms=61 maxterms=5 maxmass=5 saturated=2 seconds=0.00
+BOUND n=8 k=5 target=10/8 pure=0 fallback=0
+n=8 k=5 points=4 no-extra=4 fail=0 terms=28 pivots=42 prices=0 seconds=0.00
+NO_THREE n=8 k=5 load=5/4 at=0
+OK n=8 k=5 points=4 denom<=3 three-unit=0 extra-double=0 terms=28 maxterms=8 maxmass=24 saturated=0 seconds=0.00
+BOUND n=9 k=5 target=10/8 pure=1 fallback=0
+n=9 k=5 points=19 no-extra=19 fail=0 terms=134 pivots=228 prices=0 seconds=0.00
+NO_THREE n=9 k=5 load=5/4 at=0
+OK n=9 k=5 points=19 denom<=3 three-unit=1 extra-double=0 terms=134 maxterms=8 maxmass=58 saturated=1 seconds=0.00
+BOUND n=10 k=5 target=10/8 pure=13 fallback=0
+n=10 k=5 points=93 no-extra=58 fail=0 terms=648 pivots=1557 prices=35 seconds=0.01
+NO_THREE n=10 k=5 load=5/4 at=0
+OK n=10 k=5 points=93 denom<=3 three-unit=13 extra-double=35 terms=648 maxterms=10 maxmass=74 saturated=13 seconds=0.00
+BOUND n=9 k=6 target=14/11 pure=0 fallback=0
+n=9 k=6 points=21 no-extra=21 fail=0 terms=182 pivots=280 prices=0 seconds=0.01
+NO_THREE n=9 k=6 load=14/11 at=1
+OK n=9 k=6 points=21 denom<=4 three-unit=0 extra-double=0 terms=182 maxterms=11 maxmass=243 saturated=0 seconds=0.00
+BOUND n=10 k=6 target=14/11 pure=4 fallback=0
+n=10 k=6 points=146 no-extra=146 fail=0 terms=1231 pivots=1911 prices=0 seconds=0.02
+NO_THREE n=10 k=6 load=14/11 at=0
+OK n=10 k=6 points=146 denom<=4 three-unit=4 extra-double=0 terms=1231 maxterms=12 maxmass=398 saturated=4 seconds=0.01
+BOUND n=11 k=6 target=14/11 pure=33 fallback=0
+n=11 k=6 points=391 no-extra=378 fail=0 terms=3256 pivots=5563 prices=14 seconds=0.05
+NO_THREE n=11 k=6 load=14/11 at=1
+OK n=11 k=6 points=391 denom<=4 three-unit=33 extra-double=13 terms=3256 maxterms=13 maxmass=439 saturated=33 seconds=0.03
+BOUND n=12 k=6 target=14/11 pure=90 fallback=0
+n=12 k=6 points=629 no-extra=498 fail=0 terms=5412 pivots=11479 prices=202 seconds=0.07
+NO_THREE n=12 k=6 load=14/11 at=0
+OK n=12 k=6 points=629 denom<=4 three-unit=90 extra-double=131 terms=5412 maxterms=13 maxmass=976 saturated=90 seconds=0.02
+BOUND n=10 k=7 target=18/14 pure=0 fallback=0
+n=10 k=7 points=167 no-extra=167 fail=0 terms=1637 pivots=2597 prices=0 seconds=0.03
+NO_THREE n=10 k=7 load=9/7 at=0
+OK n=10 k=7 points=167 denom<=5 three-unit=0 extra-double=0 terms=1637 maxterms=13 maxmass=700 saturated=0 seconds=0.02
+BOUND n=11 k=7 target=18/14 pure=16 fallback=0
+n=11 k=7 points=1454 no-extra=1454 fail=0 terms=13737 pivots=21986 prices=0 seconds=0.18
+NO_THREE n=11 k=7 load=9/7 at=0
+OK n=11 k=7 points=1454 denom<=6 three-unit=16 extra-double=0 terms=13737 maxterms=14 maxmass=1418 saturated=16 seconds=0.10
+BOUND n=12 k=7 target=18/14 pure=239 fallback=0
+n=12 k=7 points=5586 no-extra=5581 fail=0 terms=51791 pivots=84377 prices=6 seconds=0.63
+NO_THREE n=12 k=7 load=9/7 at=0
+OK n=12 k=7 points=5586 denom<=6 three-unit=239 extra-double=5 terms=51791 maxterms=14 maxmass=1446 saturated=239 seconds=0.21
+BOUND n=13 k=7 target=18/14 pure=830 fallback=0
+n=13 k=7 points=9479 no-extra=9353 fail=0 terms=86972 pivots=149049 prices=168 seconds=1.12
+NO_THREE n=13 k=7 load=9/7 at=0
+OK n=13 k=7 points=9479 denom<=6 three-unit=830 extra-double=126 terms=86972 maxterms=14 maxmass=2094 saturated=830 seconds=0.27
+BOUND n=14 k=7 target=18/14 pure=1060 fallback=0
+n=14 k=7 points=7850 no-extra=7424 fail=0 terms=72241 pivots=140088 prices=919 seconds=1.25
+NO_THREE n=14 k=7 load=9/7 at=0
+OK n=14 k=7 points=7850 denom<=6 three-unit=1060 extra-double=426 terms=72241 maxterms=16 maxmass=1820 saturated=1060 seconds=0.15
+BOUND n=11 k=8 target=22/17 pure=0 fallback=0
+n=11 k=8 points=1841 no-extra=1841 fail=0 terms=21356 pivots=33295 prices=0 seconds=0.29
+NO_THREE n=11 k=8 load=22/17 at=0
+OK n=11 k=8 points=1841 denom<=8 three-unit=0 extra-double=0 terms=21356 maxterms=16 maxmass=8036 saturated=0 seconds=0.07
+BOUND n=12 k=8 target=22/17 pure=154 fallback=0
+n=12 k=8 points=20278 no-extra=20278 fail=0 terms=232951 pivots=365909 prices=0 seconds=6.47
+NO_THREE n=12 k=8 load=22/17 at=0
+OK n=12 k=8 points=20278 denom<=8 three-unit=154 extra-double=0 terms=232951 maxterms=17 maxmass=14415 saturated=154 seconds=0.73
+BOUND n=13 k=8 target=22/17 pure=2107 fallback=0
+n=13 k=8 points=95211 no-extra=95162 fail=0 terms=1073317 pivots=1695474 prices=50 seconds=27.25
+NO_THREE n=13 k=8 load=22/17 at=1
+OK n=13 k=8 points=95211 denom<=8 three-unit=2107 extra-double=49 terms=1073317 maxterms=16 maxmass=12628 saturated=2107 seconds=5.70
+BOUND n=14 k=8 target=22/17 pure=11289 fallback=0
+n=14 k=8 points=232464 no-extra=231471 fail=0 terms=2589323 pivots=4174877 prices=1300 seconds=60.49
+NO_THREE n=14 k=8 load=22/17 at=0
+OK n=14 k=8 points=232464 denom<=8 three-unit=11289 extra-double=993 terms=2589323 maxterms=17 maxmass=11504 saturated=11289 seconds=12.04
+BOUND n=15 k=8 target=22/17 pure=23440 fallback=0
+n=15 k=8 points=278934 no-extra=273238 fail=0 terms=3107434 pivots=5258513 prices=9315 seconds=71.75
+NO_THREE n=15 k=8 load=22/17 at=2
+OK n=15 k=8 points=278934 denom<=8 three-unit=23440 extra-double=5696 terms=3107434 maxterms=19 maxmass=9868 saturated=23440 seconds=19.22
+BOUND n=16 k=8 target=22/17 pure=17434 fallback=0
+n=16 k=8 points=148725 no-extra=139111 fail=0 terms=1691440 pivots=3185837 prices=20327 seconds=38.24
+NO_THREE n=16 k=8 load=22/17 at=0
+OK n=16 k=8 points=148725 denom<=8 three-unit=17434 extra-double=9614 terms=1691440 maxterms=19 maxmass=19400 saturated=17434 seconds=7.16

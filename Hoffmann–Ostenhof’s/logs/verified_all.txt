@@ -1,0 +1,411 @@
+> C:\Users\jarna\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe -B E:\Projects\Math\Hoffmann–Ostenhof’s\code\check_weights.py
+basic n= 2 except=()       words=   6 nonzero=   2 max_abs=   1 min=2
+basic n= 3 except=()       words=   6 nonzero=   3 max_abs=   1 min=3
+basic n= 4 except=()       words=  18 nonzero=   8 max_abs=   2 min=2
+basic n= 5 except=()       words=  30 nonzero=   5 max_abs=   1 min=1
+basic n= 6 except=()       words=  66 nonzero=  30 max_abs=   7 min=2
+basic n= 7 except=()       words= 126 nonzero=  14 max_abs=   3 min=1
+basic n= 8 except=()       words= 258 nonzero=  96 max_abs=  27 min=4
+basic n= 9 except=()       words= 510 nonzero= 126 max_abs=  47 min=3
+basic n=10 except=()       words=1026 nonzero= 300 max_abs= 103 min=4
+basic n=11 except=()       words=2046 nonzero= 418 max_abs=  93 min=1
+basic n=12 except=()       words=4098 nonzero= 972 max_abs= 398 min=4
+basic n=13 except=()       words=8190 nonzero=1547 max_abs= 420 min=1
+basic: 12 cases, 16380 strictly positive scores
+sharp n= 2 except=(0,)     words=   6 nonzero=   1 max_abs=   1 min=1
+sharp n= 3 except=(0, 1)   words=   6 nonzero=   1 max_abs=   1 min=1
+sharp n= 4 except=(0,)     words=  18 nonzero=   4 max_abs=   1 min=1
+sharp n= 5 except=(0, 1)   words=  30 nonzero=   5 max_abs=   2 min=1
+sharp n= 5 except=(0, 2)   words=  30 nonzero=   5 max_abs=   2 min=1
+sharp n= 6 except=(0,)     words=  66 nonzero=  12 max_abs=   5 min=2
+sharp n= 7 except=(0, 1)   words= 126 nonzero=  24 max_abs=  16 min=2
+sharp n= 7 except=(0, 2)   words= 126 nonzero=  18 max_abs=   6 min=1
+sharp n= 7 except=(0, 3)   words= 126 nonzero=  18 max_abs=  12 min=2
+sharp n= 8 except=(0,)     words= 258 nonzero=  44 max_abs=  20 min=2
+sharp n= 9 except=(0, 1)   words= 510 nonzero=  85 max_abs=  96 min=2
+sharp n= 9 except=(0, 2)   words= 510 nonzero=  85 max_abs=  63 min=1
+sharp n= 9 except=(0, 3)   words= 510 nonzero=  83 max_abs=  45 min=2
+sharp n= 9 except=(0, 4)   words= 510 nonzero=  77 max_abs=  63 min=2
+sharp n=10 except=(0,)     words=1026 nonzero= 171 max_abs= 129 min=2
+sharp n=11 except=(0, 1)   words=2046 nonzero= 342 max_abs= 315 min=1
+sharp n=11 except=(0, 2)   words=2046 nonzero= 341 max_abs= 200 min=1
+sharp n=11 except=(0, 3)   words=2046 nonzero= 344 max_abs= 235 min=1
+sharp n=11 except=(0, 4)   words=2046 nonzero= 339 max_abs= 163 min=1
+sharp n=11 except=(0, 5)   words=2046 nonzero= 346 max_abs= 166 min=1
+sharp n=12 except=(0,)     words=4098 nonzero= 718 max_abs= 516 min=2
+sharp n=13 except=(0, 1)   words=8190 nonzero=1368 max_abs=1036 min=1
+sharp n=13 except=(0, 2)   words=8190 nonzero=1371 max_abs= 645 min=1
+sharp n=13 except=(0, 3)   words=8190 nonzero=1378 max_abs=1079 min=1
+sharp n=13 except=(0, 4)   words=8190 nonzero=1373 max_abs=1137 min=2
+sharp n=13 except=(0, 5)   words=8190 nonzero=1365 max_abs= 961 min=2
+sharp n=13 except=(0, 6)   words=8190 nonzero=1380 max_abs= 916 min=2
+sharp: 27 cases, 67326 strictly positive scores
+positions n= 4 except=(0, 1)   words=  18 nonzero=   4 max_abs=   3 min=2
+positions n= 5 except=(0, 1, 2) words=  30 nonzero=   6 max_abs=   5 min=2
+positions n= 6 except=(0, 1)   words=  66 nonzero=  12 max_abs=   6 min=1
+positions n= 6 except=(0, 2)   words=  66 nonzero=  13 max_abs=   9 min=2
+positions n= 6 except=(0, 1, 2) words=  66 nonzero=  13 max_abs=  11 min=2
+positions n= 7 except=(0, 1, 2) words= 126 nonzero=  22 max_abs=  36 min=2
+positions n= 8 except=(0, 1)   words= 258 nonzero=  46 max_abs=  44 min=2
+positions n= 8 except=(0, 2)   words= 258 nonzero=  47 max_abs=  27 min=1
+positions n= 8 except=(0, 3)   words= 258 nonzero=  46 max_abs=  17 min=2
+positions n= 8 except=(0, 1, 2) words= 258 nonzero=  43 max_abs=  43 min=2
+positions n= 9 except=(0, 1, 2) words= 510 nonzero=  82 max_abs=  85 min=1
+positions n=10 except=(0, 1)   words=1026 nonzero= 172 max_abs= 168 min=1
+positions n=10 except=(0, 2)   words=1026 nonzero= 175 max_abs= 143 min=1
+positions n=10 except=(0, 3)   words=1026 nonzero= 176 max_abs=  92 min=2
+positions n=10 except=(0, 4)   words=1026 nonzero= 182 max_abs= 149 min=1
+positions n=10 except=(0, 1, 2) words=1026 nonzero= 177 max_abs= 258 min=2
+positions n=11 except=(0, 1, 2) words=2046 nonzero= 342 max_abs= 576 min=2
+positions n=12 except=(0, 1)   words=4098 nonzero= 702 max_abs= 817 min=1
+positions n=12 except=(0, 2)   words=4098 nonzero= 701 max_abs= 679 min=1
+positions n=12 except=(0, 3)   words=4098 nonzero= 694 max_abs= 473 min=2
+positions n=12 except=(0, 4)   words=4098 nonzero= 698 max_abs= 499 min=2
+positions n=12 except=(0, 5)   words=4098 nonzero= 692 max_abs= 506 min=2
+positions n=12 except=(0, 1, 2) words=4098 nonzero= 700 max_abs=3854 min=1
+positions: 23 cases, 33678 strictly positive scores
+> C:\Users\jarna\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe -B E:\Projects\Math\Hoffmann–Ostenhof’s\code\check_barrier.py
+n=14, total multiplicity 40397414400 , zero balance for every marked mask.
+> C:\Users\jarna\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe -B E:\Projects\Math\Hoffmann–Ostenhof’s\code\intervals.py
+p 39 through 65 k at most 18 least violation 2/11
+p 26 through 32 k at most 12 least violation 145/11
+141 surviving integer tuples excluded by the leaf calculation
+> C:\Users\jarna\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe -B E:\Projects\Math\Hoffmann–Ostenhof’s\code\path_rank.py
+1 2 1 1 kernel 1
+2 4 4 3 kernel 1
+3 8 10 7 kernel 1
+4 16 22 15 kernel 1
+5 32 45 31 kernel 1
+6 64 88 63 kernel 1
+7 128 167 126 kernel 2
+> C:\Users\jarna\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe -B E:\Projects\Math\Hoffmann–Ostenhof’s\code\lean_table.py
+> C:\Users\jarna\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe -B E:\Projects\Math\Hoffmann–Ostenhof’s\code\paper_table.py
+2 1
+3 1
+4 2
+5 1
+6 4
+7 2
+8 8
+9 8
+10 18
+11 21
+12 47
+13 62
+> C:\Users\jarna\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe -B E:\Projects\Math\Hoffmann–Ostenhof’s\code\factors.py
+4 {'all': 1, 'colorable': 1, 'white_but_no_even_chord': 0, 'white_but_no_chord': 0}
+6 {'all': 2, 'colorable': 2, 'white_but_no_even_chord': 0, 'white_but_no_chord': 0}
+8 {'all': 5, 'colorable': 5, 'white_but_no_even_chord': 0, 'white_but_no_chord': 0}
+10 {'all': 19, 'colorable': 17, 'white_but_no_even_chord': 0, 'white_but_no_chord': 0}
+first exception even KsX@?gQA?H_Y 2 (0, 3)
+first exception any KsX@?gQA?H_Y 2 (0, 3)
+12 {'all': 85, 'colorable': 80, 'white_but_no_even_chord': 4, 'white_but_no_chord': 4}
+14 {'all': 509, 'colorable': 475, 'white_but_no_even_chord': 19, 'white_but_no_chord': 14}
+> C:\Users\jarna\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe -B E:\Projects\Math\Hoffmann–Ostenhof’s\code\ladders.py
+P None types [0, 1] states 9
+P 0 types [1, 2, 3] states 18
+P 1 types [1, 2, 3] states 18
+P 2 types [1, 2, 3] states 18
+P 3 types [1, 2, 3] states 18
+P 4 types [1, 2, 3] states 18
+P 5 types [1, 2, 3] states 18
+P 6 types [0, 1, 3] states 15
+P 7 types [1, 2, 3] states 18
+P 8 types [1, 2, 3] states 18
+P 9 types [0, 1, 2] states 15
+P 10 types port hole states 6
+P 11 types port hole states 6
+P 12 types port hole states 6
+P 13 types port hole states 6
+diamond 0 8 white 10 black 2
+diamond 1 10 white 11 black 4
+diamond 2 12 white 12 black 6
+diamond 3 14 white 13 black 8
+diamond 4 16 white 14 black 10
+diamond 5 18 white 15 black 12
+diamond 6 20 white 16 black 14
+diamond 7 22 white 17 black 16
+diamond 8 24 white 18 black 18
+petersen 2 12 white 16 black 2
+petersen 3 14 white 17 black 4
+petersen 4 16 white 18 black 6
+petersen 5 18 white 19 black 8
+petersen 6 20 white 20 black 10
+petersen 7 22 white 21 black 12
+petersen 8 24 white 22 black 14
+Summary totals agree. Complete table replay requires --census.
+> C:\Users\jarna\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe -B E:\Projects\Math\Hoffmann–Ostenhof’s\code\check_cuts.py
+labeled multigraphs 2 loopless {'graphs': 1, 'tests': 4, 'colorable': 1}
+labeled multigraphs 2 loops {'graphs': 1, 'tests': 4, 'colorable': 0}
+labeled multigraphs 4 loopless {'graphs': 10, 'tests': 70, 'colorable': 10}
+labeled multigraphs 4 loops {'graphs': 37, 'tests': 259, 'colorable': 0}
+labeled multigraphs 6 loopless {'graphs': 760, 'tests': 7600, 'colorable': 670}
+labeled multigraphs 6 loops {'graphs': 3960, 'tests': 39600, 'colorable': 0}
+through 4 {'initial': 1, 'all_deletions': 6}
+through 6 {'initial': 3, 'all_deletions': 24, 'cyclic_3_cuts': 1, 'shore_deletion_queries': 20}
+through 8 {'initial': 8, 'all_deletions': 84, 'cyclic_3_cuts': 8, 'shore_deletion_queries': 228, 'cyclic_2_cuts': 1}
+through 10 {'initial': 27, 'all_deletions': 369, 'cyclic_3_cuts': 47, 'shore_deletion_queries': 1636, 'cyclic_2_cuts': 6}
+through 12 {'initial': 112, 'all_deletions': 1899, 'cyclic_3_cuts': 290, 'shore_deletion_queries': 12124, 'cyclic_2_cuts': 39}
+classes (cut size, white ports, some black internal edge) [(3, 3, False), (3, 2, True), (2, 0, False), (2, 0, True), (3, 1, True), (3, 3, True)]
+> C:\Users\jarna\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe -B E:\Projects\Math\Hoffmann–Ostenhof’s\code\four_ports.py
+4 {}
+6 {}
+8 {'boundary queries': 252, 'cuts': 14, 'internal transfer tests': 224, 'joined deletions': 168, 'side 012': 10, 'side 013': 2, 'side 023': 3, 'side 13': 2, 'side 23': 11, 'valid caps': 56}
+10 {'boundary queries': 2457, 'cuts': 119, 'internal transfer tests': 2280, 'joined deletions': 1743, 'side 012': 56, 'side 013': 13, 'side 023': 30, 'side 12': 10, 'side 123': 9, 'side 13': 18, 'side 23': 102, 'valid caps': 432}
+12 {'boundary queries': 19785, 'cuts': 841, 'internal transfer tests': 20046, 'joined deletions': 14739, 'side 01': 3, 'side 012': 325, 'side 0123': 28, 'side 013': 86, 'side 02': 1, 'side 023': 175, 'side 03': 2, 'side 12': 75, 'side 123': 104, 'side 13': 150, 'side 23': 733, 'valid caps': 3033}
+> C:\Users\jarna\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe -B E:\Projects\Math\Hoffmann–Ostenhof’s\code\cayley_example.py
+{"bipartite": false, "chord": [10, 22], "edge_id": 21, "girth": 9, "incident_BC_counts": [15, 15], "n": 7200, "new_lengths": {"60": 94, "62": 1, "382": 1, "558": 2}, "old_face_length": 60, "symmetric_difference_size": 22}
+> C:\Users\jarna\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe -B E:\Projects\Math\Hoffmann–Ostenhof’s\code\black_trees.py
+tree 2 G 12 black 2 white 16
+tree 3 G 18 black 4 white 23
+tree 4 G 26 black 6 white 33
+tree 4 G 20 black 6 white 24
+tree 5 G 28 black 8 white 34
+tree 5 G 22 black 8 white 25
+tree 6 G 36 black 10 white 44
+tree 6 G 30 black 10 white 35
+tree 6 G 30 black 10 white 35
+tree 6 G 24 black 10 white 26
+tree 7 G 38 black 12 white 45
+tree 7 G 32 black 12 white 36
+tree 7 G 32 black 12 white 36
+tree 7 G 38 black 12 white 45
+tree 7 G 32 black 12 white 36
+tree 7 G 26 black 12 white 27
+tree 8 G 46 black 14 white 55
+tree 8 G 40 black 14 white 46
+tree 8 G 40 black 14 white 46
+tree 8 G 40 black 14 white 46
+tree 8 G 34 black 14 white 37
+tree 8 G 40 black 14 white 46
+tree 8 G 34 black 14 white 37
+tree 8 G 34 black 14 white 37
+tree 8 G 40 black 14 white 46
+tree 8 G 34 black 14 white 37
+tree 8 G 28 black 14 white 28
+tree 9 G 48 black 16 white 56
+tree 9 G 48 black 16 white 56
+tree 9 G 42 black 16 white 47
+tree 9 G 42 black 16 white 47
+tree 9 G 42 black 16 white 47
+tree 9 G 48 black 16 white 56
+tree 9 G 42 black 16 white 47
+tree 9 G 42 black 16 white 47
+tree 9 G 36 black 16 white 38
+tree 9 G 36 black 16 white 38
+tree 9 G 42 black 16 white 47
+tree 9 G 42 black 16 white 47
+tree 9 G 36 black 16 white 38
+tree 9 G 42 black 16 white 47
+tree 9 G 36 black 16 white 38
+tree 9 G 42 black 16 white 47
+tree 9 G 36 black 16 white 38
+tree 9 G 30 black 16 white 29
+tree 10 G 56 black 18 white 66
+tree 10 G 50 black 18 white 57
+tree 10 G 50 black 18 white 57
+tree 10 G 56 black 18 white 66
+tree 10 G 50 black 18 white 57
+tree 10 G 50 black 18 white 57
+tree 10 G 50 black 18 white 57
+tree 10 G 44 black 18 white 48
+tree 10 G 44 black 18 white 48
+tree 10 G 44 black 18 white 48
+tree 10 G 50 black 18 white 57
+tree 10 G 44 black 18 white 48
+tree 10 G 44 black 18 white 48
+tree 10 G 50 black 18 white 57
+tree 10 G 44 black 18 white 48
+tree 10 G 44 black 18 white 48
+tree 10 G 50 black 18 white 57
+tree 10 G 50 black 18 white 57
+tree 10 G 44 black 18 white 48
+tree 10 G 44 black 18 white 48
+tree 10 G 44 black 18 white 48
+tree 10 G 38 black 18 white 39
+tree 10 G 38 black 18 white 39
+tree 10 G 44 black 18 white 48
+tree 10 G 38 black 18 white 39
+tree 10 G 50 black 18 white 57
+tree 10 G 44 black 18 white 48
+tree 10 G 44 black 18 white 48
+tree 10 G 44 black 18 white 48
+tree 10 G 38 black 18 white 39
+tree 10 G 38 black 18 white 39
+tree 10 G 44 black 18 white 48
+tree 10 G 44 black 18 white 48
+tree 10 G 38 black 18 white 39
+tree 10 G 44 black 18 white 48
+tree 10 G 38 black 18 white 39
+tree 10 G 32 black 18 white 30
+counts {2: 1, 3: 1, 4: 2, 5: 2, 6: 4, 7: 6, 8: 11, 9: 18, 10: 37} direct additional checks 6
+radius 6 T 190 G 956 black 378 white 1056
+> C:\Users\jarna\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe -B E:\Projects\Math\Hoffmann–Ostenhof’s\code\check_structures.py --max-n 16
+4 {'graphs': 1, 'even complements': 3, 'sign choices up to reversal': 3, 'shortcut occurrences': 12, 'alternating switches': 6}
+6 {'graphs': 2, 'even complements': 9, 'sign choices up to reversal': 9, 'shortcut occurrences': 54, 'alternating switches': 39, 'single intersections': 18, 'two marks together': 18}
+8 {'graphs': 5, 'even complements': 30, 'sign choices up to reversal': 36, 'shortcut occurrences': 250, 'alternating switches': 184, 'two marks together': 70, 'single intersections': 36, 'single-turn chords': 32}
+10 {'graphs': 19, 'even complements': 120, 'sign choices up to reversal': 144, 'shortcut occurrences': 1074, 'alternating switches': 961, 'two marks together': 430, 'single-turn chords': 116, 'single intersections': 205}
+12 {'graphs': 85, 'even complements': 712, 'sign choices up to reversal': 921, 'shortcut occurrences': 7347, 'alternating switches': 7706, 'two marks together': 3203, 'single-turn chords': 1068, 'single intersections': 1140}
+14 {'graphs': 509, 'even complements': 5112, 'sign choices up to reversal': 6774, 'shortcut occurrences': 58545, 'alternating switches': 70847, 'two marks together': 28454, 'single-turn chords': 8600, 'single intersections': 7231}
+16 {'graphs': 4060, 'even complements': 51262, 'sign choices up to reversal': 70260, 'shortcut occurrences': 642456, 'single intersections': 54812, 'alternating switches': 918032, 'two marks together': 337325, 'single-turn chords': 107104}
+> C:\Users\jarna\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe -B E:\Projects\Math\Hoffmann–Ostenhof’s\code\frames.py --replay
+verified 31 620 15 False 930 deletion digest 6827afc35584945ec42092fb4fcf6296d7a83195edc36d9f51550f8da7cae256
+verified 47 2162 15 False 3243 deletion digest 3ca00f0840697aff654ddcb55270e811a5975405096f1062062f09ce8eecc25f
+> C:\Users\jarna\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe -B E:\Projects\Math\Hoffmann–Ostenhof’s\code\inverse.py --degree 7
+targeted examples {'inverted-translate': 4, 'central-translate': 4, 'reflection-chord': 12, 'rotation-small': 4, 'reflection-bipartite': 2}
+through degree 4 35
+through degree 5 85
+through degree 6 385
+through degree 7 2002
+2002 pairs, largest group 110880
+{'central-translate': 4, 'cyclic': 14, 'inverted-translate': 22, 'normal': 152, 'reflection-bipartite': 12, 'reflection-chord': 80, 'rotation-small': 1718}
+Regenerated files match the distributed copies.
+> lake build
+ℹ [7/27] Replayed Arithmetic
+info: .\.\.\.\Arithmetic.lean:39:0: 'Removable.Interval.first' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\Arithmetic.lean:40:0: 'Removable.Interval.second' depends on axioms: [propext, Quot.sound]
+ℹ [8/27] Replayed Exchange
+info: .\.\.\.\Exchange.lean:40:0: 'Removable.Exchange.circuit' depends on axioms: [propext, Quot.sound]
+ℹ [9/27] Replayed EdgeExample
+info: .\.\.\.\EdgeExample.lean:122:0: 'Removable.Example.edgewise' depends on axioms: [propext, Quot.sound]
+ℹ [23/27] Replayed ShortCycles
+info: .\.\.\.\ShortCycles.lean:64:0: 'Removable.Cubic.short_cycle' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+ℹ [26/27] Replayed Positions
+info: .\.\.\.\Positions.lean:71:0: 'Removable.Cubic.beyond_pair' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+info: .\.\.\.\Positions.lean:72:0: 'Removable.Cubic.beyond_three' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Build completed successfully.
+> rustc --edition=2021 -O E:\Projects\Math\Hoffmann–Ostenhof’s\code\census.rs -o E:\Projects\Math\Hoffmann–Ostenhof’s\tmp\verify-a1ejim7k\tmp\census.exe
+> rustc --edition=2021 -O E:\Projects\Math\Hoffmann–Ostenhof’s\code\matchings.rs -o E:\Projects\Math\Hoffmann–Ostenhof’s\tmp\verify-a1ejim7k\tmp\matchings.exe
+> rustc --edition=2021 -O E:\Projects\Math\Hoffmann–Ostenhof’s\code\digraph_test.rs -o E:\Projects\Math\Hoffmann–Ostenhof’s\tmp\verify-a1ejim7k\tmp\digraph_test.exe
+> E:\Projects\Math\Hoffmann–Ostenhof’s\tmp\verify-a1ejim7k\tmp\digraph_test.exe 7
+> C:\Users\jarna\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe -B E:\Projects\Math\Hoffmann–Ostenhof’s\code\replay.py --flows --matchings --jobs 2
+cub04.g6.tsv.gz 1/1
+4,1,3,3,1,1,6,6,6,0,0,0,0,0,0,0
+OK cub04.g6.tsv.gz, 1 graphs
+cub06.g6.tsv.gz 2/2
+6,2,10,9,3,2,18,18,18,3,0,0,0,0,0,0
+OK cub06.g6.tsv.gz, 2 graphs
+cub08.g6.tsv.gz 5/5
+8,5,32,30,12,5,60,58,58,5,0,0,0,0,0,0
+OK cub08.g6.tsv.gz, 5 graphs
+cub10.g6.tsv.gz 19/19
+10,19,151,120,48,17,255,245,245,51,0,0,0,0,0,0
+OK cub10.g6.tsv.gz, 19 graphs
+cub12.g6.tsv.gz 85/85
+12,85,902,712,307,80,1440,1373,1369,310,4,4,1,1,2,0
+OK cub12.g6.tsv.gz, 85 graphs
+cub14.g6.tsv.gz 509/509
+14,509,7045,5112,2258,475,9975,9581,9562,2894,19,14,6,6,16,0
+OK cub14.g6.tsv.gz, 509 graphs
+cub16.g6.tsv.gz 4060/4060
+16,4060,73929,51262,23420,3848,92352,89347,89175,31326,172,106,59,50,173,0
+OK cub16.g6.tsv.gz, 4,060 graphs
+cub18.g6.tsv.gz 41301/41301
+18,41301,995256,660394,307606,39687,1071549,1044920,1043360,434667,1560,836,607,457,1763,0
+OK cub18.g6.tsv.gz, 41,301 graphs
+cub20.g6.tsv.gz 510489/510489
+20,510489,16359277,10533076,5015828,496430,14892900,14611724,14595555,6994200,16169,7636,6819,4574,19805,0
+OK cub20.g6.tsv.gz, 510,489 graphs
+Generated_graphs.30.08.g6.tsv.gz 1/1
+OK Generated_graphs.30.08.g6.tsv.gz, 1 graphs
+OK Generated_graphs.34.08.g6.tsv.gz, 1 graphs
+Generated_graphs.34.08.g6.tsv.gz 1/1
+Generated_graphs.36.08.g6.tsv.gz 3/3
+OK Generated_graphs.36.08.g6.tsv.gz, 3 graphs
+OK Generated_graphs.38.08.g6.tsv.gz, 13 graphs
+Generated_graphs.38.08.g6.tsv.gz 13/13
+Generated_graphs.40.08.g6.tsv.gz 155/155
+OK Generated_graphs.40.08.g6.tsv.gz, 155 graphs
+42.3.8.graph6.gz.tsv.gz 4337/4337
+OK 42.3.8.graph6.gz.tsv.gz, 4,337 graphs
+cub58g9.g6.tsv.gz 18/18
+OK cub58g9.g6.tsv.gz, 18 graphs
+cub60g9.g6.tsv.gz 474/474
+OK cub60g9.g6.tsv.gz, 474 graphs
+cub22.g6.gz.tsv.gz 560000/7319447
+cub22.g6.gz.tsv.gz 1040000/7319447
+cub22.g6.gz.tsv.gz 1520000/7319447
+cub22.g6.gz.tsv.gz 2000000/7319447
+cub22.g6.gz.tsv.gz 2560000/7319447
+cub22.g6.gz.tsv.gz 3040000/7319447
+cub22.g6.gz.tsv.gz 3520000/7319447
+cub22.g6.gz.tsv.gz 4000000/7319447
+cub22.g6.gz.tsv.gz 4560000/7319447
+cub22.g6.gz.tsv.gz 5040000/7319447
+cub22.g6.gz.tsv.gz 5520000/7319447
+cub22.g6.gz.tsv.gz 6000000/7319447
+cub22.g6.gz.tsv.gz 6560000/7319447
+cub22.g6.gz.tsv.gz 7040000/7319447
+22,7319447,312583931,196149212,95360112,7174735,236766255,233346138,233171674,126961588,174464,74166,78111,47368,230758,0
+OK cub22.g6.gz.tsv.gz, 7,319,447 graphs
+44.3.8.graph6.gz.tsv.gz 56000/266362
+44.3.8.graph6.gz.tsv.gz 104000/266362
+44.3.8.graph6.gz.tsv.gz 152000/266362
+44.3.8.graph6.gz.tsv.gz 200000/266362
+44.3.8.graph6.gz.tsv.gz 256000/266362
+OK 44.3.8.graph6.gz.tsv.gz, 266,362 graphs
+OK cub62g9.g6.gz.tsv.gz, 27,169 graphs
+> C:\Users\jarna\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe -B E:\Projects\Math\Hoffmann–Ostenhof’s\code\run_census.py --from-tables
+source n rows bip nonbip_colorable uncolorable min_white_nb attain_nb all_white_nb no_white_cycle black_cycle attempted_deletions white black
+cub04.g6 4 1 0 1 0 6 1 1 0 0 6 6 0
+cub06.g6 6 2 1 1 0 9 1 1 0 0 18 18 0
+cub08.g6 8 5 1 4 0 10 1 3 0 0 60 58 2
+cub10.g6 10 19 2 15 2 11 1 11 0 0 255 245 10
+cub12.g6 12 85 5 75 5 12 1 50 0 0 1440 1373 67
+cub14.g6 14 509 13 462 34 13 1 316 0 0 9975 9581 394
+cub16.g6 16 4060 38 3810 212 14 1 2677 0 0 92352 89347 3005
+cub18.g6 18 41301 149 39538 1614 15 1 29249 0 0 1071549 1044920 26629
+cub20.g6 20 510489 703 495727 14059 16 1 384122 0 0 14892900 14611724 281176
+Generated_graphs.30.08.g6 30 1 1 0 0 None 0 0 0 0 45 45 0
+Generated_graphs.34.08.g6 34 1 1 0 0 None 0 0 0 0 51 51 0
+Generated_graphs.36.08.g6 36 3 3 0 0 None 0 0 0 0 162 162 0
+Generated_graphs.38.08.g6 38 13 10 3 0 57 3 3 0 0 741 741 0
+Generated_graphs.40.08.g6 40 155 101 54 0 60 54 54 0 0 9300 9300 0
+42.3.8.graph6.gz 42 4337 2510 1827 0 63 1827 1827 0 0 273231 273231 0
+cub58g9.g6 58 18 0 18 0 87 18 18 0 0 1566 1566 0
+cub60g9.g6 60 474 0 474 0 90 474 474 0 0 42660 42660 0
+> C:\Users\jarna\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe -B E:\Projects\Math\Hoffmann–Ostenhof’s\code\run_extra.py --from-tables --jobs 2
+source n rows bip nonbip_colorable uncolorable min_white_nb attain_nb all_white_nb no_white_cycle black_cycle attempted_deletions white black
+cub22.g6.gz 200000
+cub22.g6.gz 400000
+cub22.g6.gz 600000
+cub22.g6.gz 800000
+cub22.g6.gz 1000000
+cub22.g6.gz 1200000
+cub22.g6.gz 1400000
+cub22.g6.gz 1600000
+cub22.g6.gz 1800000
+cub22.g6.gz 2000000
+cub22.g6.gz 2200000
+cub22.g6.gz 2400000
+cub22.g6.gz 2600000
+cub22.g6.gz 2800000
+cub22.g6.gz 3000000
+cub22.g6.gz 3200000
+cub22.g6.gz 3400000
+cub22.g6.gz 3600000
+cub22.g6.gz 3800000
+cub22.g6.gz 4000000
+cub22.g6.gz 4200000
+cub22.g6.gz 4400000
+cub22.g6.gz 4600000
+cub22.g6.gz 4800000
+cub22.g6.gz 5000000
+cub22.g6.gz 5200000
+cub22.g6.gz 5400000
+cub22.g6.gz 5600000
+cub22.g6.gz 5800000
+cub22.g6.gz 6000000
+cub22.g6.gz 6200000
+cub22.g6.gz 6400000
+cub22.g6.gz 6600000
+cub22.g6.gz 6800000
+cub22.g6.gz 7000000
+cub22.g6.gz 7200000
+cub22.g6.gz 22 7319447 4132 7170603 144712 17 1 5777970 0 0 236766255 233346138 3420117
+44.3.8.graph6.gz 200000
+44.3.8.graph6.gz 44 266362 79605 186757 0 66 186757 186757 0 0 17579892 17579892 0
+cub62g9.g6.gz 27169
+cub62g9.g6.gz 62 27169 0 27169 0 93 27169 27169 0 0 2526717 2526717 0
+All six census summaries and distributions agree.
+All requested checks passed.

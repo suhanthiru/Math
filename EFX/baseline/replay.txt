@@ -1,0 +1,8 @@
+Exact checker controls passed, including invalid partitions and favorite lifts
+Paired lookup passed at m=7..10, with relabeling, ties and negative control
+Z3 5.5.0 m=9: b=(0,7,8), s=(6,5,4), t1=1, 2 x 27 full disjuncts, cover UNSAT, split UNSAT/UNSAT, single-allocation controls SAT/SAT
+cvc5 1.5.0 m=9: b=(0,7,8), s=(6,5,4), t1=1, 2 x 27 full disjuncts, cover UNSAT, split UNSAT/UNSAT, single-allocation controls SAT/SAT
+Z3 5.5.0 m=10: b=(0,7,8), s=(6,5,4), t1=1, 2 x 30 full disjuncts, cover UNSAT, split UNSAT/UNSAT, single-allocation controls SAT/SAT
+cvc5 1.5.0 m=10: b=(0,7,8), s=(6,5,4), t1=1, 2 x 30 full disjuncts, cover UNSAT, split UNSAT/UNSAT, single-allocation controls SAT/SAT
+AFM §7 A: 262144 tested, 1680 EFX0, counts by top bundle size {1: 1680}
+AFM §7 B: 262144 tested, 5544 EFX0, counts by top bundle size {2: 5544}

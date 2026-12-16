@@ -1,0 +1,1 @@
+seed 25487 trials 2400 {'one sharp': 1107, 'two sharp': 1021, 'negative cost': 124, 'near parallel, simple': 255, 'near parallel, reciprocal': 17}

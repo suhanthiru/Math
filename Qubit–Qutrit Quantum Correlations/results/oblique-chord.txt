@@ -1,0 +1,5 @@
+setup 1.3915045s
+case 0 leaves 10027 maximum depth 18 elapsed 1.6918124s
+case 1 leaves 500000 21.7169589s [I { l: 0.875, h: 0.890625 }, I { l: 0.453125, h: 0.46875 }, I { l: 0.171875, h: 0.1875 }, I { l: 0.640625, h: 0.6875 }]
+case 1 leaves 656374 maximum depth 31 elapsed 27.5650789s
+OBLIQUE INTERVALS VERIFIED

@@ -1,0 +1,7 @@
+SHA256 (uncompressed) d825512e56d371d07b51d448f693273752e0800ca951641e2a811ab19edd2868
+{"n":1,"records":1,"rainbow":1,"labelled":1,"anchors":0,"nodes":1,"depth":0,"mass":0,"curvature":0,"degree":1,"mixed":0}
+{"n":2,"records":1,"rainbow":1,"labelled":2,"anchors":0,"nodes":3,"depth":1,"mass":2,"curvature":0,"degree":2,"mixed":0}
+{"n":3,"records":3,"rainbow":2,"labelled":11,"anchors":1,"nodes":4,"depth":1,"mass":2,"curvature":1,"degree":1,"mixed":1}
+{"n":4,"records":13,"rainbow":4,"labelled":224,"anchors":4,"nodes":41,"depth":3,"mass":2,"curvature":4,"degree":15,"mixed":6}
+{"n":5,"records":274,"rainbow":23,"labelled":27589,"anchors":88,"nodes":6400,"depth":12,"mass":12,"curvature":369,"degree":1424,"mixed":1500}
+{"n":6,"records":43752,"rainbow":964,"labelled":29099574,"anchors":11335,"nodes":5529187,"depth":29,"mass":26,"curvature":327037,"degree":1016802,"mixed":1436963}

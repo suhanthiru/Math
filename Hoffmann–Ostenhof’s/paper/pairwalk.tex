@@ -1,0 +1,189 @@
+\subsection{When an entire generator orbit is white}\label{sec:pairwalk}
+
+Return to $x$ of even order $n>2$. Keep $X,D,I,q,r,m$ from
+Theorem~\ref{thm:inverse}, and write $R=\langle r\rangle$.
+For sets of group elements we use juxtaposition for setwise
+product, with no assumption that $RX$ is a subgroup.
+
+\begin{theorem}\label{thm:pairwalk}
+In the setting of Theorem~\ref{thm:inverse}, suppose at least
+one of the following holds.
+\begin{enumerate}
+\item There do not exist two distinct odd primes $p_-,p_+$ such
+that $a$ inverts a subgroup of $X$ of order $p_-$ and centralizes
+a subgroup of $X$ of order $p_+$.
+\item $RX\cap x^{-1}RX=X$.
+\end{enumerate}
+Then every $x$-edge can be a chord of a bicolored circuit.
+In particular both cycle assertions hold. The first hypothesis
+includes all even $n$ divisible by at most one odd prime.
+\end{theorem}
+
+\begin{proof}
+It suffices to obtain one such $x$-edge, by translations.
+If $a\in X$, exchange two opposite edges of the spanning
+$x$-circuit for the two $a$-edges joining corresponding ends.
+The two remaining paths are joined into one even circuit and
+both omitted $x$-edges are chords. In the bipartite cases apply
+Lemma~\ref{lem:bip} to an $x$-circuit.
+
+The first exchange already gives an $x$-chord in all remaining
+cases except possibly when $I\subseteq R$, $|I|>2$,
+$x^q=r^i$ and $\gcd(2i-1,m)>1$. Any prime $p_-$ in this gcd
+is odd and prime to $i$, so divides the order of $x^q$. This
+subgroup of order $p_-$ is inverted by $a$. The case $q=2$
+is impossible here. Indeed put $y=axa=r^{-1}x$. Then
+$y^2=x^{-2}$ would give $xrx^{-1}=r^{2i-1}$, contradicting
+the order of $r$. Also $q\ne1$ since $X$ is not normal.
+
+Consider the second exchange irrespective of the relative sizes
+of $q$ and $t$. The part of its proof showing that the new factor
+is even used only that $x^t=(xa)^j$ with $j$ and
+$\ell=\operatorname{ord}(xa)$ even. If $\gcd(j-1,\ell)=1$,
+the circuit through $V_0$ visits all $V_i$ and all $U_i$, so
+$U_0V_0$ is an $x$-chord. Otherwise any prime $p_+$ in that gcd
+is odd, prime to $j$ and divides the order of $x^t$, an element
+centralized by $a$. The two primes must be distinct since a
+cyclic group has only one subgroup of each order. This proves
+the first assertion.
+
+It remains to treat the second hypothesis. Conjugation on $I$
+by $x$ is trivial and by $a$ is inversion. These are distinct
+actions. The kernel $L$ of this action has index two and equals
+$\langle x,y\rangle$ for $y=axa$, by moving each $a$ to the
+right in a word. Use two copies of $L$, with coordinate $g$
+representing $g$ on the first and $ga$ on the second. The
+$a$-matching joins corresponding coordinates. The $x$-edges
+on the two copies act on coordinates by $x$ and $y$ respectively.
+
+Put $k=[R:I]$. We have $k\ge2$, since $r\in X$ would imply
+$y\in X$. Write $s=r^k=x^h$ with $0<h<n$. Here $s$ generates
+$I$, so $h,n-h\ge q\ge3$ and $s=y^{-h}$. Contract the
+$a$-matching for the following two walks from $1$ to $s$.
+\[
+                 P=(xy^{-1})^k,\qquad Q=(y^{-1}x)^k .
+\]
+Each letter means a single step. Indeed $xy^{-1}=r$ and
+$x^{-1}r^kx=s$. In the first copy, the steps on $x$-circuits of
+these walks use respectively the cosets
+\[
+ r^iX\quad (0\le i<k),\qquad
+ x^{-1}r^jX\quad (1\le j\le k).
+\]
+Each list has distinct entries. The only shared entry is $X$
+by hypothesis. The steps there use the distinct pairs of
+coordinates $\{1,x\}$ and $\{x^{h-1},x^h\}$. The same statement
+holds in the second copy with $Y=\langle y\rangle$, since
+$aRa=R$, $aXa=Y$ and $y^{-1}R=x^{-1}R$. The shared steps there
+use $\{y^{-h},y^{1-h}\}$ and $\{y^{-1},1\}$.
+
+Consequently $P$ followed by the reverse of $Q$ lifts, on
+inserting the matching edge at each turn including $1,s$,
+to a simple alternating circuit. Indeed the steps on each
+copy are pairwise vertex-disjoint, and each successive pair
+of steps uses the matching at its common coordinate.
+Exchange the matching along this circuit. We check the new
+complementary factor explicitly.
+
+Each of the $4(k-1)$ circuits hit just once now supplies a path
+of length $n-1$. In the two special circuits, the paths from
+coordinate $1$ to $s$ of length $n-h$ are joined by the matching
+edges at those two coordinates to give one even circuit. Two
+more paths of length $h-2$ remain, one in each special circuit.
+The interior of each of $P,Q$, after the exchange, joins an end
+of one path to an end of the other. It uses $2(k-1)$ of the
+paths of length $n-1$ and $2k-1$ matching edges. Thus the other
+new circuit has length
+\[
+     2(h-2)+2\big(2(k-1)n+1\big).
+\]
+All untouched circuits are even. Every edge cut from a circuit
+hit once is now an $x$-chord, as desired.
+\end{proof}
+
+The condition on $RX$ can be useful even when neither individual
+exchange gives an $x$-chord. The following examples have no
+bound on their girth.
+
+\begin{proposition}\label{prop:pairwalk}
+There are nonbipartite examples of arbitrarily large girth satisfying
+item~2 of Theorem~\ref{thm:pairwalk}, failing item~1, in which
+neither of the two single exchanges in Theorem~\ref{thm:inverse}
+produces any $x$-chord.
+\end{proposition}
+\begin{proof}
+Choose a desired girth $d\ge7$ and two distinct odd primes $p,l>d$.
+Choose an odd integer $b>d$ with
+\[
+          4bl\equiv1\pmod p,\qquad 4bp\equiv1\pmod l .
+\]
+The Chinese remainder theorem permits this choice. Use the
+involutions $u_i$ and the shift $z$ of
+Corollary~\ref{cor:winding} on $b$ indices, with symmetric groups
+of degree $d$. Put $M=\operatorname{lcm}(1,\ldots,d)$. Each product
+$u_i u_j$ for distinct indices has order $M$. Its order divides
+$M$, and the coordinate permutations can realize a cycle of any
+length up to $d$ as a product of two reflections, allowing identity
+entries. The two rotation groups generated by $u_1u_0$ and
+$u_0u_{-1}$ intersect trivially. Indeed if $(u_1u_0)^i=(u_0u_{-1})^j$,
+evaluate each coordinate using a tuple in which the entry
+at index $1$ has been replaced by that at index $0$.
+The right side is unchanged and the left side is the identity.
+
+Use permutations $f=(0\,1\,2\,3)(4\,5)$ and
+$g=(1\,2)(3\,4)$ on six points. Direct multiplication gives
+\[
+ \operatorname{ord}(fg)=5,\quad
+ \operatorname{ord}(fgf^{-1}g)=4,\quad
+ (f^2 g f g)^5=1.
+\]
+No nonidentity power of $f$ commutes with $g$.
+Let $v,s$ generate a dihedral group with rotation $v$ of order $p$
+and reflection $s$, and $w$ a generator of a cyclic group of
+order $l$. In the direct product take the subgroup generated by
+\[
+              x=(z,f,v,w),\qquad a=(u_0,g,s,1).
+\]
+Projection onto the first coordinate rules out short circuits
+as in Corollary~\ref{cor:winding}. The order of $x$ is $4bpl$.
+An odd power $T$ of $x$ equals $(1,f,1,1)$, since $bpl$ is odd.
+Then $(T^2aTa)^5=1$ is an odd relation, excluding bipartiteness.
+
+Here $r=(u_1u_0,fgf^{-1}g,v^2,1)$, so $r$ has order $Mp$
+and $r^M$ generates the whole rotation group in the third
+coordinate alone. We have
+\[
+        X\cap R=\langle x^{4bl}\rangle,\qquad
+        X\cap\langle xa\rangle=\langle x^{4bp}\rangle.
+\]
+For the first equality a power of $r$ in $X$ must have trivial
+first coordinate by projection to the shift, hence trivial second
+coordinate since $4\mid M$. Conversely the third-coordinate
+rotations belong to both groups. Also no reflection in $D$
+can lie in $X$ by the third coordinate. For the second equality
+the intersection is central, forcing the shift, $f$ and $v$
+coordinates to be trivial by commutation with $a$. Conversely
+the orders of the first three coordinates of $xa$ divide
+$10bM$, prime to $l$, so $\langle xa\rangle$ contains the
+fourth factor.
+
+Thus $q=4bl$ and $t=4bp$. In the notation of the two exchanges,
+comparison in the last two coordinates gives
+$2i\equiv q\equiv1\pmod p$ and $j\equiv t\equiv1\pmod l$.
+In the first exchanged factor the $R_g$ encountered starting at
+$R_1$ have rotation indices advancing by $2i-1$ on the rotation
+side. Reaching $L_1$ would require reaching $R_{r^{-i}}$ there,
+impossible modulo $p$. Left multiplication by the elements of $D$
+is transitive on the cut edges. In the second factor the $V_i$
+indices advance by $j-1$ and the $U_i$ indices visited from $V_0$
+are congruent to $j$ modulo $l$, missing $U_0$. Translation by
+$\langle xa\rangle$ covers all its cut edges. Only cut edges
+can be $x$-chords in these factors.
+
+Finally suppose $r^\alpha X=x^{-1}r^\beta X$.
+Projection to the shift coordinate and cancellation give
+$(u_1u_0)^\alpha=(u_0u_{-1})^\beta$ in the first coordinate.
+Both powers are trivial, so $M\mid\alpha$ and $r^\alpha\in X$.
+This gives item~2. The two indicated odd prime-order subgroups of
+$X$ give failure of item~1.
+\end{proof}

@@ -1,0 +1,56 @@
+{
+  "Cli": {
+    "actual": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+    "library_dir": false,
+    "required": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+    "tracked_changes": 0
+  },
+  "LeanSearchClient": {
+    "actual": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "library_dir": true,
+    "required": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "tracked_changes": 0
+  },
+  "Qq": {
+    "actual": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "library_dir": true,
+    "required": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "tracked_changes": 0
+  },
+  "aesop": {
+    "actual": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "library_dir": true,
+    "required": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "tracked_changes": 0
+  },
+  "batteries": {
+    "actual": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "library_dir": true,
+    "required": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "tracked_changes": 0
+  },
+  "importGraph": {
+    "actual": "d768126816be17600904726ca7976b185786e6b9",
+    "library_dir": true,
+    "required": "d768126816be17600904726ca7976b185786e6b9",
+    "tracked_changes": 0
+  },
+  "mathlib": {
+    "actual": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "library_dir": true,
+    "required": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "tracked_changes": 0
+  },
+  "plausible": {
+    "actual": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "library_dir": true,
+    "required": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "tracked_changes": 0
+  },
+  "proofwidgets": {
+    "actual": "556caed0eadb7901e068131d1be208dd907d07a2",
+    "library_dir": true,
+    "required": "556caed0eadb7901e068131d1be208dd907d07a2",
+    "tracked_changes": 0
+  }
+}

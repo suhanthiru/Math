@@ -1,0 +1,38 @@
+\pg{What if the function is twice differentiable?}\label{sec:kink}
+The piecewise quadratic has a Lipschitz gradient. Requiring a second derivative changes attainment.
+
+\head{Strictness}
+Take $R>0$, $N\ge1$, $0\le\mu<L$, $0<h<2$ and $P>|1-h|^N$. If $\nabla f$ is Fréchet differentiable at $x_N$, then
+\[
+ \nn{\nabla f(x_N)}< LR\G .
+\]
+Indeed suppose equality holds. Translate $x_*=0$, and write $d=x_N$. Proposition~5 and $p>0$ give
+\[
+ d\ne0,\quad \nabla f(d)=Ld,\quad x_{N-1}=A d,\quad
+ \nabla f(Ad)=\frac{L}{p}d=\bigl(L+\mu(A-1)\bigr)d,\qquad A=1+h/p>1 .
+\]
+Set $D=\nn d^2$ and $m(t)=\ip{\nabla f(td)}d$. Lipschitz continuity and stationarity give $m(t)\le LtD$ for $t>0$, with equality at one. For $t<A$ strong monotonicity gives $m(t)\le m(A)-\mu(A-t)D$, also with equality at one. A derivative there would have to equal both $LD$ and $\mu D$, which is impossible. \code{Referee.Kink.strict} checks this implication using the submitted rigidity theorem.
+
+\head{A local test at mixed equality}
+Even at the switch a nonzero first mode prevents differentiability of the gradient at the \emph{terminal point}. Write $e=\nabla f/L$, $D=x_N=u+v$ in its orthogonal modes and $y=x_{N-1}$. For $a=h/p$, $b=-1/r$, $e(D)=D$, $y=(1+a)u+bv$ and $e(y)=(1+\kappa a)u+bv$. Put $T=(I-e)/(1-\kappa)$. The sum of the two directed slacks implies
+$\nn{Tx-Tz}^2\le\ip{Tx-Tz}{x-z}$.
+Since $T0=TD=0$, combining this inequality against the endpoints gives $T(tD)=0$ for $0\le t\le1$. If $e(tD)$ is differentiable at one, $T(tD)$ has derivative zero there. Yet $Ty=au$, so
+\[
+ B(t)=\ip{Ty-T(tD)}{y-tD-Ty+T(tD)}\ge0,\quad B(1)=0,\quad B'(1)=-a\nn u^2.
+\]
+This is impossible for $u\ne0$. Only the oscillatory mode remains.
+
+\head{The supremum}
+Even among $C^\infty$ objectives, the supremum in every positive dimension is unchanged. On the strict first branch let $\tau=R P>0$. The scalar extremizer's derivative is $\mu x+(L-\mu)c(x)$ with $c(x)=\min\{\tau,\max\{-\tau,x\}\}$. Use instead the primitive vanishing at zero of
+\[
+ g_\varepsilon(x)=\mu x+(L-\mu)c_\varepsilon(x),\qquad
+ c_\varepsilon(x)=
+ \frac{\sqrt{(x+\tau)^2+\varepsilon^2}-\sqrt{(x-\tau)^2+\varepsilon^2}}2 .
+\]
+For $\varepsilon>0$, the map $u\mapsto u/\sqrt{u^2+\varepsilon^2}$ increases and takes values in $(-1,1)$, so $0\le c_\varepsilon'\le1$. The derivative $g_\varepsilon$ is odd and increasing, so zero minimizes the primitive. Since $0\le\sqrt{u^2+\varepsilon^2}-|u|\le\varepsilon$, the gradient error is uniformly at most $\eta=(L-\mu)\varepsilon/2$. A scalar step with gradient slopes in $[\mu,L]$ is nonexpansive for $h\in[0,2]$. After $N$ steps from $R$, the positions differ by at most $Nh\eta/L$. Thus the terminal gradient norms differ by at most $(1+Nh)\eta$. Add an orthogonal quadratic in higher dimensions. When the other branch wins or ties, the smooth quadratic attains the bound. The degenerate cases follow directly.
+
+\head{Exact moduli}
+Merely asking for the \emph{best} moduli to equal $\mu$ and $L$ within the Lipschitz-gradient class leaves attainment intact. With a positive finite breakpoint the derivative takes both slopes. On a quadratic run choose any breakpoint larger than $R$, so the run stays in its inner region. The same choice works at radius zero. At $\mu=L$ the quadratic already has both moduli.
+
+\head{Checks}
+\code{Kink.perturbation} checks the terminal perturbation estimate from nonexpansion and uniform gradient error. \code{Scope.mixed} checks the local contradiction given the pair inequality and samples. Smoothing and the best moduli are treated analytically. The script \code{smoothing.py} encloses 876 runs by rational intervals for the square roots and confirms strictness and the error estimate.

@@ -1,0 +1,9 @@
+4 {'graphs': 1, 'black edges': 0}
+6 {'graphs': 2, 'black edges': 0}
+8 {'graphs': 5, 'black edges': 2, 'joint pairs': 1, 'parallel pairs': 1, 'reconnections': 4, 'internal tests': 4, 'new edge tests': 8}
+10 {'graphs': 17, 'black edges': 10, 'joint pairs': 5, 'parallel pairs': 5, 'reconnections': 20, 'internal tests': 28, 'new edge tests': 40}
+12 {'graphs': 80, 'black edges': 67, 'joint pairs': 32, 'parallel pairs': 32, 'reconnections': 134, 'internal tests': 224, 'new edge tests': 268, 'new chord tests': 2}
+14 {'graphs': 475, 'black edges': 394, 'joint pairs': 190, 'parallel pairs': 190, 'reconnections': 788, 'internal tests': 1436, 'new edge tests': 1576, 'new chord tests': 11}
+total {'graphs': 580, 'black edges': 473, 'joint pairs': 228, 'parallel pairs': 228, 'reconnections': 946, 'internal tests': 1692, 'new edge tests': 1892, 'new chord tests': 13}
+QsP@P?WC_G?_?W?Q?A??P?@c?D_ {'graphs': 1, 'black edges': 4, 'joint pairs': 4, 'parallel pairs': 2, 'possibly different colors': 2, 'reconnections': 8, 'internal tests': 16, 'new edge tests': 16}
+SsX@?_OA?I?c?_?_?G_@O?C_?P??DG?Ao {'graphs': 1, 'black edges': 6, 'joint pairs': 7, 'parallel pairs': 7, 'possibly different colors': 4, 'reconnections': 12, 'internal tests': 44, 'new edge tests': 24, 'new chord tests': 2}

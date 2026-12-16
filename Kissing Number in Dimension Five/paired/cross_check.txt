@@ -1,0 +1,13 @@
+ref4_verify k6d12_a.json k 6 m 31 N 43 d 12 tamper None
+[1] structure True; F, E positive definite (exact pivots), c >= 0: True
+[2] D = 20511.032449  H_PP(-1) = -3418.567608  count D + k H_PP(-1) = -0.3731998673  < 0: True   (polys built 9s)
+PP True  {'nodes': 15, 'pos': 8, 'out': 0, 'det': 0, 'maxdepth': 4}  worst margin 6.7577e-03
+PU True  {'nodes': 11, 'pos': 6, 'out': 0, 'det': 0, 'maxdepth': 3}  worst margin 1.6551e-02
+UU True  {'nodes': 13, 'pos': 7, 'out': 0, 'det': 0, 'maxdepth': 4}  worst margin 8.5663e-04
+PPP slice True  {'nodes': 15, 'pos': 8, 'out': 0, 'det': 0, 'maxdepth': 4}  worst margin 8.3433e-03
+PPP True  {'nodes': 775, 'pos': 388, 'out': 0, 'det': 0, 'maxdepth': 18}  worst margin 3.7122e-04
+PPU slice True  {'nodes': 7, 'pos': 4, 'out': 0, 'det': 0, 'maxdepth': 2}  worst margin 2.5566e-03
+PPU True  {'nodes': 1019, 'pos': 510, 'out': 0, 'det': 0, 'maxdepth': 14}  worst margin 9.1840e-05
+PUU True  {'nodes': 3603, 'pos': 1724, 'out': 12, 'det': 66, 'maxdepth': 23}  worst margin 1.0478e-06
+UUU True  {'nodes': 7795, 'pos': 3470, 'out': 165, 'det': 263, 'maxdepth': 24}  worst margin 1.3997e-05
+ACCEPT enlarged PP and PU intervals, all signs checked by published checker 2.

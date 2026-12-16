@@ -1,0 +1,111 @@
+\section{How much of a classical label survives?}\label{sec:labels}
+Suppose that a classical label $C$ is sent through a stochastic
+matrix $W$, with output $Y$ and rows $W_i$. Set
+\[
+ d(W)=\max_{i,j}\operatorname{TV}(W_i,W_j),
+ \qquad \operatorname{TV}(P,Q)=\tfrac12\sum_j|P_j-Q_j|.
+\]
+We give the elementary contraction arguments to specify the constants.
+For general background on strong data processing see~\cite{pw}.
+
+\begin{lemma}\label{lem:contraction}
+For a Markov chain $U$--$C$--$Y$ one has
+$I(U:Y)\le d(W)I(U:C)$. For a binary label with rows $P,Q$,
+one may also use the coefficient $1-(\sum_j\sqrt{P_jQ_j})^2$.
+In particular, if the rows result from measuring two unit vectors
+$b_0,b_1$ in a basis, one may use $B=1-|\langle b_0,b_1\rangle|^2$.
+\end{lemma}
+\begin{proof}
+For convex $\phi$ and probability laws $p,q$ with $p\ll q$, consider
+$\sum_i q_i\phi(p_i/q_i)-\phi(1)$, dropping common zeros.
+For $\phi(t)=(t-c)_+$ this is the smaller of the positive and
+negative masses of $p-cq$. Write the latter signed measure as
+$a\mu-b\nu$ with $\mu,\nu$ probability laws on disjoint supports.
+If $a\ge b$, its negative mass after $W$ is at most
+$b\operatorname{TV}(\mu W,\nu W)\le b d(W)$ by convexity of total
+variation. The other order is symmetric, and a vanishing mass is
+immediate. The bound holds for affine functions with both sides zero.
+Interpolation on the finite set of input and output likelihood
+ratios and $1$ represents any convex function there by an affine
+function plus a nonnegative combination of these hinges.
+Use $\phi(t)=t\log t$, take $p$ conditional on $U$ and $q$
+unconditional, and average.
+
+For the binary claim put $M=tP+(1-t)Q$, $0<t<1$.
+The ratio of the curvature of $-H(M)$ to that of $-H(t,1-t)$ is
+\[
+ t(1-t)\sum_j\frac{(P_j-Q_j)^2}{M_j}
+ =1-\sum_j\frac{P_jQ_j}{M_j}
+ \le 1-\left(\sum_j\sqrt{P_jQ_j}\right)^2 .
+\]
+The inequality is Cauchy--Schwarz. The comparison of Jensen
+differences over the posterior probabilities of $C$ given $U$,
+extended by continuity, gives the result. For basis measurements,
+the triangle inequality gives $\sum_j\sqrt{P_jQ_j}\ge
+|\langle b_0,b_1\rangle|$.
+\end{proof}
+
+\begin{theorem}[Classical qutrit]\label{thm:cq}
+For any orthonormal basis $(b_i)_{i=1}^3$ of Bob, any probability
+vector $(p_i)$ and any qubit density matrices $\rho_i$, CQC holds for
+\[
+ \rho_{AB}=\sum_{i=1}^3p_i\rho_i\otimes P_{b_i}.
+\]
+The gap is strict for nonproducts with both qubit biases nonzero.
+This includes full-rank states. In particular it suffices that the
+conditional Bob density matrices in a product decomposition commute.
+\end{theorem}
+\begin{proof}
+The quantum mutual information is $\chi$ of the qubit ensemble, by
+the block entropy formula. Conditioned on the label $i$, the outcomes
+are independent. With $l,m$ the Dobrushin coefficients of Bob's
+two channels from $i$ to his outcomes, Lemma~\ref{lem:contraction}
+bounds the measured sum by $lJ_Z+mJ_X$.
+
+For three outcomes total variation is the largest absolute difference
+of single-outcome probabilities, because every nonempty proper subset
+is a singleton or its complement. Thus there are $q\in Q$, $r\in R$
+and indices $i,j$ with
+\[
+ |\langle q,b_i\rangle|^2\ge l,\qquad
+ |\langle r,b_j\rangle|^2\ge m.
+\]
+For $i=j$, $l+m\le\|P_q+P_r\|=1+1/\sqrt3<1+18/23$.
+For $i\ne j$, put $\alpha=\arccos\sqrt l$ and
+$\beta=\arccos\sqrt m$. The angle $\arccos|\langle u,v\rangle|$
+between unit rays obeys the triangle inequality. Indeed decomposing
+along a middle ray gives the lower bound $\cos(\theta+\varphi)$
+on the absolute inner product, with $\theta,\varphi$ the two angles
+to that ray. Hence $\alpha+\beta\ge\arcsin(1/\sqrt3)$.
+By convexity of tangent on $[0,\pi/2)$,
+\[
+ (\tan\alpha+\tan\beta)^2\ge
+ 4\tan^2\!\left(\tfrac12\arcsin(1/\sqrt3)\right)
+ =4(5-2\sqrt6)>2/5.
+\]
+If either coefficient vanishes the claim follows directly.
+Lemma~\ref{lem:weighted}, including its strictness assertion,
+now proves the theorem. Commuting density
+matrices are simultaneously diagonalizable, giving the final assertion.
+\end{proof}
+
+\begin{lemma}[Two qutrit rays]\label{lem:TV}
+For $b_0,b_1$ as in Lemma~\ref{lem:contraction}, let $d_Q,d_R$
+be the total variations of their respective outcome laws under
+a qutrit MUB pair. Then
+\[
+ d_Q+d_R\le \sqrt{8B/3}.
+\]
+\end{lemma}
+\begin{proof}
+The difference $P_{b_0}-P_{b_1}$ has eigenvalues
+$\sqrt B,0,-\sqrt B$. The singleton observation in
+Theorem~\ref{thm:cq} expresses $d_Q+d_R$ as its trace pairing
+with $\pm P_q\pm P_r$ for suitable basis vectors and signs.
+The pairing is at most $\sqrt B$ times the spectral diameter.
+For equal signs this diameter is $1+1/\sqrt3$, and for opposite
+signs it is $2\sqrt{2/3}$. These values follow by restricting to
+$\operatorname{span}\{q,r\}$ and including the zero eigenvalue.
+The larger one gives the claim. For $B=1$, the extremal eigenvectors
+of $P_q-P_r$ attain equality.
+\end{proof}

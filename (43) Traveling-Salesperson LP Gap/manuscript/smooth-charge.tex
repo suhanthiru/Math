@@ -1,0 +1,25 @@
+\begin{lemma}\label{lem:smooth}
+In an Eulerian multigraph suppose every cut separating a specified
+set of terminals into two nonempty parts has size at least an even
+integer $l$. At a nonterminal $v$ of degree four with no incident
+loop, pair the incident edges and replace each pair by one edge on
+the far ends. At most one of the three pairings can violate the
+terminal condition.
+\end{lemma}
+\begin{proof}
+For a subset of the remaining vertices the smaller of the two old
+cut sizes, putting $v$ on either side, is the new size unless
+the four ports split two and two and both pairs are within sides.
+In the latter case the decrease is two. All these sizes are even.
+Thus each bad pairing gives a terminal-separating cut of size $l-2$
+in the graph with $v$ deleted, having two ports on each side.
+If there were two such cuts from different pairings, their four
+corners would each contain one port. Two opposite corners must
+both contain terminals, since the terminals occupy both rows and
+both columns. After complementing one cut if necessary take these
+corners to be the intersection and the outside of the union.
+Each has boundary at least $l-1$ in the deletion graph, by
+putting $v$ outside that corner. Submodularity bounds the sum of
+these boundaries by $2(l-2)$, a contradiction.
+\end{proof}
+

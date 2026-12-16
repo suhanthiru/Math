@@ -1,0 +1,14 @@
+{ k: 0, nf: 1, all: 1048576, pass: 0, trees: 0, nodes: 0 }
+{ k: 1, nf: 1, all: 524288, pass: 1762, trees: 2, nodes: 8 }
+{ k: 2, nf: 10, all: 2621440, pass: 48959, trees: 46, nodes: 98 }
+{ k: 3, nf: 64, all: 8388608, pass: 485262, trees: 4833, nodes: 11247 }
+{
+  k: 4,
+  nf: 285,
+  all: 18677760,
+  pass: 2387641,
+  trees: 99955,
+  nodes: 443615
+}
+Verified 104836 trees; at least two defects for all stated templates.
+{ total: 962598, blue: 54, red: 53 }

@@ -1,0 +1,15 @@
+# (10, 1, 0, 1) Totals { marked: 15, simple: 15, positive: 0, clean: 0, maps: 0, nodes: 1005 }
+# (10, 1, 1, 1) Totals { marked: 15, simple: 15, positive: 0, clean: 0, maps: 0, nodes: 435 }
+# (10, 1, 2, 1) Totals { marked: 15, simple: 15, positive: 0, clean: 0, maps: 0, nodes: 435 }
+# (18, 1, 0, 1) Totals { marked: 54, simple: 54, positive: 0, clean: 0, maps: 0, nodes: 56849 }
+# (18, 1, 1, 1) Totals { marked: 54, simple: 54, positive: 0, clean: 0, maps: 0, nodes: 48099 }
+# (18, 1, 2, 1) Totals { marked: 54, simple: 54, positive: 0, clean: 0, maps: 0, nodes: 47833 }
+# (20, 1, 0, 1) Totals { marked: 180, simple: 180, positive: 0, clean: 0, maps: 0, nodes: 442498 }
+# (20, 1, 1, 1) Totals { marked: 180, simple: 180, positive: 0, clean: 0, maps: 0, nodes: 411358 }
+# (20, 1, 2, 1) Totals { marked: 180, simple: 180, positive: 0, clean: 0, maps: 0, nodes: 397813 }
+# (22, 1, 0, 1) Totals { marked: 1023, simple: 1023, positive: 0, clean: 0, maps: 0, nodes: 5035667 }
+# (22, 1, 1, 1) Totals { marked: 1023, simple: 1023, positive: 0, clean: 0, maps: 0, nodes: 4789746 }
+# (22, 1, 2, 1) Totals { marked: 1023, simple: 1023, positive: 0, clean: 0, maps: 0, nodes: 4596501 }
+# (24, 1, 0, 1) Totals { marked: 5580, simple: 5580, positive: 0, clean: 0, maps: 0, nodes: 54810050 }
+# (24, 1, 1, 1) Totals { marked: 5580, simple: 5580, positive: 0, clean: 0, maps: 0, nodes: 51505897 }
+# (24, 1, 2, 1) Totals { marked: 5580, simple: 5580, positive: 0, clean: 0, maps: 0, nodes: 51327048 }

@@ -1,0 +1,60 @@
+
+\section{Conventions and exact reductions}\label{sec:maps}
+Let \(T=\{A,B,\ldots,O\}\) consist of \(n\) named terminals and a purifier \(O\). A graph has these terminals, optionally other vertices, and nonnegative undirected edge capacities. The entropy \(S(I)\) is the minimum cut capacity with precisely the terminals in \(I\) on one side. Thus \(S(I)=S(T\setminus I)\) and \(S(\varnothing)=0\). We work with the cone \(\HEC_n\) of graph entropy vectors \cite{bao,avis}, in the \(2^n-1\) coordinates indexed by the nonempty subsets avoiding \(O\). Juxtaposition denotes union of parties. In formulas listing normals we suppress \(S\).
+
+Orient every split away from \(O\), cancel common terms and collect identical terms. Write
+\[
+ Q(S)=\sum_I q_I S(I)
+   =\sum_{i=1}^a \alpha_i S(X_i)-\sum_{j=1}^b\beta_jS(Y_j),
+ \qquad \alpha_i,\beta_j\in\ZZ_{>0}.
+\]
+The inequality is \(Q(S)\ge0\). For a facet test divide the coefficients by their positive gcd. We use \emph{facet} for geometric primitivity, and \emph{primitive coefficients} for gcd one. We keep actual integer coefficients in statements about addition and divisibility.
+
+\begin{defn}[Integer contraction, {\cite[\S2.3]{real}}]
+A presentation replaces each positive or negative magnitude by a list of positive integer parts, each carrying the same region. Denote the displayed weights by \(l_i,r_j\). The occurrence words \(p_t,q_t\) record membership of \(t\in T\) in the displayed left and right regions. On a domain \(D\) of left bit strings containing the pins, an iCM is a bit-valued word map \(f\) with
+\[
+ f(p_t)=q_t\quad(t\in T),\qquad
+ \sum_j r_j\,|f_j(x)-f_j(z)|\le\sum_i l_i\,|x_i-z_i|
+ \quad (x,z\in D).
+\]
+The purifier pins are zero. The default domain is the entire left Boolean cube. A merged coordinate uses one bit at full weight. A unit block uses that many independent bits.
+\end{defn}
+
+The numbers \(\ell_t=\sum_{I\ni t}q_I\) and
+\(b_{tu}=\sum_I q_I|\ind_{t\in I}-\ind_{u\in I}|\)
+are the signed terminal masses and Bell values, respectively. The latter are evaluations on the unit edge \(tu\). In particular \(b_{tO}=\ell_t\). Balance means \(\ell_t=0\) for every named terminal, and superbalance means all \(b_{tu}=0\). Pin distances then agree. Purifying in a different terminal or relabeling acts by coordinate permutations and flips on both cubes. Those are isometries, and they preserve the domain described next.
+
+\subsection{Realizable inputs}
+For each coordinate choose its region if its bit is one, its complement in \(T\) otherwise. A word is \emph{realizable} if these chosen sides intersect pairwise. Equivalently, disjoint regions cannot both be on, an active region forces every superset on, and copies of one region agree. The remaining pair of choices, two complements, always contains \(O\).
+
+To see why this is the relevant domain, choose for each terminal set the inclusion-minimal minimizing shore. The intersection and union cut bound ensures uniqueness and nesting. For disjoint terminal sets use the cut bound on the two differences. In detail, the two differences are feasible, their total cost is at most the sum of the two minima, and minimality forces the original shores to be disjoint. Every graph vertex therefore has a realizable word. Applying \(f\) at each vertex gives feasible output shores. Summing contraction over edges with their capacities proves validity, including when the output has repeated terms.
+
+Conversely, pairwise consistency implies that each prescribed pair of bits occurs at a terminal. Any consistent prescription on \(m\ge3\) coordinates can be obtained by taking a coordinatewise majority of three words satisfying it except possibly at three different single coordinates, one exception per word. Induction gives a ternary tree with terminal leaves. Give all tree edges unit capacity, identifying equal terminal labels. In each cut problem, a subtree sends its majority value to its parent. Indeed forcing the subtree root to its other value costs at least one, so a single parent edge incurs precisely the disagreement cost with its preferred value after minimizing. Induction from the leaves gives a unique preferred value at the top, since the vote has odd size. This realizes the word, with the trivial one-coordinate and empty prescriptions handled directly.
+
+\subsection{Which direction is stronger?}
+Merging a left block restricts a map to a diagonal isometric subcube. Splitting a right block repeats the output bit isometrically \cite[\S2.4]{real}. Consequently merged left and unit right give the most permissive test among these integer partitions. On the realizable domain all left partitions are equivalent. Adding new pairs of terms or allowing arbitrary rational subdivisions goes beyond this comparison.
+
+For a unit block of capacity \(a\), let \(c\) be its number of ones. The count has distance \(|c-c'|\) at most the original Hamming distance. Replacing the block by \(c\) prefix ones followed by zeros attains that lower bound and fixes both pin values. Thus a unit right block is exactly an integer coordinate in \([0,a]\). The same two operations on the input, restricting to prefixes and conversely precomposing with counting, prove equivalence on the full cube to a product of integer paths. Intermediate values must be kept. On the realizable domain copies agree and the only possible counts are \(0,a\). A general weighted partition need not have an isometric section of its attainable masses.
+
+In mass coordinates let \(|x|=\sum_i x_i\) and \(d(x,z)=\sum_i|x_i-z_i|\). All subsequent distances use these units. On a cube or product of paths one can change coordinates successively along a shortest path. Thus it suffices to check the edges. On a proper subset the ambient distance is still the requirement. A shortest path within the subset, when available, justifies the same shortcut.
+
+For equal weights the following folding agrees with the extension principle of \cite{ext}. We give the full proof to specify exactly how the grouping and the intermediate counts are used.
+\begin{lem}[Compatible boxes]\label{lem:fold}
+Start with a box of integer coordinates \(0\le x_i\le a_i\), each of step \(s_i\mid a_i\), with distinct regions. Partition the axes into groups of equal step within each group. Impose within each group
+\[
+ X_i\cap X_j=\varnothing\ \Longrightarrow\ x_ix_j=0,\qquad
+ X_i\subsetneq X_j,\ x_i>0\ \Longrightarrow\ x_j=a_j .
+ \tag{B}\label{eq:box}
+\]
+The resulting set \(K\) has a pin-preserving nonexpansive retraction from the box. It contains shortest paths in the ambient metric and is closed under coordinatewise median.
+\end{lem}
+\begin{proof}
+For a disjoint pair subtract the smaller mass from both. This operation replaces \((u,v)\) by the positive and negative parts of \(u-v\), in that order. The distance between two results equals the absolute difference of the two scalar differences. For a nested pair transfer \(\min(x_i,a_j-x_j)\) from the smaller region to the larger. This is the same operation after reflecting the second coordinate. Both operations preserve the grid, fix every pin, fix \(K\) pointwise, and are nonexpansive. Sweep in a fixed order until all constraints hold, using a common number of sweeps for the finite box. A nontrivial move strictly decreases the lexicographic pair consisting of total mass and minus the sum of the masses times their region cardinalities. Termination follows.
+
+The componentwise minimum of two points lies in \(K\). Descend from each to this minimum, removing excess in increasing order of region size. When a superset is lowered, no remaining positive proper subset in the group can require it full. This constructs the shortest path. Finally two properties each true of at least two out of three words hold together in some word, proving the two constraints for the median.
+\end{proof}
+
+In particular, step one throughout with a single group gives an exact reduction for the full unit problem. Taking \(s_i=a_i\) and grouping by equal weights gives a sufficient and necessary reduction for the full merged problem. Imposing \eqref{eq:box} across \emph{all} endpoint coordinates gives exactly the merged realizable domain. The shortest-path proof works across different steps without any modification. The retraction proof uses equal steps and cannot justify this last extension in general.
+
+\subsection{What is scaled?}
+Fix a left presentation \(L\). Our multiplier \(k\) keeps these bits and multiplies their weights by \(k\), with output counts in \([0,k\beta_j]\). It is equivalently a map into the original right box on a mesh of \(1/k\). Multiplying all weights while keeping both sets of bits unchanged would make no difference to contractivity. Replacing the left as well by \(k\sum_i\alpha_i\) independent unit inputs is another, stronger test. For instance the merged input cube of \(T_8\) has 27 bits, while its unit input cube has 38. On the realizable domain the two conventions agree at every scale.

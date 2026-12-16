@@ -1,0 +1,11 @@
+{
+  "parents": 155,
+  "doublings": 11160,
+  "eligible_edges": 448,
+  "colored_deletions": 442,
+  "coarse_children": 12,
+  "tested_children": 12,
+  "tested_marks": 24,
+  "path_nodes": 24,
+  "hits": 0
+}

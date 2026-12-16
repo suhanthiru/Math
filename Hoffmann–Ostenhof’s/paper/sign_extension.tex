@@ -1,0 +1,201 @@
+\subsection{Keeping the signs in the walk count}\label{sec:20}
+
+We now improve the bound by one even step. This part uses an
+additional finite certificate. The argument for $k\le18$ above does
+not depend on it.
+
+\begin{theorem}\label{thm:twenty}
+If some even 2-factor admits alternating signs with $k\le20$, the
+graph has a removable edge.
+\end{theorem}
+
+By Theorem~\ref{thm:sign} a counterexample to this assertion would
+have a connected component with $k=20$. Work in that component.
+All ideals considered below contain every source and no sink.
+As before, size counts vertices of $D$, before expanding the matching.
+
+\begin{lemma}\label{lem:walkgap}
+No ideal has size $p$ in the integer interval $[48,66]$.
+\end{lemma}
+\begin{proof}
+In the graph induced by the expanded ideal, distinguish three
+groups of vertices.
+\begin{itemize}
+\item $S$ consists of the twenty positive ends of source edges.
+\item $R$ consists of the $p-10$ positive ends of mixed edges.
+\item $N$ consists of the $p-10$ negative ends of mixed edges.
+\end{itemize}
+Every vertex has its matching edge. This goes between $S$ vertices
+or between $R$ and $N$. Both factor edges are present at each $N$
+vertex by predecessor closure. Split $S$ and $R$ into letters
+$S_t,R_t$ according to the number $t=0,1,2$ of factor edges present.
+In particular, leaves are allowed.
+
+Use the seven letters in order $S_0,S_1,S_2,R_0,R_1,R_2,N$.
+For each possible word $w$ of a nonbacktracking walk of length at
+most seven let $x_w$ count the oriented walks with that word.
+A word includes the edge types between the letters, $0$ for factor
+and $1$ for matching. Identify $x_w$ with $x_{w^{\rm rev}}$.
+Even a palindromic word counts both orientations. We only use the
+following relations.
+
+For a word of length less than seven in edges, let $d$ be the number
+of incidences of edge type $a$ at the last letter, less one if the
+last step had type $a$. For $d>0$ we have
+\begin{equation}\label{eq:extension}
+  \sum_{v} x_{wav}-d x_w=0.
+\end{equation}
+Here $v$ runs over the permitted next letters. From $N$ the factor
+neighbors have letters $S_1,S_2,R_1,R_2$ and the matching neighbors
+have letters $R_0,R_1,R_2$. From $S_t,R_t$ factor neighbors have
+letter $N$. The matching neighbor of $S_t$ is any $S_i$ and that of
+$R_t$ is $N$.
+
+Next take an initial one-edge word $e$ up to reversal and a group
+$J\in\{S,R,N\}$. Let $m_e$ be two if the two letters in $e$ agree
+and one otherwise. Then
+\begin{equation}\label{eq:ball}
+   m_e\sum_w x_w - |J|\,x_e\le0.
+\end{equation}
+Sum over \emph{oriented words} of lengths one through seven starting
+with $e$ or its reversal and ending in $J$, counting a word once.
+Indeed there are $x_e/m_e$ undirected edges of this type. For each,
+the two trees of extensions have distinct endpoints by girth at
+least fourteen. The one-step walks already count the two central
+vertices. At most $|J|$ endpoints are in group $J$.
+
+Here are the precise details of the finite linear combination used
+to finish the proof. Generate the words from the single letters in
+the stated order, then by increasing length. For a fixed length
+process parent words in generation order, trying edge types $0,1$
+in turn and child letters in increasing order. Generate
+\eqref{eq:extension} once per oriented parent and type with $d>0$.
+Generate \eqref{eq:ball} for each nonempty sum, sorting by the
+lexicographically smaller orientation of $e$, then group $S,R,N$.
+Thus there are $6\,156$ columns up to reversal, $5\,615$ equalities
+and $37$ inequalities.
+
+In \texttt{certificates/sign\_walks.json.gz} the key $p$ gives
+integer multipliers in this row order, equalities first. Multiply
+and sum. The inequality multipliers are nonnegative. All coefficients
+on walks of positive length in the resulting form are nonnegative.
+Let $a,b,c$ be the minimum coefficients of the single letters in
+groups $S,R,N$, respectively. The exact check gives
+\[
+ 20a+(p-10)(b+c)>0
+\]
+in every case. This contradicts the nonpositive sum. As checks on
+reproduction, the least of these lower bounds is $16\,648$ at $p=66$,
+and at $p=48$ we obtain the triple
+\[
+(a,b,c)=(-33\,364\,102,-15\,222\,589,32\,790\,979).
+\]
+The script \texttt{code/sign\_walks.py} collects the coefficients
+row by row. An independent calculation in \texttt{code/audit\_walks.py}
+computes each column from its two orientations and their prefixes.
+Only integer operations enter either check.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:twenty}]
+Take the first prefix of a topological ordering to have size at least
+$48$, keeping sources first and sinks last. There are at least $117$
+vertices before the sinks. Let $I$ be this ideal, so $|I|\ge67$.
+Removing \emph{any} maximal component of $I$ of mixed vertices
+leaves an ideal. The last added component has size at least $20$,
+since the preceding prefix had size at most $47$.
+
+Consider any component $C$ of size $s\ge20$ whose strict predecessor
+ideal $U$, including all sources, has size $p\le47$. Write $b$ for
+its number of incoming arcs. Of its immediate predecessors let
+$u,h,t$ be the numbers of sources, mixed singletons and nonsingletons.
+The argument in Theorem~\ref{thm:sign} gives
+\begin{align*}
+ 20\le s\le 2b-2,\quad b=u+h+t\le20,\qquad
+ 4u+2h+4t &\le40,\\
+ 0\le u\le10,\qquad 10+h+7t\le p&\le47.
+\end{align*}
+The expanded $C$ has $2s$ vertices and boundary $2b$.
+In the expanded $U$ each of the $u$ source predecessors is an isolated
+matching edge, since all its outgoing arcs leave $U$. Remove both
+ends of each such edge and the positive leaf of every one of the $h$
+mixed singletons in this count. The remaining order and boundary are
+$2p-2u-h$ and $40-4u-h$, respectively.
+
+For transparency write $M(P,K)$ for the test which accepts if $P<K$
+or if $P\ge K$ and \eqref{eq:interval} holds with $(p,k)=(P,K)$,
+allowing half-integers. The tests just proved necessary are
+\[
+ M(s,b),\qquad M(p-u-h/2,20-2u-h/2),\qquad p+s\notin[48,66].
+\]
+The last is Lemma~\ref{lem:walkgap} on $U\cup C$.
+Substitution leaves just
+\begin{equation}\label{eq:last}
+   (s,b,u,h,t,p)=(20,14,0,14,0,24)
+       \quad\text{or}\quad(20,14,0,14,0,25).
+\end{equation}
+This finite arithmetic can be reproduced by looping over $s=20,\ldots,38$,
+$b=\lceil(s+2)/2\rceil,\ldots,20$, $u=0,\ldots,\min(10,b)$,
+$t=0,\ldots,b-u$, setting $h=b-u-t$, then trying the stated range
+of $p$ and retaining exactly the displayed conditions. The function
+\texttt{jumps} performs these tests with fractions.
+
+Apply \eqref{eq:last} to the last component added to $I$. It has
+size $20$, so $|I|=67$. For any maximal mixed component of $I$,
+removal leaves at most $47$ vertices, by Lemma~\ref{lem:walkgap}.
+Thus \eqref{eq:last} applies to each of them. There must be at least
+two, as otherwise $I$ would consist of just one such component, its
+predecessors and the sources, totaling at most $45$. There cannot be
+three, since even with only the ten sources this would require at
+least $70$ vertices.
+
+Delete those two maximal components. The remaining $27$ vertices
+are the union of their two ideals $U$. Each $U$ consists of ten
+sources and fourteen or fifteen mixed vertices, at least fourteen
+of which are maximal singletons. Indeed its possible one additional
+vertex cannot belong to a nonsingleton component. Each mixed vertex
+nonmaximal in the union must be nonmaximal in one of the two ideals,
+since they are closed under predecessors. Thus at least fifteen of
+the seventeen mixed vertices are maximal singletons. Strip their
+positive leaves, choosing exactly fifteen. The new order is $39$
+and the boundary is $25$. But $M(39/2,25/2)$ fails. This is the
+final contradiction.
+\end{proof}
+
+\subsection{A bound that grows with girth}
+
+\begin{corollary}\label{cor:largegirth}
+In a counterexample of girth at least $2r+2$, with integer $r\ge6$,
+every even 2-factor and choice of alternating signs satisfies
+\[
+            k>\frac{3\cdot 2^r}{2r}.
+\]
+\end{corollary}
+\begin{proof}
+For $r=6$ this follows already from Theorem~\ref{thm:sign}.
+Let $r\ge7$, put $N=2^r$, and suppose $k\le3N/(2r)$. Restrict to a
+connected component, using $k$ for its own count. We can assume
+$k\ge4$. There are at least $2N-1$ matching edges by the elementary
+girth bound. Every mixed strong component has size at most $2k-2$
+by the predecessor argument. Taking the first prefix reaching
+$N-k$ gives an ideal of size $p=N+x$ with $|x|\le k$, since the
+sources alone have size $k/2$ and there are enough vertices before
+the sinks.
+
+The proof of Lemma~\ref{lem:moore} applies with the sum through $r$
+in place of six. Put $z=3(p-k)/(3p-k)$. For $j\ge1$ the line through
+the values of $L$ at $j-1,j$ gives
+$L(jz)\ge 2^j(1-jk/(3p-k))$. Hence
+\[
+ p\ge 2N-1-\frac{(2N(r-1)+2)k}{3p-k}.
+\]
+After subtracting $p$ and multiplying by $3p-k$ the right side
+minus the left becomes
+\begin{align*}
+ &3N(N-1)-((2r-1)N+1)k-3x^2+(k-3)x\\
+ &\qquad\ge 3N(N-1)-(2r-1)Nk-4k^2\\
+ &\qquad\ge \frac{3N^2}{2r}\left(1-\frac{6}{r}\right)-3N>0.
+\end{align*}
+The last inequality uses $2^r(r-6)>2r^2$, true at $7$ and preserved
+by incrementing $r$ since the left side more than doubles. This
+contradicts the walk bound.
+\end{proof}

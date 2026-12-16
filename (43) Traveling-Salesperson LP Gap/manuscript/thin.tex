@@ -1,0 +1,269 @@
+\section{Why the smaller formula does not persist}\label{sec:thin}
+
+In the absence of a three-unit cut one might expect the ladder
+formula to give the right answer at every excess. The following
+theorem disproves that extrapolation. The example gets exponentially
+close to $4/3$ while its entire fractional subgraph stays connected.
+
+\begin{theorem}\label{thm:thin}
+For each row of the following table and each indicated integer $r$
+there is an extreme point $x$ with
+\[
+ n=N+4(r+1),\qquad k=k_0+3(r+1),\qquad
+ \beta(x)=\frac4{3+\epsilon},\qquad
+ \epsilon=\frac{1}{d\,2^r}.
+\]
+The edges of weight strictly between zero and one connect all
+vertices. In particular there is no cut consisting solely of units.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$k_0$ & $N$ & $d$ & minimum $r$ & initial $k$\\\midrule
+5&8&3&2&14\\
+7&11&6&1&13\\
+8&12&8&1&14\\
+9&13&12&1&15\\
+\bottomrule
+\end{tabular}
+\end{center}
+For every $k\ge17$ one of these points has $\beta(x)>\rho_k$.
+The construction and the distribution attaining the bound have
+polynomial size.
+\end{theorem}
+
+Pritchard \cite[Section 4]{Pritchard} previously constructed
+subtour vertices with exponentially small entries using Fibonacci
+numbers. The issue here is the effect on compulsory walks. We
+arrange a specific cut around the small entry, and use the same
+recursion for the points and for their optimal distributions.
+
+\paragraph{Replacement.}
+At a vertex of degree three suppose the incident weights are
+$1,1-z,z$ in the order of its neighbors $u,v,w$, where $0<z<1$.
+Replace the vertex by $a,b,c,A,B$. Retain $cu$ of weight one
+and $av$ of weight $1-z$. Split the last link into $Aw,Bw$ of
+weight $z/2$ each. The six internal weights in order are
+\begin{equation}\label{eq:five}
+\begin{array}{c|rrrrrr}
+ &aA&bB&ab&ac&bc&AB\\ \hline
+ x&1&1&z/2&z/2&1-z/2&1-z/2.
+\end{array}
+\end{equation}
+This adds four vertices and seven links, increasing the excess by
+three.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(315,158)
+\small
+\put(16,86){\circle*{4}}\put(6,83){$v$}
+\put(16,86){\line(1,0){86}}
+\put(48,92){$1-z$}
+\put(102,86){\line(1,1){42}}
+\put(144,128){\line(1,-1){42}}
+\put(102,86){\line(1,0){84}}
+\put(102,38){\line(1,0){84}}
+\put(102,38){\line(2,-1){42}}
+\put(186,38){\line(-2,-1){42}}
+\put(88,111){$z/2$}\put(170,111){$1-z/2$}
+\put(134,91){$z/2$}\put(123,44){$1-z/2$}
+\put(89,14){$z/2$}\put(178,14){$z/2$}
+{\color{MidnightBlue}\linethickness{1.7pt}
+\put(102,38){\line(0,1){48}}\put(186,38){\line(0,1){48}}
+\put(144,128){\line(0,1){23}}}
+\put(102,86){\circle*{5}}\put(94,91){$a$}
+\put(186,86){\circle*{5}}\put(193,83){$b$}
+\put(144,128){\circle*{5}}\put(151,127){$c$}
+\put(102,38){\circle*{5}}\put(91,34){$A$}
+\put(186,38){\circle*{5}}\put(192,34){$B$}
+\put(144,17){\circle*{4}}\put(140,4){$w$}
+\put(144,151){\circle*{4}}\put(151,148){$u$}
+\put(241,73){\color{MidnightBlue}\linethickness{1.7pt}\line(1,0){20}}
+\put(267,70){unit}
+\end{picture}
+\caption{One replacement. For the final step $1-z=\epsilon$.
+The cut of $a,b,c$ consists of the three thick edges and $av$.}
+\label{fig:thin}
+\end{figure}
+
+To verify feasibility first identify the three old neighbors in
+the local picture to a single vertex. The resulting six-vertex
+vector has degrees two and depends affinely on $z$. At $z=0$ it
+is a single cycle. At $z=1$ it consists of two half-weight
+triangles joined by three units. These are feasible, hence so are
+the intermediate vectors. Gluing this vertex to the original
+degree-three vertex means removing both and identifying
+corresponding edge ends, splitting the $z$ port as indicated.
+A cut that splits both remaining shores has internal weight at
+least one on each. Indeed the two sides of an internal division
+have exterior weights $s,2-s$, so the internal weight is at least
+$\max(s,2-s)$. All other cuts lift to the old point or the local
+one and degrees are unchanged.
+
+The five-vertex set has tight cut. In a convex decomposition
+contract it, summing parallel weights. The projections are feasible
+and hence identical by old extremality. The units stay fixed.
+The degree equations at $A,B$ now fix $Aw,Bw$ equally and fix
+$AB$. The three remaining triangle weights are uniquely determined
+by degrees. This proves extremality. Connectivity of the fractional
+graph also propagates provided that removing the replaced vertex
+leaves it connected. The parts $a,b,c$ and $A,B$ attach via
+$v$ and $w$ respectively. After the replacement we may even
+remove $A$, since $B$ still attaches directly to $w$.
+
+\paragraph{Invariant.}
+Use unnormalized row weights of total $M=3+\epsilon$ with loads
+bounded by $4x$. At a specified vertex let the incident weights
+be $1,1-t,t$. Require that the unit be positive with total load
+four. The $t$ edge is used at most once per row with total load
+$4t$. It is never odd together with the $1-t$ edge. By parity the
+masses on the two fractional ports, in order $00,01,10,11$, are
+\begin{equation}\label{eq:thinmass}
+           1-\epsilon,\quad 4t,\quad 2+2\epsilon-4t,\quad 0 .
+\end{equation}
+Here and below unit multiplicities are one or two. All other units
+are compulsory throughout.
+
+We specify the four starting points and their laws by finite
+certificates \file{cert/seed5.json}, \file{cert/seed7.json},
+\file{cert/seed8.json} and \file{cert/seed9.json}. Their selected
+vertices have $t=1/d$. The most restrictive interval needed is
+$0\le\epsilon\le 1/(d\,2^{r_{\min}})$, using the minimum $r$ of the
+corresponding row. The first seed allows the slightly larger upper
+endpoint $1/9$. The two endpoint laws have respectively
+$(7,7),(10,10),(9,10),(11,11)$ terms. Linear interpolation
+preserves the invariant. Here are the finite checks, implemented
+in \file{src/check_halve.py}.
+\begin{enumerate}
+\item For the edge list with integer numerators over $d$, check
+degrees and all cuts up to complementation. Check full column
+rank on the support of the degrees, unit coordinates and tight
+cuts by elimination modulo $1\,000\,000\,007$. Check fractional
+connectivity. The selected vertex lies on a fractional cycle,
+as verified also by testing connectivity after removing it.
+\item Divide each row weight by the file's scale. Check the total,
+all loads, parity, connectedness, compulsory units and the
+invariant above. The row strings follow the supplied edge order.
+\end{enumerate}
+
+\paragraph{The halving step.}
+Apply \eqref{eq:five} with $z=t$. The new specified vertex is $A$
+and the new small edge $Aw$ has weight $t/2$. At each step
+$t\le1/3$ and $\epsilon\le t/2$.
+In the following table $ij$ gives the old parities on the unsplit
+and split fractional links. The third column gives counts in the
+order of \eqref{eq:five}. Keep old exterior multiplicities.
+On an odd split port use the indicated destination. Even copies,
+if present, are kept together with either destination equally likely.
+\[
+\begin{array}{cccr}
+\toprule
+ ij&\text{destination}&\text{internal counts}&\text{mass}\\\midrule
+ 00&-&110111&2t\\
+ 00&-&220022&1-\epsilon-2t\\
+ 01&A&121010&2t\\
+ 01&B&210012&2t\\
+ 10&-&110011&2+2\epsilon-4t\\
+\bottomrule
+\end{array}
+\]
+The masses are nonnegative and give \eqref{eq:thinmass}.
+The internal graphs are connected, and the five degrees are
+even with the exterior parities $i,j,i\xor j$ included at the
+respective destinations and $c$. Both units are used in every
+row. The six loads are $4,4,2t,2t,4-2t,4-2t$.
+The only row using $Aw$ has $AB$ even. This proves the invariant
+at $A$.
+
+\paragraph{Closing step.}
+After $r$ halvings, $t=\epsilon$. Use the same replacement with
+$z=1-\epsilon$, so the small edge now goes to $a$ unsplit.
+The input masses are ordered as before, with the two bits
+interchanged. Use the following table, interpolating its columns
+linearly in $\epsilon$. An entry of zero requires no row.
+\[
+\begin{array}{cccrr}
+\toprule
+ij&\text{destination}&\text{internal counts}&0&1/9\\\midrule
+00&-&110111&1&4/9\\
+00&-&111021&0&4/9\\
+01&A&121010&1&4/9\\
+01&A&210011&0&4/9\\
+01&B&211100&1&4/9\\
+01&B&120101&0&4/9\\
+10&-&111101&0&4/9\\
+\bottomrule
+\end{array}
+\]
+At both endpoints one checks connectivity, parity, positive units,
+unit loads four and the remaining loads at most
+$2z,2z,4-2z,4-2z$. The odd split port is assigned equally between
+$A$ and $B$ in total. Dividing even copies fairly as well charges
+each new port half the old load. Matching the old and new rows
+within each parity event proves the upper bound $4/M$.
+The cut of $\{a,b,c\}$ now costs $M$ in the fractional point.
+Any compulsory walk has even crossing count at least three,
+hence at least four. This proves equality.
+
+All local counts, row parities and connectivity after contracting
+the two positive units are checked in \file{lean/Halve.lean}
+by kernel reduction at the two closing endpoints and the three
+vertices of $0\le t\le1/3,\ 0\le\epsilon\le t/2$.
+The interpolation and graph induction are outside Lean.
+At each halving the split link is used at most once. Greedy
+matching within each parity event by subdividing intervals
+therefore adds only a constant number of rows. The closing
+step can at most double the resulting list plus a constant.
+A common denominator for the masses has polynomial bit length.
+
+Finally $4/(3+\epsilon)>\rho_k$ exactly when $d2^r>2k-5$.
+For $k=17,18,19$ take $(k_0,r)=(8,2),(9,2),(7,3)$, giving
+$d2^r=32,48,48$. Increasing $r$ by one doubles the left side
+and adds six to the right. This proves \cref{thm:thin}.
+
+\subsection{A positive metric realizing the strict comparison}
+In the example at excess 17, lengthen each of the three units of
+the displayed cut to $h=512$ links. The order becomes $n=1557$.
+Map the old vertices of each shore to one endpoint of a graph
+of three internally disjoint $h$-edge paths between two vertices.
+Map the interiors of the three chains to the corresponding path
+interiors. Give the cities the shortest-path distances of their
+images with unit lengths, plus $\eta=1/(8n)$ on each distinct
+pair. This is a positive metric. The old fractional subgraph
+was connected, so any cut consisting only of units in the new
+point keeps all old vertices on the same side and is even.
+The lifted point remains extreme by \cref{lem:suppress}.
+
+Before the uniform addition the optimum subtour cost is $3h$.
+Indeed lift each fractional link to shortest paths on the
+three-arm graph. Along any arm the loads on any two distinct
+segments sum to at least two, by the cut isolating the internal
+interval between them. Averaging gives load at least $h$ there.
+For equality use the three arms with distinct endpoint cities,
+join their ends on each side by a half-weight triangle and insert
+remaining cities by subdivisions of units at zero extra cost.
+For the optimum tour an even connected lifted walk has constant
+parity along each arm and an even number of odd arms. An even arm
+has cost at least $2(h-1)$, an odd arm at least $h$. This gives
+$4h-2$, attained by taking two arms once and doubling the third
+except one omitted segment, then shortcutting and inserting all
+cities at their images.
+
+The uniform addition contributes $n\eta=1/8$ to all three
+objectives. The constructed point pays an additional $h/32$
+on its small crossing link. Thus
+\[
+       C=16369/8,\qquad cx=12417/8,\qquad L=12289/8,\qquad
+       \frac C{cx}=\frac{16369}{12417}>\frac{29}{22}=\rho_{17}.
+\]
+This comparison uses the constructed \emph{feasible} extreme
+point. It is not optimal in this metric. The actual gap $C/L$
+is strictly below $4/3$.
+The explicit vectors, metric map and tour are in
+\file{cert/thin_metric.jsonl.gz}. For additional checks,
+\file{cert/thin.jsonl.gz} includes the full compulsory laws
+through an example with 100 halvings. The checker tests the
+degree and cut conditions by integral flows, tight rank on the
+cores and every row and load. It independently compares distances
+to breadth-first search on the three paths.

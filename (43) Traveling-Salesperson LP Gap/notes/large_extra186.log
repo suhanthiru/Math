@@ -1,0 +1,4 @@
+CENTER n=18 orders=2 triple=0 exceptions=2 terms=0 steps=58 columns=538 peak=270 seconds=0.01
+CENTER_CHECK n=18 total=2 uniform=0 triples=0 exceptions=2 terms=0 peak=0 seconds=0.00
+EXTRA_GENERATED 18 2 {1: 2} 21.09
+REPAIRED q18_06of32 {'extra': 2, 'factors': 0, 'tables': 2} {'terms': 42, 'witnesses': 2, 'families': 2, 'one_box': 2, 'records': 2, 'graphs': 2}

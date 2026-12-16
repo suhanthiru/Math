@@ -1,0 +1,296 @@
+\section{Reconstruction and exact rotation searches}\label{sec:search}
+
+\subsection{Conventions and a positive control}\label{sec:witness}
+
+A rotation system lists the neighbors at every vertex in cyclic order.
+Use the permutation of directed edges
+\[
+          \phi(u,v)=(v,\operatorname{next}_v(u)).
+\]
+Record the tails on each orbit, omitting the repeated starting point.
+Thickening a vertex to an oriented disk and each edge to an untwisted
+band, then filling every boundary orbit by a disk, gives the
+orientable cellular embedding. For a connected graph this has genus
+$(2-V+E-F)/2$, where $F$ is the orbit count. Simultaneously reversing
+all cyclic orders reverses the orientation. Reversing only selected
+orders can change the surface.
+
+Our checker tests adjacency, connectedness, all directed edges,
+absence of a repeated vertex on each orbit, and the sets of common
+vertices and common unoriented edges for every pair of orbits. For
+weak maps it also tabulates edge contacts of opposite faces at each
+site. Thus the same implementation can check the hypotheses before
+gluing and the full conclusion afterward.
+
+Here are explicit instructions to recover the 54-vertex graph $G_3$.
+They suffice even without access to the supplement \cite{supp}.
+Labels in these instructions start at zero. The Blanu\v{s}a graph $B$
+in \cite[\S4]{U} has graph6 string
+\begin{center}
+\verb|Q???C@?GCoOoDO[?CcAO_?k?J??|.
+\end{center}
+Contract $\{3,13\}$ and $\{6,16\}$. Put the sites last and number the
+ordinary vertices by the following sequence of original labels.
+\[
+ 0,7,1,2,10,11,4,5,8,9,12,14,15,17.
+\]
+Use the following rotation, reading down each column.
+\begin{center}\small
+\begin{tabular}{r@{\quad}l@{\qquad}r@{\quad}l@{\qquad}r@{\quad}l@{\qquad}r@{\quad}l}
+\toprule
+0&$1,4,5$ &4&$0,6,14$ &8&$2,11,15$ &12&$2,6,9$\\
+1&$0,10,13$ &5&$0,15,7$ &9&$3,12,15$ &13&$6,1,15$\\
+2&$14,12,8$ &6&$4,13,12$ &10&$14,1,7$ &14&$4,2,10,3$\\
+3&$14,11,9$ &7&$5,11,10$ &11&$3,7,8$ &15&$5,9,13,8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each arm use the following rotation. Smoothing vertex 20 in opposite
+pairs recovers $\mathrm{Sn}_7$ with selected edges $\{0,1\}$ and
+$\{17,19\}$.
+\begin{center}\small
+\begin{tabular}{r@{\quad}l@{\qquad}r@{\quad}l@{\qquad}r@{\quad}l}
+\toprule
+0&$6,2,20$ &7&$8,1,11$ &14&$15,16,13$\\
+1&$3,20,7$ &8&$7,2,4$ &15&$18,14,12$\\
+2&$8,9,0$ &9&$12,2,11$ &16&$14,19,3$\\
+3&$16,1,4$ &10&$5,11,13$ &17&$20,12,13$\\
+4&$8,5,3$ &11&$10,9,7$ &18&$19,15,6$\\
+5&$10,4,6$ &12&$17,9,15$ &19&$18,20,16$\\
+6&$18,5,0$ &13&$10,17,14$ &20&$0,17,1,19$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At both core rows $14,15$ use the arm endpoints $17,0,19,1$ in
+the order printed for the core. This reverses the order at the arm.
+Drop the sites, offset the arm labels by 14 and 34 respectively, and
+substitute the new neighbors in the vacated positions. The two
+opposite pairs at each site go to the two specified pairs. This gives
+all edges and every rotation of the result. The arm has no opposite
+contact and realizes $\B,\C$ with ten colorings each modulo global
+permutation, as found by fixing the colors on one triangle and extending
+over adjacent ones. This is also the explicit $\BC$ patch used in
+Proposition~\ref{prop:boundary}.
+
+For the second genus-three construction we start with the spherical
+Petersen center, with three contracted vertices forming a triangle.
+Its rows in order are
+\[
+ (123),\ (560),\ (064),\ (450),\ (6532),\ (1346),\ (1542).
+\]
+Here each digit is one neighbor. Reflect every row of the above arm
+and relabel $0,\ldots,20$ by the list
+\[
+ 7,18,17,5,16,8,15,9,1,6,0,19,13,14,4,11,12,3,2,10,20.
+\]
+At each of the last three core rows use $3,18,10,7$. The offsets are
+$4,24,44$. For a site-to-site edge join the two indicated arm vertices
+to one another. The graph has order 64.
+
+For each resulting graph the constructed rotations agree vertex by
+vertex up to cyclic shifts with the published ones. Comparing the
+oriented orbits with the published polygons gives the following
+results. The two genus-four graphs provide further controls.
+\begin{center}
+\begin{tabular}{lrrrrcc}
+\toprule
+Map & $V$ & $E$ & $F$ & $g$ & weak & polyhedral\\
+\midrule
+$B'$ &16&25&9&1&yes&no\\
+$\mathrm{Sn}_7'$ &21&32&11&1&yes&yes\\
+$G_3$ &54&81&23&3&yes&yes\\
+$G_{64}$ &64&96&28&3&yes&yes\\
+$G_4$ &66&99&27&4&yes&yes\\
+$G_{76}$ &76&114&32&4&yes&yes\\
+Even example of \cite{even} &18&27&7&2&no&no\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last row each facial cycle is simple, but some two faces share
+three edges. The corresponding primal triangulation has parallel
+edges. This example is a useful test of which question is being
+answered. $B'$ illustrates the importance of checking only the weak
+conditions on the core.
+
+The files \file{results/G3.json} and \file{results/G64.json} give the
+input graphs, label permutations, core and arm maps, attachments,
+final edge lists, rotations and facial cycles. The raw supplement
+uses one-based map rows and repeats the initial vertex in each polygon.
+An independent reconstruction starts with the polygons and infers
+every successor from the triple of consecutive vertices. It verifies
+that the inferred permutation at each vertex is a single cycle, checks
+incidences and intersections again, and reconstructs the edges of the
+dot product independently of the face tracer.
+
+\subsection{Certificates of noncolorability}
+
+A cubic graph is Tait colorable exactly when some perfect matching
+has only even cycles in its complement. One color gives the matching,
+and conversely the remaining circuits can be colored alternately.
+For the Petersen graph, $B$, $\mathrm{Sn}_7$, and the even control
+there are respectively $6,20,27,19$ perfect matchings. In every case
+the files \file{results/*.odd.json} give an odd complementary cycle
+for each matching. To decode a matching take the least unused vertex
+and the next listed mate, and remove both. To verify completeness,
+branch on every possible unused neighbor at each such step.
+The verifier regenerates this set, removes each listed matching
+exactly once, and requires that nothing remain. Each cycle is checked
+against the edges outside its own matching.
+
+The construction argument consequently proves uncolorability of both
+assembled graphs. We also enumerated all $3\,662$ and $13\,509$
+perfect matchings of $G_3$ and $G_{64}$, respectively, with no
+even complement. A separate check works directly with edge colors.
+Process vertices in any fixed order and keep the colors of precisely
+the edges with one processed endpoint. At the next vertex try all
+permutations consistent with the already colored incident edges.
+Forget the edges now internal, combining equal states by adding their
+counts. Induction on the number of processed vertices counts exactly
+the partial colorings. The final count is zero for each of the four
+published cubic maps. A positive control gives six for $K_4$.
+
+\subsection{The two rotation enumerations}
+
+For a cubic input of order $n$ with a single contracted edge, there
+are $n-2$ cubic vertices left and one site. Its neighbors alternate
+in the order determined by the selected edge. Modulo simultaneous
+reversal we fix the order there. Each cubic vertex has a binary
+choice, giving $2^{n-2}$ possibilities. Similarly for an arm there
+are $2^n$. In the checks involving several sites we fix only the first
+one and try both senses at the others. A separate run on small inputs
+also tries the two nonalternating orders for a single site.
+
+The first implementation, \file{src/rotation.rs}, traces the orbits
+one dart at a time. A turn at a vertex without an order branches on its
+two choices. Once decided, that order applies to every turn there.
+Start each new orbit on an unused dart from a vertex with assigned
+order. Such a dart exists by connectivity if any dart remains.
+We reject repeated tails, used darts other than a return to the
+starting dart, a second meeting with a completed face, and using
+both directions of an edge on the same face. An orbit needs at least
+three darts. Its length is at most $F-1$ because the neighbors across
+its edges must all be distinct, where $F=2-2g-V+E$ is prescribed.
+Reserve at least three darts for each still unstarted orbit. Accept
+exactly $F$ complete orbits using every dart. All rejections are
+necessary, and every complete rotation fixes its branch at every
+step.
+
+The second implementation, \file{src/paths.rs}, begins with one path
+per dart. A local order sets all successors at one vertex and hence
+concatenates paths or closes circuits. A path remembers its set of
+tails and the other paths containing the opposite darts. Joining
+two different paths is impossible if their tail sets intersect,
+if they already meet across an edge, or if their neighbor sets
+intersect. In the last case the future face would have two edges
+in common with another or would use an edge twice. Reject also a
+length above $F-1$. These violations persist under further joins.
+A closed path needs no further extension. At full assignment count
+components and require $F$. Reversing a search step restores the
+previous path data.
+
+The second search can impose the known short faces before branching.
+In a simple triangle-free input the relevant cycles are the fours
+and fives of the modified graph missing the site, and cycles of
+length at most four turning between consecutive slots at the site.
+They are chordless. In the latter case a chord from the site to the
+opposite vertex in a square would put two adjacent ordinary vertices
+on opposite slots of the site. Their edge was removed in an arm, or
+would have made a triangle before contraction. Any other chord gives
+a triangle away from the site. Lemma~\ref{lem:break} applies, with
+at most five breaks. Each forced face sets relative binary signs on
+its vertices, since it can be read in either direction. Solve these
+equalities and inequalities modulo two by propagation. A contradiction
+excludes the input, and a consistent component has one bit. Fix the
+component of the site up to simultaneous reflection. The code counts
+a pruned subtree with $b$ free bits as $2^b$ assignments and checks
+the sum against the original power of two for every consistent input.
+
+\subsection{Comparison with existing searches}\label{sec:compare}
+
+The following are counts of marked choices admitting a weak map,
+independent of the number of rotations per choice.
+\begin{itemize}
+\item For the nine snarks through order 20 there are $2\,919$
+unordered pairs of edges with distinct endpoints. On the torus,
+exactly eight pass the first two map tests, all alternating, all of
+order 20. Five pass the opposite-face test. For each successful pair
+the full $2^{20}$ sign vectors were independently scanned in Gray
+order, following predecessors in place of successors.
+\item For Petersen the 15 single edges and 75 independent pairs give
+no weak alternating center on the sphere or torus. Among 145 triples,
+20 give a sphere center. For $B$ none of 27 single edges works and
+exactly two of 297 pairs give a torus center. These reproduce
+\cite[\S3]{U}. The first and second genus-two alternatives were
+also tested directly through orders 24 and 22, respectively. For
+the two-site test there were $17\,241$ marked choices, of which
+22 failed simplicity. None passed.
+\item For a colorable 22-vertex control from \cite{notes}, the unique
+successful mark is $\{20,21\}$. The file \file{results/differential.json}
+adds 71 marked contractions with $466\,496$ sign vectors and twelve
+successful rotations. Literal enumeration agrees with the two
+searches, including the variant disabling forced signs in the
+second. The program also checks deliberate errors in witness data.
+\end{itemize}
+
+\subsection{Catalogue extension}\label{sec:catalog}
+
+We use the House of Graphs snark lists \cite{HoG,BVO} at cyclic
+edge-connectivity at least four, with girth at least four through
+order 36 and at least five at order 38. Catalogue completeness is
+an explicit dependency. No completeness claim is inferred from
+hashes. Lemma~\ref{lem:reduced} allows the first restriction, and
+the square calculation in Section~\ref{sec:expand} handles the
+missing girth-four part of order 38.
+
+We use the short-cycle test of \cite[{\ttfamily SEARCH.md}]{notes},
+based on \cite[Lem.~2]{BTC}. For each four- or five-cycle $C$ in
+the cubic input record $I_C$, its edges, and $L_C$, the edges leaving
+its vertices. For a mark $m\notin L_C$ the cycle after contraction
+is forced facial. This follows by Lemma~\ref{lem:break} as above,
+also for a square containing the mark, which contracts to a triangle.
+Two distinct eligible cycles remain distinct since the other edges
+retain their identities. For $J=I_C\cap I_D$ of size at least two,
+the necessary condition is
+\[
+       m\in L_C\cup L_D\cup
+       \begin{cases} J & |J|=2,\\
+                       \varnothing & |J|>2 .
+       \end{cases}
+\]
+We intersect these conditions for all pairs. This is a relaxation
+of the square part of Proposition~\ref{prop:short}.
+
+Two programs independently read the graph6 records and filter them.
+One enumerates cycles at the least vertex via its larger neighbors.
+The other inserts edges in file order and finds a cycle when its
+last edge arrives. It tests vertex membership of the endpoints
+of each potential mark. The streams of surviving graph codes and
+hexadecimal edge masks agree byte for byte. Edges are indexed from
+zero in the order of the one-bits of graph6, by larger endpoint
+first as sorting key. Every input passes cubic degree, connectivity,
+padding and triangle checks.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Orders & graphs & marked edges & after filter & hits\\
+\midrule
+$10$--$28$ &14\,009&583\,149&213&0\\
+30 &139\,854&6\,293\,430&1\,505&0\\
+32 &1\,764\,950&84\,717\,600&12\,852&0\\
+34 &25\,286\,953&1\,289\,634\,603&100\,923&0\\
+36 &404\,899\,916&21\,864\,595\,464&859\,782&0\\
+38, girth $\ge5$ &1\,051\,945\,967&59\,960\,920\,119&862\,856&0\\
+\midrule
+Total &1\,484\,051\,649&83\,206\,744\,365&1\,838\,131&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first three rows reproduce the committed search through order 32
+in \cite{notes}. The separate exploratory report for order 34 is
+confirmed \cite{handoff}. There are no inputs at 12, 14 or 16.
+In particular the number through 36 is $432\,105\,682$, as in
+\cite[\S3.1]{BTC}, where the search was for polyhedral embeddings
+of the original cubic graphs. Here the rotations are those of the
+contracted graphs. A negative answer for the original graphs alone
+would not imply this table.

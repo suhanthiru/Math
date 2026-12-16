@@ -1,0 +1,144 @@
+✔ [2/87] Built Network.Basic (4.2s)
+✔ [3/87] Built Network.Minimum (5.3s)
+✔ [4/87] Built Selection.Base (11s)
+✔ [5/87] Built Network.Path (5.4s)
+✔ [6/87] Built Packing.Dense (18s)
+✔ [7/87] Built Packing.Data (18s)
+ℹ [8/87] Built Network.Kempe (3.4s)
+info: Network/Kempe.lean:150:0: 'Network.Net.State.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9/87] Built Selection.Geometry (11s)
+✔ [10/87] Built Selection.Orient (11s)
+✔ [11/87] Built Network.Ring (8.4s)
+✔ [12/87] Built Selection.Arrows (5.0s)
+ℹ [13/87] Built Network.Alternating (6.2s)
+info: Network/Alternating.lean:198:0: 'Network.Net.State.ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [14/87] Built Selection.Fixed (9.5s)
+✔ [15/87] Built Selection.Runs (10s)
+ℹ [16/87] Built Network.Slide (5.0s)
+info: Network/Slide.lean:160:0: 'Network.Net.Runs.spoke_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [17/87] Built Network.Disjoint (7.6s)
+info: Network/Disjoint.lean:87:0: 'Network.Net.Runs.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18/87] Built Selection.Restrictions (9.3s)
+✔ [19/87] Built Selection.Sparse (12s)
+✔ [20/87] Built Network.Geometry (14s)
+ℹ [21/87] Built Selection.Finish (4.6s)
+info: Selection/Finish.lean:169:0: 'Selection.Board.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [22/87] Built Selection (4.1s)
+ℹ [24/87] Built Packing.Sequence (53s)
+info: Packing/Sequence.lean:109:0: 'Packing.Dense.Sequence.accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [25/87] Built Packing.Orbits (54s)
+info: Packing/Orbits.lean:68:0: 'Packing.Dense.classification' depends on axioms: [propext, Quot.sound]
+✔ [26/87] Built Packing.Book (56s)
+ℹ [27/87] Built Network.Prepare (13s)
+info: Network/Prepare.lean:172:0: 'Network.Net.Family.Prepared.at_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [28/87] Built Network.Exchange (4.6s)
+ℹ [29/87] Built Network.Adjacent (3.8s)
+info: Network/Adjacent.lean:162:0: 'Network.Net.Family.no_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Network/Adjacent.lean:163:0: 'Network.Net.Family.Shared.same_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [30/87] Built Packing.Mask (15s)
+✔ [31/87] Built Network.Change (10s)
+ℹ [32/87] Built Packing.Certificates (27s)
+info: Packing/Certificates.lean:126:0: 'Packing.Local.localCoverage' depends on axioms: [propext, Quot.sound]
+info: Packing/Certificates.lean:127:0: 'Packing.Local.expandedTietze' does not depend on any axioms
+ℹ [33/87] Built Network.Switch (10s)
+info: Network/Switch.lean:144:0: 'Network.Net.Family.Shared.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [34/87] Built Network.Spacing (4.0s)
+info: Network/Spacing.lean:123:0: 'Network.Net.Family.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Network/Spacing.lean:124:0: 'Network.Net.Family.Mark.no_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [35/87] Built Network.Long (9.3s)
+info: Network/Long.lean:151:0: 'Network.Net.Family.promote' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [36/87] Built Network.RootSpacing (9.4s)
+info: Network/RootSpacing.lean:47:0: 'Network.Net.Family.Mark.center_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [37/87] Built Network.Rank (4.2s)
+info: Network/Rank.lean:105:0: 'Network.Net.Family.best' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Network/Rank.lean:106:0: 'Network.Net.Family.High.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [38/87] Built Network.Layout (12s)
+info: Network/Layout.lean:194:0: 'Network.Net.Family.Long.rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [39/87] Built Network.Distance (4.2s)
+info: Network/Distance.lean:170:0: 'Network.Net.Family.Long.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Network/Distance.lean:171:0: 'Network.Net.Family.Long.no_dense_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [40/87] Built Network.Finite (10s)
+info: Network/Finite.lean:180:0: 'Network.Net.Minimum.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [41/87] Built Network.Catalogs (10s)
+✔ [42/87] Built Network.Contract (10s)
+✔ [43/87] Built Network.Tripod (7.9s)
+✔ [44/87] Built Network.Project (8.1s)
+✔ [45/87] Built Network.Glue (4.2s)
+✔ [46/87] Built Network.Subcubic (17s)
+✔ [47/87] Built Network.Triangle (9.9s)
+ℹ [48/87] Built Network.Line (6.6s)
+info: Network/Line.lean:78:0: 'Network.Subcubic.line_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [49/87] Built Network.TriangleColor (8.8s)
+info: Network/TriangleColor.lean:158:0: 'Network.Net.Triangle.push' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Network/TriangleColor.lean:159:0: 'Network.Net.Triangle.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [50/87] Built Network.Chart (15s)
+ℹ [51/87] Built Network.Short (9.4s)
+info: Network/Short.lean:80:0: 'Network.Net.Family.long_or_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [52/87] Built Network.Embedding (18s)
+ℹ [53/87] Built Network.Paint (18s)
+info: Network/Paint.lean:155:0: 'Network.Net.Chart.Painted.patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [54/87] Built Packing.Exceptions (114s)
+info: Packing/Exceptions.lean:76:0: 'Packing.Local.petersen' depends on axioms: [propext, Quot.sound]
+info: Packing/Exceptions.lean:77:0: 'Packing.Local.tietze' depends on axioms: [propext, Quot.sound]
+✔ [55/87] Built Packing (5.5s)
+✔ [57/87] Built Network.Ports (15s)
+ℹ [58/87] Built Network.PadGeometry (25s)
+info: Network/PadGeometry.lean:116:0: 'Network.Subcubic.exception_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [59/87] Built Network.Expansion (25s)
+✔ [60/87] Built Network.Duo (21s)
+ℹ [61/87] Built Network.ExpandLift (16s)
+info: Network/ExpandLift.lean:131:0: 'Network.Net.Triangle.expandsP' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Network/ExpandLift.lean:132:0: 'Network.Net.Triangle.expandsT' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [62/87] Built Network.Actions (16s)
+info: Network/Actions.lean:77:0: 'Packing.Local.action' depends on axioms: [propext, Quot.sound]
+✔ [63/87] Built Network.Number (7.3s)
+ℹ [64/87] Built Network.Critical (6.3s)
+info: Network/Critical.lean:87:0: 'Network.Net.Critical.long' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [65/87] Built Network.Word (7.8s)
+ℹ [66/87] Built Network.TwoPort (6.2s)
+info: Network/TwoPort.lean:134:0: 'Network.Net.Chart.Gates.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [67/87] Built Network.Effective (12s)
+info: Network/Effective.lean:67:0: 'Network.Net.Chart.effective_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [68/87] Built Network.Free (12s)
+ℹ [69/87] Built Network.Combine (27s)
+info: Network/Combine.lean:172:0: 'Network.Net.Family.Long.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [70/87] Built Network.Limit (27s)
+ℹ [71/87] Built Network.Window (4.8s)
+info: Network/Window.lean:75:0: 'Network.Net.Family.Duo.Numbering.accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [72/87] Built Network.Polygon (1731s)
+ℹ [73/87] Built Network.Tests (1732s)
+info: Network/Tests.lean:146:0: 'Packing.Local.tested' depends on axioms: [propext]
+✔ [74/87] Built Network.Labels (18s)
+ℹ [75/87] Built Network.Obstruction (18s)
+info: Network/Obstruction.lean:168:0: 'Network.Net.Exceptional.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [76/87] Built Network.Shape (5.0s)
+info: Network/Shape.lean:117:0: 'Network.Net.Family.Duo.Numbering.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [77/87] Built Network.Induction (5.9s)
+info: Network/Induction.lean:55:0: 'Network.Net.prescribed_by_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Network/Induction.lean:56:0: 'Network.Net.by_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [78/87] Built Network.PadPaint (13s)
+info: Network/PadPaint.lean:124:0: 'Network.Subcubic.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Network/PadPaint.lean:125:0: 'Network.Subcubic.unpad_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [79/87] Built Network.Components (7.8s)
+info: Network/Components.lean:178:0: 'Network.Net.Rooted.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [80/87] Built Network.Split (5.8s)
+info: Network/Split.lean:174:0: 'Network.Net.Split.rooted' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [81/87] Built Network.Conclusion (16s)
+info: Network/Conclusion.lean:22:0: 'Network.Subcubic.from_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Network/Conclusion.lean:23:0: 'Network.Subcubic.exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [82/87] Built Network.Cut (6.6s)
+info: Network/Cut.lean:154:0: 'Network.Net.Split.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [83/87] Built Network.Reserved (18s)
+info: Network/Reserved.lean:112:0: 'Network.Subcubic.prescribed_from_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [84/87] Built Network.Fixed (17s)
+info: Network/Fixed.lean:70:0: 'Network.Subcubic.fixed_from_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [85/87] Built Network.Bridges (22s)
+info: Network/Bridges.lean:135:0: 'Network.Subcubic.Bridge.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [86/87] Built Network (8.6s)
+info: Network.lean:62:0: 'Network.Subcubic.prescribed_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Network.lean:63:0: 'Network.Subcubic.fixed_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Network.lean:64:0: 'Network.Subcubic.bridge_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Network.lean:65:0: 'Network.Subcubic.minimum_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Network.lean:66:0: 'Network.Subcubic.characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Network.lean:67:0: 'Network.Subcubic.gastineau_togni' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (87 jobs).

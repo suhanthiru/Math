@@ -1,0 +1,8 @@
+CENTER n=18 orders=3 triple=3 exceptions=0 terms=9 steps=0 columns=5763 peak=1939 seconds=0.07
+CENTER_CHECK n=18 total=3 uniform=3 triples=3 exceptions=0 terms=9 peak=3 seconds=0.00
+EXTRA_GENERATED 18 0 {} 0.0
+REPAIRED q18_26of32 {'extra': 3, 'factors': 3, 'tables': 0} {}
+CENTER n=18 orders=16 triple=0 exceptions=12 terms=29 steps=661 columns=3823 peak=286 seconds=0.11
+CENTER_CHECK n=18 total=16 uniform=4 triples=0 exceptions=12 terms=29 peak=11 seconds=0.00
+EXTRA_GENERATED 18 12 {1: 12} 62.93
+REPAIRED q18_28of32 {'extra': 16, 'factors': 4, 'tables': 12} {'terms': 156, 'witnesses': 12, 'families': 12, 'one_box': 12, 'records': 12, 'graphs': 12}

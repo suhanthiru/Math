@@ -1,0 +1,658 @@
+Testing 19 3 57 21 570 19 1 13
+    lambda 0 cap 0
+      D 0
+      D 1
+      D 2
+      D 3
+Testing 19 4 76 21 798 19 2 9
+    lambda 0 cap 76
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+    lambda 1 cap 58
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+    lambda 2 cap 40
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+    lambda 3 cap 22
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+    lambda 4 cap 4
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+Testing 19 4 76 22 798 19 2 9
+    lambda 0 cap 0
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+Testing 19 5 96 21 978 18 3 6
+    lambda 0 cap 36
+      D 0
+      D 1
+      D 2
+      D 3
+    lambda 1 cap 19
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+    lambda 2 cap 2
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+Testing 19 5 95 20 990 17 2 6
+    lambda 0 cap 175
+      D 0
+    lambda 1 cap 159
+      D 0
+      D 1
+    lambda 2 cap 143
+      D 0
+      D 1
+      D 2
+    lambda 3 cap 127
+      D 0
+      D 1
+      D 2
+      D 3
+    lambda 4 cap 111
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+    lambda 5 cap 95
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+    lambda 6 cap 79
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+    lambda 7 cap 56
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+    lambda 8 cap 31
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+    lambda 9 cap 13
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+matrix 95 (0, 0, 0, 3, 5) (0, 0, 0, 4, 5) 1 50
+      D 9
+matrix 95 (0, 0, 0, 2, 7) (0, 0, 0, 5, 4) 0 51
+matrix 95 (0, 0, 0, 2, 7) (0, 0, 1, 4, 4) 0 49
+matrix 95 (0, 0, 0, 4, 5) (0, 0, 0, 4, 5) 0 54
+Testing 19 5 95 21 990 17 2 6
+    lambda 0 cap 80
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+    lambda 1 cap 63
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+    lambda 2 cap 46
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+    lambda 3 cap 26
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+    lambda 4 cap 8
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+      D 9
+Testing 19 6 115 21 1216 17 2 4
+    lambda 0 cap 132
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+    lambda 1 cap 116
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+    lambda 2 cap 100
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+    lambda 3 cap 81
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+    lambda 4 cap 64
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+    lambda 5 cap 47
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+      D 9
+    lambda 6 cap 30
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+matrix 115 (0, 0, 0, 0, 1, 7) (0, 0, 0, 0, 2, 4) 2 54
+      D 9
+matrix 115 (0, 0, 0, 0, 1, 8) (0, 0, 0, 0, 2, 4) 1 58
+matrix 115 (0, 0, 0, 0, 1, 8) (0, 0, 0, 0, 3, 3) 1 51
+matrix 115 (0, 0, 0, 0, 1, 8) (0, 0, 0, 1, 1, 4) 1 57
+matrix 115 (0, 0, 0, 0, 1, 8) (0, 0, 0, 1, 2, 3) 1 50
+matrix 115 (0, 0, 0, 1, 1, 7) (0, 0, 0, 0, 0, 6) 1 66
+matrix 115 (0, 0, 0, 1, 1, 7) (0, 0, 0, 0, 1, 5) 1 60
+matrix 115 (0, 0, 0, 1, 1, 7) (0, 0, 1, 0, 0, 5) 1 59
+      D 10
+matrix 115 (0, 0, 0, 0, 1, 9) (0, 0, 0, 0, 2, 4) 0 62
+matrix 115 (0, 0, 0, 1, 1, 8) (0, 0, 0, 0, 2, 4) 0 58
+matrix 115 (0, 0, 0, 1, 1, 8) (0, 0, 0, 0, 3, 3) 0 51
+matrix 115 (0, 0, 0, 1, 1, 8) (0, 0, 0, 1, 1, 4) 0 58
+matrix 115 (0, 0, 0, 1, 1, 8) (0, 0, 0, 1, 2, 3) 0 51
+matrix 115 (0, 0, 0, 1, 1, 8) (0, 0, 1, 0, 1, 4) 0 57
+matrix 115 (0, 0, 0, 1, 1, 8) (0, 0, 1, 0, 2, 3) 0 50
+matrix 115 (0, 0, 0, 1, 1, 8) (0, 0, 2, 0, 0, 4) 0 56
+matrix 115 (0, 0, 0, 1, 1, 8) (0, 1, 1, 0, 0, 4) 0 56
+matrix 115 (0, 0, 0, 1, 2, 7) (0, 0, 0, 0, 1, 5) 0 61
+matrix 115 (0, 0, 0, 1, 2, 7) (0, 0, 0, 0, 2, 4) 0 56
+matrix 115 (0, 0, 1, 1, 1, 7) (0, 0, 0, 0, 0, 6) 0 66
+matrix 115 (0, 1, 1, 1, 1, 6) (0, 0, 0, 0, 0, 6) 0 60
+    lambda 7 cap 13
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+      D 9
+matrix 115 (0, 0, 0, 0, 2, 7) (0, 0, 0, 0, 3, 4) 2 40
+matrix 115 (0, 0, 0, 0, 2, 7) (0, 0, 0, 0, 4, 3) 2 35
+      D 10
+matrix 115 (0, 0, 0, 0, 2, 8) (0, 0, 0, 0, 2, 5) 1 50
+matrix 115 (0, 0, 0, 0, 2, 8) (0, 0, 0, 0, 3, 4) 1 44
+matrix 115 (0, 0, 0, 0, 2, 8) (0, 0, 0, 0, 4, 3) 1 38
+matrix 115 (0, 0, 0, 1, 2, 7) (0, 0, 0, 0, 3, 4) 1 40
+      D 11
+matrix 115 (0, 0, 0, 0, 2, 9) (0, 0, 0, 0, 3, 4) 0 48
+matrix 115 (0, 0, 0, 0, 3, 8) (0, 0, 0, 0, 3, 4) 0 47
+matrix 115 (0, 0, 0, 1, 2, 8) (0, 0, 0, 0, 2, 5) 0 50
+matrix 115 (0, 0, 0, 1, 2, 8) (0, 0, 0, 0, 3, 4) 0 44
+matrix 115 (0, 0, 0, 1, 2, 8) (0, 0, 0, 0, 4, 3) 0 38
+Testing 19 6 115 22 1216 18 2 4
+    lambda 0 cap 17
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+      D 9
+      D 10
+Testing 19 6 114 20 1161 16 1 4
+    lambda 0 cap 156
+      D 0
+    lambda 1 cap 141
+      D 0
+      D 1
+    lambda 2 cap 126
+      D 0
+      D 1
+      D 2
+    lambda 3 cap 111
+      D 0
+      D 1
+      D 2
+      D 3
+    lambda 4 cap 96
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+    lambda 5 cap 81
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+    lambda 6 cap 66
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+    lambda 7 cap 51
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+    lambda 8 cap 36
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+    lambda 9 cap 12
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+      D 9
+Testing 19 6 114 21 1161 16 1 4
+    lambda 0 cap 42
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+    lambda 1 cap 27
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+    lambda 2 cap 10
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+Testing 19 7 134 21 1387 16 1 3
+    lambda 0 cap 94
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+    lambda 1 cap 79
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+    lambda 2 cap 64
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+    lambda 3 cap 49
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+    lambda 4 cap 30
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+      D 9
+    lambda 5 cap 14
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+      D 9
+      D 10
+Testing 19 7 133 20 1333 15 0 3
+    lambda 0 cap 139
+      D 0
+    lambda 1 cap 125
+      D 0
+      D 1
+    lambda 2 cap 111
+      D 0
+      D 1
+      D 2
+    lambda 3 cap 97
+      D 0
+      D 1
+      D 2
+      D 3
+    lambda 4 cap 83
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+    lambda 5 cap 69
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+    lambda 6 cap 55
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+    lambda 7 cap 41
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+    lambda 8 cap 27
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+    lambda 9 cap 13
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+      D 9
+Testing 19 7 133 21 1333 15 0 3
+    lambda 0 cap 6
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+Testing 19 8 153 21 1558 15 1 3
+    lambda 0 cap 56
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+    lambda 1 cap 42
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+    lambda 2 cap 28
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+    lambda 3 cap 14
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+      D 9
+Testing 19 8 152 20 1504 14 0 3
+    lambda 0 cap 120
+      D 0
+    lambda 1 cap 107
+      D 0
+      D 1
+    lambda 2 cap 94
+      D 0
+      D 1
+      D 2
+    lambda 3 cap 81
+      D 0
+      D 1
+      D 2
+      D 3
+    lambda 4 cap 68
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+    lambda 5 cap 55
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+    lambda 6 cap 42
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+    lambda 7 cap 29
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+    lambda 8 cap 16
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+Testing 19 9 172 21 1729 14 1 2
+    lambda 0 cap 18
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+    lambda 1 cap 5
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+[(3, 57, 21, 570, 19, 1, 13), (4, 76, 21, 798, 19, 2, 9), (4, 76, 22, 798, 19, 2, 9), (5, 96, 21, 978, 18, 3, 6), (5, 95, 20, 990, 17, 2, 6), (5, 95, 21, 990, 17, 2, 6), (6, 115, 21, 1216, 17, 2, 4), (6, 115, 22, 1216, 18, 2, 4), (6, 114, 20, 1161, 16, 1, 4), (6, 114, 21, 1161, 16, 1, 4), (7, 134, 21, 1387, 16, 1, 3), (7, 133, 20, 1333, 15, 0, 3), (7, 133, 21, 1333, 15, 0, 3), (8, 153, 21, 1558, 15, 1, 3), (8, 152, 20, 1504, 14, 0, 3), (9, 172, 21, 1729, 14, 1, 2)]

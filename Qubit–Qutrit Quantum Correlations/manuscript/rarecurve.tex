@@ -1,0 +1,347 @@
+\section{Directional estimates for the two selected outcomes}
+\label{sec:rarecurve}
+
+This appendix completes Lemmas~\ref{lem:direction}
+and~\ref{lem:opposite}. It gives the inequalities and finite
+covers used in \path{src/check_rare_curve.py} and
+\path{src/check_rare_bob.py}. The separate program
+\path{src/rare_verify.rs} recomputes the signs using different
+subdivisions and bounds. All three programs are self-contained.
+
+\subsection{A curve of stationary conditional biases}
+
+For $0<x,z$ in the open disk put
+\[
+ b=z[T(x^2+z^2)-T(z^2)]>0,\qquad
+ R(t)=\min_{y^2+t^2\le1}\{ k_0(t,y)-by\}.
+\]
+For $0<t<1$, $k_0(t,y)$ has positive second derivative in $y$,
+already by the term $t^2y^2/6$. The first derivative diverges
+at the right endpoint. Thus there is a unique minimizing $Y=Y(t)>0$
+satisfying
+\begin{equation}\label{eq:ystat}
+ Y[T(t^2+Y^2)-T(Y^2)]=b,\qquad Y(x)=z.
+\end{equation}
+Since the left side increases strictly with both variables,
+$Y$ decreases. The minimum is even and continuous on $[-1,1]$,
+as seen by writing $y=\sqrt{1-t^2}\,v$, $-1\le v\le1$.
+Differentiating at the stationary point gives
+$R'(t)=\partial_1 k_0(t,Y)>0$ on $(0,1)$.
+Consequently
+\begin{equation}\label{eq:EtoR}
+ E(d,e)\ge R(x+d)-R(x)-R'(x)d .
+\end{equation}
+If $x+d<0$, the right side is at least its value at $d=-x$
+by evenness and monotonicity. It suffices therefore to use
+nonnegative endpoint coordinates $x+d$.
+
+Write $p=t^2,\ q=Y^2,\ s=p+q$ in this subsection, using $q$
+for a scalar, and set
+\[
+ d_0(s)=\delta(s)^{-1}-2,\quad
+ A(s)=\frac{T(s)-1}{s},\quad
+ B(s)=\frac{1-(1-s)T(s)}{s}.
+\]
+At zero these have values $1,1/3,2/3$, respectively.
+By implicit differentiation,
+\begin{equation}\label{eq:Rcurve}
+ -R''(t)=g(p,q)=\frac{q\,d_0(s)}{(1-p)(1-p+q\,d_0(s))},\qquad
+ -\frac{dq}{dp}=\frac{q}{p}
+             \frac{(1-q)B(s)}{1-(1-q)B(s)}.
+\end{equation}
+For the first equality the second derivative of the minimum
+is the Schur complement of the second diagonal of
+$\nabla^2 k_0$. Equivalently, add $g$ to the first diagonal so
+the determinant vanishes. In the two-coordinate inverse
+Hessian computation of Lemma~\ref{lem:weighted}, this changes
+the first weight to $1-g(1-p)$ and leaves the second at one.
+The determinant equation is
+$g(1-p)^2/(1-g(1-p))=q(\delta^{-1}-2)$, giving the formula.
+Its denominator is positive since $\delta<1$.
+For the other equality differentiate \eqref{eq:ystat} in $p$
+using $2sT'(s)=1/(1-s)-T(s)$. In particular $0<B(s)<1$
+by its integral $\int_0^1(1-u^2)/(1-su^2)\,du$.
+
+Here are the scalar bounds we need:
+\begin{align}
+ &d_0(s)\ \text{is decreasing},\qquad
+ d_0(43/50)<0,\qquad
+ d_0(s)\le \frac{4k(1-s)}{(1-k(1-s))^2},\label{eq:dcur}\\
+ &d_0(s)\le (1-s)(1+s/5),\qquad k=43/200 .\label{eq:dpoly}
+\end{align}
+Monotonicity follows from that of $\delta$. For \eqref{eq:dpoly}
+use $d_0(s)=s-2+1/A(s)$, where
+$A(s)=\int_0^1u^2/(1-su^2)\,du$. The quadratic Taylor polynomial
+of $1/A$ at zero is $3-9s/5-36s^2/175$.
+All subsequent coefficients are nonpositive. Indeed the moment
+ratios of $A$ are increasing by Cauchy--Schwarz. Writing
+$A=\sum a_i s^i$ and $1/A=\sum c_i s^i$, for $n\ge2$ subtract
+$a_n/a_{n-1}$ times the coefficient identity of degree $n-1$
+in their product from the identity of degree $n$. Thus
+$a_0 c_n=-\sum_{j=1}^{n-1}c_j(a_{n-j}-(a_n/a_{n-1})a_{n-1-j})\le0$
+by induction. The series converges for $|s|<1$ since $A$ has
+positive real part there. This proves the stated polynomial bound.
+
+For the other comparisons in \eqref{eq:dcur} one may use only
+rational operations. Bound $T(s)$ below by its terms through
+degree 100 and above by adding $s^{101}/[203(1-s)]$.
+Check the sign at $43/50$. On each interval
+$[j/4096,(j+1)/4096]$ with $0\le j/4096\le43/50$
+evaluate the upper bound $s-2+1/A(s)$ using the lower series
+at the left endpoint (use $1$ at zero for $d_0$).
+Compare to the right side of \eqref{eq:dcur} at the right endpoint.
+Both functions are decreasing. Beyond the cut the sign suffices.
+
+These bounds give
+\begin{equation}\label{eq:gupper}
+                  g(p,q)\le\min\{k,M(p,q)\}.
+\end{equation}
+In fact putting $r=1-p$, $c=1-s$, one has
+$q=r-c$ and
+\[
+ r^2(1-kc)^2-4c(r-c)(1-kr)=\big((1+kc)r-2c\big)^2 .
+\]
+Thus \eqref{eq:dcur} gives $q d_0(s)(1-kr)\le kr^2$,
+equivalent to the cap. For the second bound set
+$D=(1-s)(1+s/5)$. Since $D\le1-4s/5$,
+\[
+ D(4/5+26p/25+21q/25)\le 4/5+2p/5+q/5 .
+\]
+Multiply by $q$ and use
+$(1-p)(1+p/5)-D=q(4/5+2p/5+q/5)$ to obtain
+$D[1+(45+31p+21q)q/25]\le(1+p/5)(1-p+qD)$.
+This proves the second bound. The cap in \eqref{eq:capE}
+follows by integrating \eqref{eq:Rcurve} twice in \eqref{eq:EtoR}.
+Continuity includes the endpoints.
+
+\subsection{Increasing the first coordinate}
+Suppose $x,z\le16/25$ and $t\ge x$. Along the stationary
+curve $q\le z^2\le256/625$. As long as $p+q\le43/50$ and
+$M(p,q)\le k$, the function $M$ decreases on the curve.
+Here is the exact scalar check. Set
+\[
+ F=25+(45+31p+21q)q,\qquad H=(1-q)B(p+q).
+\]
+By the second equation in \eqref{eq:Rcurve} the required
+derivative sign reduces to
+\begin{equation}\label{eq:dm}
+ (25-21q^2)H >
+ p(1-H)\left[\left(\frac1{1-p}+\frac1{5+p}\right)F-31q\right].
+\end{equation}
+Cover $[0,43/50]\times[0,256/625]$ with rectangles.
+Discard a box if the lower endpoint sum exceeds $43/50$,
+or if the lower bound on $1000(5+p)q$ exceeds the upper bound on
+$43(1-p)F$. On the others bound $B$ from below at the lower
+endpoint sum $s$ by $\sum_{j=0}^{32}2s^j/[(2j+1)(2j+3)]$.
+Use the upper endpoint of $q$ for the factor $1-q$.
+Use lower bounds on the left and upper bounds on the right
+in \eqref{eq:dm}. Bisect a longer side on failure.
+The integer check uses 191 leaves at depth at most 18.
+
+There is no downward reentry through $s=43/50$. Indeed
+\eqref{eq:Rcurve} gives $ds/dp>0$ there, since
+\[
+ B(43/50)<22/25<
+ \frac{43/50-256/625}{(43/50)(1-256/625)}
+ \le\frac{p}{s(1-q)} .
+\]
+The first inequality follows from the same lower series for $T$.
+The initial sum is at most $512/625<43/50$.
+Thus if $M(x^2,z^2)<k$, it cannot increase past its starting
+value until $g$ is permanently nonpositive. With \eqref{eq:gupper}
+and \eqref{eq:EtoR} this proves \eqref{eq:inc}.
+
+\subsection{Decreasing the first coordinate}
+Use $a=x^2$, $r=t/x$ and $Y=Y(t)$ in this subsection. Define
+\[
+ W(p,q)=\frac{T(p+q)-T(q)}{p}
+       =\int_0^1\frac{u^2\,du}{(1-(p+q)u^2)(1-qu^2)}
+\]
+with the integral defining the value at $p=0$.
+It increases in both variables. By \eqref{eq:ystat},
+\begin{equation}\label{eq:rystat}
+       r^2Y W(ar^2,Y^2)=zW(a,z^2).
+\end{equation}
+For $0\le h<1$ we must show
+\begin{equation}\label{eq:curveint}
+ 2\int_h^1(r-h)\max\{g(ar^2,Y^2),0\}\,dr
+           \ \le\ L(x,z)(1-h)^2 .
+\end{equation}
+Indeed $x+d=xh$ in the integral remainder of \eqref{eq:EtoR}.
+At $h=0$ one may first use $h>0$ and take a limit.
+
+\paragraph{Small second coordinate.}
+For $z\le1/10$, use $W\ge1/3$ and
+\eqref{eq:gupper} to bound the positive part in \eqref{eq:curveint}
+by $\min(k,A^2/r^4)$ where
+\[
+ A=3zW(a,z^2)\sqrt{(1+a/5)/(1-a)} .
+\]
+This function decreases, so after division by $(1-h)^2$ the
+integral bound is largest at $h=0$. This follows by substituting
+$r=h+(1-h)v$. Extending the upper endpoint to infinity now
+gives $2\sqrt k A$. To bound $3W(a,z^2)$ use
+\[
+ 3W(a,z^2)\le U(a)=
+ (100/99)^2\left(1+\frac{3a}{5(99/100-a)}\right).
+\]
+Indeed factor out the two denominators with $z^2$ and
+bound the remaining integral by $A_0(a/(1-z^2))$ with
+$A_0(s)=\int_0^1u^2/(1-su^2)\,du\le1/3+s/[5(1-s)]$.
+One has $(43/50)(1+a/5)(1-a)U(a)^2<121/100$ on
+$0\le a\le256/625$. For instance, use intervals
+$[j/256,(j+1)/256]$ and evaluate just $1-a$ at the left
+endpoint in forming an upper bound. This proves the first
+line of \eqref{eq:dec}.
+
+\paragraph{The remaining rectangle.}
+Cover $(a,z)\in [0,256/625]\times[1/10,16/25]$ by closed boxes.
+Use the second expression in \eqref{eq:dec} also at $z=1/10$
+for this calculation. It increases in $a,z$, by differentiation.
+The following instructions specify the finite check of
+\eqref{eq:curveint} for one box.
+
+\begin{enumerate}
+\item Let $L_*$ be a lower bound on the proposed coefficient
+at both lower endpoints. Accept if $L_*\ge k$.
+Otherwise split $r$ into 192 equal bins. In each bin bound
+$p=ar^2$ and $zW(a,z^2)$ by endpoints. Only points with
+$p+q\le43/50$, $q=Y^2$, matter for positive curvature.
+\item Bound $q$ by bisection using \eqref{eq:rystat}.
+To certify a lower bound $q_0$, check that
+$r^2\sqrt{q_0}W(p,q_0)$ at upper endpoints is below the
+lower bound on $zW(a,z^2)$. For an upper bound reverse
+the inequalities and endpoints, or use $p+q\le43/50$.
+The check tabulates $T$ in steps of $1/4096$, up to three
+steps beyond $43/50$, using the series and tail above.
+For $W$ round each argument outward to that grid. At zero
+first argument use $T'(q)$.
+The bisections themselves use this grid for $q$. Only the
+displayed one-sided comparisons are used to tighten a bound.
+\item With $p\in[p_0,p_1]$, $q\in[q_0,q_1]$ set
+$u=q_1\max\{d_0(p_0+q_0),0\}$ and use
+$G_i=\min\{k,u/[(1-p_1)(1-p_1+u)]\}$ as an upper bound on
+the positive curvature in the bin, counting bins from the
+right. Use zero for an empty range. This follows by
+monotonicity in $u$ and $p_1$.
+\item The difference in \eqref{eq:curveint} with these upper
+bounds and $L_*$ is piecewise quadratic in $h$.
+For $1\le j\le192$ put
+$A_j=\sum_{i=1}^j G_i$, $B_j=\sum_{i=1}^j(2i-1)G_i$.
+Check
+\[
+  2j A_j-B_j\le j^2 L_*,\qquad
+  (2j-1) A_j-B_j\le j(j-1)L_* .
+\]
+These inequalities give the sign at each endpoint and that
+of the middle Bernstein coefficient on each bin, after
+multiplication by $192^2$. To see the latter, in the variable
+$y=192(1-h)$ put $y=j-1+t$, $0\le t\le1$.
+The integral multiplied by $192^2$ is
+$2yA_{j-1}-B_{j-1}+t^2G_j$.
+Expand the difference in $(1-t)^2,2t(1-t),t^2$.
+\end{enumerate}
+On failure bisect $a$ if its width is at least four times
+the width of $z$, otherwise bisect $z$. This gives 2,363 leaves
+at depth at most 14. This completes Lemma~\ref{lem:direction}.
+
+\subsection{Verification of the two tests on Bob}
+We prove Lemma~\ref{lem:opposite}. First discard
+$a\le1/256$ or $a\ge255/256$ analytically. Then
+$|u|\le\sqrt{8a(1-a)}<9/50$ and
+$v=(8a+u-4)/3$ has $5/4<|v|<7/5$.
+At the lower end
+\[
+ |D|\le a/3+ (11/4)\sqrt{8a}/24 <(7/20)\sqrt a ,
+\]
+while at the upper end $|D|\le1/3+(27/5)(9/50)/24<3/8$.
+In either case $D^2<3a\nu$, so \eqref{eq:raretest} holds
+at $\ell=k,w=0$. The same argument applies at either end for $b$.
+
+For the remaining square $[1/256,255/256]^2$ put
+$W_*=w/(1+w)$. On multiplying the difference of the two sides
+in \eqref{eq:raretest} by $(1-a-\lambda W_*)$, the strict
+sign to check is
+\begin{equation}\label{eq:rarepoly}
+ (1-\ell)A_0-\ell A_1+
+ W_*[(1-\ell)A_2+\ell A_3]>0,
+\end{equation}
+where
+\begin{align*}
+ A_0&=a(1-a)\nu, & A_1&=(1-a)(D^2-\lambda\nu),\\
+ A_2&=a((b-D)^2-\lambda\nu),&
+ A_3&=\lambda b^2 .
+\end{align*}
+The multiplier is positive by \eqref{eq:raregeom}. Take a lower
+bound on $w$ and an upper bound on $\ell$ by the monotonicity of
+the matrix test. For an increment $p$ at $q$ put
+\[
+ W_{12}(p,q)=\sum_{i=1}^{12}
+       \frac{\sum_{j=0}^{i-1}(p+q)^j q^{i-1-j}}{2i+1}.
+\]
+Use $w(x,z)\ge z^2 W_{12}(z^2,x^2)$, with nonnegative
+coefficients and the exchanged bound in the other test.
+
+Here are details of the cover, to allow a direct reimplementation.
+Use variables $a,b,x,z$. By exchange it suffices in the large
+case to prove one test at $x=0,z=16/25$ with both $\ell=k$,
+using only the $w=0$ test in the exchanged direction.
+Indeed $w(x,z)$ increases in both arguments. For the rest
+take $0\le x\le16/25$ and the two closed intervals of $z$ cut
+at $1/10$, with the respective formulas in \eqref{eq:dec}.
+
+\begin{enumerate}
+\item Discard violations of \eqref{eq:raregeom} and $D\le0$
+by interval bounds. One may also accept on either side using
+only $157 A_0>43A_1$.
+Otherwise bound \eqref{eq:rarepoly} using a lower bound on
+$A_0,A_2,A_3$ and an upper bound on $A_1$, replacing the last
+by its positive part if needed. Bound linear forms at endpoints,
+squares by the largest endpoint square and the squared distance
+to zero, and products by endpoint products. For $a(1-a)$ take
+the smaller endpoint value for a lower bound.
+\item In the first test take the upper bound on the clipped
+coefficient in \eqref{eq:dec} from the upper endpoints of
+$x,z$. Use the lower endpoints for $w$.
+In the exchanged test the roles of $a,b$ are reversed. Bound
+$M(z^2,x^2)=x^2 m$ using
+\[
+ m\le m_*=
+ \frac{1+z_+^2/5}{(1-z_+^2)[1+(45+31z_-^2+21x_-^2)x_-^2/25]},
+\]
+where $\pm$ denote upper and lower endpoints. Use
+$\ell=\min\{k,x_+^2 m_*\}$.
+\item To handle boxes touching zero, when $x_+^2m_*\le k$
+one may instead set $\ell=x^2m_*$ and $W_*=x^2v_*$ with
+$v_*=W_{12}(x_-^2,z_-^2)/(1+x_+^2 W_{12}(x_-^2,z_-^2))$.
+The left side of \eqref{eq:rarepoly} becomes
+\[
+ (1-\ell)A_0+
+ x^2\{v_*[(1-\ell)A_2+\ell A_3]-m_* A_1\}.
+\]
+Use the lesser endpoint value in the braces with
+$0\le\ell\le x_+^2m_*$. Strict positivity of the braces
+suffices since $x>0$. Otherwise use the upper endpoint square
+$x_+^2$ on their negative lower bound.
+\end{enumerate}
+Bisect a side of maximal weighted width using weights
+$100,100,35,48$ on $a,b,x,z$. This gives, in the order large,
+small $z$, remaining $z$, respectively 1,107, 57,386 and
+1,684,783 terminal boxes, at depths at most 15, 27 and 32.
+
+\paragraph{Independent computations.}
+The Python integer verifiers round outwards in units of $2^{-48}$
+on the qubit curves and $2^{-64}$ on the real matrix test.
+The Rust verifier uses checked signed 128-bit integers with
+scale $2^{40}$ and no input from Python. For the curve it
+works directly in $Y$, evaluating $W$ by its first 67
+homogeneous terms and the tail bound
+$(p+q)^{67}/[2(1-p-q)]$ from the geometric series.
+It checks quadratic extrema on 224 bins, giving 2,072 leaves.
+It uses a separate rectangular grid for \eqref{eq:dm}.
+On Bob it uses $x^2$ as a variable, 15 terms of the divided
+series, a different expression for $D$ and the unexpanded
+two-by-two determinant \eqref{eq:raretest}. It takes 1,395,448
+leaves. Both implementations reject unresolved boxes.
+The calculations verify scalar signs only. The reductions to
+these signs are proved above.

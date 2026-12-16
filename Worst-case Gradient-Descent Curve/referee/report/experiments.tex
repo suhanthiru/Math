@@ -1,0 +1,94 @@
+\pg{Independent audit of the certificates}\label{sec:data}
+\head{Evidence standard}
+I read the archived parameters and data without importing any submitted Python module. The numerical PEP suggests candidates. A lower bound needs a realizable objective. The upper checks are exact algebraic identities with verified multiplier signs and positive semidefiniteness. The universal proof does not require any numerical run.
+
+\head{Rational grid}
+I rebuilt both scalar trajectories when the breakpoint formula applies, and always evaluated the quadratic. In the raw basis $(x_0,e_0,\ldots,e_N)$ let $X,E$ have rows representing the sampled positions and gradients, including a zero row for the minimizer. For the nonnegative weight matrix $W$, put $B=\operatorname{diag}(W\mathbf 1)-W$. I checked $W\mathbf 1=W^\top\mathbf 1$ to eliminate the function values. The weighted raw slacks have matrix $C+C^\top$, with
+\[
+ C=X^\top B E-E^\top B E-\frac{\kappa}{1-\kappa}(X-E)^\top B(X-E).
+\]
+I independently obtained the same symmetric matrix by subtracting the lower quadratic first. Subtract it from $\operatorname{diag}(1,0,\ldots,0,-\G^{-2})$ and clear denominators by a positive scalar to get a symmetric integer matrix $M$. All coefficients of $\det(t\,\mathrm{Id}+M)$ were nonnegative. Since the polynomial is monic, a negative eigenvalue would give an impossible positive root. Its order at zero gives the nullity. I checked the sharp examples against the kernel and complementary slackness.
+
+All 678 grid rows passed (677 distinct inputs, 321 progress, 355 oscillatory and two ties). I checked 73,818 positive weights on this grid and also verified 16 individual files, allowing overlap. Across those 694 checks there were 170,320 scalar slack evaluations including diagonals. The largest integer characteristic coefficient had 123,379 bits.
+
+\head{Algebraic data}
+Of the 33 certificates, 14 use rational data and 19 use nontrivial real algebraic extensions. I factored the defining polynomials, isolated a unique root in each designated interval, and used signed remainders starting with $P$ and $(P'Q)\bmod P$ to determine $\operatorname{sign}Q$ at that root. I verified 614 multipliers, 297 squares and 511 polarization probes. Probes on $e_i$ and $e_i+e_j$ determine the entire quadratic form. Stored example gradients are raw while square vectors are in unit-step coordinates. Substitute $g_i=h e_i$ and divide the square coefficients by $h$ before comparing. All identities and sign tests passed.
+
+\head{The five apparent violations}
+Against the exact rate the largest apparent relative excess in squared norm rounds to $1.024\cdot10^{-7}$. Reinterpreting the stored rerun numbers as dyadic rationals and undoing scaling gives the following results. Row numbers start at zero.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+CSV row & 672&515&506&629&620\\
+\midrule
+Negative directed slacks &140&115&115&164&165\\
+Gram matrix PSD & yes&no&no&no&no\\
+Initial radius respected & no&yes&yes&no&no\\
+\bottomrule
+\end{tabular}
+\end{center}
+All five fail interpolation. For the three restricted dual systems the exact column ranks were $7,12,12$, equal to the numbers of unknowns. All nine deliberate corruptions were rejected. One kept flow balance and equality on the extremizer while changing all weights by the factor $1+2^{-160}$. The new matrix $M'$ had $v^\top M'v=0$ but $M'v\ne0$ on the attaining vector, and failed the PSD test.
+
+\pg{Formal checks and their limits}\label{sec:lean}
+\head{Procedure}
+I verified the archive hash, all 201 payload hashes and the working files. All nine library revisions agreed with the Lake manifest. I built the 30 submitted Lean modules from the extracted sources in an empty output directory, with external libraries only on the initial search path. With Lean 4.24.0 and mathlib at \code{f897ebcf72cd}, the submitted kernel replay rechecked 314 declarations supporting 25 named results. The replay agreed with the archived transcript. The custom \code{ip_norm} macro is a simplifier for inner products. I found no project axiom or admitted proof.
+
+\head{Separating statement and proof}
+Five modules define the targets without the submission. They specify two encodings of the claim, identify the classes, unroll the recurrence and check the polynomial rate. Later files use \code{THG.textbook}. The separate statement export was a byte-for-byte prefix of the joint export. The five review proofs have the exact closed types \code{Conjecture3}, \code{Sharp}, \code{AllCases}, \code{Source.Claim} and \code{Source.Tight} in the \code{Referee} namespace. A separate traversal resolved all references in 3,098,026 expressions. Neither extended-valued target depends on the submission. The first and only submitted constant reached from either proof, stopping at that boundary, is \code{THG.textbook}.
+
+\head{Second implementation}
+I used \href{https://github.com/leanprover/lean4export/tree/v4.24.0}{lean4export} and \href{https://github.com/ammkrn/nanoda_lib/tree/7aa17cf6d5aca6a298db935f5a317076db2d1e25}{Nanoda}, a separate type checker in Rust. The main export checked 73 named results and 28,305 declarations. An isolated run checked 31 results, including 16 more in \code{AuditScope}, \code{AuditOmission} and \code{AuditSingle}. Only \code{propext}, \code{Classical.choice} and \code{Quot.sound} were admitted. In a separate copy I substituted the goal proposition for its purported proof. The checker rejected it on type equality. This control tests the pipeline. The translation from the paper still requires human review.
+
+\medskip
+\noindent\begin{tabular}{@{}p{.225\linewidth}p{.727\linewidth}@{}}
+\toprule
+Claim & Scope of formal verification\\
+\midrule
+\raggedright Theorem 1 & Submitted upper bound and attainment in nonzero real Hilbert spaces. Review files add the finite-dimensional epigraph statement and separate endpoint checks.\\
+\raggedright Lemmas 2--3 & Submitted positivity, cut identity, inequality and saturation. Review files check the literal double sum and both endpoint weights.\\
+\raggedright Corollary 4 and Proposition 5 & Submitted joint argument, rigidity and mixed construction. Physical rescaling and determination of sample values are also checked on paper.\\
+\raggedright Theorem 6 and Corollary 7 & Submitted normalized pair statements and proximal results with a minimizing map. Review adds finite-dimensional existence and uniqueness.\\
+\raggedright Proposition 8 & Analytic density argument. Separate arithmetic checks of individual duals.\\
+\raggedright Theorem 9 & Submitted small-slack mode lemma. Review adds the retained inequality. Radius adjustment, exponent and parameter asymptotics are analytic.\\
+\raggedright Proposition 10 and Corollary 11 & Review checks the positive-step history criterion and budget identity. The schedule translation and variable-step proof are analytic.\\
+\raggedright Theorem 12 and Corollary 13 & Review checks the geometric decomposition, width with given optimizers and nearest point, and diameter bound given cocoercivity. Interpolation and the added affine piece are analytic.\\
+\bottomrule
+\end{tabular}
+
+\pg{Stress tests and comparison with earlier work}\label{sec:stress}
+\head{Examples beyond the two scalar extremizers}
+I tested 590 fixed-step runs using rational projections and reflections in dimensions $2,3,7,17,37$, plus 50 additional schedule checks. The objectives mix unit Moreau envelopes of support functions and half squared distances to polytopes, with lower curvature added by a quadratic shift. Projection optimality is checked with rational arithmetic. Of the 640 runs, 523 changed a projection's active face. There were 31,308 directed interpolation checks for unequal curvatures. Equal-curvature cases were checked directly as quadratics. The suite includes zero and negative $p$, steps $0,1,2$ and growth beyond $2$, and 48 rational brackets of width at most $2^{-128}$ around switches.
+
+In 389 interior runs I checked Corollary~4. On the oscillatory side write $A=q^{-N}=1+(1-q)S$ with $S=(r^{-N}-1)/h$. The left side of that corollary is affine in $A$ with nonnegative slope $\nn{x_N-x_*}^2-2\phi$, so a rational upper enclosure suffices. The tests cover 187 first-branch pairs and 202 enclosed second-branch bounds. No tolerances enter these comparisons.
+
+For Appendix~C I separately projected onto convex hulls by enumerating candidate faces and checking the supporting inequalities. Thirteen runs in four dimensions included mixed modes, vanishing modes, $p=0$, negative $p$, points on the forced set and points just off it. All 1,256 queries and 5,536 tests of extra values and gradients passed. I also verified 80 symbolic identities, all 404 plotted branch vertices and all 246 terminal-region vertices with their rounding intervals. The polygon in Figure~3 has area $8/15$, whereas the sampled triangle has area $4/25$. These are finite tests. The arguments on the preceding pages supply the universal claims.
+
+\head{What follows from the literature}
+For $N=2k$, $k\ge1$, use \arx{2412.04427v2}{3}{Kim, Theorems 1.3 and 1.5} and the gradient result of \arx{2406.17506v2}{8}{Rotaru--Glineur--Patrinos, Theorems 2.2--2.3}. For $0<h<2$, the intermediate quantity $2(f(x_k)-f_*)/L$ has an upper factor $\Gamma_{2k}$ and controls the squared normalized final gradient by the same factor. Take a square root. Treat singular factors by continuity or direct contraction. For odd $N=2k+1$, the analogous product gives $\sqrt{\Gamma_{2k}\Gamma_{2k+2}}$, generally larger. For $0<h\le1$, $\kappa<1$, the defect is strict since $a_N^2-a_{N-1}a_{N+1}=h^2(1-\kappa)p^{-N-1}>0$.
+
+For $\mu=0$, \arx{2410.08890}{10}{Wang et al.} cover the proximal range through $\sqrt2$. The composability question in \arx{2410.16249v2}{1}{Grimmer--Shu--Wang} was addressed by \arx{2609.11784}{1}{Zhao} and \arx{2609.13765v2}{7}{Chikhi}. At balance, $p=1$, the history divided by $h$ agrees with Chikhi's (5). His Theorems 2--3 establish the optimal constant step, including uniqueness. \jj{Jones's posted proof} covers the convex curve and equality cases. \arx{2612.21818v1}{12}{Liu, Appendix A.1} also derives the convex first branch and joint potential by rescaling Chikhi's inequality. The positive-curvature gap-to-gradient estimates and the primitive schedule results of \arx{2611.05242}{5}{Zhang--Jiang} have different premises. The general largest extension is classical, as in \arx{1706.02235v4}{7}{Azagra--Le Gruyer--Mudarra, Theorem 2.4}. I found no earlier full positive-curvature odd-horizon solution in the sources searched. This is a bounded search.
+
+\pg{Requested revisions before submission}\label{sec:changes}
+\head{1. State the domain equivalence}
+After the first paragraph of \S1, cite \paper{5}{THG Definition 1} and give the short proof on page~\pageref{sec:domain}, or include it in the supplement. The relevant claim is equivalence for finite $L$ and a supplied minimizer. Do not infer existence of a subgradient everywhere solely from uniqueness. THG also discuss $L=+\infty$ for nonsmooth interpolation. That convention is outside the finite smooth gradient iteration considered here.
+
+\head{2. Set common conventions for all later sharp statements}
+State that the space has $d\ge1$ throughout the sharpness statements, or is a nonzero real Hilbert space wherever the extension is intended. Theorem~1 already includes this. A zero-dimensional extension of the attainment claim fails, for instance with $L=R=1$ and $h=0$. Specify that the maximum varies the initial point too. Distinguish unique minimization of the normalized curve for $N>0$ from the trivial objective when $R=0$ or $N=0$. For the strict sign in the quadratic obstruction in \S2, take $x_0\ne0$ explicitly. At $x_0=0$ the history is zero.
+
+\head{3. Qualify the midpoint citation}
+In \S1.1, introduce the comparison first for $0<h<2$, $k\ge1$, $\kappa<1$, $p\ne0$, $h\ne1$. Continuity in $h$ for each fixed objective handles $p=0$ and $h=1$. Address $h=0,2$ and equal curvature separately. If there is a zero-length half, use $2(f-f_*)/L\le\nn{x-x_*}^2$ or $\nn{\nabla f}^2/L^2\le2(f-f_*)/L$ as appropriate. No external theorem is needed for those cases.
+
+\head{4. Attach the gap maximum to its hypotheses}
+In Corollary~7 explicitly repeat the first-branch hypotheses before the maximum of $\Delta$ and give one sentence on existence of the proximal minimizer. The residual curve covers the entire interval. The joint pair characterization and the gap maximum in that corollary have the smaller range. Page~\pageref{sec:prox} shows the consequence of reading the gap formula more broadly.
+
+\head{5. Keep the source correction separate}
+The auxiliary lower bracket for the optimal step printed below \paper{22}{Conjecture 3} appears to lack a factor $\kappa^{-1}$. Direct substitution of $H=2/(1+\kappa)$ gives
+\[
+ P_N(H)^{-1}=\frac{\kappa-1}{\kappa}+
+   \frac1\kappa\left(\frac{1+\kappa}{1-\kappa}\right)^N .
+\]
+At $\kappa=1/4$, $N=2$, omitting the second factor gives $-2/9$ in the base of the printed estimate. The correct inverse is $73/9$. The note handles this properly. This has no bearing on the conjectured maximum.
+
+\head{6. Describe verification narrowly}
+Distinguish the submitted kernel replay from the external replay in this report. In \S7 include the conversion $I=bQ$ and the scaling of the certificate square vectors. Keep the full-scope theorem separate from the analytic appendices and report the numerical data as diagnostics. The review archive contains commands and an optional manuscript patch. No external communication or submission was made.
+\input{gap.tex}

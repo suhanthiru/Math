@@ -1,0 +1,482 @@
+[
+  {
+    "points": 192,
+    "k": 1,
+    "mode": "unit",
+    "reduced": false,
+    "variables": 4650,
+    "clauses": 10310,
+    "edges": 704,
+    "seconds": 0.11,
+    "status": "SAT",
+    "check": {
+      "points": 192,
+      "edges": 704,
+      "pairs": 18336
+    },
+    "file": "n6_11353_unit.json.gz",
+    "name": "n6_11353_unit",
+    "row": 11353,
+    "proof_scale": 2
+  },
+  {
+    "points": 192,
+    "k": 1,
+    "mode": "unit",
+    "reduced": false,
+    "variables": 4079,
+    "clauses": 8915,
+    "edges": 704,
+    "seconds": 0.063,
+    "status": "SAT",
+    "check": {
+      "points": 192,
+      "edges": 704,
+      "pairs": 18336
+    },
+    "file": "n6_88138_unit.json.gz",
+    "name": "n6_88138_unit",
+    "row": 88138,
+    "proof_scale": 2
+  },
+  {
+    "points": 192,
+    "k": 1,
+    "mode": "unit",
+    "reduced": false,
+    "variables": 4817,
+    "clauses": 10529,
+    "edges": 704,
+    "seconds": 0.094,
+    "status": "SAT",
+    "check": {
+      "points": 192,
+      "edges": 704,
+      "pairs": 18336
+    },
+    "file": "n6_88139_unit.json.gz",
+    "name": "n6_88139_unit",
+    "row": 88139,
+    "proof_scale": 2
+  },
+  {
+    "points": 192,
+    "k": 1,
+    "mode": "unit",
+    "reduced": false,
+    "variables": 4294,
+    "clauses": 9406,
+    "edges": 704,
+    "seconds": 0.079,
+    "status": "SAT",
+    "check": {
+      "points": 192,
+      "edges": 704,
+      "pairs": 18336
+    },
+    "file": "n6_43230_unit.json.gz",
+    "name": "n6_43230_unit",
+    "row": 43230,
+    "proof_scale": 2
+  },
+  {
+    "points": 208,
+    "k": 1,
+    "mode": "unit",
+    "reduced": false,
+    "variables": 4804,
+    "clauses": 10572,
+    "edges": 752,
+    "seconds": 0.109,
+    "status": "SAT",
+    "check": {
+      "points": 208,
+      "edges": 752,
+      "pairs": 21528
+    },
+    "file": "n6_23390_unit.json.gz",
+    "name": "n6_23390_unit",
+    "row": 23390,
+    "proof_scale": 2
+  },
+  {
+    "points": 160,
+    "k": 1,
+    "mode": "unit",
+    "reduced": false,
+    "variables": 2629,
+    "clauses": 5873,
+    "edges": 544,
+    "seconds": 0.063,
+    "status": "SAT",
+    "check": {
+      "points": 160,
+      "edges": 544,
+      "pairs": 12720
+    },
+    "file": "n6_1291_unit.json.gz",
+    "name": "n6_1291_unit",
+    "row": 1291,
+    "proof_scale": 2
+  },
+  {
+    "points": 288,
+    "k": 1,
+    "mode": "unit",
+    "reduced": false,
+    "variables": 8427,
+    "clauses": 18617,
+    "edges": 1104,
+    "seconds": 0.125,
+    "status": "SAT",
+    "check": {
+      "points": 288,
+      "edges": 1104,
+      "pairs": 41328
+    },
+    "file": "n6_80882_unit.json.gz",
+    "name": "n6_80882_unit",
+    "row": 80882,
+    "proof_scale": 2
+  },
+  {
+    "points": 224,
+    "k": 1,
+    "mode": "unit",
+    "reduced": false,
+    "variables": 5549,
+    "clauses": 12203,
+    "edges": 816,
+    "seconds": 0.109,
+    "status": "SAT",
+    "check": {
+      "points": 224,
+      "edges": 816,
+      "pairs": 24976
+    },
+    "file": "n6_11706_unit.json.gz",
+    "name": "n6_11706_unit",
+    "row": 11706,
+    "proof_scale": 2
+  },
+  {
+    "points": 384,
+    "k": 1,
+    "mode": "unit",
+    "reduced": false,
+    "variables": 15301,
+    "clauses": 34232,
+    "edges": 1600,
+    "seconds": 0.343,
+    "status": "SAT",
+    "check": {
+      "points": 384,
+      "edges": 1600,
+      "pairs": 73536
+    },
+    "file": "n6_12273_unit.json.gz",
+    "name": "n6_12273_unit",
+    "row": 12273,
+    "proof_scale": 2
+  },
+  {
+    "points": 864,
+    "k": 1,
+    "mode": "unit",
+    "reduced": false,
+    "variables": 57348,
+    "clauses": 128754,
+    "edges": 3888,
+    "seconds": 3.094,
+    "status": "SAT",
+    "check": {
+      "points": 864,
+      "edges": 3888,
+      "pairs": 0
+    },
+    "file": "n6_67989_unit.json.gz",
+    "name": "n6_67989_unit",
+    "row": 67989,
+    "proof_scale": 2
+  },
+  {
+    "points": 576,
+    "k": 1,
+    "mode": "unit",
+    "reduced": false,
+    "variables": 31400,
+    "clauses": 70595,
+    "edges": 2352,
+    "seconds": 0.891,
+    "status": "SAT",
+    "check": {
+      "points": 576,
+      "edges": 2352,
+      "pairs": 165600
+    },
+    "file": "n6_14237_unit.json.gz",
+    "name": "n6_14237_unit",
+    "row": 14237,
+    "proof_scale": 2
+  },
+  {
+    "points": 864,
+    "k": 1,
+    "mode": "unit",
+    "reduced": false,
+    "variables": 59054,
+    "clauses": 133960,
+    "edges": 3888,
+    "seconds": 1.015,
+    "status": "SAT",
+    "check": {
+      "points": 864,
+      "edges": 3888,
+      "pairs": 0
+    },
+    "file": "n6_20833_unit.json.gz",
+    "name": "n6_20833_unit",
+    "row": 20833,
+    "proof_scale": 2
+  },
+  {
+    "points": 864,
+    "k": 1,
+    "mode": "unit",
+    "reduced": false,
+    "variables": 59516,
+    "clauses": 133902,
+    "edges": 3888,
+    "seconds": 2.172,
+    "status": "SAT",
+    "check": {
+      "points": 864,
+      "edges": 3888,
+      "pairs": 0
+    },
+    "file": "n6_17750_unit.json.gz",
+    "name": "n6_17750_unit",
+    "row": 17750,
+    "proof_scale": 2
+  },
+  {
+    "points": 576,
+    "k": 1,
+    "mode": "unit",
+    "reduced": false,
+    "variables": 28625,
+    "clauses": 64360,
+    "edges": 2496,
+    "seconds": 0.906,
+    "status": "SAT",
+    "check": {
+      "points": 576,
+      "edges": 2496,
+      "pairs": 165600
+    },
+    "file": "n6_11351_unit.json.gz",
+    "name": "n6_11351_unit",
+    "row": 11351,
+    "proof_scale": 2
+  },
+  {
+    "points": 512,
+    "k": 1,
+    "mode": "unit",
+    "reduced": false,
+    "variables": 23930,
+    "clauses": 53957,
+    "edges": 2176,
+    "seconds": 0.39,
+    "status": "SAT",
+    "check": {
+      "points": 512,
+      "edges": 2176,
+      "pairs": 130816
+    },
+    "file": "n6_80904_unit.json.gz",
+    "name": "n6_80904_unit",
+    "row": 80904,
+    "proof_scale": 2
+  },
+  {
+    "points": 576,
+    "k": 1,
+    "mode": "unit",
+    "reduced": false,
+    "variables": 28450,
+    "clauses": 64227,
+    "edges": 2496,
+    "seconds": 0.546,
+    "status": "SAT",
+    "check": {
+      "points": 576,
+      "edges": 2496,
+      "pairs": 165600
+    },
+    "file": "n6_80908_unit.json.gz",
+    "name": "n6_80908_unit",
+    "row": 80908,
+    "proof_scale": 2
+  },
+  {
+    "points": 312,
+    "k": 1,
+    "mode": "unit",
+    "reduced": false,
+    "variables": 9937,
+    "clauses": 22023,
+    "edges": 1156,
+    "seconds": 0.156,
+    "status": "SAT",
+    "check": {
+      "points": 312,
+      "edges": 1156,
+      "pairs": 48516
+    },
+    "file": "n6_87665_unit.json.gz",
+    "name": "n6_87665_unit",
+    "row": 87665,
+    "proof_scale": 2
+  },
+  {
+    "points": 1024,
+    "k": 1,
+    "mode": "unit",
+    "reduced": false,
+    "variables": 72889,
+    "clauses": 165809,
+    "edges": 4864,
+    "seconds": 5.469,
+    "status": "SAT",
+    "check": {
+      "points": 1024,
+      "edges": 4864,
+      "pairs": 0
+    },
+    "file": "n6_80862_unit.json.gz",
+    "name": "n6_80862_unit",
+    "row": 80862,
+    "proof_scale": 3
+  },
+  {
+    "points": 512,
+    "k": 1,
+    "mode": "unit",
+    "reduced": false,
+    "variables": 23025,
+    "clauses": 51661,
+    "edges": 2176,
+    "seconds": 0.594,
+    "status": "SAT",
+    "check": {
+      "points": 512,
+      "edges": 2176,
+      "pairs": 130816
+    },
+    "file": "n6_43045_unit.json.gz",
+    "name": "n6_43045_unit",
+    "row": 43045,
+    "proof_scale": 2
+  },
+  {
+    "points": 400,
+    "k": 1,
+    "mode": "unit",
+    "reduced": false,
+    "variables": 15668,
+    "clauses": 35120,
+    "edges": 1648,
+    "seconds": 0.188,
+    "status": "SAT",
+    "check": {
+      "points": 400,
+      "edges": 1648,
+      "pairs": 79800
+    },
+    "file": "n6_57493_unit.json.gz",
+    "name": "n6_57493_unit",
+    "row": 57493,
+    "proof_scale": 2
+  },
+  {
+    "points": 432,
+    "k": 1,
+    "mode": "unit",
+    "reduced": false,
+    "variables": 16792,
+    "clauses": 37624,
+    "edges": 1776,
+    "seconds": 0.266,
+    "status": "SAT",
+    "check": {
+      "points": 432,
+      "edges": 1776,
+      "pairs": 93096
+    },
+    "file": "n6_57495_unit.json.gz",
+    "name": "n6_57495_unit",
+    "row": 57495,
+    "proof_scale": 2
+  },
+  {
+    "points": 576,
+    "k": 1,
+    "mode": "unit",
+    "reduced": false,
+    "variables": 28764,
+    "clauses": 64572,
+    "edges": 2496,
+    "seconds": 0.672,
+    "status": "SAT",
+    "check": {
+      "points": 576,
+      "edges": 2496,
+      "pairs": 165600
+    },
+    "file": "n6_77504_unit.json.gz",
+    "name": "n6_77504_unit",
+    "row": 77504,
+    "proof_scale": 2
+  },
+  {
+    "points": 768,
+    "k": 1,
+    "mode": "unit",
+    "reduced": false,
+    "variables": 45080,
+    "clauses": 102040,
+    "edges": 3584,
+    "seconds": 1.484,
+    "status": "SAT",
+    "check": {
+      "points": 768,
+      "edges": 3584,
+      "pairs": 0
+    },
+    "file": "n6_80888_unit.json.gz",
+    "name": "n6_80888_unit",
+    "row": 80888,
+    "proof_scale": 2
+  },
+  {
+    "points": 248,
+    "k": 1,
+    "mode": "unit",
+    "reduced": false,
+    "variables": 6478,
+    "clauses": 14440,
+    "edges": 892,
+    "seconds": 0.079,
+    "status": "SAT",
+    "check": {
+      "points": 248,
+      "edges": 892,
+      "pairs": 30628
+    },
+    "file": "n6_3135_unit.json.gz",
+    "name": "n6_3135_unit",
+    "row": 3135,
+    "proof_scale": 2
+  }
+]

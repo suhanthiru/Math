@@ -1,0 +1,61 @@
+\subsection{A restriction on minimum face counts}\label{sec:regular}
+
+We record a way to use a pair of common edges without supposing that
+they are opposite to begin with.
+
+\begin{proposition}\label{prop:minimum}
+Suppose every edge is black. In any Kempe class take a coloring that
+minimizes the total number of faces of the three types. Suppose a
+face $P$ shares at most two edges with each incident face of another
+type. Then the following conclusions hold.
+\begin{enumerate}
+\item The length of $P$ is divisible by four. Each shared pair
+is opposite on $P$.
+\item At each vertex of $P$, the other two faces through the vertex
+share at least four edges.
+\end{enumerate}
+In particular no two faces satisfying the hypothesis meet in this
+coloring.
+\end{proposition}
+\begin{proof}
+Write $P$ as an $AB$ face of length $2d$. A single common edge is
+impossible by the single-edge switch. Thus every incident $AC$
+face uses two $A$-edges of $P$, and there are $d/2$ such faces.
+The same holds on the $BC$ side. Interchanging $A,B$ on $P$
+leaves the $AB$ faces and all faces disjoint from $P$ unchanged.
+There are still at most $d/2$ incident faces of each other type.
+By minimality both bounds are attained.
+
+Index $P$ by $\mathbb Z/(2d)$, starting with an $A$-edge from $0$
+to $1$. Delete the $A$-edges of $P$ from the $AC$ factor. The paths
+with ends on $P$ pair its vertices by an involution $T$. Both the
+$A$-matching and the $B$-matching on $P$, combined in turn with
+$T$, give disjoint four-circuits on the index set. This uses the
+counts before and after the switch. Thus $T$ commutes with each
+matching involution, as is seen on each four-circuit. In particular
+$T$ is an automorphism of the polygon. It fixes no vertex and
+interchanges no adjacent vertices, so it cannot be a reflection.
+The only remaining nonidentity involution is the half-turn.
+Repeating with the $BC$ factor gives the same half-turn. This
+proves the first assertion.
+
+Let $u,u'$ be an opposite pair. The $AC$ and $BC$ faces $Q,R$ at
+$u$ both pass through $u'$. Each has an outside arc from $u$ to
+$u'$ using no edge of $P$, and a second arc using its two edges
+on $P$. The two outside arcs share the $C$-edges at $u,u'$, which
+are distinct since $P$ has no chord.
+
+For each of $P,Q,R$, choose an arc between $u,u'$ and add the
+missing color of that face to the flow on the chosen arc. The three
+changes conserve flow, since the three colors sum to zero at the
+ends. A zero occurs precisely at an edge belonging to two chosen
+arcs. Indeed a single change cannot produce zero, a shared edge
+has the third color, and no edge is on all three faces.
+
+Take the second arc of $Q$ and the outside arc of $R$. Either
+half of $P$ shares one edge with the chosen $Q$ arc and none with
+the $R$ arc. Hence these two chosen arcs of $Q,R$ must themselves
+meet in an edge, or there would be just one zero. Interchanging
+$Q,R$ forces one further common edge, distinct from this one and
+from the two on the outside arcs. This proves the second assertion.
+\end{proof}

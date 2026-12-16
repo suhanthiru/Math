@@ -1,0 +1,13 @@
+maximum inner product 100001/200000 extra 1/200000
+32 positive definite matrices, 6 nonnegative scalars, 3 symmetric free matrices
+count k=6 in (-0.373200,-0.373199), k=5 in [6322,6323)
+S^3 and S^4 harmonic recurrences and normalization checked through degree 12
+PP         strict sign proved  leaves plain=8 outside=0 mult=0
+PU         strict sign proved  leaves plain=6 outside=0 mult=0
+UU         strict sign proved  leaves plain=7 outside=0 mult=0
+PPP slice  strict sign proved  leaves plain=8 outside=0 mult=0
+PPP        strict sign proved  leaves plain=326 outside=0 mult=0
+PPU slice  strict sign proved  leaves plain=4 outside=0 mult=0
+PPU        strict sign proved  leaves plain=848 outside=0 mult=0
+PUU        strict sign proved  leaves plain=1071 outside=0 mult=58
+INCONCLUSIVE for UUU at the larger uniform 1/200000 enlargement. This test did not certify a bound or refute one. See robust_replay.txt for the smaller certified uniform enlargement.

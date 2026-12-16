@@ -1,0 +1,25 @@
+import AuditRate
+open scoped RealInnerProductSpace Gradient
+#check WithTop.untopD
+#check WithTop.untopD_coe
+#check WithTop.coe_untopD
+#check WithTop.coe_untop
+#check WithTop.recTopCoe
+#check WithTop.coe_le_coe
+#check WithTop.coe_ne_top
+#check WithTop.coe_add
+#check WithTop.ne_top_of_le_ne_top
+#check WithTop.le_coe_iff
+#check ConvexOn
+#check Convex
+#check convexOn_iff_convex_epigraph
+#check ConvexOn.convex_epigraph
+#check Prod.smul_fst
+#check Prod.smul_snd
+#check Prod.fst_smul
+#check Prod.fst_add
+#check WithTop.top_add
+#check WithTop.ofDual
+#check Differentiable.hasGradientAt
+#check IsMinOn
+#check WithTop.untopA

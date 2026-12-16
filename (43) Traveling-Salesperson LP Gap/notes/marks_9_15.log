@@ -1,0 +1,2 @@
+MARKED n=15 k=9 all=5766150 nonempty=5766150 marks=35745742 one=1608953 individual=24272859 missed=0 rows=25881812 terms=268358423 pivots=723096993 slow=8850595 seconds=12314.30
+MARK_OK n=15 k=9 all=5766150 nonempty=5766150 marks=35745742 one=1608953 dist=25881812 terms=268358423 maxterms=21 maxmass=6060 seconds=456.61

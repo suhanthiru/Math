@@ -1,0 +1,4 @@
+'Witness.G3_uncolorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Witness.G64_uncolorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Witness.G4_uncolorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Witness.G76_uncolorable' depends on axioms: [propext, Classical.choice, Quot.sound]

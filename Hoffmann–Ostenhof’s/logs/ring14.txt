@@ -1,0 +1,28 @@
+14 (19011, 278083) 4596184
+step 1 loss 66 mass 132 sup 0.999 active 132
+step 5 loss 19.0394 mass 32.6251 sup 0.186 active 58271
+step 10 loss 16.1398 mass 32.603 sup 0.108 active 136428
+step 20 loss 14.5212 mass 28.8257 sup 0.0407 active 117391
+step 50 loss 12.5952 mass 25.0753 sup 0.0328 active 114248
+step 100 loss 11.5764 mass 23.2941 sup 0.0204 active 113573
+step 200 loss 11.1218 mass 22.2718 sup 0.0036 active 117288
+step 300 loss 10.9288 mass 21.7933 sup 0.00384 active 116598
+step 400 loss 10.8875 mass 21.7564 sup 0.000806 active 117226
+step 500 loss 10.8794 mass 21.7588 sup 0.000535 active 117358
+step 600 loss 10.8767 mass 21.721 sup 0.000296 active 117149
+step 700 loss 10.874 mass 21.7602 sup 0.000925 active 117268
+step 800 loss 10.8726 mass 21.7592 sup 0.000125 active 117397
+step 900 loss 10.872 mass 21.7487 sup 9.58e-05 active 117368
+step 1000 loss 10.8718 mass 21.7495 sup 0.000209 active 117322
+step 1100 loss 10.8716 mass 21.7493 sup 0.000134 active 117415
+step 1200 loss 10.8715 mass 21.7415 sup 5.37e-05 active 117427
+step 1300 loss 10.8715 mass 21.7407 sup 1.56e-05 active 117410
+step 1400 loss 10.8715 mass 21.742 sup 6.73e-06 active 117418
+step 1500 loss 10.8715 mass 21.743 sup 3.45e-05 active 117422
+step 1600 loss 10.8715 mass 21.7433 sup 1.22e-05 active 117433
+step 1700 loss 10.8715 mass 21.7435 sup 5.03e-06 active 117426
+step 1800 loss 10.8715 mass 21.7433 sup 5.4e-06 active 117416
+step 1900 loss 10.8715 mass 21.7431 sup 2.11e-06 active 117427
+step 2000 loss 10.8715 mass 21.7429 sup 9.44e-07 active 117432
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT loss 10.87147 mass 21.742965 max residual 6.7e-07 support 117427
+ext mass 132 constant 0.013883252822667336

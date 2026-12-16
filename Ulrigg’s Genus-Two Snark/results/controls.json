@@ -1,0 +1,102 @@
+{
+ "Bprime": {
+  "V": 16,
+  "E": 25,
+  "F": 9,
+  "genus": 1,
+  "cycles": true,
+  "weak": true,
+  "poly": false,
+  "opposite": {
+   "3": [
+    0,
+    0
+   ],
+   "6": [
+    0,
+    0
+   ]
+  }
+ },
+ "G3": {
+  "V": 54,
+  "E": 81,
+  "F": 23,
+  "genus": 3,
+  "cycles": true,
+  "weak": true,
+  "poly": true,
+  "opposite": {},
+  "perfect_matchings": 3662
+ },
+ "G4": {
+  "V": 66,
+  "E": 99,
+  "F": 27,
+  "genus": 4,
+  "cycles": true,
+  "weak": true,
+  "poly": true,
+  "opposite": {}
+ },
+ "G64": {
+  "V": 64,
+  "E": 96,
+  "F": 28,
+  "genus": 3,
+  "cycles": true,
+  "weak": true,
+  "poly": true,
+  "opposite": {},
+  "perfect_matchings": 13509
+ },
+ "G76": {
+  "V": 76,
+  "E": 114,
+  "F": 32,
+  "genus": 4,
+  "cycles": true,
+  "weak": true,
+  "poly": true,
+  "opposite": {}
+ },
+ "even18": {
+  "V": 18,
+  "E": 27,
+  "F": 7,
+  "genus": 2,
+  "cycles": true,
+  "weak": false,
+  "poly": false,
+  "opposite": {},
+  "perfect_matchings": 19
+ },
+ "arm": {
+  "V": 21,
+  "E": 32,
+  "F": 11,
+  "genus": 1,
+  "cycles": true,
+  "weak": true,
+  "poly": true,
+  "opposite": {
+   "20": [
+    0,
+    0
+   ]
+  },
+  "support": {
+   "1122": 10,
+   "1221": 10
+  }
+ },
+ "P": {
+  "perfect_matchings": 6
+ },
+ "B": {
+  "perfect_matchings": 20
+ },
+ "Sn7": {
+  "perfect_matchings": 27
+ }
+}

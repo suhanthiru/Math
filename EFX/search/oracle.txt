@@ -1,0 +1,2 @@
+Round 1: 78960 EFX allocations agree out of 1048576.
+Round 29: 1720 EFX allocations agree out of 1048576.

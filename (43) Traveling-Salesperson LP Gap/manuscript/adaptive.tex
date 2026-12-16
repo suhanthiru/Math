@@ -1,0 +1,252 @@
+\section{Exact test for lifting a given exterior law}\label{sec:adaptive}
+
+There is a stronger version for arbitrary link weights even when
+the reduced law permits gaps. It characterizes when all the rungs
+can be required while retaining the actual exterior. This also gives
+a second proof of \cref{thm:gaps}.
+
+Fix $h\ge2$. Reduce positive multiplicities of the original walk
+law to one or two. Keep every exterior row, including the specific
+assignment of copies to the physical terminal incidences after
+disaggregation. An extension may refine probabilities, and may
+change everything internal to the strip. All rungs are to be present.
+Let $p$ be the probability of odd path multiplicity. At each column
+write $b_0,b_1$ for the matched weights of the two flow states as
+in \cref{lem:cuts}, with $b_0+b_1=1$. At either terminal write
+$o_i$ for the probability that its \emph{exterior} group $i$ is odd.
+
+\begin{theorem}[Extension test]\label{thm:adaptive}
+Such an extension exists if and only if
+\begin{align}
+  3o_i+4b_{1-i}&\ge2
+       &&\text{at both terminals for }i=0,1, \label{eq:terminal}\\
+  3p+8\min(b_0,b_1)&\ge2
+       &&\text{at every interior column}.\label{eq:middle}
+\end{align}
+The extension can use one rail copy on every step of an old
+single-path row, two on every step of an intact double row, and
+two on all but at most one step of a gap row. Its rung
+multiplicities can be one or two.
+\end{theorem}
+
+\begin{proof}[Necessity]
+After removing pairs of copies, a compulsory rung is odd with
+probability at least $2/3$. At a terminal the odd event implies
+odd parity in the exterior group $i$ or the departing (respectively
+arriving) group $1-i$ at the same physical vertex. This proves
+\eqref{eq:terminal}. Parity of the total multiplicity is constant
+across the steps by summing degrees in each column. It equals the
+terminal total parity, odd with probability $p$. In an even row
+a rung is odd only if the two bits for the smaller state on its two
+sides differ. Each of these bits is one with probability at most
+$4\min(b_0,b_1)/3$. This proves \eqref{eq:middle}.
+\end{proof}
+
+\subsection{Two steps with gaps}
+Here is the terminal calculation for the converse.
+Let $p_{zij}$ be the law of the two exterior bits and the mode
+$z=0,1,2$ (single, double, gap). The notation $p$ without indices
+continues to mean the total single probability. Write $t,g$ for
+the other two totals, $t_L=\sum_j p_{11j}$,
+$t_R=\sum_i p_{1i1}$ and $t_{LR}=p_{111}$.
+The parity indicators are those of \cref{lem:tables} with mode
+two treated as mode one. Use matrices $A,B$ as before.
+In addition to normalization, nonnegativity, middle balance, the
+four exterior upper bounds $3o_i\le4b_i$ and
+\eqref{eq:terminal}--\eqref{eq:middle}, impose
+\begin{align}
+  3t\le1,\qquad 3(g+t_{LR})\le1,\qquad
+  3(p+2g+2t_L)\le4,\qquad 3(p+2g+2t_R)\le4 . \label{eq:outside}
+\end{align}
+These hold for the reduced law. The first is the average path
+budget for two steps. A broken row has at least two exterior
+copies at \emph{each} end by connectivity and parity. An intact
+double row has at least two in total since the exterior is nonempty,
+and at least two at an end with both groups odd. A single row
+needs one at either end. Counting at both ends together gives
+$2+2(g+t_{LR})\le8/3$, and counting separately gives the last
+two bounds.
+
+\begin{lemma}\label{lem:6507}
+The three-column lifting assertion of \cref{thm:adaptive} holds
+for this entire boundary polytope.
+\end{lemma}
+\begin{proof}
+Relabel the two states independently in each column so state one
+is the smaller, allowing equality. This simply permutes the matrices,
+the exterior indicators and the names of the physical vertices.
+The ordered polytope has 20 coordinates before slacks. The 12 state
+probabilities are indexed by $4z+2i+j$ and the two matrices are in
+row-major order. There are exactly $6\,507$ vertices. The file
+\file{cert/gap_strip.jsonl.gz} gives $48\,334$ terms in local
+laws, at most 13 per vertex of total integer mass at most 360
+per law. As in \cref{lem:tables} we mix by convexity and condition
+on the received state.
+
+Here are details of the independent coverage check, implemented in
+\file{src/check_gap_strip.py}. Homogenize using the probability
+sum. Start with the 20 coordinate rays. Impose the two equalities
+of sums and the middle balance, then the inequalities using one
+new nonnegative slack per row. Keep every ray with zero slack and,
+for an inequality, every ray with positive slack. In an equality
+step use only the zero evaluations as survivors.
+For each pair of old rays with opposite signs combine by absolute
+opposite evaluations to get a nonnegative solution on the new
+hyperplane, dividing by the gcd. Only pairs whose support union
+contains no third ray support need be used. Indeed in the old
+nonnegative equation system that union defines a face of dimension
+equal to the nullity on the union, because the sum of the two
+rays is positive there. A new ray crossing the hyperplane must
+come from a face of dimension two. Such a face has just two
+extreme rays. Conversely each qualifying pair gives such a face.
+After $k$ previous equations a two-dimensional face can use at
+most $k+2$ coordinates. Thus the support bit tests in the checker
+are exact. Slack magnitudes need not be saved, since sums of positive
+multiples take the union of their supports. Every final ray has
+positive probability sum.
+
+For each recorded law the checker tests the four exterior bits,
+degrees, masses, link and rung budgets on the six physical vertices.
+The step counts required in the three modes are respectively
+$(1,1)$, $(2,2)$, and one of $(2,2),(0,2),(2,0)$. In the last
+mode the end columns are connected through the old exterior. Thus
+it suffices that every internal component reach one of the ends.
+Otherwise the checker requires internal connectivity. Each primitive
+ray appears once, with no missing or additional entries.
+For comparison, the discovery program \file{src/gap_strip.py}
+starts directly from a product of a state and a unit route through
+the two matrices, intersecting inequalities in a different order.
+The numerical LP in discovery is not used in the proof.
+\end{proof}
+
+\subsection{Propagation of the test}
+We now reduce arbitrary length to \cref{lem:6507}. Regard a mass
+of copies as divisible across rows. Matching two equal masses to
+make pairs uses each copy exactly once. A mass of identical copies
+can be paired with itself in rows of half the mass.
+
+\begin{proof}[Sufficiency in \cref{thm:adaptive}]
+Write $E=1-p$ for the even probability and $g$ for the gap
+probability. If $E\le1/3$ simply fill all gaps by doubles and
+use \cref{thm:weighted}. Otherwise put $\epsilon=E-1/3>0$.
+The exterior count above gives $g\le1/3$ for every length.
+Averaging the path loads gives
+\[
+            p+2E-2g/h\le4/3,\qquad g\ge h\epsilon/2.
+\]
+If $h=2$ use \cref{lem:6507}. For $h\ge3$ we have
+$\epsilon\le2/9$. Reserve exactly $\epsilon/2$ of gap mass at
+the first step, choosing it from old gap rows, and leave the rest
+for the remaining $h-1$ steps. We describe the expansion of the
+first column, treating the next as yet unsplit but keeping its
+arrival groups.
+
+Let $u_i$ be the mass of single rows with incoming odd group $i$
+at the first column. Let $v$ be the mass of even rows with both
+incoming groups odd. Thus $u_0+u_1=p$ and $o_i=u_i+v$. Write
+$C_{ij}=4A_{ij}/3$ for the capacities of the first step with
+row sums $C_i$ and column sums $C'_j$.
+In each single row choose a link in its incoming odd group, so
+that its first rung is single. The residual row masses must be
+\[
+          r_i=C_i-u_i\ \ge\ \max(v,\epsilon-v)
+                                  \ \ge\ \epsilon/2 .
+\]
+The first lower bound $v$ is the exterior upper bound.
+The bound $\epsilon-v$ is \eqref{eq:terminal} for the opposite
+group, since $2/3-p=\epsilon$.
+
+Choose a residual matrix $0\le R\le C$ with these row sums and
+both column sums $s_j\ge\epsilon/2$. Indeed $C'_j\ge\epsilon/2$
+by \eqref{eq:middle} at the next column. The maximum attainable
+sum in column $j$ is $\sum_i\min(C_{ij},r_i)\ge\epsilon/2$.
+The attainable sums in that column form an interval. Since
+$r_0+r_1=4/3-p=2/3+\epsilon$, the two lower bounds can hold
+simultaneously. Use $C-R$ for the singles, allocating by row
+definition.
+
+The entries of $R$ now supply pairs for the even nongap rows at
+the first step, of total probability $E-\epsilon/2$.
+Write $X$ for the mass of pairs using different row labels and
+$Y$ for the mass using different column labels. Put
+$r_*=\min r_i$ and $s_*=\min s_j$.
+We claim that one can choose
+\begin{equation}\label{eq:pair}
+ Y\ge(\epsilon-s_*)_+,\qquad
+ X=\begin{cases}
+      0& v\ge\epsilon,\\
+      \min(r_*,\epsilon)&v<\epsilon .
+    \end{cases}
+\end{equation}
+First it is possible to attain $X=r_*,Y=s_*$ simultaneously.
+Maximally pair the two opposite cells on each diagonal. The
+remaining positive cells are confined to a single row or column.
+Pair different cells there maximally, then pair the rest identically.
+This proves the assertion if $r_*\le\epsilon$ and $v<\epsilon$,
+since $s_*\ge\epsilon/2$.
+
+If $r_*\ge\epsilon$ there is also a pairing within rows with
+$Y\ge(\epsilon-s_*)_+$. Only $s_*<\epsilon$ needs attention.
+Writing $a_i$ for the entry of the smaller column in row $i$,
+the achievable different-column mass is
+\[
+      \sum_i\min(a_i,r_i-a_i)\ \ge\
+      \sum_i\min(a_i,\epsilon-s_*)\
+      \ge\ \min(s_*,\epsilon-s_*)=\epsilon-s_* .
+\]
+Interpolate between this and the simultaneous maxima. This proves
+\eqref{eq:pair}, including $v\ge\epsilon$ since then $r_*\ge\epsilon$.
+
+In an even row the first rung is single exactly when the incoming
+bit and the different-row indicator of the pair differ, where a gap
+has indicator zero. For $v\ge\epsilon$ the choice $X=0$ supplies
+the required $\epsilon$ mass of single rungs among even rows.
+Otherwise place all different-row pairs on nongap even rows with
+incoming bit zero. There is enough room, since
+\[
+          E-v-\epsilon/2\ge 1/3-\epsilon/2\ge\epsilon\ge X .
+\]
+The mass of even rows with single rungs is now $v+X\ge\epsilon$.
+Together with $p$ this gives at least $2/3$.
+
+At the next column the exterior odd probabilities are
+$C'_j-s_j+Y$. The upper bounds hold by the actual loads.
+For the lower bounds \eqref{eq:terminal}, we need
+$s_j-Y\le2/3$ for both $j$. This is exactly the first inequality
+of \eqref{eq:pair}, since $s_0+s_1=2/3+\epsilon$.
+The remaining gap probability is $g-\epsilon/2\ge(h-1)\epsilon/2$.
+Redistributing those gaps uniformly along the suffix makes its
+mean loads at most $4/3$. A row with a gap already used at the
+first step now has an intact doubled suffix. The exterior originally
+joined the two ends in every gap row, so moving these gaps preserves
+connectivity. The new law on the partially expanded graph thus
+satisfies all hypotheses at length $h-1$, with unchanged $p$.
+Retain the chosen labels at the new exterior and apply induction.
+This proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{cor:almost}
+If the two end columns have both weights $1/2$ and every interior
+state has weight at least $1/(4h)$, the strip preserves every
+ordinary reduced law and uses all rungs.
+\end{corollary}
+\begin{proof}
+The terminal tests are automatic and $2-3p\le2/h$ by the two
+bounds on $g$. Apply \cref{thm:adaptive}.
+\end{proof}
+
+The lower bounds in the test are independent of the usual
+coordinate upper bounds. For example, consider boundary masses
+$1/3$ on state $(0,1,1)$ and $1/6$ on each of
+$(1,0,0),(1,1,0),(2,0,0),(2,1,0)$. Take
+\[
+  A=\begin{pmatrix}0&1/2\\1/2&0\end{pmatrix},\qquad
+  B=\begin{pmatrix}1/4&1/4\\1/2&0\end{pmatrix}.
+\]
+These satisfy the middle balance, upper bounds and
+\eqref{eq:outside}. At the right end exterior group zero has
+odd probability zero and the opposite step group has weight
+$1/4$. Hence the rung there can be odd with probability at most
+$1/3$. This is an obstruction to this local extension test.
+It does not assert that an exterior graph forces the indicated
+law, or provide a violating metric.

@@ -1,0 +1,22 @@
+Lower constructions checked
+Block 0
+Block 5
+Block 10
+Block 15
+Block 20
+Block 25
+Gram factors 1491675 station range -106628230353 378759837742
+Six-vertex classes 964
+Processed 0
+Processed 250000
+Processed 500000
+Processed 750000
+Processed 1000000
+Processed 1250000
+Classes 1295600 labelled graphs 6328684392
+Maximum 35109959657848966980 denominator 63000000000000000000 mask 8588886016
+Expansion digest 27c18f23cba4b10f409f60cff0a7265079cf5e1de21c4720153f677dfe0da817
+Independent expansions 88
+Upper bound 13712639322115603/24605275456776000
+PASS, zero failures
+Exact cross-implementation multiset match for all (e,DL1,DL3,DL5,DT)

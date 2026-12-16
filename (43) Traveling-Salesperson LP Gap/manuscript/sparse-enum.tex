@@ -1,0 +1,237 @@
+\section{The finite computation}\label{sec:enum}
+
+We give the coverage argument since a successful distribution on every
+listed point would not detect missing points. There are three tasks.
+Certify the unweighted supports, enumerate all positive vertices in each
+support face, and check the distribution for each one.
+Vertex lists are compared on the \emph{same} representative of each
+unweighted graph. A list includes every distinct weighting even when
+an automorphism takes one to another.
+
+\begin{table}[ht]
+ \centering\small
+ \caption{Core enumeration by excess. $B$ counts biconnected supports,
+ $D$ the remaining graphs of the specified minimum degree and size,
+ and $A$ the members of $B$ carrying at least one positive vertex.
+ $F$ counts weightings before taking orbits and $I$ after.}
+ \label{tab:excess}
+ \begin{tabular}{rrrrrr}
+ \toprule $k$ & $B$ & $D$ & $A$ & $F$ & $I$\\\midrule
+ 3&2&0&1&1&1\\
+ 4&9&1&4&15&5\\
+ 5&76&8&22&116&44\\
+ 6&893&66&236&1187&716\\
+ 7&14\,619&724&3\,956&24\,536&19\,386\\
+ 8&303\,306&9\,575&89\,554&777\,453&701\,749\\
+ 9&7\,459\,605&157\,187&2\,417\,667&31\,422\,613&29\,919\,423\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\begin{table}[ht]
+ \centering\small
+ \caption{The excess-nine list by core order. The last column gives the
+ largest least common denominator of a weighting.}
+ \label{tab:nine}
+ \begin{tabular}{rrrrrrr}
+ \toprule $r$ & $B$ & $D$ & $A$ & $F$ & $I$ & $d_{\max}$\\\midrule
+ 12 & 868\,664 & 9\,846 & 16\,797 & 24\,190 & 23\,915 & 9\\
+ 13 & 1\,632\,946 & 24\,787 & 158\,051 & 316\,742 & 312\,777 & 14\\
+ 14 & 2\,046\,782 & 39\,893 & 550\,593 & 1\,834\,656 & 1\,799\,238 & 14\\
+ 15 & 1\,695\,128 & 41\,623 & 843\,935 & 5\,766\,150 & 5\,617\,625 & 14\\
+ 16 & 900\,109 & 27\,859 & 605\,917 & 10\,241\,189 & 9\,856\,623 & 14\\
+ 17 & 276\,110 & 10\,935 & 211\,377 & 9\,497\,528 & 9\,008\,824 & 14\\
+ 18 & 39\,866 & 2\,244 & 30\,997 & 3\,742\,158 & 3\,300\,421 & 14\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The $I$ column through eight agrees with \cite{n8}.
+Naser's archive \cite{Naser} gives 735\,627 current certificates for
+excess eight. At orders 11--15 its counts agree with our orbit counts,
+and at 16 its 148\,725 agrees with our $F$ instead of $I=114\,847$.
+The difference $33\,878$ accounts for the discrepancy in totals. This
+is a count comparison. A separate test against the original Bonn
+catalogue \cite{Bonndata} matches weighted graphs explicitly through
+order 13, including $23\,915+312\,777$ classes of excess nine.
+
+\subsection{Unweighted supports and weighted orbits}
+For each $r,k$ in \cref{lem:range}, take all simple graphs with $r+k$
+edges and minimum degree three. Split them into the biconnected list
+and its complement. We use \texttt{geng} \cite{nauty} and,
+for the two largest orders of excess nine, an augmentation routine
+for discovery. The proof of coverage below does not rely on the
+correctness of either generator.
+
+The program \file{src/cover.c} checks the predicates and computes
+a canonical adjacency code. Starting from one cell, refine ordered
+partitions by the vertex counts of neighbors in a splitter cell.
+After stabilization, take the first smallest nonsingleton cell and
+branch on each of its vertices as a first singleton in that cell.
+At discrete leaves take the least full adjacency code and count its
+multiplicity. The rules commute with relabeling. Isomorphic graphs
+have the same code, and an equality exhibits an isomorphism.
+Automorphisms act freely on leaf orders. Two orders yielding the same
+code differ by an automorphism, and a leaf order determines its path
+by reading the first individualized vertex in the chosen cell at
+each step. Thus the multiplicity is the automorphism order.
+When no weights are attached, transposition twins can be processed
+together, retaining the branch multiplicity. All final comparisons
+use full codes. With weights attached the program checks closure
+under the automorphisms, rejects duplicated vectors and counts the
+least representative of each orbit.
+
+Independently compute the number of \emph{labeled} graphs.
+For every sorted degree sequence of sum $2(r+k)$ and minimum three,
+multiply the number for one assignment of degrees by $r!$ divided by
+the factorials of the class sizes. To count for a fixed assignment,
+remove a fixed vertex of largest degree $d$. If a remaining class of
+degree $j$ has size $a_j$, choose $b_j$ of it as neighbors. Sum over
+$\sum b_j=d$, with coefficient $\prod_j\binom{a_j}{b_j}$, recursively
+decrementing the selected degrees and sorting. A negative degree
+contributes zero, and an empty graph contributes one. This recursion
+counts each labeled graph once. In every case the result equals
+$\sum_G r!/|\operatorname{Aut}G|$ over both verified lists.
+Since there are no repeated isomorphism classes this proves completeness.
+
+As a further check at $(k,r)=(9,17),(9,18)$ we independently used
+\texttt{geng} at both orders and repeated the vertex enumeration.
+The program \file{src/compare.c} takes each list to the same
+canonical unweighted supports, transports the full list of weight
+vectors at each support through its chosen permutation, and compares
+the sorted rational vectors entry by entry. The list is invariant
+under automorphisms, so ties between canonical orders have no effect.
+It finds exact equality on $276\,110+39\,866$ supports, including
+all $9\,497\,528+3\,742\,158$ weightings.
+
+\subsection{Two enumerations of positive face vertices}
+On a fixed support use a homogenizing variable $z$, with $z=1$ on the
+polytope. Put $y_e=z-x_e$ and write $d_v$ for the unweighted degree.
+The degree equations give
+\[
+ y(\de v)=(d_v-2)z,\qquad \sum_e y_e=kz .
+\]
+Thus $0\le y_e\le z$ and every cut row is
+$y(\de S)\le(|\de S|-2)z$. Cuts of size at least $k+2$ are automatic.
+It suffices to enforce the rest only when every vertex has at least
+two neighbors on its own side. Indeed choose a violated cut with fewest
+crossing support edges. A shore $S$ has induced weight
+$x(E(S))>(|S|-1)z$. Removing a vertex of internal degree at most one
+retains the strict inequality, since $x_e\le z$, and strictly decreases
+the number of crossing edges by minimum degree three. A singleton cannot
+violate. This applies to both shores.
+
+\paragraph{First enumeration.}
+In \file{src/dd.c} choose a spanning tree and, in a nonbipartite
+graph, one extra same-color edge for its tree bipartition.
+Use $z$ and the remaining edge coordinates as free variables. An
+alternating sum of the vertex equations determines the extra edge,
+with coefficient $\pm2$. In the bipartite case an incompatible sum
+eliminates the support. Solve the tree by leaf elimination.
+The initial cone is the orthant of the free coordinates, with initial
+rays scaled by two. Impose the remaining lower bounds on $y$, and
+$y_e\le z$ except when implied at a degree-three endpoint. Add cut
+rows in order of size, generating shores by a reflected Gray code.
+
+For each new halfspace retain the nonnegative-slack rays. A new extreme
+ray lies in the relative interior of a two-dimensional face of the
+previous cone intersected transversely by the new hyperplane.
+The face is generated by two opposite-slack rays. They qualify exactly
+when no third ray has all their common tight rows, since the common
+tight rows define the minimal face containing them. Compute the
+intersection by cross multiplication of slacks and divide by the gcd.
+A halfspace restricting the cone to a face needs no additional
+distinctions among its survivors. In dimension $D$ of the original
+free space a two-dimensional face requires at least $D-2$ common
+tight rows. This remains a necessary test after dimension loss, since
+all rows active on the smaller cone are still common. A nonzero final
+ray has $z>0$. Retain precisely the rays with every $y_e<z$.
+
+\paragraph{Second enumeration.}
+The standalone program \file{src/circuits.c} starts in the entire
+nonnegative orthant of $y,z$. It eliminates the degree equations one
+row at a time with no parametrization, and omits $y_e\le z$ throughout.
+This omission is legitimate for the requested \emph{positive} vertices.
+At any such point the omitted rows have strict slack, so neither its
+extremality nor its local feasible directions can depend on them.
+At the end keep only $y_e<z$ and use the preceding peeling argument
+at those retained points. All nonzero rays after the degree equations
+have $z>0$, by $\sum y_e=kz$.
+
+The method maintains minimal supports of nonzero nonnegative solutions
+of homogeneous equations. Such a solution is an extreme ray exactly
+when the columns on its support have nullity one. Otherwise sufficiently
+small opposite perturbations along another kernel vector stay in
+that support. Insert a degree equation by retaining zeros and combining
+opposite signs on old rays. Their union of supports must have old
+nullity two. The union has a strictly positive kernel vector on all
+its coordinates, the sum of the two rays, so the dimension of the
+nonnegative solution cone there equals the nullity. Thus the test is
+equivalent to the absence of any third minimal support contained in
+the union. For each cut introduce a new nonnegative slack column.
+Its positive values on old rays are recorded as one support bit.
+A new ray with slack zero is obtained by the same opposite-sign rule.
+Strictly redundant cut rows may be dropped. Here shores are enumerated
+by ordinary integer subsets omitting a different fixed vertex.
+The two algorithms share the elementary fact about intersecting a
+cone, but use different initial rays, intermediate systems and
+implementations. The second compares sorted, reduced integer
+coordinates support by support.
+
+Both programs terminate on exceeded bounds, including allocation
+failure. Each normalized coordinate is checked against $10^7$.
+With at most 31 edges, the raw cross products before gcd reduction
+have absolute value at most $124\cdot10^{14}<2^{63}$. A support bit
+of a slack depends only on its sign, so no large explicit slack
+coordinate must be retained.
+
+\subsection{Independent walk and rank verification}
+Let $U$ be the unit set. For a walk let $F$ be its odd edges.
+These form an even subgraph, one of $2^{k+1}$ binary cycle-space
+vectors. The reduced mandatory walks are exactly
+\begin{equation}\label{eq:walk}
+ w(F,J)=\id_F+2\id_{U\setminus F}+2\id_J ,
+ \qquad J\cap(U\cup F)=\varnothing,
+\end{equation}
+with $F\cup U\cup J$ spanning and connected.
+For nonnegative prices, cheapest extra edges $J$ are a minimum
+spanning tree after contracting $F\cup U$. This guides the column
+search in \file{src/pack.c}. Floating-point pivoting only proposes
+candidate lists.
+
+The file \file{src/check_pack.c} uses no such pricing or basis search.
+For each weighting it checks reduced positive coordinates, weighted
+degrees, cut bounds, and full rank of actually tight rows on the
+support. It includes the tight unit bounds and uses elimination
+modulo 65521. Every nonzero residue is checked invertible. A full
+modular rank gives full rational rank. Cuts are generated by a subset
+recurrence and the size $k+2$ is included. A three-unit cut cannot
+be lost by peeling, since two units sharing an endpoint would
+saturate a vertex of support degree at least three. Thus each of its
+endpoints has at least two neighbors on its own side.
+
+For positive integer weights $a_j$, with $M=\sum_j a_j$, the verifier
+decodes the two masks in \eqref{eq:walk}, merges components, checks
+the parity of each vertex and computes all edge loads.
+Writing $x_e=p_e/d$, it verifies
+\[
+        3d\sum_j a_j w_j(e)\le4M p_e .
+\]
+It also computes the maximum of $d\sum_j a_jw_j(e)/(M p_e)$ over
+all edges and points having no three-unit cut. These comparisons use
+integer cross products. The limits of 31 terms, $a_j\le 10^{10}$,
+$d\le1000$ allow the load test in 64 bits and the comparison of
+two ratios in 128 bits. All records must be consumed.
+
+At excess nine the closed certificates contain $399\,867\,986$
+weighted walk terms. Of the $31\,422\,613$ weightings,
+$1\,909\,287$ have a three-unit cut. These counts precede taking
+automorphism orbits. No exception graph is set aside.
+The resulting bounds at excesses $4$ through $\closedrange$ are the
+corresponding entries of
+\[
+ (\rho_4,\rho_5,\rho_6,\rho_7,\rho_8,\rho_9)
+ = (6/5,\,5/4,\,14/11,\,9/7,\,22/17,\,13/10).
+\]
+Together with the unit-cut bound and \cref{lem:range}, this proves
+\cref{thm:sparse} and the upper bound in \cref{thm:sharp}.

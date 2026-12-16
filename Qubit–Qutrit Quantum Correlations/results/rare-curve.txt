@@ -1,0 +1,4 @@
+Curvature cap, radial boundary and small z verified
+Increasing-coordinate comparison 191 depth 18
+Decreasing-coordinate comparison 2363 depth 14
+RARE QUBIT CURVATURE VERIFIED

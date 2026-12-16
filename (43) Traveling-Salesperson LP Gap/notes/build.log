@@ -1,0 +1,20 @@
+E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.venv\Scripts\python.exe -m ziglang cc -O3 -std=c11 -Wall -Wextra -march=native src/cover.c -o .work\newbuild\cover.exe
+E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.venv\Scripts\python.exe -m ziglang cc -O3 -std=c11 -Wall -Wextra -march=native src/circuits.c -o .work\newbuild\circuits.exe
+E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.venv\Scripts\python.exe -m ziglang cc -O3 -std=c11 -Wall -Wextra -march=native src/check_pack.c -o .work\newbuild\check_pack.exe
+E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.venv\Scripts\python.exe -m ziglang cc -O3 -std=c11 -Wall -Wextra -march=native src/check_marked.c -o .work\newbuild\check_marked.exe
+E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.venv\Scripts\python.exe -m ziglang cc -O3 -std=c11 -Wall -Wextra -march=native -DBALANCE_ALL src/check_marked.c -o .work\newbuild\check_balanced.exe
+E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.venv\Scripts\python.exe -m ziglang cc -O3 -std=c11 -Wall -Wextra -march=native -DBALANCE_ALL -DTRIPOD src/check_marked.c -o .work\newbuild\check_three.exe
+E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.venv\Scripts\python.exe -m ziglang cc -O3 -std=c11 -Wall -Wextra -march=native src/check_center.c -o .work\newbuild\check_center.exe
+E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.venv\Scripts\python.exe -m ziglang cc -O3 -std=c11 -Wall -Wextra -march=native src/check_color.c -o .work\newbuild\check_color.exe
+E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.venv\Scripts\python.exe -m ziglang cc -O3 -std=c11 -Wall -Wextra -march=native src/fastcanon.c -o .work\newbuild\fastcanon.exe
+E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.venv\Scripts\python.exe -m ziglang cc -O3 -std=c11 -Wall -Wextra -march=native src/dd.c -o .work\newbuild\dd.exe
+E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.venv\Scripts\python.exe -m ziglang cc -O3 -std=c11 -Wall -Wextra -march=native src/augment.c -o .work\newbuild\augment.exe
+E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.venv\Scripts\python.exe -m ziglang cc -O3 -std=c11 -Wall -Wextra -march=native src/pack.c -o .work\newbuild\pack.exe
+E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.venv\Scripts\python.exe -m ziglang cc -O3 -std=c11 -Wall -Wextra -march=native src/marked.c -o .work\newbuild\marked.exe
+E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.venv\Scripts\python.exe -m ziglang cc -O3 -std=c11 -Wall -Wextra -march=native -DBALANCE_ALL src/marked.c -o .work\newbuild\balanced.exe
+E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.venv\Scripts\python.exe -m ziglang cc -O3 -std=c11 -Wall -Wextra -march=native -DBALANCE_ALL -DFAST_BALANCE src/marked.c -o .work\newbuild\fastbal.exe
+E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.venv\Scripts\python.exe -m ziglang cc -O3 -std=c11 -Wall -Wextra -march=native -DBALANCE_ALL -DTRIPOD src/marked.c -o .work\newbuild\three.exe
+E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.venv\Scripts\python.exe -m ziglang cc -O3 -std=c11 -Wall -Wextra -march=native src/center.c -o .work\newbuild\center.exe
+E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.venv\Scripts\python.exe -m ziglang cc -O3 -std=c11 -Wall -Wextra -march=native src/colorbase.c -o .work\newbuild\colorbase.exe
+E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.venv\Scripts\python.exe -m ziglang cc -O3 -std=c11 -Wall -Wextra -march=native -shared src/kernels.c -o .work\newbuild\kernels.dll
+BUILD_OK

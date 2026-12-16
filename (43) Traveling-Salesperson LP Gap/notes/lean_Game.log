@@ -1,0 +1,1 @@
+'Game.finiteStrategy' depends on axioms: [propext, Classical.choice]

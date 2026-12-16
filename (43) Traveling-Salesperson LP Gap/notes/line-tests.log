@@ -1,0 +1,13 @@
+LINES ladders 8 2 laws 9 {'center': 2, 'prism': 3, 'twist': 4} max terms 112 seconds 16.49
+LINES ladders 10 2 laws 8 {'center': 2, 'odd': 6} max terms 112 seconds 0.12
+LINES ladders 12 2 laws 9 {'center': 2, 'prism': 3, 'twist': 4} max terms 112 seconds 0.2
+LINES ladders 14 2 laws 8 {'center': 2, 'odd': 6} max terms 608 seconds 0.58
+LINES ladders 16 2 laws 9 {'center': 2, 'prism': 3, 'twist': 4} max terms 480 seconds 0.35
+LINES ladders 18 2 laws 8 {'center': 2, 'odd': 6} max terms 864 seconds 0.94
+LINES ladders 20 2 laws 9 {'center': 2, 'prism': 3, 'twist': 4} max terms 640 seconds 0.75
+LINES ladders 22 2 laws 8 {'center': 2, 'odd': 6} max terms 1952 seconds 4.74
+LINES ladders 24 2 laws 9 {'center': 2, 'prism': 3, 'twist': 4} max terms 832 seconds 1.95
+LINES cubic 8 4 laws 152 {'center': 4, 'prism': 36, 'single': 66, 'twist': 16, 'triangle': 27, 'strip': 3} max terms 112 seconds 1.27
+LINES cubic 10 14 laws 644 {'center': 14, 'single': 453, 'odd': 30, 'triangle': 126, 'strip': 21} max terms 384 seconds 12.51
+LINES cubic 12 57 laws 3141 {'center': 57, 'single': 2391, 'strip': 93, 'prism': 18, 'twist': 24, 'triangle': 558} max terms 384 seconds 64.87
+INDEPENDENT LOCAL CHECK 20

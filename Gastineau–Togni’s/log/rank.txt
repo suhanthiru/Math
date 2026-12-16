@@ -1,0 +1,16 @@
+3 1 slack 0/1/>1 0 1 0
+4 3 slack 0/1/>1 0 1 2
+5 4 slack 0/1/>1 1 1 2
+6 11 slack 0/1/>1 0 1 10
+7 21 slack 0/1/>1 0 5 16
+8 60 slack 0/1/>1 0 2 58
+9 148 slack 0/1/>1 0 4 144
+10 458 slack 0/1/>1 2 4 452
+11 1353 slack 0/1/>1 1 5 1347
+12 4566 slack 0/1/>1 1 11 4554
+13 15530 slack 0/1/>1 1 12 15517
+14 56973 slack 0/1/>1 1 17 56955
+15 214763 slack 0/1/>1 1 23 214739
+16 848895 slack 0/1/>1 2 33 848860
+1142786 connected simple graphs, degrees in {2,3}, including ['petersen', 'tietze']
+All masses, isomorphism classes, witnesses, lower bounds and slack cases verified.

@@ -1,0 +1,144 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex.fmt)
+ restricted \write18 enabled.
+entering extended mode
+(removable.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/base\article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/base\size11.clo))
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty)
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/lm\lmodern.sty)
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.sty
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty)
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty))
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg))
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+For additional information on amsmath, use the `?' option.
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty))
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty)
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty))
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty))
+ (C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/amscls\amsthm.sty)
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty)
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.sty
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty)
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype-pdf
+tex.def)
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.cfg
+)) (C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.sty
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.cfg)
+
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
+)
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.ltx)
+) (illustrations.tex) (junction.tex)
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty
+)
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys\kvdefine
+keys.sty)
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdfescape.s
+ty
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty)
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexcmds
+.sty
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarerr.s
+ty)))
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty)
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.sty)
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestring\gettit
+lestring.sty
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty
+)))
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\stringenc.s
+ty) (C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def
+) (C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty
+) (C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def)
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty)
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintcalc
+.sty)))
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfil
+echeck.sty
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\uniquec
+ounter.sty)))
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/fancyhdr\fancyhdr.sty)
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmr.fd)
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdf
+tex.def) (E:\Projects\Math\Hoffmann–Ostenhof’s\output\pdf\removable.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-cmr.cfg)
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mk
+ii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (E:\Projects\Math\Hoffmann–Ostenhof’s\output\pdf\removable.out)
+(E:\Projects\Math\Hoffmann–Ostenhof’s\output\pdf\removable.out)
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmr.fd)
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/lm\omllmm.fd)
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/lm\omslmsy.fd)
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/lm\omxlmex.fd)
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd)
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msa.cfg)
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd)
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msb.cfg)
+(guide.tex [1{C:/Users/jarna/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{
+C:/Users/jarna/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc}{C:/U
+sers/jarna/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}{C:/U
+sers/jarna/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}]
+[2]) (foundations.tex [3{C:/Users/jarna/AppData/Local/Programs/MiKTeX/fonts/enc
+/dvips/lm/lm-mathit.enc}] [4]
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd))
+(short.tex [5] [6{C:/Users/jarna/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/
+lm/lm-mathex.enc}] [7] [8]) (fourteen.tex [9] [10]
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmss.fd) [11]
+[12] (parallel.tex [13] [14])) (pair_words.tex [15]) (cuts.tex [16] [17]
+(reconnect.tex [18]) (glue.tex [19] [20]) [21]) (trees.tex [22] [23])
+(five_trees.tex [24] [25]) (six.tex [26] [27] [28] [29]) (high_girth.tex
+[30] [31] [32] [33]) (directed.tex [34] [35] (transversals.tex [36] [37])
+(thirtytwo.tex [38] [39] [40] [41]) (labels.tex [42] [43]) (permutation.tex
+[44] [45]) [46] [47]) (sign_extension.tex
+(C:\Users\jarna\AppData\Local\Programs\MiKTeX\tex/latex/lm\ts1lmr.fd) [48{C:/Us
+ers/jarna/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ts1.enc}]
+[49] [50]) (marked.tex [51] [52] [53] [54]) (cayley.tex [55] [56]
+(facebound.tex) [57]) (inverse.tex [58] [59] (layers.tex [60])
+(return_layers.tex [61]) (pairwalk.tex [62] [63] [64])) (computations.tex
+[65] [66] [67] [68] [69] [70] [71] [72] [73] [74] (compact.tex)) [75]
+(references.tex [76]) [77]
+(E:\Projects\Math\Hoffmann–Ostenhof’s\output\pdf\removable.aux) )<C:/Users/
+jarna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/latxfont/lcircl
+e1.pfb><C:/Users/jarna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfont
+s/latxfont/line10.pfb><C:/Users/jarna/AppData/Local/Programs/MiKTeX/fonts/type1
+/public/lm/lmbx10.pfb><C:/Users/jarna/AppData/Local/Programs/MiKTeX/fonts/type1
+/public/lm/lmbx12.pfb><C:/Users/jarna/AppData/Local/Programs/MiKTeX/fonts/type1
+/public/lm/lmcsc10.pfb><C:/Users/jarna/AppData/Local/Programs/MiKTeX/fonts/type
+1/public/lm/lmex10.pfb><C:/Users/jarna/AppData/Local/Programs/MiKTeX/fonts/type
+1/public/lm/lmmi10.pfb><C:/Users/jarna/AppData/Local/Programs/MiKTeX/fonts/type
+1/public/lm/lmmi6.pfb><C:/Users/jarna/AppData/Local/Programs/MiKTeX/fonts/type1
+/public/lm/lmmi7.pfb><C:/Users/jarna/AppData/Local/Programs/MiKTeX/fonts/type1/
+public/lm/lmmi8.pfb><C:/Users/jarna/AppData/Local/Programs/MiKTeX/fonts/type1/p
+ublic/lm/lmmi9.pfb><C:/Users/jarna/AppData/Local/Programs/MiKTeX/fonts/type1/pu
+blic/lm/lmr10.pfb><C:/Users/jarna/AppData/Local/Programs/MiKTeX/fonts/type1/pub
+lic/lm/lmr12.pfb><C:/Users/jarna/AppData/Local/Programs/MiKTeX/fonts/type1/publ
+ic/lm/lmr6.pfb><C:/Users/jarna/AppData/Local/Programs/MiKTeX/fonts/type1/public
+/lm/lmr7.pfb><C:/Users/jarna/AppData/Local/Programs/MiKTeX/fonts/type1/public/l
+m/lmr8.pfb><C:/Users/jarna/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/
+lmr9.pfb><C:/Users/jarna/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lm
+ri10.pfb><C:/Users/jarna/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lm
+ss8.pfb><C:/Users/jarna/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lms
+y10.pfb><C:/Users/jarna/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lms
+y6.pfb><C:/Users/jarna/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy
+8.pfb><C:/Users/jarna/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy9
+.pfb><C:/Users/jarna/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10
+.pfb><C:/Users/jarna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/
+symbols/msbm10.pfb>
+Output written on E:\Projects\Math\Hoffmann–Ostenhof’s\output\pdf\removable
+.pdf (77 pages, 922550 bytes).
+Transcript written on E:\Projects\Math\Hoffmann–Ostenhof’s\output\pdf\remov
+able.log.

@@ -1,0 +1,400 @@
+\section{An even triangulation with a short separator}\label{sec:evenfive}
+
+\begin{theorem}\label{thm:evenshort}
+A simple even triangulation of the orientable surface of genus two
+with a cycle of length at most five separating the two handles has
+a Gr\"unbaum coloring.
+\end{theorem}
+
+A separating triangle is immediate by capping each side by a
+triangle and matching the colors. A separating square was treated
+in Corollary~\ref{cor:even}. Suppose there is a counterexample and
+choose a shortest separator. It has length five. No chord in either
+patch can cut off a disk, since replacing the corresponding rim
+arc would shorten the separator. In particular no face has two rim
+edges. By Section~\ref{sec:five} the two supports are $L_i,R_i$
+for $i=2$ or $3$, in its displayed notation. We use it without
+renumbering. Each rim edge $i$ goes from vertex $i$ to vertex $i+1$
+modulo five.
+
+\subsection{The parity list}
+
+The two patches have the same set $O$ of odd rim vertices. In each
+patch let $w$ be the length parity class of Section~\ref{sec:parity},
+defined on the capped torus. If $w=0$, the dual fragment is bipartite.
+Its five ends must split four to one between the two classes by
+degree counting. For each color separately the difference of its
+two end counts is one, so the minority end always has the tripled
+color. Only $L_3$ omits a position from all singleton pairs, namely
+position 4.
+
+Even this case is impossible. Call the majority class $A$ and the
+minority $B$. Prescribe the three ends $0,2,4$ for a matching and
+delete their incident triangles. The remaining classes have equal
+size. Failure of Hall on the remaining part of $B$ gives a nonempty
+set $U$ whose original neighbor set $N$ has size at most $|U|+1$.
+All three edges at each member of $U$ go to $N$. Thus the old
+triangles in $U\cup N$ have boundary of size $3(|N|-|U|)$, necessarily
+three by simplicity. Both removed majority terminals must belong
+to $N$. But their rim edges 0 and 2 are disjoint and cannot lie on
+a three-edge boundary. Hence a matching exists. Its complement has
+even circuits and a path between the two remaining ends in $A$.
+That path visits an odd number of triangles. Alternation produces
+the forbidden singleton pair 13. This proves $w\ne0$ on both sides.
+
+Take signs $s_i\in\{\pm1\}$, with $s_0=1$ and with $s_{i-1}\ne s_i$
+exactly at the members of $O$. For a path of two colors between
+positions $i,k$, close it through the cap. The value of $w$ on this
+curve is
+\[
+       [s_i\ne s_k]+[\text{the two end colors agree}]\pmod 2.
+\]
+Indeed the rim contribution is the sum of $d-2$ at the intervening
+vertices, and the path contributes its number of interior edges.
+
+For every ordered singleton pair $i,j$ in either support, the
+two-color paths using the color at $i$ and the tripled color must
+pair $i$ to some $k\ne i,j$ with $jk$ also in the support. Let $l,m$
+be the remaining two positions. If $ik$ and $lm$ alternate, the
+two closures give a basis. Thus $s_i\ne s_k$ or $s_l=s_m$ in that
+case. Trying the 16 even subsets $O$, keeping one successful $k$
+for each ordered pair on each side, gives
+\[
+\begin{array}{c|l}
+ (L_2,R_2)&\varnothing,\ 14,\ 0123,\ 0234\\
+ (L_3,R_3)&\varnothing,\ 13,\ 0124,\ 0234 .
+\end{array}
+\]
+Here and below digit strings denote sets of indices when used as
+subscripts or entries of a set table. The enumeration and the small
+height tables below are implemented in \file{src/pentagon.py}.
+
+For $L_2$ with $O=0123$ or $0234$, attach the fan on edges $1,2,3$
+of \eqref{eq:fans}. It adds one to the degrees at $1,2,3,4$ and
+introduces a vertex of degree four. Vertices 2 and 3 become even
+interior vertices. The resulting square has support $\AD$ with
+two adjacent odd corners, contrary to Theorem~\ref{thm:parity}.
+For $L_3$ with $O=13$, the first fan on edges $0,1$ gives $L_2$
+with $O=0123$ in its new order, already excluded.
+
+\subsection{Heights on the double cover}\label{sec:pentheight}
+
+We treat $O=\varnothing$ and the $R_2$ case with $O=14$.
+The claim about these cases uses the full supports, including
+which words occur. We work in just one of the two patches at a time.
+
+Take the connected double cover defined by $w$. It is a torus with
+two boundary circles. Write $\tau$ for the exchange of sheets.
+Give the triangles signs, opposite across every interior edge,
+using bipartiteness of the lifted dual. The signs reverse under
+$\tau$. On one chosen lift of the rim we may use $s_i$ for the
+sign of the incident triangle, reading increments along the rim
+with the patch on the left. Indeed passing a rim vertex of degree
+$d$ takes $d-2$ interior dual steps.
+
+A matching which covers every triangle, using some rim ends, gives
+an integral differential in the cover. On an edge read with a
+positive triangle to its left use $-2$ for the matching and $+1$
+otherwise, reversing both signs for a negative triangle. The sums
+on triangles vanish, and $\tau$ negates the differential. We will
+use matchings with
+\begin{equation}\label{eq:period4}
+          \sum_{i=0}^4 s_i(1-3[i\text{ matched}])=-4 .
+\end{equation}
+Such matchings are available. When $O=\varnothing$ use the tripled
+color in any coloring, and for $R_2$ with $O=14$ use the tripled
+color in the word with singleton pair 12.
+
+\begin{lemma}\label{lem:via}
+All the differentials just defined with \eqref{eq:period4} have the
+same periods on the cover, all even. Direct each edge by positive
+increment. The directed graph is acyclic.
+\end{lemma}
+
+\begin{proof}
+An embedded closed curve downstairs with $w=0$ has lift integral
+zero if contractible and of absolute value four if parallel to the
+rim. In the nonseparating case its absolute integral is two.
+Indeed cutting along the curve leaves a pair of pants. The cover
+is trivial over it since its three cuffs generate its homology.
+On one lifted pair of pants the rim integral is $\pm4$ and the
+other two oriented boundary integrals agree, by sign reversal under
+$\tau$. This proves the assertion including the sign once the
+lift is specified.
+
+For completeness choose a nonseparating curve in the kernel of $w$,
+and a second curve meeting it once with $w=1$. Such a pair is obtained
+from a meridian and longitude, replacing one by their sum if both
+values are one. The lifted pairs of pants are glued along two circles.
+Their cuff classes and a lift of the second curve traversed twice
+generate the homology of the cover. In fact the cuffs generate within
+each piece, and the last curve goes once around the cycle of the two
+pieces and the two gluings. Its integral is zero by sign reversal
+on the second traversal. This proves the period statement.
+
+Suppose there is a directed circuit. Project it, keeping separate
+lanes along edges used more than once. At a downstairs vertex
+view the ends in the directions they have at one chosen lift.
+The numbers of incoming and outgoing ends agree. Each visit at
+the other lift just reverses both directions. Pair incoming to
+outgoing without crossing in the vertex disk, repeatedly taking
+two adjacent opposite types in the cyclic order. At a rim vertex
+use its half-disk, keeping the strands just inside the surface.
+This produces disjoint simple closed curves. Each lifts to a closed
+directed walk, after undoing the small displacement. Indeed in
+either direction of travel the first edge has a unique directed
+lift, and every local pairing continues it at that lift or with
+both directions reversed at its mate. The last pairing returns
+to the required lift of the first edge.
+
+Such a walk has positive integral at least its length. A
+nonseparating curve has length at least three by simplicity. A
+rim-parallel one has length at least five, since a walk of length
+at most four in a simple graph, after removing backtracks, is
+trivial or a simple cycle. The latter would give a shorter
+separator. These lower bounds contradict the three possible
+integrals in all cases.
+\end{proof}
+
+Integrate the differential on the universal cover, writing $h$ for
+the height. The sheet-preserving transformations translate heights
+by even integers. A sheet-reversing transformation acts by
+$h\mapsto r-h$. The parity of $r$ is independent of the transformation
+or the integral additive constant. Call the height \emph{odd} or
+\emph{even} according to this parity. An odd height gives a coloring
+by the Gray rule of Section~\ref{sec:parityannulus}, with the matching
+exactly the edges of Klein color 3. Conversely we can form the
+differential from a matching in a coloring without assuming the
+height is odd.
+
+There is always an odd height. For an even one take a predecessor-closed
+set containing one of each pair of vertices of the double cover.
+To construct it, repeatedly select a source of the remaining
+directed graph and remove it and its mate, which is a sink. The
+selected sources give the set. Add three at all its lifts. The
+change preserves the step conditions by Section~\ref{sec:parityannulus},
+and the resulting differential is still negated by $\tau$. On each
+triangle two increments are still $+1$ and one $-2$ or the reversed
+list, since the sum is zero and each increment retains its residue
+modulo three. Thus it comes from a matching. The boundary sum is
+unchanged, and the reflection offset has increased by three.
+
+\begin{lemma}\label{lem:frozen}
+Consider all odd heights as above. Call a rim vertex fixed for the
+test if no two allowed odd matching patterns on the rim differ by
+toggling just the two incident rim edges. It suffices here to use
+any superset of the actual odd patterns.
+Fix a sheet-reversing transformation and center each height by
+subtracting half its reflection offset for that transformation.
+At a specified lift of a fixed vertex all centered odd heights agree.
+Every centered even height differs from this common value by exactly
+$3/2$ in absolute value.
+\end{lemma}
+
+\begin{proof}
+The difference of two centered heights descends to the double
+cover by the period statement and is negated by $\tau$. For two
+odd heights it has integral values and edge increments divisible
+by three. Thus all values are divisible by three, by comparing a
+vertex with its mate. Write the difference as $3z$, taking the
+second height minus the first.
+
+If $z(v)>0$ at a fixed rim vertex lift, take all predecessors of
+$v$, including itself, for the first directed graph. On every
+directed edge $z$ cannot increase and can decrease by at most one,
+by the step conditions for the two heights. Thus all predecessors
+have positive $z$. Their mates have negative $z$, so the sets
+are disjoint and there is no edge between them. Add three at the
+predecessors and subtract three at their mates, one pair at a
+time, taking predecessors first. At each step we are changing
+a source and its mate, a sink, so all steps are valid. The changes
+are opposite on the two sheets and hence keep the height odd.
+The step changing $v$ toggles exactly the two rim edges there,
+impossible. Interchanging the heights handles the other sign.
+For an even height use the preceding source construction to make
+it odd. The centering subtracts an additional $3/2$ everywhere,
+giving the last assertion.
+\end{proof}
+
+\subsection{Applying the fixed values}
+
+First take $L_3$ with $O=\varnothing$. An odd matching has just
+two free positions by \eqref{eq:period4}, the singleton pair in
+its Gray word. No two of $01,03,12,23$ differ by moving a single
+position one step around the rim. Thus all vertices are fixed.
+For a pair $a$ put $N_a(j)=|\{i\in a:i<j\}|$. Up to an additive
+constant the heights at the five successive vertices on the chosen
+lift are $-2j+3N_a(j)$. Take the pair of an odd height. There is
+another allowed pair whose prefix difference has range two, using
+$01$ versus $23$ or $03$ versus $12$. Take its actual coloring
+and use the tripled color for a matching. The height difference
+would have range six even after centering. Lemma~\ref{lem:frozen}
+allows at most three.
+
+For $R_2$ with $O=\varnothing$ the singleton pairs are
+$03,04,12,14,23$. The possible single steps change position 3
+to 4 or 0 to 1, or conversely. Thus vertices $0,2,3$ are fixed.
+On those vertices the prefix vectors are
+\[
+\begin{array}{c|ccc}
+ 03,\ 04,\ 14&0&1&1\\
+ 12&0&1&2\\
+ 23&0&0&1 .
+\end{array}
+\]
+For $R_2$ with $O=14$ we have $(s_i)=(+,-,-,-,+)$. The five
+matching patterns satisfying \eqref{eq:period4} and their Gray
+words from initial height zero are
+\[
+\begin{array}{c|ccccc}
+ \text{matched positions}&0&4&014&024&034\\
+ \text{word}&32122&11213&33213&32313&32133 .
+\end{array}
+\]
+Only $014$ and $034$ are allowed, giving pairs 23 and 12.
+They differ on two nonconsecutive edges, so every vertex is fixed.
+
+In either $R_2$ case take a coloring for pair 12. Switch the
+tripled color and the color at 1 on the path from 1. It must end
+at 3, since 12 and 23 are the only available pairs containing 2.
+The other path joins 0 and 4. Their closures have $w$ values
+zero and one respectively by the signs above. They have zero
+intersection since the pairs do not alternate. Thus the first
+closure has zero homology, since any nonzero class in the kernel
+of $w$ intersects a class of value one. The first path cuts off
+a disk along the rim arc containing vertices 2 and 3. The other
+side cannot be the disk since it contains the second path.
+
+The two tripled-color matchings, before and after switching, both
+satisfy \eqref{eq:period4}. The differences of their centered
+heights are zero outside the lifted disks and constant of absolute
+value three inside each disk. Indeed the differential changes only
+on edges crossed by the first path, by three up to sign. On one
+lift of the disk this is the differential of three times its
+vertex indicator up to sign, since the changes agree along the
+path by the triangle equations. Use the opposite sign on the
+other lift. This primitive already has the required antisymmetry,
+so it is the centered difference. In particular the two heights
+have the same parity, and cannot both be odd since vertex 2 is
+fixed. For $O=14$ this is impossible, by applying the same argument
+in either direction to a Gray coloring from any odd height.
+
+For $O=\varnothing$ the odd height must therefore use the first row
+of the prefix table. Compare the two even heights just obtained
+to it on vertices $0,2,3$. By the table and Lemma~\ref{lem:frozen}
+their differences must be respectively
+\[
+              \tfrac32(-1,-1,1),\qquad
+              \tfrac32(1,-1,1).
+\]
+This changes the value at 0 and preserves those at 2 and 3,
+contradicting exactly the disk change. This finishes the cases
+using the double cover.
+
+\subsection{The remaining four odd corners}\label{sec:lastfive}
+
+It remains to exclude $L_3$ with $O=0124$ or $0234$. Reflection
+$i\mapsto 4-i$ on vertices, hence $i\mapsto 3-i$ on edges,
+preserves $L_3$ and interchanges the two cases. Use $O=0124$.
+We adapt the three-step case of Section~\ref{sec:parity}. We give
+the details that change, including a possible repeated vertex.
+
+Match just the end at edge 4, and remove its triangle $4p0$.
+There are six exposed edges, tracing
+\[
+                       1,\ 2,\ 3,\ 4,\ p,\ 0,\ 1
+\]
+in the remaining complex. The point $p$ may be 2. It is neither
+1 nor 3 since no face uses two rim edges. The six edges are distinct.
+Let $K$ be the remaining interior dual. It has even order, since
+the starting number of triangles is odd. It has a perfect matching.
+Indeed a Tutte obstruction would give equality in the $k=3$ count
+of Lemma~\ref{lem:prescribe}. A three-edge boundary is a triangle
+enclosing a disk on the component side, since otherwise we would have
+a shorter separator. Its interior dual is bipartite as before.
+Equality puts all exposed ends in the same part of a bipartition
+of $K$. More explicitly every slot of the deleted Tutte set goes
+to one of the odd disks and all six exposed edges belong to those
+disks. Any further component would have zero boundary, impossible.
+But the two exposed edges at vertex 1 are separated by an odd
+number of interior dual steps since its degree is still odd.
+
+In the full patch, the complementary paths join the four ends
+$0,1,2,3$. If they pair across one another all complementary circuits
+are contractible, by intersection with the two basis curves.
+Alternation then gives a coloring with a singleton at edge 4,
+impossible. Otherwise close the paths disjointly in the cap. As
+before write $z$ for the total mod-two class, including the circuits.
+Then $w(z)=0$. The number of triangles is odd, two paths each give
+a correction of minus one, and the rim correction is odd for
+either pairing. For $(01)(23)$ use corners 1 and 3, and for
+$(03)(12)$ use corners 4, 0 and 2. If $z$ is nonzero all circuits
+are again even, giving the same contradiction.
+
+Apply the tight independent set argument of
+Section~\ref{sec:paritymatch} to $K$, with $k=3$. If a component
+of $U$ has planar thickening its two essential boundaries must
+both be triangles. The complementary curves cross every edge of
+either boundary, giving $z\ne0$. The matched rim edge 4 is absent
+from $K$. If a component has genus one, the matching change on
+the double cover again makes $z\ne0$ for one choice. Thus $U$ is
+empty and the three marks form a path $P$ between vertices 1 and 2.
+In detail, in the remaining map the odd vertices are 1 and 2,
+since only the edge from 4 to 0 has been lost. At $p=2$ count
+changes of type separately in its two sectors, each with the
+fictitious $S$ on both sides. This still counts every incident
+edge once. The three marks cannot consist of a cycle, nor can
+they use edge $e=12$, since removing it would leave a two-edge
+even subgraph.
+
+The cycle $P+e$ is essential. Give $4p0$ type $S$. On any closed
+interior dual walk of the original patch the equal pairs now count
+exactly its intersections with $P+e$ modulo two, hence give the
+nonzero functional $w$. Cut along this cycle as in
+Section~\ref{sec:parityannulus}, regarding the pentagon and removed
+triangle as one hexagonal face. Its boundary may touch itself at
+$p=2$. The increment rule only uses the zero sum on its boundary
+walk, so it is still valid. In the notation there the directed
+lines are
+\[
+ A_0\to A_1\to A_2\to A_3,\quad B_3\to B_2\to B_1\to B_0,\quad
+ B_3\to q\to c\to p\to b\to B_0 .
+\]
+Here $(q,c,b)=(3,4,0)$. The short route is edge 12 from $A_0$
+to $A_3$. As before, copies
+at a corner are understood. If the initial parities differ, or a
+change constant on each side can make them differ, the short route
+has color 1 and the long route has colors $1,2,1,2,1$. Edge 4
+gets color 3, giving pair 34, impossible. Otherwise the two transverse
+paths exist and all such paths have cost four in the specified
+directions, with the same bound five from $B_3$ to $B_0$.
+
+This time we want the predecessor set to include $q$ and exclude
+$c$. Try each $j=1,2,3$, requiring also $A_{j-1},B_j$ inside and
+$A_j,B_{j-1}$ outside. The only possible obstructions are
+\[
+\begin{array}{c|l}
+ j&\text{necessary for failure}\\\hline
+ 1& c\leadsto B_1\\
+ 2& c=A_1\ \text{or a path from $c$ to $B_2$ of cost at most one}\\
+ 3& B_2=q\ \text{or a path from $c$ to $A_2$ of cost at most one}.
+\end{array}
+\]
+Indeed same-index crossings from excluded to included are impossible
+by the cost four bound and the positive steps on either side.
+A path $A_j\leadsto q$ gives transverse cost at least $j+4$.
+A path $B_{j-1}\leadsto q$ uses at least $4-j+4$ units with its
+extensions, possible only at $j=3$ with equality. Paths from $c$
+to $A_{j-1}$ or $B_j$ have costs at most $j-2$ or $3-j$ by the
+same extensions. Acyclicity excludes the remaining backwards steps.
+
+If all three failed, $c=A_1$ would violate the same-index crossing
+bound at 1. The path from $c$ to $B_2$ rules out $B_2=q$.
+The two paths from $c$ to $A_2,B_2$ would join those two copies
+in at most two steps, an essential closed walk of length at most
+two downstairs. Hence a choice works. Use its predecessor change
+of three. The short route has color 3, and on the long route in
+order $B_0,b,p,c,q,B_3$ the colors are $1,2,1,3,2$. Completing
+$4p0$ gives $1,3,2,3,3$ around the pentagon, the forbidden pair 02.
+This last contradiction proves Theorem~\ref{thm:evenshort}.
+\hfill$\square$

@@ -1,0 +1,52 @@
+\section{Scope of the Lean verification}\label{sec:lean-verification}
+
+The four Lean files in \texttt{lean/} prove a conditional seven-slot
+certificate theorem using Lean 4.24.0 and its core library alone.
+The main theorem is \texttt{Tetrahedron.Table.bound\_cuts} in
+\texttt{Cuts.lean}. It works over an ordered field. In the real case,
+restrict the vertex set to the positive support of a maximizing law
+$x$. The formal hypothesis \texttt{Kernel.Maximum} compares $p(x)$
+with the cubic evaluated at every positive normalized linear functional
+on this support. On a finite set this is the usual simplex maximum,
+since applying such a functional to singleton indicators recovers its
+probability vector.
+
+Write $d,g,b,w$ for the edge average, sum of Gram products, signed
+edge average and signed weight average, respectively. For one
+second-variation test, the first six slots determine a signed list
+$(y_i,z_i)$ of sampled roots and coefficients. Write $Y$ for the
+seventh draw and $A$ for the edge indicator. The two corrections are
+\[
+ u=-\lambda\sum_{i,j} z_i z_j A(y_i,y_j,Y), \qquad
+ s=\lambda\Bigl(\sum_i z_i\Bigr)^2,\qquad \lambda\ge0 .
+\]
+Finite sums of such corrections are allowed, with independent choices
+of slot order for each summand. The theorem assumes the following
+inequalities on every labelled tetrahedron-free seven-slot graph.
+\[
+ 1+w-s>0,\qquad d+g+b+u\le B(1+w-s).
+\]
+It concludes $p(x)\le B$. Empty lists of cuts give $u=s=0$.
+
+\texttt{Reduction.lean} expands the effect of transferring mass
+between support points and derives degree stationarity.
+\texttt{Sampling.lean} proves that pullbacks remain tetrahedron-free,
+that seven independent draws are invariant under adjacent swaps, and
+that the one-, three- and five-root Gram expectations are nonnegative.
+It also verifies $\mathbb E b=p(x)\mathbb E w$ for arbitrary signed
+five-slot tests. In \texttt{Hessian.lean}, the two perturbations
+$x\pm t\sum_i z_i(\delta_{y_i}-x)$ are feasible for some $t>0$.
+Adding their cubic expansions cancels the odd powers of $t$.
+\texttt{Cuts.lean} then averages the resulting inequality, obtaining
+$\mathbb E[u+p(x)s]\ge0$ even for tests depending on the first six
+slots and allowing repeated observations.
+
+The formal proof covers the reduction from pointwise inequalities.
+Instantiating the lists from data, checking the inequalities on
+isomorphism classes, and justifying the class coverage and symmetry
+of those lists are separate computational obligations. The compactness
+argument giving a real maximizer and the passage to ordinary density
+also remain outside Lean.
+Run \texttt{./lean/replay.ps1} in PowerShell from the project directory.
+All reported theorem dependencies are among \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.

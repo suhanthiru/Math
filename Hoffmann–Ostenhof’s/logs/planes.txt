@@ -1,0 +1,7 @@
+[('planes', 3864), ('three_spaces', 276)]
+star [True, True, True]
+double star [True, True, True]
+dependent leaves [True, True, True]
+three arms [True, True, True]
+path [False, False, False]
+unbalanced [False, False, False]

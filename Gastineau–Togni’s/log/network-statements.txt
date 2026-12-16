@@ -1,0 +1,174 @@
+theorem Network.Subcubic.prescribed_packing :
+  forall {V E : Type 0} {G : Network.Subcubic V E},
+  Network.Catalog V → (forall (M : Network.Catalog E),
+  Network.Subcubic.Connected G → Not (Network.Subcubic.Exceptional G) → (forall {r :
+      V → List Network.Hue},
+  Network.Subcubic.Reserves G r → (forall {f : Network.Paint E},
+  Network.Subcubic.Proper G f → Network.Subcubic.Optimal G M f → Network.Subcubic.Avoids G r
+      f →
+  Exists
+    (fun (g : Network.Paint E) =>
+    And (Network.Subcubic.LinePacking G g)
+      (And (Network.Subcubic.FullEnds G g)
+        (And (Network.Subcubic.Optimal G M g) (Network.Subcubic.Avoids G r g))))))) :=
+  _
+
+theorem Network.Subcubic.fixed_edges :
+  forall {V E : Type 0} {G : Network.Subcubic V E},
+  Network.Catalog V → (forall (M : Network.Catalog E),
+  Network.Subcubic.Connected G → Not (Network.Subcubic.Exceptional G) → (forall {S :
+      E → Sort 0} {f : Network.Paint E},
+  Network.Subcubic.Proper G f → Network.Subcubic.OffOptimal G S M f → Exists
+    (fun (g : Network.Paint E) =>
+    And (Network.Subcubic.LinePacking G g)
+      (And (Network.Subcubic.FullEnds G g)
+        (And (Network.Subcubic.Optimal G M g)
+          (And (forall (e : E), S e → Eq (g e) (f e)) (Network.Subcubic.Protected G S g))))))) :=
+  _
+
+theorem Network.Subcubic.bridge_packing :
+  forall {V E : Type 0} {G : Network.Subcubic V E},
+  Network.Catalog V → (forall (M : Network.Catalog E),
+  Network.Subcubic.Connected G → Exists (fun (e : E) => Network.Subcubic.Bridge G e) →
+  (forall {f : Network.Paint E},
+  Network.Subcubic.Proper G f → Network.Subcubic.Optimal G M f → Exists
+    (fun (g : Network.Paint E) =>
+    And (Network.Subcubic.LinePacking G g)
+      (And (Network.Subcubic.FullEnds G g)
+        (And (Network.Subcubic.Optimal G M g)
+          (And (forall (e : E), Network.Subcubic.Bridge G e → Eq (g e) (f e))
+            (Network.Subcubic.Protected G (Network.Subcubic.Bridge G) g))))))) :=
+  _
+
+theorem Network.Subcubic.minimum_packing :
+  forall {V E : Type 0} {G : Network.Subcubic V E},
+  Network.Catalog V → (forall (M : Network.Catalog E),
+  Network.Subcubic.Connected G → Not (Network.Subcubic.Exceptional G) → Exists
+    (fun (f : Network.Paint E) =>
+    And (Network.Subcubic.LinePacking G f)
+      (And (Network.Subcubic.FullEnds G f) (Network.Subcubic.Optimal G M f)))) :=
+  _
+
+theorem Network.Subcubic.root_packing :
+  forall {V E : Type 0} {G : Network.Subcubic V E},
+  Network.Catalog V → (forall (M : Network.Catalog E),
+  Network.Subcubic.Connected G → (forall (x : V),
+  LE.le (List.length (Network.Subcubic.row G x)) (OfNat.ofNat 2) → Exists
+    (fun (f : Network.Paint E) =>
+    And (Network.Subcubic.LinePacking G f)
+      (And (Network.Subcubic.FullEnds G f)
+        (And (Network.Subcubic.Optimal G M f) (Network.Subcubic.Avoid G x f)))))) :=
+  _
+
+theorem Network.Subcubic.assigned_packing :
+  forall {V E : Type 0} {G : Network.Subcubic V E},
+  Network.Catalog V → (forall (M : Network.Catalog E),
+  Network.Subcubic.Connected G → (forall {S : E → Sort 0} {U : V → Sort 0},
+  (forall (d : E), S d → Network.Subcubic.Bridge G d) → Exists
+      (fun (val._@.Init.Data.Option.Basic.18944134._hygCtx._hyg.106 : E) =>
+      S val._@.Init.Data.Option.Basic.18944134._hygCtx._hyg.106) →
+  Network.Subcubic.Assigned G S U → Exists
+    (fun (g : Network.Paint E) =>
+    And (Network.Subcubic.LinePacking G g)
+      (And (Network.Subcubic.FullEnds G g)
+        (And (Network.Subcubic.Optimal G M g)
+          (And (Network.Subcubic.Protected G S g)
+            (forall (x : V), U x → Network.Subcubic.Avoid G x g))))))) :=
+  _
+
+theorem Network.Subcubic.root_with_colors :
+  forall {V E : Type 0} {G : Network.Subcubic V E},
+  Network.Catalog V → (forall (M : Network.Catalog E),
+  Network.Subcubic.Connected G → (forall (x : V),
+  LE.le (List.length (Network.Subcubic.row G x)) (OfNat.ofNat 2) → (forall {r :
+      V → List Network.Hue},
+  Network.Subcubic.Reserves G r → (forall {f : Network.Paint E},
+  Network.Subcubic.Proper G f → Network.Subcubic.Optimal G M f → Network.Subcubic.Avoids G r
+      f →
+  Exists
+    (fun (g : Network.Paint E) =>
+    And (Network.Subcubic.LinePacking G g)
+      (And (Network.Subcubic.FullEnds G g)
+        (And (Network.Subcubic.Optimal G M g)
+          (And (Network.Subcubic.Avoids G r g) (Network.Subcubic.Avoid G x g))))))))) :=
+  _
+
+theorem Network.Subcubic.fixed_with_roots :
+  forall {V E : Type 0} {G : Network.Subcubic V E},
+  Network.Catalog V → (forall (M : Network.Catalog E),
+  Network.Subcubic.Connected G → (forall {S : E → Sort 0} {U : V → Sort 0},
+  Exists (fun (h : E) => S h) → Network.Subcubic.Assigned G S U → (forall {f : Network.Paint E},
+  Network.Subcubic.Proper G f → Network.Subcubic.OffOptimal G S M f → Exists
+    (fun (g : Network.Paint E) =>
+    And (Network.Subcubic.LinePacking G g)
+      (And (Network.Subcubic.FullEnds G g)
+        (And (Network.Subcubic.Optimal G M g)
+          (And (forall (e : E), S e → Eq (g e) (f e))
+            (And (Network.Subcubic.Protected G S g)
+              (forall (x : V), U x → Network.Subcubic.Avoid G x g))))))))) :=
+  _
+
+theorem Network.Subcubic.specified_with_colors :
+  forall {V E : Type 0} {G : Network.Subcubic V E},
+  Network.Catalog V → (forall (M : Network.Catalog E),
+  Network.Subcubic.Connected G → (forall {d : E},
+  Network.Subcubic.Bridge G d → (forall {u : Network.Paint E},
+  Network.Subcubic.Proper G u → Network.Subcubic.Optimal G M u → Exists
+    (fun (f : Network.Paint E) =>
+    And (Network.Subcubic.LinePacking G f)
+      (And (Network.Subcubic.FullEnds G f)
+        (And (Network.Subcubic.Optimal G M f)
+          (And (forall (e : E), Network.Subcubic.Bridge G e → Eq (f e) (u e))
+            (And (Network.Subcubic.Protected G (Network.Subcubic.Bridge G) f)
+              (And
+                (forall (x : V),
+                Membership.mem (Network.Subcubic.row G x) d → Network.Subcubic.Avoid G x f)
+                (forall (e : E),
+                Network.Subcubic.Bridge G e → Exists
+                  (fun (x : V) =>
+                  And (Membership.mem (Network.Subcubic.row G x) e)
+                    (Network.Subcubic.Avoid G x f)))))))))))) :=
+  _
+
+theorem Network.Subcubic.specified_bridge :
+  forall {V E : Type 0} {G : Network.Subcubic V E},
+  Network.Catalog V → (forall (M : Network.Catalog E),
+  Network.Subcubic.Connected G → (forall {d : E},
+  Network.Subcubic.Bridge G d → Exists
+    (fun (f : Network.Paint E) =>
+    And (Network.Subcubic.LinePacking G f)
+      (And (Network.Subcubic.FullEnds G f)
+        (And (Network.Subcubic.Optimal G M f)
+          (And (Network.Subcubic.Protected G (Network.Subcubic.Bridge G) f)
+            (And
+              (forall (x : V),
+              Membership.mem (Network.Subcubic.row G x) d → Network.Subcubic.Avoid G x f)
+              (forall (e : E),
+              Network.Subcubic.Bridge G e → Exists
+                (fun (x : V) =>
+                And (Membership.mem (Network.Subcubic.row G x) e)
+                  (Network.Subcubic.Avoid G x f)))))))))) :=
+  _
+
+theorem Network.Subcubic.characterization :
+  forall {V E : Type 0} {G : Network.Subcubic V E},
+  Network.Catalog V → Network.Catalog E → Network.Subcubic.Connected G → Iff
+    (Exists (fun (f : Network.Paint E) => Network.Subcubic.LinePacking G f))
+    (Not (Network.Subcubic.Exceptional G)) :=
+  _
+
+theorem Network.Subcubic.gastineau_togni :
+  forall {V E : Type 0} {G : Network.Subcubic V E},
+  Network.Catalog V → Network.Catalog E → Network.Subcubic.Connected G →
+  Network.Subcubic.Cubic G → Not (Network.Subcubic.Petersen G) → Not
+      (Network.Subcubic.Tietze G) →
+  Exists (fun (f : Network.Paint E) => Network.Subcubic.LinePacking G f) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

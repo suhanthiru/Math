@@ -1,0 +1,130 @@
+\section{Checking the computation}\label{sec:half-replay}
+
+The supplementary programs include both law generators and separate
+verifiers. The following replay omits the search. Run from the
+supplement root on a 64-bit machine with Python, a C compiler and
+\texttt{igraph} for the small input matching step.
+\begin{verbatim}
+python src/build.py --checkers
+python src/quartic.py 5 6 7 8 9 10 11 12 13 14 15 16
+python src/census.py 5 6 7 8 9 10 11 12 13
+python src/check_local.py 5 6 7 8 9 10 11 12 13
+python src/center_aux.py 14 15 16
+python src/line_test.py --check
+python src/line_test.py --check --file cert/line14.jsonl.gz
+python src/parity.py --check
+python src/hex_check.py
+lean lean/FourPorts.lean
+lean lean/Cyclic.lean
+lean lean/Ports.lean
+\end{verbatim}
+\input{large-replay}
+The center checks use the prime order of the graph streams just
+reconstructed. The rooted checks use the matched ordered edge lists
+in \file{data/primeN.jsonl}. Edges in a mask are numbered from zero
+in list order, least significant bit first. For the larger graph6
+files this means increasing larger endpoint, then smaller endpoint.
+All weights in the tables are integers before normalization.
+The rooted and alternative center verifiers use unbounded Python
+integers. In the two-factor check at most $3r$ terms of weight
+at most $10^8$ per graph of order $r\le20$ fit in unsigned 64-bit
+arithmetic, including the factor of three in the class check.
+
+The Lean 4.37.0 file \file{lean/FourPorts.lean} verifies an
+integer realization of \cref{lem:binary} in 48 equiprobable rows.
+It uses kernel reduction at $t=0,1/6,1/3$, for both choices of the
+heavy crossing and either preferred crossing on each side.
+It checks the full input and output mask histograms, positive use
+of the internal bundle, parity and the two loads. Convexity gives
+the intervening parameters. The same file verifies the two-track
+XOR inequality and a scaled block charge inequality. The graph
+decomposition, general parity sampler, and global enumeration are
+outside the Lean proofs.
+The additional file \file{lean/Cyclic.lean} checks the Hall and
+retention arithmetic of \cref{lem:balanced}, and the scaled
+local payments and Moore-bound comparisons in \cref{thm:cut12},
+as well as the final budget comparisons in \cref{thm:rootcut}.
+The inputs there include the event count bounds and the irregular
+Moore implication. Lean does not derive these from the graph.
+The theorem \file{Ports.marked} in \file{lean/Ports.lean}
+checks the attachment calculation of \cref{thm:halfmark}
+in twelve equal rows, including both end loads and the parity
+of all four ports.
+
+For the line graph construction \file{src/line.py} supplies a
+small-case implementation using explicit matching and tree enumeration.
+The file \file{src/line_test.py} checks every resulting local row,
+including its parity, the connectivity of the graph after removal
+of the parent, the full laws on masks and all multiplicity budgets.
+The examples in \file{cert/line_examples.jsonl.gz} retain a selection
+of 20 laws across cases. The separate order-14 run tested 21\,824
+laws over 341 cubic graphs with all parent choices, retaining 13
+examples in \file{cert/line14.jsonl.gz}.
+The unbounded line graph result depends on
+the proof in \cref{sec:cubic} and \cref{sec:short}, independently of
+the samples.
+
+The larger-cut parity sampler was tested on 500 random choices
+of prime pieces of orders 5--13 and prescribed pairings. In these
+tests the additional rank check succeeded in all cases. Five
+examples, with their connecting trees, are retained in
+\file{cert/parity.jsonl.gz}. To regenerate the experiment run
+\file{python src/parity.py --trials 500}. The tests do not
+supply a rank proof for arbitrary prescribed pairings.
+
+\paragraph{A large odd example.}
+For a direct test of the rooted construction we use the incidence
+graph of the split Cayley hexagon over $\mathbb F_3$, in the
+coordinates of Van Maldeghem \cite[Section 4.3]{VM}.
+We smooth its first vertex using the first two and last two
+neighbors in numerical order as the pairs. The resulting simple
+quartic has 727 vertices. In particular it has no proper four-edge
+coloring, since each color would form a perfect matching.
+
+Here are checks that avoid relying on any properties of the
+geometry. On the supplied 728-vertex graph the program
+\file{src/hex_check.py} checks connectivity, girth 12, regularity
+and the integer matrix identity
+\[
+          A(A^2-3I)(A^2-9I)(A^2-16I)=0
+\]
+for its adjacency matrix $A$. Thus on the orthogonal complement
+of the constants every eigenvalue is at most three, and the
+boundary of any set of size $s\le364$ is at least $s/2$. Apply
+$4I-A$ to its centered indicator in the quadratic form. The
+smoothed graph has girth at least 11 by a separate distance test.
+A cyclic cut of size at most ten there would lift to a cut of
+size at most twelve by restoring the vertex on the better side.
+The smaller lifted shore would have $11\le s\le24$, with average
+internal degree at least $4-12/s$. This contradicts the same
+Moore inequality as in \cref{thm:cut12}. In particular there is
+no nontrivial cut of size at most four, since a shore inducing
+a forest on at least two vertices has boundary at least six.
+
+The generator \file{src/hex_example.py} fixes requests from an
+Euler circuit, reserves a new parent, and uses three disjoint
+mark sets partitioning the other vertices for each choice at the
+parent. For these particular requests it can choose a small binary
+linear space of changes and phases preserving the required star
+marginals. It then finds connectors greedily. This faster variant
+is used only to produce explicit rows on this example.
+The checker reads the graph from \file{data/hexagon.json} and
+the requests and four laws from \file{cert/hexagon.txt.gz}.
+Each law has 4608 equal-weight rows, each given as two hexadecimal
+masks for singles and doubles. The checker verifies every
+parent and child histogram, parity, internal connectivity after
+deletion of the parent, and load. The greatest number of doubles
+on one edge in any law is 195, within the allowance 384.
+
+\paragraph{Remaining problem.}
+The local rule imposes internal connectivity after removal of the
+parent and uses a restricted set of output laws. An unsuccessful
+table search alone has no implication for the subtour gap.
+\cref{lem:parity} solves the parity requirements for an arbitrary center.
+To apply that route to every center one would still need the
+expected component inequalities, possibly for a different parity
+sampler. The rooted construction of \cref{thm:rootcut}
+uses the hypothesis on cyclic cuts and girth. A rooted rule
+or another argument for assembling unrestricted pieces would
+still be needed. No claim is made
+that the proposed sufficient conditions are necessary.

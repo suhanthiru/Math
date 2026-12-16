@@ -1,0 +1,40 @@
+BEGIN q14_00of01
+GRAPH_INPUT q14_00of01 1675192 4137983527a4d0da0ea65bc172cb3eb8b2f6f68b91f73281fa61f3322cc17925
+colorbase COLORBASE n=14 start=0 graphs=88168 proper=82258 split=0 skipped=5909 unresolved=1 late=5911 probes=11512521 found=766841 rejected=684583 seconds=81.46 unresolved graph 64717 108.19
+check_color COLOR_CHECK n=14 graphs=88168 proper=82258 split=0 skipped=5909 extra=1 seconds=14.46  23.5
+fastcanon CANON n=14 count=88168 seed=0 seconds=29.27
+  44.82
+BATCH_OK q14_00of01 {'graphs': 88168, 'proper': 82258, 'split': 0, 'skipped': 5909, 'extra': 1}
+fastcanon DISTINCT 2794  11.72
+fastcanon DISTINCT 2753  11.43
+fastcanon DISTINCT 2723  23.34
+fastcanon DISTINCT 2773  12.33
+fastcanon DISTINCT 2706  22.51
+fastcanon DISTINCT 2784  6.86
+fastcanon DISTINCT 2782  23.96
+fastcanon DISTINCT 2685  14.19
+fastcanon DISTINCT 2825  7.64
+fastcanon DISTINCT 2676  9.84
+fastcanon DISTINCT 2880  11.44
+fastcanon DISTINCT 2739  41.41
+fastcanon DISTINCT 2736  5.06
+fastcanon DISTINCT 2665  22.99
+fastcanon DISTINCT 2774  13.7
+fastcanon DISTINCT 2761  1.27
+fastcanon DISTINCT 2718  9.65
+fastcanon DISTINCT 2723  17.03
+fastcanon DISTINCT 2797  24.27
+fastcanon DISTINCT 2782  8.97
+fastcanon DISTINCT 2754  11.0
+fastcanon DISTINCT 2687  15.11
+fastcanon DISTINCT 2663  16.67
+fastcanon DISTINCT 2737  9.81
+fastcanon DISTINCT 2807  13.44
+fastcanon DISTINCT 2840  11.04
+fastcanon DISTINCT 2826  8.3
+fastcanon DISTINCT 2652  8.35
+fastcanon DISTINCT 2738  12.04
+fastcanon DISTINCT 2777  7.96
+fastcanon DISTINCT 2839  18.03
+fastcanon DISTINCT 2772  7.75
+COVERAGE_OK 14 connected labelled 6551243302804200 {'graphs': 88168, 'proper': 82258, 'split': 0, 'skipped': 5909, 'extra': 1}

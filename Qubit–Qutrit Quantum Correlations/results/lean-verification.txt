@@ -1,0 +1,6 @@
+'CQC.scalar_log_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CQC.scalar_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CQC.tangential_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CQC.two_ray_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CQC.collinear_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CQC.collinear_margin' depends on axioms: [propext, Classical.choice, Quot.sound]

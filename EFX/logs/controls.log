@@ -1,0 +1,13 @@
+test_dual_vs_small_grid (__main__.TestVerification.test_dual_vs_small_grid) ... ok
+test_extension (__main__.TestVerification.test_extension) ... ok
+test_malformed (__main__.TestVerification.test_malformed) ... ok
+test_precision_and_lower_dimensions (__main__.TestVerification.test_precision_and_lower_dimensions) ... ok
+test_sweep (__main__.TestVerification.test_sweep) ... ok
+test_valid (__main__.TestVerification.test_valid) ... ok
+test_wrong_orientation_and_both_branches (__main__.TestVerification.test_wrong_orientation_and_both_branches) ... ok
+test_zero_valued_removal (__main__.TestVerification.test_zero_valued_removal) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.115s
+
+OK

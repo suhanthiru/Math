@@ -1,0 +1,75 @@
+TRIPLE_BONN 8 2 {'all': 11, 'binary': 11, 'first_P': 11}
+TRIPLE_BONN 8 3 {'all': 1, 'binary': 1, 'later_extension': 1}
+TRIPLE_BONN 8 4 {}
+TRIPLE_BONN 8 5 {}
+TRIPLE_BONN 8 6 {}
+TRIPLE_BONN 8 7 {}
+TRIPLE_BONN 8 8 {}
+TRIPLE_BONN 8 9 {}
+TRIPLE_BONN 8 10 {}
+TRIPLE_BONN 8 11 {}
+TRIPLE_BONN 8 12 {}
+TRIPLE_BONN 8 13 {}
+TRIPLE_BONN 8 14 {}
+TRIPLE_BONN 8 15 {}
+TRIPLE_BONN 8 16 {}
+TRIPLE_BONN 9 2 {'all': 41, 'binary': 41, 'first_P': 41}
+TRIPLE_BONN 9 3 {'all': 13, 'binary': 11, 'later_extension': 7, 'first_extension': 4, 'not_binary': 2}
+TRIPLE_BONN 9 4 {'all': 1, 'binary': 1, 'later_extension': 1}
+TRIPLE_BONN 9 5 {}
+TRIPLE_BONN 9 6 {}
+TRIPLE_BONN 9 7 {}
+TRIPLE_BONN 9 8 {}
+TRIPLE_BONN 9 9 {}
+TRIPLE_BONN 9 10 {}
+TRIPLE_BONN 9 11 {}
+TRIPLE_BONN 9 12 {}
+TRIPLE_BONN 9 13 {}
+TRIPLE_BONN 9 14 {}
+TRIPLE_BONN 9 15 {}
+TRIPLE_BONN 9 16 {}
+TRIPLE_BONN 10 2 {'all': 207, 'binary': 205, 'first_P': 205, 'not_binary': 2}
+TRIPLE_BONN 10 3 {'all': 204, 'binary': 152, 'later_extension': 99, 'first_extension': 53, 'not_binary': 52}
+TRIPLE_BONN 10 4 {'all': 46, 'binary': 38, 'first_extension': 24, 'not_binary': 8, 'later_extension': 11, 'later_P': 3}
+TRIPLE_BONN 10 5 {'all': 4, 'binary': 4, 'first_extension': 2, 'later_extension': 2}
+TRIPLE_BONN 10 6 {}
+TRIPLE_BONN 10 7 {}
+TRIPLE_BONN 10 8 {}
+TRIPLE_BONN 10 9 {}
+TRIPLE_BONN 10 10 {}
+TRIPLE_BONN 10 11 {}
+TRIPLE_BONN 10 12 {}
+TRIPLE_BONN 10 13 {}
+TRIPLE_BONN 10 14 {}
+TRIPLE_BONN 10 15 {}
+TRIPLE_BONN 10 16 {}
+TRIPLE_BONN 11 2 {'all': 1022, 'binary': 1001, 'first_P': 1001, 'not_binary': 21}
+TRIPLE_BONN 11 3 {'all': 2737, 'binary': 1864, 'first_extension': 892, 'later_extension': 972, 'not_binary': 873}
+TRIPLE_BONN 11 4 {'all': 1011, 'binary': 752, 'later_P': 36, 'later_extension': 145, 'first_extension': 565, 'not_binary': 259, 'first_P': 6}
+TRIPLE_BONN 11 5 {'all': 173, 'binary': 140, 'later_extension': 79, 'first_extension': 61, 'not_binary': 33}
+TRIPLE_BONN 11 6 {'all': 26, 'binary': 22, 'first_extension': 13, 'later_extension': 9, 'not_binary': 4}
+TRIPLE_BONN 11 7 {'all': 2, 'binary': 2, 'first_extension': 2}
+TRIPLE_BONN 11 8 {'all': 1, 'binary': 1, 'first_extension': 1}
+TRIPLE_BONN 11 9 {}
+TRIPLE_BONN 11 10 {}
+TRIPLE_BONN 11 11 {}
+TRIPLE_BONN 11 12 {}
+TRIPLE_BONN 11 13 {}
+TRIPLE_BONN 11 14 {}
+TRIPLE_BONN 11 15 {}
+TRIPLE_BONN 11 16 {}
+TRIPLE_BONN 12 2 {'all': 5637, 'binary': 5331, 'first_P': 5331, 'not_binary': 306}
+TRIPLE_BONN 12 3 {'all': 35588, 'not_binary': 13114, 'binary': 22474, 'first_extension': 12784, 'later_extension': 9690}
+TRIPLE_BONN 12 4 {'all': 19784, 'binary': 13167, 'first_extension': 10014, 'not_binary': 6617, 'first_P': 375, 'later_extension': 2370, 'later_P': 408}
+TRIPLE_BONN 12 5 {'all': 5280, 'binary': 3718, 'later_extension': 1703, 'first_extension': 2015, 'not_binary': 1562}
+TRIPLE_BONN 12 6 {'all': 1641, 'binary': 1275, 'first_extension': 910, 'not_binary': 366, 'later_extension': 339, 'first_P': 22, 'later_P': 4}
+TRIPLE_BONN 12 7 {'all': 277, 'binary': 244, 'first_extension': 143, 'later_extension': 101, 'not_binary': 33}
+TRIPLE_BONN 12 8 {'all': 120, 'not_binary': 16, 'binary': 104, 'later_extension': 24, 'first_extension': 77, 'first_P': 2, 'later_P': 1}
+TRIPLE_BONN 12 9 {'all': 14, 'binary': 14, 'first_extension': 10, 'later_extension': 4}
+TRIPLE_BONN 12 10 {}
+TRIPLE_BONN 12 11 {}
+TRIPLE_BONN 12 12 {}
+TRIPLE_BONN 12 13 {}
+TRIPLE_BONN 12 14 {}
+TRIPLE_BONN 12 15 {}
+TRIPLE_BONN 12 16 {}

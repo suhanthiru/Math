@@ -1,0 +1,9 @@
+[4, 3, 3] 411 partitions 861 leaves depth 42 rays 282 cones 376 in 0.007s sha256=c92fbbadcd7b548144f36cbf05f27ba3605276d455e3fd4994cf729346af65d8
+[4, 4, 2] 361 partitions 1151 leaves depth 23 rays 175 cones 321 in 0.007s sha256=b5e0452344d5335beec2c02d01bf7843c8b3d05aa0fbcbabd1d389aab5aec42c
+[5, 3, 2] 324 partitions 2484 leaves depth 36 rays 356 cones 518 in 0.016s sha256=54cefa3511f56026bc66e440b3de2ad3bb3ca48bf65f8b9fc41758ab806df6ac
+[5, 4, 1] 220 partitions 976 leaves depth 21 rays 148 cones 217 in 0.004s sha256=9655037a0675fa6c080794225540274cc41765193168de4c2aa46a9644234a74
+[6, 2, 2] 241 partitions 472 leaves depth 15 rays 55 cones 60 in 0.002s sha256=a4cb5dc43a532df14619e1deec0c072bccb8c940a374e8092d1d4a44d5740d77
+[6, 3, 1] 186 partitions 485 leaves depth 34 rays 109 cones 116 in 0.002s sha256=d6d148bcb35e13dd144614f7af8358b7cc1808e32bb6089f0b7efb03ebaf6afe
+[7, 2, 1] 129 partitions 3056 leaves depth 30 rays 243 cones 372 in 0.012s sha256=b2c88984f3fba37949b62637fc57b65a93051d4cb73e6908277f50de659b2076
+[8, 1, 1] 66 partitions 3403 leaves depth 20 rays 132 cones 277 in 0.009s sha256=1cfc9a50e06d668f072ce6622ba8d5af6a3b0eab2cc838b1988958c4081d282e
+generate complete for 8 triples of total 10

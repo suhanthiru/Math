@@ -1,0 +1,340 @@
+\subsection{A stronger bound for two circuits}\label{sec:thirtytwo}
+
+We improve $24$ to $32$ by recovering an affine plane of matching
+indicators, up to translation, from its transversal counts modulo
+two.
+Throughout, $c=2$ and all circuits of the minimizing factors are
+induced. At a vertex call the choice \emph{binary} or \emph{ternary}
+if two or three incident edges, respectively, occur in the matchings
+$\mathcal M$. Write $\mathcal M_z=\{M\in\mathcal M:z\in M\}$.
+
+We recall a small-weight bound for the dual Reed--Muller code
+in elementary form. For the more general classification of binary
+codewords below twice the minimum weight see Kasami and Tokura
+\cite{KT}.
+\begin{lemma}\label{lem:smallweight}
+Let a nonempty set of distinct binary vectors have even sum on every
+squarefree monomial of degree at most $d$, including the constant.
+If the size is less than $3\cdot 2^d$, the set is an affine space
+of size $2^{d+1}$.
+\end{lemma}
+\begin{proof}
+The case $d=0$ is immediate. Split on a varying coordinate.
+The smaller part is an affine $d$-space by induction, since
+both parts have the analogous property up to degree $d-1$.
+Call its direction space $V$. If the larger part meets two distinct
+cosets of $V$, take a linear functional vanishing on $V$ which
+separates two of its elements. Each of the two pieces of the larger
+part is itself the intersection of the original set with an affine
+hyperplane. Indeed use that functional or its sum with the splitting
+coordinate to exclude the smaller part. Each therefore has at least
+$2^d$ members by the support bound, contrary to the size hypothesis.
+Thus the larger part is in one coset and fills it. The union of two
+parallel affine $d$-spaces over $\mathbb F_2$ is an affine
+$(d+1)$-space.
+\end{proof}
+
+For an edge $z$ let
+\[
+       B_z(e,f)=\sum_{M\in\mathcal M_z} m_e(M)m_f(M).
+\]
+For each choice of $a,b$ at the two ends of $z$, both different
+from $z$, let $K_{ab}=\mathcal M_a\cap\mathcal M_b$. These are
+the four cells of a two-by-two table partitioning the complement
+of $\mathcal M_z$. By $t_{\{a,b\}}=m_z$ and \eqref{eq:trans},
+\begin{equation}\label{eq:table}
+ B_z(e,f)=\sum_{M\in K_{ab}}t_{\{e,f\}}(M).
+\end{equation}
+Thus all four cells give the same matrix.
+
+
+\begin{lemma}\label{lem:direction}
+No cell has size two. Every cell of size four is an affine plane
+of matching indicators. Any two cells of size four giving the same
+matrix in \eqref{eq:table} have the same direction space.
+\end{lemma}
+\begin{proof}
+In a cell $K=K_{ab}$ write $D_M$ for the edge indicator of the
+circuit of $F_M$ away from $z$. Indeed $z$ belongs to $F_M$ for
+each $M\in K$. Taking $e=z$ in \eqref{eq:table} gives
+$\sum_{M\in K}D_M=0$, since the coordinate sums on $\mathcal M_z$
+are even. Two distinct factors cannot share a circuit because the
+remaining circuits would be induced on the same vertex set.
+Thus a cell cannot have size two.
+
+Suppose $|K|=4$. Each matching vector $m(M)$ is a cut vector,
+since it separates the two circuits. Thus each row of $B_z$ is a
+cut vector. For each $M\in K$,
+\[
+ t_{\{e,f\}}(M)=D_M(e)(1+m_f(M))+D_M(f)(1+m_e(M)).
+\]
+Using $\sum_{M\in K}D_M=0$ in \eqref{eq:table} gives, for every $e$,
+\[
+               \sum_{M\in K}m_e(M)D_M\quad\text{in the cut space}.
+\]
+If the four matching vectors were independent, these sums would
+put every $D_M$ in the cut space. This is impossible. Deleting
+the edges of one circuit leaves a connected graph, using the other
+circuit and the joining matching. As all four vectors have value
+one at $a$ and are distinct, their only possible dependence is
+their full sum. Hence they form an affine plane.
+
+\smallskip\noindent\textit{Slopes on the plane.}
+Index $K$ affinely by $\xi\in\mathbb F_2^2$. Label each vertex
+$v$ by the function $s_v(\xi)$ indicating that it belongs to the
+circuit $D_M$. This is affine, since it is the sum of matching
+coordinates along any path from an end of $z$ to $v$. For
+$e=uv$, the functions $m_e=s_u+s_v$ and $D_M(e)=s_u s_v$ are
+both affine, the latter because its four values sum to zero.
+Write $p_e,d_e$ for their linear parts, called slopes. Two
+nonconstant adjacent vertex labels must have the same slope,
+since the product of two independent affine bits is one at
+exactly one point.
+
+For two slopes let $[h,k]$ be their determinant. This equals the
+sum over the plane of the product of any two affine functions
+with those slopes. Define row vectors
+\[
+ R_h(f)=[h,p_f],\qquad S_h(f)=[h,d_f].
+\]
+Thus $B_z(e,\cdot)=R_{d_e}+S_{p_e}$. Here is the full row list.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Labels at the ends of $e$ & Row\\
+\midrule
+Both constant, or opposite functions & $0$\\
+Identical with nonzero slope $h$ & $R_h$\\
+One constant $b$, the other of nonzero slope $h$ & $S_h+b R_h$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The $p_e$ span the two-dimensional space of slopes by distinctness
+of the matchings. So do the slopes of vertex labels, since the
+$p_e$ are their differences. At each vertex at least one edge is
+always outside the matching. Indeed each varying choice is made at
+exactly two of the four points. On an always omitted edge the two
+labels are identical, so the $d_e$ for $p_e=0$ already span.
+Consequently both $h\mapsto R_h$ and $h\mapsto S_h$ are injective,
+and their images intersect trivially by restriction to $p_e=0$.
+All the nonzero row types in the table are thus distinct.
+The $R_h$ together form precisely the direction space of $K$,
+by the definition of the matching slopes.
+
+\smallskip\noindent\textit{Recovering the direction space.}
+For a nonzero row $q$ occurring in the matrix, take the set of
+vertices with incident rows $q,q,0$. Test whether each such vertex
+has its zero-row neighbor in the same set. We show that the rows
+passing this test span the desired space.
+
+For $q=R_h$ the two $q$-edges are always omitted. The third edge
+is always matched, so its other end has the opposite label, still
+of slope $h$, and two always omitted edges. This proves the test.
+Each nonzero slope of a vertex label gives such a row on an always
+omitted edge, so the rows of this type span the direction space.
+
+For $q=S_h+bR_h$ put $X_h=\{v:s_v\text{ has slope }h\}$. At a
+vertex of $X_h$ there is an always omitted edge with row $R_h$,
+so such a vertex cannot have rows $q,q,0$. The vertices with rows
+$q,q,0$ are precisely the constant-$b$ vertices adjacent to $X_h$.
+Indeed one varying matching choice at a constant vertex requires
+another of the same slope. The two edges lead to $X_h$, and the
+third leads to another constant-$b$ vertex.
+
+Suppose this set of constant-$b$ vertices were paired by its zero
+edges. In any one of the four factors, take the union of this set
+with the vertices of $X_h$ currently labeled $b$. It is nonempty
+since the row occurs. It is closed under the circuit edges of the
+factor. Within $X_h$ a neighbor with the same current label is
+either in $X_h$ or is one of the specified constant vertices, and
+at those constant vertices closure follows from the pairing.
+Yet the circuit labeled $b$ also contains an end of $a$, since
+$a$ always joins the two circuits. Both ends of $a$ have constant
+labels and no incident varying choice. This contradicts connectedness
+of that circuit. Thus these rows fail the test, proving the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:blocks}
+Suppose eight of the matchings form an affine three-space in which
+each transversal occurs evenly. For any affine plane $K$ in this
+space, put
+\[
+ P_K=\sum_{M\in K} m(M)m(M)^{\mathsf T},\qquad
+ H_K(e,f)=\sum_{M\in K}t_{\{e,f\}}(M).
+\]
+Then $P_K$ has rank two, and both $H_K$ and $H_K+P_K$ have rank four.
+\end{lemma}
+\begin{proof}
+First label the two circuits of each matching in the three-space
+by zero and one, giving a fixed vertex label zero. As in
+Lemma~\ref{lem:direction} each label is an affine function.
+Write $h_u$ for its slope at $u$ and $p_{uv}=h_u+h_v$ for the
+matching slopes, now in dimension three. The sum of a product of
+three affine bits over the space is the determinant of their slopes.
+Indeed dependent slopes give an even multiplicity, and independent
+slopes give a single point where the product is one.
+
+For $e=uv$ define the functional $\ell_e(r)=\det(h_u,h_v,r)$.
+Summing the transversal formula from Lemma~\ref{lem:direction}
+over the three-space gives $\ell_e(p_f)=\ell_f(p_e)$, since terms
+of degree two sum to zero. As the $p_e$ span, this makes
+$p_e\mapsto\ell_e$ well-defined and linear. It represents an
+alternating form since $\ell_e(p_e)=0$. In dimension three every
+alternating form has the shape $\det(h,\cdot,\cdot)$, by prescribing
+its three entries above the diagonal. Thus
+\[
+            \det(h_u+h,h_v+h,r)=0
+\]
+for all edges and all $r$. Add the same linear bit of slope $h$
+to every vertex label, which only exchanges circuit names.
+On each edge the two new slopes are dependent. Thus the product of
+the endpoint labels is affine as well.
+
+Restrict to $K$. The slope calculation of Lemma~\ref{lem:direction}
+now applies. In its notation, the rows of $P_K$ are $R_{p_e}$
+and those of $H_K$ are $R_{d_e}+S_{p_e}$. The $R$-space has
+dimension two, and the rows with $p_e=0$ of $H_K$ already span
+it. Modulo it, the $S_{p_e}$ span two more dimensions. This is
+unchanged on adding $P_K$.
+\end{proof}
+
+\begin{theorem}\label{thm:32}
+If $c=2$ and the circuits of every minimizing factor are induced,
+then $|\mathcal M|\ge32$. Equality requires the matching indicators
+to form an affine five-space over $\mathbb F_2$.
+\end{theorem}
+\begin{proof}
+Assume $n=|\mathcal M|\le32$. It is even by Lemma~\ref{lem:flanks}
+and summing at one vertex. Write $w_z=|\mathcal M_z|$. Every
+positive weight is at least eight by Theorem~\ref{thm:minfactor}.
+The three matrices $B_z$ on edges incident to any vertex sum to
+zero, by the same pair parity. A nonzero $B_z$ requires two ternary
+ends by Lemma~\ref{lem:flanks}, since a constant edge also gives zero.
+
+\smallskip\noindent\textit{Vanishing of the matrices.}
+Suppose $B_z\ne0$. All four cells at $z$ are nonempty by
+\eqref{eq:table}. They have even sizes by pair parity, hence sizes
+at least four by Lemma~\ref{lem:direction}. At either end there
+is an adjacent edge $a$ with $B_a\ne0$ since the three matrices
+sum to zero. If $w_z=8$, the margin for $z$ in the table at $a$
+splits into two cells of four. These are parallel affine planes
+by Lemma~\ref{lem:direction}. Thus $\mathcal M_z$ is an affine
+three-space, on which every polynomial of degree at most two sums
+to zero. This contradicts $B_z\ne0$. Consequently every edge with
+nonzero matrix has weight between ten and fourteen. The upper bound
+uses the other nonzero matrix and the third weight of at least eight
+at its end. Each such table has at least one cell of four, since
+its total is at most $22$.
+
+At a vertex with two nonzero matrices the third cannot vanish.
+Indeed suppose the third edge $a$ has $B_a=0$. The other two
+edges have weights between ten and fourteen. If the far end of $a$
+is binary, the alternative $y$ there has weight at least twenty,
+so both ends of $y$ are binary. All matchings choosing either of
+the other two edges at the first vertex must contain $y$. Thus
+Lemma~\ref{lem:flanks} for $y$, with degree limit three, forces
+both those matrices to vanish.
+
+If the far end of $a$ is ternary, every nonempty cell at $a$ has
+size at least eight by the even-transversal argument in the proof
+of Theorem~\ref{thm:minfactor}, since $B_a=0$ and the cell fixes
+a matching edge. Neither of the two margins between ten and
+fourteen can split. The two occupied cells therefore lie in
+opposite corners. For some flanks $b,b'$ at the two ends of $a$
+we have $m_b=m_{b'}$. As in Lemma~\ref{lem:flanks},
+$t_{\{b,f\}}+t_{\{b',f\}}=m_a(1+m_f)$. When $a$ is outside the
+matching, $b,b'$ are either both in it or both on the circuit
+containing $a$. By \eqref{eq:trans} and $B_a=0$ the degree-three
+conclusion follows again, forcing $w_a\ge16$, impossible.
+
+Connectedness would now give nonzero matrices everywhere.
+Hence $n=30$ or $32$, with vertex weights $(10,10,10)$ or
+$(10,10,12)$, respectively. In every table the sum of the matching
+vectors in each cell is zero. This holds for one cell of four
+by Lemma~\ref{lem:direction}. Each whole row and column also has
+vector sum zero by pair parity, giving the other three cells.
+Thus $B_z(e,\cdot)=0$ whenever $e$ is incident to $z$ or is
+separated from it by one intervening edge. In the latter case
+use the cell of the intervening edge with $z,e$ as its two flanks.
+
+Take an edge $z$ whose other two choices at both ends have weight
+ten. In its table take a cell $K$ of four. Each nearby edge $e$
+as above is either in all or none of $K$. Otherwise the vector
+sum just proved implies that exactly two avoid $e$. By
+\eqref{eq:table} and the zero row, the two circuits away from $e$
+in those factors would coincide, impossible.
+
+Take a common factor edge $y$ immediately after $z$ and let $a$ be
+the third edge at their common vertex. Both matching edges at the
+ends of $y$ are constant throughout $K$, by the preceding paragraph.
+Thus $K$ lies in a cell at $y$ in the margin for $a$. Its size is
+at most six, since that margin is ten. If it had size six, its two
+extra matching vectors would sum to zero. Hence it equals $K$.
+This gives $B_z=B_y$ by \eqref{eq:table}, forcing $B_a=0$, a
+contradiction. We have proved that every $B_z$ vanishes.
+
+\smallskip\noindent\textit{Excluding a ternary choice.}
+The vanishing says that all monomials of degree at most three
+sum to zero over $\mathcal M$, including the lower degrees by
+pair parity. A varying edge $z$ at two binary ends has weight
+at least sixteen by Lemma~\ref{lem:flanks}. If one end is binary
+and the other ternary, weight below sixteen is again impossible.
+Indeed the alternative $y$ at the binary end would then have
+two binary ends, since $w_y>n-16$. The degree-three conclusion
+for $\mathcal M_y$ would also hold on its complement $\mathcal M_z$.
+
+For two ternary ends, an edge of weight below sixteen must have
+at least three occupied cells. Otherwise the opposite-corner
+argument above would give weight at least sixteen. Each occupied
+cell has size at least eight. Thus the only possibility is $n=32$
+and $w_z=8$. In particular any ternary vertex has weights
+$(8,8,16)$. Each block $\mathcal M_z$ of eight is an affine
+three-space by $B_z=0$ and Lemma~\ref{lem:smallweight}. Its
+transversal counts are even by \eqref{eq:trans}.
+
+Suppose a block of eight exists. Choose an edge $e$ of weight eight
+and an edge $f$ varying on $\mathcal M_e$, minimizing the distance
+in the line graph over all such choices. The two edges cannot be
+incident. Take a shortest chain
+$e,g_1,\ldots,g_{k-1},f$. Set
+\[
+ P_{xy}=\sum_{M\in\mathcal M_x\cap\mathcal M_y}m(M)m(M)^{\mathsf T}.
+\]
+If $w_x=8$, this matrix has rank at most two. Indeed it vanishes
+for $y$ constant on $\mathcal M_x$, and otherwise use
+Lemma~\ref{lem:blocks} on the affine plane of four. The chain
+gives an identity on all matchings,
+\[
+ t_{\{e,f\}}=(1+m_e)(1+m_f)\sum_{i=1}^{k-1}m_{g_i}.
+\]
+When $e,f$ lie in the factor, each intervening matching edge
+switches between its two circuits. Put $K=\mathcal M_e\cap
+\mathcal M_f$. Multiply this identity by $m m^{\mathsf T}$ and
+sum. By \eqref{eq:trans} the result on the left is $H_K$.
+Each $g_i$ is constant on $\mathcal M_e$ by minimality. Using the
+vanishing of all $B$ gives
+\[
+ H_K=\alpha P_{ef}+\sum_{i=1}^{k-1}P_{fg_i}
+ \qquad\text{for some }\alpha\in\mathbb F_2.
+\]
+Indeed the term with $m_e m_{g_i}$ sums to zero, and the term with
+$m_e m_f m_{g_i}$ contributes either zero or $P_{ef}$.
+
+If $g_i$ is fixed or has two binary ends, $P_{fg_i}=0$ by pair
+parity, vanishing of $B_f$ or Lemma~\ref{lem:flanks}. If it has
+weight eight, $f$ is constant on its block by minimality, again
+giving zero. The remaining possibility is an edge of weight
+sixteen with a ternary end. Write its indicator as one plus those
+of the two edges of weight eight at that end. For $i\ge2$ both
+are closer to $f$ than $e$ is and give zero. For $i=1$ use the
+ternary end shared with $e$. This gives $P_{fe}+P_{fx}$ where
+$w_x=8$. In every case $H_K$ or $H_K+P_{ef}$ has rank at most
+two. This contradicts Lemma~\ref{lem:blocks}.
+
+Thus only binary or fixed choices remain. For every varying edge
+the degree-three conclusion of Lemma~\ref{lem:flanks} applies.
+Consequently all monomials through degree four sum to zero on
+$\mathcal M$. Lemma~\ref{lem:smallweight} gives $n=32$ and an
+affine five-space, as claimed.
+\end{proof}

@@ -1,0 +1,10 @@
+Replaying 2685 declarations including 1730 theorems over Init and Std.
+Omitted unsafe or partial auxiliaries: 8. Added axioms: 0.
+Replayed Network.Subcubic.prescribed_packing
+Replayed Network.Subcubic.fixed_edges
+Replayed Network.Net.Family.Mark.center_two
+Replayed Network.Subcubic.bridge_packing
+Replayed Network.Subcubic.minimum_packing
+Replayed Network.Subcubic.characterization
+Replayed Network.Subcubic.gastineau_togni
+Kernel replay completed.

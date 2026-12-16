@@ -1,0 +1,21 @@
+Checking integrity
+Checking local_identities
+Checking geometry
+Checking figures
+Checking midpoint
+Checking locality
+Checking gap
+Checking smoothing
+Checking polytope_stress
+Checking independent_records
+Checking independent_algebraic
+Checking dual_rows
+Checking single_edge
+Checking generate_sparse
+Checking sparse
+Checking sparse_grid
+Checking sparse_controls
+Checking negative_controls
+Checking independent_grid
+Checking weak_data
+Every saved exact check passed and all regenerated JSON reports agree.

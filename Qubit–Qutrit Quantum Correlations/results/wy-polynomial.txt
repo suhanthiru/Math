@@ -1,0 +1,4 @@
+inputs/wy.json 46d76a0f9dcc6a8f8bf70d6799a6272af238317edceac9330ef7dd6a10b6bc5f
+exact Gram rank 102 of 120, no negative eigenvalue
+exact Gram rank 93 of 120, no negative eigenvalue
+VERIFIED four diagonal identities and 552 mixed target monomials

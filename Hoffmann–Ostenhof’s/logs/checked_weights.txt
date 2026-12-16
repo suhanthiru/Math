@@ -1,0 +1,65 @@
+basic n= 2 except=()       words=   6 nonzero=   2 max_abs=   1 min=2
+basic n= 3 except=()       words=   6 nonzero=   3 max_abs=   1 min=3
+basic n= 4 except=()       words=  18 nonzero=   8 max_abs=   2 min=2
+basic n= 5 except=()       words=  30 nonzero=   5 max_abs=   1 min=1
+basic n= 6 except=()       words=  66 nonzero=  30 max_abs=   7 min=2
+basic n= 7 except=()       words= 126 nonzero=  14 max_abs=   3 min=1
+basic n= 8 except=()       words= 258 nonzero=  96 max_abs=  27 min=4
+basic n= 9 except=()       words= 510 nonzero= 126 max_abs=  47 min=3
+basic n=10 except=()       words=1026 nonzero= 300 max_abs= 103 min=4
+basic n=11 except=()       words=2046 nonzero= 418 max_abs=  93 min=1
+basic n=12 except=()       words=4098 nonzero= 972 max_abs= 398 min=4
+basic n=13 except=()       words=8190 nonzero=1547 max_abs= 420 min=1
+basic: 12 cases, 16380 strictly positive scores
+sharp n= 2 except=(0,)     words=   6 nonzero=   1 max_abs=   1 min=1
+sharp n= 3 except=(0, 1)   words=   6 nonzero=   1 max_abs=   1 min=1
+sharp n= 4 except=(0,)     words=  18 nonzero=   4 max_abs=   1 min=1
+sharp n= 5 except=(0, 1)   words=  30 nonzero=   5 max_abs=   2 min=1
+sharp n= 5 except=(0, 2)   words=  30 nonzero=   5 max_abs=   2 min=1
+sharp n= 6 except=(0,)     words=  66 nonzero=  12 max_abs=   5 min=2
+sharp n= 7 except=(0, 1)   words= 126 nonzero=  24 max_abs=  16 min=2
+sharp n= 7 except=(0, 2)   words= 126 nonzero=  18 max_abs=   6 min=1
+sharp n= 7 except=(0, 3)   words= 126 nonzero=  18 max_abs=  12 min=2
+sharp n= 8 except=(0,)     words= 258 nonzero=  44 max_abs=  20 min=2
+sharp n= 9 except=(0, 1)   words= 510 nonzero=  85 max_abs=  96 min=2
+sharp n= 9 except=(0, 2)   words= 510 nonzero=  85 max_abs=  63 min=1
+sharp n= 9 except=(0, 3)   words= 510 nonzero=  83 max_abs=  45 min=2
+sharp n= 9 except=(0, 4)   words= 510 nonzero=  77 max_abs=  63 min=2
+sharp n=10 except=(0,)     words=1026 nonzero= 171 max_abs= 129 min=2
+sharp n=11 except=(0, 1)   words=2046 nonzero= 342 max_abs= 315 min=1
+sharp n=11 except=(0, 2)   words=2046 nonzero= 341 max_abs= 200 min=1
+sharp n=11 except=(0, 3)   words=2046 nonzero= 344 max_abs= 235 min=1
+sharp n=11 except=(0, 4)   words=2046 nonzero= 339 max_abs= 163 min=1
+sharp n=11 except=(0, 5)   words=2046 nonzero= 346 max_abs= 166 min=1
+sharp n=12 except=(0,)     words=4098 nonzero= 718 max_abs= 516 min=2
+sharp n=13 except=(0, 1)   words=8190 nonzero=1368 max_abs=1036 min=1
+sharp n=13 except=(0, 2)   words=8190 nonzero=1371 max_abs= 645 min=1
+sharp n=13 except=(0, 3)   words=8190 nonzero=1378 max_abs=1079 min=1
+sharp n=13 except=(0, 4)   words=8190 nonzero=1373 max_abs=1137 min=2
+sharp n=13 except=(0, 5)   words=8190 nonzero=1365 max_abs= 961 min=2
+sharp n=13 except=(0, 6)   words=8190 nonzero=1380 max_abs= 916 min=2
+sharp: 27 cases, 67326 strictly positive scores
+positions n= 4 except=(0, 1)   words=  18 nonzero=   4 max_abs=   3 min=2
+positions n= 5 except=(0, 1, 2) words=  30 nonzero=   6 max_abs=   5 min=2
+positions n= 6 except=(0, 1)   words=  66 nonzero=  12 max_abs=   6 min=1
+positions n= 6 except=(0, 2)   words=  66 nonzero=  13 max_abs=   9 min=2
+positions n= 6 except=(0, 1, 2) words=  66 nonzero=  13 max_abs=  11 min=2
+positions n= 7 except=(0, 1, 2) words= 126 nonzero=  22 max_abs=  36 min=2
+positions n= 8 except=(0, 1)   words= 258 nonzero=  46 max_abs=  44 min=2
+positions n= 8 except=(0, 2)   words= 258 nonzero=  47 max_abs=  27 min=1
+positions n= 8 except=(0, 3)   words= 258 nonzero=  46 max_abs=  17 min=2
+positions n= 8 except=(0, 1, 2) words= 258 nonzero=  43 max_abs=  43 min=2
+positions n= 9 except=(0, 1, 2) words= 510 nonzero=  82 max_abs=  85 min=1
+positions n=10 except=(0, 1)   words=1026 nonzero= 172 max_abs= 168 min=1
+positions n=10 except=(0, 2)   words=1026 nonzero= 175 max_abs= 143 min=1
+positions n=10 except=(0, 3)   words=1026 nonzero= 176 max_abs=  92 min=2
+positions n=10 except=(0, 4)   words=1026 nonzero= 182 max_abs= 149 min=1
+positions n=10 except=(0, 1, 2) words=1026 nonzero= 177 max_abs= 258 min=2
+positions n=11 except=(0, 1, 2) words=2046 nonzero= 342 max_abs= 576 min=2
+positions n=12 except=(0, 1)   words=4098 nonzero= 702 max_abs= 817 min=1
+positions n=12 except=(0, 2)   words=4098 nonzero= 701 max_abs= 679 min=1
+positions n=12 except=(0, 3)   words=4098 nonzero= 694 max_abs= 473 min=2
+positions n=12 except=(0, 4)   words=4098 nonzero= 698 max_abs= 499 min=2
+positions n=12 except=(0, 5)   words=4098 nonzero= 692 max_abs= 506 min=2
+positions n=12 except=(0, 1, 2) words=4098 nonzero= 700 max_abs=3854 min=1
+positions: 23 cases, 33678 strictly positive scores

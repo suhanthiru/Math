@@ -1,0 +1,144 @@
+% Section fragment, requires amsmath, amssymb and hyperref.
+\section{Two restrictions on four-point weights}
+Let $C\subset S^4$ be a kissing code and $s=\sum_{z\in C}z$.
+For each unordered pair $x,y$ put $t_{xy}=\langle x,y\rangle$,
+$\Delta_{xy,z}=t_{xz}-t_{yz}$. If $h$ is nonnegative throughout
+$[-1,1/2]$, then
+\[
+  B_h(C)=\sum_{\{x,y\}\subset C} h(t_{xy})\langle x-y,s\rangle^2\ \ge 0 .
+\]
+This is a constraint on just the three- and four-point weights.
+Indeed $x,y$ themselves contribute zero in total to $\langle x-y,s\rangle$.
+For each triple $A$, sum $h(t_{xy})\Delta_{xy,z}^2$ over its three
+choices of pair, where $z$ is the remaining point. For each four-set $A$,
+sum $2h(t_{xy})\Delta_{xy,z}\Delta_{xy,w}$ over its six choices of pair,
+where $\{z,w\}$ is the complement. Denote these two functions by $b_h(A)$.
+Expanding the square proves $B_h(C)=\sum_{A\subset C,\ |A|\in\{3,4\}} b_h(A)$.
+Consequently a dual certificate with upper residuals
+$R_A$ (the sums of kernel entries for union $A$, plus $1$ for a singleton)
+may impose $R_A+\eta b_h(A)\le 0$ at all nonempty $A$, with $\eta\ge0$
+and $b_h=0$ outside these sizes. Summing still gives the desired bound.
+
+\paragraph{Exact separation for one published atom list.}
+Use the $65\,384$ atoms $A$ and weights $z_A$ in
+\href{https://zenodo.org/records/24575492}{Nyam-Osor's \texttt{witness\_16\_16.json}},
+with singleton mass $N=23911799493357/2^{39}>43$.
+Write $L(h)=N^{-1}\sum_A z_A b_h(A)$ and $\mu_j=L(t^j)$.
+Within the family above, the \emph{least} degree of a nonnegative polynomial
+$h$ separating this list is seven. Specifically,
+\[
+ h=(1-2t)t^4(3+4t)^2,\qquad
+ -\frac{242329}{10^8}
+ < 9\mu_4+6\mu_5-32\mu_6-32\mu_7
+ < -\frac{242328}{10^8}.
+\]
+The total degree of $b_h$ is nine. Both matrices
+\[
+ [\mu_{i+j}]_{0\le i,j\le3},\qquad
+ [\mu_{i+j}-\mu_{i+j+1}-2\mu_{i+j+2}]_{0\le i,j\le2}
+\]
+are strictly positive definite. These are finite rational computations.
+The scripts \texttt{cuts.py} and \texttt{recut.py} respectively expand by
+edges and use subset inclusion-exclusion on whole-set scores. They test
+the matrices by positive Schur pivots and by positive leading minors.
+
+To see why this proves minimality, every nonnegative polynomial $p$ of
+degree at most six on the interval is a sum of squares of cubics or lower
+plus $(1+t)(1-2t)$ times a sum of squares of quadratics or lower.
+Indeed, $(1+u^2)^6p((u^2-2)/(2+2u^2))$ is nonnegative on the real line.
+Factor conjugate pairs of roots and halve the even multiplicities of real
+roots to write it as the squared modulus of a complex polynomial of
+degree at most six (the zero case is immediate). Averaging at $u$ and
+$-u$ splits the real squares into even and odd parts. Substitute
+$u^2=2(1+t)/(1-2t)$ and divide back by $(1+u^2)^6$.
+The even parts give the first squares, while the odd parts contribute
+$u^2/(1+u^2)^2=2(1+t)(1-2t)/9$ times the second squares.
+Polynomial identity extends the equality to the endpoint. The two
+positive definite matrices now imply $L(p)>0$ for every such nonzero $p$.
+
+\paragraph{An integer constraint.}
+If $D_x$ is the number of exact contacts at $x$, then
+$D_x(D_x-13)(D_x-14)\ge0$ by integrality alone. Sum this over $x$.
+In terms of sums of $\binom{D_x}{j}$ for $j=1,2,3$, the coefficients are
+$156,-48,6$ respectively. Each such binomial counts stars on $j+1$
+vertices, so the same atom list can be tested. Its weighted value divided
+by $N$ is $-427590799118092/7970599831119$.
+This test uses equality at the contact threshold and is separate from
+the polynomial certificate. Both separations are statements about the
+specified data. They neither eliminate every possible witness nor establish
+an improved upper bound. Feasibility of the original atom list for the
+unaugmented relaxation is reported by Nyam-Osor and is not needed to
+check the numerical separations.
+
+\section{An exact check of the dimension-five zonal data}
+Consider the \href{https://github.com/tejasvi/kissing-numbers-lasserre/releases/tag/v3}{Tomar v3}
+files in \texttt{zonal\_5.tgz}, interpreted in the convention of
+\href{https://arxiv.org/abs/2404.18794}{de Laat, Leijenhorst and de Muinck Keizer},
+Sections 2--3.
+On the space of orthonormal two-frames $X,Y$ in $\mathbb R^5$ set
+$H=X^\top Y$. For $\lambda=(r+s,s)$, $d=r+2s$, let $P_{ij}(H)$
+be the stored polynomials in column-major order, $0\le i,j\le r$,
+$s+i,s+j$ even. Complete the other triangle by
+$P_{ji}(H)=P_{ij}(H^\top)$.
+The following two properties suffice to prove positivity of the matrix kernel.
+\begin{enumerate}
+\item Its degree-$d$ part is, for a single positive scale per partition,
+the Gram matrix of
+\[
+ T_i(X)=(X_1\wedge X_2)^{\otimes s}\otimes
+ \operatorname{Sym}(X_1^{\otimes(r-i)}\otimes X_2^{\otimes i}),
+\]
+where $\operatorname{Sym}$ averages over permutations, and higher terms vanish.
+The wedge contributes $\det(H)^s$. For the other factor, the coefficient
+of $z^j$ in $(H_{11}+zH_{12})^{r-i}(H_{21}+zH_{22})^i$ is divided
+by $\binom{r}{j}$.
+\item For fixed $X$ and Haar-uniform $Y$, each entry integrates to zero
+against every monomial in $H$ of degree strictly below $d$.
+\end{enumerate}
+For the second property it suffices to take $X$ to be the first two
+coordinate vectors. Moreover the same vanishing holds for every polynomial
+in $Y$ of degree below $d$. To see this, average over the stabilizer
+$O(3)$ of $X$. By the orthogonal invariant theorem, invariant polynomials in
+the two remaining three-vectors are generated by their pairwise inner
+products. One can keep the grading by giving each inner product degree two.
+Their Gram matrix is $I-H^\top H$, so averaging does not increase degree.
+The analogous assertion in $X$ follows by transposition, since $H$ and
+$H^\top$ have the same law as corners of a Haar orthogonal matrix.
+
+Project off all functions of degree below $d$ in each frame variable in
+$L^2$ of Haar measure. The stored polynomials survive unchanged, their
+lower-degree difference from the scaled tensor Gram kernel vanishes,
+and the projected tensor Gram kernel is the Gram of the projected
+features. This proves positivity on arbitrary finite families. The
+identities hold pointwise because polynomial functions are continuous
+and Haar measure has full support.
+
+For a pair $(x,y)$ take the normalized sum and difference as frame
+columns, with lengths $q_1,q_2$ before normalization. Multiplication of
+feature $i$ by $(x\cdot y)^j q_1^{r+s-i}q_2^{s+i}$, duplication of
+indices and restriction to the admissible rows preserve positivity.
+The checks verify that the row and column degree deficits of each monomial
+are even and nonnegative, so only nonnegative powers of $q_1^2,q_2^2$
+remain after substitution. Thus coincident or antipodal pairs are covered
+by continuity, even for repeated lists. The singleton-as-doubled-point
+convention uses the restricted rows $s=i=j=0$. The empty list occurs only
+in the constant representation.
+
+The programs \texttt{zones.py} and \texttt{rezones.py} check both properties
+exactly by distinct Haar moment formulas, described in the accompanying
+README. At $d\le14$ there are 490 files in 60 nonempty partitions.
+The same checks passed all 1,115 files through $d=18$.
+The script \texttt{lean\_table.py} regenerated the 490 source declarations
+and index table in \texttt{ZonalData5x14.lean} with all 22,622 terms
+matching the public files. We also inspected the definitions of
+\texttt{ipsPts}, \texttt{zhat}, \texttt{evalZonal}, and \texttt{admTuples}
+in the v3 source. Thus the argument addresses the mathematical content
+of \texttt{ZonalPSD 5 cfg543} at the source level.
+It does not constitute a formal Lean proof of that hypothesis or
+a replay of the full semidefinite proof.
+Separately, \texttt{block.py} checks the exact $13\times13$ trivial
+representation block and $K(\varnothing,\varnothing)=4399/100<44$.
+For a scale $M$, write $A=\lfloor MF\rfloor$ entrywise. The difference
+$MF-A+13I$ is symmetric strictly diagonally dominant with positive diagonal.
+Checking $A-13I\succ0$ therefore suffices. The two exact tests use
+$M=2^{128}$ and $M=10^{32}$, respectively.

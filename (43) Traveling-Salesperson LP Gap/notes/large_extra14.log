@@ -1,0 +1,5 @@
+CENTER n=14 orders=1 triple=0 exceptions=1 terms=0 steps=20 columns=64 peak=64 seconds=0.09
+CENTER_CHECK n=14 total=1 uniform=0 triples=0 exceptions=1 terms=0 peak=0 seconds=0.00
+EXTRA_GENERATED 14 1 {1: 1} 0.39
+REPAIRED q14_00of01 {'extra': 1, 'factors': 0, 'tables': 1} {'terms': 6, 'witnesses': 1, 'families': 1, 'one_box': 1, 'records': 1, 'graphs': 1}
+ALL_REPAIRED 14 {'extra': 1, 'factors': 0, 'tables': 1}

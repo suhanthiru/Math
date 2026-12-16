@@ -1,0 +1,352 @@
+{
+  "details": {
+    "extra_00": {
+      "degree": 1,
+      "multipliers": 5,
+      "n": 1,
+      "nonconstant_sign_tests": 0,
+      "primal_slacks": 18,
+      "quadratic_probes": 6,
+      "squares": 1,
+      "tie": true
+    },
+    "extra_01": {
+      "degree": 1,
+      "multipliers": 10,
+      "n": 2,
+      "nonconstant_sign_tests": 0,
+      "primal_slacks": 32,
+      "quadratic_probes": 10,
+      "squares": 1,
+      "tie": true
+    },
+    "extra_02": {
+      "degree": 1,
+      "multipliers": 10,
+      "n": 2,
+      "nonconstant_sign_tests": 0,
+      "primal_slacks": 16,
+      "quadratic_probes": 10,
+      "squares": 9,
+      "tie": false
+    },
+    "extra_03": {
+      "degree": 1,
+      "multipliers": 10,
+      "n": 2,
+      "nonconstant_sign_tests": 0,
+      "primal_slacks": 16,
+      "quadratic_probes": 10,
+      "squares": 9,
+      "tie": false
+    },
+    "extra_04": {
+      "degree": 4,
+      "multipliers": 17,
+      "n": 3,
+      "nonconstant_sign_tests": 30,
+      "primal_slacks": 50,
+      "quadratic_probes": 15,
+      "squares": 16,
+      "tie": false
+    },
+    "extra_05": {
+      "degree": 4,
+      "multipliers": 17,
+      "n": 3,
+      "nonconstant_sign_tests": 31,
+      "primal_slacks": 50,
+      "quadratic_probes": 15,
+      "squares": 16,
+      "tie": false
+    },
+    "extra_06": {
+      "degree": 6,
+      "multipliers": 37,
+      "n": 5,
+      "nonconstant_sign_tests": 69,
+      "primal_slacks": 98,
+      "quadratic_probes": 28,
+      "squares": 36,
+      "tie": false
+    },
+    "extra_07": {
+      "degree": 5,
+      "multipliers": 37,
+      "n": 5,
+      "nonconstant_sign_tests": 74,
+      "primal_slacks": 98,
+      "quadratic_probes": 28,
+      "squares": 36,
+      "tie": false
+    },
+    "grid_00": {
+      "degree": 2,
+      "multipliers": 5,
+      "n": 1,
+      "nonconstant_sign_tests": 7,
+      "primal_slacks": 18,
+      "quadratic_probes": 6,
+      "squares": 4,
+      "tie": false
+    },
+    "grid_01": {
+      "degree": 1,
+      "multipliers": 5,
+      "n": 1,
+      "nonconstant_sign_tests": 0,
+      "primal_slacks": 18,
+      "quadratic_probes": 6,
+      "squares": 4,
+      "tie": false
+    },
+    "grid_02": {
+      "degree": 1,
+      "multipliers": 5,
+      "n": 1,
+      "nonconstant_sign_tests": 0,
+      "primal_slacks": 18,
+      "quadratic_probes": 6,
+      "squares": 4,
+      "tie": false
+    },
+    "grid_03": {
+      "degree": 2,
+      "multipliers": 5,
+      "n": 1,
+      "nonconstant_sign_tests": 7,
+      "primal_slacks": 18,
+      "quadratic_probes": 6,
+      "squares": 4,
+      "tie": false
+    },
+    "grid_04": {
+      "degree": 1,
+      "multipliers": 5,
+      "n": 1,
+      "nonconstant_sign_tests": 0,
+      "primal_slacks": 18,
+      "quadratic_probes": 6,
+      "squares": 4,
+      "tie": false
+    },
+    "grid_05": {
+      "degree": 1,
+      "multipliers": 5,
+      "n": 1,
+      "nonconstant_sign_tests": 0,
+      "primal_slacks": 18,
+      "quadratic_probes": 6,
+      "squares": 4,
+      "tie": false
+    },
+    "grid_06": {
+      "degree": 1,
+      "multipliers": 10,
+      "n": 2,
+      "nonconstant_sign_tests": 0,
+      "primal_slacks": 32,
+      "quadratic_probes": 10,
+      "squares": 9,
+      "tie": false
+    },
+    "grid_07": {
+      "degree": 1,
+      "multipliers": 10,
+      "n": 2,
+      "nonconstant_sign_tests": 0,
+      "primal_slacks": 32,
+      "quadratic_probes": 10,
+      "squares": 1,
+      "tie": true
+    },
+    "grid_08": {
+      "degree": 1,
+      "multipliers": 10,
+      "n": 2,
+      "nonconstant_sign_tests": 0,
+      "primal_slacks": 32,
+      "quadratic_probes": 10,
+      "squares": 9,
+      "tie": false
+    },
+    "grid_09": {
+      "degree": 1,
+      "multipliers": 10,
+      "n": 2,
+      "nonconstant_sign_tests": 0,
+      "primal_slacks": 32,
+      "quadratic_probes": 10,
+      "squares": 9,
+      "tie": false
+    },
+    "grid_10": {
+      "degree": 1,
+      "multipliers": 10,
+      "n": 2,
+      "nonconstant_sign_tests": 0,
+      "primal_slacks": 32,
+      "quadratic_probes": 10,
+      "squares": 9,
+      "tie": false
+    },
+    "grid_11": {
+      "degree": 1,
+      "multipliers": 10,
+      "n": 2,
+      "nonconstant_sign_tests": 0,
+      "primal_slacks": 32,
+      "quadratic_probes": 10,
+      "squares": 9,
+      "tie": false
+    },
+    "grid_12": {
+      "degree": 4,
+      "multipliers": 17,
+      "n": 3,
+      "nonconstant_sign_tests": 31,
+      "primal_slacks": 50,
+      "quadratic_probes": 15,
+      "squares": 16,
+      "tie": false
+    },
+    "grid_13": {
+      "degree": 4,
+      "multipliers": 17,
+      "n": 3,
+      "nonconstant_sign_tests": 31,
+      "primal_slacks": 50,
+      "quadratic_probes": 15,
+      "squares": 16,
+      "tie": false
+    },
+    "grid_14": {
+      "degree": 3,
+      "multipliers": 17,
+      "n": 3,
+      "nonconstant_sign_tests": 34,
+      "primal_slacks": 50,
+      "quadratic_probes": 15,
+      "squares": 16,
+      "tie": false
+    },
+    "grid_15": {
+      "degree": 4,
+      "multipliers": 17,
+      "n": 3,
+      "nonconstant_sign_tests": 31,
+      "primal_slacks": 50,
+      "quadratic_probes": 15,
+      "squares": 16,
+      "tie": false
+    },
+    "grid_16": {
+      "degree": 3,
+      "multipliers": 17,
+      "n": 3,
+      "nonconstant_sign_tests": 34,
+      "primal_slacks": 50,
+      "quadratic_probes": 15,
+      "squares": 16,
+      "tie": false
+    },
+    "grid_17": {
+      "degree": 3,
+      "multipliers": 17,
+      "n": 3,
+      "nonconstant_sign_tests": 33,
+      "primal_slacks": 50,
+      "quadratic_probes": 15,
+      "squares": 16,
+      "tie": false
+    },
+    "switch_1_0_1": {
+      "degree": 2,
+      "multipliers": 5,
+      "n": 1,
+      "nonconstant_sign_tests": 7,
+      "primal_slacks": 18,
+      "quadratic_probes": 6,
+      "squares": 1,
+      "tie": true
+    },
+    "switch_3_0_1": {
+      "degree": 4,
+      "multipliers": 17,
+      "n": 3,
+      "nonconstant_sign_tests": 28,
+      "primal_slacks": 50,
+      "quadratic_probes": 15,
+      "squares": 1,
+      "tie": true
+    },
+    "switch_3_1_4": {
+      "degree": 6,
+      "multipliers": 17,
+      "n": 3,
+      "nonconstant_sign_tests": 34,
+      "primal_slacks": 50,
+      "quadratic_probes": 15,
+      "squares": 1,
+      "tie": true
+    },
+    "switch_5_0_1": {
+      "degree": 6,
+      "multipliers": 37,
+      "n": 5,
+      "nonconstant_sign_tests": 52,
+      "primal_slacks": 98,
+      "quadratic_probes": 28,
+      "squares": 1,
+      "tie": true
+    },
+    "switch_5_1_3": {
+      "degree": 10,
+      "multipliers": 37,
+      "n": 5,
+      "nonconstant_sign_tests": 60,
+      "primal_slacks": 98,
+      "quadratic_probes": 28,
+      "squares": 1,
+      "tie": true
+    },
+    "switch_7_0_1": {
+      "degree": 8,
+      "multipliers": 65,
+      "n": 7,
+      "nonconstant_sign_tests": 84,
+      "primal_slacks": 162,
+      "quadratic_probes": 45,
+      "squares": 1,
+      "tie": true
+    },
+    "switch_9_0_1": {
+      "degree": 10,
+      "multipliers": 101,
+      "n": 9,
+      "nonconstant_sign_tests": 124,
+      "primal_slacks": 242,
+      "quadratic_probes": 66,
+      "squares": 1,
+      "tie": true
+    }
+  },
+  "totals": {
+    "degrees": {
+      "1": 14,
+      "2": 3,
+      "3": 3,
+      "4": 6,
+      "5": 1,
+      "6": 3,
+      "8": 1,
+      "10": 2
+    },
+    "multipliers": 614,
+    "nonconstant_sign_tests": 801,
+    "primal_slacks": 1696,
+    "quadratic_probes": 511,
+    "squares": 297,
+    "tie": 10
+  }
+}

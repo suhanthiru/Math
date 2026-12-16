@@ -1,0 +1,180 @@
+Testing 20 3 60 22 630 20 1 14
+Testing 20 4 80 22 880 20 2 10
+Testing 20 4 80 23 880 20 2 10
+Testing 20 5 101 22 1079 19 3 6
+    lambda 0 cap 37
+      D 0
+      D 1
+      D 2
+      D 3
+    lambda 1 cap 19
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+Testing 20 5 100 21 1085 18 2 6
+    lambda 0 cap 170
+      D 0
+    lambda 1 cap 153
+      D 0
+      D 1
+    lambda 2 cap 136
+      D 0
+      D 1
+      D 2
+    lambda 3 cap 119
+      D 0
+      D 1
+      D 2
+      D 3
+    lambda 4 cap 102
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+    lambda 5 cap 85
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+    lambda 6 cap 68
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+    lambda 7 cap 44
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+    lambda 8 cap 18
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+Testing 20 5 100 22 1085 18 2 6
+    lambda 0 cap 70
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+    lambda 1 cap 52
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+    lambda 2 cap 34
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+    lambda 3 cap 13
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+Testing 20 6 121 21 1350 19 2 5
+Testing 20 6 121 22 1350 18 2 5
+    lambda 0 cap 159
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+    lambda 1 cap 142
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+    lambda 2 cap 125
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+    lambda 3 cap 105
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+    lambda 4 cap 87
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+    lambda 5 cap 69
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+      D 9
+    lambda 6 cap 51
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+      D 9
+      D 10
+[(0, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 0), (2, 0, 0, 12), (2, 0, 1, 12), (13, 0, 8, 36)] 6500 79
+Traceback (most recent call last):
+  File "E:\Projects\Math\Erdos 617\development\trial20.py", line 1062, in <module>
+    try:print(verify(r),flush=True)
+              ^^^^^^^^^
+  File "E:\Projects\Math\Erdos 617\development\trial20.py", line 619, in verify
+    exclude(k,k*r+1,min(cap(k,k*r+1),k*B(r)+B(r+1)))
+  File "E:\Projects\Math\Erdos 617\development\trial20.py", line 615, in exclude
+    raise ValueError((r,tests[-1],result))
+ValueError: (20, (6, 121, 22, 1350, 18, 2, 5), ((0, 0, 0, 1, 1, 8), (0, 0, 0, 0, 2, 4), 0, 16, 79))

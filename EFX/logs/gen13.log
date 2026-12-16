@@ -1,0 +1,15 @@
+[5, 4, 4] 2303 partitions 608 leaves depth 16 rays 119 cones 191 in 0.017s sha256=0b0f69c1ba1f21486c455c27b3c8309a79c63c6082508094b1e33b86f23a8924
+[5, 5, 3] 2088 partitions 1860 leaves depth 53 rays 404 cones 534 in 0.056s sha256=dc1525fbba6bf24c5fee5420ec40fd809123c67d87525391d690d5561af18be7
+[6, 4, 3] 1958 partitions 3181 leaves depth 68 rays 777 cones 1138 in 0.092s sha256=b0bfead6754a87e1a3b2fa1244172712ed339d662ea6dd45f507db8e6f54c31f
+[6, 5, 2] 1554 partitions 17022 leaves depth 47 rays 739 cones 1357 in 0.306s sha256=7504256d9199a2f9417f2ed49bf693d4d81c4bce1085b6ce94786e73a72a4fed
+[6, 6, 1] 907 partitions 5200 leaves depth 44 rays 575 cones 902 in 0.053s sha256=da5e7d4dfc3b162d6ff8df5816f2c4ec9412023b4ce2ff28248af84c018f9165
+[7, 3, 3] 1576 partitions 3618 leaves depth 62 rays 971 cones 1482 in 0.093s sha256=5f5568baf18c827fe7cebe37de0aa30e0dcb185adf65655656f89b376f5feac8
+[7, 4, 2] 1380 partitions 8674 leaves depth 41 rays 634 cones 1185 in 0.134s sha256=353c73fee5c8ab0ae46b0e23840dcbe99589b3dd1801a91ca38ac98fd78e6611
+[7, 5, 1] 858 partitions 6476 leaves depth 35 rays 579 cones 1015 in 0.069s sha256=5c0d94301e6304ac90f93966bea7973db3f3288ea774e91aa1babbb70c2828b4
+[8, 3, 2] 1067 partitions 14480 leaves depth 51 rays 925 cones 1741 in 0.248s sha256=8e1e530aaf3f2d3bed4e5827c1c5eec487518ab7849594d97a057b521917f71c
+[8, 4, 1] 732 partitions 6734 leaves depth 27 rays 312 cones 557 in 0.056s sha256=80510382a5a6d7ed06cc34c7c59bd1617231de82e59ddde20150a937a28e0e07
+[9, 2, 2] 698 partitions 4171 leaves depth 31 rays 186 cones 244 in 0.037s sha256=c289001a6a96a1b1be0bd9ab1a42bf822d14bc703e851de12a46dfd113e9c683
+[9, 3, 1] 546 partitions 1556 leaves depth 49 rays 174 cones 226 in 0.011s sha256=318e75eeff3b1af7904aade993750c91c2d54ad66e9cc8aa41aa38929b132aa6
+[10, 2, 1] 346 partitions 18357 leaves depth 43 rays 495 cones 891 in 0.122s sha256=9317b1f907f7c23db21201065bd62124fb54a5760b5504ae3ee71593621457ac
+[11, 1, 1] 166 partitions 19011 leaves depth 28 rays 309 cones 877 in 0.077s sha256=896deb2be260d2a96ee13b6e63c7d0644f9051fd58d7e7e6b7965787c38784b1
+generate complete for 14 triples of total 13

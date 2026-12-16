@@ -1,0 +1,168 @@
+\section{A complete criterion through five parties}\label{sec:five}
+For an integer normal \(Q\) define \(P(Q)=\{t\ne O:\ell_t\text{ is odd}\}\). Write \(S_P\) for the functional \(S\mapsto S(P)\), with \(S_\varnothing=0\).
+
+\begin{thm}[Parity criterion]\label{thm:five}
+For \(1\le n\le5\) and any integral \(Q\), the following are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item There is an unscaled integer contraction on realizable words with merged inputs and unit outputs.
+\item \(Q-S_{P(Q)}\) is valid on \(\HEC_n\).
+\item There is an unscaled integer contraction on the full cube with both sides split into units.
+\end{enumerate}
+In particular all valid integer inequalities with even Bell values admit full unit maps. Every valid integer inequality through five parties does so after at most doubling, even if both sides of the double are split into units.
+\end{thm}
+
+Here the presentation uses the actual integer magnitudes of \(Q\). The implication (i) to (ii) holds for any number of parties. The reverse direction uses a finite Hilbert basis calculation for six terminals. It is sharp in the number of parties, as the superbalanced \(U_6\) in \S\ref{sec:controls} shows.
+
+\subsection{An extra bit and a cancellation lemma}
+\begin{lem}\label{lem:checkbit}
+Given a contraction \(f\) in integer mass coordinates, one may append the output bit
+\(c(x)=(|x|+|f(x)|)\bmod 2\).
+Its terminal values are precisely the indicator of \(P(Q)\).
+\end{lem}
+\begin{proof}
+The nonnegative integer \(d(x,z)-d(f(x),f(z))\) is odd whenever the new bits differ, by the overlap identity. Hence the extra bit costs at most the available slack. At a pin addition agrees with subtraction modulo two.
+\end{proof}
+The new map proves (ii), with any common term still displayed. For \(n\ge2\) the same reasoning implies that an integral facet normal with nonempty \(P(Q)\) cannot have a map at \emph{any odd multiplier}. Otherwise \(kQ=(kQ-S_P)+S_P\) is a sum of valid normals. A nonzero \(S_P\) does not span an extreme ray of the dual in these dimensions. Indeed orient the cut so its other side partitions into two nonempty parts \(J,K\). Then \(2S_P=(S_P+S_J-S_K)+(S_P+S_K-S_J)\) is a nontrivial sum of subadditivities. The single-entropy inequality for \(n=1\) is an exception. For \(P(Q)=\varnothing\) one can enforce parity of output mass without an extra bit, if at least one unit output bit is available. Delete one such bit and append the check bit to the remaining output. This restores its required pins.
+
+\begin{lem}[Cancellation]\label{lem:cancel}
+Suppose a map on the full product
+\[
+ (x,z)\longmapsto (f(x,z),t(x,z))\colon X\times Z\longrightarrow Y\times Z
+\]
+contracts the sum metrics and takes pins \((p_i,w_i)\) to \((q_i,w_i)\). For finite \(Z\ne\varnothing\), a contraction \(F\colon X\to Y\) exists with \(F(p_i)=q_i\).
+\end{lem}
+\begin{proof}
+For fixed \(x\), iterate \(z\mapsto t(x,z)\) to any periodic orbit. Compare with an orbit at \(x'\) for a common multiple \(m\) of their periods. Summing the contraction bounds cancels the entire state-distance sum and gives
+\[
+ \sum_{j=0}^{m-1} d_Y(f(x,z_j),f(x',z'_j))\le m\,d_X(x,x').
+\]
+Taking \(x=x'\) shows the output is independent of the orbit and phase. Define \(F(x)\) by that value and divide the general bound by \(m\). At a pin, \(w_i\) itself is a fixed orbit.
+\end{proof}
+This removes the pointwise fixed-point hypothesis in the related construction of \cite[Lem.~5.3]{day}. The accompanying Lean proof for integer distances instead observes that the distance between successive states eventually stops decreasing, at which time successive outputs agree.
+
+Take products of maps for unit inequalities, rearrange repeated terms, and cancel every common unit on the two sides by Lemma~\ref{lem:cancel}. The class with full unit maps is therefore closed under nonnegative \emph{integer} addition, with cancellation. This argument contains no division by a common factor. Both single-entropy nonnegativity and the subadditivity \(J_{ij}=S_i+S_j-S_{ij}\) have unit proofs. For subadditivity when \(i,j\ne O\), take OR. For \(j=O\), the pins are \(11\mapsto0,\ 01\mapsto1,\ 00\mapsto0\), so XOR works. A single positive entropy requires no output.
+
+\subsection{The lattice and the role of the purifier}
+We prove the following stronger arithmetic fact in the five-party space. The lattice is the ordinary integer entropy-coordinate lattice, intersected with the subspace under discussion.
+
+\begin{thm}[Integral generation]\label{thm:hilbert}
+The 357 primitive superbalanced facet normals on six terminals generate all integral valid superbalanced normals under integer addition. Together with the 15 elementary \(J_{ij}\), they generate all valid integer normals whose Bell values are even.
+\end{thm}
+
+Every Bell value satisfies \(b_{ij}\equiv\ell_i+\ell_j\pmod2\), so even Bell values are equivalent to \(P(Q)=\varnothing\). A unit Bell graph evaluates \(J_{ij}\) to two on the edge \(ij\) and zero on every other edge. For valid \(Q\) with even Bell values the residual
+\begin{equation}
+ Q_0=Q-\sum_{i<j}\frac{b_{ij}}2\,J_{ij}
+ \label{eq:residual}
+\end{equation}
+is integral and superbalanced. Validity of this residual will follow from the graph tests below. This avoids assuming that a subtraction of valid inequalities always preserves validity.
+
+Label the six terminals \(0,\ldots,5\), with \(5=O\). A new variable \(b=(b_e)_{e\in E(K_6)}\) below denotes \emph{four-star evaluations}, distinct from the Bell values in \eqref{eq:residual}, which are now zero. For clarity we write \(b_e\) with an edge subscript throughout the computation. Write \(\delta I\) for the edges crossing a split and \(b(F)=\sum_{e\in F}b_e\). If \(s_W\) is the entropy vector of the star with unit weights on \(W\) and zero elsewhere, define
+\begin{equation}
+ b_e=\tfrac12 Q_0(s_{T\setminus e}),\qquad
+ h=\tfrac13\left(\sum_e b_e-\tfrac12 Q_0(s_T)\right).
+ \label{eq:coords}
+\end{equation}
+\begin{lem}\label{lem:lattice}
+These are linear coordinates on the real superbalanced subspace. Their inverse is
+\begin{equation}
+ (Q_0)_I=(-1)^{|I|+1}\left(\tfrac12 b(\delta I)-h\right).
+ \label{eq:lattice}
+\end{equation}
+Integer normals correspond exactly to integer \(h\) and integral edge weights with even degrees.
+\end{lem}
+\begin{proof}
+The fifteen Bell equations are independent by the evaluations of \(J_{ij}\), leaving dimension \(31-15=16\). The right side of \eqref{eq:lattice} is unchanged by complementation. Its Bell evaluations vanish. Indeed, sum over the full power set and divide by two. Each summand is an alternating sign times a multilinear polynomial of degree at most four in six membership bits, so summation over a missing bit cancels it. Empty and full sets have zero Bell coefficient. Substitution in \eqref{eq:coords} returns \(b,h\). For an explicit check, on a star \(s_W\) the entropy of \(I\) is \(\min(|I\cap W|,|W\setminus I|)\). The constant \(h\) contributes zero on the four-stars and \(-6h\) on the six-star. Each unit edge weight contributes two on its complementary four-star and on the six-star, and zero on the other four-stars, by summing over membership of the two endpoints. These sixteen evaluations also give a direct finite check of the inverse.
+
+For an integral superbalanced normal, every unit-star evaluation is even since each entropy is congruent to \(|I\cap W|\) modulo two when \(|W|\) is even. Thus the \(b_e\) are integral. The singleton coefficients imply \(2h\in\ZZ\), and \eqref{eq:coords} implies \(3h\in\ZZ\). Hence \(h\) is integral and the degrees are even. Conversely every cut in an even-degree integer graph has even weight, proving integrality of \eqref{eq:lattice}.
+\end{proof}
+For computations use the ten \(b_e\) away from \(O\), the half-degrees \(d_i=\frac12 b(\delta\{i\})\) for \(i\ne O\), and \(h\). The missing \(b_{\{i,O\}}\) are \(2d_i\) minus the incident weights already specified. This gives exactly \(\ZZ^{16}\), so there is no lattice-index correction in the determinants below.
+
+\subsection{An exact cone calculation}
+We describe the finite proof in sufficient detail to separate the geometric and arithmetic checks. The inputs are eight inequality representatives and nineteen graph representatives from \cite{hec}, the five-party classification of \cite{five}. The proof below rechecks the required cone equality directly. It needs neither a polyhedral software library nor a completeness assumption for a larger party count.
+
+\heading{Generators}
+One inequality is subadditivity. The seven others have verified full unit tables. Generate all their relabelings including purifications and convert to the coordinates of Lemma~\ref{lem:lattice}. The set \(V\) has 357 vectors. In the table, cycles are simple and unlabeled edges have weight one.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Graph on six vertices, allowing isolates & \(h\) & Number\\
+\midrule
+Triangle &1&20\\
+Four-cycle &1&45\\
+Five-cycle &1&72\\
+Six-cycle &1&60\\
+Two disjoint triangles &1&10\\
+Two disjoint triangles with one doubled connecting edge &2&90\\
+Two disjoint triangles with a doubled perfect matching between them &2&60\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heading{Half-spaces}
+Compute all cut coordinates of the nineteen graphs by exhaustive minimization and independently by a flow and an equal cut. Apart from a Bell edge, all graphs have \(S_i+S_j=S_{ij}\) for every pair, including \(O\). Therefore \(Q_0\) in \eqref{eq:residual} is nonnegative on these graphs and their relabelings. Substitute \eqref{eq:lattice}, removing the positive gcd from each nonzero row. There are 2,252 different primitive row functionals \(a\). Write their common cone as \(C\). Direct evaluation gives \(\operatorname{cone}(V)\subseteq C\).
+
+Of these rows, 51 are the following lower constraints,
+\begin{equation}
+ b_e\ge0,\qquad d_i-b_e\ge0\quad(i\in e),\qquad h-d_i\ge0 .
+ \label{eq:lower}
+\end{equation}
+The remaining rows all have strictly negative coefficient of \(h\). Call these the upper constraints. Exact enumeration with just \eqref{eq:lower} gives precisely the rays \(V\) and the vertical ray \((0,1)\) in \((b,h)\) coordinates. In particular \(h\) is positive on nonzero points, and the slice \(h=1\) is bounded.
+
+For each upper row \(a\), let \(V_a=\{v\in V:a(v)=0\}\). These vectors have rank 15. Enumerate all facets of their cone within \(\ker a\), dropping a coordinate on which \(a\) has nonzero coefficient. For each such facet the zero set on \(V_a\) coincides with that of another global row, which is nonnegative on \(V_a\). The two restrictions are positive multiples, since the facet has rank 14. This proves \(C\cap\ker a=\operatorname{cone}(V_a)\). Relabeling reduces the check to the 15 types tabulated below.
+
+To finish, fix \(b\) and vary \(h\). The smallest allowed \(h\) is \(\max_i d_i\). At this endpoint \eqref{eq:lower} is tight in at least one degree bound. The vertical ray has strict slack there, so the lower enumeration expresses this endpoint in \(\operatorname{cone}(V)\). The largest allowed \(h\) exists by an upper row and belongs to one of the upper faces just verified. Convexity now gives \(C=\operatorname{cone}(V)\). In particular the residual in \eqref{eq:residual} is valid. Each member of \(V\) is primitive in the lattice and extreme already in the lower cone. The superbalanced cone is a face of the dual cone, being cut out by the Bell equalities. Thus these members are facet normals.
+
+\heading{How enumeration is checked}
+For a full-dimensional pointed cone given by homogeneous inequalities, start with independent rows defining a simplicial cone. Intersect with one further half-space at a time. Retain the nonnegative rays and form the boundary combination for each adjacent positive-negative pair. These give all new rays because a new ray in the cutting hyperplane comes from a two-dimensional face. Two distinct old rays are adjacent exactly when no third ray has all their common tight rows. This follows by taking the smallest face containing the pair. The same algorithm applied to the dual computes facets from generators. The script \file{five_proof.py} uses rational inversion once per initial basis, then integer arithmetic and bit sets. A full-rank minor modulo a prime is enough to select an initial real basis.
+
+\subsection{From a real cone to a Hilbert basis}\label{sec:hilbert}
+We must still rule out integer holes. Use induction on the positive integer \(h(x)\) for \(x\in C\cap\ZZ^{16}\). It suffices to subtract some \(g\in V\) and remain in \(C\). If \(x\) is on one of the height-two rays, primitivity suffices. Otherwise one can choose a height-one \(y\in V\) vanishing on every lower row tight at \(x\). Indeed, take a real expression in \(V\). A height-one summand works if present. If it uses two distinct height-two rays, the finite check over their \(\binom{150}{2}\) pairs finds a height-one choice vanishing on all their common tight lower rows. This need not be a summand of the given expression.
+
+Every lower row takes only the values zero and one on a height-one generator. Primitivity of the rows and integrality of \(x\) therefore ensure that subtracting \(y\) respects the lower constraints. If it fails an upper one, put
+\[
+ \lambda=\min_{a(y)>0}\frac{a(x)}{a(y)}<1.
+\]
+An upper row \(a\) attains the minimum, and \(x-\lambda y\) belongs to \(\operatorname{cone}(V_a)\). Cover this last cone by 15-generator simplicial cones. One may repeatedly choose a generating ray and join it to each facet omitting that ray, stopping at simplicial faces. This covers the cone, as seen on its bounded height-one section. Facets of a face are the maximal proper intersections with facets of its parent. A deterministic choice favors a ray in the largest faces. No assertion that the pieces are disjoint is required.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Graph row & Upper rows & Tight rays & Ridges & Pieces & Apices\\
+\midrule
+3 &10&27&403&2,624&10\\
+4 &180&22&76&88&61\\
+5 &60&17&33&12&26\\
+6 &15&24&134&208&14\\
+7 &60&17&40&15&31\\
+8 &1&20&70&162&4\\
+10&90&46&139&3,590&33\\
+11&15&22&38&132&12\\
+12&60&34&28&277&24\\
+13&180&37&61&628&58\\
+14&360&20&21&11&101\\
+15&360&20&22&11&104\\
+16&90&15&15&1&38\\
+17&360&15&15&1&110\\
+18&360&15&15&1&106\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Rows use zero-based indices in \file{five_graphs.json}. For each representative, the last column counts height-one apices \(y\) outside the face up to the stabilizer of its graph entropy vector. This is a reduction of pairs consisting of a face and an apex. The map tables are never required to respect a symmetry. Within each representative we cover the \emph{whole} face for each apex.
+
+Let \(A\) be the \(16\times16\) matrix whose rows are a simplicial piece followed by its apex, and \(D=|\det A|\). If some coefficient in \(x=uA,\ u\ge0\) is at least one, its generator can be subtracted. Otherwise \(x\) is in the half-open fundamental parallelepiped. It is one of
+\[
+ x=\frac{zA}{D},\quad z\in\{0,\ldots,D-1\}^{16},\qquad zA\equiv0\pmod D .
+\]
+The adjugate formula gives the denominator bound. The number of solutions including zero is \(D\), by the lattice index formula. For every nonzero solution the check finds a \(g\in V\) satisfying \(a(x)\ge a(g)\) for \emph{every} row. This completes induction. We obtain the following replay totals,
+\[
+ \# A=201{,}580,\qquad \sum_A D=339{,}563,\qquad
+ \sum_A(D-1)=137{,}983,\qquad \max_A D=7 .
+\]
+These count occurrences, including repetitions between pieces. The Python checker uses Euclidean elimination on minors and solves the modular equations, including composite moduli. The C++ checker uses fraction-free inversion and generates the subgroup spanned by the scaled inverse modulo \(D\). Both verify the subtraction test. This proves Theorem~\ref{thm:hilbert}.
+
+\begin{proof}[Completion of Theorem~\ref{thm:five}]
+Lemma~\ref{lem:checkbit} gave (i) to (ii). If (ii) holds, the valid normal \(Q-S_P\) has even Bell values. Apply Theorem~\ref{thm:hilbert}, add back \(S_P\) if necessary and use Lemma~\ref{lem:cancel}. This proves (iii). For fewer parties first append dummy terminals that duplicate the purifier. Validity is preserved by merging these terminals into the purifier in any test graph. Deleting their duplicate pins leaves the same contraction. Finally (iii) implies (i) by restriction. Since \(P(2Q)=\varnothing\), doubling suffices whenever \(Q\) is valid.
+\end{proof}

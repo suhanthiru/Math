@@ -1,0 +1,119 @@
+\subsection{The shapes allowed at equality}\label{sec:labels}
+
+In this subsection assume equality in Theorem~\ref{thm:32}.
+Index the matchings affinely by $\xi\in\mathbb F_2^5$. For each
+matching label the two circuits by opposite bits, keeping a fixed
+vertex at zero. Write $s_v(\xi)$ for the resulting affine function
+at $v$, and $h_v$ for its slope. Form a simple graph $H$ by
+identifying vertices with the same slope and ignoring loops and
+multiplicities. Write $p_e=h_u+h_v$ for the direction of an edge
+$e=uv$. These are the slopes of the matching coordinates, so they
+span the five-dimensional space $V$ of linear forms.
+
+\begin{proposition}\label{prop:labels}
+The graph $H$ is a tree, and each of its edges has a different
+nonzero direction. It has one of the following forms.
+\begin{enumerate}
+\item A star with directions spanning $V$.
+\item A tree of diameter three. At each central vertex the directions
+on its incident edges span a three-space. These two spaces intersect
+in the line of the central edge.
+\item A tree of diameter four. Its center has three neighbors, with
+edge directions $p,q,p+q$. From each neighbor with direction $r$
+there is one further edge of direction $a_r$, and possibly another
+of direction $a_r+r$. The five forms $p,q,a_p,a_q,a_{p+q}$ are
+independent.
+\end{enumerate}
+Moreover, the adjacency eigenspace for $1$ has dimension at least
+$|V(H)|$.
+\end{proposition}
+\begin{proof}
+For an edge $e$ choose either end slope $u_e$. The indicator
+$t_{\{e,f\}}$ is the product of $1+m_e$, $1+m_f$ and the sum of
+the vertex bits at the chosen ends of $e,f$. Its sum against
+$m_gm_j$ is
+\[
+          \det(p_e,p_f,p_g,p_j,u_e+u_f).
+\]
+This is the five-bit version of the determinant count in
+Lemma~\ref{lem:blocks}. By \eqref{eq:trans}, for any four independent
+edge directions the sum of the four chosen end slopes lies in
+the span of the directions. Call this condition $(*)$. It is
+unchanged by translating all vertex slopes by the same element.
+It also applies to any four edges of $H$ with independent directions,
+by taking representatives.
+
+If two edges have the same nonzero direction, extend it to a basis
+by four other edge directions. Apply $(*)$ to it and any three of
+those four, once for each edge. The two chosen end slopes differ
+by a vector in each of the four spans, hence by a multiple of
+the common direction. Thus the two edges give the same edge of $H$.
+
+Consider a subtree with independent directions and an additional
+edge leaving a vertex $v$ of that subtree, its direction a sum of
+some of the subtree directions. We show that all summands must be
+incident to $v$. Translate $v$ to zero and root the subtree there.
+Extend the independent directions to a basis $p_1,\ldots,p_5$ by
+other edges if necessary. On the subtree take the end slope $u_i$
+of the parent vertex, so its coordinates record the strict ancestor
+edges on the path from the root. Write $S$ for the indices of the
+summands of the additional direction. It has at least two members
+by uniqueness of directions.
+
+For $i\in S$, $j\notin S$, put the additional edge together with the
+three basis edges other than $i,j$. This is a basis of the hyperplane
+of vanishing $j$th coordinate. Comparing $(*)$ with the four basis
+edges other than $j$ gives $(u_i)_j=0$. For $i,j\in S$ distinct,
+the analogous four directions span the hyperplane of equal $i$th
+and $j$th coordinates. Applying $(*)$ and using its two versions
+omitting just $i$ or just $j$ gives
+\[
+                  (u_i)_j+(u_j)_i=0,
+\]
+since $(u_i)_i=(u_j)_j=0$ and the chosen end of the additional
+edge is zero. Two edges cannot be strict ancestors of each other.
+Thus no summand has any strict ancestor, as claimed.
+
+Start a simple path and add edges at its last vertex. A first
+dependent direction is impossible since only one earlier edge
+is incident there. This also rules out closing a circuit. Thus $H$
+is a tree and each path has independent directions. A path of five
+edges is impossible. Use them as a basis in order and omit the second
+edge. In the second coordinate the first edge is on one side and
+the last three are on the other, violating $(*)$. Thus the diameter
+is at most four.
+
+In diameter three choose a basis containing the central edge.
+The five selected edges form a tree. If they all meet at one
+vertex then an extra leaf at the other end of the central edge is
+impossible by the summand rule. Otherwise $(*)$ on omitting the
+central edge requires an even number of selected leaves on each
+side, hence two apiece. The summand rule gives the assertion for
+all remaining edges.
+
+In diameter four translate the center to zero. On a longest path
+let the two directions at the center be $p,q$, and the outer ones
+$a,b$. Take any fifth direction outside their span. In this basis
+the four chosen end slopes along the path can be taken as
+$p,0,0,q$. Applying $(*)$ on omitting each path edge in turn
+shows that the fifth edge has an end at $p+q$. Indeed those four
+coordinates of either end must agree with $p+q$. Every further
+neighbor of the center whose direction is in the span of the path
+must be $p+q$, by the summand rule. A neighbor with direction
+outside that span is impossible by the fifth-edge test. At either
+neighbor $p$ or $q$ any additional outer edge also lies in the path
+span by the same test. Thus $p+q$ must be a third neighbor, with
+an outer edge in the fifth direction. Applying the summand rule
+at $p$ permits only $p+a$ as an extra direction there. Interchanging
+the three branches proves the whole description.
+
+Finally, at any vertex either the matching choice is fixed or
+two choices alternate, since a nonconstant affine bit takes value
+one half the time. At a fixed vertex all neighbors have the same
+slope as the vertex, two with equal label and one with the opposite
+label. At a varying vertex one neighbor has equal label and the two
+other neighbors have the same new slope and opposite labels to
+each other. Consequently for each slope $h$ the vector with entries
+$(-1)^{s_v(0)}$ at vertices of slope $h$ and zero elsewhere is an
+adjacency eigenvector for $1$. The supports are disjoint.
+\end{proof}

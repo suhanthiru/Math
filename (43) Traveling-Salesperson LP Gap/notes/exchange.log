@@ -1,0 +1,37 @@
+q 2 mass 18 support range 9 11 8 configurations OK
+q 3 mass 45 support range 23 27 8 configurations OK
+q 4 mass 84 support range 79 89 8 configurations OK
+q 5 mass 135 support range 209 234 8 configurations OK
+q 6 mass 198 support range 477 523 8 configurations OK
+q 7 mass 273 support range 961 1034 8 configurations OK
+q 10 mass 570 support range 4759 4949 8 configurations OK
+q 13 mass 975 support range 15037 15398 8 configurations OK
+order 8 (denominator,total,binary,one exchange selected hierarchy)
+2 11 11 11
+3 1 1 1
+order 9 (denominator,total,binary,one exchange selected hierarchy)
+2 41 41 41
+3 13 11 11
+4 1 1 0
+order 10 (denominator,total,binary,one exchange selected hierarchy)
+2 207 205 205
+3 204 152 152
+4 46 38 1
+5 4 4 0
+order 11 (denominator,total,binary,one exchange selected hierarchy)
+2 1022 1001 1001
+3 2737 1864 1864
+4 1011 752 17
+5 173 140 0
+6 26 22 0
+7 2 2 0
+8 1 1 0
+order 12 (denominator,total,binary,one exchange selected hierarchy)
+2 5637 5331 5331
+3 35588 22474 22474
+4 19784 13167 359
+5 5280 3718 1
+6 1641 1275 0
+7 277 244 0
+8 120 104 0
+9 14 14 0

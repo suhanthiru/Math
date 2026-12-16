@@ -1,0 +1,19 @@
+xabc 225 immediate, 18 other, 78 possible path exchanges
+xabqc 225 immediate, 18 other, 78 possible path exchanges
+xapbc 243 immediate, 0 other, 0 possible path exchanges
+xapbqc 243 immediate, 0 other, 0 possible path exchanges
+135 6 matchings, minimum number of signatures 6 maximum 24
+144 7 matchings, minimum number of signatures 12 maximum 36
+225 7 matchings, minimum number of signatures 18 maximum 36
+234 8 matchings, minimum number of signatures 12 maximum 30
+333 8 matchings, minimum number of signatures 12 maximum 12
+414 7 matchings, minimum number of signatures 12 maximum 24
+8 31 matchings, minimum number of signatures 54 maximum 102
+44 33 matchings, minimum number of signatures 48 maximum 144
+Verified all 107 matchings.
+Cases: [('cubic', 44325), ('with bridge', 1655)] exceptions ['petersen', 'tietze']
+Tight by class, order, resistance and number of D pieces: [(('cubic', 14, 2, 0), 5), (('with bridge', 10, 2, 2), 1), (('with bridge', 12, 2, 1), 4), (('with bridge', 14, 2, 0), 10), (('with bridge', 16, 3, 3), 1), (('with bridge', 18, 3, 2), 4)]
+Near equality by class, gap and resistance: [(('cubic', 0, 2), 5), (('cubic', 1, 2), 26), (('cubic', 2, 2), 179), (('with bridge', 0, 2), 15), (('with bridge', 0, 3), 5), (('with bridge', 1, 2), 90), (('with bridge', 1, 3), 1), (('with bridge', 2, 2), 711)]
+Cases: [('cubic', 4459), ('noncubic', 888464), ('with bridge', 249861)] exceptions ['petersen', 'tietze']
+Tight by class, order, resistance and number of D pieces: [(('cubic', 14, 2, 0), 5), (('noncubic', 5, 1, 1), 1), (('noncubic', 7, 1, 0), 4), (('noncubic', 9, 1, 0), 1), (('with bridge', 10, 2, 2), 1), (('with bridge', 11, 2, 2), 1), (('with bridge', 12, 2, 1), 4), (('with bridge', 12, 2, 2), 1), (('with bridge', 13, 2, 1), 4), (('with bridge', 13, 2, 2), 1), (('with bridge', 14, 2, 0), 10), (('with bridge', 14, 2, 1), 5), (('with bridge', 14, 2, 2), 1), (('with bridge', 15, 2, 0), 10), (('with bridge', 15, 2, 1), 5), (('with bridge', 15, 2, 2), 1), (('with bridge', 16, 2, 0), 14), (('with bridge', 16, 2, 1), 5), (('with bridge', 16, 2, 2), 1), (('with bridge', 16, 3, 3), 1)]
+Near equality by class, gap and resistance: [(('cubic', 0, 2), 5), (('cubic', 1, 2), 26), (('noncubic', 0, 1), 6), (('noncubic', 1, 1), 27), (('noncubic', 2, 1), 196), (('with bridge', 0, 2), 64), (('with bridge', 0, 3), 1), (('with bridge', 1, 1), 172), (('with bridge', 1, 2), 190), (('with bridge', 2, 1), 1852), (('with bridge', 2, 2), 138)]

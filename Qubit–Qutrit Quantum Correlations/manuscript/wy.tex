@@ -1,0 +1,228 @@
+\section{A sharp information tradeoff for one qutrit ensemble}
+\label{sec:wy}
+This section concerns two measurements of the \emph{same} label.
+The weights may be unequal. The result also determines a relative
+entropy contraction coefficient. It differs from the sharp
+triangular discrimination comparison in Appendix~\ref{sec:tri},
+which concerns an equal mixture of two orthogonal vectors.
+
+\begin{theorem}[Weighted qutrit information]\label{thm:wy}
+Let $C_0$ be a classical label of an arbitrary finite ensemble
+$(p_j,\beta_j)$ of qutrit states, and let
+$\chi=S(\sum_jp_j\beta_j)-\sum_jp_j S(\beta_j)$.
+Write $J_Q=I(C_0:Q)$ and $J_R=I(C_0:R)$ for two mutually
+unbiased bases. For $a,b\ge0$ define
+\[
+     \lambda(a,b)=\frac{a+b+\sqrt{(a-b)^2+4ab/3}}{2}.
+\]
+Then
+\begin{equation}\label{eq:wy}
+                 aJ_Q+bJ_R\le\lambda(a,b)\,\chi.
+\end{equation}
+The constant is optimal for each choice of weights, even for two
+commuting states. If $a,b,\chi>0$ the inequality is strict.
+The same constant is optimal in
+\begin{equation}\label{eq:wyD}
+ aD(P_Q\Vert T_Q)+bD(P_R\Vert T_R)
+            \le\lambda(a,b)D(P\Vert T),
+\end{equation}
+where $P,T$ are qutrit states with $\operatorname{supp}P
+\subseteq\operatorname{supp}T$, and subscripts denote
+measurement laws. It is strict for $a,b>0$ and $P\ne T$.
+\end{theorem}
+
+With probabilities $a,b$ summing to one, record which measurement
+was used along with its outcome. The left side of
+\eqref{eq:wyD} is the output relative entropy of this channel.
+In particular for a fair choice its optimal coefficient is
+$(1+1/\sqrt3)/2$. The input pair need not commute.
+
+\subsection{Two covariance contributions}
+We use the notation of Section~\ref{sec:covariance} and its
+convention for the 60-component vectors of monomials.
+
+\begin{lemma}\label{lem:splitwy}
+For every $\beta$ and two centered observables $D,F$ diagonal
+in the complementary qutrit bases,
+\begin{equation}\label{eq:splitwy}
+    |C+K|\ \le\ \frac{2}{\sqrt3}\sqrt{V_D V_F}
+                    +\sqrt{L_D L_F}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We specify a finite proof over the integers. Use the homogeneous
+polynomials $v(D),l(D),b(D,F)$ of Section~\ref{sec:covariance}.
+Let $u=\phi(S,d),\,w=\phi(U^\dagger S U,f)$ there.
+The data in \path{inputs/wy.json} are four integer matrices
+$V,W,L,Z$ of order 60, and $h=1{,}036{,}800$. They satisfy
+\begin{align*}
+ u^T V u &=h v(D), & w^T V w&=h v(F),\\
+ u^T L u &=h l(D), & w^T L w&=h l(F),\\
+ u^T(W+Z) w&=-h b(D,F).
+\end{align*}
+The two matrices
+\begin{equation}\label{eq:wymatrices}
+  \begin{pmatrix}6V&3W\\3W^T&2V\end{pmatrix},\qquad
+  \begin{pmatrix}L&Z\\Z^T&L\end{pmatrix}
+\end{equation}
+are positive semidefinite. In particular each bilinear form
+is bounded in absolute value by the geometric mean of the two
+corresponding quadratic forms, with a factor
+$\sqrt{12}/3$ for $W$. Addition and $\Tr S^2=1$ give
+\eqref{eq:splitwy}.
+
+Here are the checks for the two assertions. The program
+\path{src/check_wy.py} expands the five polynomial differences
+in the same 13 variables as in Theorem~\ref{thm:cov}.
+All vanish identically. For each of the two symmetric integer
+matrices $J$ in \eqref{eq:wymatrices}, it checks nonnegativity
+of every coefficient of $\det(tI+J)$. The ranks are 102 and 93.
+The alternative program \path{src/check_wy_grid.py} uses no
+polynomial library. It checks $7{,}920$ integer grid identities
+as in Appendix~\ref{sec:repro}, with both variance and skew
+terms tested separately. For positivity start with $d=1$.
+On a positive first pivot $u_0$ of a symmetric matrix
+$\left(\begin{smallmatrix}u_0&v^T\\v&B\end{smallmatrix}\right)$
+continue with $(u_0 B-vv^T)/d$ and replace $d$ by $u_0$.
+This is a positive multiple of the Schur complement. On a zero
+pivot require its entire row to be zero and delete the row and
+column, keeping $d$ unchanged. Every division is exact, every
+pivot is nonnegative and the positive pivot counts are again
+102 and 93.
+\end{proof}
+
+\subsection{From square-root derivatives to entropies}
+
+Let $\beta$ be positive definite, $S=\sqrt\beta$, and let $H$
+be any traceless Hermitian tangent. Write $A\circ B=(AB+BA)/2$
+and solve $H=S\circ Y$ for $Y=Y^\dagger$. In particular
+$\Tr SY=0$. Put
+\[
+    V_M(H)=\sum_{e\in M}\frac{\langle e|H|e\rangle^2}
+                                  {\langle e|\beta|e\rangle}.
+\]
+Here is the weighted Fisher information comparison
+\begin{equation}\label{eq:wyfisher}
+ aV_Q(H)+bV_R(H)\ \le\ \lambda(a,b)\Tr Y^2
+           \ \le\ \lambda(a,b)\mathcal K_\beta(H).
+\end{equation}
+The middle metric is the Wigner--Yanase metric
+$4\|\partial_H\sqrt\beta\|_2^2$. In an eigenbasis of $\beta$
+the second comparison follows from
+\[
+ L(u,v)\le(\sqrt u+\sqrt v)^2/4
+\]
+for the logarithmic mean. Indeed this follows from
+$|\tanh t|\le|t|$ at $t=\tfrac14\log(u/v)$, and is strict if
+$u\ne v$. Thus equality in the second comparison for positive
+$\lambda$ requires $[\beta,H]=0$.
+
+For the first comparison take $a,b>0$, set $\lambda=\lambda(a,b)$
+and use
+\[
+ \gamma=(\lambda-a)/a,\qquad \delta=(\lambda-b)/b,\qquad
+ \gamma\delta=1/3 .
+\]
+For centered $D,F$ we obtain
+\begin{align*}
+ \|S\circ(D+F)\|_2^2
+ &=V_D+V_F-(L_D+L_F)/2+C+K\\
+ &\le V_D+V_F+\tfrac2{\sqrt3}\sqrt{V_D V_F}\\
+ &\le\lambda\big(V_D/a+V_F/b\big).
+\end{align*}
+The first inequality uses Lemma~\ref{lem:splitwy} and the arithmetic
+mean bound on $\sqrt{L_D L_F}$. Apply Cauchy--Schwarz to
+$\Tr H(D+F)=\Tr Y(S\circ(D+F))$. Take $D$ with diagonal entries
+$a\langle e|H|e\rangle/\langle e|\beta|e\rangle$ in $Q$,
+similarly $F$ with $b,R$. Then $V_D/a+V_F/b$ and
+$\Tr H(D+F)$ are both equal to the left side of
+\eqref{eq:wyfisher}. This proves the claim. A limit covers zero
+weights. All comparisons hold also for tangents supported on
+a proper support of $\beta$. Use the inverse on the support to
+define $Y$ and put zero in all other entries. Drop terms with
+zero probability.
+
+\begin{proof}[Proof of Theorem~\ref{thm:wy}]
+The difference between the last and first expressions of
+\eqref{eq:wyfisher} is the second derivative in direction $H$ of
+\[
+ \mathcal U(\beta)=-\lambda S(\beta)+aH(\beta_Q)+bH(\beta_R),
+\]
+where the $H$ on the right denotes Shannon entropy. The matrix
+second derivative follows from the logarithm formula in
+Section~\ref{sec:anchors}. Convexity gives \eqref{eq:wy} by
+Jensen and \eqref{eq:wyD} by taking the remainder after the linear
+term at $T$, on its support.
+
+We prove strict convexity for $a,b>0$. If $\mathcal U$ were
+affine on a nonconstant segment, use the line $\beta(t)$ containing
+it and let $H=\beta'(t)\ne0$. Work on the joint support. The
+second comparison above forces $[\beta(t),H]=0$ on the interior
+of the segment, so the line has a common diagonalization.
+The second derivative on the maximal open interval of positivity
+on this support is now a rational function of $t$. It must vanish
+identically. At either endpoint, parametrize the line by distance
+$s$ from that endpoint toward the interior. For the quantum
+curvature the coefficient of $1/s$ is the total rate $m>0$
+at which eigenvalues enter from zero. For each classical
+curvature it is the sum of the rates on its absent outcomes.
+Each such sum is at most $m$ since all absent rays lie in the
+kernel and the derivative restricted to the kernel is positive
+semidefinite. Therefore both measurements must have absent
+rays there, since $\lambda>\max(a,b)$.
+
+Two such rays are linearly independent. Both endpoint states
+must thus be pure, each orthogonal to a ray of each basis.
+Distinct commuting pure states are orthogonal. But no two
+of the nine possible pure states are orthogonal. In the fixed
+bases their vectors are permutations by cyclic shifts of
+$(0,1,-\omega^j)^t/\sqrt2$ with $\omega=e^{2\pi i/3}$, and
+the modulus of every distinct overlap is $1/2$.
+This proves strictness on every segment and hence in the
+two asserted inequalities.
+
+For optimality choose $q\in Q,r\in R$, a unit vector $w$ perpendicular
+to both, and a unit top eigenvector $y$ of $aP_q+bP_r$ in
+$\operatorname{span}\{q,r\}$. The top eigenvalue is $\lambda$
+by the two-dimensional characteristic polynomial. Send $P_y$
+with probability $t$ and $P_w$ otherwise. The Holevo information
+is $t\log(1/t)+O(t)$ because the two pure states are orthogonal.
+In each measurement the only absent ray of $w$ is its designated
+ray, so
+\[
+ J_Q=t|\langle q,y\rangle|^2\log(1/t)+O(t),\qquad
+ J_R=t|\langle r,y\rangle|^2\log(1/t)+O(t).
+\]
+The ratio tends to $\lambda$. A better constant in the relative
+entropy comparison would give the same improvement for ensembles
+by averaging with $T$ equal to their mean. Similarly, a smaller
+uniform constant in either metric comparison with the measured
+sum on the left would imply a better information bound.
+\end{proof}
+
+\subsection{Consequences for the crossed tables}
+\begin{corollary}\label{cor:wyfour}
+For any qubit--qutrit violation both strict bounds
+\[
+ I(X:Q)<\theta I_R,\qquad I(Z:R)<\theta I_Q,\qquad
+ \theta=\frac{1}{3(1-\sqrt{10/69})^2}<\frac{87}{100}
+\]
+are necessary. More generally, if $0\le t\le1$, then
+\begin{equation}\label{eq:wyloss}
+ I(X:B)-I_R\ \ge\
+             t\,I(X:Q)-\frac{t}{3-2t}\,I_R.
+\end{equation}
+If the left side vanishes, then $I(X:Q)\le I_R/3$.
+The same statements hold after exchanging settings.
+\end{corollary}
+\begin{proof}
+Take $a=t,b=3(1-t)/(3-2t)$ so that $\lambda=1$. Apply
+Theorem~\ref{thm:wy} to Bob's states conditioned on Alice's
+$X$ measurement. This gives \eqref{eq:wyloss}; divide by $t$
+and send $t$ to zero for the equality case. By crossed pinching
+and Lemma~\ref{lem:weighted},
+\[
+           G\ge I(X:B)-I_R-\tfrac5{23} I(X:Q).
+\]
+Take $t=\sqrt{15/46}$ and simplify. This proves the claim.
+\end{proof}

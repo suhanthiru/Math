@@ -1,0 +1,157 @@
+\section{Arbitrary pairings and cyclic cuts}\label{sec:parity}
+
+We separate a local parity problem, solvable without an order or
+girth bound, from the price of connecting its outcomes. A cyclic
+cut is a cut whose two shores each induce a graph containing a
+cycle. All graphs in this section are simple quartics of edge
+connectivity at least four.
+
+\begin{lemma}\label{lem:parity}
+For any prescribed pairings $Q_v$ there is a complement-symmetric
+law on even edge sets $F$ with star law in $\mathcal A_{Q_v}$ at
+every $v$. Each edge has marginal $1/2$ and each vertex is isolated
+with probability at most $1/12$.
+\end{lemma}
+\begin{proof}
+Follow the pairings $Q_v$ to partition the edges into circuits.
+At each vertex $v$ there are two visits. Use a bit $Y_v$ that
+changes the edge bit at \emph{both} visits if it is one and at
+neither if it is zero. This enforces even degree. We require each
+$Y_v$ to be one with probability $2/3$ and their sum over the
+visits of each circuit to be even. With those bits chosen, give
+each original circuit an independent fair initial bit and propagate.
+This defines a complement-symmetric odd set.
+
+\paragraph{Distinct circuits.}
+Call a vertex repeated if both visits are on the same circuit,
+and represent its visits by a chord on that circuit. Temporarily
+split each circuit along every chord crossing no other chord,
+by separating the two arcs at its endpoints. Since these chords
+are noninterleaving we can do this successively. Each remaining
+chord still has its two visits together. Make an auxiliary graph
+$K$ on the split circuits, a link for each vertex now visited on
+distinct circuits, with the links of the split chords called dummy
+links. Discard loops. This graph is connected because the original
+graph is connected. It has no bridge. A bridge would mean that
+the corresponding original vertex is the only meeting place of
+the circuit families on its two sides. Both families have other
+vertices by simplicity. This gives a cut vertex, impossible since
+each component on its deletion would require four incident edges.
+
+Choose an even subgraph $Z$ of $K$ with link marginals $2/3$.
+For a single vertex use the empty subgraph. Otherwise replace each
+vertex by a cycle on its incidences, allowing a doubled edge in
+degree two. The new graph is cubic and bridgeless. Take the complement
+of a perfect matching of marginals $1/3$, which exists by the odd
+cut constraints \cite{Schrijver}. Contract the incidence cycles.
+For nonrepeated vertices use the bits of their links in $Z$.
+Summing the parities over the split circuits of each original
+circuit cancels dummy links. Repeated vertices contribute twice,
+so this proves the required circuit parities. On the star of a
+nonrepeated vertex the two initial phases are independent. The
+three probabilities of differing on a designated pair are therefore
+$2/3$ for $Q_v$, and $1/2,1/2$ for the other two. The empty/full
+mass is $1/6$.
+
+\paragraph{Noninterleaving repeated visits.}
+For every repeated vertex whose chord crosses none, take an
+independent Bernoulli bit of parameter $2/3$, independent of $Z$.
+Let $L_v$ be the XOR of the bits on visits strictly between its
+two occurrences, following one arc. The three difference
+probabilities at this star are the probabilities of one for
+$Y_v,L_v,L_v\xor Y_v$, respectively. All repeated bits inside
+the arc cancel. The other bits have XOR equal to the dummy-link
+bit, by summing the even degrees of $Z$ over the split circuits
+of that arc. Thus $L_v$ is independent of $Y_v$ and has parameter
+$2/3$. The three probabilities are $2/3,2/3,4/9$, and the
+empty/full mass is $1/9$.
+
+\paragraph{Interleaving visits.}
+Make a graph on the remaining chords with adjacency meaning
+interleaving. It has no isolated vertices. Partition its vertices
+into groups each inducing a star with at least one leaf or a
+triangle. An inclusion-minimal edge cover is a disjoint union of
+stars, since an edge with both endpoints covered elsewhere could be
+removed. If two leaves of a star with at least three leaves are
+adjacent in the original graph, split them off as a separate pair.
+With exactly two adjacent leaves use a triangle. Ignore edges
+between the resulting groups when drawing their bits.
+
+Choose the groups independently, also independently of the earlier
+choices. In a star take the center bit with parameter $2/3$. Given
+it, use independent leaf bits of parameter $1/2$ if the center bit
+is zero, $3/4$ otherwise. In a triangle choose one, two or three
+ones with probabilities $1/4,1/2,1/4$, uniformly at a given size.
+Each individual bit has parameter $2/3$. Conditional on one bit
+being zero, the parity of its neighbors \emph{in its group} is
+fair. For the center this follows from the fair leaves. For a leaf
+the center is then fair by Bayes' rule. For the triangle the joint
+mass of that zero and exactly one other one is $1/6$.
+
+Every nonempty XOR in a group has probability between $1/3$ and
+$2/3$ of being one. In a star the absolute expectation of the sign
+$(-1)^{\mathrm{XOR}}$ with $j\ge1$ contributing leaves, with or
+without the center, is $(2/3)2^{-j}$. In the triangle, two-bit
+and three-bit XORs are fair. Now $L_v$ contains exactly the
+in-group neighbors of $v$ once, up to independent outside bits.
+Both $L_v$ and $L_v\xor Y_v$ have the stated XOR bound, and $L_v$
+conditional on $Y_v=0$ is fair. Thus the difference probabilities
+are at most $2/3$, with equality for $Q_v$. The empty/full mass
+is $\PP(Y_v=L_v=0)=1/6$.
+In all cases the characterization in \cref{sec:rules} gives the
+claimed law, and the initial phases divide the empty/full mass
+equally.
+\end{proof}
+
+\paragraph{Polynomial support.}
+The sampled edge bits are binary linear functions of the initial
+phases and the changes along the circuits. Choose fixed starting
+points. Accumulate the edge-bit vectors of successive independent
+random contributions by XOR. It suffices after each step to preserve
+the distribution of the four edge bits at every star. Indeed adding
+the next independent vector acts on each such marginal separately.
+There are at most $16|V|$ indicator coordinates to preserve. Reduce
+any accumulated distribution to a basic feasible solution of these
+linear equations and the mass equation before the next convolution.
+In a star group perform separate updates conditioned on its center
+bit until its leaves have been processed, then mix and reduce.
+Triangle groups have only seven patterns. Use a polynomial matching
+decomposition for $Z$. The right sides have polynomial bit lengths
+by taking products of the original factor denominators. The basic
+solutions do also by determinant bounds on zero-one systems.
+A final fair complementation restores global symmetry without
+changing the prescribed star marginals. The following arguments
+only require these marginals.
+
+\begin{proposition}\label{prop:cyclic}
+If every cyclic cut has size at least 20, the law of \cref{lem:parity}
+suffices for a center.
+\end{proposition}
+\begin{proof}
+Use \cref{lem:parity} and apply \cref{lem:rank} with $b_e=1/12$.
+Complete each connected block of the free edges internally, since
+this only decreases the right side of \eqref{eq:rank}.
+The one-block case is immediate. For any other partition of this
+kind let $b\ge4$ denote the size of a block's boundary and $d$
+the number of selected boundary edges. The allowance is $b/24$
+per block because every crossing edge is counted twice.
+We assign charges to pay for all components except possibly one
+of the graph formed from the blocks by the selected edges.
+
+Assign $(b-d)/20$ per block, raised to
+at least one for an isolated block inducing a tree in the original
+graph. In that event no selected edge touches this tree, since
+an even subgraph of a forest is empty. Its probability is at most
+$1/12$ by any one vertex. The expected charge is therefore at most
+\[
+                 b/40+(1-b/20)_+/12\le b/24
+                        \qquad (b\ge4).
+\]
+Every other component contains a cycle in the original graph.
+Indeed a nonisolated quotient component has a cycle by even
+degrees. This lifts using paths inside disjoint connected blocks.
+If two or more components contain cycles, each has at least
+20 boundary edges, all unselected, paying for that component.
+If just one does, omit it. This proves the assertion.
+\end{proof}
+

@@ -1,0 +1,3 @@
+OK n 12 k 9 blocks 868664 extra 9846 active 16797 full 24190 orbits 23915 seconds 4.18 labelled 345552811319628 den {2: 154, 3: 10912, 4: 8478, 5: 2886, 6: 1141, 7: 232, 8: 98, 9: 14}
+n=12 k=9 points=24190 no-extra=24190 fail=0 terms=282020 pivots=442617 prices=0 seconds=19.83
+OK n=12 k=9 points=24190 denom<=9 three-unit=0 extra-double=0 terms=282020 maxterms=19 maxmass=6159 saturated=13056 seconds=3.01

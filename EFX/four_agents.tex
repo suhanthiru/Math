@@ -1,0 +1,171 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.97in,headheight=15pt,headsep=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{20,59,87}
+\definecolor{accent}{RGB}{0,102,100}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Complete EFX for four additive agents with at most three good types}}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\setlength\abovedisplayskip{6pt}
+\setlength\belowdisplayskip{6pt}
+\setlength\emergencystretch{1em}
+\newcommand{\ef}{\ensuremath{\mathrm{EFX}_0}}
+\newcommand{\head}[1]{\par{\large\bfseries\color{ink}#1}\par}
+\newcommand{\kicker}[1]{{\small\bfseries\color{accent}#1}\par}
+\newcommand{\topic}[1]{\textbf{\color{ink}#1}}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{ink}FOUR ADDITIVE AGENTS\hfil COMPUTATIONAL NOTE\enspace / \enspace 16 DEC 2026}
+\def\@oddfoot{\small\color{ink}EFX with zero-valued removals\hfil\thepage}\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\raggedbottom
+\begin{document}
+\kicker{01 \quad RESULTS}
+{\LARGE\bfseries\color{ink}Complete EFX for four additive agents\\[3pt]
+with at most three types of goods\par}
+\medskip
+For four agents with arbitrary additive nonnegative real valuations, we certify existence through 20 goods of at most three types. A second set of certificates gives existence for arbitrarily many goods under a value condition on plentiful types. We also give two sufficient conditions for ten goods without any type assumption. The unrestricted four-agent question remains open in this work.
+
+\head{The setting}
+A complete allocation partitions all goods into four bundles $X_i$, possibly empty. For each observer $i$, target $j$ and physical good $g\in X_j$, we require
+\[
+                  v_i(X_i)+v_i(g)\ \ge\ v_i(X_j).                 \tag{1}
+\]
+This includes $v_i(g)=0$. An empty target imposes no inequality. The case $i=j$ follows from nonnegativity. A type is a class of goods interchangeable for \emph{every} agent. Write $m_t$ for its multiplicity and $v_{it}$ for its per-copy value to $i$.
+
+\head{Two guarantees for at most three types}
+\topic{Theorem 1 (finite).} Every four-agent instance with at most three types and $\sum_t m_t\le20$ admits a complete \ef{} allocation. The certificate set is independent of any earlier existence theorem.
+
+\topic{Theorem 2 (unbounded).} For four agents and at most three types, the same conclusion holds at any multiplicities if
+\[
+       3v_{it}\ \ge\ \max_{u:m_u>0}v_{iu}
+       \qquad\text{for every agent $i$ and each type $t$ with $m_t\ge6$.}       \tag{2}
+\]
+In particular, a within-row maximum-to-minimum ratio at most three suffices. Condition (2) permits zeros on scarce types, all-zero rows and different rankings across agents. The constants are sharp for the uniform extension step on page 3.
+
+\topic{Consequence for search.} A smallest counterexample among instances with at most three types would need at least 21 goods and a violation of (2). Choose any one favorite type per agent. Some type with one to three copies must be chosen more often than its supply, since otherwise Lemma 1 reduces the counterexample to a smaller one.
+
+\head{Relation to prior work}
+Alkassar, Fouz and Mehlhorn~\cite{afm} cover nine arbitrary goods by menus of allocations on linear regions. Atashbar~\cite{ata} proves the three-type result through 15 goods using cone certificates and suggests bounded deviations from equal counts. Our search changes how allocations are found and retains that certificate format. Peng~\cite{peng} studies which types suffice in abundance for a fixed profile. Here (2) gives an explicit implication uniform over all profiles satisfying it at the specified inventory.
+
+\topic{Status.} This is an AI-assisted computational research draft for independent review. No priority, peer review, Pareto efficiency or full proof-assistant verification is claimed. The accompanying software, certificates and transcripts specify the evidence. Lean 4.8 checks the inequality arguments of Lemmas 1 and 2 over an abstract ordered additive domain. The partition arguments and the tree replays remain outside Lean.
+
+\newpage
+\kicker{02 \quad PROOF OF THEOREM 1}
+\head{From count matrices to all real profiles}
+An allocation is a nonnegative integer matrix $X$ with column sums $m$. Any such matrix can be realized by distributing distinct copies to meet the counts. Each deletion of a type-$t$ copy from $X_j$ gives exactly the same test
+\[
+              v_i\cdot (X_i-X_j+e_t)\ge0,\qquad X_{jt}>0.           \tag{3}
+\]
+A tree starts with one nonnegative orthant per agent. An internal node $(i,d)$ intersects row $i$'s cone with $d\cdot v_i\ge0$ on the first child and $d\cdot v_i\le0$ on the second. Both children are checked. Their union covers the parent even on ties. A leaf gives one allocation satisfying every required test throughout the product of its row cones. Induction on the tree then proves existence at every point of the root.
+
+\topic{Dual verification.} Normals are the coordinate vectors and signed path cuts. For every required vector $c=X_i-X_j+e_t$, the checker verifies a nonnegative combination of three independent normals using determinant signs. This suffices because the dot product of that combination with any feasible row is nonnegative. Only sufficiency is needed. The axes handle coordinatewise nonnegative targets directly.
+
+\topic{Primal verification.} A second implementation intersects every pair of independent boundary planes by a cross product and keeps orientations satisfying every constraint. These include all extreme rays. Indeed the section $\sum v_{it}=1$ is a bounded polygon, possibly degenerate, and each vertex has two independent active homogeneous constraints. Linear tests hold on the section if they hold at all its vertices. The zero row always passes. Both checkers use unbounded integer arithmetic.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Goods & Trees & Leaves & Type-removal tests\\ \midrule
+4--15 & 101 & 630,904 & 13,111,719\\
+16 & 21 & 353,527 & 7,535,721\\
+17 & 24 & 739,440 & 15,958,809\\
+18 & 27 & 1,031,358 & 22,408,350\\
+19 & 30 & 1,409,375 & 31,062,417\\
+20 & 33 & 1,844,992 & 40,899,042\\ \midrule
+Total & 236 & 6,009,596 & 130,976,058\\
+\bottomrule
+\end{tabular}
+\end{center}
+\topic{Coverage.} For each $s=4,\ldots,20$ enumerate $1\le c\le\lfloor s/3\rfloor$, $c\le b\le\lfloor(s-c)/2\rfloor$ and $a=s-b-c$. This gives each sorted positive triple exactly once. The replay checks all headers and both child branches. For $s\ge4$ and fewer than three types, split classes until there are three nonempty labels, each retaining its original type's values. For at most three goods give each to a different agent. This proves Theorem 1. Counts exclude self-comparisons and include repeated tests before caching.
+
+\topic{Search only.} For a partition into four unlabeled bundles, each agent may take any role worth at least the largest trimmed bundle. Intersect these role sets over its rays and seek a bijection. If necessary, split on a failed test of a center allocation, preferring matchings already valid on many whole row cones. The checkers never trust this heuristic.
+
+\topic{Replay.} Run \code{python verify\_all.py} from the project root to check both methods and the SHA-256 manifest. On the published $(4,3,3)$ tree, both original checkers accepted 13,480 leaves. Our fresh tree for the same triple has 861 leaves.
+
+\newpage
+\kicker{03 \quad PROOF OF THEOREM 2}
+\head{Two ways to lift an allocation}
+\topic{Lemma 1 (matched favorites).} Reserve distinct goods $f_i$ with each $f_i$ maximal for agent $i$. Any complete \ef{} allocation $B$ of the residual instance lifts to the bundles $B_i\cup\{f_i\}$.
+
+\emph{Proof.} For deletion of $g\in B_j$, add $v_i(f_i)\ge v_i(f_j)$ to the old inequality. For deletion of $f_j$, it suffices to cover $B_j$. If nonempty, take $h\in B_j$ and use
+\[
+       v_i(B_j)\le v_i(B_i)+v_i(h)\le v_i(B_i)+v_i(f_i).
+\]
+If empty, use nonnegativity. Distinctness is needed to obtain a partition. \hfill$\square$
+
+\topic{Lemma 2 (common copies).} Add $q_t\ge0$ copies of each type $t$ to every bundle. The result is \ef{} if and only if the base is \ef{} and (3) also holds for every $i,j,t$ with $q_t>0$, even when $X_{jt}=0$.
+
+\emph{Proof.} The common increment cancels in (1). A type is removable from the new target exactly when it was present before or has a positive increment. \hfill$\square$
+
+\head{Reduction to 78 trees}
+Use induction on the total, starting with Theorem 1. If every present type has at least four copies, choose a favorite type per agent and reserve distinct physical copies. Condition (2) is inherited when counts decrease and the maximum cannot increase. Apply induction and Lemma 1. Otherwise there is a type with one to three copies. If necessary, split another type into equal-valued labels to reach three nonempty types while keeping a small type. This preserves (2).
+
+For each count $m_t\ge6$ put $b_t=6+((m_t-6)\bmod4)$ and $q_t=(m_t-b_t)/4$. Otherwise put $b_t=m_t$ and $q_t=0$. At least one count is large, since the total exceeds 20. Sort the \emph{reduced} triple and carry the same permutation through the value columns. The complete list is
+\[
+         6\le a\le9,\qquad 1\le b\le a,\qquad 1\le c\le\min(3,b).
+\]
+There are $\sum_{a=6}^9(3a-3)=78$ cases. For each type with base count at least six, add $3e_t-e_u$ for every $u\ne t$ to each root's normals and require (3) even at absent targets. The primal and dual replays accept all 29,849 leaves and 796,470 tests. Lemma 2 adds the common copies, and undoing all relabelings finishes the proof.
+
+\topic{Sharpness for this step.} At counts $(6,1,1)$ let every row be $(1,3+\epsilon,0)$ with $\epsilon>0$. To extend by any positive common number of first-type copies, each of the three agents without the dear good needs at least $2+\epsilon$ in base value, hence at least three first-type goods each. Six cannot suffice. At $(5,1,1)$ with row $(1,3,0)$ each needs two and five cannot suffice. Thus neither relaxing the factor at six nor lowering the threshold to five works for this uniform lifting guarantee. Adding one copy per agent still gives instances admitting \ef{} by Theorem 1, using other allocations.
+
+\topic{Replay.} Run \code{python extension.py check}. The two implementations rebuild the restricted roots and the extra tests. The supplied count allocator also checks its final answer against the original input using exact rational arithmetic.
+
+\newpage
+\kicker{04 \quad TEN ARBITRARY GOODS}
+\head{A finite cover with a shared favorite}
+\topic{Theorem 3.} Suppose the four agents admit ordered top-two lists
+\[
+                    (x,a),\quad(x,b),\quad(c,d),\quad(e,f)
+\]
+on seven distinct goods. Ties may be resolved to meet this requirement. A complete \ef{} allocation exists for ten goods, with no restriction on any remaining rank or value.
+
+\emph{Proof by exact linear arithmetic.} Permute agents as displayed and map $(x,a,b,c,d,e,f)$ to $(0,1,6,7,5,8,4)$, leaving labels $2,3,9$ for the rest. This bijection preserves (1). Let $R$ impose nonnegativity and the weak prefixes. The 170 strings in \code{baseline/tenpaired.json} specify owners of goods in order. For their family $F$, both Z3 and cvc5 report unsatisfiable for the equivalent encodings of
+\[
+ R\ \wedge\ \bigwedge_{X\in F}\ \bigvee_{i\ne j,\,g\in X_j}
+       \left[v_i(X_i)+v_i(g)<v_i(X_j)\right].
+\]
+The cvc5 formula uses strict inequalities directly. Z3 sums the trimmed target and requires a failure gap of at least one. Given a strict solution, choose one positive gap per allocation and scale all values by the reciprocal of the smallest chosen gap. This preserves $R$ and proves equivalence. Each backend rebuilds all 5,100 tests. This result relies on solver verdicts. \hfill$\square$
+
+\topic{Region census.} Sort goods by agent 0, with top pair $(0,1)$, then sort the other agents by their chosen pairs. Of the resulting names, those with four distinct tops follow from Lemma 1 and the six-good case of \cite{afm}. The remaining names number
+\[
+   10\binom{11}{3}+90\binom{10}{2}9+\binom92 9^3=64{,}344.
+\]
+The terms describe the other three tops all equal, exactly two equal, or distinct with one equal to 0. Theorem 3 covers $\binom82 6\cdot5\cdot4=3{,}360$ with top 0 repeated and $8\cdot7\binom62 4=3{,}360$ with a nonzero repeated top. Ties allow overlap. This counts names, without assigning probabilities to real profiles.
+
+\topic{Limit of the menu.} This accounts for 6,720 names, leaving 57,624 outside this census class. For example, take all four rows equal to $(1,10,1,1,1,1,1,1,1,1)$. Each stored string puts good 1 with another good, so all 170 fail at these labels. The example only rules out using the fixed list without the hypotheses.
+
+\head{A nine-good baseline and its lift to ten}
+Use the same prefixes and additionally sort row 0 by label and give agent 1 third choice 1. This is the subregion $b=(0,7,8)$, $s=(6,5,4)$, $t_1=1$ in the notation of \cite{afm}. Give agents 2 and 3 bundles $\{7,5,3\}$ and $\{8,4\}$, adding 9 to the latter at ten goods. If $v_0(1)+v_0(2)\ge v_0(0)$, give the first two agents $\{1,2\}$ and $\{0,6\}$. Otherwise give them $\{0\}$ and $\{6,1,2\}$. In the first case agent 0 covers all outside pairs and the singleton 0. In the second it covers any outside pair and agent 1 holds its two best outside goods. Agents 2 and 3 always hold their top pairs. This fresh cover and the two published Section 7 counts (1,680 and 5,544) were replayed separately.
+
+\newpage
+\kicker{05 \quad A PICKING RULE AND LIMITS}
+\head{A sharp rank criterion}
+Use greedy turns $A\,B\,B\,A\,C\,D\,C\,D\,D\,C$. Write $x_k$ for the $k$th largest value in the row of the indicated agent. The following conditions are necessary and sufficient for this fixed schedule to guarantee \ef{} over \emph{all} independent item labelings of the four rank lists and all tie choices. Any permutation of roles may be tried for existence.
+\[
+ \begin{array}{ll}
+ A:\ \text{unrestricted} & B:\ x_1\le x_2+x_3\\
+ C:\ x_1\le x_5+x_7+x_{10} &
+ D:\ x_1\le x_8+x_9+\min_{2\le p\le6}(x_p-x_{p+1}).
+ \end{array}
+\]
+\emph{Proof.} A pick at turn $k$ is worth at least $x_k$ and dominates all later goods to its picker. Thus $A,B$ cover all later pairs and each other's singletons by the first turn and $B$'s bound. Agent $C$ covers earlier singletons by its bound and any two of $D$'s goods by turns 5 and 7. Agent $D$ covers earlier singletons by its $p=6$ inequality. Break its ties by removal time and let its turn 6 pick have rank $p\le6$. For $p\ge2$, any pair of $C$ is worth at most $x_1+x_{p+1}$, covered by $D$'s inequality. For $p=1$ the pair is worth at most $x_2+x_3$, covered by $x_1+x_8+x_9$ using the $p=2$ inequality.
+
+Common rankings force the stated $B,C$ bounds by comparison to the first pick. For $D$ and any $2\le p\le6$, let the first four turns take ranks $\{2,\dots,7\}\setminus\{p,p+1\}$ in its order. Let turns 5--10 take ranks $1,p,p+1,8,9,10$. This is greedy for $D$, and the other rows can rank in chronological order. Deleting pick 10 forces the corresponding bound. The independent prefix-sum check enumerates 374,400 observer orders. \hfill$\square$
+
+\head{What the counterexample search establishes}
+If a profile defeats every allocation, preserve one strict failure per allocation under a small perturbation to positive rationals with unique maxima. By Lemma 1 some pair shares a maximum. Relabel this pair and sort the first row. Exact linear arithmetic proposes a profile and every successful allocation adds a disjunction of strict failures for subsequent profiles. The oracle tests assignments of unordered partitions. For positive values an empty bundle would envy some bundle after deletion, so all four must be nonempty. A surviving profile would require a separate check of all $4^{10}$ maps. Across two runs there were 328 distinct normalized profiles, 840 blocked allocations and no survivor. One run timed out and one hit its iteration limit. These are search statistics only.
+
+As a cross-check, the literal and partition-based oracles agreed on the full solution sets of two recorded candidates. There were 78,960 and 1,720 successful maps, respectively, among 1,048,576 per candidate. Every earlier block also failed at each later recorded profile in its run.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength\itemsep{0pt}
+\bibitem{afm} E. Alkassar, M. Fouz and K. Mehlhorn. \href{https://arxiv.org/html/2608.08590v1}{Complete EFX allocations exist for four additive agents and up to nine goods}. arXiv:2608.08590v1 (2026).
+\bibitem{ata} T. Atashbar. \href{https://hexagonmath.org/2612.00537v1}{EFX allocations for three types of goods}. Hexagon 2612.00537v1 (2026). \href{https://github.com/tatashbar/efx-three-types-of-goods}{Verification repository}.
+\bibitem{peng} X. Peng. \href{https://hexagonmath.org/2612.00534v1}{Which goods must be abundant to guarantee fair division?} Hexagon 2612.00534v1 (2026).
+\end{thebibliography}
+\endgroup
+\end{document}

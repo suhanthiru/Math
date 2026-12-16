@@ -1,0 +1,295 @@
+\section{A uniform result for two small biases}\label{sec:small}
+
+There is a neighborhood of the doubly fair readout laws that
+works for \emph{all} qutrit marginals, including approaches to
+the nine exceptional rays at arbitrary relative rates. We give
+a proof by compactness. No numerical size of the neighborhood
+is asserted.
+
+\begin{theorem}\label{thm:small}
+There is a $\delta>0$ such that CQC holds whenever
+$\max(|x|,|z|)<\delta$. Moreover, for any of the nine rays $w$
+perpendicular to $q\in Q,r\in R$, there is a constant $k>0$
+such that in a neighborhood of $x=z=0,\ \beta=P_w$ one has
+\begin{equation}\label{eq:small}
+ G\ge kN,\qquad
+ N=x^2 V_Z+z^2 V_X,\quad
+ V_Z=\operatorname{Var}(\mathbb E[Z\mid Q]),\quad
+ V_X=\operatorname{Var}(\mathbb E[X\mid R]).
+\end{equation}
+Neither assertion restricts the $Y$ component of Alice's marginal.
+\end{theorem}
+
+The issue at $P_w$ is that the conditional states at the two
+vanishing columns need not approach the mean. We first control
+the variation within the two remaining columns in each table.
+This permits a change of basis in their span that detects a
+correlation invisible to the original measurement.
+
+\subsection{A quadratic lower bound on information lost by Bob}
+For $J=Z,X$ with the corresponding measurement $M=Q,R$, put
+\[
+ n=\langle J\rangle,\quad K_J=\Tr_A[((J-nI)\otimes I)\rho],
+ \quad D_J=\sum_{e\in M}(\mathbb E[J\mid e]-n)P_e,\quad
+ L_J=I(J:B)-I(J:M).
+\]
+Write $S=\sqrt\beta$. It suffices
+throughout the proof to work with faithful states, by approximation.
+
+\begin{lemma}\label{lem:metric}
+For any finite Bob the following bounds hold:
+\begin{align}
+ 2L_J&\ge \mathcal K_\beta(K_J)-V_J
+ =\mathcal K_\beta(K_J-\Omega_\beta(D_J))
+       +V_J-\Tr D_J\Omega_\beta(D_J), \label{eq:loss2}\\
+ \|[S,D_J]\|_2^2&\le6L_J,\qquad
+ \left|\langle e|K_J|e\rangle-
+            \Re\langle e|\beta D_J|e\rangle\right|
+       \le2\sqrt{2L_J\langle e|\beta|e\rangle}
+       \quad(\|e\|=1). \label{eq:lossc}
+\end{align}
+\end{lemma}
+\begin{proof}
+In \eqref{eq:scalarI} replace the weight $1/(1-t^2)$ in the
+difference of the two integrals by $1$. The numerator of the
+difference is nonnegative. The resulting integral is exactly
+$(\mathcal K_\beta(K_J)-V_J)/2$. To see this scale the binary
+bias operator $H_J$ of Proposition~\ref{prop:four} to $uH_J$
+for $0<u<1$. The change $t\mapsto ut$ in both hinge integrals
+gives the same formula with factor $u^2$ and weight
+$1/(1-u^2t^2)$. Divide by $u^2$ and pass to zero. On the
+entropy side Taylor expansion of the two binary blocks
+$(\beta\pm u H_J)/2$ and their traces gives
+$(\mathcal K_\beta(H_J)-n^2)/2=\mathcal K_\beta(K_J)/2$,
+and the measured expansion gives $V_J/2$.
+Now $\Tr D_J K_J=V_J=\Tr\beta D_J^2$ proves the identity
+in \eqref{eq:loss2}. The last two terms together are at least
+$\|[S,D_J]\|_2^2/3$ by \eqref{eq:simpson}.
+For \eqref{eq:lossc} let
+$\mathcal A(B)=(\beta B+B\beta)/2$.
+The forms of $\Omega_\beta$ and $\mathcal A-\Omega_\beta$
+are nonnegative and bounded above by that of $\mathcal A$.
+Pair $K_J-\Omega_\beta(D_J)$ and
+$(\Omega_\beta-\mathcal A)(D_J)$ separately against $P_e$.
+Cauchy--Schwarz in the corresponding forms and
+$\Tr P_e\mathcal A(P_e)=\langle e|\beta|e\rangle$ give the claim.
+\end{proof}
+
+\subsection{Regrouping the two tables}
+Write
+\[
+ W=\operatorname{span}\{q,r\},\qquad
+ a=\langle q|\beta|q\rangle,\quad b=\langle r|\beta|r\rangle .
+\]
+Let $q'$ be a unit vector of $W$ orthogonal to $q$, and similarly
+$r'$. In the $Q$ table denote the information lost on merging
+the two columns other than $q$ by $J_Q^0$. Use $J_R^0$ for the
+corresponding loss in the other table. As $\beta\to P_w$,
+\begin{equation}\label{eq:splitcost}
+ J_Q^0\le o(1)L_Z,\qquad J_R^0\le o(1)L_X .
+\end{equation}
+Indeed, first pinch Bob into $q$ and its orthogonal complement
+in $I(Z:B)$. The latter block has conditional marginal tending
+to $P_w$. In this block the original two columns measure a basis
+in which both limiting probabilities are $1/2$. The contraction
+coefficient in Theorem~\ref{thm:support} tends to zero by its
+upper semicontinuity proof, which applies also in dimension two.
+Thus $J_Q^0$ is at most $o(1)$ times the conditional quantum
+information in this block times $1-a$. The latter quantity is at
+most $L_Z+J_Q^0$ by data processing and the chain rule. This
+proves the first estimate and the other follows by exchange.
+
+Let $P_e^X,P_e^Z$ denote the deviations of the two qubit biases
+conditional on Bob's ray $e$ from their respective means $x,z$.
+For clarity we abbreviate
+\[
+ P=P_q^X,\qquad U=P_q^Z,\qquad R_0=P_r^X,\qquad V=P_r^Z .
+\]
+The letter $R_0$ is a scalar. Put
+$\bar P=-aP/(1-a),\ \bar U=-aU/(1-a)$, the deviations conditional
+on $q^\perp$. Define $\bar R_0,\bar V$ using $b,r$.
+For a conditional state with deviations $d,e$ let
+\[
+ E(d,e)=k_0(x+d,z+e)-k_0(x,z)-\nabla k_0(x,z)\cdot(d,e),
+ \quad k_0(x,z)=f(\sqrt{x^2+z^2})-f(x)-f(z),
+\]
+where $f=\log2-h$. This is the projected qubit relative entropy
+less the two binary relative entropies, by direct expansion.
+In particular, as $x,z\to0$, uniformly in the conditional state,
+\begin{equation}\label{eq:ek}
+ 6E(d,e)\ge (zd+xe+de)^2+2xzde-o(1)(z^2d^2+x^2e^2).
+\end{equation}
+Indeed the term $x^2z^2/6$ of $k_0$ gives the two terms displayed.
+The remainder is nonnegative on the disk by its series and has
+the form $x^2z^2 O(x^2+z^2)$ near zero, with analytic factor.
+If $|d|\le |x|/2$ and $|e|\le|z|/2$, integrate its second
+derivative on the segment. The entries of its Hessian there are
+$o(1)$ times $z^2,|xz|,x^2$ respectively. Otherwise, discard
+the nonnegative remainder at the conditional point and use
+$x^2z^2\le4(z^2d^2+x^2e^2)$ and the gradient bounds
+$o(1)|x|z^2,o(1)|z|x^2$ at the mean.
+
+Define
+\[
+ C_Q=\frac{(z+\bar U)^2}{6}\,
+         \langle q'|\beta|q'\rangle(P_{q'}^X-\bar P)^2,\qquad
+ C_R=\frac{(x+\bar R_0)^2}{6}\,
+         \langle r'|\beta|r'\rangle(P_{r'}^Z-\bar V)^2.
+\]
+We claim
+\begin{align}
+ G&\ge L_X-J_Q^0+aE(P,U)+(1-a)E(\bar P,\bar U)+C_Q,\label{eq:regroup}\\
+ G&\ge L_Z-J_R^0+bE(R_0,V)+(1-b)E(\bar R_0,\bar V)+C_R .
+ \label{eq:regroup2}
+\end{align}
+Use crossed pinching with the basis $q,q',w$ on Bob and $X$
+on Alice. On subtracting the desired informations, this gives
+$L_X-J_Q^0$ plus $I(A:q,q',w)-I(X:q,q',w)$ less the $Z$
+information in the merged table. Split at $q$ by the chain rule.
+The two-state part is bounded below by the two $E$ terms,
+using complex conjugation averaging on Alice as before.
+For the other part, within $q^\perp$, bound the conditional
+$\chi-J_X$ by $(z+\bar U)^2/6$ times the conditional variance
+of the $X$ biases. This bound follows by interchanging $Z,X$
+in the common-field construction of Section~\ref{sec:tracial}.
+After projecting onto the measured disk let the mean be
+$(x_0,z_0)$ and take field $b_0=|z_0|T(x_0^2+z_0^2)$ in the
+direction of the sign of $z_0$. By minimization at fixed $X$
+and equality at the mean, $\chi-J_X$ is at least the Jensen
+difference of $g_{b_0}$ in that coordinate.
+Equation~\eqref{eq:curve} and \eqref{eq:ub} give
+$g_{b_0}''\ge(\tanh b_0)^2/3\ge z_0^2/3$. Keep the $q'$ term
+of the variance to obtain $C_Q$. The second inequality follows
+by exchange.
+
+\subsection{The two possible scales of the signals}
+\begin{proof}[Proof of Theorem~\ref{thm:small}]
+If \eqref{eq:small} fails, take a sequence with
+$\beta\to P_w,\ x,z\to0,\ G\le o(1)N$, $N>0$, with the last
+inequality interpreted as an upper bound. States with $N=0$
+satisfy CQC by data processing or Theorem~\ref{thm:equality}.
+We may take faithful states with $xz\ne0$ by arbitrarily small
+perturbations. Write $L=L_X+L_Z$.
+
+For any Bob basis the variance of the conditional $X$ biases
+is at most $\mathcal K_\beta(K_X)\le V_X+2L_X$.
+This follows by testing all diagonal observables and using
+$\Omega_\beta\preceq\mathcal A$ in the quadratic form sense.
+The same holds for $Z$. Thus for either of the binary partitions
+in \eqref{eq:regroup}--\eqref{eq:regroup2} the weighted sum
+of $z^2d^2+x^2e^2$ is at most $N+o(1)L$.
+Add these two bounds on $G$, use \eqref{eq:splitcost} and
+\eqref{eq:ek}, and bound $2|xzde|\le z^2d^2+x^2e^2$.
+The nonnegative costs and squares therefore satisfy
+\begin{equation}\label{eq:normsc}
+ L+C_Q+C_R+a(zP+xU+PU)^2+b(zR_0+xV+R_0 V)^2=O(N).
+\end{equation}
+The terms with barred deviations contribute at worst $-o(N)$
+to the lower bound, since their weighted squares have an extra
+factor $a/(1-a)$ or $b/(1-b)$ compared to those at $q,r$.
+
+Since $S\to P_w$ has a nonzero entry between the two
+undistinguished $Q$ rays, their $D_Z$ entries differ by
+$O(\sqrt{L_Z})$ by \eqref{eq:lossc}. Thus, in operator norm,
+\begin{align}
+ D_Z&=\frac{U}{1-a}(P_q-aI)+O(\sqrt{L_Z}),&
+ V_Z&=\frac{aU^2}{1-a}+O(L_Z),\label{eq:projz}\\
+ D_X&=\frac{R_0}{1-b}(P_r-bI)+O(\sqrt{L_X}),&
+ V_X&=\frac{b R_0^2}{1-b}+O(L_X).
+ \label{eq:projx}
+\end{align}
+In particular, passing to a subsequence, we have limits
+\[
+ \lambda=\lim\frac{z\sqrt b R_0}{\sqrt N},\qquad
+ \mu=\lim\frac{x\sqrt a U}{\sqrt N},\qquad
+ \lambda^2+\mu^2=1.
+\]
+
+We record the consequence of having both
+\begin{equation}\label{eq:twoactive}
+ \sqrt{L_Z}=o(\sqrt a\,|U|),\qquad
+ \sqrt{L_X}=o(\sqrt b\,|R_0|)
+\end{equation}
+with nonzero denominators. Equations
+\eqref{eq:lossc} and \eqref{eq:projz} imply
+$|U|\|[S,P_q]\|_2=O(\sqrt{L_Z})$, and
+$\|(S-\sqrt a I)q\|\le\|[S,P_q]\|_2$ by squaring.
+Hence $Sq=\sqrt a(q+o(1))$ and likewise
+$Sr=\sqrt b(r+o(1))$. Comparing the two evaluations of
+$\langle r,Sq\rangle$ gives $a/b\to1$ since
+$|\langle q,r\rangle|^2=c=1/3$. Consequently
+$S e=\sqrt a(e+o(1))$ uniformly on unit vectors of $W$.
+Using \eqref{eq:lossc} again yields
+\begin{equation}\label{eq:fourasym}
+ P=(c+o(1))R_0,\qquad P_{q'}^X=(1-c+o(1))R_0,\qquad
+ V=(c+o(1))U,\qquad P_{r'}^Z=(1-c+o(1))U .
+\end{equation}
+For example
+$\Re\langle e|\beta P_r|e\rangle/a
+ =|\langle e,r\rangle|^2+o(1)$ on $W$, and the error
+$O(\sqrt{a L_X})$ in the numerator of a conditional bias is
+$o(a|R_0|)$.
+
+\paragraph{Two nonzero limits.}
+If $\lambda\mu\ne0$, \eqref{eq:twoactive} follows at once
+from \eqref{eq:normsc} and $x,z\to0$.
+The first square in \eqref{eq:normsc} now gives
+$\sqrt a\,|U R_0|=O(\sqrt N)$. Thus $U=O(|z|)$ and
+$R_0=O(|x|)$. In particular $\bar U=o(|z|)$ and
+$\bar R_0=o(|x|)$. The two normalized expressions in the squares
+in \eqref{eq:normsc} have difference tending to
+$(1-c)(\mu-\lambda)$, because
+$\sqrt a\,PU-\sqrt b\,R_0 V=o(\sqrt N)$ by \eqref{eq:fourasym}.
+Use the sum of squares bound by half the squared difference.
+In $6(C_Q+C_R)/N$ the limit is $(1-c)^2(\lambda^2+\mu^2)$,
+while the two mixed terms in \eqref{eq:ek} contribute
+$4c\lambda\mu$ in total. Thus
+\begin{align*}
+ \liminf\frac{12G}{N}
+ &\ge (1-c)^2(\lambda^2+\mu^2)
+       +\tfrac12(1-c)^2(\mu-\lambda)^2+4c\lambda\mu\\
+ &\ge 2/9 .
+\end{align*}
+This contradicts the assumed upper bound.
+
+\paragraph{One nonzero limit.}
+Suppose $|\lambda|=1$, $\mu=0$ by symmetry. All mixed terms in
+\eqref{eq:ek} are $o(N)$ after weighting, since the variance bound
+gives $x^2\mathcal K_\beta(K_Z)=o(N)$. Thus the entire left
+side of \eqref{eq:normsc} is $o(N)$. From
+$x\sqrt b\,V=o(\sqrt N)$ and the square at $r$ we get
+$V=(-1+o(1))z$. Hence
+\[
+ \mathcal K_\beta(K_Z)\ge bV^2=(1+o(1))b z^2
+                 \ge (1+o(1))N/4
+\]
+because $|R_0|\le2$. Now \eqref{eq:loss2}, \eqref{eq:projz}
+and $L=o(N)$ imply $aU^2$ is bounded below by a positive
+constant times $N$. This proves the first condition in
+\eqref{eq:twoactive}, and the second holds since
+$\lambda\ne0$. It follows from \eqref{eq:fourasym} that
+$U=(-1/c+o(1))z$. Again $\bar U=o(|z|)$, so
+$6 C_Q/N\to(1-c)^2>0$. This contradicts $C_Q=o(N)$
+and proves \eqref{eq:small}.
+
+If the uniform assertion failed, compactness would give
+violations converging to a state with both qubit biases zero.
+Corollary~\ref{cor:accumulate} forces $\beta\to P_w$ for one
+of the nine choices, contrary to \eqref{eq:small}.
+\end{proof}
+
+\begin{corollary}\label{cor:raresmall}
+For every faithful $\alpha$ with $xz\ne0$ and
+$\max(|x|,|z|)$ sufficiently small,
+$\Lambda_\alpha(q,r)<1$ for the ratio in \eqref{eq:rare}.
+\end{corollary}
+\begin{proof}
+Insert $(1-\epsilon)\alpha\otimes P_w+\epsilon\Psi$ in
+\eqref{eq:small}. Divide by $\epsilon$ and take the limit as
+in Theorem~\ref{thm:edge}. The limiting right side is $k$
+times the sum of $x^2p_q$ times the squared $Z$ bias change at
+$q$ and $z^2p_r$ times the squared $X$ bias change at $r$,
+counting absent terms as zero. Thus equality with positive
+denominator is impossible, and attainment in
+Theorem~\ref{thm:edge} proves the claim.
+\end{proof}

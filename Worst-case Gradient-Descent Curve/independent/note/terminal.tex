@@ -1,0 +1,234 @@
+
+\appendix
+\pg{What if the other terminal comparison is missing?}\label{reverse}
+This appendix is a stress test of the finite inequality. The arrays here need not come from an objective. We use the variables on page~\pageref{jets} with $0<h\le2$, $0\le\mu<L$. Delete $I_{*N}$ and retain the updates, all directed comparisons among iterates and all remaining comparisons with $*$. We ask whether the sharp bound
+\[
+ \nn{g_N}\le h\Gamma_N\nn{x_0}
+\]
+survives. Sharpness whenever it survives follows from the original examples.
+
+\head{Result}
+For $N\ge2$ the answer is yes in every dimension. In fact all $I_{i*}$ with $i<N$ may be dropped at the same time. For $N=1$ the answer is yes on the line. In dimension at least two, put $b=p+r$ and use the following necessary and sufficient tests.
+\begin{align}
+ \frac{p}{p+h}\ge |r|:\quad&
+ (2-bp/h)(2-bh/p)\ge1 ,\label{Ltest}\\
+ \frac{p}{p+h}< |r|:\quad&
+ 2rh-2p+(1-r)p^2\ge0 .\label{Rtest}
+\end{align}
+The first case has $p>0$ and the second has $r>0$. At the positive one-step switch $p=rh/(1-r)$ the second factor in \eqref{Ltest} is zero. For $N=0$ the missing edge leaves the problem unbounded, by the counting argument on page~\pageref{stress}.
+
+\head{An exact one-step obstruction}
+At $\kappa=1/4$, $h=4/3$ the following array uses the scale in \eqref{slack}.
+\[
+\begin{array}{c|ccc}
+ i& x_i&g_i&F_i\\ \hline
+ 0&(3/2,2)&(3/2,5/3)&85/24\\
+ 1&(0,1/3)&(1,-5/9)&20/27
+\end{array}
+\]
+The only nonzero slacks are $I_{0*}=3$ and $I_{*1}=-10/3$. Directly,
+$\nn{g_1}^2=106/81>100/81=h^2\Gamma_1^2\nn{x_0}^2$.
+The negative slack rules out an interpolating objective.
+
+\head{Why the line is different}
+Write $m=1-p$. Reflect if necessary to have $x_0\ge0$. The two sectors give $mx_0\le g_0\le hx_0$ and $-rg_0\le g_1\le p g_0$. A negative $g_1$ is covered by the oscillating term. Suppose $g_1>hp x_0/(p+h)$ and $g_1>0$. Then $p>0$,
+$Z=(h+p)g_0-hx_0>0$ and $0\le U=pg_0-g_1<pZ/(p+h)$. Since $(p+h)g_0-mx_0>0$, expansion gives
+\begin{align*}
+ 0\le\tfrac12(I_{*0}+I_{01}+I_{1*})
+ &=-Z(g_0-mx_0)+U((p+h)g_0-mx_0)-U^2\\
+ &<-mZ\left(g_0-\frac{h}{p+h}x_0\right)\le0.
+\end{align*}
+This proves the scalar assertion. The zero-dimensional bound is automatic.
+
+\pg{One step in a real inner product space}\label{oneapp}
+Let $C=I_{*0}+I_{01}+I_{1*}$, $U=U_{01}$, $V=V_{01}$, $W=V_{1*}$ and $m=1-p$. The following equations allow arbitrary vectors $U,V,W$.
+\begin{align*}
+ b g_0&=U+V,& g_1&=p g_0-U,& h x_0&=V+W+g_0,\\
+ h U_{0*}&=U+pV-mW,& C/2&=\ip{W}{U_{0*}}+\ip{V}{U}.
+\end{align*}
+The first line prescribes the data with $x_1=x_0-g_0$. Choose $F_0,F_1$ to set $I_{*0}=I_{1*}=0$ when constructing examples. These two equations have nonzero coefficients $-2b,2b$. If also $C=0$ and $\ip VU=0$, then $I_{01}=I_{10}=0$ by \eqref{join}, $I_{0*}=2\ip{V}{U_{0*}}$ and $I_{*1}=-2\ip WU$.
+
+\head{First case}
+Let $A=1+h/p$, $a=2-bp/h\ge1$, $d=2-bh/p$. Direct expansion gives
+\[
+ \frac{bp}{h}\big(h^2\nn{x_0}^2-A^2\nn{g_1}^2\big)
+  =(p+h)C+a\nn W^2-2\ip WU+d\nn U^2 .
+\]
+This proves sufficiency in \eqref{Ltest}. If $ad<1$, take orthonormal $e_1,e_2$, set $k=1/a$ and choose sufficiently small $\epsilon>0$. Set
+\[
+ U=e_1,\qquad W=k e_1+\epsilon e_2,\qquad
+ V=\frac{m(k^2+\epsilon^2)-k}{p\epsilon}\,e_2 .
+\]
+Then $C=\ip VU=0$. Since $mk<1$, the coefficient of $V$ is negative, so $I_{0*}>0$ and $I_{*1}=-2k<0$. The quadratic remainder is $d-k+a\epsilon^2<0$.
+
+\head{Second case}
+Define
+\[
+ a=\frac{h(rh-p(1-r))}{b},\qquad c=\frac{hr^2}{b},\qquad d=\frac{r^2(h+m)}{b}>0 .
+\]
+Expansion gives
+\begin{align*}
+ h^2r^2\nn{x_0}^2-\nn{g_1}^2
+ &=\frac{hr^2}{b}C+\frac{r(1-r^2)}b (I_{01}+I_{10})
+   +a\nn V^2+2c\ip VW+d\nn W^2,\\
+ ad-c^2&=\frac{hr^2}{b^2}\big(2rh-2p+(1-r)p^2\big).
+\end{align*}
+This proves sufficiency in \eqref{Rtest}. If $ad<c^2$ then $p>0$. For $k=c/d$ and sufficiently small $\epsilon>0$ set
+\[
+ V=e_1,\qquad W=-k e_1+\epsilon e_2,\qquad
+ U=\frac{pk+m(k^2+\epsilon^2)}{\epsilon}\,e_2 .
+\]
+Again $C=\ip VU=0$, $I_{0*}=2(p+mk)/h>0$, $I_{*1}<0$ and the remainder is $a-ck+d\epsilon^2<0$. Both constructions embed in every dimension at least two.
+
+\pg{The four weights needed for two or more steps}\label{four}
+Take $N\ge2$ and $0<h<2$. For $h=2$ the cycle on page~\pageref{stress} already suffices. Choose the balanced pair $(q,t)$ from page~\pageref{choose}, so
+\[
+ q\ge p,\quad 1>t>0,\quad t\ge r,\quad q>t,\quad
+ A_N(q,t)=t^{-N}.
+\]
+Here and below $w_i=q^{-i}$, $S_i=S_i(q)$, $a_i=A_i(q,t)$, $T_i=t^{-i}$ and $\theta_i=(a_i-T_i)/(a_i+T_i)$. Put $w=w_N$, $S=S_N$, $H=1+t$, $B=q+t$. The symbols $I_{ij}^{q,t}$ refer to \eqref{slack} at these parameters.
+
+\head{Reading coefficients from the recurrence}
+For $i<N$ and $1\le j\le N$ put
+\begin{align*}
+ l_i&=1+T_{i+1}-\theta_i(1+T_i),&
+ m_i&=a_{i+1}-1-\theta_i(a_i-1),\\
+ u_j&=a_j-1-\theta_j(a_{j+1}-1),&
+ v_j&=T_j-1-\theta_j(T_{j+1}-1).
+\end{align*}
+All four are nonnegative by Lemma~1. The history of Lemma~2 is exactly
+\begin{equation}
+ \HH_N(q,t)=\sum_{i\ne j} M_{ij} I_{ij}^{q,t},\qquad
+ (M_{ij},M_{ji})=\frac{\prod_{i<k<j}\theta_k}{2H}
+             (l_i u_j,m_i v_j)\quad(i<j).
+ \label{weights}
+\end{equation}
+The sum is over ordered pairs of iterates. To verify this, let $P_i(k)$ denote the right side of \eqref{plus}. The update on page~\pageref{state} is the identity
+\[
+ P_{i+1}(k)=\theta_{i+1}(P_i(k)+l_i I_{ik}^{q,t}).
+\]
+At step $j$, $\ell_0=P_{j-1}(j)+l_{j-1} I_{j-1,j}^{q,t}$. The corresponding identity for $m_0$ uses $m_i I_{ki}^{q,t}$ in \eqref{minus}. By \eqref{eliminate}, the difference between the sides of \eqref{budget} increases at step $j$ by exactly $u_j\ell_0+v_j m_0$. Initially this difference is zero, and at $N$ it is $2H\HH_N$. These identities prove \eqref{weights}.
+
+\head{A quantitative lower bound}
+Write $i=N-2$, $j=N-1$. The step that makes deletion possible is the following componentwise inequality.
+\begin{equation}
+ 2B(M_{iN},M_{Ni},M_{ji},M_{Nj})\ \ge\
+ w(q,t,t(1+q),1-t).
+ \label{fourweights}
+\end{equation}
+At $N=2$, $t=q/(1+q)$ and direct substitution gives equality in the first three entries. The next page gives a finite polynomial proof of the signs. Two input inequalities are
+\[
+ X:=(q-t)S-1\ge0,\qquad t\ge q/(1+q).
+\]
+Indeed $a_{N-2}-T_{N-2}=BH X$ by \eqref{scalarid}, and Lemma~1 applies. At $t_0=q/(1+q)$ one has $A_2(q,t_0)=t_0^{-2}$. The recurrence for $D_i$ on page~\pageref{scalars} has a strictly decreasing term $q+t_0-(q-t_0)t_0^{-i-1}$. Since $D_1>0$ at $t_0$, we have $D_i<0$ there for $i>2$. Thus $t_0^N A_N(q,t_0)\le1$, proving the second inequality by monotonicity.
+
+\pg{An integer coefficient certificate}\label{weightcert}
+We give the complete substitutions and sign test for \eqref{fourweights}. No root of a balance equation has to be approximated. Use independent $x,y,z\ge0$, with $z>0$ in rows 1 and 3. Write $t=c/d$, $q=P/Q$, $S=J/K$. The rows cover respectively $t<1/2$, $t\ge1/2,\ q\le1$, and $q>1$.
+\[
+\begin{array}{c|ccc}
+ & t & q & X \\ \hline
+ 1 & \dfrac{z}{1+2z} & t+\dfrac{t^2}{(1-t)(1+y)} & x \\[7pt]
+ 2 & \dfrac{1+z}{2+z} & t+\dfrac{1-t}{1+y} & x \\[7pt]
+ 3 & \dfrac{1+z}{2+z} & 1+\dfrac{2t-1}{(1-t)(1+y)}
+ & \dfrac{x}{1+x}\dfrac{1-t}{q-1}
+\end{array}
+\]
+Indeed $t<q\le t/(1-t)$. In row 3, $w=1+(1-q)S>0$ gives $X<(1-t)/(q-1)$. These conditions give the stated coverage by solving each expression in succession.
+
+\head{Exact recipe}
+Take $c,d$ literally from the table. Set $S=(1+X)/(q-t)$ and use the denominators below, without cancelling common factors.
+\[
+\begin{array}{c|cc}
+ & Q & K \\ \hline
+ 1 & d(d-c)(1+y)&c^2\\
+ 2 & d(1+y)&1\\
+ 3 & 1+y&z(1+x)(dP-cQ)
+\end{array}
+\]
+Compute $w=1+(1-q)S$, $a_N=T_N=1+HS$, then twice apply $a_{j-1}=q a_j-B$, $T_{j-1}=t T_j$. Compute the four weights by \eqref{weights}. Multiply the left side minus the right side of \eqref{fourweights} by the positive polynomial
+\[
+ d^2 Q Z^4 H (a_{N-1}+T_{N-1})(a_{N-2}+T_{N-2}),
+ \qquad Z=d^3 Q^2 K .
+\]
+Here $Z$ is a common denominator of the six $a_j,T_j$ and of $w$. The multiplier clears all denominators. Distribute in $\mathbb Z[x,y,z]$ and collect equal monomials. The counts of positive coefficients in the order of \eqref{fourweights} are
+\[
+ \begin{array}{c|rrrr}
+ 1&1820&1820&2415&2590\\
+ 2&1404&1404&1959&1960\\
+ 3&1502&1462&1795&1830
+ \end{array}
+\]
+Every other coefficient is zero. This proves \eqref{fourweights} on the full range. The complete lists are in \code{results/weights.json}. The short integer computation is \code{tests/weights.py}.
+
+\head{Independent check}
+The degrees in $x,y,z$ are at most $(4,17,40)$. In fact $Z$ and the seven numerators have degrees at most $(1,4,9)$ by substitution. The four cleared expressions use four such factors and coefficients of degrees at most $(0,1,4)$. The program \code{tests/reconstruct.py} evaluates the rational recipe on the grid $\{1,\ldots,5\}\times\{1,\ldots,18\}\times\{1,\ldots,41\}$ in each row. Successive univariate interpolation over the integers recovers exactly the same lists.
+
+\pg{Redistributing the terminal weight}\label{redistribution}
+Keep the symbols on page~\pageref{four}. For these two pages let
+\[
+ b_0=p+r,\qquad b=q+r,\qquad A=1+hS,\qquad
+ \lambda=\frac{w}{B},\qquad \rho=\frac{w(t-r)}{bB}.
+\]
+Thus $\lambda,\rho\ge0$ and $\lambda+\rho=w/b$. Write $I$ for the slack at $(q,r)$, $U_i=g_i-(1-q)x_i$, $V_i=h x_i-g_i$, $U_{ij}=U_i-U_j$. Retained tests at $(q,r)$ are valid by \eqref{relax}.
+
+\head{The starting identity}
+With $V=V_N$, $\omega=A(1-p)/(h b_0)$ we have
+\begin{align}
+ \frac{h^2\nn{x_0}^2-A^2\nn{g_N}^2}{h}
+ &=\sum_{i<N}w_{i+1}I_{*i}
+   +(\lambda+\rho)I_{*N}+\frac{A}{b_0}I_{N*}^{p,r}
+   +(\lambda+\rho+\omega)\nn V^2 \notag\\
+ &\quad+\sum_{i\ne j} M_{ij}\left(I_{ij}+\frac{\rho b}{w}\nn{U_{ij}}^2\right)\notag\\
+ &\quad+\frac{\rho}{w}\sum_{j=1}^N w_j S_j
+ \big[q(I_{j-1,j}+I_{j,j-1})+(q-r)\nn{U_{j-1,j}}^2\big].
+ \label{deletionstart}
+\end{align}
+For this identity the missing slack is merely an expression with unknown sign. To derive the first line keep all terms in the summation on page~\pageref{finish}. Use its two terminal identities at $(q,r)$ as equalities. This gives coefficients $w/b$ and $A/b$ on $I_{*N},I_{N*}$ and $2w/b-1/h$ on $\nn V^2$. Now replace $I_{N*}$ using \eqref{relax}. The identity $hw-b=(1-q)A$ gives the coefficient displayed above, which remains nonnegative for $q>1$. The remaining term is $\HH_N(q,r)$. Use \eqref{move} and \eqref{weights}, then expand the change of upper curvature by \eqref{raise} and the differences of $J_j$ on page~\pageref{choose}. This gives the last two lines since $\rho/w=(t-r)/(bB)$.
+
+\head{A local change}
+In order $N-2,N-1,N$ define three arrays supported on these indices.
+\[
+ u=\tfrac12(-q,1+q,1),\qquad s=(t,1-t,-1),\qquad e=(0,1,-1).
+\]
+In the linear combination of slacks in \eqref{deletionstart}, add
+\begin{equation}
+ \lambda\big(\textstyle\sum_j s_j I_{*j}-\sum_{i,j}u_i s_j I_{ij}\big)
+    +\rho\big(\textstyle\sum_j e_j I_{*j}-\sum_j e_j I_{Nj}\big).
+ \label{localchange}
+\end{equation}
+Diagonal slacks vanish. This cancels $I_{*N}$. Every other coefficient remains nonnegative. The four reductions arising from the first parenthesis are bounded by \eqref{fourweights}. The reduction by $\rho$ on $I_{N,N-1}$ in the second parenthesis is covered separately by $\rho q S\ge\rho$ in the last line of \eqref{deletionstart}. The star coefficients at earlier indices only increase.
+
+\pg{Checking the remaining squares}\label{lastsquares}
+The change \eqref{localchange} must be subtracted from the squared terms. Set
+\[
+ U=U_{N-2,N-1},\quad W=U_{N-1,N},\quad K=rU+W,\quad D=tU+W .
+\]
+The update yields $q V_i-V_{i+1}=r U_i+U_{i+1}$ for $i<N$. Consequently
+\[
+ \sum u_i V_i=V-K/2,\qquad \sum s_i U_i=D,\qquad\sum e_i U_i=W.
+\]
+Apply \eqref{join} through the minimizer to write
+$I_{ij}=I_{i*}+I_{*j}-2\ip{V_i}{U_j}$. As $\sum u_i=1$ and $\sum s_i=\sum e_i=0$, the whole change equals
+\[
+ 2\lambda\ip{V-K/2}D+2\rho\ip VW.
+\]
+Subtracting this from $(\lambda+\rho+\omega)\nn V^2$ gives
+\[
+ \omega\nn V^2+\lambda\nn{V-D}^2+\rho\nn{V-W}^2
+       -\rho b\ip UD-\rho\nn W^2
+\]
+because $\lambda(t-r)=\rho b$. There are just two potentially negative contributions.
+
+\head{Squares from the last two steps}
+By \eqref{fourweights}, $M_{N-2,N}+M_{N,N-2}\ge w/2$. The squared terms on the second line of \eqref{deletionstart} therefore give at least $\rho b\nn{U+W}^2/2$. From the last line keep the squares for $j=N-1,N$. Combining with the two negative terms gives exactly
+\begin{align*}
+ &\rho\left[\frac b2\nn{U+W}^2+(q-r)\big(q S_{N-1}\nn U^2+S\nn W^2\big)
+             -b\ip U{tU+W}-\nn W^2\right]\\
+ &\hspace{10mm}=\rho\left[
+  \big(q(q-r) S_{N-1}+b(1/2-t)\big)\nn U^2
+       +\big((q-r)S+b/2-1\big)\nn W^2\right].
+\end{align*}
+Since $(q-t)S\ge1$ and $S_{N-1}=qS-1$, we have $(q-r)S\ge1$ and $(q-r)S_{N-1}\ge t$. The two coefficients inside the bracket are at least $b/2-rt$ and $b/2$. Both are positive, since $q>t\ge r$, $b>0$ and $t<1$. This finishes the proof of nonnegativity in \eqref{deletionstart}. Page~\pageref{finish} gives $1/A\le\Gamma_N$. No converse interpolation theorem has entered the argument.
+
+\head{Coverage}
+The appendix is an algebraic supplement. The four inequalities \eqref{fourweights} use the integer certificate on page~\pageref{weightcert}. \code{tests/deletion.py} verifies the one-step identities symbolically and exercises the full longer-run decomposition on rational data. The latter tests are diagnostics. The main formal proof on pages~1--\pageref{formal} does not depend on this appendix.

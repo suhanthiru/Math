@@ -1,0 +1,350 @@
+\section{A uniform strip along the fair readouts}\label{sec:strip}
+We remove the second smallness assumption in Theorem~\ref{thm:small}.
+
+\begin{theorem}\label{thm:strip}
+There is a constant $\varepsilon>0$, independent of the state
+and the two pairs of bases, for which
+\[
+             \min\{|x|,|z|\}<\varepsilon\quad\Longrightarrow\quad G\ge0
+\]
+in dimension $2\times3$. For faithful qubits with both biases
+nonzero in a sufficiently small such strip the ratio
+$\Lambda_\alpha(q,r)$ in \eqref{eq:rare} is strictly below one.
+\end{theorem}
+
+By Corollary~\ref{cor:accumulate} and Theorem~\ref{thm:small}
+it suffices to consider a sequence
+\begin{equation}\label{eq:striplim}
+ \beta\longrightarrow P_w,\qquad x\longrightarrow0,\qquad
+ z\longrightarrow z_*\in(0,1]
+\end{equation}
+after interchanging settings and changing signs. The notation
+$q,r,W,q',r',a,b,P,U,R_0,V$ and $L_X,L_Z$ is as in
+Section~\ref{sec:small}. We write $v=V_X$, so that $V$ still
+denotes a conditional bias deviation. We will prove that along
+\eqref{eq:striplim} with $v>0$ one has $\liminf G/v>0$.
+
+\subsection{A coherence estimate without a small-eigenvalue error}
+We need a refinement of the off-diagonal estimate in
+Section~\ref{sec:transverse}. In its notation let $\rho$ have
+$Z$ blocks $P_+,C,C^\dagger,P_-$, let $\sigma=\Delta_Z\rho$,
+and use $\mathcal E(C)$ as in \eqref{eq:delta}.
+Then
+\begin{equation}\label{eq:cohdiff}
+ D(\rho\Vert\sigma)-D(\alpha\Vert\Delta_Z\alpha)
+   \ \ge\ \mathcal E(C)-\tfrac12 T(z^2)(x^2+y^2).
+\end{equation}
+Importantly the quadratic term for the marginal is subtracted
+with its exact coefficient. Indeed, put $B=\rho-\sigma$. Its
+two signs give the same hinge trace since $Z$ exchanges them
+and preserves $\sigma$. Hence by \eqref{eq:hingeD},
+\[
+ D(\rho\Vert\sigma)=2\int_0^1
+       \Tr(B-t\sigma)_+\,\frac{dt}{1-t^2}.
+\]
+There is no contribution for $t\ge1$ since $- \sigma\preceq
+B\preceq \sigma$. The same formula applies after partial trace.
+The numerator difference is nonnegative by the positive-part
+variational principle. Replace the weight by one, then identify
+the two resulting terms by scaling $B$ as in Lemma~\ref{lem:metric}.
+They are the quadratic coefficients
+$\mathcal E(C)$ and $|\Tr C|^2/L((1+z)/2,(1-z)/2)$,
+which gives \eqref{eq:cohdiff}.
+
+For a test matrix $H$ on Bob define
+\[
+ \Phi(H)=\sum_{ij}\gamma(P_{+,i},P_{-,j})|H'_{ij}|^2,\qquad
+ \gamma(s,t)=s+t-2L(s,t).
+\]
+Here primes refer to the eigenbases of $P_+$ on the left and
+$P_-$ on the right. We use $\Phi(H,K)$ for the corresponding
+sesquilinear form, conjugate linear in its first argument.
+The symbol $L$ with two scalar arguments denotes the logarithmic
+mean. If $H$ is normal, completing squares gives
+\begin{equation}\label{eq:phitest}
+ 2\mathcal E(C)\ \ge\
+ 4\Re\Tr C^\dagger H-\Tr\beta H^\dagger H+\Phi(H).
+\end{equation}
+Use the function $f_0(d)=1-1/T(d^2)$ of
+Lemma~\ref{lem:mean}. If the conditional $Z$ bias at $q$ is
+$d=z+U$, then
+\begin{equation}\label{eq:phii}
+ \Phi(I)-f_0(z)\ge a\,J(d,z),\quad
+ J(d,z)= f_0(d)-f_0(z)-f_0'(z)(d-z).
+\end{equation}
+To check this, the dual norm
+$\sum_{ij} L(P_{+,i},P_{-,j})|I'_{ij}|^2$ is the supremum over
+$C$ of $2\Re\Tr C-\mathcal E(C)$.
+Pinching Bob in a basis containing $q$ preserves the linear term
+and decreases the quadratic term, by data processing on the
+second derivative. Thus the dual norm can only increase. After
+pinching, $\Phi(I)$ is the average of $f_0$ of the conditional
+biases. Use the tangent inequality at $z$ for all terms except
+that at $q$, proving \eqref{eq:phii}.
+
+\subsection{The loss estimates at a possible failure}
+Suppose to the contrary that $G\le o(1)v$ along
+\eqref{eq:striplim}, passing to a subsequence and perturbing
+to faithful states with $xz\ne0$ as needed. Crossed pinching
+and Lemma~\ref{lem:weighted} give
+\[
+ G\ge L_Z-\tfrac5{23} I_R,\qquad
+ G\ge L_X-\tfrac5{23} I(X:Q)
+       \ge \tfrac{18}{23} L_X-\tfrac5{23} I_R .
+\]
+Since $x\to0$, $I_R=O(v)$ by the bounded binary relative
+entropy quotient in Section~\ref{sec:edges}. Thus
+\begin{equation}\label{eq:smallloss}
+ L_X+L_Z=O(v),\quad J_Q^0+J_R^0=o(v),\quad
+ \mathcal K_\beta(K_X)=O(v).
+\end{equation}
+We also have
+\begin{equation}\label{eq:coercivez}
+ (x^2+y^2)V_Z=O(v).
+\end{equation}
+Indeed $I(A:Q)-I_Q\ge(x^2+y^2)V_Z/6$ by the
+common-field variance argument after \eqref{eq:regroup2},
+rotating the transverse direction to the transverse marginal
+and projecting onto that plane. The left side is bounded by
+$G+I_R$.
+
+Here are bounds on the qubit function $E$ of
+Section~\ref{sec:small}, with $\xi,\eta$ denoting changes of
+the $X,Z$ biases. If $z_*<1$, then uniformly on conditional
+points,
+\begin{equation}\label{eq:eaway}
+ E(\xi,\eta)\ge -C(x^2\eta^2+|x\xi\eta|).
+\end{equation}
+When $|\eta|$ is bounded below this follows by discarding
+$k_0(x+\xi,z+\eta)\ge0$ and noting
+$k_0(x,z),\partial_z k_0(x,z)=O(x^2)$ and
+$\partial_x k_0(x,z)=O(|x|)$.
+For $|\eta|$ sufficiently small, $(x,z+\eta)$ stays in
+a compact subdisk. Use separate convexity of $k_0$ in both
+coordinates (or its series), taking the $X$ tangent at
+$(x,z+\eta)$ and the $Z$ tangent at $(x,z)$.
+The remaining mixed term is bounded by $C|x\xi\eta|$ since
+$\partial_z\partial_x k_0(x,t)=O(|x|)$ on that subdisk.
+
+When $z_*=1$ we instead have
+\begin{equation}\label{eq:epole}
+ E(\xi,\eta)\ge-o(1)\xi^2,\qquad
+ E(\xi,\eta)\ge\tfrac12\xi^2
+       \quad\text{if }z+\eta\text{ is sufficiently close to }1 .
+\end{equation}
+For the second claim, in a cap with $Z$ coordinate $z'>0$
+satisfying $(z')^2>9/10$ and
+$\delta((z')^2)>4/5$, the Hessian test of
+Lemma~\ref{lem:weighted} works with $l=1,m=2$.
+Indeed the second diagonal is positive and
+$b/v'\ge-5/9>\delta^{-1}-2$ in \eqref{eq:detcond}.
+A zero $X$ coordinate follows by continuity. The segment lies
+in the cap, so $E(\xi,\eta)\ge D_2(x+\xi\Vert x)\ge\xi^2/2$.
+Outside this case $\eta\le-\eta_0<0$. Put
+$B=T(x^2+z^2)-T(z^2)$, so
+$\partial_z k_0=zB$,
+$|\partial_x k_0|\le |x|(B+T(z^2))$ and
+$k_0(x,z)\le x^2(B+T(z^2))/2$ by integration in $x^2$.
+We have $B\ge x^2 T'(z^2)\ge c_0 x^2/(1-z^2)$ for an
+absolute $c_0>0$ near one, by differentiating $T$.
+Discard the nonnegative $k_0$ at the conditional point.
+Since $|\xi|\le2$, $x\to0$ and $(1-z^2)T(z^2)\to0$,
+the tangent bound is at least
+$c_1 x^2/(1-z^2)-|x\xi|T(z^2)$ for some $c_1>0$.
+Complete the square and use $(1-z^2)T(z^2)^2\to0$.
+This proves \eqref{eq:epole}.
+
+\paragraph{The case of a negligible $Z$ contribution.}
+If $z_*=1$, or if $x^2 V_Z=o(v)$, we show there is already a
+contradiction. In these cases the two weighted sums of $E$ in
+\eqref{eq:regroup} and \eqref{eq:regroup2} are bounded below by
+$-o(v)$. Use \eqref{eq:epole} or \eqref{eq:eaway},
+Cauchy--Schwarz and the variance bounds with
+$\mathcal K_\beta(K_Z)\le V_Z+2L_Z$.
+Thus
+\[
+ L_X+L_Z+C_Q+C_R=o(v).
+\]
+In particular $bR_0^2\sim v$ by \eqref{eq:projx}, and
+$Sr=\sqrt b(r+o(1))$ by the commutator estimate leading to
+\eqref{eq:fourasym}. If $a=O(b)$, the weight of $q'$ is at
+most a constant times $b$, since $q'$ is a fixed linear
+combination of $q,r$. It is at least $(1-c+o(1))b$
+by testing $Sq'$ against $r$, where $c=1/3$. Now
+\eqref{eq:lossc} and \eqref{eq:projx} give
+\[
+ \langle q'|\beta|q'\rangle P_{q'}^X
+       =(1-c+o(1))bR_0 .
+\]
+Indeed $\langle r|\beta|q'\rangle=b(\langle r,q'\rangle+o(1))$
+by the estimates on $Sr,Sq'$. Also
+$|\bar P|=O(\sqrt{av})=o(|R_0|)$ and
+$z+\bar U\to z_*>0$. Thus $C_Q/v$ stays bounded below by a
+positive constant, a contradiction.
+
+It remains here to consider $a/b\to\infty$.
+Then $\|[S,P_q]\|_2$ is bounded below by a positive constant
+times $\sqrt a$ along the sequence. Otherwise on a subsequence
+$Sq=\sqrt a(q+o(1))$, contradicting $\|Sr\|=\sqrt b$.
+Consequently \eqref{eq:projz} and \eqref{eq:lossc} give
+$aU^2=O(L_Z)=o(v)$ and $V_Z=o(v)$. It follows that
+$bV^2\le\mathcal K_\beta(K_Z)=o(v)$, so $V=o(|R_0|)$.
+If $z_*=1$, apply the second part of \eqref{eq:epole} at
+$r$. Then $bE(R_0,V)\ge bR_0^2/2$ while all other terms in
+\eqref{eq:regroup2} together are at least $-o(v)$,
+a contradiction. If $z_*<1$, $I_Q=O(V_Z)=o(v)$, whereas
+$I(A:R)-I_R\ge z^2 v/6$ by the variance argument. This is
+again impossible since $I(A:B)\ge I(A:R)$.
+
+\subsection{A transverse test on the small block}
+We may now take $0<z_*<1$ with $x^2 V_Z$ bounded above and below
+by positive multiples of $v$. In particular $y=O(|x|)$ by
+\eqref{eq:coercivez}. By \eqref{eq:projz} and
+\eqref{eq:smallloss},
+\[
+ V_Z\sim a U^2,\qquad Sq=\sqrt a(q+o(1)),\qquad
+ b\ge(c+o(1))a.
+\]
+We claim
+\begin{equation}\label{eq:survive}
+ bR_0^2\sim v,\qquad I_R\sim v/2,\qquad
+ \mathcal K_\beta(K_X)\le(23/18+o(1))v.
+\end{equation}
+In fact the variance within the undistinguished columns is
+at most $2J_R^0=o(v)$ since $-h''\ge1$.
+The between-group variance is $b R_0^2/(1-b)$.
+Thus $R_0=O(|x U|)$, and all conditional $X$ biases in $R$
+tend to zero since the other two weights stay positive.
+Taylor expansion gives $I_R\sim v/2$. Use
+$L_X\le(5/18)I_R+o(v)$ and \eqref{eq:loss2} for the last bound.
+
+Let $\beta_W=\Pi_W\beta\Pi_W$ and pass to a subsequence with
+$\langle q'|\beta|q'\rangle/a\to t\in[0,\infty]$.
+If $t$ is zero or infinity, the normalized $\beta_W$ tends
+to $P_q$ or $P_{q'}$ by positivity. Pinch into $W,W^\perp$
+in the metric $\mathcal K_\beta$, then test the $W$ block against
+$P_r$. Cauchy--Schwarz gives
+\[
+ b R_0^2 \le \frac{\Tr P_r\Omega_{\beta_W}(P_r)}{b}
+                  \mathcal K_\beta(K_X).
+\]
+The coefficient is scale invariant in $\beta_W$ and by continuity
+of the logarithmic mean tends to $c$ or $1-c$ in the two
+cases. This contradicts \eqref{eq:survive} since
+$(23/18)(2/3)<1$. Thus $0<t<\infty$.
+
+Use coordinates $q,q'$ on $W$. Since $Sq=\sqrt a(q+o(1))$
+and $\|Sq'\|=O(\sqrt a)$, we have
+\begin{align}
+ B_0&=\beta_W/a\ \longrightarrow\ \diag(1,t),&
+ \Pi_W H_Z\Pi_W/a&=z B_0+U P_q+o(|U|),
+ \label{eq:win}
+\end{align}
+where $H_Z=\Tr_A[(Z\otimes I)\rho]$.
+For the second estimate apply \eqref{eq:lossc} uniformly to
+unit vectors of $W$. Its error after division by $a$ is
+$O(\sqrt{L_Z/a})=O(|x U|)$, and
+\eqref{eq:projz} gives the stated main term.
+
+Pinch the state into $W,W^\perp$. Its gap is at most the original
+gap plus $J_Q^0+J_R^0=o(v)$, since the two undistinguished
+columns in each setting are merged then split fairly.
+In the pinched state use
+\eqref{eq:cohdiff}--\eqref{eq:phitest} with
+\[
+ h=T(z^2)(x-iy),\qquad R'=\frac{R_0}{1-b},\qquad
+ H=h I+R'(P_r-bI)=h_1 I+R'P_r .
+\]
+Here $\Phi$ and the blocks $P_\pm,C$ are computed after pinching.
+The $Z$-pinched state has nonnegative gap by data processing.
+For the other terms
+$4\Re\Tr C^\dagger H=2T(z^2)(x^2+y^2)+2bR_0^2/(1-b)$
+and $\Tr\beta H^\dagger H=|h|^2+bR_0^2/(1-b)$.
+The pinching preserves these tests. The $R$ information is
+$v/2+o(v)$ by \eqref{eq:survive}. It follows that
+\begin{equation}\label{eq:phicost}
+ 2G\ \ge\ \Phi(H)-f_0(z)|h|^2-o(v).
+\end{equation}
+
+Put $d=z+U$. By \eqref{eq:win}, the two other entries needed
+besides \eqref{eq:phii} are
+\begin{align}
+ \Phi(I,P_r)/a
+   &=(b/a) f_0(z)+c(f_0(d)-f_0(z))+o(|U|),\label{eq:phient}\\
+ \Phi(P_r)/a
+   &=c^2 f_0(d)+t(1-c)^2 f_0(z)+c(1-c)\Gamma_t(d,z)+o(1),
+ \label{eq:phidiag}\\
+ \Gamma_t(d,z)&=\gamma((1+d)/2,t(1-z)/2)
+             +\gamma((1-d)/2,t(1+z)/2).\notag
+\end{align}
+In detail these entries involve only the $W$ block. Evaluate
+with $P_\pm/a$ on it by homogeneity.
+For the limiting diagonal matrices with entries
+$(1\pm d)/2,t(1\pm z)/2$, the formulas follow from the two
+diagonal entries $c,1-c$ and squared off-diagonal modulus
+$c(1-c)$ of $P_r$. Continuity suffices unless $U\to0$
+in \eqref{eq:phient}. In that case both matrices stay in a
+compact positive definite set. The form is continuously
+differentiable there, by the integral of matrix powers for the
+logarithmic mean. At $H_Z/a=z B_0$ on the block the first
+entry is exactly $f_0(z)\Tr B_0P_r=f_0(z)b/a$, by diagonalizing
+$B_0$. Differentiate the perturbation in \eqref{eq:win} at the
+limiting diagonal pair. The coefficient is $c f_0'(z_*)$.
+This proves the required little-oh estimate as well.
+
+\subsection{Strictness of the limiting quadratic form}
+After passing to limits of $d$ and all bounded normalized
+parameters, expand \eqref{eq:phicost} in $h_1,R'$.
+Divide by $a x^2 U^2$, comparable to $v$.
+Since $h=h_1+b R'$, equations
+\eqref{eq:phii} and \eqref{eq:phient}--\eqref{eq:phidiag}
+give the limiting lower bound as the quadratic form in
+$h_1/x$ and $R'/(xU)$ with matrix the limit of
+\[
+ \begin{pmatrix}
+ J(d,z)/U^2 & c(f_0(d)-f_0(z))/U\\
+ c(f_0(d)-f_0(z))/U &
+ c^2 f_0(d)+t(1-c)^2 f_0(z)+c(1-c)\Gamma_t(d,z)
+ \end{pmatrix}.
+\]
+The first entry is at least $1/3$ by Lemma~\ref{lem:mean}.
+Also
+\[
+ (f_0(d)-f_0(z))^2
+ \le J(d,z)\big(f_0(d)+(d+z)^2/3\big).
+\]
+Indeed in \eqref{eq:mean} take weights $s,1-s$, points $d,z$
+and test values $h+k,h$. Subtract the two sides, divide by $s$
+and send $s\downarrow0$. Nonnegativity of the resulting quadratic
+in $h,k$ gives the inequality. Ratios at $d=z$ are interpreted
+by continuity. The same two-vector estimate as in the proof of
+Theorem~\ref{thm:transverse} gives
+$\Gamma_t(d,z)\ge(d+z)^2/6$. As $1-c=2c$, these inequalities
+give a nonnegative determinant even before including the term
+$t(1-c)^2 f_0(z)$, which is strictly positive in the limit.
+The limiting matrix is positive definite.
+But $\Re(h_1/x)\to T(z_*^2)>0$. We obtain a strictly positive
+lower limit in \eqref{eq:phicost} on the prescribed scale.
+This is the last contradiction.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:strip}]
+By compactness, violations with a bias tending to zero would
+have a subsequence converging to a fair readout state.
+Corollary~\ref{cor:accumulate} forces a limiting qutrit marginal
+$P_w$. If both biases vanish in the limit apply
+Theorem~\ref{thm:small}. Otherwise use the positive lower limit
+of $G/v$ just proved, noting $v>0$ at a violation.
+
+For the ratio assertion, the case of two small biases is
+Corollary~\ref{cor:raresmall}. Otherwise a sequence with
+$\Lambda_\alpha\ge1$ and one bias tending to zero would have a
+subsequence with $z\to z_*>0$ up to relabeling. Choose maximizers
+with positive denominator by Theorem~\ref{thm:edge}. In each,
+$L_{X,r}>0$, since $L_{Z,q}\le\eta_Z(\alpha) M_\alpha$
+with $\eta_Z(\alpha)<1$ by Section~\ref{sec:edges}.
+In the mixtures there with plane weight $s\downarrow0$,
+$G/s$ has nonpositive limit while $v/s$ has positive limit,
+equal to $p_r$ times the squared change of $X$ bias at $r$.
+Choose the weight separately for each member, tending to zero
+with $G/v\le o(1)$. This contradicts the same lower limit.
+\end{proof}

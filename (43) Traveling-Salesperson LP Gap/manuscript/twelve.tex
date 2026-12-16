@@ -1,0 +1,131 @@
+\section{Twelve walks for all quarter-integral binary points}\label{sec:twelve}
+
+For four labels it helps to use information about the \emph{next}
+two exchanges when choosing the new bundle. In fact it suffices to
+know a single pair of label names in one special case.
+
+\begin{theorem}\label{thm:twelve}
+If $4x$ is integral and $x$ admits a binary tight hierarchy, there
+are twelve walk vectors using every unit in every row and satisfying
+\[
+                         \sum_{j=1}^{12} W_j=16x.
+\]
+One can construct them in polynomial time.
+\end{theorem}
+
+\paragraph{A rule on a pending cut.}
+Use four labels in each bundle, four blocks of three rows, and the
+colors of \cref{sec:game}. Require that a label be active in at most
+two blocks. In block $b$ the two sides $L,R$ have the same nonzero
+total $T_b$. For any incoming label $u$ put
+\[
+           H(u)=\{b:\text{the color of }u\text{ is }T_b\}.
+\]
+Define the request at the pending triangle by the exchanges $I,A$
+and $J,B$ in \cref{sec:game}. Each exchange has size at most two,
+after choosing the orientation of each child's sides. At a leaf
+use an empty exchange.
+\begin{itemize}
+\item If $I=\{u\}, J=\{v\}, A=B=\{w\}$, the request is $(u,v)$.
+It is accepted if $|H(u)\cup H(v)|\le2$.
+\item In every other case the request is denoted by $*$.
+It is accepted if on at least one side all four labels $u$
+have $|H(u)|\le1$.
+\end{itemize}
+The request is determined by the hierarchy and the label names
+before any colors have been assigned. In the first case acceptance
+is necessary for an extension in these blocks. If $b\in H(u)$ then
+the left total after exchange is the color of $w$, so $w$ has to
+be active in block $b$. The same holds for $v$. This is exactly
+the union obstruction of \cref{lem:two-cells} in this case.
+With four labels the first case is the only way to violate
+\eqref{eq:P}.
+
+\begin{lemma}[Conditional closure]\label{lem:future}
+For any accepted request, fix any exchanges producing it.
+Specify either $*$ or any pair of labels from opposite sides at
+\emph{each} resulting child, independently. There is an assignment
+of the four columns of $K$ as in \cref{sec:game} satisfying the
+activity constraint, such that the child totals are nonzero in all
+blocks and both specified requests are accepted.
+\end{lemma}
+\begin{proof}
+Here is a finite exhaustive proof. The complete standalone check
+is \file{src/check_four.c}. It uses no input files. For the
+current cut put the two odd rows first in each block. Represent a
+column by four triples of physical parity bits, one per block.
+List the columns of even parity in each block and active in at most
+two. There are $1+4\cdot3+6\cdot9=67$ possibilities.
+Take all multisets of four such columns having XOR $110$ in
+each block, with $110$ denoting odd in rows one and two.
+There are $3036$ sides. Retain as candidates for $L$ only those
+lexicographically minimal in their orbit under the 24 permutations
+of the blocks and the 16 ways to interchange rows one and two
+within blocks, reordering columns. This leaves 66 first sides.
+These changes apply to both sides and to $K$ simultaneously.
+They preserve the predicates on $H$ and all allowable assignments,
+including labels named in any request after permuting their positions.
+The second side $R$ still ranges over all $3036$ possibilities.
+
+Generate the ordered candidates for $K$ independently by specifying a
+label in each of the eight odd rows. If the labels in one block are
+different, use them each once in the third row, otherwise leave a
+blank. Of $4^8$ choices, $16\,524$ have all four labels active in
+at most two blocks. As in \cref{sec:game}, the blank count is
+exactly the number of remaining doubles needed to give every
+label four copies. The check also tests this count.
+
+For each $L,R$, try all 11 position subsets of size at most two
+on each side for $I,J$. For $s=|I|$, $t=|J|$, try every
+$c=0,\ldots,\min(s,t)$. Take the first $s$ labels of $K$ for
+$A$, the first $c$ and last $t-c$ for $B$. These have intersection
+$c$, and every pair of sets with these sizes is obtained by a
+common permutation of the four labels. Ordered candidates and all
+possible requests on the resulting child positions make this
+reduction valid even when the later request names a label of $K$.
+
+Skip cases where the current request fails its test. For every
+remaining case form two 17-bit sets for each candidate for $K$.
+These are computed after the physical exchange by retaining the
+old labels in order and appending the incoming labels.
+The set is empty if any block total is zero. Otherwise bit 16
+tests $*$, and bit $4i+j$, $0\le i,j<4$, tests the union bound
+for the specified pair of positions. These calculations compare
+colors directly with the new total, with no renormalization.
+The union, over the candidates, of the Cartesian products of the
+two sets must contain every one of the $17^2$ pairs. This is
+checked by accumulating the second sets in 17 rows indexed by
+the first sets, stopping when all rows are full.
+The counts of successful cases are
+\[
+\begin{array}{lrr}
+\toprule
+\text{Current request}&\text{Exchange cases}&\text{Pairs per case}\\
+\midrule
+ * &36\,028\,054&289\\
+ (u,v)&2\,862\,772&289\\
+\bottomrule
+\end{array}
+\]
+There are no failures. The program uses fixed-width integers for the
+bit sets and 64-bit counters. These tests establish the lemma
+independently of the search that suggested the predicates.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:twelve}]
+Root at a singleton. Use four blocks, with one different label of
+each of the two initial bundles assigned counts $(1,1,2)$ in each
+block. Thus every label has $|H|=1$ and every possible first
+request is accepted. At a pending triangle read the child requests
+using their actual label names. For a leaf use $*$. Apply
+\cref{lem:future} to these two requests, not to requests chosen
+after observing the new colors. Fill the blank doubles arbitrarily
+subject to the counts of the four labels. Each child now has an
+accepted input for its own exchanges. Induction completes the
+construction. The argument of \cref{lem:glue} proves that every
+row is a walk and uses all units. Every label received four copies,
+giving $16x$ in all. The search over candidates is bounded by
+a constant per triangle after the hierarchy has been constructed.
+The file \file{src/quarter_strategy.py} implements this algorithm
+directly from the two predicates.
+\end{proof}

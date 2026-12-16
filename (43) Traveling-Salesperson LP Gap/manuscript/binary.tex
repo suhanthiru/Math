@@ -1,0 +1,176 @@
+\documentclass[11pt]{article}
+\input{preamble}
+\title{\bfseries Rounding binary trees of tight subtour cuts\\[4pt]
+  \large Parity distributions for the metric traveling salesperson problem}
+\author{Research note \quad$\cdot$\quad computational supplement included}
+\date{\limdate}
+\hypersetup{pdftitle={Rounding binary trees of tight subtour cuts}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give constructive $4/3$ bounds relative to a supplied subtour point $x$
+that admits a full binary decomposition along tight cuts.
+For $q\in\{3,4\}$ and $qx$ integral we obtain $3q$ equally likely
+connected spanning even multigraphs whose sum is $4qx$, with no
+bound on the support excess.
+We also give sufficient conditions in arbitrary denominators.
+One permits exchange of at most $1/6$ of the weight of each of two unit bundles
+at every interface, with arbitrary overlaps of the exchanges at their other ends.
+Another permits arbitrary exchange sizes under a restriction on the branching of the tree.
+A rule that groups walks in triples permits arbitrarily deep branching
+under a test on local two-by-two matrices. When the propagation test
+holds throughout and $qx$ is integral, $3q$ equal-weight walks suffice.
+Only parities are identified at an interface. Every unit edge is used in every outcome.
+We give applications to prescribed path terminals and to the simultaneous
+opening of a cut consisting of three units.
+We also determine the exact cost of preserving a particular incoming
+distribution on a branching example with three long paths.
+These results leave the general four-thirds conjecture open.
+\end{abstract}
+
+\section{The problem and the decomposition}
+
+Write $V$ for a set of $n\ge3$ vertices. For a nonnegative vector on
+$\binom V2$, write $x(F)=\sum_{e\in F}x_e$ and use $\de S$ for the cut of $S$.
+Consider the subtour polytope
+\[
+ \SP(V)=\{x\ge0:x(\de v)=2\ (v\in V),\
+ x(\de S)\ge2\ (\varnothing\ne S\subsetneq V)\}.
+\]
+The pair cuts give $x_e\le1$. We call the positive edges \emph{links}
+and those of value one \emph{units}. A walk vector is a nonnegative
+integral multiplicity vector inducing a connected spanning multigraph of even degrees.
+We seek a probability law on walk vectors $W$ with
+$\E W\le4x/3$ componentwise. For any nonnegative symmetric metric $c$,
+some walk then costs at most $4cx/3$.
+Traverse an Euler circuit, keeping the first visit to each vertex and
+closing the cycle. The triangle inequality gives a tour of no greater cost.
+Thus any of our conditions on \emph{some optimal} $x$ bounds the ratio
+to the subtour LP. For a merely feasible $x$ the comparison is to $cx$.
+
+\begin{definition}
+A \emph{binary tight hierarchy} for $x$ is an unrooted tree with leaf set $V$,
+all nonleaves of degree three, and $x$-value two on the cut induced by every tree edge.
+The tree $D$ of nonleaves has $n-2$ vertices. Removing a nonleaf gives three parts.
+The links joining any two of these parts form a \emph{bundle}.
+Each of the three bundles has weight one, by the three tight cut equations.
+We refer to the three parts and their bundles as a triangle.
+A corner of the triangle is a part together with the two incident bundles.
+\end{definition}
+
+Across an edge of $D$ the two incident corners see the same cut, with
+two partitions of its links into bundles of weight one. Name them $(A,B)$
+and $(A',B')$, orienting the second to maximize $x(A\cap A')$.
+The \emph{exchange size} is
+\[
+  a=x(A\setminus A')=x(B\setminus B')=1-x(A\cap A')\in[0,1/2].
+\]
+The links that change bundles are the \emph{marks}. In integral scalings we
+may distinguish parallel labels on the same link.
+
+\begin{theorem}\label{thm:binary}
+Let $x\in\SP(V)$ have a binary tight hierarchy. A law with
+$\E W\le4x/3$ using every unit in every outcome exists under any of the following conditions.
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item $qx$ is integral for some integer $q\ge2$ and $qa\le1$ at every interface.
+ This includes all such points with $3x$ integral.
+ \item $a\le1/6$ at every interface, without any assumption on the denominator.
+ \item $4x$ is integral.
+ \item There is a vertex of $D$ whose deletion leaves each component
+ with at most one vertex of degree three in the original $D$.
+\end{enumerate}
+In the first three cases the mean is exactly $4x/3$.
+For $q=3$ in \textup{(i)} and for \textup{(iii)} one may take
+nine and twelve equally likely outcomes by \cref{thm:nine}
+and \cref{thm:twelve}, respectively. We also give local constructions
+with 45 outcomes for thirds and 36 for quarters when the interfaces
+of size $1/4$ form a matching.
+In \textup{(iv)} it suffices that $x$
+have at most five units. For rational inputs and a supplied hierarchy these
+constructions give polynomial-time rounding at specified costs.
+\end{theorem}
+
+\paragraph{Context.}
+Jin, Klein and Williamson \cite{JKW} obtained $4/3$ on half-integral
+cycle-cut instances by recursive sampling at a four-edge boundary.
+Their later $10/7$ theorem \cite{JKW10} analyzes a particular maximum-entropy
+algorithm. Both bounds are LP-relative. Our method also extends a distribution
+through a tight cut. We allow two different partitions of a generally larger
+weighted cut and identify a parity vector at that cut. Uniform certificates for
+points of small support excess appear in Wang \cite{Wang} and Fischetti
+\cite{Fischetti}. In particular the latter reports nine walks for
+third-integral points with $|\supp x|\le n+6$. Our nine-walk result requires
+the hierarchy and has no excess restriction.
+Mandatory use of units also appears in the asymptotic
+formulation of Barta et al.\ \cite{AF}.
+
+\paragraph{Recognition.}
+Rooting at any leaf gives a recursive partition of its complement
+into two tight shores at each nonleaf. Existence of \emph{some} binary
+hierarchy can be recognized greedily. Contract any pair $u,v$ joined
+by a unit and sum parallel weights. The contracted point has degree two
+and its cuts lift to old cuts. Conversely, in a given hierarchy delete
+leaf $v$, suppress its degree-two neighbor and rename $u$ by the merged
+vertex. This still gives a hierarchy. Indeed the only new cuts to check
+arise from a shore $S$ containing $v$ but not $u$. If $S\setminus\{v\}$
+is nonempty, then
+\[
+ x(\de(S\setminus\{v\}))=2x(v,S\setminus\{v\})\le2,
+\]
+where $x(v,U)$ denotes the weight from $v$ to $U$. Feasibility gives equality.
+A hierarchy always has two leaves with a common neighbor, which give
+a unit. A hierarchy of the contracted vector lifts by replacing its new
+leaf by the pair. Stop at three vertices. One can also avoid any prescribed
+root leaf in these contractions, by choosing a bottom pair in the rooted tree.
+A failed test of a size or branching condition on a particular hierarchy
+does not exclude a better choice.
+
+\begin{lemma}[Gluing]\label{lem:glue}
+Give each triangle a finite law on multiplicities on its three bundles.
+Suppose that in every outcome each bundle is nonempty and the three
+bundle totals have a common parity. Suppose further that the laws at
+each shared cut agree on the vector of multiplicities modulo two,
+in the original edge names. If each local expected edge multiplicity
+is bounded by $4x_e/3$, the same holds for a law on walk vectors.
+Equality is preserved when all local bounds are equalities.
+\end{lemma}
+\begin{proof}
+Root $D$ at any triangle. Assign all three bundles there.
+Process a child by sampling its local law conditional on the realized
+boundary parity vector. Keep the actual exterior multiplicities and assign
+only the bundle between its two new parts. Every link is assigned just
+once, at the first split separating its ends. Induction gives the required
+boundary laws, since substituting counts of the same parity leaves both
+new boundary parity vectors unchanged. It also gives the stated edge loads.
+Initially the quotient on the three parts is connected and even.
+Replacing a part by two joined parts preserves connectivity.
+Each new part is even by the common parity condition. The final parts are
+singletons. A unit is a whole bundle at its assignment, so it is always used.
+When the laws are uniform lists of the same length, match the rows by a
+bijection within each parity vector.
+\end{proof}
+
+This argument never requires the exact exterior multiplicities to have the
+child's local distribution. In particular an empty parity vector may come
+from doubles in different places. For explicit local tables of polynomial size
+one can minimize cost by processing the tree from the leaves and retaining
+the best cost per input parity vector. Charge only assigned links, and include
+only supported local choices. This gives a deterministic walk of cost at most
+the expectation. A polynomial list distribution can also be constructed
+by matching probability intervals within each boundary vector. A new
+table of $s$ rows increases the number of global rows by at most $s$.
+
+\input{single}
+\input{sixth}
+\input{quarter}
+\input{branch}
+\input{triples}
+\input{game}
+\input{twelve}
+\input{binary-ports}
+\input{conditional}
+\input{binary-checks}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

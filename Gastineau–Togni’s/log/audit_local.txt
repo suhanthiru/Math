@@ -1,0 +1,3 @@
+Line diameters: P and T, 3. All 12 expansions of T, 4.
+Dense words: 310 orbits: 16 chord variants: 33
+All witnesses, permutations, boundary colors, port buffers and 12 expansions verified.

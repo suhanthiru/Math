@@ -1,0 +1,178 @@
+\section{The result}\label{sec:main}
+Graphs are finite, simple and undirected. A graph is \emph{subcubic}
+if all degrees are at most three. A partial three-edge-coloring assigns
+one of $X,Y,Z$ to some edges, with like-colored edges disjoint.
+An uncolored edge is a \emph{defect}. The resistance $\res(G)$ is the
+minimum possible number of defects. We call a coloring attaining this
+minimum a \emph{minimum coloring}.
+
+A \pk-packing edge-coloring consists of three matchings and a fourth
+class, denoted by $\star$, whose distinct members have distance at least
+four in the line graph. Empty classes are allowed. For distinct edges
+$e,f$ one has
+\begin{equation}\label{eq:distance}
+ \dist_{L(G)}(e,f)=1+\min_{u\in e,\,v\in f}\dist_G(u,v).
+\end{equation}
+Indeed a shortest path between endpoints yields a line-graph walk, and
+the successive incidences on a line-graph path give the converse bound.
+Thus we must exclude endpoint distances zero, one and two.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be a connected subcubic graph other than the Petersen graph $P$
+and the Tietze graph $T$. There is a set $F\subseteq E(G)$ of size
+$\res(G)$ such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $G-F$ is three-edge-colorable,
+\item every endpoint of an edge of $F$ has degree three in $G$, and
+\item distinct edges in $F$ have line-graph distance at least four in $G$.
+\end{enumerate}
+\end{theorem}
+
+Giving $F$ the fourth color proves Conjecture~1 of Gastineau and
+Togni~\cite{GT}. The size assertion is sharp by the definition of
+resistance. The degree restriction lets us restore deleted edges with their
+colors prescribed. We will also show how to keep special edges
+out of a specified neighborhood while preserving all feasible
+choices of missing colors.
+
+\subhead{Prior results}
+Gastineau and Togni assume simplicity and connectedness in their
+introduction. The statement just before Corollary~3.5 of their preprint
+reports a computer check through order 22 with precisely the two
+exceptions. There is no restriction there to snarks, to graphs with a
+two-factor, or to graphs without bridges. The passage does not give a
+generator audit or a collection of certificates. We use none of that
+computation as a premise.
+
+For a graph with a spanning collection of disjoint cycles (a two-factor),
+the \emph{oddness} is the least number of odd cycles in a two-factor.
+Theorem~3.3 of~\cite{GT} gives two radius-three classes in addition to
+the three matchings for cubic graphs with a two-factor. For the single
+radius-three class, Proposition~3.4 treats oddness two under conditions
+on the two odd cycles, including one of length at least 13. The other
+tests concern a cycle of length at least nine with a vertex of the other
+cycle having its off-cycle neighbor outside the long cycle, or a cycle
+of length at least five missed by the neighbors of both ends of an edge
+on the other cycle. We use the off-cycle interpretation of the
+length-nine condition in view of the edge count in their proof.
+Proposition~3.6 treats oddness four with three of
+the four odd cycles of length at least 13. Corollary~3.5 gives the
+generalized Petersen graphs except $P$ and the flower snarks except $T$.
+Hou, Wang and Yang~\cite[Theorem~1.2]{HWY} prove the conjecture for
+claw-free cubic graphs, allowing bridges. They use the structure of such graphs and
+assemble colorings along the bridge tree.
+
+The induced-matching predecessor is due to Payan and to Fouquet and
+Vanherpe~\cite{Payan,FV}. In particular, Theorem~8 of the preprint of
+\cite{FV} already gives the minimum size and degree condition with
+line-graph distance at least three. We use their alternating cycles and
+rotation method~\cite{FV,Tools}. The change of type along a link occurs
+in the proof of Lemma~6 of~\cite{FV}. Our argument also switches at a
+shared neighbor, compares the numbers of defects of each type, and
+uses the resulting restrictions at distance two. We include proofs of
+the structural facts we need. For further background see~\cite{HLL}.
+
+\subhead{The exceptions}
+Use two cyclically numbered pentagons, with positions $i$ in the first
+joined to $2i\bmod 5$ in the second, for $P$. Expanding a vertex means
+replacing it by a triangle and attaching the three old edges to distinct
+vertices of that triangle. Expanding any vertex of $P$ gives $T$.
+The pentagon model is vertex-transitive by simultaneous rotations with
+steps $1,2$ and interchange of the pentagons with a reflection of one.
+
+In a perfect matching of $P$ the number of links between the pentagons
+is odd. Three links are impossible, since the two positions left on each
+pentagon would have to be adjacent on both. With five links the complement
+is two pentagons. With one link, rotate it to $0,0$. On each side the
+remaining matched pairs are $1,2$ and $3,4$, again leaving two pentagons
+in the complement. A proper three-edge-coloring would leave only even
+cycles after one color is removed. This excludes $P$, and contracting
+the triangle in a three-edge-coloring would exclude $T$ as well.
+Deleting a single edge of a cubic graph cannot cure this obstruction.
+Indeed in a three-edge-coloring of the remainder each color misses an
+even number of vertices, so the two endpoints miss the same color.
+
+The Petersen graph has diameter two, as one sees from the two pentagons.
+In $T$, write $a,b,c$ for the three old neighbors of the expanded vertex
+$v$. Each edge with both endpoints old has an endpoint outside
+$\{a,b,c\}$, since these neighbors are independent. Shortest paths of
+length at most two in $P$ from such an endpoint to another old vertex
+avoid $v$. This handles pairs of old edges and pairs consisting of an
+old edge and an attachment. Two attachments are close through the
+triangle. For the triangle edge at the attachments of $a,b$, every old
+edge has an endpoint within two steps of it. Indeed the only old
+vertices possibly farther away are the two neighbors of $c$ other
+than $v$ in $P$, and they are nonadjacent. Triangle edges are also close
+to all attachments. Consequently both line graphs have diameter at most
+three. A fourth class of size at most one cannot suffice.
+
+\subhead{Sharpness of the distance}
+Gastineau and Togni already report four bridgeless examples of order
+14 failing the corresponding assertion with distance five
+\cite[after Conjecture~2]{GT}. Section~\ref{sec:sharp} gives an
+infinite family. Here is a direct small example. Expand two
+adjacent vertices $x,y$ of $P$, obtaining a simple cubic graph $Q$ on
+14 vertices. A proper three-edge-coloring of $Q$ would contract to
+one of $P$, since the three edges leaving a properly colored triangle
+in a cubic graph have distinct colors. Hence at least two special
+edges are needed.
+
+The diameter of $Q$ is at most three. Two old vertices can use a path
+of length at most two in $P$ with at most one internal vertex expanded.
+Two triangle vertices are within three steps via the edge joining the
+triangles. For a vertex on the $x$-triangle and an old vertex $v$,
+lift a shortest $x,v$ path in $P$. This costs at most three steps
+unless it passes through $y$. In that case $v$ is adjacent to $y$.
+Starting at the end of the edge between the triangles still takes
+at most three steps. From either other position go first to its old
+neighbor $w$. A shortest $w,v$ path in $P$ has length at most two
+and avoids $x,y$, since $P$ has no triangles. This proves the bound,
+also with $x,y$ interchanged. By \eqref{eq:distance} no pair in
+$Q$ reaches line-graph distance five.
+
+\subhead{Proof outline}
+We argue by a smallest counterexample to Theorem~\ref{thm:main}, always
+minimizing the number of vertices. First we remove one kind of triangle.
+The defects of a minimum coloring then give disjoint odd cycles of
+length at least five. The proof separates direct links between cycles
+from contacts through a shared outside vertex. We settle the choices
+on all but isolated pairs of cycles in Section~\ref{sec:choices}.
+Section~\ref{sec:dense} treats those pairs, completing the proof.
+Section~\ref{sec:algorithm} turns the argument into a quadratic-time
+algorithm. It can start from an arbitrary partial coloring, with no
+increase in the number of defects. Sections~\ref{sec:boundary}
+and~\ref{sec:root} consider prescribed colors, cuts and stronger
+separation at a bridge. Section~\ref{sec:sharp} gives the sharpness
+construction. Section~\ref{sec:beta} proves a sharp bound on the
+number of special edges and classifies the cases within one unit
+of equality in cycle rank. Section~\ref{sec:checks} describes the
+verification.
+
+\begin{lemma}\label{lem:triangle}
+In a smallest counterexample every triangle has two vertices with a
+common neighbor outside the triangle.
+\end{lemma}
+\begin{proof}
+Suppose the existing external neighbors are distinct. Contract the
+triangle to a vertex $t$ to get a smaller connected simple subcubic
+graph $H$. Then $\res(H)\leq\res(G)$. To see this, take a minimum
+coloring of $G$. If the triangle is fully colored, its colored attachments
+already have different colors. Otherwise at least one defect is removed,
+which pays for dropping one of any repeated pair among the attachments.
+The only remaining problem is three attachments of the same color $X$.
+Split off the triangle, retaining the attachments with three separate
+leaf ends. Interchange $X,Y$ on the two-color path starting at one
+of those leaves. It contains one or two of the attachments. Now deleting
+one repeated color suffices. This proves the inequality.
+
+A solution on $H$ lifts with no new defect. Regard the three positions
+at $t$ as having three distinct ordinary colors by assigning the unused
+ones to any missing or special attachments for this step only. Color
+each triangle edge with the color opposite it. Restore the actual
+attachments. Distances cannot decrease under this expansion. A special
+attachment in $H$ requires degree three at $t$, so the degree condition
+is preserved. If $H=P$, the expansion is $T$, which is excluded. If
+$H=T$, the twelve expansions have solutions with two special edges
+as recorded in Table~\ref{tab:expand}. Two are optimal since
+$\res(G)\geq\res(T)\geq2$.
+\end{proof}

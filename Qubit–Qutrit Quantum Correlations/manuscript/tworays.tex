@@ -1,0 +1,100 @@
+\section{Nonorthogonal branches}\label{sec:two}
+\begin{theorem}[Two product rays]\label{thm:two}
+Let $a_0,a_1\in\mathbb C^2$ and $b_0,b_1\in\mathbb C^3$ be arbitrary
+unit vectors. For every $0\le p\le1$ and every local MUB pair,
+\[
+ \rho_{AB}=pP_{a_0}\otimes P_{b_0}+(1-p)P_{a_1}\otimes P_{b_1}
+ \quad\Longrightarrow\quad G\ge0.
+\]
+Consequently every separable qubit--qutrit state of rank at most
+two satisfies CQC.
+\end{theorem}
+\begin{proof}
+Write $A=1-|\langle a_0,a_1\rangle|^2$,
+$B=1-|\langle b_0,b_1\rangle|^2$ and $w=p(1-p)$.
+If $wAB=0$ this is a product state, so assume $wAB>0$.
+Define
+\[
+ L(t)=h(\sqrt{1-4wt}),\qquad 0\le t\le1.
+\]
+For a mixture of two rays with squared overlap $1-t$, the two
+eigenvalues on their span have sum one and product $wt$,
+as seen from the two-column Gram matrix. Thus $\chi=L(A)$,
+and, on writing $s=1-B$,
+\[
+ I(A:B)_\rho=L(A)+L(B)-L(B+sA).
+\]
+In this display the letters inside the mutual information denote the
+subsystems. To compare with the measured terms we isolate the excess
+over $B\chi$:
+\begin{equation}\label{eq:excess}
+ E=I(A:B)_\rho-B\chi
+   =s\int_0^A [L'(v)-L'(B+sv)]\,dv\ge0.
+\end{equation}
+Indeed $L'(v)=2wT(1-4wv)$ is decreasing. Its logarithmic divergence
+at zero is integrable.
+
+Let $C$ be the branch label. By conditional independence and
+Lemma~\ref{lem:contraction},
+\begin{equation}\label{eq:twocaps}
+ I_Q+I_R\le\min(B,d_Q)J_Z+\min(B,d_R)J_X .
+\end{equation}
+If $B\ge21/25$, the coefficients on dividing by $B$ lie in
+$[0,1]$ and sum to at most
+$\sqrt{8/(3B)}\le\sqrt{200/63}<41/23$ by Lemma~\ref{lem:TV}.
+Thus \eqref{eq:sum} and \eqref{eq:excess} finish this range.
+
+For $B\le21/25$ we show that $E$ covers the entire defect allowed by
+Lemma~\ref{lem:chord}. The power series gives
+\[
+ (1-u)T'(u)=\frac13+\sum_{k\ge1}
+ \frac{u^k}{(2k+1)(2k+3)}\ge\frac13+\frac{u}{15}
+ \qquad(0\le u<1).
+\]
+Substitute $u=1-4wv\ge1-v$ to obtain
+$-vL''(v)\ge 2w(6-v)/15$. Integrate from $v$ to $B+sv$ and use
+$\log(B+sv)\ge s\log v$ by concavity of the logarithm. It follows
+that
+\begin{align*}
+ L'(v)-L'(B+sv)
+ &\ge\frac{2w}{15}\left(6\log\frac{B+sv}{v}-B(1-v)\right)\\
+ &\ge\frac{2wB}{15}(-6\log v-1+v),\\
+ E&\ge\frac{2wBsA}{15}(5-6\log A+A/2).
+\end{align*}
+The tangent inequality $-\log A\ge\log3+1-3A$ and
+$\log3=2\operatorname{arctanh}(1/2)>13/12$ give
+$5-6\log A+A/2>(35/2)(1-A)$. Since $s\ge4/25$,
+\[
+ E\ge\frac{28}{75}wBA(1-A)\ge
+ B(J_Z+J_X-\chi)
+\]
+by $28/75>11/30$. Combining this with \eqref{eq:twocaps} proves CQC.
+
+Finally every pure product vector occurring with positive weight in a
+separable decomposition belongs to the range of the state, by
+positivity. In rank two choose two such vectors spanning the range.
+If they share one local factor, the state is a product. Otherwise
+the two factors on each side are linearly independent, and in these
+local bases a linear combination with both coefficients nonzero has
+a rank-two diagonal coefficient matrix. It cannot be a product vector.
+The decomposition therefore uses just the two rays. Rank one is
+immediate.
+\end{proof}
+
+\begin{corollary}\label{cor:unequal}
+For $a_0=|0\rangle$, $a_1=|+\rangle$, and $b_0\perp b_1$, there is
+the uniform estimate
+\[
+ G\ge p(1-p)
+ \left[(2-\sqrt{8/3})\log 2-\frac{11}{120}\right]
+ \quad\text{in nats}.
+\]
+\end{corollary}
+\begin{proof}
+The two label informations are $h(p)-(1-p)\log2$ and
+$h(1-p)-p\log2$. Each is at least $w\log2$ because
+$\log2-h(t)=\sum_{k\ge1} t^{2k}/[2k(2k-1)]\le t^2\log2$.
+Subtract \eqref{eq:twocaps} from $\chi$ and use
+Lemmas~\ref{lem:chord} and~\ref{lem:TV} with $A=1/2$, $B=1$.
+The bracket is positive by $\log2>2/3$ and $\sqrt{8/3}<5/3$.
+\end{proof}

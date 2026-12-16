@@ -1,0 +1,59 @@
+\clearpage
+\section*{Guide to the results}
+\pdfbookmark[1]{Guide to the results}{guide}
+An edge is \emph{white} if its deletion preserves a nowhere-zero
+$4$-flow, and \emph{black} otherwise. The question asks for one
+white edge. The stronger cycle conjecture asks for a white circuit
+and rules out every black circuit.
+
+\paragraph{The short-circuit argument.}
+Fix a Tait coloring and an edge on a circuit. If its ends lie on
+one circuit of the other two colors, deletion is possible. If this
+never happens, switching the two colors at one end pairs colorings
+of opposite signs without changing the positions occupied by the
+first color. The essential step is a strict inequality for each
+proper word on the circuit. Summation contradicts that pairing.
+The inequality for a single white edge can be checked from the
+$175$ integers on page~\pageref{app:compact}. The sharper counts use
+the supplementary tables. Both versions have Lean proofs.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{.68\linewidth}lr@{}}
+\toprule
+Question or result & Location & Page\\
+\midrule
+How do flows and suppression correspond? & \S\ref{sec:conversion} & \pageref{sec:conversion}\\
+When is an individual edge removable? & Lemma~\ref{lem:factor} & \pageref{lem:factor}\\
+Every circuit through length thirteen & Theorem~\ref{thm:short} & \pageref{thm:short}\\
+Sharp examples at every length in the theorem & \S\ref{sec:ladder} & \pageref{sec:ladder}\\
+Where does the inequality fail? & \S\ref{sec:barrier} & \pageref{sec:barrier}\\
+Restrictions at length fourteen & Theorem~\ref{thm:fourteen} & \pageref{thm:fourteen}\\
+Full deletion pattern on a black fourteen-circuit & Theorem~\ref{thm:match14} & \pageref{thm:match14}\\
+\midrule
+An equivalent question after two- and three-edge cuts & Theorem~\ref{prop:atom} & \pageref{prop:atom}\\
+Equivalent questions with exactly two disjoint white edges & Theorem~\ref{thm:glue} & \pageref{thm:glue}\\
+How do two simultaneous deletions affect a reconnection? & \S\ref{sec:reconnect} & \pageref{sec:reconnect}\\
+Which forests can be the whole black subgraph? & Theorem~\ref{thm:six} & \pageref{thm:six}\\
+Reducing the question of an all-black circuit & Theorem~\ref{thm:sun} & \pageref{thm:sun}\\
+Counting the factors with fewest circuits in a Kempe class & Theorem~\ref{thm:minfactor} & \pageref{thm:minfactor}\\
+Two-circuit factors, parity and the eigenvalue $1$ & Theorem~\ref{thm:perm} & \pageref{thm:perm}\\
+An alternating-sign criterion on even factors & Theorem~\ref{thm:twenty} & \pageref{thm:twenty}\\
+Cut reductions with at most three or nine marked vertices & Theorem~\ref{thm:marked} & \pageref{thm:marked}\\
+Cayley graphs and a condition on bicolored circuits & \S\ref{sec:cayley} & \pageref{sec:cayley}\\
+\midrule
+Enumerations, formal statements and commands & \S\ref{sec:checks} & \pageref{sec:checks}\\
+Open cases & \S\ref{sec:end} & \pageref{sec:end}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Dependencies.}
+Sections~\ref{sec:start} and~\ref{sec:short} suffice for the girth
+bound. The cut equivalence then uses only the two- and three-port
+rules. The higher connectivity reduction additionally uses a
+walk bound and a separate small enumeration. The constructions
+prescribing the black edges and the Cayley graph arguments can be
+read independently of the length-fourteen analysis.
+\clearpage

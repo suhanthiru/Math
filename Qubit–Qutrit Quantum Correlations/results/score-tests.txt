@@ -1,0 +1,22 @@
+single
+237 rows
+residual-proj minimum/median 1.22063 2.27162 failures 0
+combined minimum/median 0.47422 0.71009 failures 209
+loss minimum/median 0.66517 1.88598 failures 54
+symmetric minimum/median 0.59474 1.5876 failures 66
+column minimum/median 1.53569 2.77058 failures 0
+all-odd minimum/median 1.4063 2.34773 failures 0
+simple-odd minimum/median 1.395 2.34763 failures 0
+hermitian-odd minimum/median 1.26267 2.34761 failures 0
+mean-bias minimum/median 0.97708 2.69205 failures 29
+coherence-ratios
+72 rows
+residual-proj minimum/median 1.22103 2.26908 failures 0
+combined minimum/median 0.45605 1.09599 failures 36
+loss minimum/median 0.66553 1.18953 failures 10
+symmetric minimum/median 0.59506 1.18795 failures 10
+column minimum/median 1.53676 2.79737 failures 0
+all-odd minimum/median 1.4074 2.35252 failures 0
+simple-odd minimum/median 1.39597 2.35239 failures 0
+hermitian-odd minimum/median 1.26326 2.35104 failures 0
+mean-bias minimum/median 0.97711 2.6655 failures 10

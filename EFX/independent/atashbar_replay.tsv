@@ -1,0 +1,3 @@
+file	m	leaves	conditions	depth	sha256_decompressed	seconds
+atashbar\cert_n4_4_3_3.json.gz	(4, 3, 3)	13480	289767	42	3588a990196b9aba4cd3dd08c0990a7b18ac4eb0cf6a930203e59c66ff9b09f2	0.85
+PASS 1 certificates, 13480 leaves, 289767 type-removal conditions

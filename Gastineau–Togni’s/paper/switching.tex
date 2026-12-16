@@ -1,0 +1,284 @@
+\section{Switches on alternating cycles}\label{sec:switches}
+
+Complete the degrees of the original vertices by adding a separate
+new leaf for each missing incidence. Write $G^+$ for this auxiliary
+graph. Its resistance is $\res(G)$, since one can always color the new
+edges greedily after coloring the old ones. No added edge is a defect
+in a minimum coloring, by the same argument. Distances between old
+vertices are unchanged. Throughout the proof a \emph{leaf} means one
+of these new vertices.
+
+\begin{lemma}[Alternating cycles]\label{lem:rotation}
+In a minimum coloring the defects form a matching. Each defect belongs
+to an odd cycle consisting of the defect and a path alternating between
+two colors. Such cycles for distinct defects are vertex-disjoint. Every
+edge incident with a vertex of such a cycle but outside its edge set
+has the third color, the \emph{type} of that cycle. We may put the defect
+on any cycle edge, with either order of the two alternating colors, and
+do this independently on all the cycles.
+\end{lemma}
+
+\begin{proof}
+If two defects $uv,uw$ meet at $u$, its third edge must be colored,
+say $X$, since otherwise $uv$ could be colored. Both $v,w$ must see
+$Y,Z$ or again a defect can be filled. The $X,Y$ path starting at $u$
+can end at at most one of $v,w$, both of which have $X,Y$-degree one.
+Swap along it and use $X$ on the defect to the other vertex.
+
+Thus both endpoints of a defect see two colors, and their missing
+colors must differ. Call the common color $X$ and the missing colors
+$Y,Z$. The two endpoints must be the ends of one $Y,Z$ path, since
+otherwise a swap on one component makes their missing colors agree.
+The path has even length since its end edges have different colors.
+Together with the defect it gives the asserted cycle $C$.
+
+No other defect touches $C$. Indeed each internal path vertex has
+both alternating colors, so any third edge there is either $X$ or
+uncolored. Consequently we may move the defect to any edge of $C$
+and alternate the rest. Moving it to touch another defect would
+contradict the matching property. This also proves the assertion about
+the third color, including on chords.
+
+Suppose two cycles meet. Starting at a defect on one, move that defect
+one edge at a time to the first edge entering the other cycle. In a
+single step put the color of the next edge on the old defect and clear
+the next edge. This is legitimate by alternation. The path of moves
+ends upon first contact, so no edge of the other cycle changes. The
+latter is still an alternating cycle with its old defect and now has
+another defect touching it, a contradiction. Disjointness gives
+independence of the rotations.
+\end{proof}
+
+Call these the \emph{defect cycles}, and their vertices \emph{positions}.
+Every position has one \emph{spoke}, the incident edge outside the cycle.
+A chord is a spoke at both ends. By Lemma~\ref{lem:triangle}, a triangular
+defect cycle would have two spokes of its type meeting at one outside
+vertex. Hence every defect cycle has length at least five.
+
+\subsection{Three ways to change a type}
+
+A \emph{link} is a spoke joining different defect cycles. Its cycles
+necessarily have the same type. A \emph{center} is a vertex outside all
+defect cycles joined to positions of at least two of them. The positions
+meeting there have pairwise different types, since their spokes have
+different colors. A position is \emph{linked}, \emph{shared}, or
+\emph{marked} according as its spoke leads to another defect cycle, to
+a center, or to a leaf. All other positions are \emph{neutral}. In
+particular both ends of a chord are neutral. Marks are exactly the
+positions of degree two in $G$.
+
+Suppose a position $p$ of type $A$ has its spoke changed from $A$ to
+$B$. Here $A,B,C$ denote the three colors in some order. Prepare for
+the change by placing the defect at $pq$ on the cycle, with $B$ missing
+at $p$ and $C$ missing at $q$. This is possible by
+Lemma~\ref{lem:rotation}. After the change the missing colors are $A,C$,
+so the new type is $B$. We use this operation in three situations.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item At a mark, change the leaf edge to either other color.
+\item On a link, prepare both ends for the same change and recolor the
+link. Both types change together.
+\item At a center, prepare two positions for each other's color and
+interchange their spoke colors. Any third spoke at the center is
+unchanged. The two types are exchanged.
+\end{enumerate}
+Each operation preserves the number of defects. Only the participating
+defect cycles can change. In particular the old alternating path of
+every other defect remains its alternating path. On a participating
+cycle the new cycle still contains the switching position $p$ and
+\emph{both} its old neighbors. Indeed the old cycle edge other than
+$pq$ at $p$ still has color $C$ and hence lies on the new alternating
+path. The new spoke at $q$ is its old cycle edge of color $B$.
+The old spoke of color $A$ at $q$ belongs to the new cycle.
+This last observation will transfer information between cycles.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \dx/\u/\st/\title in {0/A/0/before,7/B/1/after}{
+ \begin{scope}[xshift=\dx cm]
+ \draw[M] (0,0) -- (1.45,0);
+ \draw[H] (1.45,0) -- (3,0);
+ \draw[S] (1.45,0) -- (1.45,1.12);
+ \ifnum\st=0
+   \draw[M] (3,0) -- (4.45,0);
+   \draw[S] (3,0) -- (3,1.12);
+ \else
+   \draw[S] (3,0) -- (4.45,0);
+   \draw[M] (3,0) -- (3,1.12);
+ \fi
+ \foreach \x in {0,1.45,3,4.45}{\node[v] at (\x,0) {};}
+ \node[L,below] at (1.45,-.11) {$p$};
+ \node[L,below] at (3,-.11) {$q$};
+ \node[L,above] at (.72,0) {$C$};
+ \node[L,above] at (3.73,0) {$B$};
+ \node[L,left,text=teal] at (1.45,.82) {$\u$};
+ \node[L,right] at (3,.82) {$A$};
+ \node[L,above,text=rust] at (2.22,.04) {$\star$};
+ \node[L] at (2.22,-.8) {\title};
+ \end{scope}
+}
+\draw[-{Stealth[length=2.2mm]},draw=grayblue,thick] (5,0) -- (6.43,0);
+\end{tikzpicture}
+\caption{Changing a spoke at $p$. Dashed, thin and thick segments
+show the defect, the alternating path and the spokes, respectively.
+The new path uses colors $A,C$ and reaches $q$ by the vertical edge.}
+\label{fig:switch}
+\end{figure}
+
+\subsection{Spacing rules}
+
+The next rules hold for \emph{every} minimum coloring under consideration.
+This is essential because we will apply them again after a switch.
+
+\begin{lemma}\label{lem:adj}
+The following restrictions hold on each defect cycle.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Two adjacent linked positions lead to the same other cycle.
+Their images there are nonadjacent.
+\item A marked position has only neutral neighbors. A linked position
+has no shared neighbor.
+\item If two consecutive positions are shared, their centers each meet
+just two defect cycles. The other cycles at these two centers have the
+same type.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For two consecutive positions on a cycle of type $A$, put the defect
+on their common edge. If their spokes can be changed to $B,C$, in
+either prescribed order, we can arrange the missing colors accordingly
+and fill the defect with $A$. Changes on other cycles here require
+only a rotation followed by changing the indicated spoke. Thus we
+obtain a contradiction whenever the two changes can be supported on
+distinct other cycles or on private leaf edges.
+
+In particular links to different cycles are impossible. If two links
+join adjacent pairs, place both defects on these pairs. Change one link
+to $B$ and the other to $C$, with compatible orders on both cycles,
+and fill both defects with $A$. This proves (a). A leaf permits either
+change, as does a link with a prepared far end. A shared position
+permits a change to the type of any other cycle at its center by the
+spoke interchange. This other cycle differs in type from a link target.
+These facts give (b). In (c) the centers are distinct, since two
+$A$-spokes cannot meet. If we could choose different other types at
+the centers, the supporting cycles would be distinct and both changes
+could be made. Hence each center offers the same single other type.
+\end{proof}
+
+\begin{lemma}\label{lem:two}
+At distance two along a defect cycle, two linked positions cannot lead
+to different cycles. A mark cannot be two steps from a link or another
+mark.
+\end{lemma}
+\begin{proof}
+Let $p,q,r$ be consecutive on a cycle of type $A$. Suppose $p$ is
+linked or marked. Suppose also that $r$ is linked to a cycle $D$
+different from any target at $p$, or that $r$ is marked. Switch at $p$
+to type $B$ using the defect $pq$. In the new cycle the edge $qr$ is
+a spoke of color $B$, while $p$ is still linked or marked. If $r$ was
+linked, its link to the unchanged cycle $D$ still has color $A$. Thus
+$r$ is off the new cycle, as otherwise its edge of color $A$ would be
+a cycle edge entering $D$. It is also off every other cycle. Indeed
+it was off the unchanged ones, and the only other possibly changed
+cycle has type $B$, giving the same contradiction. Hence $r$ is a
+center, contrary to Lemma~\ref{lem:adj}(b) at $p,q$.
+
+If $r$ was marked, it is off the new cycles because its edge of color
+$A$ goes to a leaf. We can now interchange the colors of $qr$ and
+that leaf edge at $r$, changing the spoke of $q$ from $B$ to $A$.
+To see the contradiction explicitly, rotate the new cycle with defect
+$pq$ so that $q$ misses $A$ and $p$ misses $C$. Change the spoke at
+$p$ to $C$, preparing the new link target if necessary. Make the
+interchange at $r$ and fill $pq$ with $B$. The interchange is possible
+because $r$ is outside the participating cycles. This reduces the
+number of defects.
+\end{proof}
+
+\subsection{Ordering the three types}
+Give the types $X,Y,Z$ ranks $2,1,0$, respectively. Among all minimum
+colorings choose one maximizing the sum of the ranks of its defects.
+All subsequent choices refer to this fixed coloring.
+
+\begin{lemma}\label{lem:rank}
+All linked or marked positions have type $X$. In a run of at least two
+consecutive shared positions meeting cycles of lower type, all meetings are
+with one and the same lower cycle.
+\end{lemma}
+\begin{proof}
+At a link or mark of lower type a change to $X$ improves the choice.
+For the second assertion it is enough to consider two consecutive
+positions $p,q$ of type $A$ that meet cycles of type $B$ lower than
+$A$. Suppose the latter cycles are different. Put the defect of the
+$A$-cycle away from both positions and arrange that $pq$ has color $B$.
+The path from one lower cycle through the first center, $p,q$ and the
+second center to the other lower cycle has successive colors
+$B,A,B,A,B$. At its two ends arrange incident defects missing $A$
+there. Interchanging $A,B$ on the path promotes both lower cycles to
+type $A$, without changing the type of the defect on the original
+cycle. This increases the sum of the ranks, a contradiction.
+\end{proof}
+
+The following implication is the main use of the switch at a center.
+It controls two consecutive positions of a lower cycle even if they
+meet \emph{different} higher cycles.
+
+\begin{lemma}\label{lem:transfer}
+Let consecutive positions $u,v$ on a lower cycle $L$ meet distinct
+$X$-cycles $D,C$ at centers $z,w$, respectively. Write $d\in D$
+for the position at $z$. If $d$ is two steps along $D$ from a link
+to $A$, then $A=C$. It cannot be two steps from a mark.
+\end{lemma}
+\begin{proof}
+Interchange the spokes of $L$ and $C$ at $w$, using $uv$ as the defect
+on $L$, prepared at $v$. The new cycle $L'$ has type $X$. As in
+Figure~\ref{fig:switch}, the old spoke $uz$ now belongs to $L'$.
+Consequently $dz$ is a direct link from $D$ to $L'$. The cycle $D$
+is unchanged. A mark there stays a mark, and if $A\ne C$ then $A$
+and its link to $D$ stay unchanged as well. Since $L'$ and any such
+$A$ are cycles of distinct defects, Lemma~\ref{lem:two} gives both
+assertions.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \dx/\old/\new/\st in {0/X/B/0,7.45/B/X/1}{
+ \begin{scope}[xshift=\dx cm]
+ \draw[M] (-.2,2.36)--(1.95,2.36);
+ \draw[H] (3.2,2.36)--(4.25,2.36);
+ \draw[M] (4.25,2.36)--(5.35,2.36);
+ \draw[S] (.9,2.36)--(.9,1.18);
+ \draw[S] (4.25,2.36)--(4.25,0);
+ \draw[H] (.9,0)--(4.25,0);
+ \draw[M] (4.25,0)--(5.35,0);
+ \ifnum\st=0
+   \draw[M] (-.2,0)--(.9,0);
+   \draw[S] (.9,0)--(.9,1.18);
+   \draw[S] (.9,1.18)--(-.2,1.18);
+   \node[L,below] at (2.58,-.63) {Before, $u,v\in L$};
+ \else
+   \draw[S] (-.2,0)--(.9,0);
+   \draw[M] (.9,0)--(.9,1.18)--(-.2,1.18);
+   \node[L,below] at (2.58,-.63) {After, $u,v,z\in L'$};
+ \fi
+ \foreach \x in {.9,4.25}{\foreach \y in {0,1.18,2.36}{\node[v] at (\x,\y) {};}}
+ \node[L,above] at (.9,2.48) {$d\in D$};
+ \node[L,above] at (4.25,2.48) {$c\in C\ifnum\st=1 '\fi$};
+ \node[L,right] at (1,1.18) {$z$};
+ \node[L,left] at (4.15,1.18) {$w$};
+ \node[L,below] at (.9,-.11) {$u$};
+ \node[L,below] at (4.25,-.11) {$v$};
+ \node[L,right,text=teal] at (.97,1.8) {$X$};
+ \node[L,right] at (.97,.59) {$B$};
+ \node[L,left,text=teal] at (4.17,1.8) {$\old$};
+ \node[L,left,text=teal] at (4.17,.59) {$\new$};
+ \node[L,above,text=rust] at (2.58,.06) {$\star$};
+ \end{scope}
+}
+\draw[-{Stealth[length=2mm]},draw=grayblue,thick] (5.8,1.18) -- (6.8,1.18);
+\end{tikzpicture}
+\caption{Transfer at $w$. The lower type was $B$. The defects at $c$
+and $v$ stay fixed while we exchange the two indicated colors at $w$.
+The edge $dz$ keeps color $X$ and becomes a link because $z$ now
+lies on the cycle through $uv$.}
+\label{fig:transfer}
+\end{figure}

@@ -1,0 +1,59 @@
+\section{An equivalent global test}\label{sec:dual}
+The following formulation distinguishes the remaining global question
+from the curvature calculation. Let $\alpha,\beta$ be positive definite
+states, put $x=\operatorname{Tr}\alpha X$ and $z=\operatorname{Tr}\alpha Z$,
+and choose centered $D,F$ diagonal in $Q,R$ as before. Require
+\[
+ U=I+(Z-zI)\otimes D>0,\qquad V=I+(X-xI)\otimes F>0.
+\]
+\begin{proposition}\label{prop:dual}
+CQC for every state with these bases is equivalent to the inequality
+\begin{equation}\label{eq:traceexp}
+ \operatorname{Tr}\exp\big(\log(\alpha\otimes\beta)+
+                         \log U+\log V\big)\le1
+\end{equation}
+for all such choices.
+\end{proposition}
+\begin{proof}
+The log of the left side is the supremum over states $\rho$ of
+\[
+ \operatorname{Tr}\rho(\log U+\log V)
+       -D(\rho\Vert\alpha\otimes\beta).
+\]
+This follows by subtracting the relative entropy to the normalized
+exponential. For a faithful $\rho$, take its true marginals as
+$\alpha,\beta$ and take $U,V$ diagonal with entries the respective
+joint probabilities divided by the products of their marginal
+probabilities. Their deviations from one have zero weighted row
+and column means, hence the required forms by the binary-row
+argument in \eqref{eq:duality}. The variational expression then
+equals $-G$. This proves sufficiency, including boundary states
+by continuity.
+
+Conversely, for any $\rho$ denote its measured marginal laws by
+$\rho_Z,\rho_R$, and similarly for the reference states.
+Each column of $U$ multiplied by the reference law $\alpha_Z$ is
+a probability vector. Nonnegativity of the classical relative
+entropy for each conditional law of $Z$ given $Q$ yields
+\[
+ \operatorname{Tr}\rho\log U\le I_Q+D(\rho_Z\Vert\alpha_Z).
+\]
+Using the rows of $V$ multiplied by $\beta_R$ gives
+$\operatorname{Tr}\rho\log V\le I_R+D(\rho_R\Vert\beta_R)$.
+The last two relative entropies are bounded by their unmeasured
+versions. Since
+\[
+ D(\rho\Vert\alpha\otimes\beta)= I(A:B)_\rho+
+ D(\rho_A\Vert\alpha)+D(\rho_B\Vert\beta),
+\]
+CQC bounds every variational value by zero.
+\end{proof}
+
+In \eqref{eq:traceexp}, scaling $D,F$ together from zero gives
+$ \operatorname{Tr}H\Omega_\sigma(H)-W $ as the second derivative
+at zero, using \eqref{eq:H}--\eqref{eq:W}. Indeed the first derivative
+of the exponent is $H$, its second derivative is the negative sum of
+the two squared score operators, and the derivative of the exponential
+in direction $H$ is $\Omega_\sigma(H)$ at $\log\sigma$, by its power
+series. This connects Theorem~\ref{thm:acc} to the global problem.
+The second derivative at zero alone does not control the entire path.

@@ -1,0 +1,15 @@
+Verifying 0 of 678
+Verifying 50 of 678
+Verifying 100 of 678
+Verifying 150 of 678
+Verifying 200 of 678
+Verifying 250 of 678
+Verifying 300 of 678
+Verifying 350 of 678
+Verifying 400 of 678
+Verifying 450 of 678
+Verifying 500 of 678
+Verifying 550 of 678
+Verifying 600 of 678
+Verifying 650 of 678
+Exact checks passed {"branches": {"fast": 355, "slow": 321, "tie": 2}, "distinct": 677, "maximum_pivot_bits": 125910, "ranks": {"1": 12, "2": 71, "3": 69, "4": 71, "5": 65, "6": 65, "8": 65, "10": 65, "13": 65, "16": 65, "21": 65}, "rounding_bits": {"0": 12, "48": 528, "96": 94, "192": 32, "384": 12}, "rows": 678, "weights": 73818}

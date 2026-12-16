@@ -1,0 +1,16 @@
+For the larger center streams use
+\begin{verbatim}
+python src/batches.py 17 --all
+python src/large_extra.py 17
+python src/batches.py 18 --parts 32 --all
+python src/large_extra.py 18 --parts 32
+\end{verbatim}
+For each order the first command checks the color and cut records,
+recreates the separate graph list and checks the total order
+coverage. The second checks every graph on that list. Color files have
+one flag byte per graph. Flag 255 gives a three-byte little-endian
+cut mask. Flag 254 sends the graph to the separate list.
+Flag zero gives one coloring. A number from one to the order
+gives the index of a smoothed vertex plus one, followed by two
+colorings. Colors are packed four per byte, low bits first,
+on the original ordered edge list.

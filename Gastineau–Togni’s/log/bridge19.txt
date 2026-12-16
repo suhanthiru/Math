@@ -1,0 +1,8 @@
+H(5) occurrences=6 root>=2 special[1..6]=[6, 0, 0, 0, 0, 0] seconds=0.001
+H(7) occurrences=24 root>=2 special[1..6]=[24, 0, 0, 0, 0, 0] seconds=0.005
+H(9) occurrences=90 root>=2 special[1..6]=[90, 0, 0, 0, 0, 0] seconds=0.020
+H(11) occurrences=399 root>=2 special[1..6]=[398, 1, 0, 0, 0, 0] seconds=0.016
+H(13) occurrences=2019 root>=2 special[1..6]=[2014, 5, 0, 0, 0, 0] seconds=0.019
+H(15) occurrences=13107 root>=2 special[1..6]=[13065, 42, 0, 0, 0, 0] seconds=0.161
+H(17) occurrences=112566 root>=2 special[1..6]=[112236, 327, 3, 0, 0, 0] seconds=1.486
+H(19) occurrences=1240800 root>=2 special[1..6]=[1238197, 2581, 22, 0, 0, 0] seconds=21.822

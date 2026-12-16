@@ -1,0 +1,210 @@
+\section{Choosing the defect edges}\label{sec:choices}
+
+We want one edge of each defect cycle, avoiding marks. Two choices
+on different cycles can interfere only in the following ways.
+\begin{itemize}
+\item A link joins a chosen endpoint on one cycle to a chosen endpoint
+or its cycle neighbor on the other.
+\item Two chosen endpoints use spokes to the same center.
+\end{itemize}
+Indeed these account for every path of length at most two between
+the endpoints. An intermediate vertex on a cycle has only one spoke.
+In particular a path consisting of two spokes of different cycles
+must pass through a center. We say a choice \emph{uses} a center if one
+of its endpoints meets that center.
+
+Call a cycle \emph{dense} if each of its edges has a linked endpoint.
+All its links go to a unique partner by Lemmas~\ref{lem:adj}
+and~\ref{lem:two}, since successive linked positions are one or two
+steps apart. A dense cycle has neither marks nor shared positions.
+In particular, a pair of dense partners has no interaction with any
+other cycle and can be set aside. The other cycles that are not dense
+will be called \emph{sparse}.
+
+\begin{prop}\label{prop:selection}
+Outside the pairs of dense partners we can choose one edge per cycle,
+avoiding marks and all interference.
+\end{prop}
+
+\begin{proof}
+We first arrange the choices on sparse $X$-cycles. Some can be made
+immediately. Some offer alternatives which we will decide later. We
+describe the alternatives first.
+
+\subhead{Choices with alternatives}
+Suppose on a cycle of type $A$ we have a maximal run of at least two
+consecutive shared positions meeting cycles of lower type. By
+Lemmas~\ref{lem:adj} and~\ref{lem:rank} all their centers meet just two
+cycles, this one and a single lower cycle $L$. Different positions of
+the run have different centers, since their spokes have the same color.
+For a proper run with neutral positions just before and after it, we
+can choose either boundary edge from a neutral position to an end of
+the run. This needs just one of two specified centers. On $L$ the
+corresponding positions are distinct. We forbid the edge between them
+if they are consecutive on $L$. That single prohibition ensures that
+at least one alternative remains after $L$ chooses. If the run fills
+the whole higher cycle, wait for $L$ to choose. It uses at most two of
+the centers, so the higher cycle, of odd length at least five, has an
+edge avoiding both. This last case creates no prohibition.
+
+On any lower cycle, the edges forbidden by such pairs of alternatives
+form a matching. Indeed each position has a single spoke, the centers
+in the alternatives involve just the two stated cycles, and each
+higher cycle makes only one request.
+
+\subhead{The first choices on sparse \xx-cycles}
+We distinguish three cases.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item If there is a mark, take the edge joining the first two positions
+after one mark in either direction. By the spacing rules the first
+is neutral and the second is neither linked nor marked. If the second
+is shared, this choice uses a center two steps from the mark.
+
+\item Suppose there are no marks and at most one linked position.
+If there are consecutive shared positions, we use the choices with
+alternatives above. A proper run has neutral neighbors since a shared
+position has no linked neighbor. Otherwise the shared positions
+together with the possible linked position form an independent set.
+Its complement must contain an edge, since the cycle is odd. This
+gives two consecutive neutral positions.
+
+\item Suppose there are no marks and at least two links. Call such
+a sparse cycle \emph{active}. For any specified link partner $A$, we
+can find a position $p$ linked to $A$ followed by two consecutive
+unlinked positions $q,r$. If there is just one partner, take the start
+of a gap of length at least two, using sparsity. If there are several
+partners, take the last link to $A$ before the next link to a different
+partner in cyclic order. The spacing rules give the gap. Choose $qr$.
+Here $q$ is neutral and only $r$ can use a center. Record an arrow from
+the active cycle to $A$.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.12cm,y=1cm]
+\draw[M] (0,0)--(4,0);
+\draw[S] (1,0)--(1,1.15);
+\draw[M] (.35,1.15)--(1.65,1.15);
+\draw[S] (3,0)--(3,1.15)--(4,1.15);
+\draw[M] (3.6,1.55)--(4.4,.75);
+\draw[H] (2,0)--(3,0);
+\foreach \x in {1,2,3}{\node[v] at (\x,0) {};}
+\foreach \x in {1,3,4}{\node[v] at (\x,1.15) {};}
+\foreach \x/\lab in {1/p,2/q,3/r}{\node[L,below] at (\x,-.11){$\lab$};}
+\node[L,above] at (1,1.2){$A$};
+\node[L,above] at (3,1.2){$z$};
+\node[L,right] at (4.17,1.22){$L$};
+\node[L] at (2.15,-.88){(a) A fixed choice};
+\begin{scope}[xshift=6.9cm]
+\draw[M] (0,0)--(4,0);
+\draw[H] (0,0)--(1,0) (3,0)--(4,0);
+\draw[M] (1,1.5)--(3,1.5);
+\foreach \x in {1,2,3}{
+  \draw[S] (\x,0)--(\x,1.5);
+  \node[v] at (\x,.75) {};\node[v] at (\x,1.5) {};
+}
+\foreach \x in {0,1,2,3,4}{\node[v] at (\x,0) {};}
+\node[L,above] at (1,1.61){$u$};
+\node[L,above] at (3,1.61){$v$};
+\node[L,right] at (3.12,1.5){$L$};
+\node[L] at (2,-.88){(b) Two alternatives};
+\end{scope}
+\end{tikzpicture}
+\caption{Dashed segments indicate candidate edges. In (a) the link at
+$p$ witnesses the use of $z$. In (b) either end of the run will do.
+Here $u,v$ are nonconsecutive on $L$, so there is no forbidden edge.}
+\label{fig:options}
+\end{figure}
+
+\subhead{Arranging the arrows}
+We can assign to each active cycle a distinct incident link.
+For a direct proof take any two candidate links at each active cycle.
+Form a graph on the resulting incidences. Pair the two incidences at
+each active cycle, and also pair the two incidences of any link
+nominated at both ends. These two matchings have a bipartite union,
+since each circuit alternates between the matchings. Either side of
+a bipartition therefore chooses one incidence at each active cycle and
+at most one per link. Equivalently, Hall's condition holds because
+any $k$ active cycles have at least $2k$ incidences and each link
+accounts for at most two.
+
+Point each active cycle toward the partner on its assigned link.
+The actual gap in case (3) may use another link to that partner.
+Mutual arrows can now occur only between cycles joined by at least
+two links.
+
+If two cycles $D,A$ with mutual arrows both use centers in case (3),
+keep the choice $qr$ on $D$. The only linked position adjacent to $q$
+or $r$ is $p$, because $r$ is shared. Write $p'$ for the mate of $p$
+on $A$. On $A$ choose instead a cycle edge incident to a \emph{different}
+link to $D$, avoiding $p'$. One of the two incident edges always works.
+This edge has no shared or marked endpoint. All links at its endpoints
+or their cycle neighbors go to $D$, by Lemmas~\ref{lem:adj}
+and~\ref{lem:two}. It cannot interfere with $qr$, since it avoids $p'$.
+Thus this replacement affects no other choice. Mutual pairs are disjoint.
+
+All fixed choices using centers now have a witness two steps back,
+either a mark in case (1) or a link in case (3). In the latter case
+call its target the \emph{witness partner}. No two fixed uses have
+each other as witness partners. Apart from the replacement edges,
+all choices so far avoid linked positions, so they cannot interfere
+with one another through links. A dense cycle whose partner is sparse
+can now be dealt with. An edge avoiding linked positions on the sparse
+partner has at most two links at its two outer neighbors. On the dense
+cycle just avoid the at most two mates of these positions. There is
+an edge left since the cycle has length at least five. If the sparse
+partner uses a replacement edge, that edge can interact only with its
+specified active partner, so any dense-cycle edge works. We can wait
+for the sparse choice to be final, as a dense cycle uses no center.
+
+\subhead{Blocked positions on the two lower types}
+On each $Y$- or $Z$-cycle block every position whose center has a fixed
+use on an $X$-cycle. There is at most one fixed use per $X$-cycle.
+Two consecutive blocked positions would therefore involve distinct
+$X$-cycles. Applying Lemma~\ref{lem:transfer} in both directions would
+rule out marks as witnesses and would force mutual witness partners.
+Consequently the blocked positions are independent on each lower cycle.
+
+There is a second consequence. A forbidden edge arising from alternatives
+on an $X$-cycle $C$ cannot have blocked positions on \emph{both} flanks,
+that is, immediately before and after the edge. For if a blocked position
+on one flank comes from $D$, then $D\ne C$ and
+Lemma~\ref{lem:transfer} forces its witness partner to be $C$. But
+$C$ is in case (2) and has at most one link. Thus only one $D$ can
+do this, and it has only one fixed center use. That center meets the
+given lower cycle at most once. The two flanks are distinct because
+the cycle has length at least five.
+
+\subhead{Completing the choices}
+On a $Y$-cycle let $J$ be the positions meeting a $Z$-cycle at a center.
+A position of $J$ cannot be next to a position meeting an $X$-cycle,
+by Lemma~\ref{lem:adj}(c). In particular it cannot be next to a blocked
+position or to the endpoint of a forbidden edge. A center on all three
+types may put a single position in both $J$ and the blocked set.
+
+If two positions of $J$ are consecutive, a maximal such run has only
+two-cycle centers and a single $Z$-partner. In the proper-run case its
+outside neighbors are neutral, since there are no marks or links on
+a $Y$-cycle. Use the choices with alternatives. These choices avoid
+all centers meeting $X$. Otherwise $J$ together with the blocked positions
+is independent. We claim there is an edge avoiding this union that is
+not forbidden. When the union is empty, a matching cannot forbid every
+edge. Otherwise, oddness gives a run of at least two available positions.
+Three consecutive available positions suffice since the forbidden edges
+form a matching. A maximal run of length two could fail only if its
+edge is forbidden. Neither flank could belong to $J$, so both would
+be blocked, which was just excluded.
+
+On a $Z$-cycle the same argument applies with $J$ empty. Include the
+additional forbidden edges arising from choices on $Y$. They are part
+of the same matching, since each center used for alternatives meets
+just two cycles. Such a new forbidden edge cannot even have one
+blocked flank, by Lemma~\ref{lem:adj}(c) with other types $Y$ and $X$.
+
+Finalize the choices in the order $Z,Y,X$. Each pair of alternatives
+can now take an unused center. Each deferred whole cycle can avoid
+the at most two used centers of its partner. A three-cycle center cannot
+be used twice, since a fixed use blocks both other positions, and a
+$Y$-choice always avoids three-cycle centers. Finally make any pending
+dense choices. This proves the proposition.
+\end{proof}

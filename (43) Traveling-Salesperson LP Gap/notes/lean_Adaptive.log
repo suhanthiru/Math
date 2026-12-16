@@ -1,0 +1,9 @@
+'Adaptive.pathBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.withinRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.localParity' does not depend on any axioms

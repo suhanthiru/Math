@@ -1,0 +1,4 @@
+source,n,rows,bip,nonbip_colorable,uncolorable,min_white_nb,attain_nb,all_white_nb,no_white_cycle,black_cycle,attempted_deletions,white,black
+cub22.g6.gz,22,7319447,4132,7170603,144712,17,1,5777970,0,0,236766255,233346138,3420117
+44.3.8.graph6.gz,44,266362,79605,186757,0,66,186757,186757,0,0,17579892,17579892,0
+cub62g9.g6.gz,62,27169,0,27169,0,93,27169,27169,0,0,2526717,2526717,0

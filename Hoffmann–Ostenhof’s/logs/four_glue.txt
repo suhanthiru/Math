@@ -1,0 +1,9 @@
+cross {'n': 4, 'rows': 1, 'blocks': 0, 'assemblies': 0, 'queries': 0}
+cross {'n': 6, 'rows': 2, 'blocks': 0, 'assemblies': 0, 'queries': 0}
+cross {'n': 8, 'rows': 5, 'blocks': 2, 'assemblies': 16, 'queries': 288}
+cross {'n': 10, 'rows': 17, 'blocks': 10, 'assemblies': 80, 'queries': 1920}
+cross {'n': 12, 'rows': 80, 'blocks': 67, 'assemblies': 536, 'queries': 16080}
+paired {'n': 4, 'rows': 1, 'pairs': 3, 'assemblies': 0, 'queries': 0}
+paired {'n': 6, 'rows': 2, 'pairs': 36, 'assemblies': 0, 'queries': 0}
+paired {'n': 8, 'rows': 5, 'pairs': 210, 'assemblies': 2, 'queries': 72}
+paired {'n': 10, 'rows': 17, 'pairs': 1275, 'assemblies': 2, 'queries': 90}

@@ -1,0 +1,74 @@
+\subsection{Examples on two other support planes}
+\label{sec:planeexamples}
+
+We give examples where neither setting can be reduced to two
+conditional laws. In both let $U:\mathbb C^2\to\mathbb C^3$
+have orthonormal columns $u,v$ and take
+$\rho=(I\otimes U)\sigma(I\otimes U)^\dagger$.
+
+\begin{example}[Both crossed tests fail]\label{ex:generic}
+Let $e=1/200$, $a=1/5$ and put
+\[
+ u=\frac{(1,e(1+i),-e(1+i))^t}{\sqrt{1+4e^2}},\qquad
+ v=\frac{(0,1,1)^t}{\sqrt2},\qquad
+ D=Z+eX,\quad F=(2\sqrt2 X-Z)/3 .
+\]
+Use the two-qubit state
+\[
+ 4\sigma=(I+a(Z+X))\otimes I+a(Z\otimes D+X\otimes F).
+\]
+This has trace one and is positive definite since
+$a(\sqrt2+\sqrt{1+e^2}+1)<1$ bounds $\|4\sigma-I\|$.
+A normal to the plane is $(-2e(1-i),1,-1)^t$, with nonzero
+overlap with every standard and Fourier ray. We have $x=z=a$,
+$\beta=UU^\dagger/2$. The two matched lists of conditional
+biases lie respectively in
+\[
+ \left(\{0.4\},(5.41,5.42)10^{-5},(2.58,2.59)10^{-5}\right),
+ \quad
+ \left((0.399,0.401),(1.310,1.311)10^{-5},(1.356,1.357)10^{-5}\right).
+\]
+The two crossed lower bounds for $G$ obtained by dropping the
+crossed pinching remainders are less than $-12\cdot10^{-6}$
+and $-5\cdot10^{-6}$ respectively. Theorem~\ref{thm:allplanes}
+instead yields strict positivity. Directly
+$0.0011999<G<0.0012000$ nat.
+
+For reproducibility the enclosed signs are checked in
+\path{src/check_plane_examples.py}. Here is the second route
+used there. Write $b=2\sqrt2/3$. The eigenvalues of $4\sigma$ are
+$1\pm\sqrt{k\pm h}$ with independent signs, where
+\[
+ k=a^2(4+e^2),\qquad
+ h^2=4a^4((e+b)^2+4/9+(b+e/3)^2).
+\]
+Indeed in $(4\sigma-I)^2$ the two nonscalar summands
+$2a^2 I\otimes(D+F)$ and $ia^2Y\otimes[D,F]$ anticommute
+and have scalar squares. The unsquared operator anticommutes
+with $Y\otimes I$. For a Bob ray $r$, set
+$y=U^\dagger r/\|U^\dagger r\|$. The column has weight
+$\|U^\dagger r\|^2/2$ and conditional biases
+$a(1+\langle F\rangle_y),a(1+\langle D\rangle_y)$.
+For Alice's signs the weights are $(1\pm a)/2$ and the
+conditional Bob Bloch lengths are $a\|F\|/(1\pm a)$ or
+$a\|D\|/(1\pm a)$. These data determine all entropies in the tests.
+\end{example}
+
+\begin{example}[Negative partial transpose]
+Take $u=(1,2,3i)^t/\sqrt{14},v=(2,-1,0)^t/\sqrt5$ and
+\[
+ 4\sigma=(I+(X+Z)/8)\otimes I+
+              (X\otimes X-Y\otimes Y+Z\otimes Z)/2 .
+\]
+Here a normal is $(3,6,-5i)^t$, again missing no overlap.
+Without the bias term the right side is $I/2+2P_\Phi$
+for $\Phi=(|00\rangle+|11\rangle)/\sqrt2$.
+Its minimum eigenvalue is $1/2$, and after partial transpose
+it is $-1/2$. The bias has norm $\sqrt2/8$ and preserves
+both strict signs. Thus $\rho$ has rank four and is entangled.
+Both biases are $1/8$. The standard conditional $Z$ biases
+are in $(-0.30,-0.29),(0.21,0.22),(0.62,0.63)$ and the Fourier
+conditional $X$ biases are in
+$(0.36,0.37),(-0.30,-0.29),(0.52,0.53)$.
+These intervals follow by projection or the same verifier.
+\end{example}

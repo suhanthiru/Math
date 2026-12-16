@@ -1,0 +1,305 @@
+\section{Prescribing the entire black subgraph}\label{sec:six}
+
+Write $B(G)$ for the graph on the black edges with isolated vertices
+discarded. A forest below can be empty and has no isolated vertices.
+
+\begin{theorem}\label{thm:six}
+Every finite forest $T$ of maximum degree at most three occurs as
+$B(G)$ for a connected simple nonbipartite Tait-colorable cubic graph
+$G$ of cyclic edge connectivity six. The copy of $T$ is induced in $G$.
+There are also such realizations of arbitrarily large girth with
+cyclic edge connectivity five.
+\end{theorem}
+
+The two assertions impose different connectivity conditions.
+The first shows that even in a class with high cyclic connectivity
+there is no further forbidden forest. It also gives a reduction for
+the part of the Black and White Cycle Conjecture forbidding black
+circuits.
+
+\begin{theorem}\label{thm:sun}
+If an entirely black $h$-circuit exists in a Tait-colorable cubic
+graph, there is a connected simple nonbipartite Tait-colorable cubic
+graph of cyclic edge connectivity six in which $B(G)$ consists of
+an $h$-circuit with one pendant edge at every vertex and nothing else.
+At cyclic edge connectivity five, the same conclusion holds with
+all circuits other than the specified one arbitrarily long.
+\end{theorem}
+
+Thus the assertion that $B(G)$ is always a forest is equivalent to
+excluding just this last form of $B(G)$ in the specified class.
+Neither theorem assumes an example with a black circuit.
+
+\subsection{The six-port piece}
+
+We use superposition in the sense of Kochol \cite{Kochol}. Replacing
+an edge by a piece with two triples of ports of common nonzero sum
+is standard. Compare the proper $(3,3)$-poles and the junctions in
+\cite[Section~4]{MRS}. We need control of every single deletion
+inside the replacement as well as the original boundary relation.
+
+Take the following piece $Y$ on $0,\ldots,27$, obtained by removing
+vertices $0,10$ of the order-thirty girth-six snark in
+\cite{HoGSnarks} in its catalogue labeling, then renumbering in
+increasing order. Its ports are at $2,7,22$ on the left and
+$6,13,15$ on the right, in these orders. Its $39$ internal edges
+are indexed in row order from zero.
+\[
+\begin{array}{rrrrrr}
+ (1,2)&(0,4)&(2,4)&(0,5)&(3,6)&(5,6)\\
+ (3,7)&(0,8)&(7,8)&(8,11)&(9,11)&(10,11)\\
+ (1,12)&(12,13)&(1,14)&(14,15)&(5,16)&(3,17)\\
+ (9,18)&(14,18)&(10,19)&(12,19)&(16,20)&(17,20)\\
+ (18,21)&(19,21)&(20,21)&(16,22)&(4,23)&(17,23)\\
+ (9,24)&(13,24)&(10,25)&(15,25)&(22,26)&(23,26)\\
+ (24,27)&(25,27)&(26,27)&&&
+\end{array}
+\]
+In each triple call the first port the main port and the other
+two auxiliary. Counting ports in the boundary of a subset amounts to
+joining them all to a new vertex outside the piece.
+
+\begin{lemma}\label{lem:sixpole}
+The piece $Y$ has the following properties.
+\begin{enumerate}
+\item Its states without deletion are precisely the nonzero entries
+with the two triple sums equal to the same nonzero value $s$.
+\item With a single deleted port, take zero there, put the two colors
+other than $s$ in either order on the rest of that triple and take
+$(s,r,r)$ at the other end for any nonzero $r$. All these states extend.
+\item After deleting any internal edge, some state of the form
+$(s,x,x,s,y,y)$ extends for each nonzero $s$, with $x,y$ nonzero.
+\item The piece is connected, has girth at least six and has six
+distinct pairwise nonadjacent terminals. Every subset of at least
+four vertices has boundary at least six, counting ports.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The equality of sums follows by conservation. If they were zero
+before deletion, adding back a vertex at each triple would give a
+Tait coloring. The resulting graph has $124$ perfect matchings, each
+with two odd circuits in its complement. For a direct finite check
+start with all vertices free, pair the least free vertex to each free
+neighbor in turn, and recurse on the remaining vertices. At each
+complete pairing follow the two remaining edges at each vertex to
+count the odd circuits.
+
+There are $147$ assignments in the positive part of item 1, since
+for given $s$ each triple is either constant $s$ or has one $s$
+and a doubled different letter. There are $108$ requests in item 2
+and $117$ choices of edge and $s$ in item 3. For $s=1$ in item 3
+take $x=y=1$ except at edge $16$, where $x=2,y=1$ works.
+Relabeling gives the other values. The supplement lists witnesses
+for all $372$ requests. To recover them, begin with the given ports
+and the zero at the specified deletion, if any. Select a vertex with
+fewest positive number of unassigned incidences. For one remaining
+incidence the XOR of the others is forced, and a forced zero fails.
+Otherwise try the three nonzero values on a free edge. Reject a
+completed vertex unless its sum is zero. The numbers above count
+successful requests, independently of the number of extensions.
+
+Connectivity, distances and independence of the terminals are
+checked directly from the list. To verify the boundary bound, it
+suffices to check each connected four-vertex set as a source for six
+edge-disjoint paths to the new outside vertex. Indeed a connected
+larger set contains such a source and must cut every path. For a
+disconnected set with components of order at most three, summing the
+tree boundaries suffices. Start from singletons and add neighbors
+three times, discarding duplicates, to get $154$ sources. For each
+start with one unit of capacity in each direction on every edge.
+From all four vertices search by breadth first search to the outside,
+decreasing the forward capacities by one and increasing the reverse
+capacities by one along a found path. Six successive searches succeed
+for every source. Each augmentation increases the net flux by one
+out of any set containing the source but not the outside, with net
+capacity at most one on each crossing edge. The file
+\texttt{six\_pole.json} also gives the six individual paths after
+cancellation, checked for disjointness.
+\end{proof}
+
+\subsection{A replacement preserving designated statuses}
+
+\begin{lemma}\label{lem:lift}
+Let $H$ be a connected simple Tait-colorable cubic graph. Retain a set
+$F$ of its edges. Suppose the graph $J$ of all the other edges,
+discarding isolated vertices, is 2-vertex-connected with at least
+three vertices. For $S\subseteq V(H)$ let $F[S]$ be the edges of $F$
+with both ends in $S$. Assume that
+\[
+       3|S|-2|F[S]|\ge6
+       \quad\text{whenever }F[S]\text{ contains a circuit}.
+\]
+There is a simple connected nonbipartite Tait-colorable cubic graph
+of cyclic edge connectivity six, on $|V(H)|+28|E(J)|$ vertices,
+in which all edges in $F$ retain their individual statuses and
+all other edges are white.
+\end{lemma}
+
+The inequality is automatic for a forest. It implies that every
+circuit of $F$ has length at least six, by taking its vertex set.
+
+\begin{proof}
+For each edge of $J$ insert a fresh copy of $Y$ in its place.
+Use one triple at each old endpoint. Join the main port directly to
+that vertex. At each old vertex $v$ in $J$, link the auxiliary ports
+of the incident copies in a cyclic order, one link between each
+successive pair. For two incident copies use two links between
+them. For three use a triangle of links. The links have distinct
+terminals and never join a piece to itself. No auxiliary link
+touches the old vertex itself. All old vertices are kept.
+
+\sixfigure
+
+The graph is simple, cubic and connected. It is nonbipartite since
+each piece contains the circuit $0,4,23,17,3,6,5,0$. In a coloring
+or after deletion of one edge of $F$, sum each triple to project to
+the corresponding edge of $J$. By Lemma~\ref{lem:sixpole} the
+projected values are nonzero. At each vertex the auxiliary values
+cancel in pairs. Thus the projected assignment is a flow on $H$
+with exactly the original zeros. Conversely any such flow lifts.
+Give the main connections the values of their respective original
+edges. At each old vertex give all its auxiliary links an arbitrary
+common nonzero value, chosen independently at different vertices.
+Use item 1 of Lemma~\ref{lem:sixpole}. This gives colorability and
+both directions for $F$.
+
+Fix an initial coloring of $H$ for all other deletions. For an
+internal deletion in one piece, choose its end values $x,y$ from
+item 3 as the common auxiliary values at its two endpoints.
+This gives the desired flow. For an auxiliary link between pieces
+of values $s,t$ at $v$, take all other auxiliary links there of
+value $s\oplus t$, and set the chosen link to zero. Interchange
+$s,t$ on the two main connections at $v$. Both triple sums are
+unchanged. Use item 2 on those two pieces, with the ordinary lift
+elsewhere.
+
+To delete a main connection of value $s$ at $v$, choose an auxiliary
+link there from its piece to a piece of value $t$. Give all auxiliary
+links at $v$ value $z\ne0,s$ except the chosen link, which receives
+$z\oplus s$. Set the chosen main connection to zero and change the
+second main connection to $t\oplus s\ne0$. This preserves the
+equation at $v$ and both triple sums. The first piece extends by
+item 2 and the other by item 1. This completes the status argument.
+
+\smallskip\noindent\textit{Small cuts.}
+First, the girth is at least six. A circuit passing through two or
+more pieces uses at least two internal edges per visit between
+terminals, and at least one link or connection per visit. A circuit
+leaving just one piece and returning without visiting any other
+uses its two main connections and a path of at least two retained
+edges, by simplicity of $H$. Circuits in one piece or entirely on
+old vertices have the required length.
+
+Take a cut of size at most five. For a split piece let $b$ count
+crossing internal edges. Always $b\ge2$, with equality only when one
+side in the piece consists of a single terminal. Indeed if both
+parts have order at least four their two boundaries, counting ports,
+sum to $2b+6\ge12$. A part of order at most three is a forest with
+boundary its order plus twice its number of components, and the
+terminals are independent. These facts give the assertion directly.
+At most two pieces are split. When $b=2$ move the single terminal
+to the other side, decreasing the cut. When $b\ge3$, move the whole
+piece to a side containing at least three of its six external
+neighbors, counted with multiplicity. This cannot increase the cut.
+Perform the moves one at a time.
+
+If two pieces at the same old vertex are now on different sides,
+the links there cost two cut edges and the main connections cost
+at least one. This happens at most once. If edges of $J$ represented
+by pieces lie on both sides, it happens at least twice, since deleting
+one vertex of $J$ leaves it connected and each incident edge has
+a second endpoint. Hence all pieces are on the same side.
+The remaining side $S$ consists of old vertices. The only edges
+between them are in $F[S]$, so the new boundary size is
+$3|S|-2|F[S]|$. Thus $F[S]$ contains no circuit. The forest boundary
+formula gives $|S|\le3$, also allowing $S$ empty.
+
+Consider that same side before the moves. A move with $b=2$
+restores at most one terminal. Without a split with $b\ge3$ the
+original side thus had at most five vertices. Otherwise let $R$
+be the original portion there of the unique split piece with
+$b\ge3$, and $U$ the rest of the original side. The set $U$ consists
+of $S$ and possibly a single terminal from another piece. It induces
+a forest of order at most four. Write $j$ for its number of edges to
+$R$. We claim that its boundary is at least $2j$. There are at most
+two main connections to $R$ and at most one auxiliary link from that
+single terminal. Each vertex of $U$ sends at most one edge to $R$.
+For $j\le2$ the forest boundary formula suffices. For $j=3$ the extra
+terminal has used its only external connection and is isolated in
+$U$, so the same formula suffices again. Thus the original cut size
+is at least the boundary of $R$, and $|R|\le3$ by the lemma on $Y$.
+
+In all cases the original side has at most seven vertices. In a
+simple graph of girth at least six a set of at most seven vertices
+containing a circuit has boundary at least six in a cubic graph.
+Indeed a shortest such circuit has no chord, and a possible extra
+vertex has at most one neighbor on a six-circuit. This excludes
+every cyclic cut of size less than six. The six ports of any one
+piece give a cyclic cut, since a different piece remains on the
+other side.
+\end{proof}
+
+\subsection{Application to forests and circuits}
+
+\begin{proof}[Proof of Theorem~\ref{thm:six} at cyclic connectivity six]
+Use the construction of Theorem~\ref{thm:tree} as the base graph
+$H$, with the following choices for each component of $T$.
+For an isolated edge use a two-edge path instead. Use a single
+ring through the copies of $P$ for all components together.
+The existence, tree deletion and rung deletion arguments still
+apply. In particular each tested tree edge meets at most one leaf,
+so only one pole can fail to enforce equality of the ring colors.
+All tree edges are therefore black and all rungs white.
+
+For a component with at least two edges retain the edges of its
+first copy and all rungs. For an isolated edge retain just the first
+edge of the first copy of the two-edge path. The retained subgraph
+is a forest, since the rungs merely attach leaves to the first copies.
+Its black edges are exactly the required forest.
+
+To check $J$, start with the copies of $P$ and their ring. This
+subgraph stays connected after removing any one vertex. Each $P$
+has a spanning circuit and the two ring terminals in each $P$ are
+distinct. Add the second tree copies with their leaves in the poles.
+Each component remaining from any of those trees after removing one
+vertex still reaches a surviving leaf of the original tree. For the
+two-edge path used for an isolated edge there is one more two-edge
+path in $J$, from the second leaf of the first copy through its
+middle vertex and across the rung to the second copy. Both its
+endpoints are already in the preceding graph. These additions
+preserve 2-vertex-connectivity. Apply Lemma~\ref{lem:lift}. There
+are no other edges between old vertices, and the white rungs do not
+join two vertices of the prescribed forest. The forest is induced.
+For the empty forest take $H=K_4$ and $F=\varnothing$.
+
+The order for a nonempty forest is additive over components. An
+isolated edge costs $746$ vertices. A tree with at least two edges,
+$\ell$ leaves and $d$ degree-two vertices costs
+$374\ell+30d-88$, since its contribution to $H$ is $10\ell+2d-4$
+vertices and it requires $13\ell+d-3$ pieces.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sun} at cyclic connectivity six]
+Take the component containing the black circuit $C$ of length $h$.
+By Corollary~\ref{cor:girth}, $h\ge14$. Replace every edge outside
+$C$ by a copy of $P$, attaching its old ends to ports $0,2$ by two
+new edges. Join the remaining ports $1,3$ in one ring through all
+the pieces. There are at least $h/2$ such pieces. The new graph
+$H$ is simple even if parallel edges occurred originally. An
+initial coloring lifts by giving the two attachments the color of
+the old edge and all ring edges one common color.
+
+A deletion on $C$ would project back by the equal pairs in $P$.
+Deleting any one attachment is impossible, since the other pieces
+force equality of both ring values at the affected piece, and hence
+of both attachment values. Thus $F$ consisting of $C$ and its $h$
+outgoing attachments is entirely black. Its induced graph has a
+distinct pendant vertex at each position. For the graph $J$ in
+Lemma~\ref{lem:lift}, begin with the poles and their ring as above.
+Each original vertex off $C$ adds one vertex with three distinct
+neighbors there. This preserves 2-vertex-connectivity.
+
+Since $F$ is unicyclic, $3|S|-2|F[S]|\ge |S|\ge h$ whenever
+$F[S]$ contains a circuit. The lift therefore applies and gives
+the conclusion.
+\end{proof}

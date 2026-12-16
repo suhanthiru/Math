@@ -1,0 +1,124 @@
+\subsection{A sharp threshold bound and a stronger gap}\label{sec:threshold}
+The second moment alone loses information about the side on
+which a large likelihood ratio occurs. For the same orthonormal
+pair $u,v$, form two random variables under the outcome weights
+$(p_e+q_e)/2$. Take
+\[
+ T_Q=\frac{p_e-q_e}{p_e+q_e},\qquad
+ T_R=\frac{q_e-p_e}{p_e+q_e}
+\]
+in their respective settings. The reversed sign matters.
+
+\begin{theorem}[Opposite one-sided tests]\label{thm:threshold}
+For $0\le t\le1$ the exact maximum over all orthonormal qutrit
+pairs is
+\begin{equation}\label{eq:threshold}
+ \max_{u\perp v}\left(\mathbb E(T_Q-t)_+
+                +\mathbb E(T_R-t)_+\right)
+ = H_*(t):=\max\left\{\sqrt{2/3},\
+              \frac{1+\sqrt{(1+2t^2)/3}}2\right\}-t .
+\end{equation}
+The two branches meet at $t=\sqrt3-\sqrt2$.
+Attainment here is pointwise in $t$.
+\end{theorem}
+\begin{proof}
+Let $a=1-t$, $b=1+t$, $d=\sqrt{2/3}$ and $e=1/\sqrt3$.
+For fixed $u,v$ the expression to maximize is the maximum over
+subset projections $E$ in $Q$, $F$ in $R$ of
+\begin{equation}\label{eq:subsets}
+ \tfrac12\left(\langle u,(aE-bF)u\rangle+
+                  \langle v,(aF-bE)v\rangle\right).
+\end{equation}
+This selects exactly the positive entries in each list.
+If either projection is zero or the identity, the result is
+at most $a/2$. The second branch of \eqref{eq:threshold} is
+at least $2a/3$ by its tangent at one.
+
+First take $E=P_q$ and $F=I-P_r$.
+The second operator in \eqref{eq:subsets} has top eigenvalue
+$a$ on the common perpendicular of $q,r$. The first has top
+eigenvalue $-t+\sqrt{e^2+d^2 t^2}$ on their span, by the
+two eigenvalues of $aP_q+bP_r$. Thus the two maxima can be
+taken together and give the second branch. The interchanged
+ranks give the same value.
+
+Now take $E=P_q,F=P_r$. On their plane $W$ put
+$Z'=(E-F)/d$ and $X'=(E+F-I_W)/e$, with both extended by
+zero off the plane. These are traceless anticommuting Pauli
+matrices there, by $|\langle q,r\rangle|^2=1/3$.
+Let $w$ be a unit normal to $u,v$ and put
+\[
+ s=\|\Pi_W w\|^2,\qquad x=w^\dagger X'w,\quad z=w^\dagger Z'w .
+\]
+Then $x^2+z^2\le s^2$. The spectral diameter of the compression
+of $Z'$ to $w^\perp$ is $\sqrt{4(1-s)+z^2}$. Indeed the trace
+is $-z$ and the trace of the square is $2-2s+z^2$.
+Also $\Tr[(I-P_w)(E+F)]=2-s-ex$.
+Twice \eqref{eq:subsets} is consequently bounded by
+\[
+ d\sqrt{(2-s)^2-x^2}-t(2-s-e|x|).
+\]
+Put $v_0=|x|/(2-s)$. Then $2-s\le2/(1+v_0)$.
+For a positive upper bound we may replace the prefactor
+$2-s$ by this last quantity. Substituting
+$y=\sqrt{(1-v_0)/(1+v_0)}$, the upper bound on
+\eqref{eq:subsets} becomes
+\[
+ d y-\tfrac t2\big[(1-e)+(1+e)y^2\big],\qquad 0\le y\le1 .
+\]
+For $t\le d/(1+e)$ the maximum is $d-t$.
+For larger $t$ it is $(1-e)(1/t-t)/2\le2a/3$, since
+$(1-e+d)/2<2/3$. The value $d-t$ itself is attained
+by taking $u,v$ to be the positive and negative eigenrays
+of $E-F$. Finally, for ranks two and two replace both singleton
+projections by their complements. The diameter bound stays the
+same and the trace penalty becomes $t(2+s+ex)\ge 2t$.
+Thus $d-t$ is an upper bound in that case. This exhausts the
+subsets and proves \eqref{eq:threshold}.
+\end{proof}
+
+\begin{corollary}[The original equal-prior pair]\label{cor:stronger}
+Under the hypotheses of Corollary~\ref{cor:equal},
+\[
+                    G>0.1215\ \text{nat}.
+\]
+\end{corollary}
+\begin{proof}
+Write $f(t)=-h((1+t)/2)$, $a=-3/4$, $b=8/25$.
+Use the quadratic
+\[
+ P(t)=f(a)+f'(a)(t-a)+C(t-a)^2,\qquad
+ C=\frac{f(b)-f(a)-f'(a)(b-a)}{(b-a)^2}.
+\]
+Here $C>0$. The Hermite remainder as above gives $f\le P$
+on $[-1,b]$. On $[b,1]$, $f-P$ is increasing and convex,
+since $f'(b)\ge P'(b)$ by the sign at the crossing and
+$2C\le f''(b)$ by the integral Taylor remainder and monotonicity
+of $f''$. Consequently an upper bound for $f$ is $P$ plus
+the piecewise linear interpolation of $f-P$ on $[b,1]$,
+extended by zero to the left of $b$.
+Use the 17 nodes $t_j=b+j(1-b)/16$, $0\le j\le16$.
+If $s_j$ is the slope between nodes $j$ and $j+1$ and $s_{-1}=0$,
+the added function is $\sum_{j=0}^{15}(s_j-s_{j-1})(t-t_j)_+$,
+with nonnegative coefficients.
+
+The two means vanish and the two second moments sum to at most
+$4/3$ by Lemma~\ref{lem:tri}. Applying Theorem~\ref{thm:threshold}
+to each hinge gives the explicit lower bound
+\begin{equation}\label{eq:equal-final}
+ h(1/\sqrt2)+2f(0)-2P(0)-4C/3
+                -\sum_{j=0}^{15}(s_j-s_{j-1})H_*(t_j).
+\end{equation}
+It lies between $0.12152295$ and $0.12152297$.
+The finite evaluation in \path{src/check_threshold.py} uses
+integer square roots and rational bounds for the logarithms,
+with a separate check using Arb. In detail, enclose each square
+root at consecutive multiples of $2^{-128}$. For $0<q\le1$,
+scale by a power of two to $1\le u<2$ and use
+$\log u=2\operatorname{arctanh}((u-1)/(u+1))$,
+including $u=2$ for the power correction. Through the term of
+degree 95, the error is at most
+$2(1/3)^{97}/[97(1-1/9)]$. Apply interval arithmetic, taking
+$0\log0=0$ exactly. These instructions suffice to reproduce
+the strict decimal comparison.
+\end{proof}

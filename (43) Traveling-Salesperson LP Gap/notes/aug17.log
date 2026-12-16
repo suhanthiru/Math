@@ -1,0 +1,4 @@
+SPLIT n=17 k=9 all=287045 extras=10935
+CANDIDATES n 17 k 9 blocks 276110 extra 10935 active 0 full 0 orbits 0 seconds 2.18
+LABELLED 17 9 covered 78576481751307239700 expected 78576481751307239700 missing 0
+n=17 k=9 graphs=276110 active=211377 full=9497528 peak=2038 ineq=53 maxcoord=14 pairs=1699894400 tests=13653790909 new=102073956 seconds=400.77

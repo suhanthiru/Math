@@ -1,0 +1,4 @@
+symmetric bound 95 intervals
+mode 0: 9129 boxes at depth <= 19
+mode 1: 1582 boxes at depth <= 17
+mode 2: 805 boxes at depth <= 19

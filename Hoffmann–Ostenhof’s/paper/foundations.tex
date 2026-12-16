@@ -1,0 +1,242 @@
+\section{The problem and its scope}\label{sec:start}
+
+All graphs are finite. We allow parallel edges and count a loop twice
+in the degree. Edges have identities, including when their ends agree.
+A cubic graph has at least one vertex. A \emph{circuit} is a connected
+2-regular graph. In particular two parallel edges form a circuit.
+A \emph{Tait coloring} is a proper coloring of the edges with three
+colors. The three incidences at each vertex must have different
+colors. The graph need not be connected.
+
+Hoffmann-Ostenhof's 2020 question \cite{HO} can be stated as follows.
+\begin{conjecture}\label{conj:main}
+If a cubic graph $G$ admits a nowhere-zero $4$-flow, then $G-e$ admits
+one for some edge $e$.
+\end{conjecture}
+On graphs with the initial flow, we call such an edge \emph{white}
+or \emph{removable}, and each other edge \emph{black}. All other
+components can keep their original flows, so the connected case
+suffices. A graph with a nowhere-zero flow has no bridge, by summing
+conservation over one shore. A cubic vertex with a loop would have
+its third edge forced to zero. Thus from now on cubic inputs with the
+initial flow are loopless.
+
+\subsection{Groups, colorings and suppression}\label{sec:conversion}
+
+For an integer nowhere-zero $4$-flow, orient the edges and assign
+signed integers of absolute value $1,2$ or $3$ with zero net outflow
+at every vertex. In a group flow, conservation is in the group and
+every assigned value must be nonzero. Write $K=\mathbb Z_2^2$, using
+$1,2,3$ for its three nonzero elements as binary vectors and $\oplus$
+for addition. The orientation does not matter in $K$.
+
+\begin{proposition}\label{prop:groups}
+For any graph the existence of a nowhere-zero $4$-flow is equivalent
+to that of a nowhere-zero $K$-flow and to that of a nowhere-zero
+$\mathbb Z/4\mathbb Z$-flow. For a cubic graph it is also equivalent
+to the existence of a Tait coloring.
+\end{proposition}
+\begin{proof}
+Reduce integer values modulo four for the first implication. For
+any abelian group of order four, the number of flows supported in
+$S\subseteq E$ (zeros allowed in $S$) is
+$4^{|S|-|V|+c(S)}$, where $c(S)$ counts components of $(V,S)$ including
+isolated vertices. Assign arbitrary values to the edges outside a
+spanning forest of $(V,S)$ but in $S$. Determine the forest values by
+stripping leaves, with the final equation automatic in each component.
+Inclusion-exclusion over forbidden zeros therefore gives the same
+nowhere-zero count for the two groups.
+
+For the reverse lift, each coordinate of a $K$-flow has even support
+at every vertex. Orient each of the two supports as a union of directed
+circuits. With respect to a fixed orientation of the whole graph this
+gives two integer flows $f_1,f_2$ with values $0,\pm1$.
+The flow $f_1+2f_2$ has absolute values at most three, and cannot
+vanish where at least one coordinate is nonzero. Finally, three
+nonzero elements of $K$ add to zero exactly when they are distinct.
+\end{proof}
+
+At a vertex of degree two the two values in a $K$-flow agree. Replacing
+a maximal series path by one edge preserves and reflects feasibility.
+We keep all parallel edges. A path returning to the same surviving
+vertex gives a loop and makes the cubic result uncolorable. A component
+consisting entirely of a circuit is discarded, since it can be given
+any constant nonzero value. This last convention includes a loop
+component. With the empty remainder regarded as colorable, we have
+\begin{equation}\label{eq:suppress}
+ e\text{ is white}\quad\Longleftrightarrow\quad
+ \text{the suppression of }G-e\text{ has a Tait coloring}.
+\end{equation}
+For example, suppressing after any deletion in $K_4$ produces three
+parallel edges. Deleting one edge of the two-vertex triple edge leaves
+a circuit. This accounts separately for the case excluded by the
+order restriction in the original connected coloring question
+\cite{HO}. Throughout we suppress paths with internal vertices of
+degree two, irrespective of any edge between the two surviving ends.
+
+\subsection{What was known}
+
+Hoffmann-Ostenhof's Black and White Cycle Conjecture \cite{BW}
+requires both a circuit consisting of white edges and the absence of
+an entirely black circuit. Either conclusion implies
+Conjecture~\ref{conj:main} on cubic graphs. The first supplies an edge
+directly, and the second does so since a finite cubic graph has a
+circuit.
+
+A \emph{bicolored circuit} uses two colors of a Tait coloring.
+A chord is an edge outside the circuit with both ends on it.
+We allow a chord parallel to a circuit edge. Diwan \cite[p.~2]{Diwan}
+discussed the stronger sufficient condition that some Tait coloring
+have a chord of a bicolored circuit, pointing out the planar and
+bipartite cases, the latter via H\"aggkvist's result on 2-factors.
+In particular the condition holds for Hamiltonian cubic graphs by
+alternating two colors on the Hamiltonian circuit. For clarity, if
+the chord $e$ has color $a$, add $a$ on $e$ and one of the two arcs
+between its ends. All vertex sums remain zero and only $e$ becomes
+zero. This gives the required flow on $G-e$.
+
+Mattiolo \cite[Theorem 1.2 and Corollary 1.7]{Mattiolo} proves the
+bipartite case and a deletion-set result. A graph with a nowhere-zero
+$4$-flow has a set of at most $|E|/6$ edges whose deletion leaves a
+nowhere-zero $3$-flow. In particular, in a nonbipartite cubic graph
+this set is nonempty. Indeed a nowhere-zero integer $3$-flow reduces
+modulo three to unit values after reorientation, so every cubic
+vertex is a source or sink. The bound on the set does not imply
+that some one edge suffices.
+
+Luo, Hao and Zhang \cite{LHZ} state the chord condition as their
+Conjecture 1.2, prove sufficiency in Lemma 1.3 and ask about equivalence
+at graph level in Conjecture 1.4. Their Theorems 1.6 and 4.1 give the
+chord condition in the Petersen-minor-free case and for class-I cubic
+graphs of girth at most seven, respectively. Their Theorem 5.1(1)
+also relates the existence of a graph with exactly one white edge to
+that of a graph with none. The source for these particular statements
+was the publisher's abstract, introduction and section previews. A
+complete text was unavailable. We make no assertion about the content
+of truncated statements. The accompanying search record gives the
+scope of the literature check.
+
+\subsection{An edge-by-edge criterion}\label{sec:factor}
+
+A 2-factor is a spanning collection of disjoint circuits. It is
+\emph{even} if all its circuits have even length. Its complement in
+a cubic graph is a perfect matching. We will also use the following
+odd-circuit alternative, related to the argument for $4$-flow-critical
+cubic graphs in the proof of \cite[Theorem 30]{Measures}.
+
+\begin{lemma}\label{lem:factor}
+For a loopless cubic graph and an edge $e=uv$, the graph $G-e$ has a
+nowhere-zero $4$-flow if and only if some 2-factor $F$ avoiding $e$
+satisfies
+\begin{equation}\label{eq:odd}
+ |E(C)|\equiv |\{u,v\}\cap V(C)|\pmod 2
+ \qquad\text{for each circuit }C\text{ of }F.
+\end{equation}
+Equivalently $e$ is a chord of an even 2-factor, or it joins the two
+odd circuits of a 2-factor with all other circuits even.
+\end{lemma}
+\begin{proof}
+Take a $K$-flow on $G-e$. At $u$ and $v$ there is one common value
+on each pair of remaining edges. Choose a linear coordinate which is
+one on both of these values. This is possible since any two distinct
+nonzero vectors form a basis, and the equal-value case imposes just
+one condition. Its support $F$ has degree two everywhere. An independent
+second coordinate is one on every edge outside $F$ except the missing
+edge, extended by zero. Along a circuit of $F$ the second bit changes
+at every vertex other than $u,v$, so \eqref{eq:odd} follows.
+Conversely assign the first bit to be the indicator of $F$, and the
+second as just described, starting either way on each circuit.
+Equation~\eqref{eq:odd} guarantees consistency. The unique zero is $e$.
+\end{proof}
+
+In the even alternative a Tait coloring is obtained by alternating
+two colors on each circuit. This also proves the converse to that
+interpretation of a chord. The other alternative can genuinely be
+needed for an \emph{individual} white edge, even in a colorable graph.
+Here is a small example. Use vertices $0,\ldots,11$ and order the
+edges as follows.
+\[
+\begin{array}{rrrrrr}
+(0,1)&(0,2)&(0,3)&(1,4)&(2,4)&(1,5)\\
+(2,6)&(3,7)&(5,7)&(3,8)&(6,8)&(4,9)\\
+(5,10)&(8,10)&(9,10)&(6,11)&(7,11)&(9,11).
+\end{array}
+\]
+For $e=(0,3)$ the following are Klein values in that order, with
+the zero recording the deletion.
+\[
+ \text{initial}\quad\texttt{123213312213132231}
+ \qquad
+ \text{deleted}\quad\texttt{110233212131123132}
+\]
+Index edges starting at zero. The perfect matchings containing $e$
+are precisely
+\[
+ \{2,3,6,8,13,17\},\quad
+ \{2,4,5,10,14,16\},\quad
+ \{2,5,6,11,13,16\}.
+\]
+To enumerate them, match vertex $1$ to $4$ or $5$. In the first
+case $2$ must use $6$ and $5$ must use $7$ or $10$.
+In the second case $2$ can use $4$ or $6$. Completing the remaining
+pairs gives the list. In all three complements the vertices $0,3$
+are on different circuits. The pairs of circuit lengths at $0,3$
+are $(7,5),(7,5),(4,8)$, respectively. Thus $e$ is never even a chord of an
+arbitrary 2-factor. Other edges of this same graph are bicolored
+chords, so the example leaves the graph-level question intact.
+
+\subsection{Pairs of perfect matchings}\label{sec:single}
+
+Here is another exact description that makes the two possible
+relations between the smoothed colors explicit. A matching is
+\emph{extendible} here if it is a color class of a Tait coloring.
+For a perfect matching this says precisely that its complement
+is even.
+
+\begin{proposition}\label{prop:single}
+In a loopless cubic graph let $e=uv$. The following are equivalent.
+\begin{enumerate}
+\item A nowhere-zero Klein flow on $G-e$ uses the same value
+at both degree-two vertices.
+\item Two perfect matchings of $G$ have intersection $\{e\}$.
+\item $G-\{u,v\}$ has an even $2$-factor, allowing an empty factor
+on an empty graph.
+\end{enumerate}
+Moreover $G-e$ has a nowhere-zero $4$-flow if and only if item~2
+holds or $e$ is a chord of a bicolored circuit in some Tait coloring
+of $G$.
+\end{proposition}
+\begin{proof}
+Omit the common value in item~1. The edges of the two remaining
+values give an even factor on the remaining vertices. Conversely
+alternate two values on such a factor and use the third everywhere
+else in $G-e$. The two alternating matchings on the factor, each
+augmented by $e$, give item~2. Conversely, removing $e$ from both
+perfect matchings gives two disjoint perfect matchings on the
+remaining vertices, hence item~3.
+
+For the final assertion take a flow on $G-e$ with different
+values $a,b$ at $u,v$, respectively. The edges with these two
+values form a union of circuits. If $u,v$ are on different
+circuits, interchanging $a,b$ on the first gives item~1.
+If they are together, add $a\oplus b$ along one arc and on $e$,
+starting with value zero on $e$. This gives a Tait coloring in
+which the same circuit is bicolored and has chord $e$. Conversely,
+the chord argument of Section~\ref{sec:start}
+gives a deletion flow, as does item~1.
+\end{proof}
+
+More precisely, fix a perfect matching $M$ containing $e$.
+Write $c$ for the number of circuits in its complement and $h$
+for the number meeting $\{u,v\}$. The number of perfect matchings
+$M'$ with $M\cap M'=\{e\}$ is either zero or $2^{c-h}$.
+Indeed, after choosing $e$, the remaining matching edges of $M'$
+must come from the complementary circuits with $u,v$ removed.
+Untouched circuits must be even and then give two choices each.
+The remaining paths must have even order and then give one choice
+each. For $h=2$ this is exactly the odd-pair alternative of
+Lemma~\ref{lem:factor}. For $h=1$ one needs an even factor with
+$u,v$ an odd distance apart along their circuit. Thus the pairs
+in item~2 with at least one extendible matching detect precisely
+these odd-distance chords. In $K_4$ every edge is a chord at
+even distance and no two perfect matchings share just one edge.

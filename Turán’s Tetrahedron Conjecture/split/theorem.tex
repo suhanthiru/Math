@@ -1,0 +1,227 @@
+\section{A sharp bound for six colours}\label{sec:sixcolours}
+
+A \emph{template} on \(m\) colours is a set of size-three multisets of
+colours. Its blow-up takes distinct vertices as a triple precisely when
+their multiset of colours is in the template. Call a template admissible
+if every blow-up is tetrahedron-free. Thus repeated colours are allowed
+in the template even though the resulting hypergraphs are simple.
+Write \(A_{ijk}\) for the symmetric \(0,1\) membership tensor. For
+nonnegative \(x_i\) of sum one, the limiting density is
+\[
+ p(x)=\sum_{i,j,k} A_{ijk}x_ix_jx_k .
+\]
+The sum uses ordered indices. In particular an \(iij\) type, \(i\ne j\),
+contributes \(3x_i^2x_j\). This formula follows by sampling three
+vertices independently, since coincidences of vertices have vanishing
+probability in growing blow-ups with the indicated limiting proportions.
+
+\medskip\noindent
+\textbf{Theorem (computer-assisted).}
+For every admissible template on at most six colours and every real
+probability vector \(x\), one has \(p(x)\le 5/9\).
+A template attains this bound for some weights if and only if it contains
+a \emph{cyclic core}, consisting of the four types \(abc,aab,bbc,cca\)
+on three distinct colours. Every vector attaining \(5/9\) is a convex
+combination of uniform probability vectors on cyclic cores in its
+support. In particular each of its coordinates is at most \(1/3\).
+
+\medskip
+The cyclic three-colour template gives sharpness. The search allows
+all choices of types after splitting one or more parts, including types
+that change the original adjacencies. The three-colour case also has a
+direct proof in Theorem~5.1 of the working report at
+\url{https://www.erdosproblemaday.com/report/500}.
+We make no claim of priority for the six-colour bound.
+
+\subsection{Two obstructions at a maximum}
+
+Suppose the upper bound fails and take the smallest number \(m\) admitting a
+counterexample. Enlarge its type set to an inclusion-maximal admissible
+one on the same colours. The maximum of \(p\) on the simplex exists by
+compactness, and its value still exceeds \(5/9\). Every maximizer has
+full support, since deleting a zero-weight colour preserves admissibility
+and the objective.
+
+Let \(D\) be the symmetric trilinear form with entries
+\(D_{ijk}=5-9A_{ijk}\) and let \(e_i\) denote the standard basis.
+At a maximizer \(x\), the partial derivatives of \(p\) are equal, and
+their average with weights \(x_i\) is \(3p(x)\). Consequently
+\begin{align}
+ D(e_i,x,x)&=5-9p(x)<0 \qquad (1\le i\le m),\label{eq:split-degree}\\
+ D(v,v,x)&>0 \qquad \bigl(v\ne0,\ \textstyle\sum_i v_i=0\bigr).
+ \label{eq:split-curvature}
+\end{align}
+Indeed, \(D(x+tv,x+tv,x+tv)\) has an interior minimum at \(t=0\)
+on the feasible segment. Its second derivative there is \(6D(v,v,x)\).
+If this vanishes then the cubic coefficient must vanish too, since both
+signs of small \(t\) are feasible. The polynomial would be constant up
+to a boundary point of the simplex, contradicting minimality of \(m\).
+This strictness uses the choice of support.
+
+\medskip\noindent
+\textbf{Three-anchor lemma.}
+In any number of colours, fix three indices \(a,b,c\) and put
+\(L_{ij}=A_{aij}+A_{bij}+A_{cij}\). Suppose the colours can be grouped
+into three classes so that \(L_{ij}\le 1\) within each class, including
+on the diagonal, and \(L_{ij}\le 2\) otherwise. Then a full-support
+stationary point on the simplex has value at most \(5/9\).
+
+\medskip\noindent
+\emph{Proof.}
+Let \(s_1,s_2,s_3\) be the total masses of the classes. Stationarity
+makes the three link densities equal to \(p(x)\), so
+\[
+ 3p(x)=\sum_{i,j}L_{ij}x_ix_j
+ \le 2-\sum_{u=1}^3s_u^2\le \frac53 .
+\]
+In fact, if \(p(x)\ge5/9-\varepsilon\) and
+\(B_{ij}\) is the corresponding cap \(1\) or \(2\), then
+\[
+ \sum_u(s_u-1/3)^2+\sum_{i,j}(B_{ij}-L_{ij})x_ix_j
+ =\frac53-3p(x)\le 3\varepsilon.
+\]
+This gives a quantitative conclusion under the stated anchor and
+stationarity hypotheses. \(\square\)
+
+A slightly more general obstruction needs only \(L_{ii}\le1\),
+\(L_{ij}\le2\), and that the graph of pairs with \(L_{ij}=2\) has no
+four-clique. Indeed, its ordered edge mass is at most \(2/3\). To see
+this, transfer the combined mass of two nonadjacent positive-weight
+vertices to whichever has greater weighted degree. This does not decrease
+edge mass and eventually leaves a clique, where the bound follows from
+Cauchy--Schwarz. Thus the sum of the three link densities is at most \(1+2/3\).
+Either obstruction applies to the entire positive support of a
+maximizer after all zero-weight colours have been removed.
+
+\subsection{Exact coverage and cone certificates}
+
+Admissibility is equivalent to three elementary tests, by considering
+all colour multisets of four vertices.
+\begin{enumerate}
+\item No \(iii\) is present, and the arcs \(i\to j\) representing
+\(iij\) contain no opposite pair.
+\item A rainbow type \(ijk\) with all indices distinct forbids both
+\(i\to j\) and \(i\to k\) being present together, for each choice of
+the common tail in the triple.
+\item The rainbow triples themselves contain no tetrahedron.
+\end{enumerate}
+For example a violation of the second test gives a tetrahedron of
+colours \(i,i,j,k\). Conversely, the multiplicity partitions
+\(4,3+1,2+2,2+1+1,1+1+1+1\) are all covered by these tests.
+
+The search enumerates arc systems up to relabelling, then deletes
+rainbow triples to break every remaining tetrahedron. An independent
+checker reverses the order. It enumerates all subsets of the
+\(\binom m3\) rainbow triples, discards tetrahedra and takes permutation
+orbits. For each orbit representative it constructs a graph on the
+\(m(m-1)\) possible arcs, joining two arcs when they are compatible
+under the first two tests. It enumerates maximal cliques using the
+Bron--Kerbosch algorithm and retains a clique exactly when no additional
+rainbow triple is possible. Every maximal template is thereby tested.
+The checker maps each verified record by \emph{all} permutations taking
+its rainbow set to the representative, then checks exact set equality
+with this independent list of arc masks.
+
+Records use either the three-anchor lemma or a binary tree of cones.
+Start with the nonnegative orthant generated by the standard basis.
+At a node with rays \(r_1,\ldots,r_m\), select \(i\ne j\).
+In one child replace \(r_i\) by \(r_i+r_j\), in the other replace
+\(r_j\) by the same sum. For coefficients \(\lambda\ge0\) in the
+parent cone, subtracting \(\min(\lambda_i,\lambda_j)\) from both
+coefficients and using that amount on the new ray proves coverage.
+At each leaf one of the following certificates is checked.
+\begin{itemize}
+\item For some \(v=e_i-e_j\), one has \(D(v,v,r_a)\le0\) for all \(a\).
+This contradicts \eqref{eq:split-curvature} throughout the cone.
+\item For some \(y\) equal to a standard basis vector or a current ray,
+one has \(D(y,r_a,r_b)\ge0\) for every \(a,b\), with strict inequality
+when \(a=b\). By bilinearity \(D(y,x,x)>0\) for every nonzero vector
+in this cone, contradicting
+\eqref{eq:split-degree} because \(y\) is nonzero and nonnegative.
+\end{itemize}
+Thus all possible full-support counterexamples are excluded, proving
+the upper bound. The table gives the replay counts. Records can repeat an
+isomorphism class. The labelled column counts distinct maximal templates
+with colours distinguished. Nodes exclude records proved by anchors.
+\begin{center}
+\begin{tabular}{r|rrrrr}
+\(m\)& Rainbow orbits & Labelled & Records & Anchors & Nodes\\ \hline
+1&1&1&1&0&1\\
+2&1&2&1&0&3\\
+3&2&11&3&1&4\\
+4&4&224&13&4&41\\
+5&23&27\,589&274&88&6\,400\\
+6&964&29\,099\,574&43\,752&11\,335&5\,529\,187
+\end{tabular}
+\end{center}
+
+Run \texttt{node split/check.cjs} from the project root. The checker
+uses the bundled \texttt{split/cones.txt.gz} and no external packages.
+The uncompressed SHA-256 digest, split across two lines, is
+\begin{center}\ttfamily
+d825512e56d371d07b51d448f6932737\\
+52e0800ca951641e2a811ab19edd2868
+\end{center}
+The checker rebuilds the forms at the leaves from the rays and the
+membership tensor. It enforces a ray mass bound of \(10^4\), so all
+integer contractions and partial sums have magnitude at most
+\(5\cdot10^{12}<2^{53}\) and are exactly representable. The largest
+observed mass is 26 and the maximum tree depth is 29. The optional
+command \texttt{node split/search.cjs} regenerates the trace. Only
+the search uses a floating-point score to choose subdivisions.
+
+As a separate test, \texttt{node split/tests.cjs} checks that damaged
+records and incomplete coverage are rejected. It also enumerates all
+\(2^{20}\) four-colour templates directly using multisets, finding
+\(5\,689\) admissible and \(224\) maximal admissible templates.
+
+\subsection{Decomposing equality cases}
+
+Suppose \(p(x)=5/9\). Delete zero-weight colours. On the remaining
+support the template is already maximal, since adding a type would
+strictly increase \(p(x)\), contradicting the upper bound just proved.
+We argue by induction on support size. Stationarity gives
+\(D(e_i,x,x)=0\) for every remaining colour, so the strict diagonal
+checks rule out every degree leaf.
+
+At a curvature leaf, the second derivative condition for a maximum
+of \(p\) gives \(D(v,v,x)\ge0\), while the certificate gives the
+reverse inequality. As in the proof of \eqref{eq:split-curvature},
+the polynomial on the line \(x+tv\) is constant. Both endpoints of
+its intersection with the simplex have smaller support and \(x\)
+is a convex combination of the two endpoints.
+
+For an anchor record, the checker additionally verifies that the
+anchors form a cyclic core and lie in different groups. Let \(y\) be
+uniform on the anchors. By equality in the three-anchor lemma,
+\(L_{ij}=B_{ij}\) for every \(i,j\), since all retained weights are
+positive. Write \(A(u,v,w)=\sum_{i,j,k}A_{ijk}u_iv_jw_k\).
+Stationarity gives \(A(y,x,x)=5/9\). Also
+\[
+ A(y,y,x)=\frac13\sum_{i,j}y_i x_j L_{ij}=\frac59,
+\]
+since \(y\) assigns \(1/3\) to each group. Together with
+\(p(x)=p(y)=5/9\), this makes the polynomial constant on the entire
+line through \(x\) and \(y\) when \(x\ne y\). If there are more than
+three colours in the support, the segment from \(y\) to \(x\) extends
+past \(x\) to a boundary point. This again writes \(x\) as a convex
+combination of two smaller-support equality vectors. With just three
+colours the groups are singletons, so the equality \(s_u=1/3\) forces
+\(x=y\). The induction proves the decomposition, and the uniform
+weight on any cyclic core proves attainability.
+
+The convex combination condition alone is insufficient. For example,
+two disjoint cyclic cores with no mixed types give density \(5/36\)
+at the midpoint of their two uniform distributions.
+There is an exact recursive description. Start with uniform vectors
+on cyclic cores. Combine two previously obtained vectors \(u,v\)
+in any convex proportion when \(A(u,u,v)=A(u,v,v)=5/9\).
+Expansion proves every such combination is optimal. Conversely, every
+segment used in the induction has constant value \(5/9\), so comparing
+coefficients gives both mixed equalities for its endpoints. Therefore
+these operations generate precisely the equality vectors.
+
+A consequence for larger templates is that any value above \(5/9\)
+requires at least seven positive-weight colours. The argument supplies
+no upper bound of \(5/9\) for unrestricted support.
+

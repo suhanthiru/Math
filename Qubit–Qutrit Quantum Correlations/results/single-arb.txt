@@ -1,0 +1,3 @@
+replayed 405 positive definite 316 nonpositive matrices 89
+binary64 negative lower 32 negative grouped direct 56 including positive definite 55
+least lower, least actual gap [1.37692541345954267663935130461463532465266155713535931991782652e-21 +/- 3.41e-84] [5.435300741153537765854209295065158966179160606702108488732735e-22 +/- 4.71e-83]

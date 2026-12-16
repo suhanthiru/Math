@@ -1,0 +1,346 @@
+\section{Two binary partitions of the qutrit readouts}\label{sec:binary}
+
+For $q\in Q$ and $r\in R$, consider the binary questions
+$\mathcal Q=\{P_q,I-P_q\}$ and $\mathcal F=\{P_r,I-P_r\}$.
+This section removes all assumptions on the state in the problem
+with these readouts. It also gives a sufficient condition for
+the original problem in terms of its two tables alone.
+
+\begin{theorem}[Two binary partitions]\label{thm:binary}
+For every state of a qubit and a qutrit one has
+\begin{equation}\label{eq:binary}
+               G_2=I(A:B)-I(Z:\mathcal Q)-I(X:\mathcal F)\ge0.
+\end{equation}
+More generally, on any finite Bob it suffices that $P_q,P_r$ be
+rank-one projections with $\Tr P_qP_r=1/3$. The inequality is
+strict for faithful nonproducts with both qubit biases nonzero.
+\end{theorem}
+\begin{corollary}\label{cor:degenerate}
+CQC holds for the original two qutrit bases if, within each of
+the two tables, Bob's three columns give at most two distinct
+conditional readout laws on Alice. Zero columns can be ignored.
+Consequently at any violation at least one table has three
+distinct conditional laws.
+\end{corollary}
+\begin{proof}
+In each table choose a singleton leaving equal conditional laws
+on the two remaining columns of positive mass, if there are two.
+This merging preserves the two classical informations by the
+chain rule.
+\end{proof}
+In particular \eqref{eq:trattach} holds as a sign claim for
+\emph{arbitrary} $\Psi$ on the plane and arbitrary $\tau$.
+The full tables are then recovered by a fair split of the
+nonsingleton outcome. We retain Theorem~\ref{thm:trattach} for
+its quantitative margin.
+
+\begin{example}\label{ex:binary}
+In the plane coordinates of the example after
+Corollary~\ref{cor:commuting} take
+\[
+\begin{split}
+ 4\Psi={}&(I+(X+Z)/8)\otimes I+I\otimes Z_B/32
+          +Z\otimes Z_B/2+3 X\otimes F/8-Y\otimes Y_B/2,\\
+ 2\tau={}&I+X/10+Z/4,\qquad
+ \rho=\tfrac12\Psi+\tfrac12\tau\otimes P_{w_0}.
+\end{split}
+\]
+The same lower eigenvalue calculation now subtracts another
+$1/32$ and remains strictly positive. The singlet expectation
+of the partial transpose on the plane is unchanged and negative.
+Both qubit biases are positive, and the rank is six.
+The plane marginal is $(I+Z_B/32)/2$, which does not commute
+with $F$. The $X$ conditional biases at $r,r^\perp$ are
+different since the coefficient of $F$ is $3/8$.
+Thus \eqref{eq:comm} fails, but Corollary~\ref{cor:degenerate}
+applies. Direct evaluation gives the values recorded in
+\path{results/binary-comparisons.txt}.
+\end{example}
+
+\subsection{Two lower bounds after a merge}
+
+Pinch into $W=\operatorname{span}\{q,r\}$ and $W^\perp$ and
+replace $W^\perp$ by a single flag $w_0$. These operations on
+Bob preserve both binary tables and cannot increase quantum
+information. Use a faithful state and suppose the flag has
+positive mass. The no-flag case is Theorem~\ref{thm:oblique}.
+In coordinates $q,q',w_0$ with $r=(q+\sqrt2 q')/\sqrt3$ we now have
+\[
+ \rho=\lambda\Psi+(1-\lambda)\tau\otimes P_{w_0},\qquad
+ \beta=\rho_B=\lambda\beta_0+(1-\lambda)P_{w_0},\quad
+ \beta_0=\Psi_B,\quad 0<\lambda<1 .
+\]
+In this proof $\lambda$ always denotes plane weight.
+We take $x,z>0$ by changing signs. Fair laws are covered by
+the fair-readout theorem of~\cite{zq}. If either measured
+information vanishes use data processing. For a faithful
+nonproduct with $xz\ne0$ equality in this argument is
+impossible by refining Bob's projective measurement and using
+Lemma~\ref{lem:saturation} on the original state.
+
+Write $a=\langle q|\beta_0|q\rangle$, $b=\langle r|\beta_0|r\rangle$
+and set
+\[
+ p=\lambda a,\qquad t=\lambda b,\qquad A=a(1-p),\quad B=b(1-t).
+\]
+Reuse $P,C,T_-,H$ in the $X$ eigenbasis of Alice as in
+Lemma~\ref{lem:odd}. For the two projections $E_1=P_q,E_2=I-P_q$
+let
+\[
+ p_1=p,\quad p_2=1-p,\qquad
+ x_i=\Tr HE_i/p_i,\quad z_i=2\Tr CE_i/p_i,\quad y_i=\Re z_i .
+\]
+Thus $x,z$ are the means of $x_i,y_i$. Define
+\[
+ P_1=x_1-x_2,\quad U_1=y_1-y_2,\quad
+ V=p(1-p)P_1^2,\qquad K=H-x\beta.
+\]
+Let $R_1$ be the difference of the two conditional $X$ biases
+for $\mathcal F$, singleton first. Define a centered test $J$,
+a quadratic cost $V_0$ and a loss $\mathcal L$ by
+\begin{align*}
+ J&=P_{q'}-\frac{\lambda(1-a)}{1-\lambda}P_{w_0},\qquad
+ V_0=\frac{(\Tr KJ)^2}{\Tr\beta J^2},\\
+ \mathcal L&=\mathcal K_\beta(K)-t(1-t)R_1^2 .
+\end{align*}
+Here $V_0$ is the variance of the conditional $X$ biases
+within the merged column, multiplied by its probability.
+The metric loss is nonnegative and bounded by twice the
+information loss in reading $X$ with $\mathcal F$, by the
+proof of Lemma~\ref{lem:metric}.
+
+Let $E_*$ be as in Lemma~\ref{lem:odd} with the two probabilities
+above, and put
+\[
+ E_{\rm r}=2\left(\sum_i p_i k_0(x_i,y_i)-k_0(x,z)\right),\qquad
+ w=T(x_2^2+y_2^2)-T(x_2^2).
+\]
+We use two estimates,
+\begin{align}
+ 2G_2&\ge\mathcal L+E_{\rm r}+wV_0,\label{eq:binmerge}\\
+ 2G_2&\ge\mathcal L+E_*+\mathcal R .\label{eq:binodd}
+\end{align}
+For \eqref{eq:binmerge} use crossed pinching with the three
+outcomes $q,q',w_0$ and the $X$ readout. In
+$I(A:q,q',w_0)-I(X:q,q',w_0)$ the part on the binary partition,
+less $I(Z:\mathcal Q)$, is at least $E_{\rm r}/2$ by conjugation
+averaging. Within the merged column use \eqref{eq:commonstrong}
+at $(x_2,y_2)$ on the conditional qubits at $q',w_0$.
+This gives $wV_0/2$, with signs and zero biases covered by
+reflection and continuity. It leaves the information loss
+in the other setting to pay for $\mathcal L/2$.
+
+For \eqref{eq:binodd} use the proof of Lemma~\ref{lem:odd}
+with the two classical outputs of $\mathcal Q$. The formula
+\eqref{eq:oddintegral} still holds, with $D_u=\sum_i z_i
+E_i/(1+u x_i)$. Indeed the diagonal cancellation there now
+uses $\Tr E_i(2C-M_u D_u)=0$ for both $i$. When $V>0$ put
+\[
+ \eta=\frac{2\langle q|(H-x_0\beta)|q'\rangle}{P_1\sqrt{p(1-p)}},
+ \qquad x_0=(x_1+x_2)/2 .
+\]
+The odd test on the entries $q,q'$ gives
+\begin{equation}\label{eq:binodd2}
+       \mathcal R\ge V|\eta|^2 B_*/3 .
+\end{equation}
+To see this, in \eqref{eq:wloss} increase the two denominators
+by replacing $P_{q'q'}$ and $(T_-)_{q'q'}$ by $\Tr PE_2$ and
+$\Tr T_-E_2$. The entries in the numerators are unchanged.
+The resulting expression is exactly the one used for
+Lemma~\ref{lem:oblchord} with probabilities $p,1-p$.
+Its determinant calculation allows arbitrary off-diagonal entries.
+
+Suppose now $G_2\le0$ and both measured informations are positive.
+The signs can be fixed using \eqref{eq:binmerge}. We have
+$U_1,R_1\ne0$. By Lemma~\ref{lem:direction},
+\begin{equation}\label{eq:binnegative}
+ P_1U_1<0,\qquad
+ -E_{\rm r}\le k V,\qquad k=43/200 .
+\end{equation}
+Indeed if $P_1U_1\ge0$, the two tangent remainders at the mean
+are strictly positive. These arguments also apply with the two
+settings exchanged. We shall use a further scalar inequality,
+proved in Appendix~\ref{sec:bincheck}.
+\begin{lemma}[Increasing first coordinate]\label{lem:inc}
+Under $P_1>0$, $U_1<0$, $x,z>0$ one has
+\begin{equation}\label{eq:bininc}
+                -E_{\rm r}\le V\,\frac{3w}{1+34w/5}.
+\end{equation}
+\end{lemma}
+
+\subsection{The metric on the plane and the flag}
+
+We give the calculation in a form that separates the conditions
+on the two observed laws from the geometry of Bob's marginal. Put
+\begin{gather*}
+ u=a+3b-2,\quad v=3a+b-2,\qquad
+ m=(2a-1)^2+u^2/2=(2b-1)^2+v^2/2\le1,\\
+ \delta_0=\tfrac13+\tfrac4{45}m,\qquad
+ L=\delta_0 u^2/8,\quad N=\delta_0 v^2/8,\\
+ D_0=(a+b-2/3)/2+\delta_0 uv/8,\quad D=D_0-\lambda ab .
+\end{gather*}
+Use $\widehat Q=P_q-pI,\ \widehat R=P_r-tI$.
+The Gram matrix of $\widehat Q,\widehat R,J$ for
+$\Omega_\beta$, divided by $\lambda$, is bounded above by
+\begin{equation}\label{eq:bingram}
+  \begin{pmatrix}
+       A-L&D&L\\
+       D&B-N&b-D_0\\
+       L&b-D_0&W_0-L
+  \end{pmatrix},
+ \qquad W_0=\frac{(1-a)(1-p)}{1-\lambda}.
+\end{equation}
+Indeed the arithmetic form is $\Tr\beta H_0^2/\lambda$ on a
+Hermitian test $H_0$. For real tests with no plane--flag entries,
+subtract at least $\delta_0$ times the square of
+\[
+ \sigma(H_0)=\frac{u}{\sqrt8}\big((H_0)_{11}-(H_0)_{22}\big)
+                      -(2a-1)(H_0)_{12}
+\]
+in the real plane coordinates. This follows by the proof of
+\eqref{eq:realgram}, since $\Re(\beta_0)_{12}=u/\sqrt8$,
+and the squared Bloch length is at least $m$. Also
+$\delta(s)\ge1/3+4s/45$ by the positive representation of
+$f_0(\sqrt s)/s$ in Lemma~\ref{lem:mean} and the first two
+coefficients. The three values of $\sigma$ are
+$u/\sqrt8,-v/\sqrt8,-u/\sqrt8$.
+Computing the arithmetic entries proves \eqref{eq:bingram}.
+
+For $\ell>0$ define the test $\mathcal B(\ell,w)$ by
+\begin{align}
+ &(1-\ell)(C_0+\omega C_2)>\ell(C_1-\omega C_3),
+ \qquad \omega=w/(1+w),\label{eq:bintest}\\
+ C_0&=A N,\qquad C_1=D^2-LN,\notag\\
+ C_2&=\frac{a(1-\lambda)}{1-a}\big[(b-D_0)^2-LN\big],\qquad
+ C_3=\frac{(1-\lambda)L b^2(1-p)}{1-a}.\notag
+\end{align}
+Use $\mathcal B'$ for the exchanged data. For $V>0$,
+\begin{equation}\label{eq:binpay}
+     \mathcal B(\ell,w)\quad\Longrightarrow\quad
+                 \mathcal L+w V_0>\ell V .
+\end{equation}
+In fact the added penalty gives the same dual correction as in
+\eqref{eq:raretest}. Put $j=\omega/(W_0-\omega L)$.
+The corrected upper Gram matrix on the first two tests has
+diagonal entries $A-L-jL^2,B-N-j(b-D_0)^2$ and off-diagonal
+entry $D-jL(b-D_0)$. It lies strictly below
+$\diag(A/\ell,B)$ when \eqref{eq:bintest} holds and $\ell<1$,
+the only range used here. To verify this, the first diagonal
+difference is positive. Multiply the determinant of the difference by
+$\ell(W_0-\omega L)/W_0$, expand and use
+$D+b-D_0=b(1-p)$. This gives precisely the left side minus the right side
+in \eqref{eq:bintest}. Testing on
+$\ell P_1\widehat Q+R_1\widehat R$ gives \eqref{eq:binpay}.
+
+Neither $\mathcal B(k,0)$ nor $\mathcal B'(k,0)$ can hold
+under our supposition, by \eqref{eq:binnegative} and
+\eqref{eq:binmerge}. Furthermore $DP_1R_1>0$. Otherwise the
+uncorrected Gram bound on $P_1\widehat Q+R_1\widehat R$
+gives $\mathcal K_\beta(K)\ge V+t(1-t)R_1^2$, a contradiction.
+
+\subsection{Closing the two cases}
+We state the remaining interval comparisons. All their inputs
+are rational, apart from square roots evaluated by integer
+bounds. The two programs and details of the covers are in
+Appendix~\ref{sec:bincheck}.
+
+\begin{lemma}\label{lem:geometry}
+Suppose $0<a,b,\lambda<1$, $m\le1$, and both tests at $(k,0)$
+fail.
+\begin{enumerate}
+\item If $D<0$, then $5/16\le p\le11/16$ and
+\begin{equation}\label{eq:binroot}
+ \sqrt{p(1-p)}
+ \left(\frac43+u(1-2t)-\frac{u(1-2p)D}{A}
+                        -\delta_0(2a-1)v\right)
+      +\sqrt{2\delta_0 A}\,|v|>\frac{14\sqrt8}{5}|D|.
+\end{equation}
+\item If $D>0$ and $\mathcal B(\min\{k,3w/(1+34w/5)\},w)$
+fails for some $w>0$, then $t\le1/25$ and $w<3/20$.
+For every $w'\ge0$ the exchanged cost in \eqref{eq:binpay}
+is strictly greater than the exchanged variance times
+\[
+ \begin{cases}
+ \min\{k,3/20+9w'/10\}, &w<49/500,\\
+ \min\{k,7/40+13w'/20\}, &w\ge49/500 ,
+ \end{cases}
+\]
+provided the exchanged variance is positive.
+\end{enumerate}
+\end{lemma}
+
+\paragraph{Negative $D$.}
+Let $X_B$ be the Pauli matrix on $W$, extended by zero.
+Use
+\[
+ U=X_B-\frac{u(1-2p)}{\sqrt8 A}\widehat Q,\qquad
+ T_c=\frac{14}{5\sqrt A}\widehat Q+c\sqrt\lambda U,\quad 0\le c\le1 .
+\]
+The arithmetic form, still divided by $\lambda$, makes
+$U$ orthogonal to $\widehat Q$ with squared norm at most one.
+Thus the upper Gram form used for \eqref{eq:bingram} has
+value at most $196/25+1$ on $T_c$. Its cross entry with
+$\widehat R$ is
+\[
+  \frac{14 D}{5\sqrt A}+
+  c\sqrt{\lambda/8}
+ \left(\frac43+u(1-2t)-\frac{u(1-2p)D}{A}
+                        -\delta_0(2a-1)v\right).
+\]
+Indeed the arithmetic pairing of $X_B$ with $\widehat R$ is
+$\sqrt2/3+u(1-2t)/\sqrt8$ and $\sigma(X_B)=1-2a$.
+By \eqref{eq:binroot} the entry can be made at most
+$\sqrt{2N}$ in absolute value, choosing zero if it changes sign.
+Cauchy--Schwarz in the metric now gives
+\[
+                 (\Tr KT_c)^2\le 11\lambda\,\mathcal L .
+\]
+For detail, the upper Gram on $T_c,\widehat R$ is bounded
+by $\diag(11,B)$, since $(11-1-196/25)N\ge2N$.
+Use the dual inequality with this diagonal upper bound and
+subtract the second term from $\mathcal K_\beta(K)$.
+On the other hand
+\[
+   \Tr KT_c=\lambda\sqrt A\,P_1(14/5+c\Re\eta).
+\]
+It follows that $\mathcal L/V\ge(14/5-|\eta|)_+^2/11$.
+Now \eqref{eq:binodd}--\eqref{eq:binodd2} and the proof of
+Theorem~\ref{thm:oblique} for $|2p-1|\le3/8$ give
+$G_2>0$.
+
+\paragraph{Positive $D$.}
+Since $P_1R_1>0$ and $P_1U_1<0$, the differences in the
+first coordinate in the two versions of \eqref{eq:binnegative}
+have opposite signs. Exchange the settings so $P_1>0$.
+Then $U_1<0$ and $y_2>z>0$. Lemma~\ref{lem:inc} and
+\eqref{eq:binnegative} imply failure of the test in part 2
+of Lemma~\ref{lem:geometry}. Since $w\ge T(z^2)-1$, this gives
+$z<3/5$, and even $z<1/2$ for $w<49/500$. Use the first
+eight terms of $T$ at $9/25,1/4$, respectively.
+
+In the exchanged setting the first coordinate decreases from
+its mean $z$ to its value on the singleton $r$. At the merged
+column it is at least $z$, and the second coordinate there
+is at least $(x-t)/(1-t)$. Thus the exchanged penalty satisfies
+\begin{equation}\label{eq:binw}
+ w'\ge \frac{M^2}{3(1-e)(1-e/5)},\qquad
+ M=\frac{(25x-1)_+}{24},\qquad e=z^2+M^2/2 ,
+\end{equation}
+by \eqref{eq:tslope} below. If $x\le16/25$, the negative
+of the exchanged $E_{\rm r}$ divided by its variance is at
+most $\min\{k,\max(L(z,x),M(z^2,x^2))\}$ by applying
+Lemma~\ref{lem:direction} at the mean to both columns.
+Here $L,M$ with arguments are the functions in
+\eqref{eq:dec}--\eqref{eq:inc}.
+For $x>16/25$ use $k$.
+Appendix~\ref{sec:bincheck} verifies that the corresponding
+coefficient in Lemma~\ref{lem:geometry} with \eqref{eq:binw}
+covers this upper bound. This contradicts \eqref{eq:binmerge}
+in the exchanged direction.
+
+\begin{proof}[Completion of Theorem~\ref{thm:binary}]
+The two cases exhaust the possibilities for $D$ at a putative
+nonpositive gap with both measured informations positive.
+The argument gives strictness for faithful states. Approximation
+gives the claimed nonnegative sign for all states.
+\end{proof}

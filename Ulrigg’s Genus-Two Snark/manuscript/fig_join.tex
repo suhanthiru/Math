@@ -1,0 +1,40 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[graph]
+\foreach \x in {0,4.3}{
+ \begin{scope}[xshift=\x cm]
+ \fill[mist] (0,0) circle (.73);
+ \draw[stone,dashed] (0,0) circle (.73);
+ \draw[forte] (0,-1.1)--(0,1.1);
+ \draw[cut] (-1.1,0)--(1.1,0);
+ \foreach \ang in {0,90,180,270} \node[vtx] at (\ang:1.1){};
+ \node[vtx] at (0,0) {};
+ \end{scope}}
+\foreach \ang/\t in {90/u_1,0/v_1,270/u_2,180/v_2}
+ \node at (\ang:1.43) {$\t$};
+\node at (-.28,.27){$z$};
+\begin{scope}[xshift=4.3cm]
+\foreach \ang/\t in {90/a_1,180/b_1,270/a_2,0/b_2}
+ \node at (\ang:1.43) {$\t$};
+\node at (.29,.27){$z'$};
+\end{scope}
+\begin{scope}[xshift=8.85cm]
+\fill[mist] (-.48,-1.15) rectangle (.48,1.15);
+\draw[stone,dashed] (0,-1.15)--(0,1.15);
+\foreach \y/\u/\a/\sty in {.9/u_1/a_1/forte,.3/v_1/b_1/cut,-.3/u_2/a_2/forte,-.9/v_2/b_2/cut}{
+  \draw[\sty] (-1.05,\y)--(1.05,\y);
+  \node[vtx] at (-1.05,\y) {};
+  \node[vtx] at (1.05,\y) {};
+  \node[left] at (-1.1,\y) {$\u$};
+  \node[right] at (1.1,\y) {$\a$};
+}
+\end{scope}
+\node[panel] at (0,-2.02){Contraction site};
+\node[panel] at (4.3,-2.02){Subdivision site};
+\node[panel] at (8.85,-2.02){Joined ends};
+\end{tikzpicture}
+\caption{An alternating attachment. Read clockwise from $u_1$ on the
+left and counterclockwise from $a_1$ in the middle. The right panel
+cuts the joining annulus open between its last and first bands.}
+\label{fig:join}
+\end{figure}

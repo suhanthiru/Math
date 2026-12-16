@@ -1,0 +1,82 @@
+Testing 21 3 63 23 693 21 1 15
+Pivot 3 63 23 0
+Testing 21 4 84 23 966 21 2 11
+Pivot 4 84 23 0
+Pivot 4 84 23 1
+Pivot 4 84 23 2
+Pivot 4 84 23 3
+Pivot 4 84 23 4
+Testing 21 4 84 24 966 21 2 11
+Pivot 4 84 24 0
+Testing 21 5 106 23 1185 20 3 8
+Pivot 5 106 23 0
+Pivot 5 106 23 1
+Testing 21 5 105 22 1221 19 2 8
+Pivot 5 105 22 0
+Pivot 5 105 22 1
+Pivot 5 105 22 2
+Pivot 5 105 22 3
+Pivot 5 105 22 4
+Pivot 5 105 22 5
+Pivot 5 105 22 6
+Pivot 5 105 22 7
+Pivot 5 105 22 8
+Pivot 5 105 22 9
+Pivot 5 105 22 10
+Beyond 21 (5, 105, 22, 1221, 19, 2, 8) ((0, 0, 0, 0, 0), (1, 1, 2, 3, 3), 10, [3, 3, 4, 5, 5], 37)
+Testing 21 5 105 23 1221 19 2 8
+Pivot 5 105 23 0
+Pivot 5 105 23 1
+Pivot 5 105 23 2
+Pivot 5 105 23 3
+Pivot 5 105 23 4
+Pivot 5 105 23 5
+Beyond 21 (5, 105, 23, 1221, 19, 2, 8) ((0, 0, 0, 0, 0), (0, 0, 1, 2, 2), 10, [3, 3, 4, 5, 5], 32)
+Testing 21 5 105 24 1221 21 2 8
+Pivot 5 105 24 0
+Pivot 5 105 24 1
+Testing 21 6 127 23 1481 19 2 6
+Pivot 6 127 23 0
+Pivot 6 127 23 1
+Pivot 6 127 23 2
+Pivot 6 127 23 3
+Pivot 6 127 23 4
+Pivot 6 127 23 5
+Pivot 6 127 23 6
+Pivot 6 127 23 7
+Pivot 6 127 23 8
+Testing 21 6 127 24 1481 20 2 6
+Pivot 6 127 24 0
+Pivot 6 127 24 1
+Pivot 6 127 24 2
+Testing 21 6 126 22 1431 18 1 6
+Pivot 6 126 22 0
+Pivot 6 126 22 1
+Pivot 6 126 22 2
+Pivot 6 126 22 3
+Pivot 6 126 22 4
+Pivot 6 126 22 5
+Pivot 6 126 22 6
+Pivot 6 126 22 7
+Pivot 6 126 22 8
+Pivot 6 126 22 9
+Pivot 6 126 22 10
+Pivot 6 126 22 11
+Pivot 6 126 22 12
+Testing 21 6 126 23 1431 18 1 6
+Pivot 6 126 23 0
+Pivot 6 126 23 1
+Pivot 6 126 23 2
+Pivot 6 126 23 3
+Pivot 6 126 23 4
+Pivot 6 126 23 5
+Testing 21 7 148 23 1701 18 1 4
+Testing 21 7 147 22 1641 17 0 4
+Testing 21 7 147 23 1641 17 0 4
+Testing 21 8 169 23 1911 17 1 4
+Testing 21 8 168 22 1851 16 0 4
+Testing 21 8 168 23 1851 16 0 4
+Testing 21 9 190 23 2121 16 1 3
+Testing 21 9 189 22 2061 15 0 3
+Testing 21 10 211 23 2331 15 1 2
+surveyed 20 parameters {}

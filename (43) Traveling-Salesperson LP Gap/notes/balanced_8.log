@@ -1,0 +1,6 @@
+MARKED n=11 k=8 all=1841 nonempty=1841 marks=8397 one=1699 individual=698 missed=0 rows=2397 terms=19816 pivots=53962 slow=512 seconds=1.23
+MARKED n=12 k=8 all=20278 nonempty=20278 marks=101340 one=14474 individual=28435 missed=0 rows=42909 terms=387103 pivots=988364 slow=8649 seconds=12.57
+MARKED n=13 k=8 all=95211 nonempty=95211 marks=515211 one=42168 individual=270418 missed=0 rows=312586 terms=2922576 pivots=7209895 slow=60352 seconds=148.42
+MARKED n=14 k=8 all=232464 nonempty=232464 marks=1362800 one=60503 individual=914158 missed=0 rows=974661 terms=9105449 pivots=22651547 slow=211430 seconds=543.27
+MARKED n=15 k=8 all=278934 nonempty=278934 marks=1764941 one=49616 individual=1268588 missed=0 rows=1318204 terms=12059616 pivots=32018508 slow=398304 seconds=582.38
+MARKED n=16 k=8 all=148725 nonempty=148725 marks=1016690 one=30787 individual=671928 missed=0 rows=702715 terms=6284610 pivots=19008792 slow=372675 seconds=147.65

@@ -1,0 +1,12 @@
+234 658 20
+cols 1117
+The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+Optimization terminated successfully. (HiGHS Status 7: Optimal) 29.0 30
+790 2243 47
+cols 7260
+The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+Optimization terminated successfully. (HiGHS Status 7: Optimal) 52.13967136150235 100
+2123 6220 62
+cols 42187
+The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+Optimization terminated successfully. (HiGHS Status 7: Optimal) 56.2212885154062 137

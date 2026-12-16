@@ -1,0 +1,6 @@
+by signed minors 134
+STRIP_OK strip2 columns 2 vertices 134 terms 412 largest support 5 largest integer mass 24
+by signed minors 404
+STRIP_OK strip columns 3 vertices 404 terms 1264 largest support 6 largest integer mass 36
+by signed minors 134
+STRIP_OK branch columns 2 vertices 134 terms 478 largest support 6 largest integer mass 36

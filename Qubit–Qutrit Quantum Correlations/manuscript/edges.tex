@@ -1,0 +1,252 @@
+\section{Rank changes near a product}\label{sec:edges}
+Corollary~\ref{cor:radius} measures distance relative to the current
+product of marginals. A rank change can be large in this distance.
+We now address ordinary neighborhoods at singular products. We also
+identify the exact smaller problem that controls the remaining
+two-bias product limits.
+
+\paragraph{A qubit-only criterion.}
+For $-1<v<1$ let $D_2(u\Vert v)$ denote relative entropy between
+binary laws with biases $u,v$ and put
+\[
+ b(v)=\max_{\epsilon=\pm1}
+   \frac{2\log(2/(1+\epsilon v))}{(1-\epsilon v)^2}.
+\]
+For a qubit state $\alpha$ with Bloch vector $r=(x,y,z)$, CQC
+holds for every finite Bob if
+\begin{equation}\label{eq:cap}
+ T(\|r\|^2)\ge\max\{b(x),b(z)\}.
+\end{equation}
+Indeed $2D_2(u\Vert v)/(u-v)^2$ is convex in $u$ by integrating
+$2(1-t)/(1-(v+t(u-v))^2)$ over $0\le t\le1$ and using convexity
+of $1/(1-s^2)$. Its maximum occurs at an endpoint.
+For any qubit $\tau$ with vector $r'$,
+\[
+ D(\tau\Vert\alpha)\ge \tfrac12 T(\|r\|^2)\|r'-r\|^2,
+\]
+by the tangent bound on $g(\|r'\|^2)$ at $\|r\|^2$, since
+$g'(s)=T(s)/2$ for $g$ in Section~\ref{sec:equality}.
+Thus $D(\tau\Vert\alpha)$ dominates the sum of the two binary
+relative entropies under \eqref{eq:cap}. Apply this to the conditional
+ensemble on Alice after $Q$, then use \eqref{eq:b1} and
+$I(X:B)\ge I_R$. In particular near a pure Alice marginal with both
+biases nonzero, \eqref{eq:cap} holds for all faithful Alice
+marginals, since $T(s)\to\infty$ and both biases stay away from
+$\pm1$. Pure marginals themselves force a product.
+
+\subsection{Two exceptional zero-probability outcomes}
+Fix a faithful $\alpha$ with $xz\ne0$. For a state $\Psi$ on a
+qubit and a finite Bob put
+\[
+ M_\alpha(\Psi)=D(\Psi\Vert\alpha\otimes\Psi_B)
+     =I(A:B)_\Psi+D(\Psi_A\Vert\alpha).
+\]
+For a unit Bob vector $e$ and an Alice sign observable $J=Z$ or $X$,
+set $p_e=\langle e,\Psi_B e\rangle$ and
+\[
+ L_{J,e}(\Psi;\alpha)
+ =p_e D_2\left(\frac{\Tr\Psi(J\otimes P_e)}{p_e}
+                    \,\middle\Vert\,\Tr\alpha J\right),
+\]
+with the value zero at $p_e=0$. We also allow vectors of norm at
+most one, using the same formulas, so $L$ scales with the squared
+norm. Summing over an entire Bob basis gives the conditional
+relative entropy of that measured Alice readout. At the actual
+Alice marginal this is the measured mutual information.
+
+Call a basis ray \emph{absent} at $\beta$ if its probability under
+$\beta$ vanishes. If rays $q\in Q,r\in R$ are both absent, $\beta$
+must be $P_w$ with $w$ perpendicular to both. Conversely there are
+exactly nine such rays $w$, since $w$ has two nonzero coordinates in
+each basis. Set $W=\operatorname{span}\{q,r\}$ and define
+\begin{equation}\label{eq:rare}
+ \Lambda_\alpha(q,r)
+ =\sup_{\substack{\Psi\text{ on }\mathbb C^2\otimes W\\M_\alpha(\Psi)>0}}
+ \frac{L_{Z,q}(\Psi;\alpha)+L_{X,r}(\Psi;\alpha)}{M_\alpha(\Psi)} .
+\end{equation}
+Only the squared overlap $1/3$ matters on Bob's side.
+
+\begin{theorem}[Ordinary product neighborhoods]\label{thm:edge}
+Let $xz\ne0$. If $\alpha$ is pure or $\beta$ has absent rays in
+at most one setting, there is an ordinary neighborhood of
+$\alpha\otimes\beta$ in which CQC holds, allowing arbitrary ranks.
+For faithful $\alpha$ in the remaining case,
+\begin{equation}\label{eq:limit}
+ \limsup_{\substack{\rho\to\alpha\otimes P_w\\ I(A:B)_\rho>0}}
+    \frac{I_Q+I_R}{I(A:B)_\rho}=\Lambda_\alpha(q,r).
+\end{equation}
+If $\Lambda_\alpha\ge1$, the supremum in \eqref{eq:rare} is
+attained with positive denominator. If $\Lambda_\alpha<1$ there
+is again a neighborhood of validity. If $\Lambda_\alpha>1$, then
+a violating $2\times3$ state results by mixing the corresponding
+$\Psi$ at a sufficiently small positive weight into
+$\alpha\otimes P_w$.
+\end{theorem}
+
+\subsection{A splitting estimate}
+We give details of the limiting argument. Consider
+$\alpha_n\to\alpha$ faithful in the limit, $\Psi_n\to\alpha\otimes\beta$,
+$\beta_n=(\Psi_n)_B$, and $M_n=M_{\alpha_n}(\Psi_n)>0$.
+Then $M_n\to0$ by the entropy formula. Let $P_n$ be the spectral
+projection for the $\operatorname{rank}\beta$ largest eigenvalues
+of $\beta_n$, converging to the support projection of $\beta$.
+This follows by taking convergent subsequences of eigenbases and
+using the gap at zero. Let $Q_n=I-P_n$ and
+$\delta_n=\Tr Q_n\beta_n$. Suppress the index $n$ where convenient.
+In these two Bob blocks write
+\[
+ \Psi_n=\begin{pmatrix}(1-\delta)\Psi_s&C\\
+                         C^\dagger&\delta\Psi_w\end{pmatrix},
+\quad
+ A_n=(1-\delta)M_{\alpha_n}(\Psi_s),\quad
+ B_n=\delta M_{\alpha_n}(\Psi_w).
+\]
+A missing second block makes its terms zero. With $\Xi_n$ the block
+diagonal part one has $M_n=A_n+B_n+D(\Psi_n\Vert\Xi_n)$ by taking
+traces against block diagonal logs. Put
+\[
+ T_s=(1-\delta)(\Psi_s-\alpha_n\otimes(\Psi_s)_B),
+ \qquad T_w=\delta(\Psi_w-\alpha_n\otimes(\Psi_w)_B).
+\]
+The Hessian formula in Section~\ref{sec:anchors} is bounded below by
+the squared Hilbert--Schmidt norm on states since $L(u,v)\le1$.
+Integrating this bound gives
+$\|T_s\|_2^2\le2 A_n$ and $\|T_w\|_2^2\le2\delta B_n$.
+Moreover $\|C\|_2=o(\sqrt{M_n})$: use the Schur expansion of
+Section~\ref{sec:transverse} with the two Bob blocks. Their respective
+eigenvalues on the first block and positive part of the second are
+at least a fixed $m>0$ and at most $\delta$, respectively.
+The first Schur term is at least
+$\log(m/\delta)\|C\|_2^2$ for $\delta<m$ by the formula for $1/L$.
+
+Pass to a subsequence with $A_n/M_n\to A$, $B_n/M_n\to B$,
+$T_s/\sqrt{M_n}\to T_*$. Thus $A+B\le1$ and
+\begin{equation}\label{eq:strong}
+ A=\tfrac12\mathcal K_{\alpha\otimes\beta}(T_*),\qquad
+ \Tr_A T_*=0 .
+\end{equation}
+Indeed apply second-order Taylor expansion on the first block,
+where the reference has eigenvalues bounded away from zero, and
+identify the converging supports by unitaries tending to the identity.
+Such unitaries can be obtained by projecting a fixed basis and
+orthonormalizing. If $\alpha_n=(\Psi_n)_A$ then also $\Tr_B T_*=0$
+since $\Tr_B T_s=-\Tr_B T_w$.
+
+For a converging sequence $e_n\to e$ of Bob test vectors, consider
+$L_{J,e_n}(\Psi_n;\alpha_n)$. If $p=\langle e,\beta e\rangle>0$,
+the limit after division by $M_n$ is
+\begin{equation}\label{eq:strongread}
+ \frac{(\Tr T_*(J\otimes P_e))^2}{2p(1-(\Tr\alpha J)^2)}
+\end{equation}
+by Taylor expansion and the estimates for $T_w,C$. If $p=0$, then
+\begin{equation}\label{eq:weakread}
+ L_{J,e_n}(\Psi_n;\alpha_n)
+ \ \le\ \delta_n L_{J,Q_n e_n}(\Psi_w;\alpha_n)+o(M_n).
+\end{equation}
+Here is the endpoint justification. Let $p_n$ be the full outcome
+probability. Its bias displacement times $p_n$ is the sum of
+contributions from $T_s,T_w,C,C^\dagger$. The first is
+$O(\sqrt{M_n}\|P_n e_n\|^2)$ and the last two are together
+$o(\sqrt{M_n})\|P_n e_n\|$. Since
+$p_n\ge m'\|P_n e_n\|^2$ for some $m'>0$ and $P_ne_n\to0$,
+discarding these terms changes this sum by $o(\sqrt{M_np_n})$.
+The retained term is $O(\sqrt{M_np_n})$, since measuring Bob
+and then Alice bounds its conditional relative entropy by $B_n$
+and $D_2(u\Vert v)\ge(u-v)^2/2$. Including the discarded terms
+therefore changes $p_n D_2$ by $o(M_n)$. Indeed, if $p_n=o(M_n)$
+this follows from boundedness of the relative entropy. Otherwise
+pass to subsequences where $p_n/M_n$ is bounded below and use
+uniform continuity of $D_2(u\Vert v)/(u-v)^2$ with its removable
+diagonal filled in and $v$ away from $\pm1$. With the retained term
+alone, convexity bounds $p_n D_2$ above by the contribution using
+only the second block and its own outcome probability. This proves
+\eqref{eq:weakread}, with zero probabilities automatic.
+
+\subsection{Contraction on the limiting blocks}
+For one sign $J$ let
+\[
+ \eta_J(\alpha)=\sup_{\tau\ne\alpha}
+   \frac{D_2(\Tr\tau J\Vert\Tr\alpha J)}{D(\tau\Vert\alpha)}.
+\]
+Then $\eta_J(\alpha)<1$ locally uniformly for faithful $\alpha$
+with both biases nonzero. Away from $\tau=\alpha$ use compactness
+and Lemma~\ref{lem:saturation}, since $\alpha$ does not commute
+with $J$. At the diagonal the Hessian comparison is strict in every
+nonzero direction. For example for $J=Z$ the inverse Hessian entry
+of Lemma~\ref{lem:weighted} is
+$1-z^2-\delta(\|r\|^2)(x^2+y^2)<1-z^2$.
+Taylor expansion on a compact neighborhood gives the claim.
+The same argument with a subsequence of normalized directions shows
+$\limsup_n\eta_J(\alpha_n)\le\eta_J(\alpha)$.
+
+We will need also the strict second-variation estimate for just
+$L_{Z,q}+L_{X,r}$ at a product on $\mathbb C^2\otimes W$, with
+$\Tr_A T_*=0$ but no restriction on $\Tr_B T_*$. The sum in
+\eqref{eq:strongread} over $q,r$ with positive probabilities is
+strictly less than $A$ if $A>0$. To see this, in
+\eqref{eq:H}--\eqref{eq:W} take $D=uP_q,F=vP_r$ without centering
+on Bob, and $V_D=\Tr\beta D^2,V_F=\Tr\beta F^2$.
+The same squared-norm dual formula applies for the two individual
+outcomes, because $\Tr_A T_*=0$. All steps bounding the numerator
+of \eqref{eq:mu} use just the displayed moments and the covariance
+inequality. The latter holds here for uncentered $D,F$ on $W$.
+Indeed apply Theorem~\ref{thm:cov} to
+$(1-\epsilon)P_w+\epsilon\beta$ after centering the extended
+projections on the qutrit. Divide by $\epsilon$ and take
+$\epsilon\downarrow0$. Products of expectations are $O(\epsilon^2)$,
+and the raw moments and skew informations scale by $\epsilon$.
+The strictness argument of Theorem~\ref{thm:acc} is unchanged.
+
+\begin{proof}[Proof of Theorem~\ref{thm:edge}]
+The pure Alice case was shown above. For the first assertion assume
+a sequence of nonproduct states converges to the given product
+with measured-to-quantum ratio tending to at least one. Apply the
+splitting estimate with the true Alice marginal. On the positive
+outcomes the limiting sum \eqref{eq:strongread} is at most
+$\mu A$ by Theorem~\ref{thm:acc}, with $\mu<1$. The absent rays
+are all in one setting $J$. Their \eqref{eq:weakread} terms
+sum to at most $(\eta_J(\alpha)+o(1))B_n+o(M_n)$. Indeed after
+projection onto the second block the entire basis is a measurement
+there, realized by the original ambient pinching. The sum of
+conditional quantum relative entropies to $\alpha_n$ is bounded
+by $M_{\alpha_n}(\Psi_w)$ by data processing. This gives a limiting
+ratio strictly below one, a contradiction.
+
+Next consider the supremum in \eqref{eq:rare}. It is finite by
+data processing. We record an upper limit property when
+$\alpha_n\to\alpha$, the test vectors in $W$ tend to $q,r$, and
+the input states converge. With positive limiting denominator use
+continuity. Otherwise the states converge to a product and we may
+apply the same splitting estimate within $W$, now with $\alpha_n$
+an external reference. The positive-outcome limiting sum in
+\eqref{eq:strongread} is bounded by $\nu A$ for some $\nu<1$
+by the preceding strict second-variation argument. We can take
+$\nu\le\Lambda_\alpha$: every nonzero supported tangent in this
+argument is realized by a small perturbation of the fixed limiting
+product with Bob marginal unchanged. Its ratio tends to the ratio
+of the two quadratic forms, and any absent outcome stays absent.
+There can be at most one absent outcome among $q,r$ within $W$.
+Its bound is $\eta_J(\alpha)B$ as before, which also does not
+exceed $\Lambda_\alpha B$. Indeed take $\Psi=\tau\otimes P_q$ or
+$\tau\otimes P_r$ to see $\eta_J\le\Lambda_\alpha$.
+Thus the upper limit is at most $\Lambda_\alpha$, and is strictly
+less than one in the product-limit case. This also proves attainment
+if $\Lambda_\alpha\ge1$, by subsequence compactness.
+
+Finally consider a sequence tending to $\alpha\otimes P_w$.
+Use the original splitting with the true Alice marginal. Now
+$T_*=0$ since the first Bob block has dimension one and both
+partial traces vanish in the limit. Identify the second block with
+$W$ by unitaries tending to the identity. Its two projected test
+vectors converge to $q,r$. The upper limit property just proved
+and \eqref{eq:weakread} bound the limiting ratio by
+$\Lambda_\alpha B\le\Lambda_\alpha$.
+For the reverse inequality use the block mixture
+$(1-\epsilon)\alpha\otimes P_w+\epsilon\Psi$. Its mutual information
+is $\epsilon M_\alpha(\Psi)-D((1-\epsilon)\alpha+\epsilon\Psi_A
+\Vert\alpha)=\epsilon M_\alpha(\Psi)+O(\epsilon^2)$.
+Each absent ray contributes $\epsilon L_{J,e}(\Psi;\alpha)
++O(\epsilon^2)$ at the new Alice marginal. All positive-probability
+rays contribute only $O(\epsilon^2)$. Division and then the supremum
+prove \eqref{eq:limit} and the final assertions.
+\end{proof}

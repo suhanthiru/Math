@@ -1,0 +1,80 @@
+Running .deps\llvm-mingw-20261215-ucrt-x86_64\bin\clang++.exe -static -Wno-unused-command-line-argument -fno-sanitize=undefined -O3 -std=c++17 -pthread october\cache\independent_exact_oracle.cpp -o october\cache\independent_exact_oracle.exe
+Running october\cache\independent_exact_oracle.exe jeong\certificate\h6_all_reps.txt october\cache\support.txt october\cache\candidate.bin october\cache\exact_result.txt 6
+raw 13051375 max 179920412317534044 / 322560000000000000 = 0.557789 mask 1629596093
+Running v e r
+Running c o m m a n d   / c   v e r
+Running c m d   / c   v e r
+Running .deps\llvm-mingw-20261215-ucrt-x86_64\bin\clang++.exe -static -Wno-unused-command-line-argument -fno-sanitize=undefined -O3 -std=c++17 -pthread -shared -fPIC jeong\search\optimization_oracle.cpp -o october\cache\pricing-cross-check\optimization_oracle.dylib -Wl,--export-all-symbols
+Running .deps\llvm-mingw-20261215-ucrt-x86_64\bin\clang++.exe -static -Wno-unused-command-line-argument -fno-sanitize=undefined -O3 -std=c++17 -pthread -shared -fPIC jeong\search\five_root_oracle.cpp -o october\cache\pricing-cross-check\five_root_oracle.tmp.dylib -Wl,--export-all-symbols
+{
+  "bound_fraction": "14993367693127837/26880000000000000",
+  "decimal": 0.557788976678863,
+  "raw_count": 13051375,
+  "five_root_types": [
+    0,
+    1,
+    3,
+    7,
+    11,
+    12,
+    13,
+    15,
+    30,
+    31,
+    63,
+    76,
+    77,
+    86,
+    87,
+    94,
+    116,
+    117,
+    119,
+    222,
+    236,
+    237,
+    254
+  ],
+  "integer_square_factors": 780,
+  "factor_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0,
+    7,
+    236,
+    185,
+    21,
+    30,
+    35,
+    12,
+    23,
+    0,
+    0,
+    23,
+    34,
+    37,
+    2,
+    0,
+    1,
+    0,
+    6,
+    28,
+    14,
+    17,
+    31,
+    10,
+    0,
+    17,
+    8
+  ],
+  "stationarity_multiplier_fraction": "355052327064957/32000000000000",
+  "maximizer": 1629596093,
+  "formalized_in_Lean": false,
+  "below_previous_480_bound": true
+}

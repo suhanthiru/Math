@@ -1,0 +1,6 @@
+'CQC.Selected.shifted_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CQC.Selected.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CQC.Selected.cap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CQC.Selected.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CQC.Selected.parabola' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CQC.Selected.grid_middle' depends on axioms: [propext, Classical.choice, Quot.sound]

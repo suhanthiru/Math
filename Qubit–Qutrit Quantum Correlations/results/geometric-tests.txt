@@ -1,0 +1,10 @@
+coherence-ratios
+72 rows
+geo minimum/median 1.56997 2.34507 failures 0
+inverse minimum/median 1.59358 2.34709 failures 0
+logfirst minimum/median 1.63883 2.40456 failures 0
+odd
+260 rows
+geo minimum/median 1.93836 3.77908 failures 0
+inverse minimum/median 2.1515 4.0735 failures 0
+logfirst minimum/median 2.15636 4.63598 failures 0

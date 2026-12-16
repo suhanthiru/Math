@@ -1,0 +1,196 @@
+\section{Two odd cycles and surface covers}\label{sec:covers}
+
+Here is an order-independent consequence for the assembled graph,
+and more generally for any short separating cycle. A $2$-factor is
+a spanning union of disjoint cycles. The \emph{oddness} of a
+bridgeless cubic graph is the least number of odd cycles in a
+$2$-factor. We take homology with coefficients in $\mathbb F_2$.
+Covers in this section are unbranched covers of the surface with the
+whole triangulation lifted.
+
+\begin{theorem}\label{thm:covers}
+Let $T$ be a simplicial triangulation of the orientable surface of
+genus two with a simple cycle of length at most five separating its
+handles. Suppose $T$ has no Gr\"unbaum coloring.
+\begin{enumerate}
+\item The cubic dual has oddness two. There is a $2$-factor whose
+two odd cycles cut the surface to a connected sphere with four holes.
+Each other cycle is even and bounds a disk. Each odd cycle crosses
+the chosen shortest separator exactly twice.
+\item At least four of the fifteen connected double covers, counted
+over the fixed base, admit Gr\"unbaum colorings. For the particular
+$2$-factor just described, exactly four covers lift it to a union
+of even cycles. One of these covers can be chosen to be trivial on
+either specified side of the separator.
+\item There is a connected regular eight-sheeted cover in which the
+vertices can be properly four-colored. Its group of covering
+transformations is dihedral of order eight.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Take a shortest separating cycle. A triangle is impossible since
+on either side it can be capped by one triangle and then colored
+by Lemma~\ref{lem:star}. On a pentagon neither side admits a chord
+cutting off a disk, as this would shorten the separator. Thus for
+length four Proposition~\ref{prop:boundary} applies, and for length
+five the only conflicts are those of Section~\ref{sec:five}.
+On the two pieces choose colorings as follows. We use the same
+position labels around both rims.
+\begin{description}
+\item[Square.] Use $1111$ on the $\AD$ side and $1122$ on the
+$\BC$ side. The four positions are active.
+\item[Pentagon.] For $(L_2,R_2)$ choose singleton pairs $01,12$,
+respectively, and give position $1$ color $3$ on both sides. For
+$(L_3,R_3)$ choose $01,02$ and give position $0$ color $3$ on
+both sides. Give the other singleton color $2$ and all remaining
+positions color $1$. The four positions other than the common
+singleton are active.
+\end{description}
+
+In the dual of each piece the paths of colors $1,2$ pair the four
+active positions oppositely in their cyclic order. For the square
+this follows by switching. For the pentagon, hold the common
+singleton fixed. The two possibilities for the other singleton
+on that side are opposite in the four active positions. Switching
+on the path from that singleton must move it to the other possibility.
+The two remaining positions are opposite as well.
+
+\input{fig_odd}
+
+On each punctured torus close the two arcs across its cap by
+chords. They meet once, so their classes form a basis of the
+homology of the capped torus. Cutting the punctured torus along
+the two arcs gives a disk. It follows that any other two-color
+cycle on this side bounds a disk. It is even by alternation.
+
+The edges of color $3$ agree at the seam and give a perfect matching
+of the dual of $T$. In its complement the two sets of paths sew up
+into two cycles $Z_1,Z_2$. For each opposite pair the end colors
+on one side agree and on the other side differ. A two-color path
+including its free ends visits an odd number of cubic vertices if
+its end colors differ and an even number if they agree.
+Consequently $Z_1,Z_2$ are odd. A cubic graph has a Tait coloring
+if and only if it has a $2$-factor with only even cycles, by
+alternating two colors and using the third on the complementary
+matching. The number of odd cycles in any such factor is even
+since the order is even. This proves the oddness assertion.
+
+Pinching the separator to a point gives the decomposition of first
+homology into the two summands from the capped tori. Explicitly,
+curves in either capped torus may be moved off its cap. Two
+intersecting once on either side give a basis on that side, and
+cross-intersections are zero. The classes of $Z_1,Z_2$ project to
+a basis in \emph{each} summand. In particular they are independent.
+Their union does not disconnect the surface, since otherwise
+the boundary of a collection of complementary regions would give
+a nonzero relation. Cutting gives four boundary circles and Euler
+characteristic $-2$, hence genus zero.
+
+A connected double cover is specified by a nonzero linear functional
+$\lambda$ on the four-dimensional first homology, recording the
+change of sheet along a loop. Indeed a homomorphism of the fundamental
+group into the permutations of two sheets factors through mod-two
+homology, and nonzero is equivalent to transitivity. A cycle lifts
+to one cycle of double length just when its value is one. Hence our
+matching gives a coloring of the lifted map exactly when
+\begin{equation}\label{eq:sheet}
+             \lambda([Z_1])=\lambda([Z_2])=1.
+\end{equation}
+There are four solutions. Since each pair of projections is a basis,
+we can also impose vanishing on either chosen summand and get one
+solution.
+
+For the last assertion choose any of these double covers. Give
+the matching color $3$. Alternate $1,2$ on each lifted odd cycle.
+The sheet exchange shifts it by its original odd length and so
+exchanges $1,2$. On each pair of lifted even cycles choose the
+alternations to be exchanged in the same manner. Thus the sheet
+exchange acts on colors by the linear map $L$ of the Klein group
+interchanging $1,2$ and fixing $3$.
+
+Integrate the colors on the universal cover. Namely, label a base
+vertex $0$ and use the sum along a path for each other label. The
+triangle sums vanish, so these are well defined and give a proper
+vertex coloring. Each deck transformation $g$ acts on labels by
+an affine map
+\[
+               z\longmapsto L^{\lambda(g)}z+b_g .
+\]
+Indeed the edge differences transform by its linear part, so the
+difference from that linear map is constant. The maps compose by
+the group law. The image of $\ker\lambda$ consists of translations
+and their vectors form an $L$-invariant subspace.
+
+This subspace is the whole Klein group. To see this, apply the
+binary functional vanishing on $3$ and taking $1,2$ to one.
+It records intersection with the $2$-factor downstairs, hence gives
+the functional $\eta$ of intersection with $[Z_1]+[Z_2]$. This
+functional is nonzero by nondegeneracy and independence. Also
+$\eta([Z_i])=0$ by disjointness and orientability, so
+$\eta\ne\lambda$. Some loop in $\ker\lambda$ therefore has
+$\eta=1$, giving a translation by $1$ or $2$. Invariance gives
+both. The image of the affine action is thus the group of all
+translations extended by $L$, the dihedral group of order eight
+acting on the four labels. The kernel gives the asserted regular
+cover, on which the labels descend.
+\end{proof}
+
+If $T$ is already colorable, every lift is colorable. Thus under
+the short-separator hypothesis a connected Gr\"unbaum-colorable
+cover exists in every even degree, by taking further connected
+cyclic covers of a double cover. The proof gives no descent of the
+coloring to the base.
+
+\begin{corollary}\label{cor:oddness}
+In a genus-two example from Lemma~2 both input snarks and the output
+would have oddness two. There are witnessing $2$-factors on the inputs
+such that $m$ joins the two odd cycles in $Y$ and the two cut edges
+of the arm lie on different odd cycles of the arm.
+\end{corollary}
+\begin{proof}
+Use the square case of the proof. In $Y$ match the restored edge
+$m$ and close each of the two paths through one new vertex. This
+adds one to an even number of vertices. In the arm restore each of
+the two cut edges, closing a path with an odd number of vertices.
+All other components of the $2$-factors are even. The output is the
+square case of Theorem~\ref{thm:covers}.
+\end{proof}
+
+\subsection{Color periods on each piece}
+The following refinement includes the obstruction to ordinary vertex
+four-colorability in \cite[{\ttfamily FIVE.md}]{notes}. A coloring
+of a punctured torus has a period map into the Klein group, defined
+by taking edge sums around closed walks. It is a map on mod-two
+homology of the capped torus because all face sums, including the
+rim sum, vanish. Rank zero means that the coloring comes from
+vertex labels by taking differences.
+
+\begin{proposition}\label{prop:rank}
+Suppose that in a coloring four rim ends use colors from $\{1,2\}$
+and all other ends use color $3$. If the two paths pair the four
+positions oppositely, then the period map has rank one or two.
+Switching on one of the paths interchanges the two ranks.
+In particular every square patch of support $\AD$ or $\BC$ has
+colorings of both ranks and none of rank zero. Its graph has no
+proper vertex four-coloring, but has such a coloring on a connected
+double cover.
+\end{proposition}
+\begin{proof}
+Close the paths across the cap as before. Write $\alpha,\beta$
+for the binary functionals of intersection with the resulting
+two curves. They form a basis. Projecting the period map by the
+functional vanishing on $3$ gives $\alpha+\beta$, since the other
+two-color cycles bound disks. Thus the period map is
+$u\alpha+v\beta$ with $u,v\in\{1,2\}$. Switching along the
+first path adds $3\alpha$, changing whether $u=v$. The rank-one
+map integrates to vertex labels on the double cover defined by
+$\alpha+\beta$. In the square cases choose the two rim colors,
+using any second color if necessary. A switch between adjacent positions
+would leave the prescribed support, so the paths pair opposite ends. Finally any proper vertex four-coloring would
+give edge differences of rank zero.
+\end{proof}
+
+In the pentagon case the
+rank conclusion applies to each of the colorings used in the proof
+of Theorem~\ref{thm:covers}, with the indicated singleton kept fixed.

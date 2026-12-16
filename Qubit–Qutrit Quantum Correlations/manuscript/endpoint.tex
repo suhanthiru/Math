@@ -1,0 +1,172 @@
+\subsection{The least gap near a pure endpoint}\label{sec:endpoint}
+The smallest gap in the original family tends to zero with the
+minority weight. One can determine its leading term, its first
+correction, and the shape of the minimizing rays.
+
+\begin{theorem}\label{thm:endpoint}
+Let $g(p)$ be the minimum of $G$ over orthonormal qutrit pairs
+$u,v$ for the mixture of $|0,u\rangle,|+,v\rangle$ with weights
+$p,1-p$. With $L=\log(1/p)$, as $p\downarrow0$,
+\[
+ \frac{g(p)}p=\frac23\log2-\frac{4(\log2)^2}{9L}+o(L^{-1}).
+\]
+For all sufficiently small $p>0$ the minimizing pairs, up to
+phases, are exactly as follows. Take $q\in Q,r\in R$, choosing
+phases with $\langle q,r\rangle=e=1/\sqrt3$, and put
+$d=\sqrt{2/3}$, $r'=(q-er)/d$. Then
+\[
+ v\perp q,r,\qquad u=\cos\theta_p\,r+\sin\theta_p\,r',
+ \qquad L\theta_p\longrightarrow 2ed\log2 .
+\]
+The positive angle $\theta_p$ is unique near zero and minimizes
+the scalar expression \eqref{eq:thetaopt} below. Exchange settings
+and rays for the other endpoint, so $g(p)=g(1-p)$.
+\end{theorem}
+
+\begin{proof}
+Use $l=\log 2$ and $b=1-p$. The quantum information $\chi$ and
+the two label informations $J_Z,J_X$ have expansions
+\[
+ \chi=\tfrac p2(L+1+l)+O(p^2 L),\quad
+ J_Z=pl+O(p^2),\quad
+ J_X=\tfrac p2(L+1-l)+O(p^2).
+\]
+These follow by expansion of the binary entropies in
+Theorem~\ref{thm:uniform}. By \eqref{eq:wtv},
+$I_Q+I_R\le D(J_Z,J_X)=J_X+J_Z/3+O(p/L)$.
+For the opposite bound on the minimum take $u=r$, $v\perp q,r$.
+Then $R$ distinguishes the labels exactly. In $Q$ the outcome $q$
+occurs only on the minority branch, with probability $p/3$, and
+the other two outcomes have identical conditional laws.
+Thus $I_Q=(p/3)l+O(p^2)$, by expansion about the fair baseline.
+This proves $\lim g(p)/p=2l/3$.
+
+\paragraph{Limiting configurations.}
+Minima exist by compactness. Take any convergent subsequence of
+minimizing pairs as $p\to0$. From $I_Q\le J_Z$ and $I_R\le d_RJ_X$,
+the limiting $d_R$ must be one. Thus the two limiting Fourier
+laws have disjoint supports, and one is concentrated at a single
+outcome. Also $I_Q\ge\chi-J_X-g(p)$ gives
+$\liminf I_Q/p\ge l/3$. If the limiting $v$ had all standard
+probabilities positive, all three conditional $Z$ biases would
+be $O(p)$ and $I_Q=O(p^2)$. Hence that limit has an absent standard
+outcome $q$, so it cannot be the Fourier basis ray. It follows
+that the limiting $u$ is a Fourier ray $r$ and $v\perp q,r$
+in the limit.
+
+\paragraph{Exact reduction for small weights.}
+We show that near each of these configurations a minimizer
+already has $v\perp q,r$. Let $W=\operatorname{span}\{q,r\}$,
+let $w$ be a unit normal and put
+$\delta=\|\Pi_W v\|^2$. Then $|\langle w,u\rangle|^2\le\delta$
+by orthogonality. Compare with
+$\tilde v=w$, $\tilde u=\Pi_W u/\|\Pi_W u\|$.
+In a setting $M$ denote the two distinguished probabilities
+at $q$ or $r$ by $U,V$ for the two branches. Then
+$U\ge1/6$ sufficiently near the limit, $V\le\delta$ and
+$\tilde U\ge U$.
+
+For the two fixed binary Alice laws $P_0,P_1$ in that setting
+define the homogeneous information
+\[
+ j(a,b')=(a+b')H\left(\frac{aP_0+b'P_1}{a+b'}\right)
+                    -aH(P_0)-b'H(P_1).
+\]
+Take zero at the origin. The derivatives in the two masses are
+the relative entropies of the respective laws to the mixture,
+by direct differentiation. In particular $j$ is nondecreasing
+in each mass, and $\partial_{b'}j\le\log(1+a/b')\le a/b'$.
+By conditioning on the measured Bob outcome, $J_N-I_M$ is the
+sum of $j$ on the pairs of masses of the two branches in each
+column, where $N$ is the matched Alice setting.
+The distinguished column alone incurs
+\[
+ j(pU,bV)\ \ge\ j(1,1)\min(pU,bV)
+                  \ \ge\ c_0\min(p,V)
+\]
+with $c_0>0$ uniform, whereas for the comparison pair this term
+vanishes.
+
+We bound any saving on the two remaining columns. Before splitting
+them, their contribution is
+\[
+ j(p(1-U),b(1-V))\ \ge\ j(p(1-\tilde U),b)-O(p\delta)
+\]
+by the derivative bounds. For the comparison pair the split
+is fair on both branches, hence costs nothing. For the original
+pair, write $r_1,r_2$ and $s_1,s_2$ for the laws of this split
+on the minority and majority branches. By the classical chain
+rule, splitting reduces the unsplit $j$ by the mass times the
+information between Alice's outcome and the split, conditional
+on being in these columns. This is at most the corresponding
+label information, which is at most
+$p(1-U)D(r_\bullet\Vert s_\bullet)$. Indeed using $s_\bullet$
+in place of the average law in the relative-entropy expression
+for label information adds a nonnegative divergence.
+If $1-U=0$ the saving is zero.
+
+The two nondistinguished amplitudes of every vector on $W$
+have equal moduli, and the same holds for $w$. This follows
+by writing a vector of $W$ as a combination of $q,r$.
+Thus only the interference term can distinguish these two
+probabilities. Cauchy--Schwarz bounds their absolute difference
+for $u$ by $2\sqrt{(1-U)\delta}$, and for $v$ by
+$2\sqrt{(1-V)\delta}$. Consequently $s_i$ stay bounded away
+from zero and
+\[
+ (1-U)D(r_\bullet\Vert s_\bullet)
+ \le(1-U)\sum_i\frac{(r_i-s_i)^2}{s_i}=O(\delta).
+\]
+The inequality uses $\log t\le t-1$. Combining settings and using
+$V_Q+V_R\ge(1-e)\delta$, the original gap exceeds or equals
+the comparison gap plus
+\[
+ c_0(1-e)\min(p,\delta)-O(p\delta).
+\]
+Here $V_Q,V_R$ denote the respective distinguished probabilities
+of $v$. The last display is strictly positive if $\delta>0$ and
+both $p,\delta$ are small enough. Along any sequence violating
+the claimed exact reduction, a convergent subsequence would give
+this contradiction. Hence the reduction holds for all sufficiently
+small $p$.
+
+\paragraph{The optimal angle.}
+At fixed $|\langle u,r\rangle|=\cos\theta$ with $\theta$ small,
+the standard distinguished probability should be as large as
+possible, since $j$ is strictly increasing in its first mass
+when the second is positive. Thus the relative phase is aligned
+as in the theorem, and $U_Q=(e\cos\theta+d\sin\theta)^2$.
+It remains to minimize
+\begin{equation}\label{eq:thetaopt}
+ \chi-J_Z-J_X+
+ j_Z\big(p(1-U_Q),b\big)+j_X\big(p\sin^2\theta,b\big),
+\end{equation}
+where $j_Z$ uses deterministic and fair laws in that order,
+and $j_X$ the reverse. Their derivatives in $a$ are
+\[
+ \partial_a j_Z=\log\frac{2(a+b)}{2a+b},\qquad
+ \partial_a j_X=\tfrac12\log\frac{(a+b)^2}{a(a+2b)} .
+\]
+The right derivative of \eqref{eq:thetaopt} at zero is negative.
+On a fixed small interval $0<\theta<\theta_0<\pi/4$ its second
+derivative divided by $p$ is at least
+$L\cos(2\theta)-O(1)$ uniformly. Indeed the $Z$ term contributes
+a bounded amount, $2\partial_a j_X\ge L-O(1)$ and
+$p\sin^2(2\theta)|\partial_a^2j_X|$ is bounded at
+$a=p\sin^2\theta$ by the displayed formula.
+Thus the minimizer in that interval is unique. The zero derivative
+condition gives
+\[
+ U_Q'(\theta_p)(l+O(p))
+   =\tfrac12\sin(2\theta_p)
+           [L-2\log\sin\theta_p-l+O(p)].
+\]
+Since $\theta_p\to0$ and $\theta\log\sin\theta\to0$,
+this proves $L\theta_p\to2edl$.
+Finally $\chi-J_Z-J_X=O(p^2 L)$,
+$j_Z(p(1-U_Q),b)/p=(1-U_Q)l+O(p)$ and
+$j_X(p\sin^2\theta_p,b)/p=\theta_p^2 L/2+o(1/L)$,
+by integrating the derivatives. Substitution gives the expansion.
+All choices of $q,r$ give the same expression. The symmetry in
+the prior follows by Fourier exchange and relabeling.
+\end{proof}

@@ -1,0 +1,308 @@
+\section{A width obstruction at every order}\label{sec:width}
+
+We give an additional restriction at girth six. For a graph on a torus
+write $w$ for the least length of a noncontractible closed edge walk.
+A loop is counted as one edge. Collapsing an embedded disk with
+attached trees to a point again gives a torus. When taking the width
+after this operation, discard the edges in the collapsed set only.
+
+\begin{theorem}\label{thm:width}
+Suppose $(Y,m)$ is admissible of girth at least six. Let $T$ be the
+cone cap in Theorem~\ref{thm:involution}, with center $v$, involution
+$\tau$ and sevens $p_1,p_2$. Join the rim to $p_1$ by a simple edge path
+$P$ meeting the closed star of $v$ just at its first point. Require
+$P,\tau P$ disjoint. Collapse the closed star and both paths to obtain
+$T_0$. Then
+\[
+                         w(T_0)\le 9 .
+\]
+Such paths always exist. In particular if $d$ is the graph distance
+from $v$ to either seven, then $w(T)\le 2d+9$.
+\end{theorem}
+
+The proof will move one branch point and construct a binary vertex
+coloring on the resulting even torus. We use the rounding and
+two-dimensional lattice method of \cite[{\ttfamily HEIGHTS.md}]{notes}.
+Here the rounding has to prescribe a connected set of one color, and
+to respect an involution. We give the details.
+
+\subsection{Moving a branch point}
+
+Use the sphere quotient of $T$ by $\tau$, with branch points the
+center and three points $s_1,s_2,s_3$. The star at the center
+descends to a disk bounded by the two rim edges with endpoints $A,B$.
+Remove this disk and identify its two sides to a single root edge $AB$.
+Write $S$ for the resulting sphere. Keep the folded edges with
+midpoint $s_i$ in this description. Away from these folds the
+ordinary triangulation is the one in Proposition~\ref{prop:decoration}.
+In particular a fold consists of the projected triangle with the
+two sides $[u][w]$ and the folded edge at $[u]$ as described there.
+Removing that triangle and merging its other two sides gives the
+simple triangulation $G$.
+
+Let $p$ be the image of $p_1,p_2$. Take the double cover $C$ of $S$
+branched at $p,s_1,s_2,s_3$, with involution $\iota$. This is a torus.
+The folded triangles open out, just as on the original surface. Denote
+the image of $P$ together with $AB$ by $J$. It is an arc from $p$ to
+the other end of the root, missing all $s_i$. Its preimage $I$ in $C$
+is an embedded tree, two copies of $J$ joined at $p$. Then
+\begin{equation}\label{eq:width}
+                             w(C/I)=w(T_0).
+\end{equation}
+Indeed the complements of the two contracted sets are identical as
+covers with their embedded graphs. Downstairs each is the open disk
+outside the removed region and arc, with the same three branch
+points. The double cover there is determined by changing sheets on a
+small circuit about each of these points. Taking the one-point
+compactifications gives the equality.
+
+Suppose henceforth that $w(C/I)\ge10$. Use the universal plane
+cover of $C$, with deck translations indexed by $\mathbb Z^2$.
+Choose a lift $\widetilde I$ and the lift $j$ of $\iota$ fixing
+its copy of $p$. We can use coordinates in which $j(x)=-x$ with
+$p$ at the origin. Indeed the standard torus modulo negation is
+a sphere with four branch points. A homeomorphism matching the four
+marked points identifies the two double covers, by the same
+small-circuit description. The coordinates here need only be
+topological.
+
+Distinct translates of $\widetilde I$ are at graph distance at
+least ten. Otherwise the connecting walk projects after contraction
+to a nonzero class of shorter length. In particular the vertices
+at distance at most three from $\widetilde I$ project injectively
+to $C$. No other branch point lies there, including in the middle
+of an edge with an end at distance at most three. In fact a walk
+from $\widetilde I$ to such a fixed point and its image under the
+half-turn about that point give a walk to a different translate of
+length at most seven. This also excludes a fold based at $p$.
+Consequently all the lifted triangles have distinct corners. The
+only possible coincidence would be the two ends of an invariant
+edge over the branched vertex $p$. Downstairs, at distance at most
+two from $J$, the stars are ordinary stars of the simple graph $G$.
+For this last assertion a triangle at a fold would give a path of
+at most one further edge to the base of that fold.
+
+The degrees in $C$ are fourteen at the lift of $p$, four at each
+lift of $A,B$, and six elsewhere. Moreover its cubic dual is
+bipartite. To see this, on $S$ count the parity of transverse edge
+crossings on a closed walk missing the vertices and branch points.
+Count crossing the interior of a folded edge once. Each local
+relation about an ordinary vertex gives its degree modulo two,
+using the incidences before suppression. A circuit about a fixed
+midpoint gives one. Thus the odd points are precisely $p$ and the
+three $s_i$. Small circuits generate on a punctured sphere, so the
+parity is the character of the double cover $C$. In particular it
+vanishes on its closed dual walks.
+
+Propagate a proper label $\lambda\in\mathbb Z/3$ on the vertices
+in the universal cover of $C$, taking $\lambda(p)=0$. This is
+consistent since all degrees are even. Orientation of the label
+triple on oriented triangles alternates across edges. Bipartiteness
+therefore makes each deck action an even permutation of the labels,
+so
+\[
+       \lambda(x+z)=\lambda(x)+b(z),\qquad
+       \lambda(jx)=-\lambda(x).
+\]
+Here $b$ is a homomorphism to $\mathbb Z/3$. The second identity
+holds because the half-turn at $p$ advances seven triangle sectors
+and fixes label zero.
+
+\subsection{A short period vector}
+
+\begin{lemma}\label{lem:periods}
+There is a homomorphism $h\colon\mathbb Z^2\to2\mathbb Z$ reducing
+to $b$ modulo three such that
+\[
+       |h(z)|<\tfrac12 l
+\]
+for every closed walk of nonzero class $z$ and length $l$ in $C/I$.
+\end{lemma}
+
+\begin{proof}
+On $H_1(C/I;\mathbb R)$ take the norm given by the minimum sum of
+absolute edge coefficients of a representing real cycle. For an
+integral class this minimum is achieved by an integral cycle. Start
+with an integral representative and add the boundary of an optimizing
+real face chain. Round every face coefficient down after adding the
+same random number uniform in $[0,1)$. Each new edge coefficient is
+one of the two neighboring integers, with the correct mean, so its
+expected absolute value is unchanged. Some rounding is optimal.
+Here one may use the cell structure obtained by contracting the
+tree, retaining the original face disks with their attaching maps.
+By splitting an integral cycle into directed closed walks, every
+nonzero integral class has norm at least ten.
+
+Use lattice coordinates and let $L$ be this norm ball, $K$ its polar.
+Then $\operatorname{area}(L)\le4/100$. Indeed any centrally symmetric
+convex disk of area greater than four has a nonzero lattice point
+in its interior, by projecting its half-sized interior to a unit
+fundamental domain and taking the difference of overlapping points.
+Apply this to $10L$.
+
+We recall briefly the planar area product bound
+$\operatorname{area}(L)\operatorname{area}(K)\ge8$.
+Make a linear change sending a pair of points of $L$ of maximum
+absolute determinant to the two coordinate unit vectors. Then $L$
+lies inside the unit square $[-1,1]^2$ and contains the coordinate
+diamond. If $c$ is the maximum of $x+y$ in the first quadrant of $L$,
+its area in that quadrant is at least $c/2$ by taking the convex hull
+of the origin, the unit vectors and a maximizer. The polar contains
+the unit vectors and $(1/c,1/c)$, so its area there is at least $1/c$.
+Use the four quadrants and Cauchy--Schwarz. The product is unchanged
+by the coordinate transformation with the contragredient change for
+the polar.
+
+Now $K/4$ has area at least $200/16>12$. Take an integral lift $a$
+of $b/2$ modulo three. We seek an interior integral point of $K/4$
+congruent to $a$ or $-a$ modulo three. For zero residue take zero.
+Otherwise the sublattice of residues $0,a,-a$ has index three, so
+by the same area argument it has a nonzero interior point. If the
+point is divisible by three, $3u$ is interior for a primitive vector
+$u$. Use $u$ as the first lattice vector. The vertical support of
+$K/4$ is at least $10/4$ since this is one fourth the norm of a
+nonzero integral primal vector. By convexity the open horizontal
+section at height one has length at least
+$6(1-4/10)>3$. It contains an integer of any prescribed residue.
+This suffices, taking the sign of $a$ whose second coordinate
+is one modulo three, or using $\pm u$ for second coordinate zero.
+Double the point with the appropriate sign to obtain $h$.
+\end{proof}
+
+\subsection{Forcing a path of one color}
+
+In the neighborhood of $\widetilde I$ distinguish vertices of label
+zero from the others. This distinction descends near $J$ in $S$
+because $j$ negates labels, and the neighborhood is disjoint from
+its nontrivial translates. Each triangle there has one zero. A zero
+will have binary color zero. We need to choose some nonzeros to have
+this same binary color.
+
+\begin{lemma}\label{lem:zero}
+Among the nonzeros at distance at most two from $J$ one can select
+an independent set $U$ with the following property. On giving binary
+color zero to the zeros and to $U$, and one to the remaining nonzeros
+near $J$, there is a path of binary zeros from $p$ to one end of $AB$,
+while the other end has binary color one.
+\end{lemma}
+\begin{proof}
+Use an auxiliary graph on the zeros at distance at most one from
+$J$. Two are adjacent if they have a common nonzero neighbor. The
+common neighbors under consideration have degree four or six, with
+alternating zero and nonzero neighbors. Thus any two zeros with a
+common neighbor have \emph{two adjacent} common nonzero neighbors.
+Indeed the two zeros are consecutive in the cyclic list of at most
+three zeros around that neighbor, so the intervening vertex supplies
+the second choice. Both choices are within distance two of $J$.
+
+Along $J$ each nonzero vertex gives a clique of neighboring zeros.
+A zero itself gives a singleton. Consecutive cliques intersect, by
+the triangle on an edge with two nonzero ends. If one root end is
+zero, take a shortest path $z_0=p,\ldots,z_k$ in the auxiliary graph
+to that end. If neither is zero, both have degree four and their
+zero neighbors are the same two vertices, one on each side of $AB$.
+Take a shortest path to \emph{either} of those two vertices, minimizing
+over the two targets.
+
+For each step $z_{i-1}z_i$ fix a pair of adjacent choices as above.
+Any such choice sees just those two zeros of the path, by shortestness.
+Choices for nonconsecutive steps cannot be adjacent. In fact two
+adjacent choices share two distinct zeros, the third vertices on
+their common edge. Each has at most three zero neighbors, so at
+least one shared zero is a path vertex. It has to belong to both
+steps. For consecutive steps adjacent choices must therefore be
+consecutive in the link of the intermediate zero. A fixed choice
+at one step can forbid at most one of the two choices at the other,
+since one of its two neighbors in that link is already the other
+choice at its own step.
+
+In the first root case choose backwards, excluding the nonzero
+root end at the last step. It could only occur at that step as it
+sees $z_k$. In the second root case choose forwards, then add one
+of $A,B$ as a final choice. Neither could have appeared at an earlier
+step, since that would visit both targets. Only the last step can
+conflict with this final choice, by the same shared-zero argument,
+and it forbids at most one by the link argument at $z_k$. These
+rules include an empty auxiliary path. The chosen vertices form
+$U$, and inserting them in the path gives the assertion.
+\end{proof}
+
+We next extend the required binary values. In the universal cover
+prescribe a real function $t$ above $J$ and its neighborhood as
+follows, using the lifts within distance two of $\widetilde I$.
+At the lifts of all the zeros used in the path put $t=0$. At the
+chosen nonzeros put $t=-3/5$ for label $1$ and $t=3/5$ for label
+$-1$. At any remaining root endpoint put zero. These prescriptions
+are odd under $j$. Translate all of them by the rule
+$t(x+z)=t(x)+h(z)$.
+
+They are strictly Lipschitz with a uniform constant less than one
+in graph distance. Within the initial set a difference greater
+than or equal to one can occur only between two chosen vertices,
+which are nonadjacent. For prescriptions in distinct translates
+at distance $l$, closing via paths of length at most two at each
+end and contracting $I$ gives a walk of nonzero class $z$ of length
+at most $l+4$. Thus $l\ge6$ and the difference is at most
+$|h(z)|+6/5<(l+4)/2+6/5$. This is uniformly less than $l$ in ratio
+for $l\ge7$. For $l=6$ use $|h(z)|\le4$ by integrality.
+
+Extend $t$ to the whole vertex set by the infimum of
+$t(y)+\rho\,\mathrm{dist}(x,y)$ over prescribed $y$, with $\rho<1$
+a common Lipschitz bound. The triangle inequality makes this finite
+and gives the required extension. It has the translation rule. Replace
+it by $(t-t\circ j)/2$ to impose oddness as well. Round at each vertex
+to a nearest integer $H$ congruent to its label modulo three, keeping
+both transformation rules. Ties may be chosen on orbit representatives
+and transported. At a fixed vertex of a translated half-turn the
+unrounded value is $h(z)/2$ for some $z$, an integer already congruent
+to the label since $2\lambda=b(z)$ there. Thus the choices are
+consistent.
+
+On every edge the absolute difference of rounded values is at most
+$3+\rho<4$ and is nonzero modulo three. Hence it is one or two.
+On a triangle the three values are consecutive integers. Parity
+therefore gives a binary coloring with no monochromatic triangle.
+It descends to $C$ and then to $S$ by the transformation rules.
+The prescribed nonzeros round to $-2,2$ respectively, while a
+nonzero root endpoint prescribed value zero rounds to an odd
+integer. Thus the path and the distinguished root colors in
+Lemma~\ref{lem:zero} are realized.
+
+\subsection{Returning to the original torus}
+
+Lift the binary colors from $S$ to the patch $X$ of $T$, using
+both copies of the root edge on its boundary. Each triangle still
+has exactly one edge with like ends, since its projected corner
+orbits are the same as for a triangle of $C$. Give such edges Klein
+color three. All rim edges have unlike ends. Follow the remaining
+edges in the cubic dual fragment. They form two paths between rim
+ends and some circuits.
+
+Every circuit has even length. Indeed take a simple path of binary
+zeros in $S$ from $p$ to the root as constructed above. It avoids
+the other branch points and meets the root only at its endpoint.
+No circuit can cross it. On the complement of this arc and the
+root, the two double covers again agree, by the argument for
+\eqref{eq:width}. A circuit thus gives a closed dual walk of the
+same length on $C$, whose dual is bipartite.
+
+Neither path can pair opposite rim ends. Such a path would be
+preserved and reversed by $\tau$, so it would contain a fixed point.
+No triangle is fixed, and every invariant edge has like ends in
+the binary coloring. Thus the two paths pair adjacent rim ends.
+Alternate Klein colors one and two on the circuits and the paths.
+If the resulting word is in $\AD$, exchange one and two on just
+one path. This realizes $\B$ or $\C$, contrary to admissibility.
+
+Finally choose a shortest path from $v$ to $p_1$ in $T$. Its first
+edge lies in the star, and no later vertex is on the rim. Two
+vertices related by $\tau$ have the same distance from $v$, so the
+two paths can meet again only at a fixed vertex. At an ordinary
+fixed vertex the two incoming directions are opposite in a six-link.
+Any outgoing direction is at most one step in that link from one
+of the incoming directions, giving a shortcut. Thus dropping the
+first edge gives the required $P$. A shortest nonzero walk after
+contraction is simple apart from its closure, so it visits the
+contracted point at most once. Lift it to $T$, connecting the two
+possible endpoints via $v$ at a cost at most $2d$. This proves
+Theorem~\ref{thm:width}. \hfill$\square$

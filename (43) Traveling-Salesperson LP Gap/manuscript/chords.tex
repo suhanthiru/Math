@@ -1,0 +1,160 @@
+\subsection{A balanced law from a tree and crossing chords}
+\label{sec:chords}
+
+For the next argument we need a stronger local law. We use the
+following fact about \emph{any} circuit partition into closed
+trails of a simple quartic $H$. Form the multigraph with a node
+for each trail and one link for each vertex of $H$ whose visits
+are on different trails. Parallel links are retained.
+
+\begin{lemma}\label{lem:aux6}
+If $H$ has at least 14 vertices and every cyclic cut has size at least
+12, every nontrivial cut of this multigraph has size at least six.
+\end{lemma}
+\begin{proof}
+Suppose $j\le5$ vertices of $H$ are shared between two nonempty
+families of trails constituting a partition. For either family let
+$A$ consist of its exclusive vertices. Then $|\de_H A|\le 2j$,
+since each shared vertex has just two incidences in that family.
+The complement contains a whole trail of the other family.
+Thus $A$ induces a forest, so either $A$ is empty or
+$2|A|+2\le2j$. There are at most four exclusive vertices per
+family, giving at most $4+4+5$ vertices in total.
+\end{proof}
+
+\begin{lemma}\label{lem:balanced}
+Under the hypotheses of \cref{lem:aux6}, arbitrary pairings $Q_v$
+admit a polynomial-size complement-symmetric law on even sets in
+which the empty/full mass is $1/6$ at each vertex and the three
+difference probabilities are
+\[
+                   2/3\quad\text{on } Q_v,\qquad
+                   1/2,\ 1/2\quad\text{otherwise}.
+\]
+For any two distinct vertices $v,w$, the probability of selected
+degrees two at $v$ and four at $w$ is at least $1/96$.
+One may designate a vertex $p$ and prescribe any one of the four
+input laws $U,S(h,1/6)$ there instead. In that case the other
+assertions about stars and pairs of stars apply away from $p$.
+The law can be constructed in polynomial time.
+\end{lemma}
+\begin{proof}
+Take the circuits of $Q$ and denote their multigraph by $K$.
+Regard the repeated vertices as loops of $K$, so its edge labels
+are exactly $V(H)$. We allow a reserved label set $Z$, empty or
+$\{p\}$. In the latter case first fix a pairing at $p$ and fix
+its change bit $Y_p$ to either zero or one. Take three disjoint
+spanning trees of $K-Z$. By \cref{lem:aux6} a partition into
+$r\ge2$ parts has at least $3r-1$ crossing links left, so the
+Nash-Williams--Tutte theorem applies. For
+one node take three empty trees. Choose one tree $P$ uniformly.
+
+Join the circuits into a single Euler circuit by switching the
+pairing at every label of $P$. Do this along the tree, each time
+joining two distinct circuits in either possible way. Draw the
+chords of the resulting double-occurrence word. The tree chords
+are noncrossing, and no original loop crosses any tree chord.
+Indeed, at a given tree edge one arc of the join contains all the
+circuits on one side and the other arc those on the other side.
+This also follows by making that join last, since the final
+pairings determine the circuit up to reversal and rotation.
+
+Use one row for every tree chord and every original loop. A row
+$v$ asks to keep at least one member of its set $N_v$ of crossing
+chords free. All these members lie in $R=V(H)\setminus P$.
+Each $N_v$ has at least five members. Splitting the Euler circuit
+at $v$ gives two closed trails sharing exactly the vertices
+$\{v\}\cup N_v$, so this follows from \cref{lem:aux6}.
+
+Write $R'=R\setminus Z$. Give every row two representatives in
+$N_v\setminus Z$, allowing repetition. We can use each nonloop of
+$R'$ at most once and each loop at most three times. To see Hall's
+condition take any $S\subseteq R'$ and count rows with
+$N_v\setminus Z\subseteq S$. Among them let $A$ consist of those
+with $v\notin S\cup Z$. The chords of $A$ do not cross one
+another. Split the circuit at all of them, giving $|A|+1$ trails.
+Every chord outside $A\cup S\cup Z$ has both visits on the
+same trail, since no split separates its visits. For nonempty
+$A$, \cref{lem:aux6} therefore gives
+\[
+                  3(|A|+1)\le |A|+|S|+1 .
+\]
+Thus the number of counted rows with labels outside $S$, even
+including a possible row at $p$, is at most $|S|/2$. If $A$
+is empty this still holds, since a counted row has at least
+four neighbors in $S$. All the remaining rows counted have labels
+that are loops of $S$. Doubling the row count gives at most the
+sum of the stated capacities. Apply Hall's theorem with copies.
+
+Mark labels of $R'$ independently with probability $3/5$.
+For each row designate four members of $N_v\setminus Z$, including
+both representatives. If all four were marked, unmark one of
+the two representatives with equal probabilities, always testing
+the original marks. One common fair coin for all rows suffices.
+The set $D$ still marked contains no entire $N_v\setminus Z$.
+Write $z=3/5$. A nonloop in $R'$ remains marked with probability
+at least $z-z^4/2>1/2$, and a loop with probability at least
+$z-3z^4/2>2/5$. These bounds use a union bound per copy, also
+when one representative is repeated. A nonloop is outside $P$
+with probability at least $2/3$.
+
+On unreserved labels outside the union of the three trees, thin
+the remaining marks with pairwise independent retention probability
+$5/6$. The lower bound $(5/6)(z-3z^4/2)>1/3$ still holds on
+these labels. Any two labels are now jointly marked with
+probability at most $1/4$. Indeed, if one occurs in a tree use
+$(2/3)z^2$, and otherwise use $(5/6)^2z^2$. Thin further to
+give every unreserved label probability exactly $1/3$, preserving
+the upper bound and every row condition.
+
+Return to the \emph{original} circuits. As in \cref{lem:parity}
+use a change bit $Y_v$ at both visits. Given $(P,D)$ fix $Y_v=1$
+on $D$, and take independent fair bits on $R'\setminus D$.
+The bits on $P$ are uniquely determined by making the changes
+even at each node of $K$. In fact each is the XOR over the
+nontree links crossing its fundamental cut. These links are
+exactly the crossing chords in the corresponding tree row.
+The bit is therefore fair. This gives $\PP(Y_v=1)=2/3$ off $Z$.
+
+Start each original circuit with its own independent fair bit.
+At distinct-circuit vertices the other two differences are fair
+by the phases. At an original loop $v$ consider the parity of
+the changes strictly between the visits on its original circuit.
+It equals the XOR over $N_v$. Indeed on the joined circuit,
+each tree excursion inserted at a visit replaces that tree bit
+by the XOR of the nontree visits in the excursion, equal to the
+bit by the fundamental cut equation. Two occurrences of any
+label inside the arc cancel. Equivalently the sum of changes
+over an arc can be computed with either orientation, since each
+inserted circuit has even total change. The resulting XOR is
+fair and independent of $Y_v$ conditional on $(P,D)$, since at
+least one term is free and none is $v$. This proves both other
+difference probabilities and the empty/full mass. Complement
+symmetry follows from the phases. When $v\in D$ it has degree two.
+When $w\notin D\cup Z$ its conditional star is uniform on the eight
+even masks, by the fair change and independent phases or arc
+parity. The probability that $v\in D$ and $w\notin D$ is at
+least $1/3-1/4$. Multiplying by $1/8$ proves the joint assertion.
+
+At $p$, if present, the difference on its chosen pairing is the
+fixed bit and the other two differences have probability $1/2$.
+For $U$ mix the three pairing choices equally with fixed bit one.
+For $S(h,1/6)$ again mix the three choices equally, but set the bit
+to zero on choice $h$ and one otherwise. These give the stated
+input laws by complement symmetry and the difference probabilities.
+
+The marking needs only four-wise independence. For example use
+a polynomial of degree at most three with uniform coefficients
+over a field of size $5^a\ge |R|$, taking the least positive such
+$a$. Evaluate at distinct field elements and test one base-field
+coordinate against three of its five values. Interpolation gives
+the requisite independence. Use independent affine polynomials
+over sufficiently large extensions of the fields of orders two and
+three for the pairwise thinning, rejecting one of the six joint
+base-field values. Enumerate these polynomials. Exact
+thinning can split at most one row per label, by removing the
+label on an initial segment of its marked mass. Finally compress
+the fair-bit convolutions as in \cref{sec:parity}, preserving
+the joint marginals of pairs of stars as well. These steps
+and the graph and matching operations take polynomial time.
+\end{proof}

@@ -1,0 +1,3 @@
+CIRCUITS_OK n=12 k=9 graphs=868664 full=24190 peaklaws=958 maxcoordinates=51 maxentry=30 trials=21658127997 scans=167537554151 generated=771929026 seconds=769.257
+CIRCUITS_OK n=13 k=9 graphs=1632946 full=316742 peaklaws=928 maxcoordinates=49 maxentry=34 trials=30659944337 scans=257537957572 generated=1340117399 seconds=2005.995
+CIRCUITS_OK n=14 k=9 graphs=2046782 full=1834656 peaklaws=1051 maxcoordinates=55 maxentry=32 trials=29944453294 scans=267518894007 generated=1568838835 seconds=1387.908

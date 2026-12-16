@@ -1,0 +1,3 @@
+Gap words tested [(5, 10), (7, 70), (9, 240), (11, 240)] surviving [(5, 10), (7, 10), (9, 40)]
+Orbits [('--02-', 10), ('--02-314-', 20), ('--02-413-', 20), ('--0241-', 10)]
+Verified 12 printed certificates in 24 boundary and chord cases.

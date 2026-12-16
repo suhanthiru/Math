@@ -1,0 +1,4 @@
+case 2 leaves 1107 {'q': 1069, 'other': 38} depth 15
+case 0 leaves 57386 {'q': 11773, 'r': 45613} depth 27
+case 1 leaves 1684783 {'q': 545775, 'r': 1139008} depth 32
+RARE BOB INTERVAL TESTS VERIFIED 1743276

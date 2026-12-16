@@ -1,0 +1,153 @@
+
+## check.py
+D5 40 rank 5 pairs {'-1': 20, '-1/2': 240, '0': 280, '1/2': 240}
+L5 40 rank 5 pairs {'-1': 12, '-3/4': 32, '-1/2': 192, '-1/4': 32, '0': 272, '1/2': 240}
+Q5 40 rank 5 pairs {'-1': 10, '-4/5': 30, '-1/2': 180, '-3/10': 60, '0': 250, '1/5': 10, '1/2': 240}
+R5 40 rank 5 pairs {'-1': 6, '-4/5': 30, '-3/4': 20, '-1/2': 144, '-3/10': 60, '-1/4': 28, '0': 242, '1/5': 10, '1/2': 240}
+
+## paired/test_verifier.py
+indefinite, asymmetric, sign-changing, zero and overflow tests rejected
+32 positive definite matrices, 6 nonnegative scalars, 3 symmetric free matrices
+S^3 and S^4 harmonic recurrences and normalization checked through degree 12
+direct comparison passed PP
+direct comparison passed PU
+direct comparison passed UU
+direct comparison passed PPP slice
+direct comparison passed PPP
+direct comparison passed PPU slice
+direct comparison passed PPU
+direct comparison passed PUU
+direct comparison passed UUU
+
+## barrier/verify.py
+integer histogram check 641 rows
+N 44 support 8 unordered rows 97 ordered mass 2961840000343140
+Schoenberg checked through 27 then energy bound
+projection tail from k = 53
+PASS all degrees, including covariance and diagonal-dominance tail
+N 447/10 support 15 unordered rows 543 ordered mass 186599000009
+Schoenberg checked through 31 then energy bound
+projection tail from k = 59
+PASS all degrees, including covariance and diagonal-dominance tail
+
+## barrier/replay.py
+Independent PASS counts44.json Laplace tail from 128, projection tail from 99
+Independent PASS trial44.7_15.json Laplace tail from 128, projection tail from 99
+
+## paired/check_cuts.py
+E >= 245/3788, residual = (1397/947) q + (2941/947) q^2
+E >= 125/1908, residual = (3455/636) q + (1207/1908) q^2
+PASS for both orthant cases, unordered non-antipodal PP moment >= 245/947
+33-edge cycle profiles surviving alpha<=15: [(5, 5, 5, 5, 13), (5, 5, 5, 7, 11), (5, 5, 5, 9, 9), (5, 5, 7, 7, 9), (5, 5, 23), (5, 7, 7, 7, 7), (5, 7, 21), (5, 9, 19), (5, 11, 17), (5, 13, 15), (7, 7, 19), (7, 9, 17), (7, 11, 15), (7, 13, 13), (9, 9, 15), (9, 11, 13), (11, 11, 11)]
+PASS for conditional neighborhood cut arithmetic
+
+## paired/verify_pairs.py
+ceilings UU PU PP 1/2 1/2 1/2
+32 positive definite matrices, 6 nonnegative scalars, 3 symmetric free matrices
+count k=6 in (-0.373200,-0.373199), k=5 in [6322,6323)
+S^3 and S^4 harmonic recurrences and normalization checked through degree 12
+PP         strict sign proved  leaves plain=8 outside=0 mult=0
+PU         strict sign proved  leaves plain=6 outside=0 mult=0
+UU         strict sign proved  leaves plain=7 outside=0 mult=0
+PPP slice  strict sign proved  leaves plain=8 outside=0 mult=0
+PPP        strict sign proved  leaves plain=281 outside=0 mult=0
+PPU slice  strict sign proved  leaves plain=4 outside=0 mult=0
+PPU        strict sign proved  leaves plain=846 outside=0 mult=0
+PUU        strict sign proved  leaves plain=1049 outside=0 mult=50
+UUU        strict sign proved  leaves plain=3592 outside=43 mult=263
+PASS for 43 points with at least 6 antipodal pairs. The count fails for 5.
+
+## paired/verify_pairs.py --snap
+ceilings UU PU PP 1/2 80001/160000 40001/80000
+32 positive definite matrices, 6 nonnegative scalars, 3 symmetric free matrices
+count k=6 in (-0.373200,-0.373199), k=5 in [6322,6323)
+S^3 and S^4 harmonic recurrences and normalization checked through degree 12
+PP         strict sign proved  leaves plain=8 outside=0 mult=0
+PU         strict sign proved  leaves plain=6 outside=0 mult=0
+UU         strict sign proved  leaves plain=7 outside=0 mult=0
+PPP slice  strict sign proved  leaves plain=8 outside=0 mult=0
+PPP        strict sign proved  leaves plain=388 outside=0 mult=0
+PPU slice  strict sign proved  leaves plain=4 outside=0 mult=0
+PPU        strict sign proved  leaves plain=847 outside=0 mult=0
+PUU        strict sign proved  leaves plain=1073 outside=0 mult=62
+UUU        strict sign proved  leaves plain=3592 outside=43 mult=263
+PASS for 43 points with at least 6 antipodal pairs. The count fails for 5.
+PASS at most five pairs with t <= -1 + 10^-10 in any 43-point kissing code.
+
+## paired/verify_pairs.py --extra 1/1000000
+ceilings UU PU PP 500001/1000000 500001/1000000 500001/1000000
+32 positive definite matrices, 6 nonnegative scalars, 3 symmetric free matrices
+count k=6 in (-0.373200,-0.373199), k=5 in [6322,6323)
+S^3 and S^4 harmonic recurrences and normalization checked through degree 12
+PP         strict sign proved  leaves plain=8 outside=0 mult=0
+PU         strict sign proved  leaves plain=6 outside=0 mult=0
+UU         strict sign proved  leaves plain=7 outside=0 mult=0
+PPP slice  strict sign proved  leaves plain=8 outside=0 mult=0
+PPP        strict sign proved  leaves plain=299 outside=0 mult=0
+PPU slice  strict sign proved  leaves plain=4 outside=0 mult=0
+PPU        strict sign proved  leaves plain=846 outside=0 mult=0
+PUU        strict sign proved  leaves plain=1047 outside=0 mult=52
+UUU        strict sign proved  leaves plain=3592 outside=43 mult=263
+PASS for 43 points with at least 6 antipodal pairs. The count fails for 5.
+
+## universal/block.py
+Bareiss: all 13 leading minors positive, determinant bits 1532
+Reverse Schur: all 13 rational pivots positive
+PASS dense_0_0 PD, objective 4399/100 strictly between 43 and 44
+
+## universal/zones.py 18
+PASS |lambda| <= 18, 95 partitions, 1115 files, 106385 terms, 403739 lower moments after parity filtering
+
+## universal/rezones.py 18
+PASS second projection audit of 1115 files through degree 18
+All 1115 Nyam-Osor checksums matched Tomar v3.
+
+## universal/lean_table.py
+PASS cfg543, 490 Lean table keys, 22622 terms exactly matched
+
+## universal/cuts.py
+PD for [1] size 4
+PD for [1, -1, -2] size 3
+degree 7 -1417566963339247097020707311676292065062805237561395297831299518052889871977205371391581367236322823234182626258772301/584977909801027975149630146423928657625643400128000306852298916649269334132734552784111584247896464942756799467793416192
+contact -427590799118092/7970599831119
+
+## universal/recut.py
+Independent replay passed all 7 leading minors and both cuts
+degree 7 -1417566963339247097020707311676292065062805237561395297831299518052889871977205371391581367236322823234182626258772301/584977909801027975149630146423928657625643400128000306852298916649269334132734552784111584247896464942756799467793416192
+contact -427590799118092/7970599831119
+
+## search/audit.py
+D 515565649398/10^12 <= max < 515565649399/10^12, 180 pairs over 1/2, index 0
+L 515565649400/10^12 <= max < 515565649401/10^12, 180 pairs over 1/2, index 0
+Q 515565649407/10^12 <= max < 515565649408/10^12, 180 pairs over 1/2, index 0
+R 515565649398/10^12 <= max < 515565649399/10^12, 180 pairs over 1/2, index 0
+contact 515565649398/10^12 <= max < 515565649399/10^12, 180 pairs over 1/2, index 0
+Overall lowest lower endpoint, source, index, excess count (515565649398, 'D', 0, 180)
+
+## search/check.py
+D singular 411224 by depth [5504, 20160, 0, 40640, 25920]
+peak 5/8 1 0 3/2 13/8 nonseed exceptions Counter({4: 160, 3: 80})
+cases 3 80
+solved Counter({'one cap': 80}) unfinished 0
+cases 4 3120
+solved Counter({'one cap': 3120}) unfinished 0
+L singular 319208 by depth [5440, 22464, 0, 26048, 27648]
+peak 5/8 1 0 3/2 13/8 nonseed exceptions Counter({4: 352, 3: 112})
+cases 3 112
+solved Counter({'one cap': 112}) unfinished 0
+cases 4 4144
+solved Counter({'one cap': 4144}) unfinished 0
+Q singular 253344 by depth [4024, 23280, 1020, 16900, 27260]
+peak 5/8 1 7/9 3/2 5/2 nonseed exceptions Counter({4: 490, 3: 100})
+cases 3 100
+solved Counter({'one cap': 100}) unfinished 0
+cases 4 3750
+solved Counter({'one cap': 3600, 'three caps': 150}) unfinished 0
+R singular 203316 by depth [3960, 24840, 1020, 12348, 22300]
+peak 5/8 1 7/9 3/2 5/2 nonseed exceptions Counter({4: 550, 3: 108})
+cases 3 108
+solved Counter({'one cap': 108}) unfinished 0
+cases 4 4050
+solved Counter({'one cap': 3960, 'three caps': 90}) unfinished 0
+PASS. No 41-code shares 36 or more points with any of the four seeds.
+Completed all requested replays

@@ -1,0 +1,282 @@
+\section{Cuts and local replacements}\label{sec:cuts}
+
+A cut is \emph{cyclic} if each shore contains a circuit. Retain the
+edges inside a shore and one port for each cut edge incident with it,
+in a fixed common order. A port contributes its assigned value at the
+vertex on that shore. We may delete one internal edge or one port.
+In the latter case give that port value zero. Every other retained
+edge or port must be nonzero. A \emph{state} is a tuple on the ports
+extendible to a flow on the shore. The sum of its entries is zero by
+cancellation of internal edges. The states are invariant under all
+permutations of $1,2,3$, since each permutation is linear over
+$\mathbb F_2$. Pasting two extensions with the same tuple is necessary
+and sufficient, both before and after a deletion.
+
+\subsection{Two and three ports}
+
+Close a two-port shore by one edge between its two terminals. Close
+a three-port shore by a new vertex with an edge to each terminal.
+Call the result a \emph{cap}. Repeated terminals are retained with
+multiplicity. The following are all possibilities, with $x,y,z$
+distinct nonzero values. A deleted port is displayed first.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Operation & Two ports & Three ports\\
+\midrule
+No deletion, feasible cap & $(x,x)$ & $(x,y,z)$\\
+Internal deletion, feasible modified cap & $(x,x)$ & $(x,y,z)$\\
+One port deleted & none & $(0,x,x)$ if that cap edge is white\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each feasible entry take every choice of the indicated colors.
+Infeasibility means the empty set. For the last entry the new cap
+vertex has degree two. These assertions follow at once from zero
+sum and the color action, since the cap realizes exactly the zero-sum
+condition. In particular, in a graph with the initial flow,
+\begin{enumerate}
+\item every cut edge of a two-edge cut is black,
+\item on a three-edge cut an edge is white exactly when the
+corresponding edge is white in both caps,
+\item for either cut size an internal edge has the same status as
+it does in the cap of its own shore.
+\end{enumerate}
+
+\begin{theorem}\label{prop:atom}
+A counterexample exists if and only if there is a connected simple
+Tait-colorable cubic graph $H$ of girth at least fourteen, with no
+cyclic cut of size less than four, such that all white edges are
+contained in a set of two adjacent edges. If $|V(H)|=h$, the reverse
+construction uses at most $4(h-1)$ vertices.
+\end{theorem}
+\begin{proof}
+Begin with a connected counterexample and mark any vertex. Maintain
+the property that at most two edges are white and all of them meet
+the marked vertex. If there is a two-edge cut, cap the shore opposite
+the mark, and mark an end of the new edge. By the transfer rules
+the new edge is the only possible white edge.
+
+Otherwise, given a cyclic three-edge cut, first consider the cap of
+the shore opposite the mark. Its only possible white edges are the
+three new edges. If at most two are white, keep this cap and mark
+its new vertex. If all three are white, keep instead the cap
+\emph{on the side of the mark}. Its three new edges then have
+precisely the statuses of the corresponding original cut edges,
+because their partners in the other cap are all white. Keep the mark.
+The required property thus persists in every case.
+
+All caps used are colorable, hence bridgeless. Each shore of a cut
+of size two or three is connected, since two distinct components
+would require at least four outgoing edges. Every two-edge cut is
+cyclic, as a tree on $s$ vertices in a cubic graph has $s+2$ outgoing
+edges. At a cyclic three-edge cut in the absence of smaller cuts the
+three terminals in each shore are distinct. Two ports at one vertex
+would leave at most two edges out of the nonempty remainder.
+Each capping strictly decreases the order. A two-port cap with at most
+one white edge has no digon by Theorem~\ref{thm:short}. A three-port
+cap creates no digon by distinctness of its terminals. Thus simplicity
+persists, starting from Corollary~\ref{cor:girth}. A circuit through
+the mark can have white edges only at two consecutive positions.
+One avoiding it has none. The odd-length count and the opposite-position
+conclusion of Theorem~\ref{thm:short} exclude every circuit of length
+at most thirteen. Termination proves the forward implication.
+
+Conversely, take a vertex $v$ of $H$ incident with every white edge,
+and write $r\le2$ for their number. Remove $v$ in two disjoint copies
+and join their three ports by a bijection minimizing the overlap of
+the white positions. This overlap is $\max(0,2r-3)\le1$. Both caps
+are copies of $H$, so the resulting graph is colorable, its internal
+edges are all black, and precisely the overlapping positions are
+white. When none overlap we are done. Otherwise take two copies of
+this last graph, remove the sole white edge in each and join the two
+pairs of free ends across the copies by two edges. Now the two caps
+recover the preceding graphs. The two new edges are black, and every
+other edge retains its black status. The joins are simple since the
+ports on each side are distinct. The pieces are connected, since
+deleting an edge or a vertex from a connected bridgeless cubic graph
+leaves it connected. For a vertex this follows because two remaining
+components would need at least four incidences at the deleted vertex.
+The order bound follows from the two doublings.
+\end{proof}
+
+Equivalently, it suffices and is necessary to prove that in the
+restricted class, for \emph{every} prescribed adjacent pair there
+is a white edge outside that pair. This does not require a smallest
+all-black graph itself to have no small cyclic cut.
+
+\subsection{Four ports}
+
+Up to color names the possible nonzero tuples are
+\[
+ 0:\ aaaa,\qquad 1:\ aabb,\qquad 2:\ abab,\qquad 3:\ abba
+ \quad (a\ne b).
+\]
+Here $0$ is a type label and all four entries are nonzero.
+Equivalently, the nonconstant type is the index, starting at zero,
+of the second occurrence of the first color.
+Write $T(X)$ for the type set of a shore $X$, and $T(X-e)$ for its
+set after an internal deletion.
+
+\begin{lemma}\label{lem:four}
+Any nonempty such type set has at least two members. Each pair of
+types is realized exactly by a cap using either two edges or two new
+adjacent vertices. Suppose the two shores $X,Y$ form a colorable graph.
+For any two-element $U\subseteq T(Y)$ meeting $T(X)$, the graph
+obtained by closing $X$ with the cap for $U$ is colorable and each
+of its white internal edges is white in the original graph. At least
+one such cap exists.
+\end{lemma}
+\begin{proof}
+For a constant state use its color and a second color. For a
+nonconstant state use the two colors present. In the shore these two
+colors form disjoint circuits and paths, allowing paths with both
+ports at one vertex. Each incident vertex has degree zero or two in
+these colors, even after an internal deletion. The four ports are
+thus paired by paths. Interchanging colors along one path changes
+the tuple at exactly two positions. From a constant state it gives a
+nonconstant one. From a nonconstant state it gives a constant state
+or a different pairing.
+
+The cap for $\{0,i\}$ pairs the first terminal with terminal $i$ and
+the remaining two with each other, using two edges. For a pair
+excluding $0$, use the pairing corresponding to the remaining
+nonconstant type. Attach each pair to its own new vertex and join the
+two new vertices. Each pair must then have distinct values with the
+same nonzero sum. These are exactly the two prescribed types. Pasting
+now proves the claim since
+\[
+    T(X-e)\cap U\ \subseteq\ T(X-e)\cap T(Y).
+\]
+Existence follows by choosing one type in the original intersection
+and another in $T(Y)$.
+\end{proof}
+
+If a cut port is deleted the other three values have to be distinct.
+This gives a single orbit, so such an edge is white precisely when
+both shores admit the port deletion. In an all-black graph, if
+$|T(Y)|\ge3$ then $T(X-e)$ must be empty for every internal edge of
+$X$. If $|T(Y)|=2$, each such nonempty deletion set must be the
+complement of $T(Y)$.
+
+Here is a geometric consequence. Suppose the terminals on $X$ are
+distinct and no two are adjacent in $X$. In a counterexample any
+compatible two-vertex cap from Lemma~\ref{lem:four} puts terminals
+on the same new vertex at distance at least $12$ in $X$, and terminals
+on different new vertices at distance at least $10$. Indeed a shortest
+path within $X$ together with the cap path of length two or three
+forms a circuit. All its possible white edges lie on the cap path.
+Use Theorem~\ref{thm:short} for two adjacent or three consecutive
+positions, respectively. For a compatible two-edge cap, the terminals
+of each pair must be at distance at least $13$, since the circuit
+using just one new edge would have at most one white position.
+
+\input{reconnect}
+\input{glue}
+
+\subsection{Two families with long black paths}\label{sec:ladder}
+
+Take $t$ columns of two vertices each, with a rung in each column and
+two horizontal rails joining consecutive columns. We use two ways of
+completing this ladder.
+
+\paragraph{Diamonds.}
+Place a diamond $K_4-e$ at each end, using its two vertices of degree
+two as a terminal pair. Join consecutive pairs by two rails, allowing
+$t=0$ with the diamonds joined directly. The resulting simple graph
+has $2t+8$ vertices. It has a Tait coloring. Indeed each diamond can
+be closed to $K_4$, and each new column takes equal incoming colors
+and produces equal outgoing colors different from the incoming
+ones, with the third color on the rung. The two ports on a diamond
+may have any common color. Every pair of rails across one gap is
+a two-edge cut, so both rails are black. The triangles force all
+five edges in each diamond to be white. A four-circuit between rungs
+forces both rungs to be white, and a five-circuit through the first
+rung and a path of length two across the diamond forces that rung to
+be white as well. Hence the number of white edges is $t+10$.
+
+\ladderfigure
+
+This proves sharpness of both counts of Theorem~\ref{thm:short}.
+For even length $2q+2$, $q\ge1$, take the perimeter between two
+rungs $q$ gaps apart. For odd length $2q+3$, $q\ge1$, take a path
+of length two in the first diamond, a rung $q$ gaps away and both
+rail paths. The first has exactly two white edges and the second
+has exactly three. A triangle handles length three, and a parallel
+pair in the triple edge handles length two. Theorem~\ref{thm:short}
+then gives equality for the exposed positions in each class as well.
+
+\paragraph{An eight-vertex closure.}
+For $t\ge2$, use vertices $0,\ldots,7$ of a single four-port graph $P$
+with edges, in order,
+\[
+ 04,\ 14,\ 05,\ 35,\ 16,\ 26,\ 56,\ 27,\ 37,\ 47 .
+\]
+Connect $0,2$ to the first column and $1,3$ to the last, in row order.
+The graph is simple, cubic and nonbipartite, since the circuit $0,4,7,3,5,0$ has length five.
+In fact $P$ is the familiar four-pole obtained by removing two
+adjacent vertices from the Petersen graph, though only the edge
+list will be used.
+
+\begin{proposition}\label{prop:ladder}
+The graph just defined has no cyclic cut of size less than four.
+Its only black edges are the $2(t-1)$ rails between consecutive
+columns. In particular it has $t+14$ white edges.
+\end{proposition}
+\begin{proof}
+The graph $P$ has the spanning circuit $0,4,1,6,2,7,3,5,0$ and the
+ladder has its perimeter circuit. Thus a cut splitting both parts
+has size at least four. Otherwise one shore lies entirely in one
+part. A cyclic subset of the ladder meets both rows and has at least
+two exiting edges along each row, counting the terminal attachments.
+In $P$ a cyclic subset has at least five vertices, since the spanning
+eight-circuit has only the two indicated opposite chords and no
+circuit of length less than five. Removing up to three vertices
+from $P$ leaves boundary at least four when the port edges are
+counted. Indeed, for $j=1,2,3$ removed vertices of internal degree
+at least two, the change in the boundary is at least $j-2m$, where
+$m$ counts edges among the removed vertices. For $j=3$ and $m=2$,
+the removed path includes at least one vertex of internal degree
+three, increasing this bound by two. For $j=1,2$ it is nonnegative.
+This proves the cut assertion.
+
+For transparency the full type computation on $P$, with ports in
+order $0,2,1,3$, is given below.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Deleted edge or port & Types or states on the four ports & Labeled states\\
+\midrule
+None & $\{0,1\}$ & 9\\
+Any edge other than $56,47$ & $\{1,2,3\}$ & 18\\
+$56$ & $\{0,1,3\}$ & 15\\
+$47$ & $\{0,1,2\}$ & 15\\
+Any one port & the three remaining colors distinct & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+A short way to verify the table is to run through the $3^{10}$
+assignments on the listed edges, fixing the deleted edge to zero
+instead if needed. At vertices $4,\ldots,7$ require XOR zero. At each
+of $0,2,1,3$ the XOR of the two internal values determines its port.
+Keep precisely the tuples with zeros exactly at deleted ports.
+Explicit extensions are in \texttt{certificates/ladders.json}.
+
+With no deletion in $P$, each end pair is equal. Flow conservation
+across any whole number of ladder columns forces the total of the
+two rails at the next gap to be zero, precluding a single rail
+deletion. Given equal incoming colors a column may output any other
+equal pair. Hence any specified pair of equal colors on the left
+and any such pair on the right can be realized in at least two steps.
+This supplies the original coloring and every internal deletion in
+$P$, using state $1122$ for the latter. A deleted rung leaves its
+incoming pair unchanged, so use an arbitrary sequence of $t-1$ color
+changes and the corresponding state of $P$. If an attachment is
+deleted, the incoming pair can be taken as $(0,a)$ up to reversal.
+Choose the first rung color $b\ne0,a$. The next pair is
+$(b,a\oplus b)$ and all subsequent columns reverse the two distinct
+values. The resulting port tuple is permitted by the last row of the
+table. The same argument works at either end. This proves the
+classification.
+\end{proof}

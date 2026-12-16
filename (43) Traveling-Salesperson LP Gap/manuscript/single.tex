@@ -1,0 +1,103 @@
+\section{One exchanged label in each direction}\label{sec:single}
+Replace each link by $qx_e$ distinguished labels, each of weight $1/q$.
+Each bundle now has $q$ labels. At a corner with an exchange, mark the
+two exchanged labels. With no exchange use any marks, one in each bundle,
+the same at the two ends of a shared cut. At a leaf the marks are arbitrary.
+Set
+\[
+ k=q-2,\qquad N=q(2q-1),\qquad
+ B=\binom{q-1}{2},\qquad H=q(q-2)/3.
+\]
+We describe a measure of mass $3N$. A choice of a label or a pair
+means one traversal per chosen label. We will later fill an empty bundle with a double.
+
+\paragraph{Odd bundle totals.}
+Select one label in each bundle. We first build a measure of mass $N$,
+then double it. At each corner the desired two-bundle weights per specified
+pair of labels are $q$ for two marks, $1$ for exactly one mark and
+$2$ for no marks.
+
+In each bundle choose two special labels containing both its end marks,
+adding a second label if they coincide. The other $k$ labels are ordinary.
+First allocate mass six on triples of special labels.
+Encode the choice on each bundle by a bit. At each corner ask that the two
+indicators of selecting its marks agree. These are three XOR equations
+around a triangle. If inconsistent, for each equation take the two complementary
+solutions violating just that equation with weight one each.
+If consistent, take the two solutions with weight $3/2$ each, and for
+each pair of equations take the two complementary strings violating exactly
+that pair with weight $1/2$ each. Every equation fails on mass two.
+Complementation symmetry gives the corner table
+$\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$ on special labels,
+with the marks first.
+
+Add the following masses, choosing any requested ordinary labels
+independently and uniformly. Omit terms of zero mass.
+\begin{itemize}
+ \item For each corner put mass $k$ on its two marks and one ordinary label opposite.
+ \item For each special label marked at $m$ of its two ends, put mass $k(2-m)$
+ on that label and two ordinary labels.
+ \item Put mass $2k(k-1)$ on three ordinary labels.
+\end{itemize}
+The total is $6+9k+2k(k-1)=N$. Each particular special label has
+marginal $3+2k=2q-1$, and so does each ordinary label by symmetry and
+subtraction. At a fixed corner the special-by-special table has gained
+only $k$ on the two marks. The special-by-ordinary entries now follow by
+subtraction and uniformity. The ordinary-by-ordinary block has mass
+$2k+2k(k-1)$, giving the desired entries two. Multiply all these weights by two.
+
+\paragraph{Even bundle totals.}
+For each corner place mass $H$ on independent uniform pairs of distinct
+labels in the incident bundles avoiding the marks there, with the opposite
+bundle empty. Skip this step for $q=2$. In each bundle top up each
+specified pair to weight two by using it alone. This is possible because
+each of its two corners has charged at most $H/B=2q/[3(q-1)]\le1$ for $q\ge3$.
+The total mass, counting a simultaneous selection just once, is
+$3q(q-1)-3H=N$.
+
+At a corner two specified pairs have joint weight $H/B^2$ if both
+avoid their marks and zero otherwise, with no double selection for $q=2$.
+A specified pair opposite an empty mask has weight two if it contains
+the mark and $2-H/B$ otherwise. Empty opposite empty is forced by subtraction.
+In particular the law is independent of the marks at the other ends.
+Exchanging the two marks fixes the weights. Indeed two singleton labels
+with just one mark trade with a pair containing a mark opposite an empty
+mask, both of weight two. All other positive cases preserve their type
+and weight. This is the required parity symmetry.
+
+\paragraph{Loads and size.}
+There is mass $N-q(q-1)=q^2$ of empty masks per bundle.
+Fill each with a uniformly chosen double. The load per label is
+\[
+  2(2q-1)+2(q-1)+2q=4(2q-1).
+\]
+After normalization this gives $4/(3q)$. Apply \cref{lem:glue}
+and sum parallel copies. For $q=2,3$ the weights after doubling the odd
+measure are integers, as are all even weights. Every label can be doubled
+in exactly $q$ blank rows. This proves the stated 45-row result and
+gives an 18-row variant for two labels.
+
+For fixed $q$ all tables have constant size. Even if $q$ is encoded in binary
+one can implement the proof without listing the labels. Reserve at most two
+distinguished copies per bundle. Count ordinary choices by physical edge,
+and count distinct pairs within an edge by a binomial coefficient. On a
+shared cut agree on the exchanged labels, or on common arbitrary marks
+when the partitions coincide. Project the law to parity on the physical
+edges before applying \cref{lem:glue}. Projection preserves equality of the
+boundary laws. The odd and even tables use at most three and four chosen
+labels respectively, in addition to at most three doubles. Thus the
+number of aggregated rows is polynomial in the number of links and
+the weights have polynomial encoding length.
+
+\paragraph{A small certificate for thirds.}
+For $q=3$, using a pair's \emph{missing} label as its index,
+placing the mark first and the empty mask last, the two tables of counts are
+\[
+ S=\begin{pmatrix}6&2&2\\2&4&4\\2&4&4\end{pmatrix},\qquad
+ P=\begin{pmatrix}1&0&0&1\\0&0&0&2\\0&0&0&2\\1&2&2&4\end{pmatrix}.
+\]
+Number the bundles cyclically. On bundle $i$ call the mark at the corner
+with $i+1$ label zero. The other mark is zero or one. Up to rotation
+the bundles with distinct marks are a prefix of length $0,1,2$ or $3$.
+The supplement gives the four explicit 45-row tables. This provides
+a direct finite check separate from the general construction.

@@ -1,0 +1,2 @@
+Reversed-column audit passed for all 19 sets of multipliers.
+Eight concrete ideals passed. 103904 retained walks, letters {0: 2218, 1: 468, 2: 162, 3: 172, 4: 448, 5: 175, 6: 795}

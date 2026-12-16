@@ -1,0 +1,44 @@
+Checking C:\Users\jarna\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe -m unittest -v test_checker
+Checking C:\Users\jarna\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe independent.py
+PASS Laderman, 729 coefficients over Q
+PASS M23 perturbation, exactly one +1 residual
+PASS M23 gauge (1/2, 2, 1), summand valuation 0, 729 coefficients over Q
+PASS 24 terms with two genuine poles of valuation -1, 729 coefficients over Q
+Checking C:\Users\jarna\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe finite/replay.py
+orbits.json agrees with regenerated data
+pencil.json agrees with regenerated data
+charzero.jsonl agrees with regenerated data
+Direct group coverage and all binary upper witnesses verified
+Checking C:\Users\jarna\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe search/projection.py
+AB
+minor ranks 253 1667 forced triples 1531 incompatible pairs 133
+matching subsets by size {1: 23, 2: 253, 3: 692, 4: 1082, 5: 1012, 6: 676, 7: 256, 8: 46, 9: 2}
+after rank test, all excluded by final check {5: 4, 6: 12, 7: 12, 8: 4}
+minimum rank at sizes 1 through 5 [1, 2, 2, 3, 3]
+4 maximal rank-three sextuples, all 11-pivot Koszul certificates passed
+BC
+minor ranks 253 1667 forced triples 1531 incompatible pairs 133
+matching subsets by size {1: 23, 2: 253, 3: 692, 4: 1082, 5: 1012, 6: 676, 7: 256, 8: 46, 9: 2}
+after rank test, all excluded by final check {5: 4, 6: 12, 7: 12, 8: 4}
+minimum rank at sizes 1 through 5 [1, 2, 2, 3, 3]
+4 maximal rank-three sextuples, all 11-pivot Koszul certificates passed
+CA
+minor ranks 253 1667 forced triples 1531 incompatible pairs 133
+matching subsets by size {1: 23, 2: 253, 3: 692, 4: 1082, 5: 1012, 6: 676, 7: 256, 8: 46, 9: 2}
+after rank test, all excluded by final check {5: 4, 6: 12, 7: 12, 8: 4}
+minimum rank at sizes 1 through 5 [1, 2, 2, 3, 3]
+4 maximal rank-three sextuples, all 11-pivot Koszul certificates passed
+Checking C:\Users\jarna\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe search/universal.py
+AB all fields: ranks 23,253,1667; 1531 forbidden triples; 133 edges; 32 matching cases eliminated; 4 sextuples; 44 unit Koszul pairings
+BC all fields: ranks 23,253,1667; 1531 forbidden triples; 133 edges; 32 matching cases eliminated; 4 sextuples; 44 unit Koszul pairings
+CA all fields: ranks 23,253,1667; 1531 forbidden triples; 133 edges; 32 matching cases eliminated; 4 sextuples; 44 unit Koszul pairings
+Divided differences and mod-4 tests passed. Dual for W: {'inconsistent_rows': [10, 82, 90]}
+35289 variables, 120948 clauses
+6 dependent subsets 132781880 {'tangent': 59164384, 'rank-one span': 73594101, 'hyperplane': 23395} unresolved signatures 0
+Checking C:\Users\jarna\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe E:\Projects\Math\3×3 Matrix Multiplication with 22 Products\catalogue.py
+64159 Counter({0: 64159}) repairs 1920
+Checking rustc -O E:\Projects\Math\3×3 Matrix Multiplication with 22 Products\overlap.rs -o E:\Projects\Math\3×3 Matrix Multiplication with 22 Products\tmphc68uny8\overlap.exe
+Checking E:\Projects\Math\3×3 Matrix Multiplication with 22 Products\tmphc68uny8\overlap.exe 6
+Checking C:\Users\jarna\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe support.py 4
+total nodes 65517 unresolved 0
+Passed including regenerated six-subsets and support tree

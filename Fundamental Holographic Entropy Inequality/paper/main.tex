@@ -1,0 +1,51 @@
+\input{header}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\color{teal}\small\bfseries
+\ifdefined\Brief RESEARCH NOTE\else COMPUTATIONAL MATHEMATICS\fi
+\hfill DECEMBER 2026}\par
+\vspace{5pt}
+\noindent{\color{teal}\rule{\linewidth}{1.1pt}}\par
+\vspace{9pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{24}{28}\selectfont
+A holographic facet without an\\unscaled integer contraction\par}
+\vspace{11pt}
+
+\noindent\textbf{Abstract.}
+We exhibit a facet of the eight-party static graph entropy cone with no integer contraction at its primitive coefficients. The obstruction already holds on realizable inputs with all repeated left terms merged and all right coefficients split into units. It therefore survives every integer partition of the coefficients and every choice of purifier. Three midpoints of a tetrahedron configuration give a combinatorial contradiction. A table at multiplier two proves validity, and 254 tight graphs give a minor of determinant \(9\cdot 2^{270}\). The result persists under zero-lifting to every \(n\ge8\).
+\ifdefined\Brief\else
+We also prove a parity criterion for arbitrary integer inequalities through five parties and determine how splitting inputs changes the answer for three seven-party facets.
+\fi
+
+\section{An eight-party counterexample}\label{sec:answers}
+Grimaldi, Headrick, Hubeny and Shteyner ask in \cite[\S9]{real} whether a primitive holographic entropy inequality can fail to admit an integer contraction map. Here \emph{primitive} means that the inequality defines a facet. We take the integral normal of this facet with coprime entries, so the question is about scale one.
+
+Use named terminals \(A,\ldots,H\) and purifier \(O\). Write \(ABC\) for \(S(ABC)\), and similarly for the other terms. Define \(T_8=L_8-R_8\) by
+\input{normal}
+\begin{thm}\label{thm:main}
+The inequality \(T_8\ge0\) defines a facet of the graph entropy cone \(\HEC_8\). At scale one it has no integer contraction on the realizable domain or on the full cube for any positive-integer partition of its coefficients. The least multiplier with unit output bits on the realizable domain is two.
+\end{thm}
+
+\noindent The normal has 27 positive and 32 negative entries of total magnitudes 38 and 50. Every Bell value vanishes. A single occurrence of \(ABC\) witnesses coprimality.
+\clearpage
+\input{maps}
+\input{obstruction}
+\input{bounds}
+\input{proof8}
+\ifdefined\Brief\clearpage\fi
+\input{zero}
+\ifdefined\Brief
+\input{shortrefs}
+\else
+\input{road}
+\input{fourstars}
+\input{embedding}
+\input{tetra}
+\input{five}
+\input{projections}
+\input{hip}
+\input{other}
+\input{experiments}
+\input{references}
+\fi
+\end{document}

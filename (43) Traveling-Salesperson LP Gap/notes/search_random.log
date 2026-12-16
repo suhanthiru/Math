@@ -1,0 +1,17 @@
+NEW random fixed 0 9/8 n 20 denom 4 {'method': 'random', 'serial': 0, 'trial': 376, 'binary': True, 'units': 12, 'excess': 10}
+NEW random true 0 9/8 n 20 denom 4 {'method': 'random', 'serial': 0, 'trial': 376, 'binary': True, 'units': 12, 'excess': 10}
+NEW random force 0 6/5 n 20 denom 4 {'method': 'random', 'serial': 0, 'trial': 376, 'binary': True, 'units': 12, 'excess': 10}
+random 1 elapsed 29.6
+NEW random true 11 8/7 n 17 denom 5 {'method': 'random', 'serial': 11, 'trial': 8562, 'binary': False, 'units': 8, 'excess': 10}
+NEW random true 19 23/20 n 18 denom 5 {'method': 'random', 'serial': 19, 'trial': 12502, 'binary': False, 'units': 10, 'excess': 10}
+NEW random force 19 5/4 n 18 denom 5 {'method': 'random', 'serial': 19, 'trial': 12502, 'binary': False, 'units': 10, 'excess': 10}
+random 21 elapsed 678.73
+NEW random fixed 21 25/22 n 18 denom 5 {'method': 'random', 'serial': 21, 'trial': 13098, 'binary': False, 'units': 9, 'excess': 11}
+NEW random true 21 20/17 n 18 denom 5 {'method': 'random', 'serial': 21, 'trial': 13098, 'binary': False, 'units': 9, 'excess': 11}
+NEW random force 22 4/3 n 18 denom 4 {'method': 'random', 'serial': 22, 'trial': 13270, 'binary': False, 'units': 10, 'excess': 10}
+NEW random fixed 27 23/20 n 18 denom 4 {'method': 'random', 'serial': 27, 'trial': 18162, 'binary': False, 'units': 8, 'excess': 10}
+random 41 elapsed 1361.7
+NEW random true 44 37/31 n 19 denom 5 {'method': 'random', 'serial': 44, 'trial': 26957, 'binary': True, 'units': 12, 'excess': 10}
+random 61 elapsed 1936.31
+random 81 elapsed 2807.84
+SAMPLE random cases 100 seed 331427 forced? True best {'fixed': ('23/20', 27), 'true': ('37/31', 44), 'force': ('4/3', 22)} summary {4: 43, 'binary': 30, 5: 16, 3: 25, 6: 11, 7: 4, 8: 1, 'positive': 1} seconds 3420.08

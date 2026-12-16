@@ -1,0 +1,101 @@
+\subsection{The same pieces with a parent}\label{sec:rootcut}
+
+\begin{theorem}\label{thm:rootcut}
+Under the hypotheses of \cref{thm:cut12}, the piece also admits
+the rooted rule at any vertex $p$, accepting all three input biases.
+\end{theorem}
+\begin{proof}
+Use the version of \cref{lem:balanced} with $p$ reserved and the
+desired input law. Put $G=H-p$. Conditional on the input mask, we
+will keep just the selected edges in $G$ and double some additional
+edges of $G$ to connect it. The component criterion in
+\cref{lem:rank} applies unchanged to selected sets of any parities,
+as is clear from its proof. Here the parities in $G$ are restored
+by the input incidences. Note that $G$ is connected, since otherwise
+each component requires four edges to $p$.
+
+Fix a partition of $G$ into connected induced blocks as before.
+Use terminals only for cyclic blocks. Write $t$ for the number
+of $p$-edges to terminals, and call the $4-t$ remaining neighbors
+of $p$ contacts. The allowance in units of $1/12$ at a terminal is
+half of its boundary in $G$. At a tree block of size $s$ with $j$
+contacts it is $s+1-j/2$.
+
+Use exactly the partial smoothings of \cref{thm:cut12} in $H$,
+testing the cuts of the real terminals. Leave $p$ itself unprocessed,
+neither a terminal nor an ordinary vertex. Edges to it are counted
+as nonterminal edges, never designated, and remain untouched.
+Indeed all paths smoothed in that proof have only ordinary internal
+vertices and terminal ends. The designation rule never chooses an
+edge to $p$. The $c=3$ rule only uses a pair of terminal edges.
+
+\paragraph{Components with terminals.}
+Let $M$ be their number after adding the selected edges to the
+free blocks in $G$. Give the same basic charges as before, counting
+terminal incidences in $G$. When $M\ge2$, for any one component
+with terminal set $S$ take the cut of $S$ in the modified $H$.
+In addition to the charges of the preceding proof it can use the
+edges from $S$ to $p$. Summing over the components, the basic
+charges in them are thus at least $12M-t$. In this case there is
+a surplus of at least $12-t$ over the requirement $12(M-1)$.
+For $M=1$ the requirement is zero, so there is a surplus at least
+the number $D_0$ of unselected terminal incidences in $G$.
+Write $B$ for the total terminal boundary in $G$.
+If terminals exist, the mean surplus is at least
+\begin{equation}\label{eq:surplus}
+      \E\min(12-t,D_0)\ \ge\ \tfrac12\min(12-t,B).
+\end{equation}
+Indeed $0\le D_0\le B$ and $\E D_0=B/2$. If there are no terminals
+we have a spare 12 by the one component we may omit, and will
+first account for all components in full.
+
+\paragraph{Components with no terminal.}
+Use the block isolation allowance of mean one only when no
+selected edge of $H$, even to $p$, touches a tree block. In any
+other component without a terminal take all selected edges
+in it together with its selected edges to $p$. This gives a
+nonempty even subgraph of $H$. The degree at $p$ is even by summing
+the degrees at all other vertices of this subgraph. The component
+may consist of just one block with ports to $p$ and is handled
+in the same way.
+
+Call the incident ordinary vertices active. The degree targets
+of \cref{thm:cut12} pay 12 by the same Moore argument, assigning
+the target $6/5$ also to $p$ when present. In that argument one
+can take any connected component of the nonempty even subgraph.
+Regard $p$ as never giving a deduction. The total charge at $p$
+from these targets, counted separately for different components
+of $G$, has mean at most $6/5$. Indeed each such occurrence uses
+at least two selected ports and the expected number of selected
+ports is two.
+
+\paragraph{Excess of charges over the allowance.}
+Every active critical vertex sends shares as before, now possibly
+to $p$. A share to $p$ is at most $3/5$ and occurs with probability
+at most $1/6$, so costs at most $1/10$ in mean per contact.
+All remaining computations at ordinary vertices are unchanged,
+including the implication that a selected edge from an active
+ordinary vertex to a critical neighbor makes that neighbor active.
+Only a contact with $c=0$ and no critical neighbor can lose one of
+the four $1/96$ estimates, namely the one for $p$. This raises
+its mean bound by at most $1/480$. Including the reduction by
+$1/2$ per contact in the tree-block allowances, the total extra
+mean required is at most
+\[
+          6/5+(4-t)(1/2+1/10+1/480)<4.
+\]
+This is paid by \eqref{eq:surplus} whenever $B\ge12-t$ and by
+the spare 12 if there are no terminals.
+
+In the remaining case there is exactly one terminal. Otherwise
+each terminal has boundary at least 12 in $H$. Its complement
+in $H$ is a forest, since the terminal boundary in $H$ is
+$B+t<12$. No nonempty selected even subgraph can lie in this
+complement. There are no active vertices or shares to $p$.
+Only the loss of half a unit of allowance per contact need be
+covered, since the basic charges alone cost at most one per
+ordinary vertex. The complement contains $p$ and its $4-t$
+contacts, so $B+t\ge2(5-t)+2$. Hence $B\ge3(4-t)$, more than
+sufficient by \eqref{eq:surplus}. This proves the component
+criterion and therefore the rooted rule.
+\end{proof}

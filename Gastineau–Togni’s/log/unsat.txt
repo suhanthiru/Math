@@ -1,0 +1,2 @@
+petersen 10 15 CNF exactly matched 300 clauses, 585 RUP additions through empty
+tietze 12 18 CNF exactly matched 387 clauses, 1260 RUP additions through empty

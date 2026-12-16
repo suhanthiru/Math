@@ -1,0 +1,169 @@
+\section{A sharper use of the December certificate}\label{sec:replay}
+
+We first keep all of Correia's integer data fixed. The change is to
+combine the slope and intercept \emph{on each host}. This avoids paying
+simultaneously for the worst intercept and the worst slope, which need
+not occur together. The data here are version 1.0 of
+\href{https://doi.org/10.5281/zenodo.25262954}{Zenodo 25262954}.
+
+\subsection{Sampling and signs}
+
+Write $A$ for the symmetric edge indicator of a finite tetrahedron-free
+$3$-graph, setting it equal to zero on tuples with a repeated entry.
+Maximize $p(x)=\sum_{i,j,l}A(i,j,l)x_ix_jx_l$ over the probability simplex
+and fix a maximizer $x$, with $p=p(x)$. For $d_i=\sum_{j,l}A(i,j,l)x_jx_l$,
+the derivative along a transfer between positive coordinates $i,j$ is
+$3(d_i-d_j)$. Both signs of the transfer are feasible locally. Thus $d_i$
+is constant on the support and equals $\sum_i x_i d_i=p$ there.
+
+Draw $X_0,\ldots,X_6$ independently from $x$ and form the host $H$ on the
+seven slots using $A$. A tetrahedron in $H$ would require four distinct
+drawn vertices, since all its pairs lie in edges. Hence $H$ is
+tetrahedron-free even when draws coincide, and
+$\mathbb E[e(H)/35]=p$.
+For each five-set $R$ with complement $\{a,b\}$ and each $r\in R$, write
+$b_r=A(X_r,X_a,X_b)$. With the supplied equivariant integer array
+$w(J,r)$ on rooted five-vertex hosts, define
+\[
+ W_b(H)=\sum_{R,r}w(H[R],r)b_r,\qquad
+ W(H)=\sum_{R,r}w(H[R],r),\qquad C=10^{11}.
+\]
+There are $105$ terms. Conditioning on all five draws indexed by $R$ gives
+$\mathbb E[b_r\mid(X_i)_{i\in R}]=d_{X_r}=p$, whence
+$\mathbb E W_b=p\,\mathbb E W$. No sign restriction on $w$ is needed.
+
+For $k\in\{1,3,5\}$ put $s=(7-k)/2$ and $S=50\,000\,000$. Take a
+$k$-set $R$ and split its complement into an unordered pair of $s$-sets
+$\{U,V\}$. Write $\sigma$ for the stored labelled type isomorphic to
+$H[R]$ and $a_\sigma=|\operatorname{Aut}(\sigma)|$. For an isomorphism
+$\theta$ from $\sigma$ to $H[R]$, let $v_{\theta,U}$ be the integer row
+of the corresponding flag, with the roots ordered by $\theta$ and the
+nonroots unordered. Define
+\[
+ L_k(H)=
+ \frac{1}{N_k S^2}
+ \sum_{R,\{U,V\}}
+ \frac{1}{a_\sigma}
+ \sum_{\theta}\langle v_{\theta,U},v_{\theta,V}\rangle,
+ \qquad
+ N_k=\tfrac12\binom7k\binom{7-k}{s}.
+\]
+Here $(N_1,N_3,N_5)=(70,105,21)$. Given the root draws and a fixed
+matching $\theta$, the two row vectors are independent and identically
+distributed. Their expected inner product conditionally equals the squared
+norm of their common conditional mean. Thus $\mathbb E L_k\ge0$.
+Equivalently one can sum over $7!$ ordered slots, weighting a match to the
+stored type by $k!/a_\sigma$ and every mismatch by zero. Each unordered
+split has $2(s!)^2$ orders per matching, yielding the same normalization.
+
+\subsection{Hostwise comparison}\label{sec:hostwise}
+
+For a deterministic seven-slot host define
+\[
+ U(H)=\frac{e(H)}{35}+\sum_{k=1,3,5} L_k(H)+\frac{W_b(H)}{105C},
+ \qquad
+ V(H)=1+\frac{W(H)}{105C}.
+\]
+The expectation identities imply $\mathbb E U\ge p\,\mathbb E V$.
+If $V(H)>0$ everywhere, then $\mathbb E V>0$, and the pointwise comparison
+$U\le (\max_H U/V)V$ proves
+\begin{equation}\label{eq:hostratio}
+ p\le \max_H\frac{U(H)}{V(H)} .
+\end{equation}
+This argument takes the ratio of expectations only after averaging
+the pointwise inequality. For uniform weights on $n$ vertices the edge
+probability is $6e(G)/n^3$, at most $p$. Multiplying by
+$n^2/((n-1)(n-2))$ and taking the limit proves the ordinary density bound.
+
+Put $D=63\cdot10^{18}=210\cdot120\,S^2$ and $t=55731/100000$.
+Correia's original score is $\Phi=U-t(V-1)$. The exhaustive calculation
+below gives
+\[
+ M=\max_H\Phi(H)=\frac{35109959657848966980}{D}
+ \quad\text{and}\quad
+ \frac{393371769647}{5C}\le V(H)\le\frac{878759837742}{5C}.
+\]
+The latter bounds follow already by checking the sums of the five entries
+in every row of $w$. As $M<t$, replacing $V$ by its upper bound in
+$t+(M-t)/V$ recovers the published
+$B_0=13712639322115603/24605275456776000$.
+Keeping the actual pair $(U,V)$ gives the stronger result
+\begin{equation}\label{eq:ratioresult}
+ B_1=\max_H U(H)/V(H)
+ =\frac{850186860353465557}{1525535873058100000}
+ <0.557303749<B_0 .
+\end{equation}
+The improvement $B_0-B_1$ is about $1.10\cdot 10^{-6}$.
+
+\subsection{Independent enumeration and exact arithmetic}
+
+We encode $\{i,j,l\}$, $0\le i<j<l$, by bit $i+\binom j2+\binom l3$
+counting from zero. Our canonical representative minimizes the integer
+mask among labellings in nondecreasing order of vertex degree.
+Each minimum is attained by exactly as many orders as there are
+automorphisms, since the set of minimizing bijections is a coset of the
+automorphism group. In particular, the following census does not use the
+canonical deletion keys of the supplied verifier.
+
+\begin{enumerate}
+\item Scan all $2^{20}$ six-vertex masks against all $15$ forbidden
+four-sets. Among $477\,965$ admissible masks, keep the $964$ canonical ones.
+\item Extend each by all $2^{15}$ links. A link is admissible precisely
+when it has no triangle on a base edge. Weighting every admissible extension
+by the orbit size of its base gives $6\,328\,684\,392$ labelled hosts.
+\item For the isomorphism census retain extensions whose last vertex
+has maximum degree. Every class occurs by deleting a maximum-degree
+vertex and relabelling the remaining graph canonically. Sort by degree,
+minimize over all permutations within tied groups and deduplicate.
+The resulting $1\,295\,600$ masks have orbit sizes summing to the same
+labelled count.
+\end{enumerate}
+
+The Rust checker reads the $26$ blocks as integers, computes all within-block
+Gram matrices by dot products and expands every root and nonroot permutation.
+For each labelled flag it stores one row index per root isomorphism, in the
+same order for both flags of a split. It checks coverage against the full
+four-set exclusion test on all masks of orders $4,5,6$, checks invariance of
+$w$ under all $120$ simultaneous relabellings, and computes $D L_k$ using
+the integral multiplier $D/(N_k S^2 a_\sigma)$ per matching.
+Thus $DU$ and $DV$ use the common multiplier $D/(105C)=6\,000\,000$
+on the respective weight sums. With overflow checks enabled, the dot
+products fit signed $64$-bit arithmetic and the totals and ratio
+cross-products fit signed $128$-bit arithmetic using $105C+W$ as the
+unscaled denominator during comparison.
+
+\begin{center}
+\begin{tabular}{lrr}
+\hline
+Quantity & $\Phi$ maximizer & $U/V$ maximizer\\
+\hline
+Mask & $34355544064$ & $34124858368$\\
+Edges & $13$ & $9$\\
+$D L_1$ & $1576859126445288720$ & $339897571437851640$\\
+$D L_3$ & $4281139147587682200$ & $14791356078875984040$\\
+$D L_5$ & $7736690093283993900$ & $11933743333296097740$\\
+$W_b$ & $110300750895$ & $1291035772933$\\
+$W$ & $761554973844$ & $4755358730581$\\
+\hline
+\end{tabular}
+\end{center}
+Each column has a unique maximizing class. At tolerance $10^{-6}$ below
+the respective maxima the class counts are $6465$ and $519$. At $10^{-7}$
+they are $6438$ and $3$. The latter three masks are $34124858368$,
+$33321385984$ and $33520879104$. These are extremizers of the score on
+seven slots. Their existence does not imply that an extremal sequence
+can concentrate its sampling law on them.
+
+For additional checks, a separate Python calculation expands all $5040$
+orders of the published maximizer $8588886016$ and of $14$ representatives
+including both columns of the table. On the uniform single-edge
+three-vertex graph it also exhausts all $3^7$ samples, obtaining
+$\sum e(H)=17010$ and
+$\sum w b_r=5\,582\,333\,086\,212=(2/9)\sum w$
+for a fixed rooted five-set. Finally, the published Python verifier, with
+Linux memory accounting removed for Windows, passed its $88$ expansions
+and original stream digest. An added comparison matched the entire
+multiset of tuples
+$(e,D L_1,D L_3,D L_5,D(\Phi-e/35-\sum_k L_k))$
+across the two enumerations. The independent computation uses no output
+from that verifier.

@@ -1,0 +1,26 @@
+tree 7 () shape (167, 128) nonzeros 896 stars 0
+dimensions 2 2 row 0.0347586077844307
+tree 7 (3,) shape (333, 256) nonzeros 2216 stars 18
+dimensions 2 2 row 0.06951721556885514
+tree 7 (2,) shape (326, 256) nonzeros 2168 stars 11
+dimensions 4 2 row 0.06951721556886217
+tree 7 (1,) shape (316, 256) nonzeros 2048 stars 0
+dimensions 9 2 row 0.06951721556886448
+tree 7 (0,) shape (310, 256) nonzeros 2048 stars 0
+dimensions 7 2 row 0.0695172155688615
+tree 7 (3, 4) shape (656, 512) nonzeros 5664 stars 84
+dimensions 6 2 row 0.13903443113772687
+tree 7 (2, 4) shape (642, 512) nonzeros 5344 stars 66
+dimensions 8 2 row 0.1390344311377225
+tree 7 (2, 5) shape (619, 512) nonzeros 5152 stars 42
+dimensions 16 2 row 0.13903443113772418
+tree 7 (0, 7) shape (566, 512) nonzeros 4608 stars 0
+dimensions 29 2 row 0.13903443113772687
+tree 7 (3, 4, 2) shape (1270, 1024) nonzeros 14208 stars 241
+dimensions 15 2 row 0.2780688622754517
+tree 7 (2, 3, 4, 5) shape (2420, 2048) nonzeros 35328 stars 598
+dimensions 61 2 row 0.5561377245508978
+tree 7 (1, 2, 3, 4, 5) shape (4432, 4096) nonzeros 81920 stars 1256
+residual (2, 102, 0.9285878790409641, np.float64(4.305861264955055e-09))
+tree 7 (0, 1, 2, 3, 4, 5, 6, 7) shape (25548, 32768) nonzeros 991232 stars 9052
+residual (2, 87, 2.6264431447899854, np.float64(1.1795251328670045e-08))

@@ -1,0 +1,133 @@
+\section{Equality when a qubit readout is unbiased}\label{sec:equality}
+We give the equality analysis for the qutrit case of
+Zhang and Qian's Theorem VI.1~\cite{zq}. We use a simple saturation
+test. Write $\Delta$ for pinching in an orthonormal basis and
+$D(\xi\Vert\sigma)=\operatorname{Tr}\xi(\log\xi-\log\sigma)$
+for relative entropy on the support of $\sigma$.
+
+\begin{lemma}\label{lem:saturation}
+Let $\operatorname{supp}\xi\subseteq\operatorname{supp}\sigma$.
+Equality in $D(\xi\Vert\sigma)\ge
+D(\Delta\xi\Vert\Delta\sigma)$ holds exactly when
+$\xi=\sigma L=L\sigma$ with $L$ diagonal in the measured basis
+and $L_{jj}=\xi_{jj}/\sigma_{jj}$ at positive weights.
+\end{lemma}
+\begin{proof}
+Put $T=\xi-\sigma$ and $B=\sigma+uT$, $0\le u<1$.
+The second derivative of the relative-entropy difference along
+this line is
+\[
+ \sum_{ij}\frac{|T'_{ij}|^2}{L_{\log}(\lambda_i,\lambda_j)}
+    -\sum_{j:B_{jj}>0}\frac{T_{jj}^2}{B_{jj}},
+\]
+where $T'$ denotes the matrix in an eigenbasis of $B$ on its support,
+$\lambda_i$ its eigenvalues and $L_{\log}$ the logarithmic mean.
+This follows from the derivative formula in Section~\ref{sec:anchors}.
+The first term is at least
+$\sup_{H=H^\dagger}(2\operatorname{Tr}TH-\operatorname{Tr}BH^2)$
+by replacing each logarithmic mean by the arithmetic mean and
+completing squares. Restricting to measured diagonal $H$ gives the
+second term. Thus the difference is convex, and its value and slope
+at $u=0$ vanish. Equality at one forces equality throughout.
+At zero, strictness of the mean comparison for unequal arguments
+gives $[T,\sigma]=0$. The diagonal optimizer $H_{jj}=T_{jj}/
+\sigma_{jj}$ (zero at zero weights) is also an unrestricted
+optimizer, so $\sigma H+H\sigma=2T$. Together these imply
+$T=\sigma H=H\sigma$, including zero kernel-to-support entries.
+Take $L=I+H$. The converse follows by splitting into the eigenspaces
+of $L$ and computing the two relative entropies there.
+\end{proof}
+
+\begin{theorem}[Saturation on the unbiased set]\label{thm:equality}
+If $x=\operatorname{Tr}\rho_A X$ or $z=\operatorname{Tr}\rho_A Z$
+vanishes, then $G\ge0$. Equality holds precisely for products and,
+up to exchanging the settings, states of the form
+\begin{equation}\label{eq:equality}
+ \rho=\tfrac12\big(I\otimes\beta+Z\otimes\beta D\big),
+ \qquad [\beta,D]=0,\quad -I\preceq D\preceq I,
+ \qquad D\ \text{diagonal in }Q .
+\end{equation}
+In particular two strictly positive measured informations force a
+strict gap on this set.
+\end{theorem}
+\begin{proof}
+Suppose $x=0$. For Bob's $R$ outcome $j$, let $v_j=(x_j,y_j,z_j)$
+be Alice's conditional Bloch vector and let $\bar v$ be their
+mean. Use $\mathbb E$ for the average over these outcomes. Write
+$g(t)=\log2-h(\sqrt t)$, which has a power series with strictly
+positive coefficients in all degrees $k\ge1$. For
+\[
+ k(x,y,z)=g(x^2+y^2+z^2)-g(x^2)-g(z^2)
+\]
+we have $k(x,y,z)\ge k(0,y,z)$ by the series, with equality only
+if $x=0$ or $y=z=0$. On the plane $x=0$ this function is convex
+by the single-axis case of Lemma~\ref{lem:weighted}. Thus
+\[
+ I(A:R)-I(Z:R)-I(X:R)=\mathbb E k(v_j)-k(\bar v)\ge0 .
+\]
+Here $I(A:R)$ retains Alice as a quantum system.
+The crossed pinching inequality
+\[
+ I(A:B)-I(Z:B)\ \ge\ I(A:R)-I(Z:R)
+\]
+is data processing on Bob for $D(\rho\Vert\Delta_Z\rho)$,
+with the marginal term $D(\rho_A\Vert\Delta_Z\rho_A)$ subtracted.
+Adding $I(Z:B)\ge I(Z:Q)$ proves the known bound.
+
+Suppose now there is equality with both measured terms positive.
+Some $x_j$ is nonzero, so at equality one projected point
+$(0,y_j,z_j)$ is the origin. All $y_j$ must vanish. Indeed from
+the origin towards any point with $y_j\ne0$ the projected
+function has a strictly positive quadratic coefficient and
+nonnegative higher coefficients. Pairing these two points first
+would make Jensen strict. Thus $\rho_A$ is diagonal in $Z$.
+
+Write $\beta=\rho_B$ and
+$\sigma=\Delta_Z\rho=(I\otimes\beta+Z\otimes W)/2$.
+Equality in $I(Z:B)\ge I(Z:Q)$ applied separately to the two
+conditional Bob states via Lemma~\ref{lem:saturation} gives
+$W=\beta D=D\beta$ with $D$ as in \eqref{eq:equality}.
+The remaining equality is
+\[
+ D(\rho\Vert\sigma)=I(X:R)=
+ D(\Delta_{XR}\rho\Vert\Delta_{XR}\sigma).
+\]
+The first identity uses diagonality of $\rho_A$ in $Z$, the second
+uses $x=0$ and the product of a fair $X$ law and the $R$ law for
+the measured reference. The support inclusion follows from
+positivity of the two diagonal blocks. Applying the saturation
+test gives $\rho=\sigma(I+X\otimes F)$ and
+$[\sigma,X\otimes F]=0$ for $F$ diagonal in $R$ with entries $x_j$.
+Equating Pauli coefficients yields $[\beta,F]=0$ and
+$\beta(DF+FD)=0$.
+
+On the support of $\beta$, the restrictions of $D,F$ must
+therefore anticommute, and neither can be scalar since both measured
+informations are positive. This is impossible. For support of
+dimension three use the standard and Fourier bases. A nonscalar
+Hermitian circulant $F$ has all off-diagonal entries nonzero.
+Consequently $d_i+d_j=0$ for all $i\ne j$, forcing $D=0$.
+In dimension two the orthogonal complement is a common eigenray
+of $D,F$. Neither observable can have simple spectrum, since then
+this ray would be a basis vector in one basis, with all components
+nonzero in the other, forcing the other observable to be scalar.
+Thus each observable is a scalar plus a nonzero multiple of one
+basis projection, say $P_q,P_r$. The common eigenray must be
+perpendicular to both $q,r$, so the support is their span. On that
+span two nonscalar anticommuting Hermitian matrices must both
+be traceless, by expanding in the Pauli basis. But the traceless
+parts of these projections have trace pairing
+$|\langle q,r\rangle|^2-1/2=-1/6$, contradicting anticommutation.
+Support of dimension one gives a product.
+
+Finally, if just one measured term, say $I(Z:Q)$, is positive and
+equals $I(A:B)$, the intermediate $I(A:Q)$ must coincide with
+both. Apply the saturation test on Alice to the ensemble conditioned
+on $Q$. Some diagonal likelihood is nonscalar, so $\rho_A$ is
+diagonal in $Z$. Since also $I(A:B)=I(Z:B)$, we get
+$D(\rho\Vert\Delta_Z\rho)=0$. The same Bob saturation argument
+as above proves \eqref{eq:equality}. Conversely these states have
+zero $X$ correlation, and the $Q$ measurement preserves the full
+information by the saturation test. If both measured terms vanish,
+equality is precisely independence.
+\end{proof}

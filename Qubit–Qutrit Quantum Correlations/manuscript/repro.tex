@@ -1,0 +1,117 @@
+\section{Reproducibility and proof audit}\label{sec:repro}
+Run from the project root using Python 3.12.14 and the versions
+in \path{requirements.txt}. A plain Python interpreter suffices for
+the second and third commands and both hyperbolic-series checks.
+Each of the matrix and plane certificates has a pair of independent
+verifiers.
+\begin{verbatim}
+python src/check_covariance.py
+python src/check_grid.py
+python src/check_plane.py
+python src/check_plane_arb.py
+python src/check_field.py
+python src/check_field_independent.py
+python src/check_tracial.py
+python src/check_tracial_arb.py
+python src/check_tri.py
+python src/check_reflections.py
+python src/checks.py
+python src/check_markov.py
+python src/quartic.py
+python src/interval_gram.py --also-reconstructed
+python src/replay.py --verify
+python src/separable.py --verify
+python src/independent.py
+python -m pytest -q
+\end{verbatim}
+The only external numerical input needed for
+Theorem~\ref{thm:cov} is \path{inputs/covariance_sharp.json}.
+Its SHA-256 digest, split after 32 digits, is
+\begin{verbatim}
+f0a9b81509a6535a748843a5dcea2ad0
+63d6aea011345008c880f7af8e8adbea
+\end{verbatim}
+The digest of \path{inputs/plane_covers.json} for
+Lemma~\ref{lem:odds} is
+\begin{verbatim}
+762280bfbe7306f94dcd41014eff4280
+99a29a2b59bb8dab6f34baf49127e191
+\end{verbatim}
+
+\paragraph{Two exact polynomial tests.}
+The first uses FLINT integer polynomials and the characteristic
+polynomial as described in Section~\ref{sec:covariance}.
+The second works with integer pairs for $\mathbb Z[\sqrt{-3}]$.
+For the diagonal blocks evaluate each quadratic in its two field
+variables at $(1,0),(0,1),(1,1)$. For the cross block evaluate
+at the four pairs of coordinate vectors. For each of these ten
+tests the identity is homogeneous of degree four in the nine
+entries $s$. Test at all $\binom{12}{4}=495$ nonnegative integer
+tuples of sum four. These points determine the restriction to
+$\sum s_i=4$ because the polynomials $\prod_i\binom{s_i}{j_i}$
+with $\sum j_i=4$ take the Kronecker delta values there and their
+number is the dimension of the polynomials of degree at most four
+in eight variables. Homogeneity extends the identity to all $s$.
+
+For the sign, a floating-point Cholesky calculation only proposes
+a principal block and an integer change of variables. The checker
+verifies that the resulting integer congruence of size 111 is
+strictly diagonally dominant with positive diagonal. This proves
+positivity on a subspace of dimension 111. The nine kernel vectors
+are obtained from the linear terms of $\Phi(S_t,d,f)$ in the
+sharpness construction, one for each $(q,r)$, with integer
+rescalings of $P_w$ and $P_q+P_r$. Their products with the Gram
+matrix vanish exactly and they are independent modulo 101.
+The dimensions therefore exclude any negative direction.
+
+For Appendix~\ref{sec:tri} the standard-library checker
+\path{src/check_tri.py} uses independent symbols for the coordinates
+of $w,x,y$ and their conjugates. It multiplies the polynomials
+over $\mathbb Z[\omega]$ with $\omega^2=-1-\omega$, comparing all
+coefficients of \eqref{eq:tiny} without using symmetry to prune
+the calculation. Option \texttt{--table} prints the terms in the
+coefficient check. No Gram file is needed.
+
+For the weighted estimate run \path{src/check_uniform.py} with
+\texttt{--independent}. It compares 112 rational coefficients,
+106 positive and six zero. The least positive one is
+$18711/1310720$. For the equal-weight refinement run
+\path{src/check_threshold.py} with \texttt{--arb} to evaluate
+\eqref{eq:equal-final} by two methods. The rational calculations
+in both scripts use only the standard library.
+
+\paragraph{Intervals and search.}
+The analytic examples use Arb ball arithmetic at 192 and 256 bits
+(160 and 256 bits in Example~\ref{ex:remainder}).
+The Gram-state verifier forms exact-decimal inputs as balls, works
+with complex interval matrices, and encloses the spectra including
+multiplicities. It may use $W^\dagger W$ for the nonzero spectrum
+of $WW^\dagger$. On an interval containing zero with upper bound
+$u<1/4$, positivity by construction and monotonicity enclose the
+entropy contribution between zero and $-u\log u$. A separate
+90-digit mpmath implementation uses scalar Fourier sums and
+probability ratios. The latter is a numerical cross-check.
+The project README lists the exact commands for discovery, seeds,
+penalties and search outputs. Solver status plays no part in the
+polynomial argument.
+
+\paragraph{Scope of formalization.}
+Run \texttt{lake env lean Curvature.lean} from \path{formal/} with
+Lean and Mathlib v4.24.0 after fetching Mathlib and its cache.
+The theorem \texttt{CQC.scalar\_log\_bounds} proves all of
+Lemma~\ref{lem:scalar} over the reals starting from the logarithmic
+expression. The file also checks the tangential sum of squares,
+a determinant implication, the final scalar comparison for the
+two-ray proof and the integrand inequality for
+Theorem~\ref{thm:collinear}. It needs only the usual Lean axioms
+of propositional extensionality, classical choice and quotient soundness.
+
+Run \texttt{lake env lean Discrimination.lean} for the independent
+formalization of $48L\ge0$ in the ten real coordinates of
+\eqref{eq:tiny}. Pairs represent $a+b\omega$. The theorem
+\texttt{CQC.Weyl.sharp\_form} checks the polynomial identity
+and nonnegativity of the right side. Its coefficient comparison
+uses \texttt{native\_decide}, which additionally trusts the Lean
+compiler and native evaluator. The formalization does not cover
+the matrix reduction to this polynomial, the entropy comparisons,
+the large covariance certificate or CQC itself.

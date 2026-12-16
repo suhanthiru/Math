@@ -1,0 +1,115 @@
+\section{Controls, catalogue search and verification}\label{sec:controls}
+
+\subsection{Small checks with hand obstructions}
+We first checked monogamy of mutual information (MMI),
+\[
+ AB+AC+BC\ \ge\ A+B+C+ABC .
+\]
+One map sets the last output to the OR of the inputs, and turns on the singleton \(t\) exactly at the weight-two word belonging to \(t\). Every cube edge changes one output. The archived SAT table also passes all 28 pairs.
+
+\heading{Reduced right side}
+Equation (22) of \cite{real}, in letters, is
+\[
+ 2AB+AC+AD+BC+BD\ \ge\ 2A+2B+C+D+ABC+ABD.
+\]
+Choose the realizable word with just \(AB,AC\) active, of mass three. It is distance one from the \(A\)-pin. Thus the image has mass three inside the \(A\)-pin, by the mass rule of \S\ref{sec:tetra}. Its required overlap with the \(B\)-pin is at least two. This forces both \(ABC,ABD\), leaving exactly one unit of \(A\), impossible if that term remains a single bit of weight two. Splitting the output permits the product of MMI on \(ABC\) and \(ABD\). We checked both the 32 merged inputs and the 48 prefix words for the full unit presentation.
+
+\heading{Two outputs}
+Equation (23) of \cite{real} is
+\(A+B+C+ABC\ge AB+AC\).
+The realizable word with only \(ABC\) active is at distance one from every pin. No vertex of the output square is within one of all four corners. The center works locally over the reals. Our table at multiplier two checks the full 16-word cube. This example has \(P=\{B,C\}\) in the notation of \S\ref{sec:five}.
+
+\heading{The six-party control}
+For Hippel\"ainen's \(U_6\) \cite[(4.1)]{hip}, let \(T_0=ABCDEF\) and let \(\mathcal E\) be the six pairs within \(ABC\) or within \(DEF\). The inequality is
+\[
+ \sum_{|I|=2}S(I)+S(ABC)+S(DEF)+\sum_{|I|=5}S(I)
+ \ \ge\ 4\sum_{i\in T_0}S(i)+\sum_{e\in\mathcal E}S(T_0\setminus e)+3S(T_0),
+\]
+where the unrestricted subset sums are in \(T_0\). It is superbalanced and is a non-facet \cite[\S4.1]{hip}.
+
+For completeness take the realizable word with just the six five-sets active. In multiplier \(m\) units, its radii are \(7m\) at every named pin and \(6m\) at \(O\). Weight the six named pins by one and \(O\) by two. The weighted sum of radii is \(54m\). On the output, the minimum possible weighted sum is also \(54m\), with contributions \(24m,24m,6m\) from singletons, four-sets and the universal block, respectively. Indeed each slot minimizes its distances to zero and one by a weighted majority vote. Hence every radius is attained, all singleton slots are zero and all universal slots are one. The four-set counts sum to \(3m\). Exactly \(2m\) of that mass must contain each party, by its radius. Thus weighting each omitted pair by its four-set count gives degree \(m\) at each vertex of two disjoint triangles. The sum of degrees in one triangle rules out every odd \(m\).
+
+We reproduced the original realizable UNSAT instance at \(m=1\), with 316,965 variables and 489,440 clauses, and checked a DRAT refutation. Independently we checked the one-point calculation and all 167,910 ambient pairs of the 580-word doubled table from \cite{hiprepo}. Since all 23 input weights are identical, Lemma~\ref{lem:fold} gives the full result at two. This recovers the even-scale law in \cite{ext}. The same source gives a scale-four full bound for \(F_7\) using the reduced left coefficients. Theorem~\ref{thm:F} lowers that bound to one.
+
+\subsection{Can one or two words witness the failure?}
+\begin{prop}\label{prop:pairs}
+Every two realizable inputs of \(T_8\), together with all nine pins,
+admit a contraction at multiplier one.
+\end{prop}
+\begin{proof}
+The finite test uses \file{pairs8.py} and \file{pairs8.c}. Expand
+each merged input bit to \(\alpha_i\) identical bits, obtaining 38-bit
+strings. For candidate labels use the 10,435 compatible unit-output
+count vectors of Lemma~\ref{lem:fold} in 50-bit prefix form. At each
+of the 820,608 words intersect the nine output balls of radii equal
+to the input distances to the pins. Call the resulting list \(A_x\).
+Every list is nonempty. For speed select one \(a_x\in A_x\) minimizing
+the distance from the doubled counts of the label to the certified
+scale-two image.
+
+For \(x<y\) in numerical mask order, first test \(a_x,a_y\). If that
+fails, test intersections \(A_y\cap B(b,d(x,y))\) for \(b\in A_x\),
+or the symmetric test, using precomputed bit sets for output balls.
+Each success gives two labels respecting all required distances.
+All \(336{,}698{,}334{,}528\) unordered pairs pass. In this run
+\(43{,}591{,}245\) pairs required an alternative to the preferred labels.
+\end{proof}
+Thus a witness to impossibility needs at least three additional words,
+even though the choices for different pairs need not agree. The global
+minimum lies between three and 19 by \S\ref{sec:forced}.
+
+\subsection{Catalogue scope and outcomes}
+The data are pinned to \cite{hec}. We identify an inequality by the zero-based position of its coefficient vector in the six-party \file{facets.json}. We verified the compressed-shard hashes and matched the content identifiers of inequalities and proofs. Of 88,161 rows, 77,911 have a reported clearing scale greater than one. These fields explicitly disclaim minimality. A clearing factor can include the cost of going from a realizable proof to a full one. The integer or fractional values taken by the underlying map on realizable words are a separate matter.
+
+We ordered the 77,911 rows lexicographically by the number of positive supports, total support size, total absolute coefficient sum and row number. The first 24 had seven to nine positive supports. Every one admits a primitive \emph{full unit} contraction. The row numbers in search order are
+\begin{center}\small
+\begin{tabular}{rrrrrrrr}
+11353&88138&88139&43230&23390&1291&80882&11706\\
+12273&67989&14237&20833&17750&11351&80904&80908\\
+87665&80862&43045&57493&57495&77504&80888&3135
+\end{tabular}
+\end{center}
+The vectors and identifiers are in \file{records/first.json}. The same full unit test succeeds for all eight five-party representatives, which are used in \S\ref{sec:five}.
+
+\heading{The larger realizable test}
+For a stored scale \(s\), remove the catalogue's extension factor, one for identical left coefficients and otherwise their least common multiple. Of the residual factors, 44 exceed one. We generated replacement maps at one on the realizable domains of these 44. Their 1,480,033 input values and 9,271,125 induced edges check exactly. Neither the scale metadata nor approximate rounding of a seed establishes a result. Every positive conclusion here uses checked integer values.
+\input{catalogue_totals}
+
+The data do not establish that the six-party list is complete. Our map checks do not require that the listed normals be facets. Nor does realizable success establish full-cube success with unequal left weights. We additionally checked full merged maps for the seven expressions (25)--(31) in \cite{jc}, with the purifier eliminated by complementation. Each has one nonzero Bell value, equal to two. We make no facet assertion for these expressions.
+
+\subsection{Certificate boundary}
+\heading{Maps}
+The verifier constructs the domain from the normal. For a text table it checks legality of every stored word, absence of duplicates and closure from zero under each legal forward step. For a binary table it enumerates the words independently in increasing mixed-radix order. It verifies output widths, prescribed values and all induced edge inequalities. The ambient-distance argument in \S\ref{sec:maps} explains exactly when edges suffice. The checks do not depend on the heuristics that found the tables.
+
+\heading{Infeasibility}
+For SAT, variable \(b_{xjt}\) asserts that output count \(j\) at word \(x\) is at least \(t\). Thresholds decrease in \(t\) and are fixed at pins. A reduced block uses one repeated literal. For every tested pair introduce indicators forced true by differing threshold literals. An at-most constraint bounds their sum by the input distance. This is exact because one can set precisely the differences to true. Constant assignments can be propagated. For two pin outputs agreeing on a coordinate, leaving their common value by one costs at least two in the sum of distances to the pins. Slack less than two therefore forces agreement. The negative facet proof in \S\ref{sec:tetra} is mathematical and the small auxiliary cores in \S\ref{sec:pattern} are replayed without SAT. A timeout or a failed search never establishes nonexistence.
+
+\heading{Formal scope}
+The Lean files prove the parity argument, the finite-state cancellation
+principle, the interval restrictions and the arithmetic forcing of
+half-masses. The file \file{Colors.lean} proves the final propositional
+contradiction from its stated color constraints. These results use only
+standard logical axioms. Separate bit-vector calculations in
+\file{FourStars.lean} and \file{Lifted.lean} use the compiled certificate
+checker of \file{bv_decide}. Their axiom reports identify the additional
+native computation. The combinatorial argument of \S\ref{sec:tetra} and
+the independent Python search of \S\ref{sec:cert} do not depend on that
+computation. No formal proof of the entire entropy cone, table ingestion
+or large lattice enumeration is claimed.
+
+\section{Scope and further questions}\label{sec:end}
+There is a facet with no unscaled integer contraction, even for the most
+permissive ordinary integer presentation. The example uses eight named
+parties and one purifier. Theorem~\ref{thm:five} and the five-party
+facet check give a lower-dimensional guarantee. The six-party evidence
+has the scope of the pinned inventory. The least number of named parties
+needed for a realizable obstruction on a facet is still undetermined.
+
+The three seven-party facets distinguish a failure on independent copies
+from a failure on words realizable by minimal cuts. A useful remaining
+question is whether there is a facet with an unscaled merged realizable
+map that fails to extend in the sense that \emph{no} full merged map
+exists. A second question is whether a family of facets can require
+unbounded multipliers, as happens for other classes of inequalities
+\cite{scale}. The arguments here concern static graph entropies with
+nonnegative capacities.

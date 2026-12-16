@@ -1,0 +1,174 @@
+\section{Proof and certificate for the odds bound}\label{sec:planecheck}
+Use the notation of Lemma~\ref{lem:odds}. All the functions below
+are elementary. We include the bounds and subdivision rule so
+the certificate can be regenerated. The large-parameter arguments
+are analytic, with no cutoff assumption.
+
+\subsection{Large interaction}
+Suppose $U\ge12$. We have $2/5<d,l<3/5$ and $c_+>1/10$.
+By \eqref{eq:opposite},
+$\sqrt{\mathcal A}\ge e^{dU}c_+>12$. Put
+$h_\epsilon=(1-\epsilon d)U$ and
+$R_\epsilon=e^{-h_\epsilon}C_\epsilon$. If
+$L_\epsilon\le h_\epsilon+1$ then
+$R_\epsilon\le(e+e^{-2h_\epsilon-1})/2<3/2$.
+Otherwise
+\[
+ l C_\epsilon-(1-\epsilon d)S_\epsilon
+ = l C_\epsilon(1-h_\epsilon\tanh L_\epsilon/L_\epsilon)
+ \ \ge\ l C_\epsilon/(h_\epsilon+1).
+\]
+Thus $R_\epsilon\le (h_\epsilon+1)e^{-U}\sqrt{\mathcal A}/l
+<10^{-3}\sqrt{\mathcal A}$. In either case
+$R_\epsilon\le\sqrt{\mathcal A}/8$.
+Since $1+S_\epsilon^2\le C_\epsilon^2$, \eqref{eq:diff} gives
+\[
+ \mathcal B\le\frac{4}{1-e^{-2U}}
+   [dR_+^2+l(R_++R_-)^2]<\mathcal A .
+\]
+The elementary numerical comparisons here follow already from
+$2.718<e<2.719$ by the exponential series.
+
+\subsection{Small interaction, arbitrary fields}
+Let $0<U\le1$, and put $C_0=\cosh z$, $H_0=\sinh(z)/z$.
+Write $C_\epsilon=C_0+u_\epsilon$,
+$H_\epsilon=H_0+\lambda_\epsilon u_\epsilon$.
+Here $u_\epsilon\ge0$ and $0\le\lambda_\epsilon\le1/3$ by
+comparing the increments of the two power series termwise. For
+degree $2j$, $j\ge1$, the ratio of coefficients is $1/(2j+1)$.
+Also $X_\epsilon^2\le u_\epsilon^2+2 C_0 u_\epsilon$, so
+\[
+ |X_+ X_-|\le C_0(u_++u_-)+u_+u_- .
+\]
+Squaring this last inequality leaves the nonnegative difference
+$C_0^2(u_+-u_-)^2$ relative to the product of the upper bounds.
+
+Substituting in \eqref{eq:opposite}--\eqref{eq:diff} bounds
+$\mathcal A-\mathcal B$ below by a quadratic polynomial in
+$u_+,u_-$. Its constant term is strictly positive. Indeed at zero
+fields the measured biases vanish, and the product moment is
+$d\tanh(dU)+l\tanh(lU)<\tanh(U/2)$ by strict concavity of
+$w\mapsto\sqrt w\tanh(U\sqrt w)$ and $d^2+l^2=1/2$.
+Its derivative is
+$(U/2)(\tanh(v)/v+\operatorname{sech}^2 v)$ with $v=U\sqrt w$,
+strictly decreasing by integration of $\operatorname{sech}^2 v$.
+This proves \eqref{eq:odds} at zero fields directly.
+
+Here are the coefficient tests for the remaining terms. Write
+$\sigma=4U/(e^{2U}-1)$, with continuous value $2$ at zero. Define
+\begin{align*}
+ F_\epsilon(c,h;y,k)&=l^2 E_\epsilon^2
+  \big[(c-h_\epsilon h)(y-h_\epsilon k)
+       -\sigma\big((hy+ck)/2+\epsilon dUhk\big)\big],\\
+ J(c,h;y,k)&=2[(1-d)c-l^2Uh][(1+d)y-l^2Uk]
+                     -\sigma l^2(hy+ck).
+\end{align*}
+For $\lambda=\lambda_+$ and $\mu=\lambda_-$ the two linear
+coefficients and the mixed coefficient are
+\begin{align*}
+ &2F_+(1,\lambda;C_0,H_0)+J(1,\lambda;C_0,H_0)-C_0/3,\\
+ &2F_-(1,\mu;C_0,H_0)+J(C_0,H_0;1,\mu)-C_0/3,\\
+ &J(1,\lambda;1,\mu)-1/3 .
+\end{align*}
+These are separately affine in the slopes, so test $0,1/3$.
+The coefficients of $u_\epsilon^2$ are
+$F_\epsilon(1,\lambda_\epsilon;1,\lambda_\epsilon)$, at least
+\[
+ l^2 E_\epsilon^2\left[
+ (1-h_\epsilon/3)^2-
+ \sigma\big(1/3+\max(\epsilon,0)dU/9\big)\right].
+\]
+Both bracket expressions and all three affine tests are positive
+by interval evaluation on the 1,024 equal closed subintervals of
+$[0,1]$ for each choice of $d$. Specifically, bound $\sigma$
+and $H_0$ at endpoints, using their decreasing and increasing
+monotonicity respectively. For $\sigma$ use
+$2 e^{-U}/(\sinh U/U)$. Evaluate the displayed expressions by
+interval arithmetic. The minimum lower bounds over the linear and
+mixed coefficients and the two brackets exceed $0.034$ and $0.015$
+for $d^2=1/6,2/6$, respectively. This concludes the range of
+small interaction without restricting the fields.
+
+\subsection{Bounded interaction and large local fields}
+Suppose $1\le U\le12$. Set
+$s_i=\tanh L_i/L_i$, $w_i=|X_i|/C_i=
+\sqrt{\tanh^2 L_i-l^2 U^2 s_i^2}$ and $Y_i=E_i C_i$, where
+$i=\pm1$. Algebraically
+\begin{align}
+ \mathcal A-\mathcal B&=g_0+f_+Y_+^2+f_-Y_-^2+j C_+C_-,
+ \label{eq:box}\\
+ g_0&=E_+^2 c_+^2+E_-^2 c_-^2-
+       4d^2\sigma\,\frac{\sinh(2dU)}{2dU},\notag\\
+ f_i&=l^2\big[(1-h_i s_i)^2-\sigma(s_i+i d U s_i^2)\big],\notag\\
+ j&=2(1-d-l^2U s_+)(1+d-l^2U s_-)
+                 -w_+w_-/3-\sigma l^2(s_++s_-).\notag
+\end{align}
+Here $C_+C_-=Y_+Y_-$. The part of $j$ before the $\sigma$ term
+is nonnegative by the mixed-term observation following
+\eqref{eq:diff}. Since $\sigma\le2e^{-U}\le 2/(1+U)$, one has
+$g_0>-30$, $j\ge-4/3$, $f_i\ge-6$. For the first bound use
+$\sinh(x)/x\le e^x$ at $x=2dU$, so the negative quantity in
+$g_0$ has magnitude at most $(8/3)e^{12/5}<30$.
+
+If $L_i\ge24$, then $s_i\le1/24$ and $f_i>1/300$.
+Indeed for $U\le6$ the square in $f_i/l^2$ is at least $(3/5)^2$
+and the subtracted term is at most $2(1+3/10)/24$.
+For $6\le U\le12$ use $(1/5)^2$ and $(2/7)(1+3/10)/24$.
+When both $L_i\ge24$, $j>0$ by direct substitution of
+$s_i\le1/24$ in \eqref{eq:box}, expanding the first product and
+discarding its last positive term. Both $Y_i$ exceed
+$e^{24-36/5}/2$, proving positivity. If just one $L_i\ge48$ and
+the other is below $24$, then $Y_i/Y_{-i}\ge e^{24-72/5}/2>4000$.
+Now $1/300-(4/3)/4000-6/4000^2>1/400$ and $Y_i^2/400>30$.
+This proves the claim whenever $\max L_i\ge48$.
+
+\subsection{Compact verification}
+It remains to check $[1,12]\times[0,48]^2$ in $U,L_+,L_-$,
+restricted by $L_i\ge lU$. The following algorithm specifies all
+tests. The file \path{inputs/plane_covers.json} records binary
+trees, with a zero byte for a leaf and one for a split in preorder,
+compressed with zlib and base64 encoded. Split the coordinate with
+largest width after scaling the first width by three, breaking ties
+by the listed order, and take both closed halves. Each accepted
+leaf is either outside the physical domain or has a strictly positive
+lower bound for \eqref{eq:box}.
+
+Here are details of the endpoint rules. On a box with $U\in[A,B]$
+raise each lower field endpoint to at least $lA$ (rounded down).
+Discard empty intervals. Compute intervals for $C_i,s_i$ by their
+increasing and decreasing endpoint values, respectively, and denote
+the bounds on $s_i$ by $r_i\le s_i\le R_i$. Use the upper endpoint
+of $L_i$ and $U=A$ for the upper bound on $w_i$ since both $\tanh L_i$
+and $-s_i$ increase. For $g_0$ use lower bounds on both positive
+terms and the product of upper bounds for the negative term.
+Bound $(1-h_i s_i)^2$ below by the squared distance from $1$ to
+$[(1-id)A r_i,(1-id)B R_i]$. In the subtraction of $f_i/l^2$
+use $\sigma(A)$ times $R_++d B R_+^2$ or
+$\max(0,R_--d A r_-^2)$, respectively.
+In the first product defining $j$ each factor is nonnegative, so
+use its nonnegative lower bound. Lower bound the part before the
+$\sigma$ term also by zero. Finally multiply the three lower
+coefficient bounds by the corresponding positive intervals in
+\eqref{eq:box} and take the lower endpoint of the sum.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$d^2$ & Leaves & Maximum depth & Lower bound on nonempty leaves\\
+\midrule
+$1/6$ & 72,884 & 37 & $3.38\,10^{-6}$\\
+$2/6$ & 3,868 & 33 & $1.35\,10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first checker uses integer multiples of $2^{-112}$ with
+outward rounding by integer division. Square roots use integer
+square roots. To enclose $e^x$, $0\le x\le64$, sum the Taylor
+polynomial through degree 32 at $x/128$, add a remainder interval
+$[0,2^{-112}]$, and square seven times. The tail is at most
+$2(1/2)^{33}/33!<2^{-112}$. Thus only integer arithmetic is needed.
+A second checker independently subdivides the small and compact
+regions using Arb. It compares $\mathcal A-e^{-2U}\mathcal N$
+directly in the compact region and uses a different splitting rule.
+In particular the two tests need not share a cover.
+This completes the proof of Lemma~\ref{lem:odds}.

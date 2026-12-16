@@ -1,0 +1,147 @@
+\subsection{A stronger bound for graphs with bridges}\label{sec:fourrank}
+
+The cycle-rank bound improves if we count the five-vertex pieces
+separately. The following reduction is useful because it needs
+just one vertex of degree two.
+
+\begin{lemma}\label{lem:fork}
+Suppose a set $S$ induces a path $x,a,b,c$ with either or both
+of $ab,bc$ optionally subdivided once. The vertices $a,b,c$
+have degree three in the whole graph and all other vertices of $S$
+have degree two. Then
+\[
+                    \res(G)\le \res(G-S)+1.
+\]
+\end{lemma}
+\begin{proof}
+We may always restore one deleted vertex at a cost of at most one.
+Color the edges to be restored at their existing ends as pendant
+edges. Among at most three edges we can make all but one distinct.
+If three receive the same color, exchange it with another color on
+the two-color path from one pendant end. This changes one or two
+of the three. Identify the pendant ends at the restored vertex and
+clear a repeated color if necessary.
+
+Take a minimum coloring of $G-S$. Give the five cut edges colors
+$\alpha,\lambda,\mu,\nu,\xi$ at their outside ends, as separate
+pendant edges, in order at $x,a,b,c,c$. We try to restore all
+of $S$ except one vertex with no cost. An edge to the one vertex
+left out can be ignored until the last step.
+
+If $\nu\ne\xi$, leave out $b$. Use on $xa$ a color other than
+$\alpha,\lambda$. Any subdivision vertices left hanging can be
+handled greedily. If $\nu=\xi$, try leaving out $c$. Again color
+$xa$ avoiding $\alpha,\lambda$. At $a$ the continuation toward
+$b$ gets the remaining color. With a subdivision of $ab$ we can
+always finish the path to $b$ avoiding $\mu$. Without one we can
+arrange the same unless
+\[
+            \alpha=\mu\ne\lambda,\qquad \nu=\xi .
+\]
+Indeed for $\alpha=\lambda$ we can choose either other color for
+$ab$, and otherwise $ab$ must receive $\alpha$.
+
+In this last case go back to the outside coloring. Interchange
+$\alpha,\lambda$ on the path starting at the pendant edge of
+color $\lambda$ at the second port. At most one other port
+changes. If neither the first nor the third changes, the first
+two now agree. If one of the first and third changes, those two
+now disagree. Thus the exceptional pattern is gone. Finish as
+above and restore the one vertex left out.
+\end{proof}
+
+\begin{theorem}\label{thm:fourrank}
+Let $G$ be connected and subcubic. If $G$ has a bridge or is
+not cubic, and $a$ of its pieces are isomorphic to $D$, then
+\[
+                     4\res(G)\le\beta(G)+a.
+\]
+In particular, for cubic graphs with a bridge,
+$8\res(G)\le |V(G)|+2+2a$.
+\end{theorem}
+\begin{proof}
+Induct on the order. At a bridge use additivity. It remains to
+consider a noncubic bridgeless piece $H$ with some vertex of degree
+two, since singletons are immediate. We may exclude $D$ itself.
+
+Use the triangle reductions in Theorem~\ref{thm:beta}.
+Contracting an exposed triangle decreases the cycle rank by one.
+Reducing a diamond and any subsequent doubled edges decreases
+it by at least two. These reductions do not increase the cost
+when lifting a coloring, and preserve the presence of a degree-two
+vertex, apart from the explicitly handled small cases. The rank
+decrease covers even the extra unit if the reduced graph is $D$.
+The terminal multigraph of resistance one has rank two, and
+was reached at a cost of at least two units of rank. This settles
+graphs with triangles.
+
+Suppose then that $H$ is triangle-free. First consider a two-edge
+cut with both shores of size at least two. Write $A,B$ for the
+graphs on the two shores. They are connected by bridgelessness,
+and $\beta(H)=\beta(A)+\beta(B)+1$. If their sets of words meet,
+use Proposition~\ref{prop:smallcuts} and induction. Neither shore
+can have a piece $D$. Otherwise one shore, say $A$, permits
+only equal colors and the other only distinct colors, by color
+symmetry. The two cut ends on $A$ must be distinct. Join them
+to a single new vertex to obtain $A'$. The graph is simple and
+bridgeless, as every cycle crossing the old cut projects to a
+cycle through the new vertex. It cannot be $D$, since deleting
+the vertex of degree two in $D$ leaves triangles. Also
+$|V(A')|<|V(H)|$. By applying Proposition~\ref{prop:smallcuts}
+twice we have
+\[
+ \res(H)=\res(A)+1+\res(B)=\res(A')+\res(B),\qquad
+ \beta(H)=\beta(A')+\beta(B).
+\]
+Induction again gives the assertion.
+
+There remains no two-edge cut except one isolating a single
+vertex. Write $t$ for the number of vertices of degree three.
+For $t\le4$, Theorem~\ref{thm:beta} gives resistance zero,
+since $\beta=(t+2)/2\le3$ and $D$ is excluded.
+Otherwise suppress all vertices of degree two, forming a cubic
+graph $K$ on $t\ge6$ vertices. No two suppressed vertices were
+adjacent, since they would give a forbidden cut. The graph $K$
+has no loops by simplicity of $H$. Every nontrivial partition
+of $V(K)$ has at least three edges across it, since a cut of size
+at most two lifts to one in $H$, and neither shore of such a cut
+of $K$ can be a single vertex. In particular $K$ has no parallel
+edges, by considering the two ends of such edges.
+
+Take a suppressed vertex $x$ and let $a$ be one endpoint of the
+edge it subdivided. In $K$ choose a neighbor $b$ of $a$ along
+another edge. Some neighbor $c$ of $b$ other than $a$ is not
+adjacent to $a$. Otherwise $a,b$ and their two common neighbors
+would give a cut of size at most two. Hence $a,b,c$ induce a
+path. Removing these three vertices leaves $K$ connected, since
+each component would require at least three of the five edges
+leaving the path.
+
+In $H$ take $S$ to consist of $x$, the three chosen vertices and
+the subdivision vertices, if any, of the two path edges. This is
+the induced path of Lemma~\ref{lem:fork}. Its complement is
+connected, as any remaining subdivision vertices on edges leaving
+the path are pendant there. The five cut edges and the $|S|-1$
+internal edges give
+\[
+              \beta(H-S)=\beta(H)-4.
+\]
+Apply induction to $H-S$, which again has no piece $D$, and
+restore $S$ by the lemma. This proves the theorem.
+\end{proof}
+
+\subhead{Sharpness and the cubic case}
+For $k\ge2$ take a tree with $k$ leaves and every internal
+vertex of degree three. Replace each leaf by a member of
+$\mathcal H$ joined at its vertex of degree two. There are $k-2$
+internal vertices. The order is $8k-2$ and the resistance is $k$.
+We can replace any $a$ of these leaves instead by $D$, decreasing
+the order by $2a$ and preserving the resistance. Thus every
+correction term in the cubic bound is attained. Taking just
+subdivisions of $K_{3,3}$ gives triangle-free examples with $a=0$.
+
+For bridgeless cubic graphs of order greater than 14,
+Steffen's bound~\cite{Steffen}, also recorded in~\cite[Section~2]{LMMS},
+is $8\res(G)\le |V(G)|$. Theorem~\ref{thm:main} realizes this
+bound with separation in the original graph. This earlier
+numerical bound is not used in the preceding arguments.

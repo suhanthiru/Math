@@ -1,0 +1,124 @@
+\section{Verification and scope}\label{sec:binarychecks}
+
+Here is the calculation for \eqref{eq:weaker}. Order the two
+groups on each side so the smaller weight is second. This preserves
+the two diagonal conditions as a set. Homogenize on the eight
+state masses and four cell weights, equating their two sums.
+The remaining inequalities are the last five bounds of
+\eqref{eq:branch1}, both inequalities \eqref{eq:weaker} and
+the two ordering constraints. They are imposed one at a time on
+the nonnegative orthant, with a new nonnegative slack for each
+inequality. Retain rays on the allowed side. For the equality
+retain only zero evaluations. Add the gcd-normalized positive
+combination of every adjacent pair of opposite signs that gives
+zero evaluation. In a nonnegative equation system the support
+union of two rays defines their smallest common face. They are
+adjacent exactly when this union supports no other ray. Only
+faces of dimension two can create rays at a new hyperplane.
+Thus these tests enumerate all the vertices after normalization.
+Slack magnitudes are unnecessary since positive combinations
+take the union of supports. This gives 134 vertices.
+
+The file \file{src/check_branch_plus.py} verifies exactly these
+vertices against the zero-gap part of
+\file{cert/one_step_limit.jsonl.gz}. The first eight masses
+are followed by four zero masses and then the cells of $A$.
+The checker uses the physical four-vertex test of \cref{lem:four}
+with the two rungs last in each multiplicity vector.
+The 483 terms have at most six per vertex and total integer mass
+at most 24 at any vertex. Each uses one link for $T=1$, two
+otherwise. Convexity proves the claimed four-vertex fact.
+
+All paths below are relative to the supplement root. The following
+commands require Python 3.11 or later and only its standard library.
+\begin{verbatim}
+python src/third_round.py
+python src/quarter.py
+python src/sixth.py
+python src/check_strip.py
+python src/check_branch_plus.py
+python src/triples_test.py --sweep 5
+python src/check_game.py 3
+python src/check_triples.py --strategy 3 --random 200
+python src/check_triples.py --strategy 4 --random 1000
+\end{verbatim}
+They check respectively the 45-row tables and mark symmetries, the
+48 tables of \cref{lem:48}, the formulas in \cref{sec:sixth} on
+162 rational overlap patterns, and the complete four-vertex calculation
+along with two related strip calculations. The next two commands
+check the relaxed branch table and the small integer cases of
+\cref{lem:two-cells}. The last three check the finite closure
+of \cref{lem:game} and the saved walk examples, including separate
+runs of the nine-walk and twelve-walk constructions.
+The overlap tests include positive mass of the second triple event.
+The proof for arbitrary real marks is the inequality argument of
+\cref{lem:allocation}. The vertex test is exhaustive by signed minors.
+Its generation program \file{src/strip_laws.py} uses a separate
+double-description enumeration and numerical LP search to propose
+tables. The checker requires neither calculation to be trusted.
+
+For \cref{lem:future}, compile \file{src/check_four.c} as a C11
+program, e.g.\ with the following commands in a POSIX shell.
+\begin{verbatim}
+cc -O3 -std=c11 src/check_four.c -o check_four
+./check_four
+\end{verbatim}
+The expected last line begins with \file{FOUR_OK}. The sum of the
+two counts in \cref{lem:future} is $38\,890\,826$, accounting for
+$11\,239\,448\,714$ pairs of child requests.
+The separate discovery program \file{src/game_marks.c} computes
+a larger table by iterative deletion. It is unnecessary for
+verification or rounding.
+
+Run \file{lean lean/Third.lean}, \file{lean lean/Quarter.lean},
+\file{lean lean/Glue.lean} and \file{lean lean/Game.lean}
+with Lean 4.37.0. The former checks the third-integral tables,
+the local parity and label loads and invariance under generating
+permutations of corner labels. The second checks the 48 simultaneous
+histograms. Both use kernel reduction. The third proves that equality
+of two boundary histograms permits reordering the child rows to match
+the parent rows exactly while preserving every integer-valued statistic's
+histogram. It also verifies compatibility after applying a common
+projection to the two boundaries. The fourth checks the shorter
+strategy as detailed in \cref{sec:compact}. Its source is obtained
+by substituting constants into \file{lean/Game.template} with
+\file{src/export_game.py}. No search is executed by the theorem.
+The file \file{lean/TwoCell.lean} treats the integer allocation and
+necessary counts in \cref{lem:two-cells}, the sufficient propagation
+test and the exceptional four-label matrix.
+The conditional closure computation for four labels, the graph connectivity induction,
+the real-variable calculation and the signed-minor enumeration remain
+outside the formalization.
+
+As a test on published inputs, using \file{src/third_test.py} with
+the Cook--Hougardy--Petrich data \cite{CHP,Bonndata}, we found the
+following counts, excluding integral tours. A denominator is the
+least common denominator of the vector.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Order & 8 & 9 & 10 & 11 & 12\\
+\midrule
+Denominator three & 1 & 13 & 204 & 2737 & 35588\\
+Binary, denominator three & 1 & 11 & 152 & 1864 & 22474\\
+Denominator four & 0 & 1 & 46 & 1011 & 19784\\
+Binary, denominator four & 0 & 1 & 38 & 752 & 13167\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both the 45-walk construction and the nine-walk strategy were
+checked for each of the $24\,502$ binary inputs of denominator three.
+The twelve-walk construction was checked on all $13\,958$ binary
+inputs of denominator four and 1000 generated examples up to order 101.
+The archive \file{cert/triples_bonn.jsonl.gz} records a separate
+run of the two-cell construction on $50\,573$ binary inputs of
+denominators two through nine in these orders. The experiment
+tried different roots and label choices, using the actual
+condition \eqref{eq:union} even when \eqref{eq:P} failed.
+The verifier compares the inputs with their original file rows,
+checks all $516\,888$ walks on the actual support and adds the
+integer edge multiplicities. The 36-row rule was tested separately
+on generated examples up to order 257 and on 13 denominator-four
+order-12 inputs passing its chosen-hierarchy test.
+These are checks of constructions. No unrestricted gap computation
+is inferred from the number of successes.

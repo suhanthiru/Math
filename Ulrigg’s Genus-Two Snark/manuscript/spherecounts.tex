@@ -1,0 +1,33 @@
+\begin{theorem}\label{thm:girth}
+There is no admissible $(Y,m)$ with girth at least six and
+$|V(Y)|\le \Girthbound$.
+\end{theorem}
+\begin{proof}
+Apply Proposition~\ref{prop:decoration} and the two enumerations
+above with $v\le 64$. The entries count rooted oriented
+decorations. We keep the direction of $AB$ and the surface
+orientation. A symmetry can identify some choices of this data.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$v$ & $f=2$ & $f=3$ & colorable lifts\\
+\midrule
+4--10 & 190 & 250 & 440\\
+11--20 & 2\,838 & 2\,968 & 5\,806\\
+21--30 & 9\,156 & 9\,608 & 18\,764\\
+31--40 & 18\,904 & 19\,784 & 38\,688\\
+41--50 & 33\,328 & 33\,262 & 66\,590\\
+51--60 & 50\,564 & 51\,952 & 102\,516\\
+61--64 & 25\,484 & 26\,368 & 51\,852\\
+\midrule
+Total & 140\,464 & 144\,192 & 284\,656\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two sets agree exactly. There is a verified coloring for each
+lift, using a direct matching in six cases of orders $24$ and $28$.
+The experiment includes the entire class specified by the equation
+and the stated marking restrictions, so extra cases with short cycles
+cause no problem. The lists, certificates and tests are described in
+Appendix~\ref{sec:reproduce}.
+\end{proof}

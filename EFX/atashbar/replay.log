@@ -1,0 +1,4 @@
+Uncompressed SHA-256 3588a990196b9aba4cd3dd08c0990a7b18ac4eb0cf6a930203e59c66ff9b09f2
+VERIFIED E:\Projects\Math\EFX\tmpqhcqdw0h\replay.json: goods, n=4, m=[4, 3, 3], leaves 13480, splits 13479, max depth 42
+PART 1 OK  E:\Projects\Math\EFX\tmpqhcqdw0h\replay.json: n=4, m=[4, 3, 3] (10 goods): leaves 13480, splits 13479, max depth 42, distinct allocations 953, EFX conditions certified 289767, largest |coefficient| of a split 4, most facets of one region 6, children equal to the parent 0  [1.0s]
+PART 2 OK  1500 random profiles (seed 20261128), 7643 (profile, leaf) pairs checked good by good; profiles on a split plane 729, with a zero value 749, most leaves for one profile 64  [1.3s]

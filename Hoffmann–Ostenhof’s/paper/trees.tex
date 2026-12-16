@@ -1,0 +1,105 @@
+\subsection{Prescribing the black tree}\label{sec:tree}
+
+The obstruction to extending a local argument beyond paths can be
+made quite strong. A whole tree, including all its branches, can
+consist of black edges.
+
+\begin{theorem}\label{thm:tree}
+For every finite tree $T$ of maximum degree at most three with at
+least one edge, there is a connected simple nonbipartite Tait-colorable
+cubic graph with no cyclic cut of size less than four whose black
+subgraph has precisely two nontrivial components. Both are copies
+of $T$, induced even in the entire graph.
+\end{theorem}
+
+\begin{proof}
+For a single edge use Proposition~\ref{prop:ladder} with $t=2$.
+Otherwise write $\ell$ for the number of leaves of $T$ and $i$ for
+the number of its other vertices. Each edge now meets at most one
+leaf. Fix a cyclic order of the leaves.
+
+Take two copies of $T$. For each vertex of degree two join its two
+copies by a rung. At each leaf use a fresh copy of the four-port graph
+$P$ from Proposition~\ref{prop:ladder}. Identify the leaf in the first
+tree with vertex $0$ of its copy of $P$, and the leaf in the second
+with vertex $2$. Join vertex $3$ of each copy of $P$ to vertex $1$
+of the next copy, cyclically. Call these last edges the ring edges.
+For $\ell=2$ there are two such edges with distinct ends on both
+sides. This gives a connected simple cubic graph of order $2i+8\ell$.
+It contains a five-circuit in each copy of $P$. The two copies of
+$T$ are induced since each uses just one vertex of each pole.
+
+\treefigure
+
+\smallskip\noindent\textit{Existence and the black edges.}
+Use the same proper edge coloring on the two trees. Put the missing
+color on each rung, and any one color on all ring edges. The table
+for $P$ extends the equal pairs. A proper coloring of a tree of
+maximum degree three can be obtained greedily from any root.
+
+Suppose a tree edge is deleted, recording a zero there. At most one
+pole has a deleted port. All other poles force their two ring values
+to agree. This forces agreement at the remaining pole as well by going
+around the ring. Summing at each pole now shows that its two tree
+values agree, even if one of them was deleted.
+
+On each edge of $T$ take the sum in $K$ of the values on its two
+copies. These sums form a flow on $T$. At the leaves this follows
+from the pole equations, and at all other vertices the two vertex
+equations add with any rung canceling. A flow on a tree vanishes
+identically by leaf stripping. This contradicts the unique zero on
+just one copy of an edge. Thus every tree edge is black.
+
+\smallskip\noindent\textit{All remaining edges are white.}
+For an internal deletion in a pole take the initial construction,
+choosing the ring color different from the corresponding leaf color.
+Type $1$ always extends there. To delete a rung, take the two tree
+edges at that vertex equal, identically on the two trees. Complete
+both branches greedily, properly everywhere else, and use the initial
+construction on the remaining edges. The two equations at the missing
+rung hold because the two values agree.
+
+To delete a ring edge, let $a,b,c$ be the colors and put $a$ on every
+other ring edge. On the tree path between the two corresponding
+leaves alternate $b,c$ and extend to a proper coloring of $T$.
+On the second tree interchange $b,c$ along this path alone. All
+rung requirements agree on the two trees, including at internal path
+vertices. At each of the two affected poles the remaining ports carry
+$a,b,c$ in some order. At the other poles both pairs are equal.
+The verified table extends all these states.
+
+\smallskip\noindent\textit{Cyclic cuts.}
+Suppose a cut of size at most three separates two cyclic shores.
+At most one pole is split, since its spanning eight-circuit costs at
+least two cut edges. If one is split, put it entirely on a side
+containing at least two of its four exterior neighbors, counted with
+multiplicity. This change cannot increase the cut size.
+If the poles now occur on both sides, the ring contributes at least
+two cut edges, and each tree at least one. Hence all poles now lie
+on the same side.
+
+Call the remaining side $S$. If $S$ contains vertices of both trees,
+each tree contributes at least two crossing edges. Indeed a nonempty
+forest on nonleaves of a tree has at least two outgoing tree edges,
+by summing degrees. If $S$ lies in one tree and is nonempty, there
+are at least $|S|+2$ outgoing edges by cubic degree and acyclicity.
+Thus $S$ can only be a single vertex. It has at most one neighbor
+in any particular pole. Moving a split pole to the common side would
+then have strictly reduced the cut, impossible since a singleton already
+has boundary three. Without a split the singleton is acyclic.
+Finally, if $S$ is empty, the original shore was contained in one
+pole. Its cyclic subsets have boundary at least four, as proved in
+Proposition~\ref{prop:ladder}. This exhausts the cases.
+\end{proof}
+
+\begin{corollary}
+Even within the cyclically four-edge-connected class, there is no
+uniform bound on the distance of an arbitrary vertex to the set of
+vertices incident with white edges.
+\end{corollary}
+\begin{proof}
+Take the ball of radius $r\ge1$ in the infinite cubic tree as $T$.
+Only leaves of this tree are incident with edges outside it.
+A path from its center to any white edge must first reach a leaf
+at distance $r$.
+\end{proof}

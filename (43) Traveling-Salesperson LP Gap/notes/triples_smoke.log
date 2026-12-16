@@ -1,0 +1,17 @@
+CELL_SWEEP_OK 5 3803
+FIRST 2 8 length 6
+TRIPLE_RANDOM 2 {'binary': 40, 'first_P': 40}
+FIRST 3 8 length 9
+TRIPLE_RANDOM 3 {'binary': 40, 'first_P': 10, 'first_extension': 25, 'later_extension': 5}
+FIRST 4 8 length 12
+TRIPLE_RANDOM 4 {'binary': 40, 'first_P': 18, 'first_extension': 20, 'later_extension': 2}
+FIRST 5 8 length 15
+TRIPLE_RANDOM 5 {'binary': 40, 'first_P': 7, 'first_extension': 29, 'later_extension': 4}
+FIRST 7 8 length 21
+TRIPLE_RANDOM 7 {'binary': 40, 'first_P': 14, 'first_extension': 22, 'later_extension': 4}
+FIRST 10 8 length 30
+TRIPLE_RANDOM 10 {'binary': 40, 'first_P': 23, 'first_extension': 11, 'later_extension': 6}
+FIRST 17 8 length 51
+TRIPLE_RANDOM 17 {'binary': 40, 'first_extension': 16, 'first_P': 20, 'later_extension': 4}
+FIRST 31 8 length 93
+TRIPLE_RANDOM 31 {'binary': 40, 'first_extension': 15, 'first_P': 21, 'later_extension': 4}

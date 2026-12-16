@@ -1,0 +1,39 @@
+{
+  "example": {
+    "F": [
+      "85/24",
+      "20/27"
+    ],
+    "failed": "-10/3",
+    "g": [
+      [
+        "3/2",
+        "5/3"
+      ],
+      [
+        "1",
+        "-5/9"
+      ]
+    ],
+    "lhs": "106/81",
+    "rhs": "100/81",
+    "x": [
+      [
+        "3/2",
+        "2"
+      ],
+      [
+        "0",
+        "1/3"
+      ]
+    ]
+  },
+  "tests": {
+    "balanced_decompositions": 150,
+    "full_decompositions": 750,
+    "nonzero_corrections": 600,
+    "one_step_fail_left": 310,
+    "one_step_fail_right": 71,
+    "one_step_psd": 3734
+  }
+}

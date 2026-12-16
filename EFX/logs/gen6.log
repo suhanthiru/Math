@@ -1,0 +1,4 @@
+[2, 2, 2] 19 partitions 83 leaves depth 7 rays 21 cones 19 in 0.000s sha256=813c21b7a3c5fd284017c6549687e8b94ad01af69a219fd8390a1a495896fef4
+[3, 2, 1] 14 partitions 91 leaves depth 13 rays 41 cones 40 in 0.000s sha256=2fb8c1778516aeeafd9704e4ce2306a56e71d41eb6cdcd7d3e7cf64bd687903d
+[4, 1, 1] 9 partitions 22 leaves depth 6 rays 17 cones 14 in 0.000s sha256=84a33267d49986d45cbc877e4ca18764c11d6f4ee522287a55dbba6528344157
+generate complete for 3 triples of total 6

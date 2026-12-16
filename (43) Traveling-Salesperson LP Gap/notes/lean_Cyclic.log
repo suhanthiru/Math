@@ -1,0 +1,7 @@
+'Cyclic.hall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.retention' does not depend on any axioms
+'Cyclic.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.oneBlocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.rootedBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.rootedForest' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+OK n 14 k 9 blocks 2046782 extra 39893 active 550593 full 1834656 orbits 1799238 seconds 19.12 labelled 147909783205969785 den {2: 36380, 3: 741672, 4: 641522, 5: 244833, 6: 100706, 7: 20872, 8: 10875, 9: 1435, 10: 801, 11: 32, 12: 94, 14: 16}
+BOUND n=14 k=9 target=13/10 pure=29025 fallback=0
+n=14 k=9 points=1834656 no-extra=1833701 fail=0 terms=23339110 pivots=37807950 prices=1056 seconds=553.62
+NO_THREE n=14 k=9 load=13/10 at=3
+OK n=14 k=9 points=1834656 denom<=14 three-unit=29025 extra-double=955 terms=23339110 maxterms=19 maxmass=36592 saturated=29025 seconds=193.51

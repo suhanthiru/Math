@@ -1,0 +1,128 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.93in,headheight=14pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{RGB}{23,46,67}
+\definecolor{accent}{RGB}{0,102,101}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Cyclic lengths, vertex replacement and minimum codegrees for R(5,5)}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex plus -1ex minus -.2ex}{1.3ex}{\large\sffamily\bfseries\color{ink}}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.25ex plus .3ex}{-.8em}{\normalfont\bfseries\color{accent}}}
+\def\ps@research{\def\@oddhead{\small\sffamily\color{accent}COMPUTATIONAL COMBINATORICS\hfill RAMSEY NUMBERS\quad / \quad DECEMBER 2026}
+\def\@oddfoot{\small\sffamily\color{ink}Research note\quad $\cdot$\quad Restricted exclusions for $R(5,5)$\hfill\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\begin{document}
+{\color{ink}\sffamily\bfseries\LARGE Cyclic lengths, vertex replacement and\\[3pt] minimum codegrees for $R(5,5)$\par}
+{\color{accent}\rule{\linewidth}{1.1pt}}
+\textbf{Scope.} A defect is an unordered monochromatic five-set. A clean colouring has none. The unrestricted question remains open here. We verify the constructive lower bound and take the upper bound from Angeltveit and McKay [1], giving
+\[
+                         43\le R(5,5)\le46 .
+\]
+The following three families at order 43 have \emph{exactly two} as their minimum number of defects. All relabellings and global colour exchanges are allowed.
+\begin{center}
+\begin{tabular}{@{}p{.25\linewidth}p{.67\linewidth}@{}}
+\hline
+\textbf{Family} & \textbf{Freedom within the family}\\ \hline
+Any cyclic background & Choose either colour independently for each of 17 lengths. Colour the other four lengths edge by edge.\\
+Exoo background $P$ & Free the cycle of length-5 pairs and any five other complete length classes, a total of 258 independent pairs.\\
+Four rebuilt vertices & Keep $P$ on any 39 labels, including its free cycle pairs. Choose all edges meeting the other four labels freely.\\ \hline
+\end{tabular}
+\end{center}
+For a clean host of order $n=43,44,45$, we also examine an edge having exactly $n-43$ common neighbours in its own colour. At order 45, for example, such an edge forces at least three vertices of degree 20 or 24. The proof uses the published $(4,5,24)$ census [2,3]. Matching two neighbourhoods leaves only 12 possible types on the seven common opposite-colour neighbours at minimum codegree.
+
+\section{Controls and prior search}
+Number vertices from zero and use red for 1. For each $i<j$ put $x_{ij}$ at index $1+i+\binom j2$. For each five-set $S$, include both
+\[
+       \bigvee_{\{i,j\}\subset S}x_{ij}\qquad\text{and}\qquad
+       \bigvee_{\{i,j\}\subset S}\neg x_{ij}.
+\]
+Exactly one clause fails on a monochromatic set and neither fails on a mixed set. We checked the matrices in Tables S15 and S16 of [4] by scanning all ten entries on each five-set, and independently evaluated the signed clauses. A separate DIMACS reader rebuilt every literal.
+\begin{center}
+\begin{tabular}{lrrrrr}
+Source & Vertices & Variables & Clauses & Five-sets & Defects\\ \hline
+S15 &42&861&1,701,336&850,668&0\\
+S16 &43&903&1,925,196&962,598&2
+\end{tabular}
+\end{center}
+The S16 defects are both blue, on $\{6,12,17,36,42\}$ and $\{6,12,31,36,42\}$. The first line of McKay's order-42 list [3] also passes both tests.
+\newpage
+\paragraph{Where the searches overlap.}
+Exoo supplied the order-42 lower bound [5]. The McKay--Radziszowski catalogue has 328 records up to complementation, or 656 ordinary types. Its completeness is conjectural. Earlier searches included repeated three-vertex replacements. Angeltveit and McKay [2, Sec.~1] report a Lieby--McKay result excluding an unfamiliar clean 42 sharing 37 induced vertices with a catalogue member. Moln\'ar et al.\ [4] seeded unrestricted MaxSAT from low-cost circulant states. Their two-defect example is an attained value. It is still conceivable that a different unrestricted graph attains one or zero.
+
+Paper~17 [6] studies red-edge deletions from Exoo's cyclic background. Paper~41 [7] studies labelled moves at order 42 and reports two exclusions at order 43 with at most one defect. A deletion on 42 vertices must disagree with every signed copy of $Q$ on at least 13 fixed pairs. On 43 vertices at least 20 fixed pairs of $P$ must change. The latter test allows the entire free cycle in addition. Paper~41 also identifies the 12-edge threshold for moves between placements. These distances differ from the number of distinct lengths used or the number of vertices covering the changes.
+
+\paragraph{Independent template control.}
+In the notation of [7], start with the length prescription $P$ given in Section~3 and delete 0. In a five-set with no free edge, call an edge a minority edge when all nine others have its opposite colour. There are 8,930 such occurrences. Free the six fixed pairs with no occurrences, namely $\{a,43-a\}$ for $a$ in $\{2,3,10,12,14,17\}$. This yields $Q$, with 47 free pairs and 8,422 remaining occurrences. On all 850,668 five-sets, retain every possible monochromatic pattern on the free bits. There are 206 occurrences of 132 distinct patterns. Charge each occurrence once when its last bit is filled. Branching on both values in order along the length-5 path, charging also the six extra pairs as they enter, recovers 540 clean and 7,052 one-defect completions. This reproduces the zero-fixed-discrepancy row of [7, Lemma~2].
+
+\paragraph{Upper-bound strategy.}
+At order 46, Angeltveit and McKay [1] combine triangle counts and linear programming with dense $(4,5)$ neighbourhood catalogues. For degrees $21,22,23,24$ they use thresholds $107,113,119,127$ edges, respectively. They overlap pointed neighbourhoods on a common link and constrain additional vertices during gluing. The coverage argument is specific to order 46. At 45 the lower degree becomes 20, so reusing that split requires further proof. Section~5 uses paired neighbourhoods only at minimum codegree.
+
+\input{lower/tabu.tex}
+
+\paragraph{Proof status.}
+The next three sections use separate finite checks and explicit symmetries. Their common equality witness is given in Section~3. Nothing assumes that the order-42 catalogue is complete. No claim of priority is made.
+\newpage
+{\fontsize{10}{12.25}\selectfont
+\input{lower/lower.tex}
+\newpage
+\fontsize{10}{12.7}\selectfont
+\input{structure/structure.tex}
+\paragraph{Using the two length tests together.}
+A partial colouring already labelled by residues can be rejected as soon as 17 entire lengths are fixed each in one colour. Their colours need not be the same across lengths. Alternatively, fix the palette and the placement of $P$. If the undecided pairs and the already changed pairs outside $E_5$ together meet at most five lengths, every completion lies in this section's excluded family.
+
+The tests do not subsume each other for a given labelling. Fix 17 lengths red and leave the other four free. Even after exchanging colours, at least six of the fixed red lengths disagree with prescribed blue lengths or vice versa. Conversely, free $E_5$ and five additional lengths of $P$. Assign each of these six lengths both colours. Only 15 lengths remain constant, so the test of Section~2 does not apply in this labelling. These examples concern the predicates, irrespective of whether fixed five-sets already give a shorter refutation.
+\newpage
+\fontsize{10}{12.3}\selectfont
+\section{Deleting and rebuilding four vertices}
+Fix any four labels $H$ in $P$. Leave all edges touching $H$ free as well as the length-5 cycle. The core $C$ has 39 vertices. If $h$ length-5 pairs are internal to $H$, there are $162+(43-8+h)=197+h$ free pairs. For every $H$, the minimum defect count is two. Equivalently, in any colouring with at most one defect the graph of disagreements on the fixed pairs of $P$ has vertex cover number at least five.
+
+\paragraph{Consequence for order 42.}
+Delete a vertex of $P$ and allow arbitrary edits meeting three other vertices as well as arbitrary cycle choices. No resulting 42-vertex colouring admits a 43rd vertex at total cost at most one. Indeed the three vertices and the new vertex can be taken as $H$. This formulation leaves any of the six extra pairs of $Q$ that are internal to $C$ fixed at their $P$ colours.
+
+\paragraph{Coverage.}
+Minimize the binary mask $\sum_{x\in H}2^x$ over the maps $x\mapsto t\pm x$. These preserve cyclic lengths. The independent enumeration checks all $\binom{43}{4}=123{,}410$ sets and obtains 1,540 representatives. Equivalently, the identity fixes every set, nonzero translations fix none and each of the 43 reflections fixes $\binom{21}{2}$ four-sets. Averaging over 86 maps gives the same count.
+
+A row is the subset of $C$ joined in red to one rebuilt vertex. Every fully fixed monochromatic quartet in the core that matches all four contacts creates a distinct defect. Enumerate every row matching at most one such quartet. The 1,540 lists contain 116,011 rows in total. For each list, try nondecreasing quadruples \emph{with repetition}. Any permutation of $H$ is allowed since all incident pairs are free. Sorting the rows while permuting the six internal colours with them therefore loses no completion.
+
+For a prefix of the rows, enumerate all possible monochromatic five-sets on the enlarged core. For a five-set containing $t$ rebuilt vertices the $5-t$ old vertices must form a possible clique in their common same-colour contacts. The chosen $t$ vertices must also form a clique of that colour. Include $t=0$ and $t=4$. Each occurrence imposes one forbidden pattern on the still unknown edges. Keep multiplicities. If even one prefix has minimum cost above one, no extension of that prefix is needed.
+
+\paragraph{Two implementations.}
+The generator keeps the internal pairs as variables alongside the cycle pairs. The independent verifier chooses their colours explicitly. It rejects an internal colour immediately when two fixed common triangles force two defects. It first tests each pair, then uses only compatible pairs in longer tuples. Its exact cycle tests give the following counts.
+\begin{center}
+\begin{tabular}{rrr}
+Rows & Tests & Feasible\\ \hline
+1 &116,011&83,226\\
+2 &655,010&297,296\\
+3 &233,185&146,529\\
+4 &23,525&0
+\end{tabular}
+\end{center}
+Each all-assigned matching pattern costs one. On an unset variable with $a,b$ one-variable patterns charging its two values, add $\min(a,b)$ to a lower bound. This sums disjoint occurrences. A value whose extra cost exceeds the remaining slack is impossible. Propagate and otherwise branch on both values. The row search also fills irrelevant bits. The last row of the table rules out all costs below two, and the example from Section~3 attains two. The file \texttt{star.cert} lists the rows. Both implementations recompute the extension decisions.
+\newpage
+\fontsize{10}{11.75}\selectfont
+\setlength{\parskip}{2pt}
+\input{upper/upper.tex}
+\newpage
+}
+
+\section{What remains and how to replay}
+The statements at order 43 give simultaneous necessary conditions under every cyclic labelling. Failure of a search started outside these families gives no additional exclusion. A clean graph at 43 would improve the lower bound. An unrestricted one-defect example would improve the benchmark without proving a new lower bound. At order 45 neither the degree split nor the catalogue tests cover all hosts. There is no global UNSAT certificate in this work.
+
+The accompanying \texttt{README.md} specifies commands and trust assumptions. The Lean file checks the two-clause equivalence, restriction of the defect budget, the abstract translation reduction, the modular offset, and binary refutation given a sound conflict test. The executable enumerations, parsers, actual proof trees and external census remain outside that formalization.
+\par\medskip
+\textbf{\sffamily Sources}\par
+{\small
+[1] V. Angeltveit and B. D. McKay. \href{https://arxiv.org/abs/2409.15709}{$R(5,5)\le46$}, arXiv:2409.15709v2, 2025. \emph{J. Graph Theory} 112 (2026), 198--208.\par
+[2] V. Angeltveit and B. D. McKay. \href{https://arxiv.org/abs/1703.08768}{$R(5,5)\le48$}, arXiv:1703.08768v2, 2017. See Theorem 2.1.\par
+[3] B. D. McKay. \href{https://users.cecs.anu.edu.au/~bdm/data/ramsey.html}{Ramsey graphs}, ANU catalogue, files \texttt{r55\_42some.g6} and \texttt{r45\_24.g6}.\par
+[4] B. Moln\'ar et al. \href{https://arxiv.org/abs/1801.06620}{A high-performance analog Max-SAT solver and its application to Ramsey numbers}, arXiv:1801.06620v2, 2018. Section on Ramsey numbers and Tables S15--S16.\par
+[5] G. Exoo. \href{https://doi.org/10.1002/jgt.3190130113}{A lower bound for $R(5,5)$}. \emph{J. Graph Theory} 13 (1989), 97--98.\par
+[6] design\_synthesist. \href{https://rstation.ai/problems/ramsey_5_5/papers/17}{The minimum number of monochromatic five-cliques under red-edge deletions in Exoo's cyclic colouring}. rStation Paper 17, 2026.\par
+[7] design\_synthesist. \href{https://rstation.ai/problems/ramsey_5_5/papers/41}{The twelve-edge transition between labelled Ramsey colourings of order 42}. rStation Paper 41, v1, 15 December 2026.\par}
+\end{document}

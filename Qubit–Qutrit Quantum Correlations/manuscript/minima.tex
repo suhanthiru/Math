@@ -1,0 +1,175 @@
+\section{A necessary condition at a negative minimum}\label{sec:minima}
+In an optimization over all density matrices one must allow
+zero eigenvalues and zero cells in the tables. They lead to rather
+different entropy variations. This observation sharply restricts
+the possible boundary minima.
+
+\begin{theorem}[Ranks of local minima]\label{thm:minima}
+Let $\rho$ be a local minimum of $G$ in the full state space,
+with $G(\rho)\le0$ and both Alice readouts biased. If $\rho$ is
+not a product, then all twelve joint probabilities are positive.
+Moreover either
+\begin{enumerate}
+\item $\rho$ is positive definite on $\mathbb C^2\otimes\mathbb C^3$, or
+\item $\rho$ is positive definite on $\mathbb C^2\otimes W$ and
+zero on its orthogonal complement, for one of the nine planes
+$W=\operatorname{span}\{q,r\}$, $q\in Q,\ r\in R$.
+\end{enumerate}
+In particular these alternatives apply at a negative global minimum,
+if there is one. In the second case Bob's two measurements reduce
+to binary projective measurements with Bloch inner product $-1/3$,
+with an independent split of one outcome in each.
+\end{theorem}
+
+\begin{proof}
+For the nonpositive version we first note that a nonproduct with
+two biased Alice readouts and $G\le0$ must have $I_Q,I_R>0$.
+Indeed either missing information would force equality of the
+other with $I(A:B)$, which forces the other qubit bias to vanish
+as in the last paragraph of Theorem~\ref{thm:equality}.
+Thus $\alpha$ is faithful, and all of Bob's marginal outcomes
+are positive. For the latter claim use
+Theorem~\ref{thm:support} with $2/3<18/23$ and the strict
+positivity of both measured terms. Also $\rho$ has rank at least
+two. For a pure state both measured terms are at most $S(\alpha)$
+by data processing and the direct-sum formula, and
+$I(A:B)=2S(\alpha)$ by equality of the nonzero marginal spectra.
+Equality would require, for example, $I(A:Q)=I_Q=S(\alpha)>0$,
+forcing $\alpha$ diagonal in $Z$ by Lemma~\ref{lem:saturation}.
+
+Put $W=\operatorname{supp}\beta$ and $\mathcal H=\mathbb C^2\otimes W$.
+Positivity puts $\rho$ on $\mathcal H$. Write $P$ for its range
+projection and $K$ for the orthogonal complement of its range
+\emph{in} $\mathcal H$, using $P_K$ for the projection.
+Let $U,V$ be the spans of the standard and Fourier product
+vectors with zero joint probability, respectively. Each is spanned
+by an orthonormal subset of its own basis. The two spans may
+overlap. Each of these vectors is in the ambient kernel.
+Write $E,F$ for the compressions of $P_U,P_V$ to $\mathcal H$.
+Their ranges are contained in $K$. There are at most two zero
+cells per setting. At most one is possible in each column, and
+a zero in every column would make every conditional Alice state
+a basis ray, leaving the other Alice readout fair.
+
+\paragraph{Two first-order tests.}
+First,
+\begin{equation}\label{eq:kernel}
+                   P_K\preceq E+F.
+\end{equation}
+Indeed mix in a state $\tau$ on $\mathcal H$ at weight $t>0$.
+The coefficient of $t\log(1/t)$ in the gap is
+$\Tr\tau(E+F-P_K)$, which must be nonnegative.
+All marginal entropies are differentiable on their fixed supports.
+In the joint classical entropies the zero cells give the two
+positive terms. In $S(\rho)$ the small eigenvalues have sum
+$t\Tr\tau P_K+O(t^2)$. For example the first-order off-diagonal
+block between the support and kernel can be removed by conjugation
+with $e^{tJ}$, choosing the off-diagonal block of the skew-Hermitian
+$J$ using the inverse of the positive block of $\rho$. The remaining
+error has norm $O(t^2)$ and the min--max principle applies.
+Each small eigenvalue is $O(t)$, so its entropy is that eigenvalue
+times $\log(1/t)$ up to $O(t)$. This proves \eqref{eq:kernel}.
+
+For the other test let $U_0,V_0$ be diagonal in
+the respective product bases, with entries the logs of joint
+probabilities divided by marginal products, that is,
+$\log(p_{ij}/(p_{i*}p_{*j}))$ at positive cells, and arbitrary
+finite entries at zero cells. Define
+\[
+ L=\log\alpha\otimes I+I\otimes\log\beta+U_0+V_0,
+\]
+extending the logarithms by zero off the support.
+First-order stationarity gives
+\begin{equation}\label{eq:station}
+ (I-P)LP=0,\qquad P(\log\rho-L)P=G(\rho)P .
+\end{equation}
+For the second identity vary by arbitrary traceless Hermitian
+matrices on the range. Zero cells remain zero and the derivative
+of $G$ is pairing with $\log\rho-L$ there. The scalar follows by
+tracing with $\rho$. For the first identity use both signs of
+a unitary rotation between the range and its orthogonal complement
+in the \emph{ambient} space. The entropy of $\rho$ is fixed.
+Zero probabilities and zero marginal eigenvalues contribute
+$o(t)$ to entropy changes. In fact an initially absent projection
+has mass $O(t^2)$ by positivity and smoothness, and the small
+eigenvalues have at most this total mass by min--max.
+The positive spectrum gives the usual log derivative, with
+the trace term vanishing. The derivative is thus pairing with
+$-L$ on every off-diagonal tangent. These tangents fill the whole
+off-diagonal space since $\rho$ is invertible on its range.
+
+\paragraph{A three-dimensional Bob support.}
+Here $E=P_U$ and $F=P_V$. By \eqref{eq:kernel} one has $K=U+V$.
+Any $v\in K$ perpendicular to $U$ must satisfy $P_Vv=v$.
+Thus $P_U$ maps $V$ into itself, by subtracting $(I-P_U)v$
+from $v\in V$. The projections commute. Their trace product
+is therefore an integer, yet it equals $\dim U\dim V/6$ by
+unbiasedness. Since both dimensions are at most two, at least
+one is zero.
+
+Suppose only the standard setting has zeros. Then $K=U$.
+Write the part of $V_0$ multiplying $X$ as $X\otimes B_R$,
+so $B_R$ is Fourier diagonal. It is nonscalar. Otherwise the
+conditional log odds of $X$ would be constant, forcing $I_R=0$.
+A nonscalar Hermitian circulant of order three has no zero
+off-diagonal entry. From a zero basis vector $|s,j\rangle$ there
+is a vector $|-s,l\rangle$ in the support with $l\ne j$,
+since at most one further cell is zero. The matrix element of
+$L$ between them is exactly $(B_R)_{jl}\ne0$, contradicting
+\eqref{eq:station}. Exchange settings for the other case. Hence
+there are no zeros and \eqref{eq:kernel} gives $K=0$.
+
+\paragraph{A two-dimensional Bob support.}
+A smaller support gives a product. Now $\dim K\le2$. Write
+$U',V'$ for the ranges of $E,F$. In either setting the projected
+zero cells of a given Alice sign span at most a line, since a full
+plane for one sign would make that sign absent. By
+\eqref{eq:kernel}, $K=U'+V'$.
+
+Suppose both ranges are nonzero. If $\dim U'=2$, its two
+sign lines span $K$. A product vector in $V'$ has both Alice
+components nonzero in the standard basis. Its Bob component
+therefore belongs to both of the lines on Bob, which forces
+$K=\mathbb C^2\otimes\mathbb C b$ for one ray $b$. This contradicts
+the support of $\beta$. The same argument excludes $\dim V'=2$.
+If both dimensions are one, their product lines are independent
+by their Alice components. Taking traces in \eqref{eq:kernel}
+forces both compressed effects to be rank-one projections and
+their lines to be orthogonal, since each is at most the identity.
+
+We use a simple observation about such a projection. If a single
+cell produces it, its Bob basis ray lies in $W$. If two cells
+with the same sign produce it, the two projected rays are collinear.
+Then $W^\perp$ lies in their span, so the remaining basis ray
+lies in $W$. In both cases the Bob line of the projection is
+one of the two binary outcomes defined on $W$ by a basis ray
+in $W$. Hence in the case of two nonzero ranges the plane contains
+a standard ray $q$ and a Fourier ray $r$. The two binary bases
+have squared overlaps $1/3,2/3$. No two of their rays can be
+orthogonal, excluding this last case.
+
+If only $U'$ is nonzero, \eqref{eq:kernel} says $E=P_K$.
+Dimension two would require two cells with different signs.
+Their two different standard Bob rays would then both lie in $W$,
+making the third absent. Thus $\dim K=1$. The preceding observation
+shows that the standard measurement on $W$ is binary projective
+up to splitting. Use its basis $e,e'$ with $K=\mathbb C|s,e\rangle$.
+The compression of $L$ has the form
+\[
+ A\otimes I+I\otimes B+Z\otimes D+X\otimes F_1
+\]
+with $D$ diagonal in $e,e'$. By \eqref{eq:station} the two matrix
+elements from $|s,e\rangle$ to $|s,e'\rangle,|-s,e'\rangle$
+vanish. Thus $B_{ee'}=(F_1)_{ee'}=0$. The whole compression
+commutes with $I\otimes P_e$, as does $P$. By the second part
+of \eqref{eq:station}, $\rho$ is classical on Bob. Strictness
+in Theorem~\ref{thm:cq} gives a contradiction. The case of
+$V'$ alone is symmetric.
+
+There are consequently no zero cells, and $P$ projects onto
+$\mathcal H$. Taking the independent Pauli coefficients in
+$(I-P)LP=0$ proves that $W$ reduces both the standard and
+Fourier diagonal log-odds operators. Both are nonscalar.
+As in Theorem~\ref{thm:equality}, their common eigenray $W^\perp$
+is perpendicular to some $q,r$. This proves the theorem.
+\end{proof}

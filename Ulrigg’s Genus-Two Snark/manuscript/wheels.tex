@@ -1,0 +1,176 @@
+\section{At most one square}\label{sec:wheels}
+
+This section rules out two four-valent interior vertices in a smallest
+example. First we relate them to short cycles in the closure. The
+following elementary form of the short-cycle test also explains the
+computational sieve used later.
+
+\begin{lemma}[Breaks along a cycle]\label{lem:break}
+Trace a simple cycle $Z$ in a weak map. On a given side count one
+break per edge entering the sector strictly between the two cycle
+edges at a vertex. If all these edges leave $Z$, the number of breaks
+on that side is zero or at least three. With zero breaks the cycle is
+facial.
+\end{lemma}
+\begin{proof}
+Between successive vertices with breaks the same face follows the
+cycle. Breaks at exactly one vertex would require a face to visit the
+vertex twice or to turn through a nonempty sector without taking its
+first edge. With one break at each of two vertices there are two faces,
+distinct by facial simplicity. They share both intervening edges, which
+are distinct since they leave $Z$. This is impossible.
+\end{proof}
+
+\begin{proposition}\label{prop:short}
+In the reduced closure of any $\AD$ patch, every square avoids $x,y$
+and is a face of the contracted map. A pentagon avoiding $x,y$ and
+a pentagon containing the edge $m$ are facial after contraction as well.
+\end{proposition}
+\begin{proof}
+Capping by a cone gives a simple torus triangulation. By
+Lemma~\ref{lem:star} the graph $Y-\{x,y\}$ is colorable. A square
+through $m$ is therefore impossible by Lemma~\ref{lem:erase}. If a
+square contains both $x,y$ but omits $m$ there is a triangle. If it
+contains just one endpoint, it remains a square in $Y/m$, with ends
+opposite at the site. It is chordless. A chord using the other endpoint
+would give a square through $m$, and any other chord gives a triangle.
+There are five breaks counted on both sides, one on each side at the
+site. This contradicts Lemma~\ref{lem:break}.
+
+A square or pentagon avoiding $x,y$ has no chord by triangle-freeness.
+With at most five breaks one side must have none. A pentagon through
+$m$ contracts to a square with the two used ends adjacent at the site.
+A chord there would yield a triangle or a square through $m$. The
+two unused ends at the site count as two breaks on the same side.
+There are again five breaks in total, so the same conclusion follows.
+\end{proof}
+
+\begin{theorem}[Two wheels]\label{thm:wheels}
+An $\AD$ patch cannot have two nonadjacent interior vertices of degree
+four whose closed neighborhoods each induce a $K_5$.
+\end{theorem}
+
+\begin{proof}
+Include the quadrilateral $Q$ in the surface. The two copies of $K_5$
+cannot be disjoint. Indeed a regular neighborhood of a nonplanar
+connected graph has positive genus, and two disjoint such neighborhoods
+cannot fit in a torus. For example, each contains two curves intersecting
+once. The four resulting classes would be independent in first homology
+over $\mathbb F_2$, of dimension two. Thus their union is connected.
+Its regular neighborhood has genus one and each complementary region
+is a disk, by Euler characteristic. When reading such disks, split
+multiple occurrences of a vertex on the boundary.
+
+Number the centers $0,5$ and take the first link to be $1,2,3,4$.
+If the links have $k$ common vertices, the second contains those
+vertices and $4-k$ fresh vertices starting at $6$. The table gives
+all possibilities, keeping the labels and orientation. Here regions
+exclude the eight triangular faces of the wheels.
+\begin{center}
+\begin{tabular}{cccl}
+\toprule
+$k$ & maps & region lengths & one choice of second link and region walks\\
+\midrule
+1 &0& -- &\\
+2 &8& $4,4,6$ & $1672\quad 1326,\ 1427,\ 176243$\\
+3 &8& $4,6$ & $1326\quad 2436,\ 163142$\\
+4 &0& -- &\\
+\bottomrule
+\end{tabular}
+\end{center}
+For reproducibility, here is a full enumeration rule. Choose the common
+subset, and try all permutations of the second link beginning with
+its smallest member. At a center $z$ and successive link vertices
+$i,j$ require the oriented triangle $(z,i,j)$. Reject reuse of a
+directed edge. At each vertex list all cyclic orders of the incident
+neighbors in the union, fixing the first entry to be least. Retain
+orders in which a triangle $(a,b,c)$ requires $c$ immediately after
+$a$ at $b$, also for cyclic shifts. For each product of orders count
+the orbits of $(a,b)\mapsto (b,\operatorname{next}_b(a))$ and require
+exactly $E-V$ orbits. Remove the eight required triangles. In every
+row all remaining walks have distinct edges within each walk and the
+quadrilaterals have distinct vertices. This procedure accounts for
+all rotations by restriction of the surface orientation. In particular
+an edge shared by the two $K_5$'s occurs just once in the union.
+
+The interior of $Q$ is in exactly one remaining disk. Call that disk
+special and restore $m$ in it. It can be just $Q$ itself. Each wheel
+has support $\{\B,\C,\D\}$ by the partial-sum test. Each ordinary
+four-sided disk contains one of
+\[
+  \{\A,\B\},\qquad\{\A,\C\},\qquad\{\B,\C,\D\}
+\]
+in its support. Indeed it passes both diagonal tests, and a planar
+disk cannot have support $\AD$ or $\BC$ by path switching.
+The singleton $\{\A\}$ is impossible by switching as well. For a
+special four-sided disk the three choices of guaranteed subsets are
+\[
+  \{\A,\B\},\qquad\{\A,\C\},\qquad\{\B,\C\}
+\]
+by the two sphere tests in the proof of Theorem~\ref{thm:four}.
+
+There is one hexagon. For each choice of special disk and each choice
+of guaranteed subsets in the quadrilaterals, compute the set $S$ of
+six-edge words supplied by everything outside this hexagon. This
+requires no disk enumeration. Give one variable to each undirected
+edge of the union other than the spokes. Try the three colors on
+these edges, check the two links and the four-sided disks against
+their chosen sets, and read the remaining word around the hexagon.
+Position zero on each walk is its first edge. All words are normalized
+only after placing colors. Agreement on common edges suffices to
+combine the colorings, since the constraints are on triangular faces.
+If the hexagon support meets $S$ this colors $Y$, a contradiction.
+
+Take the complement of $S$ in the 31-word list. If the hexagon
+is ordinary, apply
+$\mathcal K$ and test the 45 dissections. If it is special, use all
+pairings, allowing crossings, and only require the individual
+single-path switches. Its support is nonempty by capping with the
+six-wheel and applying the sphere lemma at $Q$. In both situations
+the cut-open polygon has distinct corners, even if the original walk
+has a repetition. The calculation is as follows.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Hexagon & cases & nonempty after switches & passing all required tests\\
+\midrule
+Ordinary, $k=2$ &144&48&0\\
+Special, $k=2$ &72&0&0\\
+Ordinary, $k=3$ &24&8&0\\
+Special, $k=3$ &24&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example the first count is $8\cdot2\cdot3^2$. Each table entry
+uses all choices of the specified kind. No actual support can disappear
+under deletion. This contradiction proves the theorem. The lists are
+in \file{results/wheels.json}. One computation extends the prescribed
+faces by local cyclic orders and assigns colors disk by disk. A second
+pairs the unused directed edges at vertices, checks for a single
+rotation there, and assigns colors on the entire union. They agree
+for every map and every projected set. Section~\ref{sec:lean} describes
+a further check in Lean.
+\end{proof}
+
+\begin{corollary}\label{cor:once}
+A smallest $\AD$ patch has at most one interior vertex of degree four.
+Its closure has at most one square. No pentagon of the closure meets
+this square.
+\end{corollary}
+\begin{proof}
+The first two conclusions follow from Proposition~\ref{prop:short},
+Lemma~\ref{lem:K5} and Theorem~\ref{thm:wheels}. For the last, note
+that $|Y|\ge18$ by the elementary face-pair bound and the small
+calculation in Section~\ref{sec:search}. Two intersecting cycles in
+a cubic graph share an edge. The union of a square and a pentagon
+meeting it contains at most seven vertices and at least two independent
+cycles. Its edge boundary has size at most five. The complement has
+at least eleven vertices, so contains a cycle. A four-cut could only
+isolate a square, and a dependent five-cut could have at most five
+vertices on one side by Corollary~\ref{cor:nine} and its proof. The
+union has at least six vertices, since a square plus one vertex cannot
+contain a pentagon without a triangle. Hence the cut is independent
+of size five and the union has seven vertices. Theorem~\ref{thm:five}
+and the seven-vertex list in Section~\ref{sec:nine} give only the
+three paths of lengths $2,3,3$, which have no square.
+\end{proof}

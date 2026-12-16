@@ -1,0 +1,11 @@
+HEX_GRAPH 728 1456 spectral identity verified smoothed 727 1454
+generated -1 bits [9, 9, 9, 9, 8, 8, 8, 8, 8] peak 195 allowed 384
+generated 0 bits [8, 8, 8, 9, 8, 8, 8, 8, 8] peak 195 allowed 384
+generated 1 bits [9, 9, 9, 9, 8, 9, 8, 8, 8] peak 195 allowed 384
+generated 2 bits [9, 9, 9, 9, 8, 8, 9, 9, 8] peak 194 allowed 384
+HEX_GRAPH 728 1456 spectral identity verified smoothed 727 1454
+HEX_LAW -1 rows 4608 doubled 278939 peak 195 cap 384
+HEX_LAW 0 rows 4608 doubled 278931 peak 195 cap 384
+HEX_LAW 1 rows 4608 doubled 278944 peak 195 cap 384
+HEX_LAW 2 rows 4608 doubled 278941 peak 194 cap 384
+HEX_OK

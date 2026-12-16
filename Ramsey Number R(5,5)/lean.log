@@ -1,0 +1,5 @@
+'Ramsey.refutation' does not depend on any axioms
+'Ramsey.sat_iff' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Ramsey.restrict_budget' does not depend on any axioms
+'Ramsey.discard_fibre' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Ramsey.centre' does not depend on any axioms

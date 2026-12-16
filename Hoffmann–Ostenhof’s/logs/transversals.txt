@@ -1,0 +1,15 @@
+through 4
+through 6
+through 8
+through 10
+through 12
+through 14
+through 16
+c 0 [('colorable', 4428), ('graphs', 4681), ('multi', 2923)]
+c 1 [('classes', 8828), ('minima', 39881), ('rows', 216920)]
+c 2 [('classes', 10), ('minima', 140), ('rows', 2941), ('small_with_chord', 9)]
+K4 with 1 to 6 diamonds
+c 0 [('colorable', 6), ('graphs', 6)]
+c 1 [('classes', 2), ('minima', 8), ('rows', 32)]
+c 2 [('classes', 3), ('minima', 44), ('rows', 1434), ('small_with_chord', 3)]
+c 3 [('classes', 1), ('minima', 48), ('rows', 12384)]

@@ -1,0 +1,46 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[graph,x=.91cm,y=.9cm,>=Stealth]
+% cylinder with the two vertical sides identified
+\fill[mist] (0,0) rectangle (13,4.2);
+\fill[white] (5.4,0)--(6.7,1.16)--(8.4,1.48)--(10,1.48)
+  --(11.7,1.16)--(13,0)--cycle;
+\draw[densely dashed,draw=stone] (0,0)--(0,4.2) (13,0)--(13,4.2);
+\draw[stone,->] (0,1.7)--(0,2.6);
+\draw[stone,->] (13,1.7)--(13,2.6);
+\foreach \y/\lab in {4.2/A,0/B}{
+ \foreach \x/\i in {0/0,1.8/1,3.6/2,5.4/3} {
+  \coordinate (\lab\i) at (\x,\y);
+ }
+}
+\coordinate (AA) at (13,4.2);
+\coordinate (BB) at (13,0);
+\foreach \x/\y/\lab in {11.7/1.16/b,10/1.48/p,8.4/1.48/c,6.7/1.16/q}{
+ \coordinate (\lab) at (\x,\y);
+ \node[above=2pt] at (\lab) {$\lab$};
+}
+\foreach \i/\j in {0/1,1/2,2/3} {
+ \draw[forte,->,shorten >=2pt] (A\i)--(A\j);
+ \draw[forte,->,shorten >=2pt] (B\j)--(B\i);
+}
+\foreach \x/\y in {B3/q,q/c,c/p,p/b,b/BB}
+ \draw[cut,->,shorten >=2pt] (\x)--(\y);
+\draw[cut,->,shorten >=2pt] (AA)--(A3);
+\draw[stone,dashed] (BB)--(B3);
+\node[vtx,label=above:{$A_0$}] at (AA){};
+\node[vtx,label=below:{$B_0$}] at (BB){};
+\foreach \i in {0,1,2,3}{
+ \node[vtx,label=above:{$A_{\i}$}] at (A\i){};
+ \node[vtx,label=below:{$B_{\i}$}] at (B\i){};
+}
+\foreach \x in {b,p,c,q}{\node[vtx] at (\x){};}
+\node[panel] at (6.5,2.98){remaining triangles};
+\node[panel] at (9.2,.68){deleted polygon};
+\end{tikzpicture}
+\caption{The directed paths in case (i), schematically. Identify
+the vertical sides. The two copies of the three-step path run in
+opposite directions. The red five-step path replaces the second
+copy of $ad$. Only the directed lines used in the proof are shown.
+The picture separates any coincident route and cut vertices.}
+\label{fig:heights}
+\end{figure}

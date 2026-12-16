@@ -1,0 +1,148 @@
+\section{Reversing the search on the torus}\label{sec:opening}
+
+A catalogue of all girth-five snarks soon becomes much too large for
+the preceding method. We now work in the opposite direction. We
+generate \emph{triangulations}, open a site, and certify colorability
+of a specified cubic graph. The bound at the end of this section and
+the next two does not require a list of snarks of order $40$ or higher.
+
+Take a smallest $\AD$ patch $X$ and cap it by the square $Q=abcd$.
+Write $n=|V(Y)|$. The capped map has $n/2$ vertices by Euler's
+formula and $n-2$ triangles besides $Q$. We may assume $n\ge40$.
+We use three earlier facts.
+\begin{enumerate}
+\item Every cyclic cut of size at most five has a side of size at
+most seven, by Theorems~\ref{thm:four} and \ref{thm:five} and
+Corollaries~\ref{cor:nine} and \ref{cor:through}. In particular a
+disk with a short simple boundary cannot contain eight or more
+vertices of $Y$ and leave eight or more outside. Each side of such
+a cut contains a cycle by counting slots. When $Q$ is inside the
+disk count two vertices there in place of $Q$.
+\item All degrees in $X$ are at least four. At most two corners
+have degree four, by Lemma~\ref{lem:before}. Only the first part
+of that lemma is needed here.
+\item There is at most one interior four, by
+Corollary~\ref{cor:once}. Its link spans a complete graph.
+\end{enumerate}
+
+\subsection{Two local completions}\label{sec:complete}
+For the moment suppose that there is no interior four. Here are two
+ways to pass to a simple triangulation $T$ of minimum degree five.
+
+\begin{description}
+\item[A.] If there is a missing rim diagonal incident with every
+four, insert it. Then $|V(T)|=n/2$. In reverse, try every edge of $T$.
+At a four the two nonrim edges both go to interior vertices. Indeed
+on each rim edge the third corner of the incident triangle must be
+interior, or one corner would have degree two. Thus if there are
+fours, and they are not adjacent, the required diagonal is missing.
+\item[B.] Suppose that $a,b$ both have degree four. The incident
+triangles are
+\[
+             bcp,\quad bpu,\quad abu,\quad au\ell,\quad a\ell d.
+\]
+Here $p,u,\ell$ are distinct interior vertices. Equality $p=\ell$
+would close a link of length three at $u$. The displayed triangles
+and $Q$ form a disk with boundary $c,p,u,\ell,d$.
+If $u$ has degree five, there is one further neighbor $w$ in its link
+between $p$ and $\ell$. It cannot be $c$ or $d$, since the link at
+$p$ or $\ell$ would close with three vertices. The two more triangles
+at $u$ give a disk of perimeter five containing nine vertices of
+$Y$, a contradiction. Thus $d_X(u)\ge6$.
+
+Replace the disk with boundary $c,p,u,\ell,d$ by its cone with
+new center $y$. Among surviving vertices only the degree at $u$
+changes, dropping by one. We obtain $|V(T)|=n/2-1$. In reverse,
+try every five $y$ and each choice of $u$ in its link. Reversing
+the link exchanges $c,d$ and $p,\ell$, with $a,b$ exchanged in the
+inserted piece, so five choices suffice.
+\end{description}
+\input{fig_open}
+
+\subsection{A square with both diagonals}\label{sec:tetra}
+The remaining case has both diagonals and no four. Cutting along the
+complete graph on the rim, we get, besides $Q$, a disk with boundary
+\begin{equation}\label{eq:eight}
+            b,\ a,\ c,\ b,\ d,\ c,\ a,\ d .
+\end{equation}
+Indeed the two diagonals are disjoint arcs with alternating ends
+outside $Q$. The first is nonseparating, the second spans the resulting
+annulus. Tracing the cut edges gives \eqref{eq:eight}. The disk is
+simple, with no chord, since all six edges between the original four
+vertices have already been used. Every nonboundary edge has at least
+one interior end.
+
+\begin{lemma}\label{lem:flip}
+At least one of the two diagonals can be flipped outside $Q$ without
+creating a repeated edge.
+\end{lemma}
+\begin{proof}
+Each pair of copies of a diagonal has distinct third vertices in
+the disk, since two triangles with the same corners are impossible.
+They are interior by chordlessness. If both flips are blocked, these
+third vertices are adjacent for each pair. The paths between the
+corresponding midpoints via those vertices and their joining edges
+must meet, since their ends alternate. Thus two triangles, one on
+each kind of cut edge, have the same third vertex $u$. After relabeling
+we can take them to be $acu,bdu$, on the first indicated copies in
+\eqref{eq:eight}. Then $cbu$ is a face by triangle reduction.
+
+Let $v,z$ be the third vertices at the other copies $ca,db$,
+respectively. Remove the five indicated triangles, including these
+last two. The edges $uv,uz$ leave three polygonal disks with boundaries
+\[
+                  udcv,\qquad uvadz,\qquad uzba.
+\]
+If $v=z$ the middle one is $vad$. Their corners are distinct in
+each disk, also after the original identifications. Every one of the
+three has at least eight vertices of $Y$ outside it, by the five
+triangles, $Q$, and the other polygons. So it has at most seven
+triangles. This gives $n-2\le5+3\cdot7$, impossible.
+\end{proof}
+
+\begin{description}
+\item[C.] Flip $ac$ to $uv$ outside $Q$, then insert $ac$ inside $Q$.
+The result has minimum degree five, is simple and has $n/2$ vertices.
+In reverse take every edge $f$ whose two opposite vertices are
+adjacent by an edge $e$, provided the two vertices opposite $e$ are
+also adjacent. Open $e$ into a quadrilateral and flip $f$. These
+two changes use disjoint pairs of triangles, since $e$ and $f$
+have no common endpoint.
+\end{description}
+Section~\ref{sec:octagons} also checks this last case by enumerating
+the disks directly, without the flip lemma.
+
+\subsection{What a positive certificate checks}\label{sec:cert}
+Every triangle corresponds to a cubic vertex with its three side
+variables. The two occurrences of an edge have the same variable.
+At a marked quadrilateral use two more rows, taking \emph{opposite}
+pairs of sides, each with the new variable for $m$. The task is to
+make each row rainbow. We keep a case until a coloring has been
+checked. Simplicity or minimality of the test graphs is unnecessary.
+Several openings may be certified by a single coloring of $T$.
+
+For A the coloring suffices precisely when the first and third
+sides of the opened quadrilateral differ. The fourth and second
+then differ too. For C require this at $e$, and equality at the
+corresponding opposite sides at $f$. Indeed at $f$ the two old
+triangles have already forced the two side pairs unequal internally.
+The other triangulation of this quadrilateral is compatible exactly
+for the alternating word.
+
+For B the five exterior edges are in order
+$cp,pu,u\ell,\ell d,dc$. For a five-wheel the singleton positions
+are adjacent. A coloring suffices if $dc$ is a singleton. The following
+small table checks this shortcut. In a row $ij$ put colors $2,3$
+at those positions, respectively, and $1$ elsewhere.
+\[
+\begin{array}{c|cc|cccc}
+ij&bu&au&ab&bc&cd&da\\\hline
+04&2&3&1&1&3&3\\
+34&3&2&1&3&3&1
+\end{array}
+\]
+Use $bp=bu+pu$, $a\ell=au+u\ell$ and the nonzero sum of the
+two opposite colors for $m$.
+If any shortcut fails we can always solve the actual system of
+rows for that particular opening. This is done separately for
+all remaining cases.

@@ -1,0 +1,6 @@
+NO_EXCEPTIONS q18_04of32
+NO_EXCEPTIONS q18_05of32
+CENTER n=18 orders=1 triple=1 exceptions=0 terms=3 steps=0 columns=1931 peak=1931 seconds=0.02
+CENTER_CHECK n=18 total=1 uniform=1 triples=1 exceptions=0 terms=3 peak=3 seconds=0.00
+EXTRA_GENERATED 18 0 {} 0.0
+REPAIRED q18_07of32 {'extra': 1, 'factors': 1, 'tables': 0} {}

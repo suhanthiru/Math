@@ -1,0 +1,16 @@
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+AuditBoundary 52baf913c522a86f24dedacc7b695db03e16e3b8fc82fd97cffb0f86ffd65936 with THG
+'Referee.Boundary.upper_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Boundary.attained_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Boundary.specific' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditGap c956f7ca04b538906c29cf2628c3ad47e3235f5792c4de79022a57951672679b with THG
+'Referee.Gap.left_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Gap.right_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Gap.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditGapSharp 5dbf8ad4dc4d5da624a9be28bca5edad135ce78536a116e09569daefa149e8db with THG
+'Referee.Gap.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Gap.coincide' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditGapSwitch 2275c70b308ec791bb3ddb809f1111ea30e6c4ae938f5ddf45884babe62929ee with THG
+'Referee.Gap.unique_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Gap.after_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 4 audit modules compiled.

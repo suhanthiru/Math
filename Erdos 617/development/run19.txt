@@ -1,0 +1,551 @@
+Testing 19 3 57 21 570 19 1 13
+Testing 19 4 76 21 798 19 2 9
+Testing 19 4 76 22 798 19 2 9
+Testing 19 5 96 21 978 18 3 6
+Testing 19 5 95 20 990 17 2 6
+Testing 19 5 95 21 990 17 2 6
+Testing 19 6 115 21 1216 17 2 4
+    lambda 0 cap 47
+    lambda 1 cap 44
+    lambda 2 cap 42
+    lambda 3 cap 38
+    lambda 4 cap 33
+    lambda 5 cap 29
+    lambda 6 cap 24
+      D 10
+    lambda 7 cap 13
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+      D 9
+      D 10
+      D 11
+Testing 19 6 115 22 1216 18 2 4
+    lambda 0 cap 17
+Testing 19 6 114 20 1157 16 1 4
+    lambda 0 cap 65
+      D 0
+    lambda 1 cap 63
+      D 0
+      D 1
+    lambda 2 cap 61
+      D 0
+      D 1
+      D 2
+    lambda 3 cap 59
+      D 0
+      D 1
+      D 2
+      D 3
+    lambda 4 cap 57
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+    lambda 5 cap 55
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+    lambda 6 cap 53
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+    lambda 7 cap 43
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+    lambda 8 cap 28
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+Testing 19 6 114 21 1157 16 1 4
+    lambda 0 cap 34
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+    lambda 1 cap 19
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+    lambda 2 cap 2
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+Testing 19 7 134 20 1387 17 1 3
+    lambda 0 cap 86
+    lambda 1 cap 84
+    lambda 2 cap 83
+      D 0
+    lambda 3 cap 81
+      D 0
+      D 1
+    lambda 4 cap 79
+      D 0
+      D 1
+      D 2
+    lambda 5 cap 77
+      D 0
+      D 1
+      D 2
+      D 3
+    lambda 6 cap 75
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+    lambda 7 cap 73
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+    lambda 8 cap 71
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+    lambda 9 cap 69
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+    lambda 10 cap 67
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+    lambda 11 cap 52
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+      D 9
+    lambda 12 cap 36
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+      D 9
+      D 10
+    lambda 13 cap 20
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+      D 9
+      D 10
+      D 11
+Testing 19 7 134 21 1387 16 1 3
+    lambda 0 cap 70
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+    lambda 1 cap 68
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+    lambda 2 cap 64
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+    lambda 3 cap 49
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+    lambda 4 cap 30
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+      D 9
+    lambda 5 cap 14
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+      D 9
+      D 10
+Testing 19 7 133 20 1328 15 0 3
+    lambda 0 cap 85
+      D 0
+    lambda 1 cap 84
+      D 0
+      D 1
+    lambda 2 cap 82
+      D 0
+      D 1
+      D 2
+    lambda 3 cap 81
+      D 0
+      D 1
+      D 2
+      D 3
+    lambda 4 cap 73
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+    lambda 5 cap 59
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+    lambda 6 cap 45
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+    lambda 7 cap 31
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+    lambda 8 cap 17
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+Testing 19 8 153 20 1558 15 1 3
+    lambda 0 cap 106
+    lambda 1 cap 105
+    lambda 2 cap 104
+      D 0
+    lambda 3 cap 103
+      D 0
+      D 1
+    lambda 4 cap 101
+      D 0
+      D 1
+      D 2
+    lambda 5 cap 100
+      D 0
+      D 1
+      D 2
+      D 3
+    lambda 6 cap 99
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+    lambda 7 cap 98
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+    lambda 8 cap 96
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+    lambda 9 cap 83
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+    lambda 10 cap 69
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+    lambda 11 cap 55
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+      D 9
+    lambda 12 cap 41
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+      D 9
+      D 10
+    lambda 13 cap 27
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+      D 9
+      D 10
+      D 11
+Testing 19 8 153 21 1558 15 1 3
+    lambda 0 cap 56
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+    lambda 1 cap 42
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+    lambda 2 cap 28
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+    lambda 3 cap 14
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+      D 9
+Testing 19 9 172 20 1729 14 1 2
+    lambda 0 cap 126
+    lambda 1 cap 125
+    lambda 2 cap 124
+      D 0
+    lambda 3 cap 123
+      D 0
+      D 1
+    lambda 4 cap 122
+      D 0
+      D 1
+      D 2
+    lambda 5 cap 121
+      D 0
+      D 1
+      D 2
+      D 3
+    lambda 6 cap 112
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+    lambda 7 cap 99
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+    lambda 8 cap 86
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+    lambda 9 cap 73
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+    lambda 10 cap 60
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+    lambda 11 cap 47
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+      D 9
+    lambda 12 cap 34
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+      D 9
+      D 10
+    lambda 13 cap 21
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+      D 9
+      D 10
+      D 11
+Traceback (most recent call last):
+  File "E:\Projects\Math\Erdos 617\development\runner.py", line 369, in <module>
+    try:print(verify(r),flush=True)
+              ^^^^^^^^^
+  File "<string>", line 621, in verify
+  File "<string>", line 617, in exclude
+ValueError: (19, (9, 172, 20, 1729, 14, 1, 2), ((0, 0, 0, 0, 0, 0, 0, 4, 7), (0, 0, 0, 0, 0, 0, 0, 5, 8), 0, 0, 32))

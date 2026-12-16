@@ -1,0 +1,5 @@
+Increasing, initial (820, 12)
+Increasing, tangent (309, 14)
+Decreasing high=false (152, 12)
+Decreasing high=true (47, 11)
+Binary partitions geometry (64595, 38)

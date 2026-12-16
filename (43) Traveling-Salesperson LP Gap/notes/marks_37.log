@@ -1,0 +1,15 @@
+MARK_OK n=6 k=3 all=1 nonempty=1 marks=3 one=1 dist=1 terms=3 maxterms=3 maxmass=3 seconds=0.00
+MARK_OK n=7 k=4 all=2 nonempty=2 marks=6 one=2 dist=2 terms=9 maxterms=6 maxmass=6 seconds=0.00
+MARK_OK n=8 k=4 all=13 nonempty=13 marks=52 one=12 dist=15 terms=51 maxterms=6 maxmass=6 seconds=0.00
+MARK_OK n=8 k=5 all=4 nonempty=4 marks=13 one=4 dist=4 terms=20 maxterms=8 maxmass=9 seconds=0.00
+MARK_OK n=9 k=5 all=19 nonempty=19 marks=76 one=17 dist=24 terms=128 maxterms=7 maxmass=9 seconds=0.00
+MARK_OK n=10 k=5 all=93 nonempty=93 marks=430 one=45 dist=231 terms=1300 maxterms=9 maxmass=45 seconds=0.00
+MARK_OK n=9 k=6 all=21 nonempty=21 marks=76 one=21 dist=21 terms=112 maxterms=8 maxmass=18 seconds=0.00
+MARK_OK n=10 k=6 all=146 nonempty=146 marks=625 one=100 dist=284 terms=1851 maxterms=11 maxmass=81 seconds=0.00
+MARK_OK n=11 k=6 all=391 nonempty=391 marks=1896 one=207 dist=984 terms=6348 maxterms=11 maxmass=81 seconds=0.01
+MARK_OK n=12 k=6 all=629 nonempty=629 marks=3483 one=294 dist=1808 terms=11410 maxterms=12 maxmass=99 seconds=0.02
+MARK_OK n=10 k=7 all=167 nonempty=167 marks=689 one=163 dist=183 terms=1243 maxterms=11 maxmass=120 seconds=0.01
+MARK_OK n=11 k=7 all=1454 nonempty=1454 marks=6655 one=998 dist=3010 terms=22730 maxterms=13 maxmass=210 seconds=0.07
+MARK_OK n=12 k=7 all=5586 nonempty=5586 marks=28437 one=2335 dist=17342 terms=132613 maxterms=14 maxmass=315 seconds=0.58
+MARK_OK n=13 k=7 all=9479 nonempty=9479 marks=53125 one=2955 dist=34486 terms=258464 maxterms=15 maxmass=375 seconds=0.94
+MARK_OK n=14 k=7 all=7850 nonempty=7850 marks=48585 one=2551 dist=29456 terms=217964 maxterms=18 maxmass=1080 seconds=0.45

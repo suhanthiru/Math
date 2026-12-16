@@ -1,0 +1,5 @@
+Perfect matchings by number of odd circuits in the complement {2: 124}
+Girth at least six. Odd circuit [0, 4, 23, 17, 3, 6, 5]
+Six disjoint paths checked for each of 154 connected 4-sets.
+States checked: 147 base, 108 port deletions, 117 internal deletions.
+With common total 1, exceptions to auxiliary pair 1,1 at both ends: [(16, (2, 1))]

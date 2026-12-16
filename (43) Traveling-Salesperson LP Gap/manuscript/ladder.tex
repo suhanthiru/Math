@@ -1,0 +1,61 @@
+\section{Sharpness without a three-unit cut}\label{sec:ladder}
+
+The following construction works for every $k\ge4$.
+Set $\ell=k-3$ and take two tracks, each with vertices at
+positions $0,\ldots,k-1$.
+Give each of the $2(k-1)$ consecutive rail edges and both end rungs
+weight $1/2$. Give each of the $k-2$ internal rungs and both long links
+joining the ends of the respective tracks weight one.
+The point has $2k$ vertices, $3k$ edges and a single cycle of
+fractional edges. In particular no cut consists solely of units.
+
+\begin{proposition}\label{prop:ladder}
+This is an extreme point with $\beta(x)=1+\ell/(3\ell+2)=\rho_k$.
+\end{proposition}
+\begin{proof}
+Degrees are two. A deficient cut would have exactly two crossings of
+the fractional cycle and no crossing of the matching of units. One
+shore would be a contiguous interval closed under this matching.
+This is impossible because the intersection graph of the matching
+chords is connected, each internal rung crossing both long links.
+A two-sided perturbation vanishes on the units and alternates on
+the cycle by degree. The cut surrounding columns 1 and 2 is tight.
+Its four crossing rails have the same alternating sign, so the
+perturbation vanishes.
+
+Charge each long link $\ell$, each rail one and each rung zero.
+The fractional cost is $3\ell+2$. Contract the rungs of any walk
+using the long links. All $\ell+2$ rail positions have the same
+total parity by the intermediate degrees. In the odd case the two
+long links have odd total at least three, giving cost at least
+$3\ell+\ell+2$. In the even case at most one rail position is
+empty by connectivity. This costs at least $2\ell+2(\ell+1)$.
+Both bounds are $4\ell+2$.
+
+For an upper bound use the following $3\ell+2$ rows.
+\begin{itemize}
+\item For each choice of one single long link, the other doubled,
+use $\ell$ copies of a row with just one rail at each position.
+Start on the track opposite the single long link and alternate at
+every internal column, taking each internal rung once. At each end
+use the rung once precisely if the adjacent rail is on the track
+opposite the single long link. The passage joins both long links,
+because the start switches tracks. The remaining end vertex if
+off the passage belongs to the doubled long link.
+\item For each possible one of the $\ell+2$ rail positions omit both
+rails there and use all other rails and both long links once.
+A column next to the gap uses its rung once. Every other internal
+rung is doubled and other end rungs are absent.
+Each remaining strip joins its two tracks, including a one-column
+strip, and the long links join the two strips.
+\end{itemize}
+All rows are connected and even. Every unit has a base copy and
+$\ell$ extra occurrences. Each rail occurs $2\ell+1$ times and
+each end rung at most $2\ell+1$ times. Division by $3\ell+2$
+proves the claim.
+\end{proof}
+
+Subdivide the units and apply \cref{lem:finite}. There is still no
+three-unit cut by \cref{lem:suppress}. This proves the supremum
+claim of \cref{thm:sharp}. In \cref{sec:envelope} we give a finite
+metric explanation for the same examples.

@@ -1,0 +1,74 @@
+{
+  "HEC-2": {
+    "rows": 1,
+    "odd": [],
+    "two_compatible": [
+      0
+    ],
+    "nonzero_Bell_counts": {
+      "1": 1
+    }
+  },
+  "HEC-3": {
+    "rows": 2,
+    "odd": [],
+    "two_compatible": [
+      0,
+      1
+    ],
+    "nonzero_Bell_counts": {
+      "0": 1,
+      "1": 1
+    }
+  },
+  "HEC-4": {
+    "rows": 2,
+    "odd": [],
+    "two_compatible": [
+      0,
+      1
+    ],
+    "nonzero_Bell_counts": {
+      "0": 1,
+      "1": 1
+    }
+  },
+  "HEC-5": {
+    "rows": 8,
+    "odd": [],
+    "two_compatible": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "nonzero_Bell_counts": {
+      "0": 7,
+      "1": 1
+    }
+  },
+  "HEC-6": {
+    "rows": 88161,
+    "odd": [],
+    "two_compatible": [
+      24360,
+      57509,
+      81296,
+      81300,
+      88145,
+      88160
+    ],
+    "nonzero_Bell_counts": {
+      "0": 88160,
+      "1": 1
+    }
+  },
+  "JC25-31": {
+    "rows": 7,
+    "odd": [],
+    "two_compatible": [],
+    "nonzero_Bell_counts": {
+      "1": 7
+    }
+  }
+}

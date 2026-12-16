@@ -1,0 +1,186 @@
+\section{Sharp qutrit discrimination by small squares}\label{sec:tri}
+The sharp constant and equality configurations in the following
+lemma were reported in~\cite{ep} using an exact certificate for a
+degree-twelve polynomial. We give an independent identity, quartic
+in the normal vector and quadratic in two observables. Its largest
+positive block has order two. The application to mutual information
+uses a separate interpolation argument.
+
+\begin{lemma}\label{lem:tri}
+Let $u,v$ be orthonormal qutrits. For $M=Q,R$ put
+\[
+ p_e=|\langle e,u\rangle|^2,\quad q_e=|\langle e,v\rangle|^2,\qquad
+ \Delta_M=\sum_{e\in M}\frac{(p_e-q_e)^2}{p_e+q_e},
+\]
+omitting common zeros. Then $\Delta_Q+\Delta_R\le 8/3$. Equality
+holds precisely when $u,v$ are the two nonzero eigenrays of
+$P_q-P_r$ for some $q\in Q,r\in R$.
+\end{lemma}
+\begin{proof}
+Let $P=P_u+P_v=I-P_w$, where $w$ is a unit normal, and give
+Hermitian operators on the plane the norm
+$\|H\|^2=\Tr H^2/2$. For a traceless $H$ on the plane, consider
+the map to the two lists of numbers
+$\langle e,H e\rangle/\langle e,P e\rangle$, with squared norm
+weighted by $\langle e,P e\rangle/2$ in each list. On the unit
+vector $P_u-P_v$ this squared norm is $(\Delta_Q+\Delta_R)/2$.
+Each list has zero weighted mean. Hence the desired norm bound
+follows by duality from
+\begin{equation}\label{eq:tri-dual}
+ \|[P(D+F)P]_0\|^2\le\tfrac43(V_D+V_F),
+\end{equation}
+where brackets subtract the plane mean, $D,F$ are Hermitian
+diagonal in $Q,R$ respectively and $V_D=\Tr(PD^2)/2-(\Tr PD/2)^2$,
+and similarly for $F$. Indeed the left operator is the adjoint
+applied to the two lists of diagonal entries with their means
+subtracted. We may impose $\Tr D=\Tr F=0$ by scalar shifts.
+
+Set $A=\Tr(D^2+F^2)$, $a=\|Dw\|^2+\|Fw\|^2$ using the usual vector
+norm, $m=w^\dagger Dw,\ n=w^\dagger Fw,\ c=\Re (Dw)^\dagger Fw$.
+Since $\Tr DF=0$, the right side of \eqref{eq:tri-dual} minus
+the left, multiplied by twelve and homogenized with $N=w^\dagger w$,
+is
+\[
+ L=2AN^2+4aN-7(m^2+n^2)+24cN-6mn .
+\]
+
+\paragraph{The identity.}
+Write $\omega=e^{2\pi i/3}$, $Z_3 e_i=\omega^i e_i$ and
+$X_3 e_i=e_{i+1}$ with indices modulo three. In the fixed bases,
+$D=xZ_3+\bar x Z_3^\dagger$ and $F=yX_3+\bar y X_3^\dagger$
+for some complex $x,y$. Use the nine scalars
+\[
+ s_{ij}=w^\dagger \omega^{ij}Z_3^i X_3^j w
+       =\sum_l\omega^{i(l+j)}\bar w_l w_{l-j},\qquad
+ z_{ij}=(x s_{i+1,j},\bar x s_{i-1,j},y s_{i,j+1},\bar y s_{i,j-1}).
+\]
+In a term with indices $i,j\in\{0,\pm1\}$ call the four entries
+$A_1,A_2,B_1,B_2$, exchanging the first pair when $i=-1$ and
+the second when $j=-1$. Define $E_{ij}$ as follows.
+\begin{itemize}
+\item At $(0,0)$ use $24(|A_1-A_2|^2+|B_1-B_2|^2)$.
+\item On either axis away from zero, exchange the $A$ and $B$
+pairs if $i=0$, and use
+\[
+ |2(A_1-A_2)+3(B_1+B_2)|^2+29|B_1-B_2|^2 .
+\]
+\item At the other four positions set $u'=A_1+B_1,\ v'=A_2+B_2$
+and use
+\[
+ 5|u'|^2+26\Re(\overline{u'}v')+53|v'|^2+
+          |A_1-A_2-B_1+B_2|^2.
+\]
+The quadratic block has determinant $5\cdot53-13^2=96>0$.
+\end{itemize}
+Writing $d_i=D_{ii}$ and $(a',b',c')=(w_i,w_{i+1},w_{i-1})$, put
+\[
+ H_i=(d_{i+1}-d_{i-1})((a')^2-4b'c')
+    +3y((b')^2-2c'a')-3\bar y((c')^2-2b'a').
+\]
+Then
+\begin{equation}\label{eq:tiny}
+ \boxed{\displaystyle 16L=\sum_{i,j} E_{ij}
+                    +\frac{16}{3}\sum_i |H_i|^2 .}
+\end{equation}
+
+Here are coefficient details for checking the expansion. For each
+quadratic monomial $t$ in $x,\bar x,y,\bar y$ let
+$j=\deg_{\bar y}t-\deg_y t$ modulo three. On both sides of
+\eqref{eq:tiny} the coefficients at $t$ of the four entries of
+\[
+ (w_0^2,w_1w_2)^{\mathsf T}
+      (\bar w_j^2,\bar w_{j+1}\bar w_{j-1})
+\]
+are given below in row order. One obtains them by multiplying
+the displayed expressions for $s_{ij}$, using
+$\overline{s_{ij}}=s_{-i,-j}$ and $1+\omega+\omega^2=0$.
+\[
+\begin{array}{c|rrrr}
+ t&11&12&21&22\\\hline
+ x^2&-48&0&0&-288\\
+ x\bar x&96&0&0&864\\
+ y^2&-112&64&64&-160\\
+ y\bar y&320&-224&-224&416\\
+ xy&0&96+192\omega&-96+96\omega&-288\omega\\
+ x\bar y&0&-96-192\omega&-192-96\omega&288+288\omega
+\end{array}
+\]
+For example the first entry in the $x^2$ row receives $-24,-8,0$
+from the origin, axes and other four positions, and $-16$ from
+the last sum. This table suffices. Conjugation gives the other
+monomials $t$. Both sides are invariant under
+$(w,x,y)\mapsto (X_3w,\bar\omega x,y)$ and
+$(w,x,y)\mapsto (Z_3w,x,\omega y)$, as follows by substitution.
+The former shifts all indices, so one of the two unbarred pairs
+shown suffices, and the latter forces the indicated barred pair
+index. A full expansion in $\mathbb Z[\omega]$ after clearing the
+factor three is implemented in \texttt{src/check\_tri.py}.
+This proves \eqref{eq:tri-dual}.
+
+\paragraph{Equality.}
+If the bound is attained, taking the image of the unit vector
+$P_u-P_v$ as the adjoint input forces equality in
+\eqref{eq:tri-dual} with $V_D+V_F>0$. In the four off-axis
+positions the vanishing squares imply $A_1=A_2=-B_1=-B_2$.
+If $y=0$ and $x\ne0$, then $s_{i,\pm1}=0$ for all $i$. Thus $w$
+has only one nonzero coordinate by Fourier inversion, and the axis
+equation $x\bar s_{10}=\bar x$ forces $D$ to be scalar on the
+plane, contradicting $V_D>0$. The case $x=0$ follows by exchanging
+the measurements.
+
+Suppose $xy\ne0$. The four off-axis equations imply
+$|s_{10}|=|s_{01}|=|s_{11}|=|s_{1,-1}|$. This follows by comparing
+the first two and last two entries in each such position. These
+moduli are $1/2$ because $\sum|s_{ij}|^2=3$ by Fourier orthogonality
+and $s_{00}=1$. Comparing the pairs gives $|x|=|y|$.
+Now $|x\bar s_{10}-\bar x|=3|y s_{11}|=3|x|/2$
+by the axis equation. Equality in the triangle inequality gives
+$x\bar s_{10}=-\bar x/2$. Also $x s_{10}$ is real by the origin
+equation. Consequently $x^3$ is real and $s_{10}$ is $-1/2$ times
+a cube root of unity. Inverting the three standard probabilities
+shows that one vanishes. The same reasoning for $s_{01}$ gives
+a vanishing Fourier probability.
+
+Thus the plane is spanned by a standard $q$ and a Fourier $r$.
+There each measurement splits one of the two outcomes of a binary
+projective measurement, with the other outcome $P_q$ or $P_r$.
+Its squared norm contribution on $H$ is the squared inner product
+with $2P_q-P$ or $2P_r-P$, respectively. These unit axes have
+inner product $-1/3$. The sum of their rank-one projections has
+top eigenvalue $4/3$ with eigendirection their difference. This
+gives exactly the stated equality cases and proves attainment.
+\end{proof}
+
+\begin{corollary}\label{cor:equal}
+For the equal mixture of $|0,u\rangle,|+,v\rangle$ with $u\perp v$
+and the prescribed qubit settings of Corollary~\ref{cor:unequal},
+\[
+ G\ \ge\ h(1/\sqrt2)-2h(1/2)+\tfrac65 h(1/6)
+       \ >\ 0.10685716\ \text{nat}.
+\]
+\end{corollary}
+\begin{proof}
+Under outcome weights $(p_e+q_e)/2$, set $T=(p_e-q_e)/(p_e+q_e)$,
+reversing the sign in the second setting. Then $\mathbb ET=0$ and
+$\mathbb ET^2=v_M=\Delta_M/2$. The qubit conditional bias is
+$(1+T)/2$. The function $f(t)=-h((1+t)/2)$ has $f'''\ge0$ for
+$-1<t<1$. The quadratic matching $f$ and $f'$ at $-v_M$ and
+$f$ at $1$ majorizes $f$ throughout $[-1,1]$. Indeed the Hermite
+remainder has the sign of $(t+v_M)^2(t-1)$ by repeated Rolle,
+first with a right interpolation point below one and then by
+continuity. Hence its expectation is bounded by the expectation
+of $f$ on the two points $-v_M,1$ with the same first two moments.
+It follows that
+\[
+ I_M\le M(v_M),\qquad M(v)=h(1/2)-\frac{h((1-v)/2)}{1+v}.
+\]
+This function is increasing and concave on $[0,1]$. Its derivative
+is $\operatorname{arctanh}((1-v)/2)/(2(1+v))
++h((1-v)/2)/(1+v)^2$, whose derivative is negative.
+Since $v_Q+v_R\le4/3$, the measured sum is at most $2M(2/3)$.
+Subtract from the quantum value $h(1/\sqrt2)$. The last decimal
+bound is checked in \texttt{src/checks.py}, or follows by using
+the first 30 terms of the series for $\log2-h$ in
+Corollary~\ref{cor:unequal} with a geometric tail bound and
+$\log2=2\operatorname{arctanh}(1/3)$.
+\end{proof}

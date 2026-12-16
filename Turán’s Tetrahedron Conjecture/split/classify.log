@@ -1,0 +1,16 @@
+Cyclic refinement 3 25 1 (0, 1, 2)
+Cyclic refinement 4 1810 13 (0, 0, 1, 2)
+Cyclic refinement 5 492612 910 (0, 0, 0, 1, 2)
+Cyclic refinement 5 231526 995 (0, 0, 1, 1, 2)
+Cyclic refinement 6 520364296 984048 (0, 0, 0, 0, 1, 2)
+Cyclic refinement 6 252195212 1040510 (0, 0, 0, 1, 1, 2)
+Cyclic refinement 6 243011716 517006 (0, 0, 0, 1, 2, 2)
+Cyclic refinement 6 104620230 261091 (0, 0, 1, 1, 2, 2)
+Exceptional template 6 110715206 768827 stationary cores [(0, 2, 5), (1, 3, 4)]
+1 {'records': 1}
+2 {'records': 1}
+3 {'records': 3, 'covered': 1, 'stationary': 1}
+4 {'records': 13, 'covered': 2, 'stationary': 1}
+5 {'records': 274, 'covered': 35, 'stationary': 2}
+6 {'records': 43752, 'covered': 4316, 'stationary': 5, 'exceptional': 1}
+PASS

@@ -1,0 +1,3 @@
+CENTER_CHECK n=14 total=81305 uniform=81304 triples=81304 exceptions=1 terms=243912 peak=3 seconds=0.59
+EXTRA_GENERATED 14 1 {1: 1} 0.48
+EXTRA_CHECK 14 {'terms': 6, 'witnesses': 1, 'families': 1, 'one_box': 1, 'records': 1, 'graphs': 1} total 81305 OK 0.039

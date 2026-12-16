@@ -1,0 +1,12 @@
+PARITY 50 {True: 50} {'circuits': 79, 'distinct': 125, 'dummy': 12, 'star': 122, 'triangle': 21} seconds 15.67
+PARITY 100 {True: 100} {'circuits': 160, 'distinct': 254, 'dummy': 21, 'star': 231, 'triangle': 32} seconds 26.08
+PARITY 150 {True: 150} {'circuits': 240, 'distinct': 379, 'dummy': 32, 'star': 357, 'triangle': 46} seconds 38.68
+PARITY 200 {True: 200} {'circuits': 324, 'distinct': 528, 'dummy': 46, 'star': 452, 'triangle': 66} seconds 50.81
+PARITY 250 {True: 250} {'circuits': 418, 'distinct': 713, 'dummy': 64, 'star': 539, 'triangle': 78} seconds 58.18
+PARITY 300 {True: 300} {'circuits': 512, 'distinct': 893, 'dummy': 84, 'star': 631, 'triangle': 90} seconds 67.41
+PARITY 350 {True: 350} {'circuits': 610, 'distinct': 1067, 'dummy': 94, 'star': 726, 'triangle': 105} seconds 73.29
+PARITY 400 {True: 400} {'circuits': 686, 'distinct': 1177, 'dummy': 97, 'star': 841, 'triangle': 123} seconds 83.31
+PARITY 450 {True: 450} {'circuits': 775, 'distinct': 1352, 'dummy': 121, 'star': 944, 'triangle': 138} seconds 98.44
+PARITY 500 {True: 500} {'circuits': 855, 'distinct': 1477, 'dummy': 130, 'star': 1081, 'triangle': 149} seconds 114.55
+SAMPLER 500 {True: 500} {'circuits': 855, 'distinct': 1477, 'dummy': 130, 'star': 1081, 'triangle': 149}
+PARITY_CHECK {True: 5}

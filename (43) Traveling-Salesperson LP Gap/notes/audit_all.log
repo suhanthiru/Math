@@ -1,0 +1,3 @@
+FILE cert/search_random.jsonl.gz 200 maximum order 20 maxima {'fixed': '23/20', 'mandatory': '4/3', 'tour/SEP': '37/31'} optimum in witness metric 55
+FILE cert/search_splice.jsonl.gz 320 maximum order 20 maxima {'fixed': '20/17', 'mandatory': '4/3', 'tour/SEP': '20/17'} optimum in witness metric 158
+FILE cert/search_stretch.jsonl.gz 96 maximum order 20 maxima {'fixed': '157/127', 'mandatory': '4/3', 'tour/SEP': '157/127'} optimum in witness metric 40

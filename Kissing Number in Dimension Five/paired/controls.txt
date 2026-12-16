@@ -1,0 +1,12 @@
+indefinite, asymmetric, sign-changing, zero and overflow tests rejected
+32 positive definite matrices, 6 nonnegative scalars, 3 symmetric free matrices
+S^3 and S^4 harmonic recurrences and normalization checked through degree 12
+direct comparison passed PP
+direct comparison passed PU
+direct comparison passed UU
+direct comparison passed PPP slice
+direct comparison passed PPP
+direct comparison passed PPU slice
+direct comparison passed PPU
+direct comparison passed PUU
+direct comparison passed UUU

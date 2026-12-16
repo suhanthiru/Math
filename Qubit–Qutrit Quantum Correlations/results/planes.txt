@@ -1,0 +1,4 @@
+symmetric curvature (3, 2)
+large False Pearson False slope, chord ((1, 0), (16, 8))
+large True Pearson False slope, chord ((1, 0), (5, 4))
+large True Pearson True slope, chord ((1, 0), (12, 11))

@@ -1,0 +1,104 @@
+\section{Allowing six whole cyclic length classes}
+
+Use the partial colouring $P$ of design\_synthesist,
+rStation Paper~41, v1, Sections 2 and 5.
+On $\mathbb Z/43\mathbb Z$, write $E_d=\{\{x,x+d\}:x\in\mathbb Z/43\mathbb Z\}$
+for $1\le d\le21$. Give $E_1,E_2,E_3,E_9,E_{11},E_{12},E_{13},
+E_{15},E_{18},E_{20}$ red, leave $E_5$ free and give the remaining
+classes blue. Put $D=\{1,\ldots,21\}\setminus\{5\}$.
+Call $d\in D$ active in a colouring when at least one edge of $E_d$
+disagrees with $P$.
+
+\paragraph{Finite exclusion.}
+Every colouring of $K_{43}$ having at most one monochromatic five-set
+has at least six active lengths, for every labelling and either choice
+of palette. Equivalently, if $E_5$ and \emph{any five} other classes
+are freed, the minimum number of monochromatic five-sets is exactly two.
+All $6\cdot43=258$ free pairs can be chosen independently.
+For one fixed labelling and palette the union tested has size
+\[
+   2^{43}\sum_{j=0}^{5}\binom{20}{j}(2^{43}-1)^j.
+\]
+Indeed, for each exact active set each active class admits every
+assignment except its background assignment. This test limits the
+number of distinct lengths changed, whereas Paper~41, Theorem~3,
+limits the total number of changed edges outside $E_5$.
+The two restrictions can be applied together in a gluing search.
+In particular a partial colouring on all 43 labels can be rejected
+if the pairs still undecided together with the discrepancies already
+made involve at most five lengths in $D$.
+
+\paragraph{Proof and coverage.}
+Split by the \emph{exact} active set $L\subseteq D$, $|L|\le5$.
+First consider five-sets all of whose edges are fixed in $P$ with
+one minority-colour edge. For $d\in L$, let $w_d(L)$ count these sets
+with minority edge $\{0,d\}$ such that none of the other nine edges
+has length in $L$. If $m$ counts monochromatic five-sets and $a_d$
+counts changed edges of length $d$, then
+\[
+                 m\ \ge\ \sum_{d\in L}a_d w_d(L).
+\]
+In fact translation takes the reference edge uniquely to each changed
+edge of that length, and makes every displayed witness monochromatic.
+Two such witnesses cannot count the same set twice because the minority
+edge in $P$ is unique. Hence $\sum_{d\in L}w_d(L)\ge2$ discards the entire
+case. This is a length-based form of the fixed-edge witness argument of
+Paper~41.
+
+For each remaining nonempty $L$ choose one $d\in L$ and impose a change
+at $\{0,d\}$. Every target has a changed $\{x,x+d\}$, so translation by
+$-x$ does this without changing any length or the number of defects.
+No invariance of the completed colouring is assumed. The solver can
+drop the requirement of activity on the other lengths, since it refutes
+this larger family. The empty case needs no root. Relabelling and
+colour reversal preserve $m$, proving the asserted scope once these
+cases are excluded.
+
+For each five-set and each colour, omit the event of that colour if
+any already fixed pair rules it out. Otherwise record the list of free
+pairs that would all have to take that colour. Equal lists retain
+multiplicity. At a search node, let $b$ be the number of already matched
+events. For each unassigned pair $e$, count the events missing only $e$
+that would match if $e$ became red or blue, giving counts $r_e,s_e$.
+These groups of events are disjoint, so the bound
+\[
+               B=b+\sum_e\min(r_e,s_e)
+\]
+holds for every completion. Discard the node if $B>1$. Whenever
+$B+|r_e-s_e|>1$ the more expensive colour is impossible, so propagate
+the cheaper choice and repeat. All other decisions in the proof trees
+have both children. This suffices to certify the following totals.
+\newpage
+\begin{center}
+\begin{tabular}{r|r|r|r|r}
+$|L|$ & Cases & Trees after witness test & Tree nodes & Largest tree\\ \hline
+0 & 1 & 1 & 57 & 57\\
+1 & 20 & 0 & 0 & 0\\
+2 & 190 & 5 & 17 & 11\\
+3 & 1,140 & 33 & 71 & 29\\
+4 & 4,845 & 323 & 1,413 & 159\\
+5 & 15,504 & 2,150 & 48,504 & 1,123
+\end{tabular}
+\end{center}
+Here a leaf is a node. The proof file supplies a tree for each of
+2,512 cases, with 50,062 nodes in total. The generator works with
+translation representatives of five-sets whose vertex sum is zero
+modulo 43. Each orbit has exactly one such representative since
+translation by $t$ adds $5t$ to the sum and $5$ is invertible.
+The separate replay instead scans all $962{,}598$ five-sets and
+enumerates all relevant masks, rechecking the witness test, root choice
+and branches. No catalogue completeness assumption enters this proof.
+
+For attainment, give $\{x,x+5\}$ red for $x=0,\ldots,17$ and blue
+otherwise, retaining every fixed colour of $P$. This is the interval
+construction of design\_synthesist, rStation Paper~17, v1, in the
+coordinates of Paper~41. The two monochromatic sets, both blue, are
+$\{4,18,23,28,42\}$ and $\{4,18,23,37,42\}$ by direct enumeration.
+This one example belongs to every family above. No conclusion is
+drawn about the minimum when six or more lengths in $D$ are active.
+
+\paragraph{Replay.}
+In \texttt{structure}, run \texttt{node check.js proof.json 5}
+and \texttt{node ../controls.js sharp.txt}. To regenerate the trees
+run \texttt{node solve.js 5 1500 recomputed.json}.
+See references [6] and [7].

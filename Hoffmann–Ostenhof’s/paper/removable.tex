@@ -1,0 +1,103 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.01in,headheight=14pt,headsep=15pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{13,55,85}
+\definecolor{link}{RGB}{4,88,105}
+\input{illustrations}
+\input{junction}
+\usepackage[colorlinks,linkcolor=ink,citecolor=link,urlcolor=link,
+  pdftitle={Removable edges on short circuits in cubic graphs},
+  pdfsubject={Partial results on Hoffmann-Ostenhof's removable-edge conjecture}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\scshape Removable edges in cubic graphs}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\setlength{\parindent}{1.4em}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+{\Large\bfseries\color{ink} Removable edges on short circuits in cubic graphs\par}
+\vspace{6pt}
+{\large Kempe switches, small cuts and alternating 2-factors\par}
+\vspace{10pt}
+{\small Research manuscript \enspace$\cdot$\enspace 15 December 2026\par}
+\end{center}
+\vspace{2pt}
+\begin{abstract}
+Hoffmann-Ostenhof asked whether every cubic graph with a nowhere-zero
+$4$-flow has an edge whose deletion preserves such a flow.
+We show that on each circuit of length at most thirteen, at least two
+edges are removable for even length and at least three for odd length.
+The bounds are sharp. In each Kempe class the edges can be chosen
+as chords of bicolored circuits in possibly different colorings.
+The proof uses an involution on colorings and finite integer
+inequalities checked in Lean~4. We give an exact obstruction to
+extending these particular inequalities to length fourteen. At that
+length an all-black circuit would require at least $184320$ colorings
+up to names in every Kempe class. Its nonempty edge subsets could
+be deleted while preserving a nowhere-zero $4$-flow exactly when
+they are matchings of size at least two.
+
+A counterexample would force a graph of cyclic edge connectivity
+at least five in which three vertices meet all removable edges.
+Allowing nine such vertices, one can also require every cyclic
+five-edge cut to isolate a pentagon. If a connected counterexample
+has a two-circuit factor there must be at least $32$ such factors,
+all consisting of two chordless even circuits, and the adjacency
+eigenvalue $1$ must have multiplicity at least six.
+
+We also prove the conjecture for cubic Cayley graphs with all
+generators of even order, for three classes with an odd-order generator
+and for graphs having an even 2-factor on which alternating signs
+leave at most twenty same-sign matching edges. We prove the stronger
+Black and White Cycle Conjecture for the three-involution Cayley case,
+for the even-order inverse pair when its order has at most one odd
+prime divisor, and for bipartite cubic graphs. In the other direction,
+every finite subcubic forest can occur as the entire graph of
+nonremovable edges, ignoring isolated vertices, even at cyclic edge
+connectivity six or at cyclic connectivity five with arbitrarily
+large girth. If a black circuit exists, it can occur at connectivity six
+with just one pendant black edge at each of its vertices
+and no further black edges. At cyclic connectivity five we can also
+require all other circuits to be arbitrarily long.
+An independent computation of all
+edge statuses in connected simple cubic graph lists through order
+$22$ tests the equivalences and yields extremal examples.
+The general conjecture remains open in this work.
+\end{abstract}
+
+\input{guide}
+\input{foundations}
+\input{short}
+\input{fourteen}
+\input{pair_words}
+\input{cuts}
+\input{trees}
+\input{five_trees}
+\input{six}
+\input{high_girth}
+\input{directed}
+\input{sign_extension}
+\input{marked}
+\input{cayley}
+\input{inverse}
+\input{computations}
+\clearpage
+\input{references}
+\end{document}

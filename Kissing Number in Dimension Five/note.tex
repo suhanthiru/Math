@@ -1,0 +1,187 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{22,51,84}
+\definecolor{link}{RGB}{0,94,102}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\hypersetup{pdftitle={Kissing in five dimensions}}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.14}
+\pagestyle{myheadings}
+\markright{\small\color{navy}KISSING IN FIVE DIMENSIONS\hfill RESEARCH NOTE\quad / \quad16 DEC 2026\hspace{1.7em}}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\noindent\color{link}\sffamily\bfseries COMPUTATIONAL GEOMETRY \quad / \quad 16 DECEMBER 2026\par}
+\vspace{9pt}
+{\noindent\LARGE\bfseries\color{navy} Kissing in five dimensions\par}
+\vspace{3pt}
+{\noindent\large Restrictions on large codes and exact witnesses for relaxation limits\par}
+\vspace{9pt}
+\noindent\textbf{Status.}
+For a finite $C\subset S^4$ with $x\cdot y\le1/2$ for distinct points,
+write $\tau_5$ for the maximum possible size. The best bounds located
+in this investigation remain
+\[
+ \boxed{40\le\tau_5\le43}.
+\]
+The lower bound is verified here. The upper bound is due to Tomar
+\cite{tomar} and uses a large exact certificate, of which we replayed
+specific parts. We found no 41-point code and obtained no exclusion of
+43 points in general or with exactly five antipodal pairs.
+
+\paragraph{Results of this investigation.}
+The following are computer-assisted claims with proof details and replay
+files below. They have not undergone external review. No priority claim is made.
+\begin{itemize}
+\item Even all degrees of the ordinary three-point conditions admit a
+formal size of $44.7$. At size 44 the first two moments also admit a
+distribution of integer shell counts with at most 14 exact contacts.
+\item In any code of size at least 43, at most five pairs can have
+$x\cdot y\le-1+10^{-10}$. If five pairs are exactly antipodal, their
+representatives satisfy $\sum_{i<j}(p_i\cdot p_j)^2\ge245/3788$.
+\item A code of size at least 41 shares at most 35 points with any
+isometric copy of any of the four configurations in \cite{cr}.
+\item A degree-nine polynomial constraint on three- and four-point
+weights and a separate contact-count inequality each exclude the
+published $(16,16)$ list in \cite{floor}. The optimum of the strengthened program is unknown.
+\end{itemize}
+
+\section{The frontier and the scope of the checks}
+Cohn's table \cite{cohn} lists $40$ and $43$ for dimension five. We
+checked the dimension-five row and searched for subsequent work on
+16 December 2026. The root configuration $D_5$, Leech's $L_5$,
+Sz\"oll\H{o}si's $Q_5$ and Cohn--Rajagopal's $R_5$ each have 240
+unordered contacts. Their respective antipodal counts are
+$20,12,10,6$. These counts distinguish them up to isometry.
+The coordinate generator uses integers at radius $\sqrt{200}$.
+The independent verifier checks the unit Gram matrix, including
+symmetry, all 780 inequalities and rank five, by exact symmetric
+elimination. At a zero pivot the remaining row must vanish.
+The file \texttt{Seeds.lean} proves soundness of a list verifier
+and each length and scaled dot-product statement by kernel reduction in
+Lean 4.4.0. The rescaling into real Euclidean space is elementary
+and lies outside that Lean file.
+
+\paragraph{Four-point bounds.}
+At Lasserre level two, the kernel on subsets of size at most two must
+be positive semidefinite. For every nonempty union of size at most
+four, the sum of the entries indexed by that union must be at most
+$-1$ for a singleton and $0$ otherwise. Summing over all unions
+bounds the size by the empty-set entry. Tomar's degrees are
+$(14,20,20)$, with numerical objective about $43.8154$ and certified
+target $4399/100$. The Julia calculation uses positive definite matrix
+checks and exact coefficient identities. Both Lean variants assume
+positivity of the supplied zonal kernels on arbitrary finite families
+of ordered lists, including repetitions. One uses compiled checks.
+The other accounts for the residuals after rounding and checks those
+computations in the kernel. Our last section audits the mathematical
+kernel data and one full coefficient block. Tomar reports about 410 GB
+peak memory for the original check and 23 hours for the four-point
+identity alone. We did not replay all multipliers, blocks or identities.
+
+\paragraph{Limits relevant to solver selection.}
+Nyam-Osor \cite{floor} reports exact lower bounds for the unaugmented
+pointwise program, which also obstruct any corresponding SOS dual.
+The $(8,8),(10,10),(14,14)$ witnesses have values greater than 44,
+and $(16,16)$ exceeds $43.49$. A December addendum reports a floor
+above $43.55$ at $(14,18)$ for the specified implementation. These
+figures are cited. We checked the new separating inequalities on the
+$(16,16)$ data, without rechecking every original feasibility block.
+These floors leave $(14,20)$ and higher kernels unsettled. We pursued
+additional constraints in place of another large solve at the obstructed
+degrees.
+
+\input{barrier/proof.tex}
+
+\section{Typed three-point tests and the five-pair case}
+Mark $k$ antipodal pairs as type $P$ and give the other $43-2k$ points
+type $U$. For each pole type separately, the lifted kernels in
+Section~\ref{sec:barrier} allow a different polynomial in the pole
+product for each neighbor type. They are Gram kernels by the spherical
+harmonic addition theorem on $S^3$ applied in the orthogonal complement.
+The two-point kernels are Gram kernels on $S^4$ by the same theorem.
+For even degrees the two type sums give a $2\times2$ block.
+In odd degrees the $P$ feature sum is zero.
+These facts also follow by the harmonic recurrence in
+\texttt{paired/README.md}, tested through degree 12. Nyam-Osor
+\cite{pair} reports a Lean proof including the kernel positivity for
+the original six-pair exclusion. The separate 41- and 42-point
+extensions in that work assume the classical bound for fully antipodal
+codes. Our near-antipode result uses neither those extensions nor
+Tomar's bound.
+
+Contract the blocks against certificate A and add free multiples of
+the type-count identities. Group the result by the set of distinct
+points occurring. One obtains
+\[
+ 0\le D+\sum_{\{x,y\}} H_{a b}(x\cdot y)
+      +\sum_{\{x,y,z\}} \Phi_{a b c}(x\cdot y,x\cdot z,y\cdot z)
+\]
+where $a,b,c$ are the corresponding types. The pair terms include all
+coincident triples with two distinct points. For $k=6$ the signs below
+give a contradiction. Substitution of $k=5$ instead gives
+$6322\le D+5H_{PP}(-1)<6323$. This certificate fails that test.
+No conclusion about every possible choice of typed multipliers follows.
+
+\input{paired/robust.tex}
+\par\medskip\noindent\textbf{Independent replay.}
+The first checker bounds coefficient rounding errors and uses directed
+integer Bernstein subdivision. A second run with the published checker
+2, adapted in \texttt{audit\_snap.py}, used the original rational
+coefficients, fraction elimination, a different edge order and exact
+Bernstein numerators. Both check the three pair classes, two antipodal
+slices and four triple boxes. A positive lower bound for
+$-\Phi-\lambda\det G$ with $\lambda\ge0$ suffices on a box with
+$\det G\ge0$. The checks include boundaries. The enlarged intervals have
+not been formalized in Lean.
+\input{paired/expansion.tex}
+\input{paired/orthant.tex}
+
+\input{search/overlap.tex}
+\paragraph{Joint search for 41 points.}
+We optimized all 41 rows together from 64 insertions per seed, then tried
+155 perturbations of near-contact edges of the best candidate.
+The objective used a smooth maximum at increasing inverse temperature
+after an initial overlap or smoothing phase. Reading the saved decimal
+coordinates as rationals and normalizing rows exactly, the best retained
+maximum inner product is in
+$[0.515565649398,0.515565649399)$, with 180 pairs above $1/2$.
+These computations supply no lower bound beyond 40.
+
+\input{universal/audit.tex}
+
+\paragraph{Outlook.}
+For a five-pair exclusion one can split the unpaired pair interval at
+$-1/2-1/160000$ and use the weighted neighborhood inequalities together
+with the paired second moment. For a universal bound the polynomial
+constraint above can be inserted with a single nonnegative multiplier.
+Either route requires a new feasible dual and exact verification.
+An infeasible grid or a numerical objective near a threshold would
+leave the integer bound unchanged.
+
+\begin{thebibliography}{9}\small
+\bibitem{cohn} H. Cohn, \href{https://cohn.mit.edu/kissing-numbers/}{Kissing numbers},
+continuously updated table, consulted 16 December 2026.
+\bibitem{cr} H. Cohn and I. Rajagopal,
+\href{https://arxiv.org/abs/2412.00937}{Variations on five-dimensional sphere packings},
+arXiv:2412.00937v3, Section 2.
+\bibitem{bv} C. Bachoc and F. Vallentin,
+\href{https://arxiv.org/abs/math/0608426}{New upper bounds for kissing numbers from semidefinite programming},
+J. Amer. Math. Soc. 21 (2008), 909--924.
+\bibitem{tomar} T. S. Tomar, \href{https://doi.org/10.5281/zenodo.24093811}{The kissing numbers in dimensions five, six and seven are at most 43, 76 and 132},
+2026 preprint. See also the
+\href{https://hexagonmath.org/2611.00376v1}{Hexagon version}
+and \href{https://github.com/tejasvi/kissing-numbers-lasserre/tree/v3}{release v3}.
+\bibitem{pair} U. Nyam-Osor, \href{https://doi.org/10.5281/zenodo.24194413}{A kissing configuration in dimension five with at least 43 points has at most five antipodal pairs},
+certificate A, and \href{https://aixiv.online/abs/2611.01607}{formalization}, 2026 preprints.
+\bibitem{floor} U. Nyam-Osor, \href{https://aixiv.online/abs/2612.04384}{Exact lower bounds on the level-2 Lasserre bound for the kissing number in dimension five at small kernels},
+2026 preprint and December addenda. Original \href{https://zenodo.org/records/24575492}{data release}.
+\end{thebibliography}
+\noindent\small This research note and the accompanying code were prepared with AI assistance.
+The project README identifies data sources, verification commands and the limits of each replay.
+\end{document}
+

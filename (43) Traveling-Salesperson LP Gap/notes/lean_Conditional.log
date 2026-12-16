@@ -1,0 +1,4 @@
+'Conditional.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditional.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditional.path12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditional.expanded' depends on axioms: [propext, Classical.choice, Quot.sound]

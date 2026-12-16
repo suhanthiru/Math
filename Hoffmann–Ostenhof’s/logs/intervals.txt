@@ -1,0 +1,3 @@
+p 39 through 65 k at most 18 least violation 2/11
+p 26 through 32 k at most 12 least violation 145/11
+141 surviving integer tuples excluded by the leaf calculation

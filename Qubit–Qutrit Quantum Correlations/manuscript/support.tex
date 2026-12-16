@@ -1,0 +1,122 @@
+\section{A qutrit support test}\label{sec:support}
+Here a single small support can suffice, even at large correlation.
+For a basis $M$ and subspace $W$ of the qutrit, let
+\[
+ d_M(W)=\max_{e\in M}\|\Pi_W e\|^2
+\]
+if $\dim W\ge2$, and set $d_M(W)=0$ if $\dim W=1$.
+For a state $\beta$ let
+\[
+ \eta_M(\beta)=\sup_{\tau\ne\beta}
+     \frac{D(\tau_M\Vert\beta_M)}{D(\tau\Vert\beta)},
+\]
+where $\tau$ is supported on $\beta$, subscripts denote measurement
+laws, and an empty supremum is zero.
+
+\begin{theorem}\label{thm:support}
+For $W=\operatorname{supp}\beta$ one has
+$\eta_M(\beta)\le d_M(W)$. CQC holds whenever either
+$\eta_Q(\beta)$ or $\eta_R(\beta)$ is at most $18/23$.
+In particular it holds if \emph{any} qutrit outcome in the two
+settings has probability zero. If every $M$ outcome is positive
+at $\beta$ and $d_M(W)<18/23$, the same CQC conclusion holds
+for all states with Bob marginal in some ordinary neighborhood of
+$\beta$, including changes of rank.
+\end{theorem}
+\begin{proof}
+For the first assertion we give the relative-entropy calculation
+explicitly. Restrict to $W$, where $\beta$ is invertible. For
+$D_0=\tau-\beta$, set $A_s=(\beta+sI)^{-1/2}D_0
+(\beta+sI)^{-1/2}$. As in \eqref{eq:det},
+\[
+ D(\tau\Vert\beta)=\int_0^\infty
+   \Tr[A_s-\log(I+A_s)]\,ds .
+\]
+Indeed the integrated logarithm gives the difference of the two
+negative entropies, with the indicated minus sign, and
+$\int\Tr A_s\,ds=-\Tr D_0\log\beta$ since $\Tr D_0=0$.
+Using the derivatives of $u-\log(1+u)$ on either side of zero
+and the inertia calculation of \eqref{eq:mom} gives
+\begin{equation}\label{eq:hingeD}
+ D(\tau\Vert\beta)=
+ \int_0^\infty\frac{\Tr(D_0-t\beta)_+}{1+t}\,dt
+ +\int_0^1\frac{\Tr(-D_0-t\beta)_+}{1-t}\,dt .
+\end{equation}
+For example each positive-eigenvalue layer uses the derivative
+$t/(1+t)$ times $t^{-1}\Tr(D_0-t\beta)_+$. All such terms are
+nonnegative; the eigenvalues of $A_s$ exceed $-1$ for $s>0$.
+The same formula holds for the measured laws.
+
+Each matrix in a positive part on the right has nonpositive trace.
+Reduce its negative part proportionally to make it traceless.
+This leaves its positive mass unchanged and cannot decrease the
+measured positive mass. If the common positive and negative mass
+is $h$, the largest absolute measured entry after this adjustment
+is at most $h d_M(W)$, since each compressed effect is between
+$0$ and $d_M(W)I_W$ for $\dim W\ge2$. Three outcomes make this
+largest entry equal to the measured positive mass. The one-dimensional
+case is immediate. Formula~\eqref{eq:hingeD} proves the contraction.
+
+Suppose $\eta_R(\beta)\le18/23$. Then $I_R\le\eta_R(\beta) I(X:B)$
+by applying the contraction to the states conditional on Alice's $X$.
+Lemma~\ref{lem:weighted} for the ensemble on Alice given $Q$ gives
+$I(A:Q)\ge I_Q+(18/23)I(X:Q)$. Crossed pinching now gives
+\[
+ G\ge I(X:B)-I_R-(5/23)I(X:Q)
+       \ge (18/23-\eta_R(\beta)) I(X:B).
+\]
+Interchanging settings covers the other case. If $q\in Q$ has
+zero probability, then $W\subseteq q^\perp$ and every $R$ ray
+has squared projection at most $2/3$ on that space.
+
+For stability, $\eta_M$ is upper semicontinuous where all measured
+probabilities are positive. We justify the possible support change.
+Suppose $\beta_n\to\beta$, $\tau_n\to\tau$ and consider the ratios
+in its definition. For $\tau\ne\beta$ use continuity of the numerator
+and lower semicontinuity of relative entropy. The latter follows
+also from \eqref{eq:hingeD} and nonnegativity of both integrands.
+Without support inclusion the first integral is infinite by testing
+the projection onto the kernel. When $\tau=\beta$, integrate the
+two Hessians along the segment from $\beta_n$ to $\tau_n$. At a
+point $B$ on that segment, the ratio of the quadratic forms on
+traceless supported tangents is bounded by
+\[
+ \sup_{H\text{ diagonal in }M,\ \Tr BH=0,\ \Tr BH^2=1}
+              \Tr H\Omega_B(H) .
+\]
+The supremum equals the optimal local ratio by the squared-norm
+duality of \eqref{eq:duality}, now with just a single measurement.
+Indeed $\Omega_B(H)$ has trace zero by centering. This supremum
+is continuous at $\beta$ by positivity of all measured probabilities
+and continuity of the logarithmic mean, exactly as for
+\eqref{eq:kappa}. At $\beta$ it is at most $\eta_M(\beta)$ by
+taking small supported perturbations. If the support is one
+dimensional the numerator in the supremum vanishes. Integrating
+and taking the upper limit proves the claimed semicontinuity and
+the neighborhood conclusion.
+\end{proof}
+
+\begin{corollary}[Where a violating sequence could accumulate]
+\label{cor:accumulate}
+At every product $\alpha\otimes\beta$ except possibly those with
+$\beta=P_w$ perpendicular to a ray of each basis, CQC holds in
+an ordinary neighborhood. Any sequence of violations converging
+to a product or to a state with a fair qubit readout must therefore
+converge to one of these exceptional products.
+\end{corollary}
+\begin{proof}
+If exactly one setting on Bob has an absent ray, use
+Theorem~\ref{thm:support} for the other setting.
+When neither has an absent ray and $\alpha$ is faithful use
+Theorem~\ref{thm:quartic}. If $\alpha$ is pure and all $Q$
+outcomes have positive probability at the product, the conditional
+qubit vectors given $Q$ stay in a small neighborhood of one
+unit vector. The function $k$ of Section~\ref{sec:equality} is
+convex on the intersection of a sufficiently small ball about this
+point with the Bloch ball. Indeed $\delta(s)\to1$ as $s\uparrow1$,
+so \eqref{eq:detcond} holds with both weights one whenever $s$
+is sufficiently close to one. Continuity includes boundary points.
+Use Jensen on these $Q$ outcomes followed by crossed pinching.
+This proves the first claim, and Theorem~\ref{thm:transverse}
+together with continuity proves the second.
+\end{proof}

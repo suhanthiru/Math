@@ -1,0 +1,352 @@
+\section{Independent five-edge cuts}\label{sec:five}
+
+We retain the smallest-patch assumption of Section~\ref{sec:four}.
+A set of cut edges is \emph{independent} if no two have an endpoint
+in common. The calculations in this section involve at most $31$
+words and do not use catalogues of graphs.
+
+\begin{theorem}\label{thm:five}
+An independent cyclic five-edge cut containing $m$ requires two
+vertex-disjoint nonseparating triangles in the patch, each using one
+of two opposite rim edges. The four other cut edges form the two
+length-two paths completing these triangles. One side of the cut has
+five, seven or nine vertices, including an endpoint of $m$ on a
+five-cycle in that side.
+Each independent cyclic five-edge cut avoiding $m$ has, on the disk side in the capped map,
+either a single pentagon in the cubic graph, or the graph formed by
+three internally disjoint paths of lengths $2,3,3$ with common
+endpoints. In the latter case $m$ belongs to the path of length two.
+\end{theorem}
+
+\subsection{Two finite tests}
+
+For a rim of length $k$, number the vertices $0,\ldots,k-1$ and let
+edge $i$ go from $i$ to $i+1$ modulo $k$. In a disk every coloring
+comes from vertex differences. Indeed the sum around each face is zero
+and the facial boundaries generate all cycles. Thus the corresponding
+vertex labels of the rim, up to translation, are
+\[
+ p_0=0,\qquad p_j=\sum_{i<j}w_i \quad(1\le j<k).
+\]
+For a \emph{disk test} dissect a polygon by noncrossing diagonals.
+Cone each cell of length at least four to a fresh center. A word extends
+if and only if the endpoints of each diagonal have different labels
+and each coned cell uses at most three labels. An actual disk support
+must meet the set of extending words for every such test by planar
+four-coloring. There are 11 tests at length five and 45 at length six.
+For example, enumerate by choosing the intermediate vertices in order
+on the cell at edge $k-1$, then recurse in each resulting interval.
+
+A second test uses path switches. A word on a disk is possible only
+if, for each pair of colors, the selected positions admit a noncrossing
+pairing whose switches on any subset of pairs all give possible words.
+This is necessary because the actual paths are disjoint. Normalize
+after each switch by naming colors in order of first appearance.
+Given a set of words, repeatedly delete words failing this condition.
+Denote the result by $\mathcal K$. No support contained in the original
+set can lose any member. For independent reproduction the following is
+pseudocode for the entire deletion step.
+\begin{quote}\small\ttfamily
+repeat\\
+\hspace*{1em}old = allowed\\
+\hspace*{1em}for each word w in old and each two colors\\
+\hspace*{2em}list the selected positions in order\\
+\hspace*{2em}try pairing the first to the second, fourth, \ldots\\
+\hspace*{2em}pair inside and outside recursively in all ways\\
+\hspace*{2em}if no pairing keeps all switches in old, delete w\\
+until unchanged
+\end{quote}
+
+\subsection{A pentagon computation}
+
+On five edges the three color multiplicities must be $3,1,1$. Write
+$ij$ for the two singleton positions. This represents a support as an
+edge set on five positions. Even without planarity each nonisolated
+position has degree at least two. With $ij$ realized, take the color
+at $j$ and the tripled color. A switch on the path from $j$ gives $ik$
+for some $k\ne j$.
+
+For a torus patch the eleven disk tests still apply. Any doubled
+diagonals have a common endpoint since a pentagon dissection has at
+most two diagonals, incident when there are two. Use
+Lemma~\ref{lem:star}. If no chord cuts off a disk, each adjacent pair
+of edges can also be equal in some coloring. In the cap, identify
+the two ends of the length-two arc by contracting an arc between them.
+Fold the resulting digon onto one edge, and fill the other region
+by a triangle. This leaves a torus. At the vertex of identification
+the two sectors concatenate, and at the middle of the digon its link
+closes. All old triangles survive as triangular walks. If there was
+no chord between the identified vertices, only double edges at one
+vertex can occur. If there was such a chord, it becomes the only loop
+and is essential since it cut off no disk. Apply
+Lemma~\ref{lem:star} or \ref{lem:loop} and pull the coloring back.
+For a chordless planar disk the same equality condition follows by
+identifying the ends across the exterior and four-coloring.
+
+These tests also apply to a chordless pentagonal disk with the
+quadrilateral $Q$ inside it, when the site is split to restore $m$.
+For a dissection, fill the exterior and use
+Lemma~\ref{lem:annulus} at $Q$. For the equality test, the fold gives a
+plane map with all faces triangular except $Q$, possibly with repeated
+edges. If the identification were to repeat a corner of $Q$, the two
+vertices would be opposite corners of $Q$. In this situation one can
+instead use the following direct formulation of the switch. Identify
+the prescribed vertices by an exterior arc, keeping the edges of the
+digon as two copies of the same folded edge. There is no loop because
+the disk is chordless. Properly four-color the underlying graph.
+In the cubic dual away from $Q$, join the two equal ends at the
+digon and use the edges of the remaining triangle to complete its
+three other ends. The resulting spherical graph with one site is
+balanced. Switching in the disk repairs that site and preserves the
+equality at the joined ends. This argument uses only the embedded
+paths and remains valid with repeated corners.
+
+Here are the exact counts. All lists in the calculation are generated
+in \file{src/cuts.py}.
+\begin{enumerate}
+\item Of $2^{10}$ masks, 302 pass the minimum degree and eleven disk
+tests. There are 120 ordered disjoint pairs. Requiring all five
+adjacent equalities leaves 262 masks and 20 ordered disjoint pairs.
+Up to a simultaneous rotation or reflection and exchanging the sides,
+the two pairs are as follows \cite[{\ttfamily FIVE.md}, {\ttfamily
+FOLDING.md}]{notes}.
+\[
+\begin{array}{c|l|l}
+ & L & R\\ \hline
+ 2&01,\ 02,\ 13,\ 24,\ 34&03,\ 04,\ 12,\ 14,\ 23\\
+ 3&01,\ 03,\ 12,\ 23&02,\ 04,\ 13,\ 14,\ 24,\ 34
+\end{array}
+\]
+\item For a chordless disk, of those 262 masks exactly 112 are
+unchanged by $\mathcal K$. Among these, only the set of all five
+adjacent pairs is disjoint from any nonempty mask passing the minimum
+degree test alone. Its sole possible opponent is the set of the five
+nonadjacent pairs. The adjacent-pair support is exactly that of the
+five-triangle wheel, by the partial-sum test.
+\end{enumerate}
+
+For use below, let $F_{i,r}$ attach a fresh fan of $r$ triangles on
+consecutive rim edges starting at $i$. Start the new rim on the first
+new spoke, followed by the last new spoke and the untouched edges.
+On a word rotated to begin at $i$, try each nonzero first spoke color
+and add the successive rim colors, rejecting zero at any step. This
+gives the four identities
+\begin{equation}\label{eq:fans}
+ F_{0,2}(L_3)=L_2,\qquad F_{1,3}(L_2)=\AD,\qquad
+ F_{0,2}(R_2)=R_3,\qquad F_{3,3}(R_3)=\BC .
+\end{equation}
+The first two are the transformations of
+\cite[{\ttfamily PENTAGON.md}]{notes}. The last two give the order
+estimate on the other side as well. These fans introduce no edge
+between two old vertices.
+
+\subsection{Five-cut avoiding the mark}
+
+In the simple dual the five edges form a null-homologous even edge
+set and hence a separating pentagon $K$. Let $D$ be its disk side.
+If $D$ avoids $Q$, it is chordless. Otherwise a chord cuts off a
+triangle disk, which is one triangle by reduction. Its dual vertex
+is incident with two cut edges. Suppose $D$ contains more than
+five triangles. Replace it by the five-wheel. Minimality gives a
+coloring with the mark restored, so the exterior fragment then has a
+nonempty support. It must be disjoint from the original disk support.
+Part 2 of the pentagon computation now says the original disk had
+precisely the wheel support, a contradiction. With at most five
+triangles, the chordless disk must itself be a wheel, giving a
+pentagon on the cubic side.
+
+Suppose $D$ contains $Q$ and $d$ triangles. The corresponding side of
+the five-cut has $d+2$ cubic vertices and contains a cycle. Hence
+$d\ge3$, since $d$ is odd and $Y$ is triangle-free.
+There can be no separating triangle enclosing $Q$, by the proof of
+Lemma~\ref{lem:reduced}. Nor can a separating quadrilateral enclose
+$Q$ together with a positive number of triangles. The argument for
+the first case of Theorem~\ref{thm:four} only needs this strict
+inequality to give a smaller patch. A chord in $D$ would cut it into
+a triangle and a quadrilateral, which is impossible unless $d=1$.
+A chord cutting off a disk from the torus side would likewise give
+a shorter separator enclosing $D$.
+
+Part 1 applies to the two supports, restoring $m$ on the disk side.
+That side cannot have either $L$ support. Otherwise the corresponding
+fans in \eqref{eq:fans} would produce a planar piece with $m$ restored
+and support $\AD$, impossible by applying Lemma~\ref{lem:annulus} to
+both sites. Thus the torus side has an $L$ support. Since at most five
+new triangles suffice to give an $\AD$ patch, minimality implies
+$d\le5$.
+
+The disk has $(9+d)/2$ vertices by Euler's formula. With $d=3$ the
+single internal vertex has four neighbors on the rim. The three
+triangles and the split quadrilateral form a pentagon. With $d=5$
+there are two internal vertices and seven nonboundary edges.
+Both vertices have degree at least four. Indeed a degree-three
+interior vertex of $X$ would be eliminated by triangle replacement.
+A rim vertex of $X$ cannot have degree two in a monochromatic rim
+coloring. In degree three, interchanging the rim color with the color
+of the sole interior spoke on the three incident edges would give a
+forbidden type. Thus the two internal vertices of $D$ are adjacent
+and each has degree four. Lemma~\ref{lem:K5} forces both to be on $Q$.
+They are consecutive on $Q$, since otherwise the other two corners on
+the disk boundary separate their exterior sectors, precluding the edge
+between them. Up to reversal and choice of origin their rim neighbors
+are $0,1,2$ and $2,3,4$. In fact the remaining four outer edges each
+support a triangle, two in each fan, and the fifth triangle uses their
+common neighbor. The split gives three paths of lengths $2,3,3$,
+the length-two path containing $m$.
+
+\subsection{Five-cut containing the mark}\label{sec:hex}
+
+The other four cut edges would separate two sets of triangles meeting
+opposite pairs of rim edges of $X$. Their odd vertices in $X$ are
+precisely the four corners $a,b,c,d$ in order. A corner cannot have
+degree three in these four edges. It has at most one available
+corner-to-corner edge, so it would need at least two interior neighbors
+of positive even degree, exceeding the total degree eight. All four
+corners therefore have degree one. The remaining degree four is either
+two twos or one four. Two twos give disjoint paths. Opposite ends
+are excluded by the two-arc argument. Hence each path joins adjacent
+corners and has length two. In particular neither path uses a rim edge.
+Complete each to a triangle by the corresponding rim edge. Their
+union is null-homologous, being the boundary of the old triangles
+on one side. If contractible, each bounds just a single old triangle
+by reduction and the absence of a triangular separator enclosing $Q$.
+Those two triangles would constitute the entire side apart from one
+split vertex. Indeed the set of triangles is determined by the boundary
+since the complementary quadrilateral is fixed on the outside.
+This would give a tree on that side. Both triangles are therefore
+nonseparating, the exception in the statement.
+
+It remains to exclude one degree four, a star from a common vertex
+$u$ to the four corners. The sectors around $u$ alternate between the
+two sides of the cut. Each complementary boundary walk follows a rim
+edge, then a spoke to $u$ and a spoke back out. It can use only rim
+edges from one opposite pair. Thus at $u$ each of $b,d$ must be
+followed by one of $a,c$, and conversely. The two possible cyclic
+orders give four triangular walks or two hexagonal walks.
+
+A regular neighborhood of the capped rim together with the star has
+Euler characteristic $5-8+1=-2$. The complementary surfaces must
+therefore have total Euler characteristic two. With four boundary
+circles they are three disks and a once-punctured torus, or two disks
+and an annulus. In the second case the two annular boundaries belong
+to the same side. In either case one side has both its triangles
+filled by disks, each a single face by reduction. As before this
+contradicts cyclicity. With two circles both regions are disks. Their
+rims in the cut surface are
+\[
+  u\,a\,b\,u'\,c\,d,\qquad u\,b\,c\,u'\,d\,a ,
+\]
+where $u,u'$ are distinct copies of the same vertex in each disk.
+It is important to keep both copies in the coloring calculation.
+
+On either hexagon, write the rim word $w=w_0\cdots w_5$. The two
+edges numbered $1,4$ go to the same split vertex. Write
+$h=w_1+w_4$. If $h\ne0$ the word projects to the singleton pair
+of the five-letter word
+\[
+                  w_0\,w_2\,w_3\,w_5\,h .
+\]
+The final letter colors $m$. If $h=0$ there is no projection. The
+second disk orders the spokes starting at $b$ rather than $a$, so on
+its singleton pairs apply $\rho=(0\,1\,2\,3)$ fixing $4$.
+
+There are two additional planar tests. Identify rim vertices $0$ and
+$2$ in the exterior and put an edge from the result to vertex $4$.
+The identification creates no loop. In the uncut patch the edge from
+$u$ to $b$ already appears at the other copy of $u$, so an additional
+edge would violate simplicity. Vertex $4$ is different from both
+identified vertices. Thus four-coloring gives $p_0=p_2\ne p_4$.
+Likewise $p_0=p_4\ne p_2$ is possible. These are two distinct tests,
+possibly using different colorings.
+
+For every one of the $2^{10}$ masks $M$ of allowed singleton pairs,
+start with all zero-sum words on six edges (31 after normalization)
+having either no projection or a projection in $M$. Apply $\mathcal K$
+and retain the mask if the remaining words meet all disk tests. The
+following are the output counts, including supersets of a possible
+projection set.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Tests & retained masks & ordered pairs with $M\cap\rho(N)=\varnothing$\\
+\midrule
+45 dissections & 282 & 4\\
+45 dissections and both identifications & 236 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular, the two \emph{actual} projection sets intersect after
+the relabeling. Match the colors by a global permutation and restore
+$m$. This colors $Y$, a contradiction. This excludes the star.
+
+\input{nine}
+
+\subsection{Consequence for large girth}
+
+\begin{corollary}\label{cor:cyc6}
+For a patch of support $\AD$ satisfying \eqref{eq:lowerdegrees} the
+closure is cyclically five-edge-connected. If the closure has girth
+at least six it is cyclically six-edge-connected. No minimal-order
+assumption is needed.
+\end{corollary}
+
+\begin{proof}
+We use the elementary disk curvature formula
+for a triangulated disk $D$,
+\[
+ \sum_{v\in\partial D}(4-d_D(v))+
+ \sum_{v\in\operatorname{int}D}(6-d_D(v))=6.
+\]
+It follows from Euler's formula and counting triangle sides.
+If all interior degrees are at least six, a disk of perimeter at most
+five has no interior vertex. Split along chords until chordless.
+In a chordless disk with an interior vertex every boundary vertex
+has degree at least three, which contradicts the formula at perimeter
+below six. At perimeter six the only further possibility is a wheel.
+Indeed equality forces all boundary degrees three and the third
+vertices along consecutive rim edges then coincide.
+
+Thus the triangle replacements of Lemma~\ref{lem:reduced} are vacuous.
+A smallest cyclic cut of size four or five would be independent, since
+moving a vertex incident with two of its edges across leaves a smaller
+cyclic cut. For this last assertion a vertex of internal degree at most
+one belongs to no cycle on its side. If the cut avoids $m$, consider
+the disk bounded by the corresponding dual polygon. If it misses $Q$,
+it has no internal vertex and its dual side is a tree. If it contains
+$Q$, cone $Q$ to a new center. All interior degrees are at least six
+except for this center of degree four. Split along any chords and take
+the piece containing the center. Its perimeter is four or five by the
+formula. At least four of its boundary vertices have degree three.
+Four consecutive such vertices force one common neighbor adjacent
+along the entire boundary, so the piece is a wheel. Its center has
+degree four and its perimeter is four. The original disk is therefore
+$Q$, possibly with one triangle attached. This does not give a cyclic
+side after splitting the site.
+
+For a cut through $m$, four edges in total are already excluded by the
+two-arc argument. This proves the first assertion.
+Suppose now that the girth is at least six.
+For five edges the star case is impossible directly.
+Four triangular walks again give a tree on one side. In the two
+hexagons no chord can touch a copy of $u$, by simplicity. Only a
+diagonal $ac$ or $bd$ could remain. It would divide a hexagon into
+two quadrilaterals which would need further chords, all impossible
+by simplicity. A chordless hexagon would have to be a wheel, with a
+center adjacent to both copies of $u$, also impossible.
+
+In the adjacent-path case, write the triangles as $abw$ and $cdw'$.
+They are essential by the argument for Theorem~\ref{thm:five}.
+They cut the capped torus into two annuli. The one containing $Q$
+leaves, after removing $Q$, a disk with boundary
+$w,b,c,w',d,a$. Equivalently the quadrilateral is a band joining
+the two boundary circles along $ab,cd$. If there is a chord in this
+disk, there is no interior vertex. Its four triangles and one split
+vertex cannot contain a cycle of length at least six. Otherwise the
+disk is a wheel. At $a,b$ the disk degree is three, and exactly one
+incident edge also belongs to the other annulus. Since the rim degrees
+are exactly five by Lemma~\ref{lem:defects}, both degrees on the
+other annulus are three. The third vertex $t$ across $ab$ on that
+annulus is the unique extra neighbor at both $a$ and $b$. Thus
+$awt$ and $bwt$ are faces as well. The three faces constitute a
+disk with boundary $abw$, impossible on the annulus.
+\end{proof}

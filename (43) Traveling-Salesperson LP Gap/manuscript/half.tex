@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\input{preamble}
+\input{ranges}
+\title{\bfseries Connecting half-integral subtour points\\[4pt]
+\large Parity at four ports, intersections of fractional paths,\\
+and an exact computation by support excess}
+\author{Research note \quad$\cdot$\quad proofs and reproducible certificates}
+\date{\limdate}
+\hypersetup{pdftitle={Connecting half-integral subtour points}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a constructive $4/3$ bound relative to every half-integral
+subtour point with at most $n+\quarterrange$ positive edges. The
+number of cities is unrestricted. A cut decomposition reduces this
+task to local distributions on quartic graphs. We pass only edge
+parities across the cuts. Separate arguments cover trees of
+pieces of order at most 13 with no bound on total size, line graph
+pieces from cubic graphs and pieces of girth at least ten with no
+cyclic cut below twelve. A path insertion lemma allows new vertices where
+fractional links meet. All conclusions are conditional on the stated
+structure of the fractional solution. The general bound remains open.
+\end{abstract}
+
+\section{Results}
+For $n\ge3$ write $\SP$ for the symmetric subtour relaxation on
+the complete graph. Its nonnegative edge variables satisfy
+$x(\de v)=2$ at each vertex and $x(\de S)\ge2$ on every nonempty
+proper shore $S$. These constraints imply $x_e\le1$ by pair cuts.
+For a nonnegative metric $c$ write $L=\min_{x\in\SP}cx$ and let
+$C$ be the minimum Hamilton cycle cost. A \emph{walk} is a connected
+spanning even multigraph on the support. A \emph{cover} of $x$ is a
+law of walks $W$ using every edge of weight one in every realization,
+with $\E W\le(4/3)x$ coordinatewise. Thus $C\le(4/3)cx$ by
+shortcutting a cheapest row. This implies the LP-relative conjecture
+on an instance whenever the covered point is optimal.
+
+\begin{theorem}\label{thm:main}
+Let $x\in\SP$ with $2x$ integral. If
+$k=|\supp x|-n\le\quarterrange$ then $x$ admits a cover.
+\end{theorem}
+
+In particular the theorem applies without extremality. The parameter
+$k$ equals half the number of edges with $x_e=1/2$. It counts
+vertices after contraction of all unit paths in the fractional case.
+The sharper structural conclusions below allow $k$ to be unbounded.
+Here and below, an order bound on a \emph{piece} includes all vertices
+representing neighboring pieces.
+
+\begin{theorem}\label{thm:structure}
+Form the quartic graph of $x$ and its tree of pieces as in
+\cref{sec:pieces}. The following are sufficient conditions for a cover.
+\begin{enumerate}
+\item All pieces have order at most 13. One designated center may
+instead have order at most 16 or order 18. It may have order 17 if every
+direct child of this center is a doubled triangle.
+\item More generally, off the center, use any pieces admitting the
+rooted rule in \cref{sec:rules}. These include the pieces of order at
+most 13, line graphs of simple 3-edge-connected cubic graphs
+with any edge facing the parent, and simple quartic pieces of
+girth at least 10 with every cut separating two cycles of size
+at least 12.
+\item With such off-center pieces, the center may be the line graph
+of \emph{any} simple 3-edge-connected cubic graph. It may also be
+a simple quartic piece in which every cut separating two cycles
+has size at least 20, or any piece admitting the rooted rule.
+\end{enumerate}
+The choices of ports at a join may be permuted arbitrarily.
+All these classes have polynomial-time rounding with the finite
+tables treated as constants.
+\end{theorem}
+
+\paragraph{Related results.}
+Jin, Klein and Williamson \cite{JKW} give a $4/3$ LP-relative
+algorithm on half-integral cycle-cut instances. Their subsequent
+work \cite{JKW10} proves an expected $10/7$ guarantee against the
+LP for the maximum-entropy algorithm on that class. Its local law
+is constrained by the tree sample. Our method continues the
+four-port approach of \cite{JKW} with a different family of
+admissible laws and uses no maximum-entropy sampling.
+On general half-integral optima Klein and Taziki \cite{KT}
+prove the bound $1.49776$.
+Cook, Hougardy and Petrich \cite{CHP,Bonndata} enumerate all
+half-integral extreme points through \emph{order} 18. General
+points with $k\le8$ are treated in \cite{n8,Naser}. For half-integral
+solutions, Fischetti \cite{Fischetti} and Wang \cite{Wang} give
+bounded-size certificates through excess 10 and 11, respectively,
+using three equally likely Eulerian rows. Our distributions can
+have more terms and unequal rational probabilities.
+We use the expected component criterion of Wang
+\cite[Theorem 5.1]{Wang}, recalled below.
+Neither a guarantee relative only to $C$ nor a success on selected
+extreme points would imply \cref{thm:main}.
+
+\section{The graph and its decomposition}\label{sec:pieces}
+
+A point consisting of units is a tour, so suppose it is fractional.
+Its unit edges form disjoint paths, with isolated vertices included
+as paths of length zero. A cyclic component of units could only
+be the whole graph. With $2k$ half-edges (edges of value $1/2$)
+there are $n-k$ units and $k$ paths. No half-edge joins two
+vertices of the same path, since the cut around it would cost
+less than two. A spanning unit path could only close with a unit
+by degrees. Contract the paths to obtain a multigraph $H$, retaining
+each half-edge separately. Every vertex has degree four and each
+nontrivial or singleton cut has size at least four by lifting.
+In particular $k\ge2$. Conversely the old path is recovered by a
+series of binary splits. Each split distributes the four exterior
+ports two to each child and adds two parallel edges between them.
+In this representation, two parallel half-edges in a path stand
+for one original unit.
+
+If $H$ has two vertices use the uniform choice of two of its four
+parallel edges, then expand its vertices as below. Otherwise split
+any four-edge cut with at least two vertices on each side into
+two graphs by shrinking each shore in the opposite graph. Remove
+loops and retain the four distinct crossing labels. The two graphs
+remain quartic and have all cut sizes at least four, since cuts
+lift. Their orders $a,b$ satisfy $a,b\ge3$ and $a+b=|V(H)|+2$.
+Iterating yields a tree of pieces, the inverse of each cut operation
+joining the two new vertices by a bijection of their four ports
+and suppressing the two vertices. More explicitly, remove these
+vertices and connect the four pairs of exposed edge ends. In a later
+split each previously specified attachment belongs to the piece
+containing its vertex. This maintains a tree and gives the same
+expanded graph under any rooting, by following each edge through
+its prescribed identifications. In particular
+\begin{equation}\label{eq:mass}
+              \sum_J (|V(J)|-2)=k-2 .
+\end{equation}
+
+A terminal piece is a doubled triangle or a simple quartic graph
+whose cuts with two or more vertices on each side have size at least
+six. Indeed two parallel edges give a cut of size at most four
+around their endpoints. A loopless quartic on three vertices is
+the doubled triangle. We call the simple terminal pieces \emph{prime}.
+Binary splits expanding original unit paths are extra doubled
+triangles attached after this decomposition, outside the sum in
+\eqref{eq:mass}. Cuts and the tree can be found in polynomial time,
+for example by testing all sets of four edges.
+
+\input{fourports}
+\input{intersections}
+\input{quarter-enum}
+\input{cubic}
+\input{short-cycles}
+\input{parity}
+\input{smooth-charge}
+\input{chords}
+\input{twelve-cut}
+\input{rooted-cut}
+Together with \cref{lem:compose}, \cref{prop:rooted},
+\cref{prop:center}, \cref{thm:allline} and \cref{prop:cyclic},
+the preceding arguments prove \cref{thm:structure}.
+\input{half-path}
+\input{half-checks}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

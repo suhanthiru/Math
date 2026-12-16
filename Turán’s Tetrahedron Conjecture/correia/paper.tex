@@ -1,0 +1,387 @@
+\documentclass[10pt,a4paper,reqno]{amsart}
+
+\usepackage[top=18.5mm,bottom=18.5mm,left=20mm,right=20mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=3pt,parsep=0pt}
+\usepackage{amsaddr}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\def\UrlBreaks{\do\/\do-\do\_}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}[theorem]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\ex}{ex}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\tr}{tr}
+
+\hypersetup{
+  pdftitle={An Exact Seven-Vertex Upper Bound Below 0.557305 for Turan's Tetrahedron Problem},
+  pdfauthor={Tom\'as Correia},
+  pdfkeywords={Turan density, tetrahedron hypergraph, 3-uniform hypergraphs, flag algebras, degree stationarity, exact integer certificates}
+}
+
+\title[An Exact Seven-Vertex Upper Bound for Tur\'an's Tetrahedron Problem]{An Exact Seven-Vertex Upper Bound Below $0.557305$ for Tur\'an's Tetrahedron Problem}
+
+\author{Tom\'as Correia}
+\address{Independent researcher, Delft, The Netherlands\enspace\textperiodcentered\enspace \href{https://www.tomdco.com}{www.tomdco.com}\enspace\textperiodcentered\enspace ORCID: \href{https://orcid.org/0009-0002-4052-0142}{0009-0002-4052-0142}}
+\email{research@tomdco.com}
+
+\date{16 December 2026}
+
+\subjclass[2020]{Primary 05C65; Secondary 05D99, 90C22}
+\keywords{Tur\'an density, tetrahedron hypergraph, $3$-uniform hypergraphs, flag algebras, degree stationarity, exact integer certificates}
+
+\thanks{\textit{AI-assistance and verification disclosure:} AI mathematical reasoning tools assisted with certificate optimization, independent two-family adversarial auditing, exposition, and verification scripting. Every finite graph enumeration, exact integer Gram factorization, signed degree identity, and rational bound is independently verified with zero floating-point arithmetic by the bundled standalone Python script \texttt{verify\_turan\_3graph.py}. Independent human specialist peer review and formalization in a proof assistant remain pending, and the author takes full responsibility for the mathematical content.}
+
+\begin{document}
+
+\begin{abstract}
+Let $K_4^{(3)}$ denote the complete $3$-uniform hypergraph on four vertices (the tetrahedron). We establish an exact rational upper bound for its ordinary Tur\'an density,
+\[
+  \frac{5}{9} \le \pi\bigl(K_4^{(3)}\bigr) \le \frac{13712639322115603}{24605275456776000} < 0.557305,
+\]
+and prove that the same upper bound applies to the edge probability under three independent draws from any probability distribution on the vertex set of a finite $K_4^{(3)}$-free $3$-graph. This strictly improves earlier flag-algebra upper bounds including $0.561666$, $0.5615$, $0.557789$, $0.557522$, and the $0.55733$ benchmark reported in the literature. The proof combines exact sampling with replacement on seven slots (eliminating finite-size collision corrections), full one-, three-, and five-root flag products certified by $26$ explicit integer Gram factor matrices ($15{,}527$ flag coordinates and $2{,}431$ columns), and a signed Lagrangian degree-stationarity identity tested against a five-vertex distinguished-vertex functional. Exhaustive verification over all $1{,}295{,}600$ seven-vertex $K_4^{(3)}$-free isomorphism classes (cross-checked by the exact labelled count $6{,}328{,}684{,}392$ and $88$ independent full-permutation expansions) runs in pure exact integer and rational arithmetic under a $235$\,MB address-space limit. For completeness, we also include self-contained verified proofs of the $5/9$ lower construction for $K_4^{(3)}$ and the $2/7$ lower construction for $K_4^{(3)-}$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main result}\label{sec:intro}
+
+Write $K = K_4^{(3)}$ for the complete $3$-uniform hypergraph (the tetrahedron) on four vertices, and write $K^- = K_4^{(3)-}$ for the $3$-graph obtained from $K$ by deleting one edge. Containment throughout is ordinary (not necessarily induced) subgraph containment. For a fixed $3$-graph $F$, let $\ex(n, F)$ denote the maximum number of edges in an $n$-vertex $F$-free $3$-graph, and define the Tur\'an density
+\[
+  \pi(F) = \lim_{n \to \infty} \frac{\ex(n, F)}{\binom{n}{3}}.
+\]
+The limit exists because restricting to a uniformly random $(n-1)$-subset preserves edge density in expectation, so $\ex(n, F)/\binom{n}{3}$ is nonincreasing. Tur\'an \cite{Turan41} conjectured in 1941 that $\pi(K) = 5/9 = 0.55555\dots$; closing the gap above $5/9$ remains one of the central open problems in extremal combinatorics.
+
+\begin{theorem}\label{thm:main}
+The ordinary Tur\'an density of the tetrahedron satisfies
+\begin{equation}\label{eq:main}
+  \frac{5}{9} \le \pi\bigl(K_4^{(3)}\bigr) \le B := \frac{13712639322115603}{24605275456776000} < 0.557305.
+\end{equation}
+More generally, for every finite $K_4^{(3)}$-free $3$-graph $G$ and every probability distribution $x$ on $V(G)$, the probability that three independent draws from $x$ form an edge of $G$ (with repeated vertices counted as nonedges) is at most $B$.
+\end{theorem}
+
+The proof rests on exact sampling with replacement on seven slots from a Lagrangian-maximizing vertex distribution, combined with:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item all one-, three-, and five-root seven-slot flag products certified directly by exact integer Gram factors $V V^{\mathsf{T}}/S^2$ (requiring no eigenvalue tolerance or Cholesky rounding);
+  \item a signed Lagrangian degree-stationarity identity tested against an arbitrary five-slot distinguished-vertex functional $c(J, r)$ whose signed mean $\mu$ shifts the upper bound via an exact rational slope enclosure $1 + \mu \in [L_{\mathrm{sl}}, U_{\mathrm{sl}}]$; and
+  \item exhaustive exact-integer evaluation over all $1{,}295{,}600$ seven-vertex $K_4^{(3)}$-free isomorphism classes, certified simultaneously by an independent labelled-graph double count ($6{,}328{,}684{,}392$) and $88$ direct $S_7$-averaging cross-checks.
+\end{enumerate}
+
+\subsection{Literature comparison and scope}
+
+Table~\ref{tab:history} summarizes the progression of upper bounds for $\pi(K_4^{(3)})$ located through 16 December 2026. Razborov \cite{Razborov10} initiated the six-vertex flag-algebra attack at $0.561666$ (independently verified by Baber and Talbot \cite{BT11}), refined to $0.5615$ by Baber \cite{Baber12}. Combining seven-vertex flag algebras with a differential degree-stationarity identity, Jeong, Park, Im, Lee, and Yang \cite{JPILY26} achieved the Lean-checked bound $14993367693127837/26880000000000000 < 0.557789$. Lidick\'y and Volec \cite[Table~2, Secs.~4.3--4.4]{LV26} obtained $0.557522$ via large-scale seven-vertex semidefinite programming, and reported in their Table~2 (see also James, Lidick\'y, and Mubayi \cite[p.~3]{JLM26}) a stronger $0.55733$ bound from a 2025 private communication of Fujisawa, Kiem, Pokutta, and Spiegel. Against that strongest reported value, Theorem~\ref{thm:main} achieves a strict exact gain of
+\[
+  \frac{55733}{100000} - B = \frac{15471205234127}{615131886419400000} \approx 2.515 \times 10^{-5} > 0.
+\]
+
+\begin{table}[ht]
+\centering
+\caption{Selected upper bounds for Tur\'an's tetrahedron density $\pi(K_4^{(3)})$ (conjectured value $5/9 = 0.555555\dots$).}
+\label{tab:history}
+\begin{tabular}{@{}llc@{}}
+\toprule
+Source & Method / order & Upper bound on $\pi(K_4^{(3)})$ \\
+\midrule
+Razborov \cite{Razborov10}, Baber--Talbot \cite{BT11} & Order-$6$ flag algebras & $0.561666$ \\
+Baber \cite{Baber12} & Order-$6$ flag algebras & $0.5615$ \\
+Jeong et al.\ \cite{JPILY26} & Order-$7$ + degree stationarity (Lean 4) & $0.557789$ \\
+Lidick\'y--Volec \cite{LV26} & Order-$7$ flag algebras & $0.557522$ \\
+Fujisawa et al.\ (reported in \cite{LV26,JLM26}) & Private communication & $0.55733$ \\
+Theorem~\ref{thm:main} (this work) & Order-$7$ + signed degree identity & $0.55730485\dots < 0.557305$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Status of $K_4^{(3)-}$]\label{rem:k4minus}
+For the broken tetrahedron $K^-$, the flag-algebra bounds $0.2871$ \cite{BT11}, $0.286889$ \cite{FV13}, and $0.286504$ \cite{LV26} were closed in December 2026 by matching upper proofs establishing $\pi(K^-) = 2/7$ \cite{BLPV26,JPY26} (with a Lean formalization reported in \cite{JPY26}). Section~\ref{sec:lower} includes a self-contained verified proof of the matching lower bound $\pi(K^-) \ge 2/7$ alongside $\pi(K) \ge 5/9$; no new upper bound for $K^-$ is claimed.
+\end{remark}
+
+\section{Exact sampling and Lagrangian degree stationarity}\label{sec:sampling}
+
+Let $G$ be a finite nonempty $K$-free $3$-graph on vertex set $V(G)$, with symmetric edge indicator $A : V(G)^3 \to \{0, 1\}$ extended by $A(i, j, k) = 0$ whenever any two arguments coincide. For any probability vector $x = (x_i)_{i \in V(G)}$ on the simplex $\Delta(V(G)) = \{x \ge 0 : \sum_i x_i = 1\}$, define the $3$-graph Lagrangian and weighted vertex degrees
+\[
+  p(x) = \sum_{i, j, k} x_i x_j x_k A(i, j, k), \qquad
+  d_i(x) = \sum_{j, k} x_j x_k A(i, j, k).
+\]
+
+\begin{lemma}[Lagrangian stationarity and exact collision-free sampling]\label{lem:sampling}
+Let $x^*$ maximize $p(x)$ over the compact simplex $\Delta(V(G))$, and set $p = p(x^*)$. Draw $X_0, \dots, X_6 \in V(G)$ independently with law $x^*$, and form the simple $3$-graph $H$ on $\{0, \dots, 6\}$ by declaring $\{a, b, c\} \in E(H)$ if and only if $A(X_a, X_b, X_c) = 1$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item Every vertex $i$ with $x^*_i > 0$ satisfies $d_i(x^*) = p$.
+  \item The random $3$-graph $H$ is almost surely $K$-free, has exchangeable law, and satisfies $\mathbb{E}[e(H)/35] = p$.
+  \item For every $5$-element subset $R \subset \{0, \dots, 6\}$ with complement $\{a, b\}$ and every $r \in R$,
+  \begin{equation}\label{eq:deg_cond}
+    \mathbb{E}\bigl[\mathbf{1}_{\{r, a, b\} \in E(H)} \mid (X_j)_{j \in R}\bigr] = p \quad \text{almost surely.}
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Because $A(i, j, k) = 0$ on repeated indices, $\partial p/\partial x_i = 3 d_i(x)$. For any $i, j$ with $x^*_i, x^*_j > 0$, small transfers along $\pm(e_i - e_j)$ remain in $\Delta(V(G))$, forcing $3(d_i(x^*) - d_j(x^*)) = 0$. Since $\sum_i x^*_i d_i(x^*) = p(x^*) = p$, every $i \in \operatorname{supp}(x^*)$ has $d_i(x^*) = p$.
+
+(ii) If four slots $\{a, b, c, d\} \subset \{0, \dots, 6\}$ formed a tetrahedron $K$ in $H$, then every pair among them would belong to an edge of $H$; because $A$ vanishes on repeated vertices, $X_a, X_b, X_c, X_d$ would be four distinct vertices of $G$ spanning a copy of $K$, a contradiction. Exchangeability follows from i.i.d.\ sampling, and each of the $\binom{7}{3} = 35$ triples has edge probability $p(x^*) = p$, so $\mathbb{E}[e(H)/35] = p$.
+
+(iii) Since $X_a, X_b$ are drawn independently of $(X_j)_{j \in R}$ from $x^*$ and $X_r \in \operatorname{supp}(x^*)$ almost surely,
+\[
+  \mathbb{E}\bigl[A(X_r, X_a, X_b) \mid (X_j)_{j \in R}\bigr] = d_{X_r}(x^*) = p
+\]
+almost surely, even when collisions occur among $(X_j)_{j \in R}$.
+\end{proof}
+
+To pass from the Lagrangian bound $p(x^*) \le B$ back to $\pi(K)$, evaluate $p(x)$ at the uniform distribution $x_i = 1/n$ on any $n$-vertex $K$-free $3$-graph $G$: this yields $6e(G)/n^3 \le B$, hence
+\[
+  \frac{e(G)}{\binom{n}{3}} = \frac{6e(G)}{n(n-1)(n-2)} \le B\,\frac{n^2}{(n-1)(n-2)} \xrightarrow[n \to \infty]{} B.
+\]
+
+\section{Seven-slot flag products and integer Gram factors}\label{sec:flags}
+
+For $k \in \{1, 3, 5\}$, set $s = (7 - k)/2 \in \{3, 2, 1\}$ and $m = k + s \in \{4, 5, 6\}$. A \emph{type} $\sigma$ is a fixed labelled $K$-free $3$-graph on $\{0, \dots, k-1\}$, and a \emph{$\sigma$-flag} is an isomorphism class of $3$-graphs on $\{0, \dots, m-1\}$ whose restriction to $\{0, \dots, k-1\}$ equals $\sigma$, modulo permutations fixing $\{0, \dots, k-1\}$ pointwise. Each certificate block specifies a type $\sigma$ (one per isomorphism class), a list of $\sigma$-flags $F_0, \dots, F_{n-1}$, and an integer factor matrix $V \in \mathbb{Z}^{n \times d}$ with row vectors $v_F \in \mathbb{Z}^d$, scaled by $S = 50{,}000{,}000$ (taking $v_F = 0$ for any unlisted flag).
+
+\begin{proposition}[Nonnegativity and partition regrouping of flag products]\label{prop:flagprod}
+For each $k \in \{1, 3, 5\}$, set
+\[
+  N_k = \frac{1}{2}\binom{7}{k}\binom{7 - k}{s}, \qquad (N_1, N_3, N_5) = (70, 105, 21),
+\]
+and for any seven-vertex $K$-free $3$-graph $H$, define
+\begin{equation}\label{eq:Lk}
+  L_k(H) = \frac{1}{N_k S^2} \sum_{R, \{U, W\}} \frac{1}{a_\sigma} \sum_{\theta :\, \sigma \simeq H[R]}
+  \bigl\langle v_{F(\theta, U)},\, v_{F(\theta, W)} \bigr\rangle,
+\end{equation}
+where the outer sum runs over all $N_k$ choices of a $k$-set $R \subset \{0, \dots, 6\}$ and an unordered partition $\{U, W\}$ of $\{0, \dots, 6\} \setminus R$ into two $s$-sets, $\sigma$ is the unique stored type isomorphic to $H[R]$ (contributing $0$ if absent), $a_\sigma = |\Aut(\sigma)|$, and $\theta$ ranges over all $a_\sigma$ isomorphisms from $\sigma$ to $H[R]$ acting simultaneously on both flags $F(\theta, U)$ and $F(\theta, W)$. Then for $H$ sampled as in Lemma~\ref{lem:sampling},
+\[
+  \mathbb{E}[L_k(H)] \ge 0.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix a block of type $\sigma$, an ordered $k$-tuple of root slots, and two disjoint ordered $s$-tuples of remaining slots. Let $Y_1 = v_{F_1}/S$ and $Y_2 = v_{F_2}/S$ be the resulting vectors (zero if the induced root $3$-graph does not equal $\sigma$). Conditional on the $k$ root draws, the two $s$-tuples of remaining draws are independent and identically distributed, even when draws collide with the roots. Hence $Y_1$ and $Y_2$ are conditionally i.i.d.\ given the root draws, so
+\[
+  \mathbb{E}\bigl[\langle Y_1, Y_2 \rangle \mid \text{root draws}\bigr]
+  = \bigl\|\mathbb{E}[Y_1 \mid \text{root draws}]\bigr\|_2^2 \ge 0.
+\]
+Multiplying by the positive integer $k!/a_\sigma$ (the number of distinct labelled copies of $\sigma$), averaging over all $7!$ slot permutations $p \in S_7$, and summing over all blocks of root size $k$ preserves nonnegativity of the expectation. Each unordered split $(R, \{U, W\})$ has $k!\cdot 2(s!)^2$ slot permutations; the $2(s!)^2$ reorderings and swap of $U, W$ leave $\langle Y_1, Y_2 \rangle$ invariant, while exactly $a_\sigma$ root permutations match the unique stored type $\sigma \simeq H[R]$. Since $7! / (2(s!)^2 k!) = N_k$, multiplying the $S_7$-average by $k!/a_\sigma$ simplifies identically to \eqref{eq:Lk}.
+\end{proof}
+
+Because every block Gram matrix is constructed directly as $V V^{\mathsf{T}}/S^2$ from exact integer rows $v_F \in \mathbb{Z}^d$, positive semidefiniteness holds algebraically with zero floating-point rounding or eigenvalue tolerance.
+
+\section{Signed degree identity and proof of Theorem~\ref{thm:main}}\label{sec:signed}
+
+Fix the exact rational anchor and scaling constants
+\[
+  C = 10^{11}, \qquad P = 55731, \qquad Q = 100000, \qquad t = \frac{P}{Q} = 0.55731.
+\]
+The certificate supplies an integer array $w(J, r)$ over all $2^{10} = 1{,}024$ labelled $5$-vertex $3$-graphs $J$ and distinguished vertices $r \in \{0, \dots, 4\}$, verified invariant under all $5! = 120$ simultaneous relabellings of $(J, r)$. Set $c(J, r) = w(J, r)/C$, and for any $7$-vertex $K$-free $3$-graph $H$, define
+\begin{equation}\label{eq:TH}
+  T(H) = \frac{1}{105} \sum_{\substack{|R| = 5 \\ r \in R}} c(H[R], r) \bigl(\mathbf{1}_{\{r, a, b\} \in E(H)} - t\bigr),
+  \qquad \{a, b\} = V(H) \setminus R.
+\end{equation}
+There are $\binom{7}{5} \cdot 5 = 105$ summands. Since $c(H[R], r)$ is determined by $(X_j)_{j \in R}$, Lemma~\ref{lem:sampling}(iii) yields the exact identity
+\begin{equation}\label{eq:ET}
+  \mathbb{E}[T(H)] = (p - t)\,\mu, \qquad
+  \mu := \mathbb{E}\!\left[\frac{1}{105} \sum_{\substack{|R| = 5 \\ r \in R}} c(H[R], r)\right].
+\end{equation}
+Note that $c(J, r)$ is allowed to take both positive and negative values, and no assumption that $p = t$ is made.
+
+\begin{lemma}[Finite seven-vertex certificate]\label{lem:cert}
+Under the exact integer certificate in \texttt{verify\_turan\_3graph.py}, every $K$-free $3$-graph $H$ on seven vertices satisfies
+\begin{equation}\label{eq:Phi}
+  \Phi(H) := \frac{e(H)}{35} + L_1(H) + L_3(H) + L_5(H) + T(H) \le M
+  := \frac{35109959657848966980}{63000000000000000000}.
+\end{equation}
+Moreover, over all $1{,}024$ labelled $5$-vertex masks $J$, the vertex sum $\sum_{r=0}^4 w(J, r)$ satisfies
+\[
+  w_{\min} = -106{,}628{,}230{,}353 \le \sum_{r=0}^4 w(J, r) \le 378{,}759{,}837{,}742 = w_{\max}.
+\]
+\end{lemma}
+
+The exhaustive proof of Lemma~\ref{lem:cert} is detailed in Sections~\ref{sec:data} and \ref{sec:exhaust}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Rewriting $\mu$ as an average over the $21$ five-element subsets $R$ of $\frac{1}{5C}\sum_{r \in R} w(H[R], r)$ yields the strict positive enclosure
+\[
+  0 < \frac{393371769647}{500000000000} = 1 + \frac{w_{\min}}{5C}
+  \le 1 + \mu
+  \le 1 + \frac{w_{\max}}{5C} = \frac{878759837742}{500000000000} =: U.
+\]
+Taking expectations of \eqref{eq:Phi} under Lemma~\ref{lem:sampling}, dropping the three nonnegative terms $\mathbb{E}[L_k(H)] \ge 0$ from Proposition~\ref{prop:flagprod}, and substituting \eqref{eq:ET} gives
+\[
+  p + (p - t)\mu \le M \iff (p - t)(1 + \mu) \le M - t.
+\]
+Exact rational arithmetic gives the negative gap
+\[
+  M - t = -\frac{3168567505739}{350000000000000000} < 0.
+\]
+Dividing by $1 + \mu > 0$ implies $p < t$, and because the numerator $M - t$ is negative, replacing $1 + \mu$ by its upper bound $U$ gives the valid upper bound
+\[
+  p \le t + \frac{M - t}{1 + \mu} \le t + \frac{M - t}{U}
+  = \frac{13712639322115603}{24605275456776000} = B < 0.557305.
+\]
+Notice that because $M - t < 0$ and $U > 1$, the resulting bound $B \approx 0.55730485$ is strictly above $M \approx 0.55730095$, reflecting the exact worst-case slope $U$. Combining this Lagrangian bound with Section~\ref{sec:sampling} and the $5/9$ lower construction of Section~\ref{sec:lower} completes the proof of Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{Integer data specification and fast exact evaluation}\label{sec:data}
+
+\subsection{Certificate format and block inventory}
+
+All certificate data are embedded as trailing Base64-encoded, zlib-compressed little-endian signed integer records in \texttt{verify\_turan\_3graph.py} after the marker \texttt{\# CERTIFICATE} (read strictly as binary data). Triples $i < j < k$ on $\{0, \dots, n-1\}$ are indexed in colexicographic order by $i + \binom{j}{2} + \binom{k}{3}$, and pairs $i < j$ by $i + \binom{j}{2}$, so the lowest $\binom{m}{3}$ bits restrict to the first $m$ vertices.
+
+The first record stores the $1{,}024 \times 5$ signed $64$-bit table $w(J, r)$. Each of the $26$ subsequent records stores four signed $32$-bit integers $(k, \sigma, n, d)$, followed by $n$ flag masks on $m = (7+k)/2$ vertices (first $k$ fixed as roots) and the $n \times d$ signed $32$-bit factor matrix $V$. Across all $26$ blocks there are $15{,}527$ flag coordinates, $2{,}431$ factor columns, and $1{,}491{,}675$ integer factor entries, listed completely in Table~\ref{tab:blocks}.
+
+\begin{table}[ht]
+\centering
+\caption{Complete inventory of all $26$ exact integer Gram factor blocks in \texttt{verify\_turan\_3graph.py} ($15{,}527$ total flag rows, $2{,}431$ columns, $1{,}491{,}675$ scalar entries).}
+\label{tab:blocks}
+\begin{tabular}{@{}rrrr@{\qquad\qquad}rrrr@{}}
+\toprule
+$k$ & Type mask $\sigma$ & Rows $n$ & Cols $d$ & $k$ & Type mask $\sigma$ & Rows $n$ & Cols $d$ \\
+\midrule
+$1$ & $0$   & $7$    & $6$   & $5$ & $163$ & $644$ & $61$  \\
+$3$ & $0$   & $236$  & $105$ & $5$ & $291$ & $634$ & $193$ \\
+$3$ & $1$   & $191$  & $88$  & $5$ & $531$ & $637$ & $57$  \\
+$5$ & $0$   & $1024$ & $37$  & $5$ & $55$  & $594$ & $88$  \\
+$5$ & $1$   & $896$  & $74$  & $5$ & $87$  & $584$ & $134$ \\
+$5$ & $3$   & $800$  & $90$  & $5$ & $327$ & $578$ & $128$ \\
+$5$ & $129$ & $784$  & $104$ & $5$ & $535$ & $580$ & $111$ \\
+$5$ & $7$   & $720$  & $52$  & $5$ & $803$ & $573$ & $76$  \\
+$5$ & $19$  & $728$  & $63$  & $5$ & $183$ & $545$ & $28$  \\
+$5$ & $35$  & $712$  & $167$ & $5$ & $311$ & $532$ & $96$  \\
+$5$ & $515$ & $700$  & $127$ & $5$ & $599$ & $527$ & $115$ \\
+$5$ & $23$  & $652$  & $143$ & $5$ & $839$ & $526$ & $47$  \\
+$5$ & $71$  & $640$  & $188$ & $5$ & $823$ & $483$ & $53$  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exact integer normalization and lookup tables}
+
+Using the common denominator
+\[
+  D = 210 \cdot 120 \cdot S^2 = 63{,}000{,}000{,}000{,}000{,}000{,}000,
+\]
+every term of $D\Phi(H)$ is an exact integer:
+\begin{itemize}
+  \item the edge term contributes $(D/35)\,e(H) = 1{,}800{,}000{,}000{,}000{,}000{,}000\,e(H)$;
+  \item each split in $D L_k(H)$ sums integer dot products $\langle v_{F}, v_{F'}\rangle$ over all $a_\sigma$ automorphisms of the stored type $\sigma$ and multiplies by the integer $(210/N_k)(120/a_\sigma)$ (with $210/N_k \in \{3, 2, 10\}$ for $k \in \{1, 3, 5\}$; for $k = 5$ the factor $10$ is applied after summing over the $21$ splits so table entries fit cleanly in signed $64$-bit arrays, with arbitrary-precision Python integers for all totals);
+  \item for each $5$-set $R$ with $J = H[R]$ and link indicator $b_r = \mathbf{1}_{\{r, a, b\} \in E(H)}$, the contribution to $D T(H)$ is
+  \[
+    60\Biggl(Q \sum_{r=0}^4 w(J, r) b_r - P \sum_{r=0}^4 w(J, r)\Biggr),
+  \]
+  since $D/(105 C Q) = 60$, pretabulated over all $2^{15} = 32{,}768$ pairs $(J, b)$.
+\end{itemize}
+For $k \in \{1, 3\}$, raw flag pairs are tabulated directly ($2^8$ and $2^{19}$ entries). For $k = 5$, any $10$-bit root mask $r$ and $10$-bit first link $x$ are mapped by an isomorphism $\operatorname{inv} : r \to \sigma$ followed by an automorphism $p^{-1} \in \Aut(\sigma)$ taking the first flag to the minimum representative of its $\Aut(\sigma)$-orbit; the same composite permutation $p^{-1} \circ \operatorname{inv}$ transforms the second link $y$ into the exact precomputed automorphism-summed row. The verifier checks on all $2^{20}$ six-vertex masks that the $k = 5$ lookup table is populated on precisely the $K$-free masks.
+
+\section{Exhaustive seven-vertex enumeration and independent cross-checks}\label{sec:exhaust}
+
+\begin{proposition}[Complete seven-vertex $K$-free census]\label{prop:enum}
+There are exactly $964$ isomorphism classes of $K$-free $3$-graphs on $6$ vertices, exactly $1{,}295{,}600$ isomorphism classes of $K$-free $3$-graphs on $7$ vertices, and exactly $6{,}328{,}684{,}392$ labelled $K$-free $3$-graphs on $7$ vertices.
+\end{proposition}
+
+\begin{proof}
+The verifier executes a canonical deletion-extension census (\texttt{catalogue} and \texttt{representatives}):
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item Scan all $2^{20}$ six-vertex masks in increasing order, discarding any containing all four triples of a $4$-subset. For each unseen $K$-free mask $b$, generate its $S_6$-orbit by pullback, record its class index $\mathrm{idx} \in \{1, \dots, 964\}$ and an explicit isomorphism $p : h \to b$ for each orbit member $h$, and store $\Aut(b)$. The sum $\sum_{b} 720/|\Aut(b)|$ is checked against the total number of $K$-free $6$-vertex masks.
+  \item For each $6$-vertex representative $b$, iterate over all $2^{15} = 32{,}768$ links $L$ of vertex $6$ on $\{0, \dots, 5\}$. Adding vertex $6$ with link $L$ creates a $K_4^{(3)}$ if and only if some triangle of $L$ is an edge of $b$ (\texttt{triangle\_masks}). Summing $\mathrm{valid}(b) \cdot (720/|\Aut(b)|)$ over all $964$ classes counts every labelled $K$-free $7$-vertex $3$-graph exactly once, giving $6{,}328{,}684{,}392$.
+  \item For any $7$-vertex $K$-free $3$-graph $H$ and distinguished vertex $v$, define its deletion key $(\mathrm{idx}(H - v),\, L_{\min}(H, v))$, where $L_{\min}(H, v)$ is the least pushforward of the link of $v$ under isomorphisms $H - v \to b_{\mathrm{idx}}$. This key depends only on the isomorphism class of $(H, v)$, and two vertices of $H$ share the same key if and only if an automorphism of $H$ maps one to the other.
+  \item For each valid link $L$ minimal in its $\Aut(b)$-orbit (checked lazily in increasing link order), accept $(b, L)$ if vertex $6$ achieves the lexicographically minimal key among all seven vertices. Let $u = |\Aut(b, L)|$ be the stabilizer size of vertex $6$ and $t$ the number of vertices attaining the minimum key (its $\Aut(H)$-orbit size). By Orbit--Stabilizer, $|\Aut(H)| = u t$, so each accepted representative accounts for $5040/(u t)$ labelled graphs. No two accepted representatives can be isomorphic since the minimum key uniquely determines $(b, L)$. Summing $5040/(u t)$ over all $1{,}295{,}600$ accepted classes reproduces $6{,}328{,}684{,}392$ identically, proving by exact counting that zero $K$-free isomorphism classes are missed. \qedhere
+\end{enumerate}
+\end{proof}
+
+Evaluating $D\Phi(H)$ across all $1{,}295{,}600$ classes yields the unique certified maximum $35{,}109{,}959{,}657{,}848{,}966{,}980$, attained for example at the $13$-edge mask $8{,}588{,}886{,}016$ (all $13$ edges incident to vertex $6$, whose link consists of the first $13$ pairs in colex order), with exact integer decomposition:
+\[
+  \begin{aligned}
+    D e(H)/35 &= 23{,}400{,}000{,}000{,}000{,}000{,}000, &
+    D L_1(H)  &=  1{,}576{,}859{,}126{,}445{,}288{,}720, \\
+    D L_3(H)  &=  4{,}281{,}139{,}147{,}587{,}682{,}200, &
+    D L_5(H)  &=  7{,}736{,}690{,}093{,}283{,}993{,}900, \\
+    D T(H)    &= -1{,}884{,}728{,}709{,}467{,}997{,}840. &
+  \end{aligned}
+\]
+
+To rule out any lookup-table or orbit-indexing bug, \texttt{verify\_turan\_3graph.py} independently recomputes all four nontrivial terms $(D L_1, D L_3, D L_5, D T)$ by an unoptimized brute-force loop over all $7! = 5{,}040$ slot bijections using set-of-triples flag encoding and direct on-demand row dot products (\texttt{direct}) on $88$ graphs: every $20{,}003$rd representative plus a maximizer at every single edge count (including the global maximizer $8{,}588{,}886{,}016$), confirming exact bit-for-bit equality on all $88$ graphs. In addition, the verifier confirms that the SHA-256 digest of the ordered stream of all $1{,}295{,}600$ records $(H, D L_1, D L_3, D L_5, D T)$ matches
+\[
+  \texttt{27c18f23cba4b10f409f60cff0a7265079cf5e1de21c4720153f677dfe0da817},
+\]
+independently cross-checked against a separate full-stream implementation.
+
+\section{Lower constructions for \texorpdfstring{$K_4^{(3)}$}{K4(3)} and \texorpdfstring{$K_4^{(3)-}$}{K4(3)-}}\label{sec:lower}
+
+\begin{proposition}[Verified lower bounds]\label{prop:lower}
+We have $\pi(K_4^{(3)}) \ge 5/9$ and $\pi(K_4^{(3)-}) \ge 2/7$.
+\end{proposition}
+
+\begin{proof}
+For $K$, partition vertices evenly into three cyclic classes indexed by $\mathbb{Z}/3\mathbb{Z}$, taking all transversal triples and all triples with two vertices in class $i$ and one in class $i + 1$. Among any four vertices, class multiplicities $(4)$, $(3, 1)$, $(2, 2)$, and $(2, 1, 1)$ each omit at least one triple (in $(2, 2)$ only one direction between two classes is allowed; in $(2, 1, 1)$ one singleton lies in class $i - 1$ relative to the doubleton in class $i$). Under three uniform draws from $\mathbb{Z}/3\mathbb{Z}$, $6$ transversal words and $9$ asymmetric $(2, 1)$ words are edges, giving density $15/27 = 5/9$.
+
+For $K^-$, take the $6$-vertex seed on $\{0, 1, 2, 3, 4, 5\}$ (cyclic arithmetic mod $5$ on $\{0, \dots, 4\}$) with $10$ edges $\{5, i, i+1\}$ and $\{i, i+1, i+3\}$ ($i \in \mathbb{Z}/5\mathbb{Z}$). Every $4$-subset spans exactly $2$ seed edges. For $s \ge 1$, take $\{0, \dots, 5\}^s$ as vertices and include a triple of distinct words whenever their three symbols at the first coordinate where they do not all coincide form a seed edge. For any four distinct words, examining their first differing coordinate yields at most $2$ edges in every multiplicity pattern: $(1,1,1,1)$ gives $2$; $(2,1,1)$ gives at most $2$ transversal edges and $0$ internal triples; $(2,2)$ gives $0$; and $(3,1)$ allows at most $1$ internal triple. Thus the construction is $K^-$-free. For three independent uniform length-$s$ words, the edge probability satisfies $p_0 = 0$ and $p_s = \frac{60}{216} + \frac{6}{216} p_{s-1} \to \frac{60}{210} = \frac{2}{7}$. Both constructions are checked exhaustively by \texttt{lower} in \texttt{verify\_turan\_3graph.py}.
+\end{proof}
+
+\section{Provenance, optimization, and reproducibility}\label{sec:verify}
+
+\subsection{Certificate provenance and numerical discovery}
+
+The numerical optimization started from the public seven-vertex ordinary tetrahedron certificate \texttt{certificates/turan\_K4.txt} (SHA-256 \texttt{aeda9dac3ce5f717\allowbreak 8bd053f17e594e20\allowbreak 9799ea706c94eb85\allowbreak 2e5b321371ab9951}) and flag ordering published by Lidick\'y and Volec \cite{LV26}, combining them with the degree-stationarity differential framework of Jeong et al.\ \cite{JPILY26}. Representing each block Gram matrix directly by real factor matrices $X_b$ and introducing a free real coefficient per isomorphism class of five-vertex rooted graphs $(J, r)$, we alternated full $1{,}295{,}600$-class scans with small-step minimax proximal updates on active nearly tight hosts, minimizing $\max_i (f_i + (J u)_i) + u^{\mathsf{T}} W^{-1} u / (2\eta)$ via its simplex dual, before rounding the final factors onto $1/S$ and $1/C$. Neither numerical convergence nor solver optimality enters the proof: Theorem~\ref{thm:main} depends solely on the resulting exact integer certificate.
+
+\subsection{Standalone exact verification}
+
+The bundled script \texttt{verify\_turan\_3graph.py} (SHA-256 digest \texttt{c4e2dc052ed16453\allowbreak 4e452db3b2f7a314\allowbreak 83b38b657ed83ee3\allowbreak 4eed92f75f51dec1}) uses only the Python~3.10+ standard library, enforces a strict $235{,}000{,}000$-byte address-space limit (\texttt{RLIMIT\_AS}) immediately at startup, refuses execution under \texttt{-O}, and performs zero floating-point arithmetic. Running
+\[
+  \texttt{python3 -I -B verify\_turan\_3graph.py}
+\]
+on Linux independently checks the $5/9$ and $2/7$ lower constructions, all $26$ integer factor blocks ($1{,}491{,}675$ entries), $S_5$-invariance of $w(J, r)$, all $964$ six-vertex and $1{,}295{,}600$ seven-vertex $K$-free classes ($6{,}328{,}684{,}392$ labelled graphs), the exact global maximum $35{,}109{,}959{,}657{,}848{,}966{,}980 / 63{,}000{,}000{,}000{,}000{,}000{,}000$, the full-stream SHA-256 digest, all $88$ independent $S_7$-averaging cross-checks, and the final rational bound $B < 0.557305$, exiting with status $0$, zero failures, and peak RSS below $150$\,MiB.
+
+\begin{thebibliography}{99}
+
+\bibitem{Baber12}
+R.~Baber, \emph{Tur\'an densities of hypercubes}, Ph.D.\ thesis, University College London (2012), \href{https://arxiv.org/abs/1201.3587}{arXiv:1201.3587}.
+
+\bibitem{BT11}
+R.~Baber and J.~Talbot, \emph{Hypergraphs do jump}, Combin.\ Probab.\ Comput.\ \textbf{20} (2011), 161--171.
+
+\bibitem{BLPV26}
+J.~Balogh, B.~Lidick\'y, F.~Pfender, and J.~Volec, \emph{The Tur\'an density of $K_4^-$ is $2/7$}, Hexagon preprint (December 2026), \href{https://hexagonmath.org/2612.00285v2}{2612.00285v2}.
+
+\bibitem{FV13}
+V.~Falgas-Ravry and E.~R.~Vaughan, \emph{Applications of the semi-definite method to the Tur\'an density problem for $3$-graphs}, Combin.\ Probab.\ Comput.\ \textbf{22} (2013), 21--54.
+
+\bibitem{JLM26}
+C.~James, B.~Lidick\'y, and D.~Mubayi, \emph{Tur\'an density problems for $3$-graphs}, arXiv preprint (October 2026), \href{https://arxiv.org/abs/2610.39085}{arXiv:2610.39085}.
+
+\bibitem{JPILY26}
+G.~Jeong, S.~Park, D.~Im, H.~Lee, and S.~Yang, \emph{A new upper bound for the Tur\'an density of the tetrahedron}, arXiv preprint (October 2026), \href{https://arxiv.org/abs/2609.27495v2}{arXiv:2609.27495v2}.
+
+\bibitem{JPY26}
+G.~Jeong, S.~Park, and S.~Yang, \emph{The Tur\'an density of $K_4^-$ is $2/7$}, Hexagon preprint (December 2026), \href{https://hexagonmath.org/2612.01018v1}{2612.01018v1}.
+
+\bibitem{LV26}
+B.~Lidick\'y and J.~Volec, \emph{Solving large SDPs from flag algebra problems}, arXiv preprint (October 2026), \href{https://arxiv.org/abs/2610.33850}{arXiv:2610.33850}; supplementary data at \url{https://lidicky.name/pub/lpsdp/}.
+
+\bibitem{Razborov10}
+A.~A.~Razborov, \emph{On $3$-hypergraphs with forbidden $4$-vertex configurations}, SIAM J.\ Discrete Math.\ \textbf{24} (2010), 946--963.
+
+\bibitem{Turan41}
+P.~Tur\'an, \emph{On an extremal problem in graph theory}, Mat.\ Fiz.\ Lapok \textbf{48} (1941), 436--452.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,92 @@
+\subsection{A pair obstruction on longer circuits}\label{sec:pairwords}
+
+The following consequence of pair balance does not use the rank
+calculation for length fourteen. Both the length restriction and the
+condition on pairs matter in this argument.
+
+\begin{theorem}\label{thm:pairwords}
+Let $C$ have length from $15$ through $25$. In any Kempe class,
+either some edge of $C$ is exposed or two edges of $C$ are parallel
+between two circuits in some coloring of the class. In particular, if
+$C$ is all black then there is a two-edge subset of $C$ whose deletion
+preserves a nowhere-zero $4$-flow.
+\end{theorem}
+
+For example, in a cubic graph of girth at most $25$, it suffices for
+the conjecture that a single Kempe class have the following property.
+Whenever the circuits of a two-color factor in this class are
+contracted, there is at most one matching edge between any two distinct
+vertices of the resulting graph. In fact the property need only be
+checked on the matching edges from one shortest circuit. Use
+Theorem~\ref{thm:short}, Proposition~\ref{prop:parallel} and
+Theorem~\ref{thm:pairwords}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:pairwords}]
+Suppose neither alternative holds. As in the proof of
+Lemma~\ref{lem:pairbalance}, for a fixed mask $M$ the intervening
+runs follow circuits on the other two colors. Traversing the mask
+edges gives a closed walk on the contracted vertices. There is no
+loop and no pair of parallel edges in this walk, so a color cannot
+occur just once or twice on $C$.
+
+Use exactly the following score on the remaining words, summing over
+the distinct nonempty masks $M$ of a word,
+\[
+ \sum_M\left(\sum_{i\in M} W(M,\{i\})\,\epsilon_i
+     +[|M|\ge4]\sum_{\{i,j\}\subseteq M}
+                 W(M,\{i,j\})\,\epsilon_i\epsilon_j\right).
+\]
+The second sum is over unordered pairs of distinct positions. This
+score has zero total over the class by Lemmas~\ref{lem:balance}
+and~\ref{lem:pairbalance}. The rest of the proof certifies that it
+is strictly positive on each remaining word.
+
+The weight files are \texttt{paired\_$n$.txt.gz} in
+\texttt{certificates/}. To look up $W(M,S)$, let $d=0$ for a singleton
+and the shorter cyclic distance for a pair. Apply all rotations and
+reflections $\sigma$ sending $S$ onto $\{0,d\}$. Use the least value
+of $\sum_{i\in M}2^{\sigma(i)}$ as the first key $b$. The triple
+$b,d,z$ sets the weight to $z$, with missing entries zero.
+The following are the counts and minima. A retained word has no
+color of multiplicity one or two. The orbit count identifies words
+under rotation, reflection and permutation of colors.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Length & Retained named words & Orbits & Weights & $\max|W|$ & Minimum\\
+\midrule
+15 & 31\,596 & 198 & 443 & 40 & 3\\
+16 & 64\,194 & 397 & 860 & 62 & 2\\
+17 & 129\,540 & 677 & 1\,406 & 101 & 3\\
+18 & 260\,418 & 1\,337 & 2\,554 & 570 & 10\\
+19 & 522\,348 & 2\,376 & 4\,214 & 936 & 10\\
+20 & 1\,046\,418 & 4\,625 & 7\,279 & 3\,367 & 8\\
+21 & 2\,094\,756 & 8\,486 & 12\,098 & 8\,346 & 8\\
+22 & 4\,191\,666 & 16\,410 & 20\,563 & 35\,250 & 5\\
+23 & 8\,385\,708 & 30\,724 & 34\,194 & 168\,462 & 4\\
+24 & 16\,774\,050 & 59\,321 & 57\,601 & 779\,887 & 2\\
+25 & 33\,550\,980 & 112\,519 & 95\,870 & 1\,230\,399 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The most direct verification starts the word with $0,1$ and appends
+each letter different from the previous one. Reject words whose last
+letter is $0$. Multiply counts by six to restore all names. For each
+retained word compute the score above and check it is positive.
+This is the method of \texttt{pair\_audit.rs}. It uses signed
+64-bit integers and counts each pair twice, doubling the single
+terms as well. An independent Python check in
+\texttt{pair\_words.py} reduces by symmetry. Encode the letters
+modulo three and take the cyclic differences in $\{1,-1\}$.
+Permuting letters acts by keeping or negating these differences.
+Thus the orbits of differences are given by rotations, reversal
+and complementation of binary words, subject to zero sum modulo
+three. The score is invariant under all these operations.
+The sum of the orbit sizes after restoring all three choices of
+initial letter is checked against $2^n+2(-1)^n$ before filtering.
+
+The positive minimum contradicts the zero total. The asserted flow
+now follows by using the two connecting arcs as in the proof of
+Theorem~\ref{thm:match14}.
+\end{proof}

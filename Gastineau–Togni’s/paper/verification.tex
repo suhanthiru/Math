@@ -1,0 +1,493 @@
+\section{Verification and the bridge experiment}\label{sec:checks}
+
+\subsection{Independent checks of the finite proof}
+The table in Section~\ref{sec:dense} uses short words so that the
+enumeration, its symmetries and the coloring witnesses can be checked
+separately. The file \file{src/anchors.py} implements the four trees
+in the proof and expands the resulting 66 words. The program
+\file{src/dense.py} starts from a single link at each pair of orders,
+without minimizing the separation of consecutive images. It tests each
+window against the individual edges of the other cycle.
+A separate program, \file{src/full_pairs.rs},
+chooses both sets of linked positions with their initial positions
+fixed, and tries every bijection on the remaining positions. It forms
+the actual two-polygon graph, discards links between adjacent pairs
+on both sides, and tests all edge pairs by intersecting closed
+neighborhoods. It does not prune prefixes or quotient by reflections.
+It examines $113\,913\,690$ dense placements before the adjacency
+test and $23\,560\,448$ after it. The complete list of the 310
+survivors is \file{proofs/words.txt}.
+
+The checker \file{src/audit_local.py} compares this list with the
+symmetry expansion of the table. It constructs all chord matchings,
+giving 33 variants across the 16 rows, and checks the permutations or
+the colors in \file{proofs/local.json}, including port constraints,
+by all-pairs distances. It also checks the twelve expansions.
+The program \file{src/read_tables.py} reads back the printed certificates,
+including the chord orders and the map to $T$, and compares them with
+the checked data. Both checks use only the Python standard library.
+
+For the last gap in Section~\ref{sec:root}, \file{src/gaps.py} tries
+all 560 placements satisfying the gap and adjacency conditions before
+the two end-edge tests. It checks all allowed edge pairs by walks and
+finds 60 placements in the four stated orbits. The program reads the
+12 certificates of Table~\ref{tab:gaps} and checks all 24 combinations
+of chords and boundary changes, including the unchanged colors on
+chords of the first polygon.
+
+\subsection{Formal verification}\label{sec:formal}
+
+Lean~4.24.0 checks Theorem~\ref{thm:main} and the exact obstruction
+statement for arbitrary finite graphs satisfying the hypotheses.
+The project has no package dependencies beyond the Lean distribution.
+The file \file{formal/Network.lean} states twelve results in the namespace
+\file{Network.Subcubic}. The main three are \file{minimum_packing},
+\file{characterization} and \file{gastineau_togni}. The theorems
+\file{prescribed_packing}, \file{fixed_edges} and \file{bridge_packing}
+treat Theorem~\ref{thm:pins}, Corollary~\ref{cor:prescribed} and
+the simultaneous protection of all bridges. The theorems
+\file{root_with_colors}, \file{fixed_with_roots} and
+\file{specified_with_colors} prove Theorem~\ref{thm:root}
+and the endpoint and color assertions of Corollaries~\ref{cor:assigned}
+and~\ref{cor:specified}. The versions \file{root_packing},
+\file{assigned_packing} and \file{specified_bridge} need no
+prescribed colors or input coloring. The middle one of these three
+uses a set of bridges.
+
+\subhead{Statement}
+The vertex and edge types each come with a list containing every
+element exactly once. Each vertex has a list of at most three incident
+edges, without repetition. Every edge belongs to exactly two such
+lists, and two distinct vertices have at most one common edge.
+Connectedness says that a nonempty set closed under adjacency contains
+every vertex. Each exceptional graph is specified by an explicit
+bijection of vertices preserving and reflecting adjacency with the
+corresponding edge list. The fourth color is the empty option in
+an assignment of optional ordinary colors. The predicate
+\file{LinePacking} checks the three matchings and requires every
+line-graph walk joining distinct fourth-color edges to have at least
+four steps. In particular the walks use the original incidence lists.
+The predicate \file{Optimal} compares the number of fourth-color
+edges to the number of blanks of \emph{every} proper partial coloring.
+The other predicate in the conclusion, \file{FullEnds}, gives the
+original degree-three condition.
+
+For the edge prescriptions, \file{ProperAway} ignores incidences
+of edges in $S$. Those labels can be given arbitrary ordinary colors,
+so the minimum cost for this predicate is exactly $\res(G-S)$.
+The assumption \file{OffOptimal} on a proper input coloring says
+its cost is already this small. The kernel proof splits each edge
+of $S$ into two pendant edges and solves the resulting components.
+It checks separation again after restoring $S$. A bridge is defined
+by a cut consisting of that one edge. The proof that any subset of
+bridges can be reinserted at no cost uses one color transposition
+per bridge. For the extra separation the core predicate
+\file{Avoid} excludes equality and adjacency with a special endpoint.
+Two named vertices must be separated by a cut using only deleted
+edges. Thus each remaining component can have at most one.
+
+The optional file \file{interop/MathlibPacking.lean} proves the same
+results for Mathlib's \file{SimpleGraph}. It converts incidence lists,
+walks, counts and graph isomorphisms. Its cubic theorem takes colors in
+\file{Fin 4} and uses \file{G.lineGraph.dist} directly. It also verifies
+the bridge statements using \file{G.IsBridge}, reachability after
+deletion, and distances \file{G.dist} before deletion. It checks
+the relabelings from two explicitly listed graphs on a pentagon and a
+pentagram, with the appropriate triangle expansion for $T$.
+
+For Question~3.8 the theorem \file{above_twelve} treats $k=3$.
+We treat $k\geq4$ separately in \file{interop/Sharpness.lean} by
+constructing inflations of prisms. The theorem \file{question_3_8} verifies
+connectedness, cubicity, unbounded order and the obstruction for
+every $k\geq4$. Its local computation proves the need for an internal
+defect and checks short routes to all three ports. The formal sum
+uses $1+d(a)$ at each directed incidence, so each block contributes
+seven. The theorem \file{bridgeless} constructs detours in the
+prism examples. The more general \file{exact_counts} proves both
+extremal assertions of Theorem~\ref{thm:sharp} for a connected
+inflation described by a pairing of the ports, with no loops or
+multiple edges in the base. It counts ordered pairs, so the optimum
+count is $t$. Lean uses the finite marriage theorem to assign a
+different external edge to each block. This is possible because
+$k$ blocks meet at least $3k/2$ external edges.
+
+The file \file{interop/CycleRank.lean} proves the inequality of
+Theorem~\ref{thm:beta}, including the exceptions. Its version
+of the counting proof cuts at bridges, handles diamonds in place
+by counting the internal spokes of chorded pentagons, and gives
+each cycle one third of a unit per shared external vertex of degree
+three. To prove only
+the inequality it suffices to maximize the number of defect cycles
+having at least one mark. The final statement \file{bounded_packing}
+combines the cubic bound, optimality and separation in Mathlib.
+The file \file{interop/Bridgeless.lean} proves the sharper bound
+$6\res(G)\le |V(G)|$ for bridgeless cubic graphs other than $P$,
+identifying the pair of fully linked pentagons by an explicit model.
+The classification of equality and one unit of slack is proved in
+the text.
+
+\subhead{Proof}
+The proof pads by leaves, using an internal incidence model that
+permits inactive labels during contractions. It constructs a minimum
+coloring, derives its cycle system, proves the switching rules and
+applies \file{Selection.Board.select}. This selection theorem works
+on abstract cyclic orders. Its hypotheses are proved for the actual
+positions of the defect cycles. The proof checks both the interference
+test and the translations of distances through the graph reductions.
+
+For dense pairs the proof derives the length bound, numbers the
+cycles and shows that failure to separate implies the four-slot tests.
+Induction on word extension and kernel evaluation give
+\file{Packing.Dense.classification}. The chord construction is
+proved to include the actual internal spokes of the pair. In addition
+to checking the short table, the formal proof verifies certificates
+for all 578 combinations of anchored word and chord matching. This
+allows the application to use the actual labels in each orientation
+without trusting a relabeling program. The local Boolean checks are
+proved sufficient to insert the colors, reduce to the two-port case,
+or identify an exceptional graph. The proof also checks triangle
+contraction, the twelve expansions, the induction on the smaller
+graph and the removal of the padding. In \file{Packing/Incidence.lean}
+the proof justifies a faster test for ordinary colors by masks of
+occupied vertices. For the exceptions Lean checks that at most
+one special edge is possible. It verifies an exhaustive search by
+ordinary incidence masks after allowing a single blank at each
+possible position and transfers the result to the input model.
+
+For Theorem~\ref{thm:root} Lean also verifies the two extra switches,
+the rank argument with fixed leaf colors, the alternative choices on cyclic
+orders and the reduction to pentagonal partners. The last test,
+\file{no_gap}, handles the oriented gap cases and their chord
+variants. It includes the effect of the interchange outside the
+two cycles. The program \file{src/export_gaps.py} builds the data
+for this proof from the printed table.
+
+The finite evaluations use kernel reduction. Lean reports only
+propositional extensionality, classical choice and quotient soundness
+as axioms for the final results. We also used \file{formal/Replay.lean}
+to replay the core project over a fresh environment with Init and Std.
+This second pass through the same kernel checked $3\,293$ safe total
+declarations, including $2\,170$ theorems. It omitted eleven unsafe
+or partial auxiliaries and found no added axioms.
+The proof does not use SAT output or the census.
+The algorithms and time bounds, the two-edge-cut formula,
+the census and the experimental programs are outside the formal claim.
+The numerical line-distance consequences across a bridge in
+Corollary~\ref{cor:specified} follow in the text from the formal
+endpoint bounds.
+
+\subsection{Experiments on graphs with bridges}
+
+\subhead{An example of transfer}
+Take $P$ minus a vertex, and attach a separate copy of $K_{3,3}$
+with one edge subdivided to each of the three degree-two vertices,
+using bridges to the subdivision vertices. The resulting cubic graph
+has 30 vertices. Each branch needs a defect, since its ten edges
+could not fit into three matchings of size at most three. The
+nine-vertex core also needs a defect. In a three-edge-coloring,
+each color would miss an odd number of vertices, so the three missing
+colors at the attachments would be distinct, giving a three-edge-coloring
+of $P$ after reinsertion.
+
+The entry \texttt{transfer} of \file{proofs/switches.json} attains the
+lower bound four. In its numbering the core cycle is
+$(5,0,1,2,7)$ of type $X$. Positions $2,7$ meet different $Z$-cycles
+through centers $3,4$ at positions $22,29$ respectively. Exchanging
+at $4$ after preparation makes $3$ a position of the changed core cycle,
+turning $3,22$ into a link. This illustrates the switch before imposing
+any type order. The conditional conclusion about a witness two steps
+away is unnecessary for this example.
+
+\subhead{A census with a root constraint}
+This experiment preceded the proof of Theorem~\ref{thm:root}.
+It gives a separate verification on all sides of order at most 19,
+together with their exact resistance distribution by construction.
+
+\begin{prop}\label{prop:census}
+The three constructions below cover all sides through order 19.
+With one input per isomorphism class at each cubic order, their
+resistance counts, including multiplicities, are those of
+Table~\ref{tab:sides}. Every recorded optimum can be attained with
+all special endpoints at distance at least two from the root.
+\end{prop}
+\begin{proof}
+Use the following three constructions. They may generate repeats.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Subdivide any edge of a connected cubic graph of order $s-1$.
+\item Expand the root of a side of order $s-2$ into a triangle, giving
+the two old incident edges distinct ends on it. Its third vertex is
+the new root.
+\item Join the root of a side of order $s-4$ by an edge to one
+degree-two vertex of a disjoint $K_4$ minus one edge. The other
+degree-two vertex becomes the new root.
+\end{enumerate}
+To reverse, suppress the root when its neighbors are nonadjacent.
+Otherwise these neighbors form a triangle with it. If their external
+neighbors differ, contract that triangle. If they coincide, this fourth
+vertex has just one further edge. Removing all four vertices gives
+the smaller side of (c). Each inverse preserves simplicity and
+connectedness, proving coverage inductively.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$s$& Cubic inputs at $s-1$& Side occurrences & $\res=1$ & $\res=2$ & $\res=3$\\
+\midrule
+5 &1&6&6&0&0\\
+7 &2&24&24&0&0\\
+9 &5&90&90&0&0\\
+11&19&399&398&1&0\\
+13&85&2\,019&2\,014&5&0\\
+15&509&13\,107&13\,065&42&0\\
+17&4\,060&112\,566&112\,236&327&3\\
+19&41\,301&1\,240\,800&1\,238\,197&2\,581&22\\
+\bottomrule
+\end{tabular}
+\caption{Side occurrences by resistance, including repetitions by
+construction. All witnesses meet the stronger root condition.}
+\label{tab:sides}
+\end{table}
+
+The cubic inputs in Table~\ref{tab:sides} were checked as described
+below. For each of the $1\,369\,011$ side occurrences,
+\file{src/bridge.rs} saves the edge colors in lexicographic edge order.
+The file \file{src/verify_bridge.py} independently reconstructs each
+occurrence and checks matching incidences, all forbidden endpoint
+distances, and the root constraint.
+
+For optimality, put $s=2h+1$. A side has $3h+1$ edges, so three
+matchings of size at most $h$ leave at least one defect. For a
+witness of size $r=2$ or $3$, any better partial coloring would
+color at least $3h+1-(r-1)>3(h-1)$ edges. One of the three
+matchings would have size $h$. The checker \file{src/lower.py}
+enumerates all such matchings $M$ by choosing the one missed vertex,
+then pairing the first remaining vertex in turn with each remaining
+neighbor and recursing.
+
+Only the missed vertex can have degree three in the complement of
+$M$. If it does, one incident edge must be dropped, so try each
+such edge and charge one deletion. In the remaining union of paths
+and cycles exactly one more deletion per odd cycle is necessary and
+sufficient for two colors. For each $M$ the total charge is at
+least $r$. In all, the check examined $460\,394$ near-perfect
+matchings. The lower bound imposes no separation or root condition.
+
+Joining two sides requires only permuting the ordinary colors to
+align the missing colors. Across the chosen bridge, special endpoints
+on different sides are at distance at least $2+1+2=5$. Restriction
+to the two sides proves optimality of the joined solution.
+The four order-24 splits are $5+19$, $7+17$, $9+15$, and $11+13$.
+\end{proof}
+
+\subhead{Checking the cubic inputs}
+Here is a direct coverage argument for \file{src/cubic.rs}. Begin with
+$K_4$. A graph with a bridge is obtained by joining smaller sides.
+For a bridgeless graph with a triangle having three distinct external
+neighbors, contract the triangle. Its inverse is included by subdividing
+two incident edges and joining the two new vertices. For a triangle-free
+graph delete any edge and suppress its two ends. No multiple edge is
+created, and the graph stays connected. Its inverse uses the same
+construction on two distinct edges.
+
+Otherwise there is a diamond, a $K_4$ minus an edge, unless the graph
+is $K_4$ itself. The two tips have distinct external neighbors $x,y$,
+since a common one would have a bridge as its third edge. If $x,y$
+are nonadjacent, replace the diamond and its incident edges by $xy$.
+The generator includes the inverse. If $xy$ exists, delete $xy$ and
+suppress $x,y$. At each of these vertices the remaining neighbors are
+nonadjacent, since one is a tip with all other neighbors internal to the
+diamond. The two suppressed edges are distinct, and bridgelessness
+guarantees connectedness after the initial deletion. This finishes
+the induction. Suppression of an edge's two ends in the triangle-free
+case also gives two distinct edges, since the ends have no common
+neighbor.
+
+We used a second, labeled count as a safeguard. Let $A(a,b,c)$ count
+simple graphs on specified labels with residual degrees $1,2,3$ in
+the indicated multiplicities, ignoring degree-zero labels. Set
+$A(0,0,0)=1$. Remove a fixed label of largest positive degree $d$,
+leaving counts $a',b',c'$. Sum
+\[
+ \binom{a'}i\binom{b'}j\binom{c'}k
+ A(a'-i+j,b'-j+k,c'-k)
+\]
+over feasible $i+j+k=d$. This chooses the neighbors of the removed
+label exactly once. For the connected labeled cubic count $C_n$,
+separating the component of one specified label gives
+\[
+ C_n=A(0,0,n)-\sum_{\substack{4\le j<n\\ j\ \mathrm{even}}}
+ \binom{n-1}{j-1} C_j A(0,0,n-j).
+\]
+For each even order from four through 18 the lists are pairwise
+nonisomorphic by a second canonical labeling (BLISS), with
+automorphism orders checked by VF2. In every case
+$\sum_G n!/\lvert\Aut(G)\rvert=C_n$.
+At order 18 this is $187\,663\,723\,374\,359\,232\,000$ labeled graphs.
+The side check needs no isomorphism filtering.
+
+\input{bridgecount}
+
+\subsection{Exact solver and reproducibility}
+For each edge the Boolean encoding uses four variables and exactly
+one true variable. Distinct incident edges cannot both take the same
+ordinary color. A pair at line-graph distance at most three cannot both
+take the fourth color. These clauses in both directions express
+precisely the required coloring. On the two exceptions a second program
+compares the input edge lists to the pentagon and pentagram model and
+its triangle expansion. It reconstructs every clause from the
+incidence and closed neighborhoods of endpoints and checks each
+proof addition by unit propagation after negating the proposed clause.
+Deletion hints are ignored and the last checked addition is empty.
+There are 300 clauses and 585 additions for $P$, and 387 clauses and
+1260 additions for $T$. The direct argument in Section~\ref{sec:main}
+is independent of these computations.
+
+We also compared satisfiability to direct enumeration of the fourth
+class followed by a three-color search on the remaining edges. The
+224 inputs comprise the connected simple subcubic graphs of orders
+two through seven in the NetworkX atlas, followed by the cubic lists
+of orders four through twelve. Some inputs occur in both collections.
+The three tests on each graph allowed the fourth color everywhere,
+nowhere or away from the edges at vertex zero. All 672 decisions agreed.
+
+\subhead{Constructive check}
+The program \file{src/construct.py} implements the conversion of
+Theorem~\ref{thm:algorithm}. Starting with all edges blank on the
+$45\,982$ cubic inputs through order 18, it reported precisely the two
+exceptions and produced $45\,980$ packings. Each color string is
+stored in the same order as its graph in the cubic list.
+The independent checker \file{src/verify_construct.py} constructs
+line-graph adjacency lists and checks all walks up to length three
+from each special edge by successive neighborhood expansion.
+It checks the two negative outputs by explicit isomorphism to the SAT
+instances. Tests with prescribed colors also exercise the local
+reductions and check the input budget, including all six ordered
+distinct boundary assignments for each oriented two-port case.
+As a further test we used \file{src/challenge.py} on 591 graphs with
+both blank and partially colored starts. This includes random instances
+through order 500, repeated triangle expansions, and open and closed
+chains of copies of $P$ and $T$ with one edge removed from each copy.
+
+For the boundary theorem we used \file{src/test_boundary.py} to
+enumerate the possible sets of absent colors at minimum cost. We
+tested all nonempty connected subcubic graphs in the atlas through
+order seven and all connected results of deleting a vertex, an edge
+or two edges from a cubic input of positive resistance through order
+14. Counting repeats this gave $148\,033$ feasible patterns on
+$8\,746$ inputs. For each pattern the program gave one corresponding
+minimum coloring to \file{src/boundary.py} and verified the output
+by line-graph walks and by checking the missing colors at every
+deficient vertex. On the same inputs, \file{src/test_joint.py}
+compares the set of all feasible patterns to the patterns realizable
+by optimal packings avoiding a chosen closed neighborhood, for every
+possible deficient root. It also checks the constructive outputs.
+There are $554\,227$ pattern and root combinations.
+
+We also tested \file{fix_edges} in \file{src/boundary.py}.
+The program \file{src/test_fixed.py} computed unrestricted optima
+before and after every one- and two-edge deletion on the 41 cubic
+inputs of positive resistance through order 14. Of 834 single
+deletions, 41 preserved resistance, as did 22 of 8115 double deletions.
+In each such case we checked the prescribed colors, the absence of
+special edges at their endpoints, optimality and separation. These
+include 14 cases where the graph remained connected. A second test
+fixed all bridges simultaneously on the $1\,655$ cubic inputs with
+a bridge through order 18, using the stored minima. With the prescribed
+colors we also tested every assignment of one deficient root to each
+remaining component. This gave 108 assignments for the single and
+double deletions above, and $1\,730$ for deletion of all bridges.
+
+For the rooted algorithm, \file{src/test_rooted.py} tests all 560
+placements above and exercises the local improvements on 48 inputs
+with prescribed exterior paths and colors. For the same small graphs
+as in the boundary test we used each possible root, starting both
+blank and with one minimum partial coloring. This gave $31\,404$
+graph and root choices, counting repeats. The tests also cover
+all $1\,369\,011$ side occurrences through order 19 with both
+starts, and 153 larger examples through
+order 513.
+
+Finally \file{src/test_bridge_roots.py} checks the implementation of
+Corollary~\ref{cor:bridgealg}. It identifies bridges by edge deletion,
+compares these to the algorithm's depth-first search and checks all
+vertex distances by the Floyd--Warshall algorithm. We tested each of
+the $1\,739$ choices of a bridge on the cubic inputs through order 18,
+with both starts and also with prescribed colors. On the seven graphs of resistance four at order 24
+we tested all 32 choices of a bridge and all 264 assignments of one
+root per component over all nonempty subsets of bridges. The file
+\file{proofs/bridge_roots24.tsv} records two optimal packings per
+specified bridge, the second with the bridge colors retained.
+
+A separate run of \file{src/optimal.rs} gives minimum-size witnesses
+for all $45\,980$ positive cubic inputs. These are in the
+\file{.min} files, while the outputs from blank starts are in
+the \file{.pack} files. The same matching check applies to a cubic
+input on $2h$ vertices. Every recorded optimum has size at most
+three, so any better partial coloring would use more than $3(h-1)$
+ordinary edges and contain a perfect matching. The complement
+is a union of cycles. The search examined $27\,175$ perfect matchings
+and verifies the minima independently of the conversion algorithm.
+
+\subhead{Graphs with degrees two and three}
+We separately tested Theorem~\ref{thm:beta} on all $1\,142\,786$
+connected simple graphs of orders three through sixteen with degrees
+in $\{2,3\}$. At fixed order generate in increasing order of the
+number of degree-two vertices. If two of these vertices are
+nonadjacent, adding the edge between them gives an earlier graph,
+so the reverse step is just deletion of a $3$--$3$ edge.
+Otherwise they form a clique. With zero or one such vertex we
+already have the cubic or side lists. With three the graph is
+a triangle. With two, suppress one of them if its neighbors are
+nonadjacent, giving a side. Otherwise remove the triangle and its
+single outgoing edge to recover a smaller side.
+
+At order $n$ with $d$ vertices of degree two the labeled total is
+$\binom nd A(0,d,n-d)$. Subtract disconnected graphs as before by
+the size of the first component and the number of degree-two
+vertices it contains. The generator \file{src/rank.rs} and checker
+\file{src/verify_rank.py} agree with this count in every layer
+after checking distinctness and automorphisms with BLISS and VF2.
+The checker verifies the packing witnesses and searches separately
+for partial three-edge-colorings with fewer blanks, with unrestricted
+deletions. It tests both directions of the two classifications
+after computing bridges. The run is included in \verb|--stress|
+and reconstructs its certificates in the scratch directory.
+
+\subhead{Commands}
+For a short reproduction of the finite proof use the following
+commands from the distribution root with Python~3.12, Rust and Lean~4.24.0.
+\begin{quote}\small
+\begin{verbatim}
+python src/dense.py
+rustc --edition 2021 -O src/full_pairs.rs -o full_pairs
+./full_pairs
+python src/anchors.py
+python src/audit_local.py
+python src/read_tables.py
+python src/gaps.py
+python src/export_gaps.py --check
+python src/check_unsat.py
+python src/sharp.py
+python src/test_boundary.py
+python src/test_joint.py
+python src/test_fixed.py
+python src/test_rooted.py
+python src/test_bridge_roots.py
+python src/verify_construct.py
+python src/lower.py
+python src/verify_bridge.py 19
+python src/verify24.py
+python src/extremal.py --compare
+cd formal
+lake build
+lake env lean --run Replay.lean
+\end{verbatim}
+\end{quote}
+These Python checks require no external packages. On Windows use
+\file{full_pairs.exe}. The distribution includes a complete command
+file \file{reproduce.py} for the independent census, solver runs,
+formal proofs and manuscript build. In particular, \file{src/verify24.py}
+alone checks the labeled count identities. Add \verb|--independent| to
+reconstruct the graphs, verify their packings and rerun BLISS and VF2
+with the Python package \file{igraph}.

@@ -1,0 +1,10 @@
+Order-24 extremes: 32 specified bridges, 264 assignments over all nonempty bridge subsets.
+Through 4 []
+Through 6 []
+Through 8 []
+Through 10 [('bridges', 1), ('graphs', 1)]
+Through 12 [('bridges', 5), ('graphs', 5)]
+Through 14 [('bridges', 35), ('graphs', 34)]
+Through 16 [('bridges', 231), ('graphs', 220)]
+Through 18 [('bridges', 1739), ('graphs', 1655)]
+Simultaneous bridge checks with and without preserved colors passed.

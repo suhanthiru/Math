@@ -1,0 +1,15 @@
+NEW stretch fixed 0 43/37 n 20 denom 2 {'base': 11, 't': 3945, 'method': 'stretch', 'serial': 0, 'trial': 1, 'binary': True, 'units': 14, 'excess': 6}
+NEW stretch true 0 43/37 n 20 denom 2 {'base': 11, 't': 3945, 'method': 'stretch', 'serial': 0, 'trial': 1, 'binary': True, 'units': 14, 'excess': 6}
+NEW stretch force 0 6/5 n 20 denom 2 {'base': 11, 't': 3945, 'method': 'stretch', 'serial': 0, 'trial': 1, 'binary': True, 'units': 14, 'excess': 6}
+stretch 1 elapsed 2.59
+NEW stretch force 17 4/3 n 17 denom 2 {'base': 10, 't': 215, 'method': 'stretch', 'serial': 17, 'trial': 18, 'binary': True, 'units': 12, 'excess': 5}
+NEW stretch fixed 18 106/91 n 19 denom 2 {'base': 9, 't': 49, 'method': 'stretch', 'serial': 18, 'trial': 19, 'binary': True, 'units': 14, 'excess': 5}
+NEW stretch true 18 106/91 n 19 denom 2 {'base': 9, 't': 49, 'method': 'stretch', 'serial': 18, 'trial': 19, 'binary': True, 'units': 14, 'excess': 5}
+stretch 21 elapsed 8.85
+NEW stretch true 24 35/29 n 17 denom 3 {'base': 11, 't': 1396, 'method': 'stretch', 'serial': 24, 'trial': 25, 'binary': True, 'units': 11, 'excess': 7}
+NEW stretch fixed 32 95/81 n 18 denom 2 {'base': 9, 't': 9, 'method': 'stretch', 'serial': 32, 'trial': 33, 'binary': True, 'units': 14, 'excess': 4}
+stretch 41 elapsed 13.83
+NEW stretch fixed 42 35/29 n 19 denom 2 {'base': 9, 't': 53, 'method': 'stretch', 'serial': 42, 'trial': 43, 'binary': True, 'units': 14, 'excess': 5}
+NEW stretch fixed 43 157/127 n 18 denom 2 {'base': 9, 't': 3, 'method': 'stretch', 'serial': 43, 'trial': 44, 'binary': True, 'units': 15, 'excess': 3}
+NEW stretch true 43 157/127 n 18 denom 2 {'base': 9, 't': 3, 'method': 'stretch', 'serial': 43, 'trial': 44, 'binary': True, 'units': 15, 'excess': 3}
+SAMPLE stretch cases 48 seed 331427 forced? True best {'fixed': ('157/127', 43), 'true': ('157/127', 43), 'force': ('4/3', 17)} summary {2: 30, 'binary': 47, 4: 2, 3: 16, 'positive': 7} seconds 15.79

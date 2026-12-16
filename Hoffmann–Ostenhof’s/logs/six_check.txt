@@ -1,0 +1,16 @@
+full flow replay empty 172 258
+full flow replay 0 746 1118
+full flow replay 1 690 1033
+full flow replay 2 1034 1548
+full flow replay 3 720 1077
+full flow replay forest 3246 4861
+full flow replay ball 8888 13287
+total white deletion witnesses 23182
+example,n,connected_fours,pairs_tested
+empty,172,1204,6804
+0,746,5222,30912
+1,690,4830,28560
+2,1034,7238,43008
+3,720,5040,29820
+forest,3246,22722,135912
+ball,8888,62216,372876

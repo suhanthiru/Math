@@ -1,0 +1,11 @@
+OK n 12 k 9 blocks 868664 extra 9846 active 16797 full 24190 orbits 23915 seconds 2.69 labelled 345552811319628 den {2: 154, 3: 10912, 4: 8478, 5: 2886, 6: 1141, 7: 232, 8: 98, 9: 14}
+BOUND n=12 k=9 target=13/10 pure=0 fallback=0
+n=12 k=9 points=24190 no-extra=24190 fail=0 terms=315799 pivots=505585 prices=0 seconds=5.58
+NO_THREE n=12 k=9 load=13/10 at=0
+OK n=12 k=9 points=24190 denom<=9 three-unit=0 extra-double=0 terms=315799 maxterms=18 maxmass=42190 saturated=0 seconds=1.15
+OK n 13 k 9 blocks 1632946 extra 24787 active 158051 full 316742 orbits 312777 seconds 14.20 labelled 8462980942274430 den {2: 3431, 3: 134757, 4: 112500, 5: 40749, 6: 16187, 7: 3270, 8: 1578, 9: 216, 10: 80, 12: 7, 14: 2}
+BOUND n=13 k=9 target=13/10 pure=1771 fallback=0
+n=13 k=9 points=316742 no-extra=316714 fail=0 terms=4069724 pivots=6530245 prices=32 seconds=163.33
+NO_THREE n=13 k=9 load=13/10 at=2
+OK n=13 k=9 points=316742 denom<=14 three-unit=1771 extra-double=28 terms=4069724 maxterms=19 maxmass=36126 saturated=1771 seconds=29.02
+OK n 14 k 9 blocks 2046782 extra 39893 active 550593 full 1834656 orbits 1799238 seconds 34.88 labelled 147909783205969785 den {2: 36380, 3: 741672, 4: 641522, 5: 244833, 6: 100706, 7: 20872, 8: 10875, 9: 1435, 10: 801, 11: 32, 12: 94, 14: 16}

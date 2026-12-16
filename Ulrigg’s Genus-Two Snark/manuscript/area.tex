@@ -1,0 +1,92 @@
+\section{Locating a pentagon}\label{sec:area}
+
+The girth result allows all the short cycles to be at the site.
+We can force a pentagon away from it if we take a smallest example.
+
+\begin{theorem}\label{thm:interior}
+If a square patch with support $\AD$ exists, every such patch of
+minimum order has an interior vertex of degree five. Consequently
+$Y$ has a pentagon avoiding both endpoints of its mark.
+\end{theorem}
+
+Indeed the link of an interior five gives five distinct incident
+triangles in cyclic order, hence the claimed cycle. In this
+argument we use $|V(Y)|\ge36$ from the independently obtained
+catalogue bound in Sections~\ref{sec:search} and \ref{sec:expand}.
+The calculation for that bound does not use Theorem~\ref{thm:interior}.
+
+\begin{lemma}\label{lem:area}
+In a simplicial disk with boundary of length $b$, suppose the sum
+of $\max(6-d,0)$ over the interior vertices is at most $h<6$.
+The number of triangles is at most $b^2/(6-h)$.
+\end{lemma}
+\begin{proof}
+Induct on the number of triangles with $s=6-h$. A disk without
+interior vertices satisfies $b-2\le b^2/s$. For a chord split the
+disk into two disks of perimeters $i,j$ with $i+j=b+2$. Then
+$i^2+j^2\le b^2$ except at $i=j=3$. In that case if either triangle
+disk has interior vertices, it uses at least three units of positive
+defect by the disk curvature formula. At most one can do so. The
+bound $1+9/s\le16/s$ suffices in that case.
+
+Otherwise the disk is chordless with interior vertices. The frontier
+after deleting the boundary has length
+\[
+      b'=\sum_{\partial}(d-3)
+        =b-6+\sum_{\rm int}(6-d)\le b-s .
+\]
+Indeed around each boundary vertex read the path of its interior
+neighbors. Consecutive paths meet at the third vertex on their
+common boundary edge. Their concatenation is the outer walk of
+the remaining connected graph, counting bridges twice. It can be
+a single point. The removed triangles number $b+b'$, one per old
+boundary edge and one per step on these paths. Splitting the walk
+at repeated vertices gives disks and possibly single edges. The
+disks have total perimeter at most $b'$ and inherit the defect
+bound. Thus the area is at most $b+b'+(b')^2/s\le b^2/s$.
+\end{proof}
+
+\begin{lemma}\label{lem:before}
+In a smallest patch $X$ with support $\AD$ there are at most two rim
+vertices of degree four. If there is no interior five, every
+interior degree is at least six.
+\end{lemma}
+\begin{proof}
+Write $n=|V(Y)|$, so $X$ has $n-2$ triangles. We have minimum
+degree at least four by the argument in Section~\ref{sec:five}.
+At most two corners of $Q$ have degree four. Otherwise choose three
+consecutive such corners $a,b,c$. Let $u,p,w,v$ be the third vertices
+of the triangles at $ab,bc,cd,da$ respectively. All four are
+interior. Consecutive ones are different by the degrees of the
+corners (including the lower bound four at $d$). If $u=w$, the
+link at $p$ closes on $b,c,u$ and $p$ has degree three. Likewise
+$p=v$ is impossible by the link at $u$. Hence $d,w,p,u,v$ is the
+simple boundary of $Q$ with seven triangles attached, namely the
+four at rim edges and the three between them at $a,b,c$. This was
+excluded by the five-cut argument of Section~\ref{sec:five}.
+Indeed the cut avoids $m$ and has nine vertices on that side
+and at least $27$ on the other side. It is cyclic by counting
+slots, and the dependent case of Corollary~\ref{cor:nine}
+is impossible as well.
+
+Suppose now there is no interior five. There is no interior four. Otherwise its star and both diagonals
+give a $K_5$ by Lemma~\ref{lem:K5}. Cone $Q$ to a new vertex.
+The four triangles of the star are faces of the $K_5$ map and the
+rest is one disk of perimeter eight. In fact the regular neighborhood
+of $K_5$ has genus one by nonplanarity and Euler's formula gives
+five complementary disks of total perimeter twenty. Cut open the
+remaining disk, duplicating boundary occurrences. It is simplicial,
+since the original complex was simple and each diagonal has its two
+sides separated by the cut. At a link vertex the diagonal separates
+the two sectors outside the star. By Corollary~\ref{cor:once} the
+only possible positive interior defects of this disk come from the
+cone center (two) and at most two rim fours increased to fives.
+Thus the disk has at most $64/2=32$ triangles by Lemma~\ref{lem:area}.
+But it has $(n-2)+4-4=n-2\ge34$.
+\end{proof}
+
+Suppose that Theorem~\ref{thm:interior} fails for $X$. The rim
+must have a vertex of degree four by Theorem~\ref{thm:collar}.
+We prove the required contradiction in the next two sections.
+Appendix~\ref{sec:evenfamily} provides a separate route for the
+special case of an even interior.

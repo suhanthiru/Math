@@ -1,0 +1,224 @@
+\section{A prescribed deletion and three-unit cuts}\label{sec:mark}
+
+Call a compulsory law at multiplier $4/3$ a \emph{cover}. Use reduced
+multiplicities. Call a cover \emph{balanced} if every unit has mean
+$4/3$, equivalently is single with probability $2/3$ and doubled
+otherwise. For a set $D$ of units say the law \emph{permits deletion}
+of $D$ if, in each supported row, removal of \emph{all copies of any one}
+edge in $D$ leaves the graph connected. The other edges of $D$ stay
+in that row.
+
+\begin{theorem}\label{thm:ports}
+The following statements hold for every feasible point in the indicated ranges.
+\begin{enumerate}
+\item Up to excess $\portRange$, for each specified unit there is
+a balanced cover permitting its deletion. A balanced cover exists also
+when there are no units.
+\item Up to excess $\tripleRange$, for each specified three-unit cut
+there is a balanced cover permitting deletion of its three edges in
+the same law.
+\end{enumerate}
+The law can depend on the specified unit or cut.
+\end{theorem}
+
+\begin{proof}
+The two additional tests use \eqref{eq:walk}. A record consists
+of a mask $D\subseteq U$ and a distribution. The independent
+program \file{src/check_marked.c}, compiled with \texttt{BALANCE\_ALL},
+checks the point as in \cref{sec:enum}, all loads and parity, and
+$3\sum_i a_i w_i(e)=4M$ for every $e\in U$.
+For every row and $e\in D$ it merges the components on the support
+with $e$ omitted and requires one component. Each record has a
+nonempty $D$. In the first test all units must be covered by the
+union of recorded masks. In the second test, compiled with
+\texttt{TRIPOD} as well, each three-unit cut must lie in at least
+one mask. The lists in \file{cert/balanced} and \file{cert/three}
+pass these tests up to the stated ranges. At excess nine the
+first test covers $210\,936\,472$ marked positions with
+$162\,652\,542$ laws containing a total of $1\,795\,333\,873$
+weighted rows. The second test accounts for all $1\,955\,878$ occurrences of three-unit
+cuts before taking weighted orbits. In the first test a point
+without units uses the closed certificate.
+
+For a nonvertex take a decomposition on its support face. The named
+units stay fixed. A three-unit cut stays exactly the same. On reduction,
+a specified unit lies on one suppressed path. After lifting and deleting
+the specified link the remaining stubs attach to endpoints joined
+by the remainder of the core. The three crossings of a specified cut
+lie on distinct paths by \cref{lem:suppress}, so the argument applies
+to each. A tour admits the balanced law with probabilities $2/3,1/3$
+on the single and doubled cycle. It allows any single deletion and
+has no three-unit cut. Average the lifted laws.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:marked}]
+For a feasible path vector $g$, adding a unit $st$ gives a closed
+feasible point. Thus $g_{st}=0$ by the pair bound. Its closure has
+excess one larger than that of $g$. Apply \cref{thm:ports} with mark
+$st$, then remove all copies of the mark.
+With probability $2/3$ the remaining graph is connected with odd
+vertices $s,t$, and with probability $1/3$ it is connected and even.
+In the first case shortcut an Euler trail, retaining $s$ first and
+$t$ last, omitting any intermediate visits to either terminal. In
+the second case shortcut an Euler circuit. Taking expectations gives
+$(2P+C)/3\le 4cg/3$, as in Wang's marked reduction \cite{Wang}.
+For two vertices the inequality holds with equality under the usual
+doubled-edge convention.
+\end{proof}
+
+\paragraph{The three-edge boundary.}
+On a three-unit cut every row of a cover has exactly one double and
+two singles. Indeed the total is even, at least four, and at most four
+in expectation. Each edge is doubled with probability $1/3$. On
+either shore each component has positive even incident multiplicity
+at the cut. Therefore both singles lie in the same component and
+the only possible additional component carries the double.
+Deleting a single edge never disconnects an even graph. Deleting
+the double preserves connectivity precisely if both shores were
+internally connected. The second part of \cref{thm:ports} therefore
+provides a connected law on either shore conditional on the choice
+of the double.
+
+\begin{proposition}[Composition]\label{prop:join}
+Starting with a point admitting a balanced cover, repeat any number
+of the following operations.
+\begin{enumerate}
+ \item Subdivide a unit.
+ \item Delete a unit $uv$ and the specified unit $st$ of a disjoint
+ point with a balanced cover permitting deletion of $st$. Add units
+ $us,tv$.
+ \item At a cut of three units replace one shore by one shore of
+ a disjoint point with a balanced cover permitting deletion on a
+ specified three-unit cut. Use any bijection of the three ports.
+\end{enumerate}
+Each result is feasible and has a balanced cover.
+\end{proposition}
+\begin{proof}
+Subdivision is immediate. For the second operation a cut splitting
+both vertex sets has weight at least one inside each, by the original
+cut inequalities. If only one is split, the attachments pay at least
+the weight of its removed edge across that division. The cut between
+the sets costs two. In the third operation any internal division of
+a shore with $a$ ports on one side has internal cut weight at least
+$\max(2-a,2-(3-a))\ge1$ by applying the original constraints to
+both parts. If both shores split this suffices. Splitting just one
+recovers an old cut, and the whole-shore cut costs three. Port endpoints
+are distinct, since moving a common endpoint of two units across
+a three-unit cut would leave a cut of value one. Degrees are unchanged.
+
+In the two-edge operation sample the inserted law conditional on the
+multiplicity of $st$ equaling the old multiplicity of $uv$. Give both
+attachments that multiplicity. In the three-edge operation condition
+on the same doubled port. In either case the distributions of these
+states agree and the new shore is connected internally. It joins all
+remaining components since each touches an attachment. Parities
+are unchanged and the internal loads are preserved by conditioning
+and averaging.
+\end{proof}
+
+\subsection{Consequences for a minimal obstruction}\label{sec:caps}
+
+For a shore $S$ of a cut of $b=2$ or $3$ units, write
+$j(S)=|E(G[S])|-|S|$. For $b=2$ close it by adding a unit between
+its two ports. For $b=3$ attach the three ports to a fresh triangle
+by distinct unit links and give the triangle edges weight $1/2$.
+Call these the capped shores. We use the two-edge cap only for
+distinct port endpoints and $|S|\ge3$, conditions automatic for
+cores of minimum degree three. For two ports the internal division
+inequality is $\max(2-a,a)$ and the new link contributes one when
+$a=1$. This proves feasibility, including that the new unit cannot
+be parallel to an old positive link by the pair bound.
+The three-port cap is feasible by the cut calculation of
+\cref{prop:join} applied to the two-triangle example. Their respective
+excesses are $j(S)+1$ and $j(S)+3$.
+
+\begin{corollary}\label{cor:obstruction}
+If a violation of the compulsory bound exists, take one of minimum
+excess and reduce to an extreme core. It has neither
+\begin{enumerate}
+\item a three-unit cut with $1\le j(S)\le\the\numexpr\tripleRange-3\relax$ on one shore, nor
+\item a two-unit cut with $4\le j(S)+1\le\portRange$ on one shore.
+\end{enumerate}
+Without minimality, if both caps in a given construction satisfy
+the corresponding bounds of \cref{thm:ports}, the original point has
+a balanced cover. In particular this last assertion permits excesses
+up to $\the\numexpr 2*\portRange\relax$ for the two-edge operation and $\the\numexpr 2*\tripleRange-3\relax$
+for the three-edge operation, subject to the individual cap bounds.
+\end{corollary}
+\begin{proof}
+Reduction to an extreme core is legitimate by the decomposition
+following \cref{lem:suppress}. Put $T=V\setminus S$.
+In the first case the cap of $T$ has excess $k-j(S)<k$ and hence
+has a cover by minimality. Its cut distribution is forced.
+Insert $S$ using the simultaneous deletion law of its own cap.
+The proof of \cref{prop:join} gives a cover without any need for
+balance away from this cut.
+
+For the second case the cap of $T$ has excess $k-(j(S)+1)$.
+We need its new unit to be balanced. Replace this unit by the
+two-edge operation with the ordinary two-triangle example, cutting
+one of its three units. This adds three to the excess, so the
+result still has smaller excess. In a compulsory cover the two
+attachments have the same parity by their two-edge cut and hence
+the same reduced multiplicity. They are balanced, since each
+belongs to the three-unit cut about one of the two triangles.
+Project the gadget to the former unit with this multiplicity.
+Connectivity survives, as a passage through the gadget can only
+join its endpoints or return to the same endpoint. This gives the
+required balance. Now insert $S$ by the first part of \cref{thm:ports}
+and the two-edge coupling. The assertion without minimality follows
+directly from \cref{prop:join}.
+\end{proof}
+
+\paragraph{Sharpness of the quantifiers.}
+On the rim of an eight-cycle put weight $1/2$ and add the four
+antipodal chords of weight one. A deficient cut would require a
+proper rim interval invariant under a half turn. A perturbation
+alternates on the rim, and the tight cut around $\{0,1,4,5\}$ in
+cyclic order kills it. This is an extreme point.
+Suppose one law permits deletion of \emph{every} chord.
+In any row each vertex must have positive incident rim multiplicity.
+With only four rim copies they form a perfect matching, which even
+together with all chords gives two disjoint squares. With five rim
+copies each bipartition class on the rim has degrees $2,1,1,1$
+from rim edges. The endpoints of an antipodal chord are in the
+same class and must have equal rim parity, which is impossible.
+Thus at least six rim copies are needed, whereas their budget is
+$16/3$. This disproves simultaneous deletion for arbitrary sets,
+even without compulsory use of the chords.
+
+\subsection{Two equivalences}
+
+The universal conjecture would imply balanced covers permitting
+each prescribed single deletion separately.
+First obtain compulsory covers by \cref{lem:finite}. Replace all units
+by two-triangle gadgets as in \cref{cor:obstruction} and project to
+balance every unit. For a mark $st$, arrange $r\ge3$ copies with the
+mark removed in a ring, joining $t_i$ to $s_{i+1}$ by units.
+Repeated two-edge composition proves feasibility. Take a balanced
+cover. All joining multiplicities coincide by parity. At most one
+copy is internally disconnected in a row. Each of its components
+must contain a seam endpoint, and two such interruptions would
+separate the ring. Choose a uniform copy and restore its mark with
+the common multiplicity. The result is connected and even, balanced,
+and fails the deletion test with probability at most $1/r$.
+A convergent subsequence in the finite probability simplex gives
+the claim. The converse follows by shortcutting, including ordinary
+covers at points with no units.
+
+There is a precise weaker condition on a three-port shore that
+suffices for arbitrary joins. Use a law of interior multigraphs with
+the same internal budgets, compulsory units, two singles and a
+uniform doubled port, requiring every component to meet the boundary,
+and even degrees counting the ports. Conditional on each doubled
+port, allow internal disconnection with probability at most $1/2$.
+This condition is equivalent to a compulsory cover of the graph
+formed from two identical shores with corresponding ports joined.
+In one direction symmetrize the cover under interchanging the copies.
+They cannot both be disconnected in the same row, since the two
+components carrying just the double would be separated from the
+single ports. Conversely for each doubled port couple the two
+disconnection events disjointly, possible since their probabilities
+sum to at most one. The connected shore joins everything.
+The same sufficiency works on different shores. This equivalence
+does not infer always-connected shores from the conjecture.

@@ -1,0 +1,10 @@
+PORT_TEST {(2, 'inputs'): 1424, (2, 'marks'): 6906, (2, 'triples'): 375, (3, 'inputs'): 2540, (3, 'marks'): 12725, (4, 'inputs'): 1036, (4, 'marks'): 5302, (4, 'triples'): 22} 59.2
+PORT_TEST {(2, 'inputs'): 2126, (2, 'marks'): 10554, (2, 'triples'): 505, (3, 'inputs'): 5262, (3, 'marks'): 27249, (4, 'inputs'): 2612, (4, 'marks'): 13793, (4, 'triples'): 50} 119.84
+PORT_TEST {(2, 'inputs'): 2672, (2, 'marks'): 13269, (2, 'triples'): 568, (3, 'inputs'): 8025, (3, 'marks'): 41298, (4, 'inputs'): 4303, (4, 'marks'): 22604, (4, 'triples'): 74} 192.92
+PORT_TEST {(2, 'inputs'): 3251, (2, 'marks'): 16120, (2, 'triples'): 651, (3, 'inputs'): 10782, (3, 'marks'): 55293, (4, 'inputs'): 5967, (4, 'marks'): 31300, (4, 'triples'): 102} 270.48
+PORT_TEST {(2, 'inputs'): 3819, (2, 'marks'): 18954, (2, 'triples'): 723, (3, 'inputs'): 13498, (3, 'marks'): 69160, (4, 'inputs'): 7683, (4, 'marks'): 40261, (4, 'triples'): 130} 343.1
+PORT_TEST {(2, 'inputs'): 4385, (2, 'marks'): 21854, (2, 'triples'): 812, (3, 'inputs'): 16290, (3, 'marks'): 83412, (4, 'inputs'): 9325, (4, 'marks'): 48879, (4, 'triples'): 157} 413.3
+PORT_TEST {(2, 'inputs'): 4919, (2, 'marks'): 24525, (2, 'triples'): 854, (3, 'inputs'): 19058, (3, 'marks'): 97609, (4, 'inputs'): 11023, (4, 'marks'): 57809, (4, 'triples'): 193} 474.41
+PORT_TEST {(2, 'inputs'): 5561, (2, 'marks'): 27816, (2, 'triples'): 977, (3, 'inputs'): 21811, (3, 'marks'): 111986, (4, 'inputs'): 12628, (4, 'marks'): 66282, (4, 'triples'): 226} 541.23
+PORT_TEST {(2, 'inputs'): 6577, (2, 'marks'): 33579, (2, 'triples'): 1195, (3, 'inputs'): 24480, (3, 'marks'): 127052, (4, 'inputs'): 13943, (4, 'marks'): 73740, (4, 'triples'): 271} 614.16
+BINARY_PORTS_OK {(2, 'inputs'): 6589, (2, 'marks'): 33650, (2, 'triples'): 1204, (3, 'inputs'): 24502, (3, 'marks'): 127178, (4, 'inputs'): 13958, (4, 'marks'): 73829, (4, 'triples'): 271} saved {(2, 'mark'): 12, (2, 'triple'): 1204, (3, 'mark'): 12, (4, 'mark'): 12, (4, 'triple'): 271} 614.8

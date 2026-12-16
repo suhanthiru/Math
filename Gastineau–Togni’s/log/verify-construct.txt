@@ -1,0 +1,9 @@
+4 inputs 1 packing counts by fourth class size [(0, 1)]
+6 inputs 2 packing counts by fourth class size [(0, 2)]
+8 inputs 5 packing counts by fourth class size [(0, 5)]
+10 inputs 19 packing counts by fourth class size [(0, 17), (2, 1)]
+12 inputs 85 packing counts by fourth class size [(0, 80), (2, 4)]
+14 inputs 509 packing counts by fourth class size [(0, 471), (2, 38)]
+16 inputs 4060 packing counts by fourth class size [(0, 3785), (2, 274), (3, 1)]
+18 inputs 41301 packing counts by fourth class size [(0, 38374), (2, 2922), (3, 5)]
+45982 cubic inputs, 45980 verified packings. Exceptions: petersen tietze

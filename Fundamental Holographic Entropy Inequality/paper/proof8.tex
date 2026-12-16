@@ -1,0 +1,157 @@
+\section{Proof and independent certificates}\label{sec:cert}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+There are three separate assertions to check. The obstruction is combinatorial. The proof of validity uses a table, and the proof of facet rank uses a list of graphs. The latter two computations are finite and exact.
+
+\heading{Obstruction}
+The term \(ABDGH\) has unit coefficient. Its output at \(P_{12}\)
+would have to be zero or one. Proposition~\ref{prop:forced} excludes
+both values even on realizable inputs. The presentation implications in
+\S\ref{sec:maps} give all the other failures, including both full-cube
+conventions \(\maptype{f}{Ln}{Rs}\) and \(\maptype{f}{Ls}{Rs}\)
+of \cite[App.~A]{comb}.
+
+\heading{Validity}
+Double every left weight, keep the 27 inputs, and use \(2\beta_j\) unit
+output bits for each right term. The file \file{T8.bits.gz} gives the
+following exact check.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Pins & Realizable inputs & Weighted edges & Output bits & Distinct images\\
+\midrule
+9 & 820,608 & 6,863,104 & 100 & 37,904\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Index the supports in order of cardinality, then alphabetically,
+as on the first page. Put support zero at the low bit of a mask.
+Generate the compatible words by adjoining one bit at a time. Keep a
+new bit if it occurs with each earlier bit at some terminal, allowing
+different terminals for different pairs. Read the table in increasing
+numerical mask order. Check each pin and, for each set bit \(i\), test the
+edge to the mask with that bit cleared if that mask occurs. The population
+count of the exclusive OR of the output words is at most \(2\alpha_i\)
+on every tested edge. The shortest paths of Lemma~\ref{lem:fold} give
+all ambient inequalities. Hence \(2T_8\) is valid by the cut argument,
+and division by two proves validity of \(T_8\). Together with the obstruction
+this proves the claimed minimum.
+
+\heading{Rank}
+The file \file{T8_tight.json} gives 254 nonnegative integer-capacity
+graphs. They have at most 50 vertices and 125 edges each. Vertices
+\(0,\ldots,7\) are \(A,\ldots,H\), vertex 8 is \(O\), and the rest are
+bulk vertices. Recompute all \(254\cdot255=64{,}770\) minimum cuts.
+For each graph, form a row of 255 entropies in cardinality then
+alphabetical order. The resulting matrix \(M\) satisfies
+\[
+ M T_8^{\mathsf T}=0,\qquad
+ \det M_{\widehat{ABCDEFGH}}=9\cdot 2^{270}.
+\]
+The hat deletes the last column. The row order is the one in the file.
+All 254 vectors are therefore independent. The unit star with leaves
+\(A,B,C,E\) and all other terminals isolated has slack 4, by substituting
+\(S(I)=\min\{|I\cap ABCE|,4-|I\cap ABCE|\}\). Consequently
+the cone has dimension 255 and the supported face has dimension 254.
+\end{proof}
+
+\subsection{How to check the proof}
+Run \file{python verify_t8.py} from the verifier directory. It uses
+the Python standard library, with no search software required. The
+coefficient strings, all pins and the word order are reconstructed by the
+script. After a one-line JSON header, the decompressed map contains
+a 13-byte little-endian word for each input, with four unused high bits set
+to zero. Output blocks run from low to high. The graph file stores
+undirected triples of endpoints and capacity. The graph check uses
+augmenting paths with a super-source and super-sink and verifies a cut
+of the same value. The terminal capacities exceed the sum of all original
+capacities. Fraction-free elimination retains the integer determinant
+and checks every division.
+
+A second test of the obstruction is available as
+\file{python verify_t8.py obstruction}. It can be run without the two
+data files. Here are the 19 words, written as levels on \(D_0,D_1,D_2,D_3\).
+All other inputs are zero.
+\begin{center}
+\small\ttfamily
+0111 0210 0021 0102 0120 0012 0201 2110 2011 2101\\
+2210 2021 2102 2120 2012 2201 0122 0212 0221
+\end{center}
+\noindent At level one take the larger region, the one containing \(H\).
+Check compatibility directly. Both pin distances between \(O,A\) are
+14. Enumerate the \(2^{14}\) subsets of the actual output \(A\)-pin,
+retaining exactly those of the required mass that satisfy all nine pin
+bounds. Identical copies are separate bits in this test. The largest
+remaining list has 54 entries. For each of the 171 pairs use its ambient
+distance. Delete a label if some other list has no compatible partner.
+A deletion preserves every global assignment. An empty list ends a branch.
+When deletion stops, branch on each remaining value of a shortest
+nonsingleton list. This exhausts the problem in five nodes including
+the root. The test makes no symmetry assumption.
+
+These 19 words give the unique minimal obstruction within the
+54-word star box with pins fixed. For each of the 19 choices of a
+word to omit, \file{star_check.py} constructs an assignment on all
+other 53 words and the pins. It verifies every ambient distance
+directly. Restricting such an assignment proves sufficiency for
+every subset missing even one of the 19. This argument makes no
+claim of minimality outside this box.
+
+The same data give a compact SAT certificate. Introduce one Boolean
+variable for each surviving label at each word, with a clause requiring
+at least one and binary clauses forbidding two. For each ordered pair of
+words and each label at the first, its selection implies the disjunction
+of all compatible selections at the second. Omit a clause when all
+labels at the second word are compatible. These constraints are equivalent
+to choosing one image per word at the required distances. The resulting
+\file{T8.cnf} has 346 variables and 9,434 clauses. Its refutation consists
+of the three unit clauses \(-1,-2,-3\), in order, and the empty clause.
+Each follows by reverse unit propagation. The program \file{t8_cnf.py}
+reconstructs the variable dictionary and formula and checks all four
+steps. The file \file{T8.drat} can also be checked directly with
+\file{drat-trim}.
+
+The Lean 4 theorem \file{T8.noIntegerContraction} gives a third,
+formal check of the obstruction. It lists the actual input supports
+with their weights and the 50 individual right supports. An input
+assigns a natural number to each coordinate. For every pair of
+coordinates, including a coordinate paired with itself, some terminal
+must agree on both values. This simultaneously requires the endpoint
+values and realizability. The output type even allows arbitrary
+natural numbers in the 50 slots. On the interval, contraction forces
+the relevant values to be zero or one. The theorem derives the
+arithmetic bounds from the pins and ambient metric, and uses only
+the standard Lean axioms of propositional extensionality, choice
+and quotient soundness.
+
+The companion theorem \file{T8.graph_validity} derives the primitive
+inequality on finite integer-capacity graphs from the binary range,
+pins and edge bounds of a doubled table. It includes the induced-edge
+reduction and the construction of inclusion-minimal minimizing shores.
+The table entries and graph rank are checked separately in Python.
+Relabeling output slots places the \(A\)-slots first in Lean.
+The result for real capacities also follows by homogeneity and
+continuity, since each cut minimum is the minimum of finitely many
+linear forms.
+
+\subsection{How the example arose}
+The starting point was the \(A\)-interval in Hippel\"ainen's \(F_7\),
+\(V_7\) and \(V'_7\) \cite[\S5 and App.~C]{hip}.
+The seven-party weights are two. Their midpoints occur on the full
+unit cube but identical copies must agree on realizable inputs. Introducing
+\(H\) allows a repeated region \(2AX\) to be replaced by \(AX+AXH\).
+The word with just \(AXH\) then supplies a genuine midpoint. With \(H\)
+isolated, \(T_8\) restricts to \(V'_7\) after collection. We searched
+for signs and coefficients on the remaining supports subject to vanishing
+Bell values, tested projections and tight graphs, and kept the
+three required midpoints. These modifications of coefficients require
+their own validity check.
+
+The first 126 tight rows use the seven-party graph construction from
+\cite{hiprepo} with an extra independent witness and an isolated \(H\).
+The remaining rows were selected for increases in rank. For the doubled
+map we used pin-distance bounds, propagation of pair constraints and
+local changes of output labels. These heuristics are dispensable once
+the certificates are in hand. In particular, no failed attempt to find
+a map or to find a violating graph enters the proof.

@@ -1,0 +1,224 @@
+[
+  {
+    "name": "D",
+    "tested": 658008,
+    "singular": 411224,
+    "covered": {
+      "one3": 80,
+      "one4": 3120,
+      "three4": 0
+    },
+    "book": [
+      {
+        "nonsingular": 5504,
+        "peak": 0.625,
+        "peakFraction": [
+          5,
+          8
+        ],
+        "exceptional": 0
+      },
+      {
+        "nonsingular": 20160,
+        "peak": 1,
+        "peakFraction": [
+          1,
+          1
+        ],
+        "exceptional": 0
+      },
+      {
+        "nonsingular": 0,
+        "peak": 0,
+        "peakFraction": [],
+        "exceptional": 0
+      },
+      {
+        "nonsingular": 40640,
+        "peak": 1.5,
+        "peakFraction": [
+          3,
+          2
+        ],
+        "exceptional": 80
+      },
+      {
+        "nonsingular": 25920,
+        "peak": 1.625,
+        "peakFraction": [
+          13,
+          8
+        ],
+        "exceptional": 160
+      }
+    ]
+  },
+  {
+    "name": "L",
+    "tested": 658008,
+    "singular": 319208,
+    "covered": {
+      "one3": 112,
+      "one4": 4144,
+      "three4": 0
+    },
+    "book": [
+      {
+        "nonsingular": 5440,
+        "peak": 0.625,
+        "peakFraction": [
+          5,
+          8
+        ],
+        "exceptional": 0
+      },
+      {
+        "nonsingular": 22464,
+        "peak": 1,
+        "peakFraction": [
+          1,
+          1
+        ],
+        "exceptional": 0
+      },
+      {
+        "nonsingular": 0,
+        "peak": 0,
+        "peakFraction": [],
+        "exceptional": 0
+      },
+      {
+        "nonsingular": 26048,
+        "peak": 1.5,
+        "peakFraction": [
+          3,
+          2
+        ],
+        "exceptional": 112
+      },
+      {
+        "nonsingular": 27648,
+        "peak": 1.625,
+        "peakFraction": [
+          13,
+          8
+        ],
+        "exceptional": 416
+      }
+    ]
+  },
+  {
+    "name": "Q",
+    "tested": 658008,
+    "singular": 253344,
+    "covered": {
+      "one3": 100,
+      "one4": 3600,
+      "three4": 150
+    },
+    "book": [
+      {
+        "nonsingular": 4024,
+        "peak": 0.625,
+        "peakFraction": [
+          5,
+          8
+        ],
+        "exceptional": 0
+      },
+      {
+        "nonsingular": 23280,
+        "peak": 1,
+        "peakFraction": [
+          1,
+          1
+        ],
+        "exceptional": 0
+      },
+      {
+        "nonsingular": 1020,
+        "peak": 0.7777777777777778,
+        "peakFraction": [
+          7,
+          9
+        ],
+        "exceptional": 0
+      },
+      {
+        "nonsingular": 16900,
+        "peak": 1.5,
+        "peakFraction": [
+          3,
+          2
+        ],
+        "exceptional": 300
+      },
+      {
+        "nonsingular": 27260,
+        "peak": 2.5,
+        "peakFraction": [
+          5,
+          2
+        ],
+        "exceptional": 580
+      }
+    ]
+  },
+  {
+    "name": "R",
+    "tested": 658008,
+    "singular": 203316,
+    "covered": {
+      "one3": 108,
+      "one4": 3960,
+      "three4": 90
+    },
+    "book": [
+      {
+        "nonsingular": 3960,
+        "peak": 0.625,
+        "peakFraction": [
+          5,
+          8
+        ],
+        "exceptional": 0
+      },
+      {
+        "nonsingular": 24840,
+        "peak": 1,
+        "peakFraction": [
+          1,
+          1
+        ],
+        "exceptional": 0
+      },
+      {
+        "nonsingular": 1020,
+        "peak": 0.7777777777777778,
+        "peakFraction": [
+          7,
+          9
+        ],
+        "exceptional": 0
+      },
+      {
+        "nonsingular": 12348,
+        "peak": 1.5,
+        "peakFraction": [
+          3,
+          2
+        ],
+        "exceptional": 236
+      },
+      {
+        "nonsingular": 22300,
+        "peak": 2.5,
+        "peakFraction": [
+          5,
+          2
+        ],
+        "exceptional": 796
+      }
+    ]
+  }
+]

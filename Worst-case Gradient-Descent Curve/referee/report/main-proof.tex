@@ -1,0 +1,116 @@
+\pg{Interpolation, scaling and positive weights}\label{sec:history}
+Take $N\ge1$, $R>0$, $0<h<2$ and $\kappa<1$. Translate the minimizer to zero and put $F=(h/L)(f-f_*)$, $g_i=\nabla F(x_i)$, $m=1-p$, $b=p+r=h-m$. Now $F_*=0$, $g_*=0$ and $x_{i+1}=x_i-g_i$. The same notation applies to auxiliary curvature parameters. With $d=x_i-x_j$ and $e=g_i-g_j$, set
+\[
+ U_{ij}=e-md,\qquad V_{ij}=hd-e,\qquad
+ Q_{ij}=2(F_i-F_j-\ip{g_j}{d})-m\nn d^2-\nn{U_{ij}}^2/b.
+\]
+The code uses $I_{ij}=bQ_{ij}$. Omitting this factor changes the claimed certificate.
+
+\head{Why negative auxiliary curvature is legitimate}
+For fixed $j$, subtract $m\nn{x}^2/2$ and the resulting tangent at $x_j$. The lower model makes this function nonnegative, the upper model gives curvature $b>0$, and its gradient at $x_i$ is $U_{ij}$. The upper model at $x_i-U_{ij}/b$ gives $Q_{ij}\ge0$ even when $m<0$. This uses only necessity. The finite interpolation theorem for convex data is used separately for realizability. In Hilbert space, finite data lie in a finite-dimensional span and a suitable orthogonal quadratic extends an interpolant.
+
+\head{Lemma 2}
+At balance take $0<r<1$, $p>r$, $b=p+r$, $S_j=\sum_{\ell=1}^j p^{-\ell}$, $a_j=1+(1+r)S_j$, $t_j=r^{-j}$, $T_j=(t_j^2-1)/(1+r)$, $w_j=p^{-j-1}$. Assume $a_N=t_N$. For $z_j=r^j a_j$,
+\[
+ p(z_{j+1}-z_j)=r^j\{rb-(p-r)a_j\}.
+\]
+The bracket decreases strictly. Since $z_0=z_N=1$, for $0<j<N$ either every preceding difference is positive or every subsequent difference is negative, starting with $z_{j+1}-z_j$. In either case $z_j>1$. At $N=1$ the prefix test is empty.
+
+Start $v_1=1$, $v_{j+1}/v_j=(a_j-t_j)/(a_j+t_j)$ for $j<N$. This ratio is in $(0,1)$. With $K=b/[2(1+r)]$ the four sequences are
+\[
+ A_j=(1+t_j)/v_j,\quad C_j=(a_j-1)/v_j,\quad
+ B_j=Kv_j(a_j-1),\quad D_j=Kv_j(t_j-1).
+\]
+The first two increase strictly. For $1\le j<N$, let $E_j=t_j-1-(1-r)S_j>0$ by $p>r$. After removing positive factors, the two decreasing differences reduce to
+\[
+ 2t_j S_j-w_j(a_j-t_j)=2rS_j(t_{j+1}-w_j)+w_jE_j>0,\qquad
+ t_{j+1}E_j>0 .
+\]
+All four are positive for $1\le j\le N$. Set $A_0=C_0=B_{N+1}=D_{N+1}=0$. These endpoints are essential. I checked the product and link identities by substitution, including $pC_1=rA_1$ and $B_N=D_N$. No step assumes $p\le1$.
+
+\pg{An independent coefficient proof of Lemma 3}
+Write $V_j=rg_{j-1}+g_j$ and $U_j=pg_{j-1}-g_j$. Let $\Lambda$ be the displayed double sum in Lemma~3, with weights
+$(A_{i+1}-A_i)(B_j-B_{j+1})$ on $Q_{ij}$ and $(C_{i+1}-C_i)(D_j-D_{j+1})$ on $Q_{ji}$ for $i<j$. I expanded in the scalar Gram entries to avoid relying on the paper's running sums.
+
+\head{Expansion}
+Direct subtraction gives $b(Q_{ik}-Q_{ij}-Q_{jk})=2\ip{V_{ij}}{U_{jk}}$ and $b(Q_{ij}+Q_{ji})=2\ip{V_{ij}}{U_{ij}}$. Expand each path in adjacent edges. The weights of paths spanning increments $\ell\le j$ sum to $A_\ell B_j$ forward or $C_\ell D_j$ backward by telescoping. Reverse adjacent edges contribute a diagonal cross term. Using $A_j B_j-C_jD_j=bS_j$,
+\begin{align*}
+ \Lambda&=\sum_{j=1}^N bS_j Q_{j-1,j}+\frac2b M,\\
+ M&=\sum_{1\le\ell<j\le N} A_\ell B_j\ip{V_\ell}{U_j}
+       +\sum_{1\le\ell\le j\le N} C_\ell D_j\ip{U_\ell}{V_j}.
+\end{align*}
+
+\head{Off-diagonal entries}
+For $0\le i<k\le N$ the unrestricted coefficient in $M$ from putting $g_i$ in the first slot and $g_k$ in the second is
+\[
+ (A_i+r A_{i+1})(-B_k+pB_{k+1})
+ +(-C_i+pC_{i+1})(D_k+rD_{k+1})=0.
+\]
+Indeed $A_i+rA_{i+1}=pC_{i+1}-C_i$ and $B_k-pB_{k+1}=D_k+rD_{k+1}$, including the last link $B_N=D_N$. This exhausts the contributions for $k\ge i+2$. For $k=i+1$, exclude the forward term $-rA_kB_k$ at $\ell=j=k$ and add the second orientation $-rC_kD_k$ there in the reverse sum. This leaves $rbS_k$. After multiplication by $2/b$ it cancels $-2rS_k$ from the adjacent edge.
+
+\head{Diagonal and value entries}
+Only for this display, put $B_0=D_0=A_{N+1}=C_{N+1}=T_{N+1}=0$. The coefficient of $\nn{g_i}^2$ in $M$ is
+\begin{align*}
+ &p A_iB_{i+1}-r C_i D_{i+1}-C_iD_i+pr C_{i+1} D_{i+1}\\
+ &\quad=A_i(B_i-D_i)-C_iD_i+r^2 A_{i+1}D_{i+1}
+ = bS_i-\tfrac b2 T_i+\tfrac b2 r^2 T_{i+1}.
+\end{align*}
+At $i=0$ only $prC_1D_1$ survives, and at $i=N$ only $-C_ND_N$ survives. For $i<N$ add the adjacent coefficients to get
+\[
+ S_i-T_i+\{b(r-1)-r^2\}S_{i+1}+r^2T_{i+1}=-r w_i,
+\]
+by $pS_{i+1}=1+S_i$ and $r^2T_{i+1}=T_i+1-r$. The last coefficient is $S_N-T_N=-S_Na_N$. The values telescope. Hence
+\[
+ \Lambda=2b\sum_{i<N} w_i(F_i-F_N)-r\sum_{i<N}w_i\nn{g_i}^2-S_Na_N\nn{g_N}^2=\HH_N.
+\]
+This argument works for any Gram rank. The new \code{exact_history} checks the same equality in Lean via the submitted single-cut identity and explicit boundary terms.
+
+\pg{Branch selection, transfer and sharpness}
+\head{Switch}
+For $p>0$, $P=1/a_N(p,r)$. At $0<h<1$, comparison with $p=1-h$ gives $P>(1-h)^N$ for $\kappa<1$ and $N>0$. The same strict inequality holds at $h=1$. Up to $H=2/(1+\kappa)$, $P$ decreases strictly, while $(h-1)^N$ increases strictly from $h=1$. At $h=H$, $p=r>0$ and
+\[
+ p^N a_N(p,p)=1+2p^{N+1}S_N(p)>1.
+\]
+For $H\le h\le2$, $|p|\le r$ and $D\ge1$. In fact $D>1$ here for $\kappa<1$ and $N>0$. This gives a unique positive crossing $h_*\in(1,H)$. There is also a tie at $h=0$. Strict monotonicity of the two active branches proves optimality for $R>0$. The prefix result at horizon $N+1$ makes the $N$-step ratio $r^Na_N$ exceed one there, proving $h_*(N+1)>h_*(N)$. Increasing $\kappa$ strictly decreases the switch by direct comparison at the new switch. For $0<\kappa<1$, $\kappa\le (r/p)^N\le 1$ there, giving the limit $H$. For $\kappa=0$ use the bracket in the note.
+
+\head{Left transfer}
+For $h\le h_*$ one has $p>0$ and $r<p$. At fixed $p$, $u^Na_N(p,u)$ increases strictly from zero. It is at most one at $\max(0,r)$ and exceeds one at $p$. Write $t$ for its root at level one. The data obey the looser upper model $1+t$. I checked
+\begin{align*}
+ (p+t)\HH_N(p,r)&=(p+r)\HH_N(p,t)+(t-r)\mathcal L,\\
+ \mathcal L&=\sum_{j=1}^N p^{-j}S_j
+       (p^2\nn{g_{j-1}}^2-\nn{g_j}^2).
+\end{align*}
+The coefficient of $\nn{g_i}^2$ in $\mathcal L$ is $p^{-i}$ for $i<N$, and $-p^{-N}S_N$ at $N$. Each parenthesis equals $p(Q_{j-1,j}+Q_{j,j-1})+(p-r)\nn{U_j}^2/(p+r)$ in the original model. All signs are correct even when $r<0$.
+
+\head{Right transfer}
+For $h_*\le h<2$, $0<r<1$. Now $r^Na_N(q,r)$ decreases strictly for $q>0$, exceeds one at $q=r$ and tends to $r^N<1$. The root obeys $q\ge p$, with $q>p$ for $h>h_*$. This includes $p\le0$ without using $p^{-1}$. The relaxed lower model $1-q$ can be negative. The upper curvature is still $h$.
+
+\head{Final step and Corollary 4}
+Use $q=p$ on the left. In both cases, with $S=S_N(q)$ and $a=1+hS=1/\G$, the exact identity is
+\begin{align*}
+ h\nn{x_0}^2={}&h q^{-N}\nn{x_N}^2+2(q+r)S F_N+S a\nn{g_N}^2\\
+ &+\HH_N(q,r)+\sum_{i<N}q^{-i-1} I^{q,r}_{*i}.
+\end{align*}
+It follows by summing the star identities. Dropping the second line gives the joint estimate. Use the \emph{true} objective for $\nn{g_N}\le h\nn{x_N}$ and $\nn{g_N}^2\le2hF_N$. Then $q^{-N}+(q+r)S+hSa=a^2$, proving Theorem~1 after rescaling. All dropped terms are nonnegative.
+
+\pg{Equality, joint data and the proximal corollary}
+\head{Both lower examples}
+The inner curvature of the piecewise quadratic is $L$, and the outer curvature is $\mu$. The derivatives agree at $\pm\tau$. With $p>0$ and $\tau=R/a_N$, $x_i=\tau a_{N-i}\ge\tau$ and $\nabla f(x_i)=L\tau p^{i-N}$ follow from $1+(1-p)S_j=p^{-j}$ and $pa_{j+1}=a_j+p+r$. The last iterate equals $\tau$. On the $L$-quadratic, $x_i=(-r)^iR$. Both examples lift along one unit vector with a quadratic on the orthogonal complement. Sharpness uses moduli as bounds. Requiring the best possible lower modulus to equal $\mu$ would exclude the pure quadratic when $\mu<L$.
+
+\head{Proposition 5}
+On the stated interior domain $\G>0$. Equality forces the full radius, both terminal inequalities and the auxiliary history equality. By cocoercivity, $h x_N=g_N$. Positivity of every directed weight forces all auxiliary slacks between iterates to vanish. The changes in the original slacks are
+\[
+ Q^{p,t}_{ij}-Q^{p,r}_{ij}=\frac{(t-r)\nn{U_{ij}}^2}{(p+r)(p+t)},\qquad
+ Q^{q,r}_{ij}-Q^{p,r}_{ij}=\frac{(q-p)\nn{V_{ij}}^2}{(p+r)(q+r)}.
+\]
+This yields the appropriate single recurrence off balance and zero original slacks. At balance, concatenation with middle index zero makes the spans of all $V_j$ and all $U_j$ orthogonal, since the adjacent differences are differences of prefixes. The equations $b g_{j-1}=V_j+U_j$ and $b g_j=pV_j-rU_j$ give the two modes. This also works for $N=1$ and for a zero component. Back substitution gives the positions, and $Q_{iN}=0$ fixes each value. Conversely, orthogonal sums of the lower examples realize precisely the claimed modes at the stated radius. No extra direction survives.
+
+\head{Theorem 6}
+Let $e=\nabla f(x_N)/L$, $s=\nn e$, $y=x_N-x_*-e$, $D=\nn y$, $\phi=(f(x_N)-f_*)/L$, $\beta=\kappa/(1-\kappa)$ and $B=2\phi-s^2$. The two endpoint inequalities yield $\beta D^2\le B\le2\ip e y-\beta D^2$. Hence $\beta D\le s$, including $D=0$. The map $z\mapsto2sz-\beta z^2$ on $[0,D]$ covers $B$. The budget gives
+\[
+ R^2\ge(1+\beta a)D^2+aB+a^2s^2\ge(z+as)^2
+\]
+using $p^{-N}(1+\beta)=1+\beta a$. This avoids dividing by $\beta$ or $s$. Substitution of $\tau=s-\beta z$ and $x_i=z+s a_{N-i}$ proves sufficiency, including $\tau=0$. For the function gap, maximize first at $s=(R-z)/a$ on the feasible interval. The optimizer $z=(a-1)R/(2a-1+\beta a^2)$ satisfies $z(1+\beta a)\le R$.
+
+\head{Corollary 7}
+For the scaled penalty $\lambda\psi$, the residual $x-w$ is the unit-envelope gradient and the lower curvature is $\beta/(1+\beta)$ with $\beta=\lambda\delta$. Existence follows by closed epigraph and coercivity in finite dimensions, and uniqueness by strict convexity. See \code{prox_exists}. The singleton indicator is admissible. The maximum of $\Delta=sz-\beta z^2/2$ occurs at $z=R/(2+\beta a)$, $s=(R-z)/a$. The formula applies through the switch. The gap is evaluated at $w_N$, after $N+1$ proximal evaluations.

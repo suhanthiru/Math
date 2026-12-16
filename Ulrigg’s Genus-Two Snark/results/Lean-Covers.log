@@ -1,0 +1,8 @@
+'Covers.ends' depends on axioms: [propext, Quot.sound]
+'Covers.seams' does not depend on any axioms
+'Covers.characters' depends on axioms: [propext]
+'Covers.translation' does not depend on any axioms
+'Covers.action' does not depend on any axioms
+'Covers.dihedral' depends on axioms: [propext]
+'Covers.span' does not depend on any axioms
+'Covers.rank' does not depend on any axioms

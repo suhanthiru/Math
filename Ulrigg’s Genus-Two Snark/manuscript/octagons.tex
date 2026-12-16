@@ -1,0 +1,162 @@
+\section{The eight-sided disk with a prescribed identification}\label{sec:octagons}
+
+This is a second way to handle the square in $Y$. Its cost depends
+on triangulated disks with a fixed perimeter. It also gives a check
+on case C of Section~\ref{sec:opening}.
+
+\begin{lemma}\label{lem:octdisk}
+If a smallest $\AD$ patch has an interior four, it can be obtained
+from a simple chordless triangulated disk of perimeter eight, all
+interior degrees at least five, in one of the following ways.
+\begin{enumerate}
+\item The disk has $h=n/2-5$ interior vertices. Open an interior edge
+into $Q$ as in A.
+\item The disk has $h=n/2-6$ interior vertices. Reverse B at some
+interior five.
+\end{enumerate}
+In both cases identify the two pairs of sides in
+Figure~\ref{fig:open} and add the wheel on the four remaining sides.
+\end{lemma}
+
+\begin{proof}
+Let $s$ be the interior four. Its link induces $K_4$. The four spoke
+triangles and this $K_4$ leave a single disk outside, with boundary
+\eqref{eq:eight}, by the same cut as in Section~\ref{sec:tetra}.
+This time the disk contains $Q$, possibly touching the boundary.
+In particular the four corners of $Q$ have definite occurrences in
+the cut-open disk. This disk has no chord. Its boundary adjacencies
+are already exhausted in $K_4$. Its interior vertices are precisely
+the vertices of $X$ outside the five of the wheel. The degrees of
+these interior vertices have not changed under cutting.
+
+No diagonal of $Q$ is present \emph{in the disk}. Indeed it would
+cut off a triangular disk on one side of $Q$. More explicitly,
+adjoin the diagonal to the plane four-cycle. Apart from $Q$ the two
+regions of this plane graph are triangular, and at least one avoids
+the exterior of the octagon. Its boundary maps to a simple triangle
+in $X$. By reduction it is one triangle. It shares two consecutive
+edges with $Q$, impossible in a link. At least one corner of $Q$
+is interior, since the boundary eight-cycle has no cycle of length
+four and there are no chords.
+
+Every four on the rim of $Q$ is interior to the disk, by
+Lemma~\ref{lem:K5}. If there are no adjacent fours, insert a diagonal
+through all fours with at least one end interior to the disk. This
+gives the first case, without adding a boundary chord. If there are
+adjacent fours, use B. Neither of the two vertices being removed is
+on the octagon. The vertex $u$ is not $s$ by Lemma~\ref{lem:K5}.
+If it is interior to the disk then it has degree at least six by
+the same pentagon argument as before. The five triangles and $Q$
+in B lie on this disk side. Indeed $a,b$ are off the wheel, and
+each of their incident faces belongs to the disk. The new cone
+is interior and adds no boundary chord. Its five neighbors are
+distinct also in the original surface. The number of interior vertices
+drops by one, as asserted.
+\end{proof}
+
+For comparison, if both diagonals of $Q$ are present and there is
+no interior four, the disk in Section~\ref{sec:tetra} is of the
+same kind, with $h=n/2-4$. In this variant the four unpaired edges
+become $Q$ directly, with no wheel and no opening.
+
+\subsection{A recursion listing the disks}
+The boundary positions are fixed in cyclic order. Interior vertices
+have no labels in the count. Prescribe lower bounds on the number of
+triangle incidences still required at each boundary vertex. A slot
+can also prescribe an exact number. Initially require at least two
+at every corner, necessary for chordlessness. With current perimeter
+$p$ and $j$ interior vertices the sum requested cannot exceed
+$3p+j-6$, since there are $p+2j-2$ triangles and each interior
+vertex needs at least five incidences. A subproblem on two consecutive
+vertices denotes a single edge without triangles or interior vertices.
+
+At a deterministically selected boundary edge remove its incident
+triangle. Debit the two end slots. There are two possibilities.
+\begin{enumerate}
+\item The third vertex is interior. Insert it in place of the edge,
+with a request for at least four more incidences, and decrement $j$.
+\item The third vertex is already on the boundary. Split into the
+two corresponding polygons and distribute the interior vertices.
+At the third vertex the triangle pays one incidence. If the remaining
+request is at least $t$, choose either exactly $i<t$ on the first
+side and at least $t-i$ on the second, or at least $t$ on the first
+and no requirement on the second. For an exact request split the
+total into two exact requests.
+\end{enumerate}
+An exact zero at a vertex of a genuine polygon is impossible, and
+a lower bound of zero is increased to one there. Thus the rule
+includes the last triangle and ears, using empty two-vertex
+subproblems. Each actual rooted disk has a unique derivation. Indeed
+the third vertex and any split into two disks are forced in that
+disk. The incidence choices are disjoint by construction. The
+boundary order fixes the orientation, and the order of introduction
+names the interior vertices.
+
+We first tabulate the recursion without checking for a previously
+used edge or a chord of the original octagon. We then traverse the
+productive branches. At creation of each new side reject a previously
+used edge or a chord. Shared sides of neighboring subproblems are
+created only once. This constructs simple disks, since we glue
+triangles and smaller disks along the indicated sides and give
+fresh names to newly introduced vertices. The number of derivations
+discarded at a rejection is the product of the remaining subtree
+counts. Adding those numbers to the number generated gives the
+original table total.
+
+\subsection{Counting again}
+An independent count in \file{src/oct_count.rs} has no edge set,
+triangle list or color variables. It counts simple disks with
+\emph{any} chords, using only lower bounds on incidences. When a
+split shares a vertex and needs exactly $i$ incidences there on one
+side, take the difference of counts for lower bounds $i$ and $i+1$.
+For two shared vertices use the corresponding two differences.
+
+The new-vertex case of the recursion has perimeter $p+1$. From its
+simple disk count subtract those disks containing the old root
+edge as a chord. This chord cuts off the newly exposed vertex in
+a triangle disk and leaves a $p$-gon on its other side. The two
+subproblems share just the endpoints of the chord. Sum over all
+distributions of the $j-1$ interior vertices and the two shared
+requests as above. This subtraction gives exactly simplicity at
+the step of reinserting the root triangle.
+
+Let $P_b$ count these disks with no incidence requirements and
+perimeter $b$, as a power series in the number of interior vertices.
+If $H_b$ counts the chordless ones, inclusion-exclusion gives
+\[
+ H_b=\sum_{\mathcal D}(-1)^{|\mathcal D|}
+                   \prod_{R}P_{|\partial R|}.
+\]
+Here $\mathcal D$ runs over sets of noncrossing diagonals, and $R$
+over their cells. This works because a specified chord is present
+precisely when we have a disk on each side sharing its two ends,
+and there is no degree restriction on the boundary. The program
+chooses the cell at the initial side and uses the same identity in
+each skipped interval. The coefficients of $H_8$ agree exactly with
+the first listing.
+
+\subsection{Testing the identifications}
+After counting, it suffices to use a least boundary degree vector in
+each orbit under rotations by two and reflections preserving the
+parities of the side positions. Ties are all retained. These eight
+symmetries preserve the two indicated identifications and permute the
+choices at any opening. We number sides starting at zero. The four
+odd sides are glued $1$ to $5$ and $3$ to $7$. On the even positions
+the direct test uses the two opposite pairs, or the wheel test
+attaches a four-cycle in order.
+
+Count the pairs consisting of an interior vertex and a boundary
+label with both copies adjacent to that vertex. These are exactly
+the doubled adjacencies under identification, since there are no
+chords. The direct test and B require zero pairs. A permits a single
+pair, in which case only the deletion of one of its two edges can
+give a simple patch. With zero pairs we test all $3h+5$ interior
+edges for A. We test B at every interior five in all five positions.
+These tests may include superfluous cases, for instance when the
+triangle pair at an edge has third vertices that will coalesce.
+The coloring tests use the rows of Section~\ref{sec:cert}, with one
+shared variable for each indicated pair of sides. In particular the
+four-wheel test has all four vertices of the square in $Y$, and the
+split at the opening uses the two additional vertices $x,y$.
+
+\input{octcounts}

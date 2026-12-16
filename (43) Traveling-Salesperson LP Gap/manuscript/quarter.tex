@@ -1,0 +1,71 @@
+\section{Four labels and arbitrary double exchanges}\label{sec:quarters}
+
+Give link $e$ exactly $4x_e$ labels. Let $d=4a\in\{0,1,2\}$ denote the
+number of labels exchanged in each direction. Assume the edges of $D$
+with $d=1$ form a matching. There is no adjacency condition on the
+edges with $d=2$.
+
+Choose a perfect matching of the four labels on each bundle.
+At $d=2$ require both pairs in each incident bundle to cross the two-by-two
+partition of that bundle induced by the opposite triangle. At $d=0,1$
+carry the matching to the corresponding bundle by the bijection fixing
+the common labels and replacing any departing label by the entering one.
+These constraints are consistent. Following a bundle through the latter
+bijections gives disjoint paths, including isolated bundles. Each bundle
+has only two ends and a cycle would give a nonbacktracking closed walk in $D$.
+Pulling both end constraints back to one four-set forbids at most two of its
+three perfect matchings.
+
+Use 36 local rows. In 12 even rows choose just one pair, twice each
+of the six matched pairs on the three bundles. Use its two labels once each.
+In every inactive bundle schedule a double twice on each label over
+its eight inactive rows. At a corner this gives four pairs of weight
+two each and an empty mask of weight four.
+
+In the 24 odd rows choose one label on each bundle. Prescribe the
+three corner matrices of singleton counts in units of \emph{two} rows.
+Use $J$ for the all-ones matrix of order four.
+\begin{itemize}
+ \item At a leaf or $d=0$ use $J-P$ for any permutation matrix $P$,
+ agreeing across a shared cut.
+ \item At $d=1$ place the mark first, its mate second and the other
+ two labels last on each bundle. Use
+ \[
+   D_1=\begin{pmatrix}
+   2&1&0&0\\1&0&1&1\\0&1&1&1\\0&1&1&1
+   \end{pmatrix}.
+ \]
+ A mark paired with its mate trades with the entry of weight one
+ on the opposite mark and that mate. Other positive masks preserve
+ their weights under exchange.
+ \item At $d=2$ name the four intersections $A,B,C,E$ so the current
+ bundles are $A\cup B,C\cup E$ and the opposite bundles are
+ $A\cup C,B\cup E$. Assign weight one to every pair across $A,E$
+ or $B,C$. Across $A,C$ or $B,E$ assign weight one precisely on the
+ matched pairs of the opposite triangle. The result is $J-P$, since
+ each label has two neighbors in the opposite diagonal cell and one in
+ a matched cell. Across the interface the diagonal pairs stay fixed
+ and the other positive odd entries trade with even pairs.
+\end{itemize}
+Thus all boundary laws agree, provided the odd matrices can be realized.
+
+\begin{lemma}\label{lem:48}
+Three such corner matrices, at most one of them $D_1$ up to the indicated
+orderings, admit a simultaneous table of 24 triples.
+\end{lemma}
+\begin{proof}
+Label the bundles $X,Y,Z$ with $D_1$ on $XY$ if present.
+Order $X,Y$ to put the first matrix in the form $D_1$ or $J-I$.
+Order $Z$ so that $YZ$ is $J-I$. The matrix on $XZ$ is $J-P$ for
+one of 24 permutations. The 48 tables in \file{cert/quarter.json}
+give the finite construction. Each entry $16i+4j+k$, with $0\le i,j,k<4$,
+selects one triple. For each of the two types and each permutation,
+the lists have length 24 and the $(i,j),(j,k),(i,k)$ histograms are
+twice the indicated matrices. The full tables and the checks of these
+equalities are also in \file{lean/Quarter.lean}.
+\end{proof}
+
+Each label occurs six times in odd rows, twice in the chosen even
+pairs and twice as a double. Its load is twelve. By \cref{lem:glue}
+the 36 rows sum to $12\cdot4x=48x$. Path propagation, the constant
+table selection and matching rows all take polynomial time.

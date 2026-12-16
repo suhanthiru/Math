@@ -1,0 +1,14 @@
+ceilings UU PU PP 500001/1000000 500001/1000000 500001/1000000
+32 positive definite matrices, 6 nonnegative scalars, 3 symmetric free matrices
+count k=6 in (-0.373200,-0.373199), k=5 in [6322,6323)
+S^3 and S^4 harmonic recurrences and normalization checked through degree 12
+PP         strict sign proved  leaves plain=8 outside=0 mult=0
+PU         strict sign proved  leaves plain=6 outside=0 mult=0
+UU         strict sign proved  leaves plain=7 outside=0 mult=0
+PPP slice  strict sign proved  leaves plain=8 outside=0 mult=0
+PPP        strict sign proved  leaves plain=299 outside=0 mult=0
+PPU slice  strict sign proved  leaves plain=4 outside=0 mult=0
+PPU        strict sign proved  leaves plain=846 outside=0 mult=0
+PUU        strict sign proved  leaves plain=1047 outside=0 mult=52
+UUU        strict sign proved  leaves plain=3592 outside=43 mult=263
+PASS for 43 points with at least 6 antipodal pairs. The count fails for 5.

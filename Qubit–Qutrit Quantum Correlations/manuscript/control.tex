@@ -1,0 +1,69 @@
+\section{An independent five-level control}\label{sec:control}
+Zhang and Qian~\cite[Sec.~V.1]{zq} specify a rational lower
+triangular factor by the file name
+\path{artifacts/cqc25-anchor-rational-gram.json} and certify
+$21698/10^8<-G<21699/10^8$. We did not find that input in the
+arXiv source archives for versions 2--4 or in the public catalogue
+and repository searches described in the research notes. We cannot
+claim an independent reproduction of their matrix.
+Here is a different, algebraically specified check using the same
+computational and Fourier bases.
+
+Put $d=(1+\sqrt5)/4$ and use the orthonormal columns
+\[
+ u=(0,1,0,0,1)^T/\sqrt2,\qquad
+ v=(1,0,-d,-d,0)^T/\sqrt{1+2d^2}.
+\]
+On their span the Fourier transform is the real reflection
+$J=aZ+bX$, with $a=(5-\sqrt5)/10$ and $b=\sqrt{1-a^2}$.
+Indeed $F_5u$ has entries $\sqrt{2/5}\cos(2\pi j/5)$
+and equals $au+bv$. Both vectors are invariant under index
+negation, so $F_5^2u=u$ gives the second column. The computational
+measurement is a $Z$ measurement followed by splitting the plus
+outcome over indices $1,4$ equally and the minus outcome over
+$0,2,3$ in proportions $1,d^2,d^2$. The Fourier measurement
+uses $JZJ$ followed by the same split.
+
+Set
+\[
+ Z_A=(Z+X)/\sqrt2,\quad X_A=(Z-X)/\sqrt2,\quad
+ Z_B=J,\quad X_B=bZ-aX
+\]
+and in this support take
+\begin{equation}\label{eq:five}
+ \rho_5'=\tfrac14\big[(I+rZ_A)\otimes I+
+          gZ_A\otimes Z_B+cX_A\otimes X_B\big],
+ \quad (r,g,c)=(3/5,3/40,9/20).
+\end{equation}
+The eigenvalues on the support are
+$(1\pm g\pm\sqrt{r^2+c^2})/4$, namely $(73,67,13,7)/160$,
+by the commuting and anticommuting relations as in
+Proposition~\ref{prop:plane}. They sum to one.
+The state is separable. With weight $g$ take the fair mixture of
+matching eigenstates of $Z_A,Z_B$. With the remaining weight take
+the two eigenstates of $X_B$ equally, pairing the sign $j$ with the
+qubit state $(I+(r Z_A+j c X_A)/(1-g))/2$. Positivity follows
+from $\sqrt{r^2+c^2}=3/4<1-g$.
+
+For both settings the unsplit table, $i,j\in\{-1,1\}$, is
+\[
+ p_{ij}=\tfrac14\left(1+i\frac{r+j(ga+cb)}{\sqrt2}\right).
+\]
+This follows from $Z=aZ_B+bX_B$, $JZJ=aZ_B-bX_B$.
+Splitting by fixed conditional probabilities leaves the information
+unchanged. With $\lambda$ the four displayed eigenvalues the gap is
+\[
+ h(r)+\log2-H(\lambda)
+ -2\big[h(r/\sqrt2)+\log2-H(p)\big]
+ \ \in\ (-0.000694,-0.000693).
+\]
+For a full-rank check set $\epsilon=10^{-5}$ and mix the embedded
+state with $I_{10}/10$ at weight $\epsilon$. All ten eigenvalues
+are multiplied by $1-\epsilon$ and increased by $\epsilon/10$,
+including the initial six zeros. Apply the same transformation to
+the ten entries of each \emph{split} table. The Alice Bloch length
+becomes $(1-\epsilon)r$ and Bob's eigenvalues become
+$(1-\epsilon)/2+\epsilon/5$ twice and $\epsilon/5$ three times.
+This gives $-0.000692<G<-0.000691$. These checks exercise both
+small eigenvalues and the sign convention outside the target
+dimension.

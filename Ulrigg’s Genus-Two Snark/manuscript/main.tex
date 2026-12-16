@@ -1,0 +1,125 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=27mm,bottom=27mm,left=28mm,right=28mm,headheight=14pt]{geometry}
+\ifdefined\XeTeXversion\else
+  \usepackage[T1]{fontenc}
+\fi
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage{microtype}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{1C2C3C}
+\definecolor{sea}{HTML}{006663}
+\definecolor{rust}{HTML}{A2421E}
+\definecolor{stone}{HTML}{4D5D6B}
+\definecolor{mist}{HTML}{E3F1EF}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdftitle={A marked edge on the torus and the genus-two gluing conjecture},
+ pdfsubject={Tait colorings, snarks and orientable polyhedral embeddings},
+ bookmarksnumbered=true}
+\urlstyle{tt}
+\setlength{\parindent}{1.3em}
+\setlist{topsep=4pt,itemsep=3pt,parsep=0pt,leftmargin=1.85em}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\textfloatsep}{14pt plus 3pt minus 2pt}
+\setlength{\intextsep}{12pt plus 3pt minus 2pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{2pt}
+\setcounter{tocdepth}{1}
+\renewcommand{\arraystretch}{1.12}
+\renewcommand{\headrulewidth}{0.35pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{stone}\small\scshape A marked edge on the torus}
+\fancyhead[R]{\color{stone}\small\scshape Genus-two gluing}
+\fancyfoot[C]{\color{stone}\small\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\A}{\mathsf{A}}
+\newcommand{\B}{\mathsf{B}}
+\newcommand{\C}{\mathsf{C}}
+\newcommand{\D}{\mathsf{D}}
+\newcommand{\AD}{\{\A,\D\}}
+\newcommand{\BC}{\{\B,\C\}}
+\newcommand{\file}{\nolinkurl}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\kern.12em#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi\kern.2em\nolinkurl{#1}}}
+\tikzset{vtx/.style={circle,fill=ink,inner sep=1.65pt},
+         forte/.style={line width=1.1pt,draw=sea},
+         cut/.style={draw=rust,line width=1.05pt},
+         graph/.style={line width=.62pt,draw=ink,line join=round,
+            line cap=round,font=\small},
+         panel/.style={font=\small\sffamily,text=stone}}
+\input{bounds}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{sea}\bfseries TOPOLOGICAL GRAPH THEORY
+\hfill\ResearchDate}\par
+\smallskip\hrule height .6pt
+\vspace{13pt}
+{\raggedright\noindent\color{ink}\fontsize{23}{27}\selectfont\bfseries
+A marked edge on the torus and the\\
+genus-two gluing conjecture\par}
+\vspace{9pt}
+\noindent{\color{stone}\sffamily Structural obstructions and reproducible finite searches}\par
+\vspace{16pt}
+\noindent\textbf{Abstract.}
+Ulrigg asks whether his snark construction can give a polyhedral
+embedding in the orientable surface of genus two. After the known
+exclusion of its planar alternative, the problem is to contract
+a single edge of a snark so that the resulting graph admits a simple
+dual on the torus. We prove that an input admitting such a mark must
+have minimum orientable genus two and show how admissibility passes
+to a prescribed factor of a dot product. In a smallest example there
+is at most one square and every cyclic cut of size at most five has
+a side of at most seven vertices. We exclude girth at least six at
+every order by a forced half-turn and 33 local boundary tests.
+We also prove that every simple even triangulation in genus two
+with a cycle of length at most five separating the handles admits
+a Gr\"unbaum coloring.
+Using published snark lists and two rotation searches
+we obtain a lower bound of $\Ybound$ on the central order in general.
+Consequently a simplicial genus-two counterexample with a cycle of
+length at most five separating its handles needs at least
+$\Finalbound$ triangles. Neither the unbounded one-site problem nor
+the unrestricted genus-two coloring problem is settled here.
+\par\medskip
+\noindent{\small\textit{Keywords.} Cubic graph, Tait coloring,
+triangulation, cyclic edge cut, rotation system. \quad
+\textit{MSC 2020.} 05C10, 05C15, 05C85.}
+\par
+\medskip
+\input{intro}
+\input{setup}
+\input{patches}
+\input{factors}
+\input{geometry}
+\input{five}
+\input{covers}
+\input{seam}
+\input{parity}
+\input{evenfive}
+\input{wheels}
+\input{quotient}
+\input{spherecounts}
+\input{collar}
+\input{area}
+\input{returns}
+\input{rim}
+\input{search}
+\input{expand}
+\input{opening}
+\input{triangulate}
+\input{octagons}
+\input{arms}
+\input{conclusion}
+\appendix
+\input{evenfamily}
+\input{reproduce}
+\input{refs}
+\end{document}

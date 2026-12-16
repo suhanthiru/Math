@@ -1,0 +1,250 @@
+\section{One qubit direction of correlation}\label{sec:line}
+We now allow two arbitrary product \emph{density matrices}. Their
+local factors need neither commute nor be pure. The proof works with
+the entire curve of binary tests on Bob, so it does not require one
+measurement that is optimal at every threshold.
+
+\begin{theorem}[Two product terms]\label{thm:line}
+For any local density matrices $\tau_0,\tau_1$ on $\mathbb C^2$ and
+$\eta_0,\eta_1$ on $\mathbb C^3$, and all $0\le p\le1$, CQC holds for
+\[
+ \rho=p\tau_0\otimes\eta_0+(1-p)\tau_1\otimes\eta_1 .
+\]
+Equivalently it holds whenever $\rho-\rho_A\otimes\rho_B$ is zero
+or a simple tensor. Every separable state of rank at most two is
+included. The gap is strict for nonproducts with both qubit
+biases nonzero.
+\end{theorem}
+
+\subsection{An entropy comparison with a distribution of scalar biases}
+Temporarily let Bob have any finite dimension. For a density matrix
+$\beta$ and a Hermitian matrix $W$ satisfying $-b\beta\preceq
+W\preceq b\beta$, define a probability law $\nu$ on $[-b,b]$ by
+\begin{equation}\label{eq:stop}
+ \int (u-t)_+\,d\nu(u)=\operatorname{Tr}(W-t\beta)_+ .
+\end{equation}
+The positive part of a Hermitian matrix replaces each negative
+eigenvalue by zero. The right side is the maximum of
+$\operatorname{Tr}E(W-t\beta)$ over $0\preceq E\preceq I$.
+It is convex, zero for $t\ge b$, and $\operatorname{Tr}W-t$ for
+$t\le-b$. Its right derivative plus one is therefore a distribution
+function, with the claimed integrated form by integration from $b$.
+In particular $\int u\,d\nu(u)=\operatorname{Tr}W$, and
+$\int(t-u)_+\,d\nu(u)=\operatorname{Tr}(t\beta-W)_+$.
+Such positive-part formulas are closely related to the integral
+representations of Frenkel~\cite{frenkel} and Hirche and
+Tomamichel~\cite{ht}. We give all the needed arguments below.
+
+\begin{lemma}[Conditional entropy on a line]\label{lem:line}
+Let $0\le a<1$, $b=\sqrt{1-a^2}$, and
+\[
+ \rho=\tfrac12\big[(I+aZ)\otimes\beta+X\otimes W\big],
+ \qquad \tau(u)=\tfrac12(I+aZ+uX).
+\]
+Then $\rho$ is a state exactly when $-b\beta\preceq W\preceq
+b\beta$, and in that case
+\begin{equation}\label{eq:line}
+ S(\rho)-S(\beta)\ \le\ \int S(\tau(u))\,d\nu(u).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Positivity forces the support of $W$ to lie in that of $\beta$.
+Conversely the asserted order bounds imply the same support
+inclusion. Restrict to this support and conjugate the block matrix
+by $I\otimes\beta^{-1/2}$. Diagonalizing
+$\beta^{-1/2}W\beta^{-1/2}$ gives the positivity criterion.
+
+For $s>0$ put $H_c=sI+c\beta$ for $c>0$, and set
+\[
+ M_s=H_{1+a}^{-1/2} W H_{1-a}^{-1/2},\qquad
+ T_s=H_1^{-1/2} W H_1^{-1/2}.
+\]
+We use three facts. First the Schur complement of the first block
+in $2\rho+sI$ gives
+\begin{equation}\label{eq:det}
+ h(a)+S(\beta)-S(\rho)
+   =\sum_{n=1}^\infty\frac{1}{2n}\int_0^\infty
+                       \operatorname{Tr}|M_s|^{2n}\,ds.
+\end{equation}
+Indeed for equal-trace positive matrices $P,Q$ of the same size,
+\[
+ \operatorname{Tr}(P\log P-Q\log Q)
+   =\int_0^\infty\log\frac{\det(Q+sI)}{\det(P+sI)}\,ds,
+\]
+as follows by integrating scalar logarithms to a finite cutoff and
+letting it tend to infinity. Use $P=2\rho$ and $Q$ its block
+diagonal part. The quotient is $\det(I-M_s^\dagger M_s)^{-1}$.
+All singular values of $M_s$ are less than one for $s>0$.
+The series follows by monotone convergence, including for singular
+$\rho$.
+
+Second, for $k=2n$ one has the moment identity
+\begin{equation}\label{eq:mom}
+ \int_0^\infty\operatorname{Tr}|T_s|^k\,ds
+      =\frac1{k-1}\int |u|^k\,d\nu(u).
+\end{equation}
+Write $n_+(H)$ for the number of strictly positive eigenvalues.
+By congruence, $n_+(T_s-tI)=n_+(W-t\beta-tsI)$.
+Integration in $s$ for $t>0$ gives
+$t^{-1}\operatorname{Tr}(W-t\beta)_+$. Using $kt^{k-1}dt$ for
+the layer integral of the $k$th power of the positive eigenvalues
+therefore yields
+\[
+ k\int_0^\infty t^{k-2}\operatorname{Tr}(W-t\beta)_+\,dt
+   =\frac1{k-1}\int (u_+)^k\,d\nu(u).
+\]
+Apply the same argument to $-W$ for the negative eigenvalues.
+All interchanges here involve nonnegative integrands.
+
+Third, let $\pi_n$ be the probability measure on $[0,1]$ with
+density proportional to $\theta^{n-1}(1-\theta)^{n-1}$.
+With $c_\theta=1+(2\theta-1)a$, we claim
+\begin{equation}\label{eq:integral}
+ \int_0^\infty\operatorname{Tr}|M_s|^k\,ds
+ \ \ge\ \int c_\theta^{1-k}\,d\pi_n(\theta)
+           \int_0^\infty\operatorname{Tr}|T_s|^k\,ds .
+\end{equation}
+Put $G=(H_{1+a}H_{1-a})^{1/2}$ and $L=G^{-1/2}WG^{-1/2}$.
+The matrix $M_s$ is similar to $L$, since the outer factors
+commute and their product is $G^{-1}$. Consequently
+$\operatorname{Tr}|M_s|^k\ge\operatorname{Tr}|L|^k$.
+For example, triangularize $M_s$ by a unitary and bound the $k$th
+power of each absolute diagonal entry by the corresponding diagonal
+entry of $(M_s^\dagger M_s)^{k/2}$, by scalar Jensen.
+
+All $H_c$ commute. In their common eigenbasis the beta integral
+gives
+\[
+ G^{-k}=\int H_{c_\theta}^{-k}\,d\pi_n(\theta).
+\]
+Indeed for $v,w>0$ the integral of
+$(\theta v+(1-\theta)w)^{-2n}$ is $(vw)^{-n}$ by the substitution
+$z=\theta v/(\theta v+(1-\theta)w)$. Thus
+$E_\theta=G^k H_{c_\theta}^{-k}$ satisfies $\int E_\theta
+\,d\pi_n(\theta)=I$. The trace inequality
+\begin{equation}\label{eq:ALT}
+ \operatorname{Tr}|E^{1/(2k)}L E^{1/(2k)}|^k
+       \le\operatorname{Tr}E|L|^k\qquad(E>0,\ L=L^\dagger)
+\end{equation}
+now implies, by averaging,
+\[
+ \operatorname{Tr}|L|^k\ \ge\
+ \int \operatorname{Tr}|H_{c_\theta}^{-1/2}W
+                       H_{c_\theta}^{-1/2}|^k\,d\pi_n(\theta).
+\]
+Rescale $s=c_\theta v$ inside the integral to obtain
+\eqref{eq:integral}.
+
+For completeness, \eqref{eq:ALT} is the Araki--Lieb--Thirring
+inequality~\cite{alt} with a Hermitian reduction. Replacing $L$ by
+$|L|$ increases the trace on the left, by evaluating diagonals in
+an eigenbasis of the original sandwich and applying scalar Jensen.
+For $P=|L|>0$ first compare the largest eigenvalues of
+$(E^{1/(2k)}P E^{1/(2k)})^k$ and $E^{1/2}P^k E^{1/2}$.
+By scaling $P$ assume the second maximum is one. Then $P^k\preceq
+E^{-1}$ implies $P\preceq E^{-1/k}$. The order preservation of
+the $1/k$ power follows by integrating $A(A+tI)^{-1}$ against
+$t^{1/k-1}dt$ and dividing by the corresponding scalar integral
+at $A=1$. Applying the same maximum comparison to exterior powers
+bounds each partial product of the decreasing eigenvalues, with
+equality for the full product by determinants. This implies the trace
+comparison. Indeed the sums of $(x-t)_+$ for the log eigenvalues
+$x$ compare by maximizing partial sums minus the count times $t$,
+then integrate against $e^t dt$ over the real line. Continuity
+includes singular $P$.
+
+Combining \eqref{eq:det}--\eqref{eq:integral} bounds the left side
+of \eqref{eq:det} below by
+\[
+ \int\sum_{n\ge1}\frac{|u|^{2n}}{2n(2n-1)}
+          \left(\int c_\theta^{1-2n}\,d\pi_n(\theta)\right)d\nu(u).
+\]
+For scalar $\beta=1,W=u$ every comparison used above is an equality.
+The inner series is consequently $h(a)-S(\tau(u))$ even at
+$|u|=b$. This proves \eqref{eq:line}.
+\end{proof}
+
+\subsection{Two measurements of the same scalar parameter}
+\begin{proof}[Proof of Theorem~\ref{thm:line}]
+A mixture as stated has
+\[
+ \rho-\rho_A\otimes\rho_B
+    =p(1-p)(\tau_0-\tau_1)\otimes(\eta_0-\eta_1).
+\]
+For a nonzero simple tensor of this kind, or more generally any
+nonzero simple tensor of centered correlations, the two factors can
+be chosen Hermitian and traceless. Rotate Alice's Bloch coordinates
+so its first factor points along $X$ and the perpendicular part of
+her marginal points along $Z$. This is exactly the form in
+Lemma~\ref{lem:line} with $\beta=\rho_B$. The two measured qubit
+axes remain an arbitrary orthogonal pair. The case $a=1$ forces a
+product. Conversely the order bounds exhibit a two-term product
+decomposition with Alice states $\tau(\pm b)$ and subnormalized Bob
+states $(\beta\pm W/b)/2$.
+
+Write $m=\operatorname{Tr}W$. For measurement $M$ on Bob, define
+$\nu_M$ as the law with mass $\langle j|\beta|j\rangle$ at
+$u_j=\langle j|W|j\rangle/\langle j|\beta|j\rangle$ for each
+basis vector $j$ of $M$ with nonzero mass. Alice's conditional
+state is $\tau(u_j)$. The three laws $\nu,\nu_Q,\nu_R$ have mean
+$m$. For any of them put
+\[
+ K_\xi(t)=\int(u-t)_+\,d\xi(u)-(m-t)_+ .
+\]
+We have $0\le K_{\nu_M}\le K_\nu$, by the positive-part variational
+formula. A qutrit gives the stronger simultaneous bound
+\begin{equation}\label{eq:Ksum}
+ K_{\nu_Q}(t)+K_{\nu_R}(t)\le\sqrt{8/3}\ K_\nu(t).
+\end{equation}
+To see this, let $H=W-t\beta$ and if necessary change its sign to
+arrange $\operatorname{Tr}H\ge0$. Then $K_\nu$ is the trace of
+the negative part of $H$, and $K_{\nu_M}$ that of its measured
+diagonal. Reduce the positive part of $H$ proportionally until
+$H$ is traceless. This leaves $K_\nu$ unchanged and can only increase
+the two measured negative masses. For this traceless matrix, each
+measured negative mass is the largest absolute diagonal entry since
+there are three outcomes. Thus the sum is its pairing with
+$\pm P_q\pm P_r$. The positive and negative parts each have trace
+$K_\nu$, so the pairing is at most $K_\nu$ times the spectral
+diameter of the signed sum, at most $\sqrt{8/3}$ as in
+Lemma~\ref{lem:TV}. This proves \eqref{eq:Ksum}.
+
+Let $f=-S(\tau(u))$, and let $g_Q,g_R$ be the negative entropies
+of the corresponding qubit readouts on $\tau(u)$, as functions of
+$u$. By Lemma~\ref{lem:weighted}, $f-l g_Q-m' g_R$ is convex for
+$0\le l,m'\le1$ with $l+m'\le41/23$. For each threshold with
+$K_\nu>0$ we may take $l=K_{\nu_Q}/K_\nu$ and
+$m'=K_{\nu_R}/K_\nu$ since $\sqrt{8/3}<41/23$.
+Consequently
+\[
+ K_\nu f''\ \ge\ K_{\nu_Q} g_Q''+K_{\nu_R} g_R''
+\]
+on the open interval, including the trivial case $K_\nu=0$.
+For any smooth function $g$, integrating the second derivative
+against $K_\xi$ gives $\int g\,d\xi-g(m)$, by the integral
+remainder in Taylor's formula. To avoid endpoint derivatives,
+replace each of the three functions by $g(\lambda u)$ for
+$0<\lambda<1$, use the same convexity comparison, then let
+$\lambda\uparrow1$ by uniform continuity. Hence
+\[
+ I(A:B)_\rho\ \ge\ \int f\,d\nu-f(m)
+      \ \ge\ I_Q+I_R.
+\]
+The first inequality is Lemma~\ref{lem:line}.
+For a nonproduct, $W-m\beta$ is a nonzero traceless matrix, so
+$K_\nu(m)>0$ and $m$ is interior. If both qubit biases at $m$
+are nonzero, Lemma~\ref{lem:weighted} gives strict curvature
+comparison there. By continuity the integrated difference has a
+fixed positive lower bound on a small interval around $m$, also
+for the rescaled functions with $\lambda$ sufficiently near one.
+This proves strictness.
+
+For the rank assertion, the pure product vectors in a separable
+decomposition belong to the range, by positivity. In rank two take
+two such vectors spanning it. If they share a local factor the state
+is a product. Otherwise, in the local bases supplied by their factors
+a combination with both coefficients nonzero has a rank-two diagonal
+coefficient matrix. It cannot be a product vector. Thus only the
+two rays occur. Rank one is immediate.
+\end{proof}

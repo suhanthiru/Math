@@ -1,0 +1,163 @@
+\subsection{Parity in a Kempe class}\label{sec:transversal}
+
+Let $G$ be connected, simple and cubic. Fix a nonempty union
+$\mathcal P$ of Kempe classes. Among all unions of two colors in
+these colorings let $c$ be the minimum number of circuits. Let
+$\mathcal M$ consist of the distinct perfect matchings occurring as
+one color in $\mathcal P$ whose complements $F_M$ have exactly $c$
+circuits. Count actual edge sets, without identifying automorphisms.
+For $|T|\le c$ define two functions on $\mathcal M$ with values in
+$\mathbb F_2$,
+\[
+ m_T(M)=[T\subseteq M],\qquad
+ t_T(M)=[T\text{ consists of one edge from each circuit of }F_M].
+\]
+Thus $m_\varnothing=1$ and $t_T=0$ if $|T|<c$. We write $m_e$ for
+$m_{\{e\}}$. We call such a choice of one edge per circuit a
+\emph{transversal}.
+
+\begin{lemma}\label{lem:trans}
+For any two edge sets $T,U$ of size at most $c$,
+\begin{equation}\label{eq:trans}
+ \sum_{M\in\mathcal M}t_T(M)m_U(M)
+ =\sum_{M\in\mathcal M}t_U(M)m_T(M)
+ \quad\text{in }\mathbb F_2 .
+\end{equation}
+Each $T$ occurring as a transversal occurs for at least $2^c$
+matchings in $\mathcal M$.
+\end{lemma}
+\begin{proof}
+Count colorings in $\mathcal P$ taking a specified color $A$ on
+$U$ and a different specified color $B$ on $T$. Group them by the
+whole matching of color $A$. On the complementary circuits all
+choices of the two alternating phases are present, by Kempe switches.
+If even one circuit misses $T$, the contribution is even. An odd
+contribution therefore requires precisely $c$ circuits and a
+transversal $T$, in which case the phases are uniquely specified.
+Any color class can be given name $A$ by switches on all circuits
+of a color pair. This gives the left side. Grouping by color $B$
+gives the right side.
+
+We use a simple support bound. If a nonempty set of distinct binary
+vectors has even sum on every squarefree monomial of degree at most
+$d$, including the constant, it has at least $2^{d+1}$ members.
+For $d=0$ this is evenness. Otherwise split on a varying coordinate.
+Both parts have the analogous property up to $d-1$, by multiplying
+the monomial by that coordinate or its complement. Apply induction.
+Now restrict to the matching indicators with $t_T=1$ and use
+\eqref{eq:trans} for every $|U|<c$.
+\end{proof}
+
+For $c=1$ the evenness assertion includes Smith's parity within
+the chosen Kempe classes. For larger $c$ the following strengthening
+uses the absence of chords. It suffices to check the factors
+attaining the minimum.
+
+\begin{theorem}\label{thm:minfactor}
+Suppose $c\ge2$ and every circuit of each $F_M$ for $M\in\mathcal M$
+is induced. Prescribe the membership or nonmembership of $r$ edges
+in $M$, where $0\le r<c$. If possible, these prescriptions are
+realized by at least $2^{c+2-r}$ members of $\mathcal M$.
+If all three incident edges at some vertex occur in members of
+$\mathcal M$, then $|\mathcal M|\ge3\cdot2^{c+1}$.
+For $c=2$ the lower bound is $24$ in all cases, and $32$ if there
+is no such vertex.
+\end{theorem}
+
+\begin{proof}[Proof except for the last assertion]
+First let $\mathcal N\subseteq\mathcal M$ be any collection in
+which every transversal occurs an even number of times. We claim
+that each edge $e$ occurring in the complementary factors of
+$\mathcal N$ occurs there at least four times. Suppose it occurs
+in $F_1,\ldots,F_j$ with $1\le j\le3$. Let $C$ be the circuit of
+$F_1$ containing $e$. A transversal of $F_1$ through $e$ must also
+be one for some other $F_i$ on this list.
+
+Each other $F_i$ fails to share at least two circuits of $F_1$.
+If it shared all but one, the last circuit would be forced on the
+remaining vertices since it is induced. Each unshared circuit has
+an edge missing from $F_i$. Thus for $j=2$ we can choose such a
+missing edge off $C$ and complete a transversal, a contradiction.
+For $j=3$ choose missing edges for $F_2,F_3$ on distinct circuits
+other than $C$ if possible. This again gives a contradiction.
+The only remaining possibility is that the two lists of unshared
+circuits are both $\{C,D\}$ for the same $D$.
+
+Remove the vertices of the common $c-2$ circuits, and write $C_i,D_i$
+for the remaining two circuits of $F_i$, with $e\in C_i$. Fix one
+edge on each common circuit. Taking these edges, $e$ and one
+arbitrary other remaining edge as a test set shows
+\[
+ E(D_1)\mathbin{\triangle}E(D_2)\mathbin{\triangle}E(D_3)
+ =\varnothing .
+\]
+Let $V_0$ consist of the remaining vertices on none of the $D_i$.
+It includes both ends of $e$. Each remaining vertex off $V_0$ is
+on at least two $D_i$, by the edge identity. Thus a vertex of $V_0$
+cannot have two remaining neighbors off $V_0$. They would lie on
+a common $D_i$, leaving at most one neighbor available for $C_i$.
+In fact each vertex of $V_0$ has at least two neighbors in $V_0$.
+If it has a remaining neighbor off $V_0$, take a $D_i$ containing
+that neighbor and use both neighbors on $C_i$. Otherwise use any
+$C_i$. As each $C_i$ is induced, $V_0$ must be the entire vertex
+set of each $C_i$. This also forces identical $D_i$, a contradiction
+proving the claim.
+
+If $\mathcal N$ is nonempty and some membership coordinate is
+constant on it, then $|\mathcal N|\ge8$. Indeed the claim excludes
+a singleton. By connectedness there is a vertex incident to both a
+constant and a varying edge. The constant edge is always outside
+the matching, and the other two edges are complementary choices.
+Each is outside the matching at least four times by the claim.
+
+Every collection specified by the $r$ prescriptions in the theorem
+has even transversal counts. Its indicator is a product of $r$
+factors $m_e$ or $1+m_e$, so use \eqref{eq:trans} by linearity.
+For $r=c-1$ the preceding bound gives eight. Descend in $r$,
+splitting each nonempty collection on a varying edge, which exists
+by the claim. This gives $2^{c+2-r}$. Splitting three ways at
+the stated vertex gives $3\cdot2^{c+1}$. The remaining two-circuit
+assertion follows immediately after the next lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:flanks}
+Under the hypotheses of Theorem~\ref{thm:minfactor} with $c=2$,
+for every edge $z$,
+\[
+ \sum_{M\in\mathcal M}m_z(M)m_U(M)=0\quad\text{in }\mathbb F_2
+ \qquad (|U|\le1).
+\]
+For a varying $z$ the degree limit on $U$ increases to two if at
+one end of $z$ only two matching choices occur. It increases to
+three if this holds at both ends. In the latter case $z$ belongs
+to at least sixteen of the matchings.
+\end{lemma}
+\begin{proof}
+Choose an edge $a$ incident to one end of $z$ and $b$ incident to
+the other, both different from $z$. Then $t_{\{a,b\}}=m_z$.
+Indeed if $z$ is in the matching its ends are on different circuits,
+and otherwise both are on the circuit containing $z$. Apply
+\eqref{eq:trans} with $T=\{a,b\}$. If there is just one alternative
+$a$ to $z$ at the first end, then $m_a=1+m_z$ and $m_a m_b=m_b$.
+Thus even for $|U|=2$ the right side of \eqref{eq:trans} vanishes,
+by the same identity for $\{b\},U$.
+
+If both ends have just one alternative, choose them as $a,b$.
+For every edge $f$,
+\[
+ t_{\{a,f\}}+t_{\{b,f\}}=m_z(1+m_f).
+\]
+When $z$ is in the matching, $a,b$ lie on different circuits,
+and otherwise both are in the matching. The formula includes
+$f=a,b$. Apply \eqref{eq:trans} to both terms with $|U|\le2$.
+The sum vanishes because $m_a=m_b$. Removing the already vanishing
+term for $m_z m_U$ gives the degree-three assertion. The support
+bound from Lemma~\ref{lem:trans} gives sixteen.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:minfactor}]
+For $c=2$ the three-way split already gives $24$. Otherwise, at a
+vertex incident to a varying edge both possible choices meet the
+last condition of Lemma~\ref{lem:flanks}. Each is made at least
+sixteen times.
+\end{proof}

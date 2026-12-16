@@ -1,0 +1,72 @@
+\pg{Supplement. The full one-step proximal gap}\label{sec:gap}
+This separate calculation identifies the exact scope of the extrapolation just tested for $N=1$. It is independent of the proof of the gradient conjecture. I make no priority claim for this calculation.
+
+\head{Statement}
+Use the setup on page~\pageref{sec:prox}. Absorb $\lambda$ into $\psi$, with scaled modulus $\beta=\lambda\delta\ge0$. Fix $R\ge0$. Write $A=1+\beta$, $B=A+h$, $C=A+1$, $c=A-(A-1)h$, $d=A^2+c$ and
+\[
+ W=B^2-Ah^2,\qquad Z=2(h-1)B^2-Ch^3.
+\]
+For $x_1=x_0-h(x_0-Px_0)$, $P=\operatorname{prox}_{\psi}$, $\nn{x_0-x_*}\le R$ and $0\le h\le2$, the exact maximum is
+\[
+ \max 2\bigl(\psi(Px_1)-\psi(x_*)\bigr)=R^2 T,\qquad
+ T=\begin{cases}
+ c^2/(Bd),&Z\le0,\\
+ (h-1)^2/C,&Z>0 .
+ \end{cases}
+\]
+Here $W=A^2+Ah(2-h)+h^2>0$, $d>0$ and $Z=(h-1)W-cB$. For $Z\le0$, $c>0$ by the last identity when $h>1$, and by $c\ge1$ otherwise. Then $a=1+h/(1-\kappa h)=B/c$ and $2+\beta a=d/c$, giving exactly Corollary~7's gap formula. Since $C c^2-Bd(h-1)^2=-hZ$, the two formulas agree at $Z=0$ and also at $h=0$.
+
+\head{Two paths}
+Translate $x_*=0$, $\psi(0)=0$. Put $x=x_0$, $u=Px$, $y=(1-h)x+hu$, $v=Py$. For $z=Pa$ and $b$ in the effective domain,
+\[
+ 2(\psi(z)-\psi(b))\le D(a,b)
+ :=2\ip{a-z}{z-b}-\beta\nn{z-b}^2.
+\]
+Take $(1-t)D(y,0)+t[D(y,u)+D(x,0)]$, where $0\le t\le1$. This bounds $2\psi(v)$ above by
+\[
+ Q=2th\ip{x}{u}+2(1-h)\ip{x}{v}
+     -2Bt\nn u^2+2(h+At)\ip u v-C\nn v^2 .
+\]
+Choose the scalars in the table. Both rows apply to the tie.
+\[
+\begin{array}{c|c|c|c|c}
+ &t&U&V& 2BtC-(h+At)^2\\\hline
+ Z\le0 & hc/W & W/(Bd)& c/d &-hBdZ/W^2\\
+ Z\ge0 & h(h-1)/B & 0 &(1-h)/C&hCZ/B^2
+\end{array}
+\]
+The displayed determinants are nonnegative. For the first row $W-hc=AB>0$. The second uses $1<h\le2$ and $B\ge h$. Thus the weights belong to $[0,1]$. Set $m=h+At$. Direct substitution gives
+\[
+ 2BtU-mV=th,\qquad CV-mU=1-h,\qquad thU+(1-h)V=T .
+\]
+There is no matrix inversion at a singular endpoint.
+
+\pg{Sharpness and the two different switches}
+\head{Completing the square}
+Write $u'=u-Ux$, $v'=v-Vx$. The preceding three equalities give
+\[
+ C\bigl(T\nn x^2-Q\bigr)=
+ \nn{Cv'-mu'}^2+\bigl(2BtC-m^2\bigr)\nn{u'}^2\ge0 .
+\]
+Since $T\ge0$, this proves the dimension-free upper bound including $h=0$, $Z=0$ and $R=0$.
+
+\head{Matching data}
+Use the same penalty $\psi(u)=\beta u^2/2-\tau u+\iota_{(-\infty,0]}(u)$ on both branches. On the first, set $x=-R$, $\tau=c^2R/(Bd)$. Its proximal map is $P(a)=\min\{0,(a+\tau)/A\}$. The identity $Bd-c^2=AW$ gives $u=-WR/(Bd)$. Direct substitution then gives $v=-cR/d$. Thus $2\psi(v)=R^2c^2/(Bd)$. On the second, set $x=R$, $\tau=(h-1)R/C$. We get $u=0$ and $v=-\tau$, so $2\psi(v)=R^2(h-1)^2/C$. Both formulas remain valid at the tie. The initial point is unrestricted except for the radius condition. In particular the proximal input need not be in the effective domain. These examples realize the maximum on the real line and extend to nonzero Hilbert spaces by restricting the domain to that ray.
+
+\head{Uniqueness}
+Write $H=2A/(2A-1)=2/(1+\kappa)$. At $h=1$ the sign of $Z$ is negative. For $H\le h\le2$ it is positive since
+\[
+ Z=\bigl(A+h(3-h)/2\bigr)\bigl(2(h-1)A-h\bigr)+h^2(h-1)/2 .
+\]
+On $[1,H]$, $s=A(h-1)/h$ increases from zero to $1/2$, and
+\[
+ A Z/h^3=2s(C-s)^2-AC .
+\]
+Its derivative in $s$ is $2(C-s)(C-3s)>0$ since $C\ge2$. For $0\le h\le1$ the defining expression for $Z$ is strictly negative. Thus the unique root $h_{\rm gap}$ in $[0,2]$ lies in $(1,H)$. At the one-step gradient switch $h_*$ we have $c=(h_*-1)B$, so
+\[
+ Z(h_*)=-(h_*-1)A h_*^2<0,\qquad h_*<h_{\rm gap}<H.
+\]
+When $\beta=0$ the gradient switch is $\sqrt2$, whereas $h_{\rm gap}=(1+\sqrt5)/2$. For $R>0$ the gap formula of Corollary~7 extends through $h_{\rm gap}$ for one step. This calculation gives no such extension for the joint region or for general horizons.
+
+\head{Checks}
+\code{Gap.upper} proves the Hilbert-space upper bound, \code{Gap.sharp} the real-line maximum with closed epigraph, and \code{Gap.coincide} the tie identity. \code{Gap.unique_switch} and \code{Gap.after_gradient} check the sign partition and the sign at the gradient switch. All names here have prefix \code{Referee}. The separate script \code{tests/gap.py} checks 20 symbolic identities, 1,308 rational inputs and eight algebraic ties.

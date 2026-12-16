@@ -1,0 +1,93 @@
+\section{Sharpness on arbitrarily large graphs}\label{sec:sharp}
+
+Question~3.8 of Gastineau and Togni~\cite{GT} asks when there are
+arbitrarily large cubic graphs with no $(1,1,1,k)$-packing
+edge-coloring, for $k\geq3$. By Theorem~\ref{thm:main} there are
+none of order greater than twelve for $k=3$. For every $k\geq4$
+there are arbitrarily large bridgeless examples. We quantify how
+often the bound of four in Theorem~\ref{thm:main} must be tight.
+
+Use the Petersen inflation of~\cite[Definition~2.1]{HO}. For a
+connected simple cubic graph $H$ of order $t$, replace each vertex
+by a copy of $B=P-v$, attaching the three incident edges bijectively
+to the three degree-two vertices, or \emph{ports}, of $B$. Call
+the result $I(H)$. The original edges of $H$ are now called
+\emph{external}. The graph $I(H)$ is connected, simple and cubic of
+order $9t$. It is bridgeless if $H$ is, since every internal edge
+is on a cycle of $B$ and every cycle of $H$ lifts to a cycle.
+
+\begin{theorem}\label{thm:sharp}
+Every \pk-packing edge-coloring of $I(H)$ has exactly $t$ special
+edges, one inside each block. Among such colorings the minimum
+number of unordered pairs of special edges at line-graph distance
+exactly four is $t/2$. Moreover $\res(I(H))=t$.
+\end{theorem}
+
+\begin{proof}
+Draw $B$ as a hexagon $0,1,\ldots,5$ with three additional vertices
+$a_i$, $0\leq i<3$, each joined to $i$ and $i+3$. To check the
+description, add a common neighbor of the ports. In the two-pentagon
+model of $P$, numbering the second pentagon from 5 through 9,
+the hexagon becomes $(0,1,2,3,6,5)$, the ports become $(4,7,9)$
+and the new vertex is 8.
+
+There is no proper three-edge-coloring of $B$. Each color would
+miss an odd number of its nine vertices, and the total number of
+misses is three, one at each port. Thus the missing colors are
+distinct, giving a three-edge-coloring of $P$ on adding back $v$.
+Every partial coloring of $I(H)$ therefore has a defect inside
+each block.
+
+In a packing there is at most one special edge per block. Every
+internal edge has a hexagon endpoint, and any two hexagon vertices
+are within distance two, using the common port for opposite vertices.
+For a port $a$, let $d(a)$ be its distance \emph{inside the block}
+to the nearer endpoint of the special edge. Up to order, the three
+values in each block are
+\[
+ (1,1,2)\quad\text{for a hexagon edge},\qquad
+ (0,2,2)\quad\text{for an edge incident with a port}.
+\]
+In particular every external edge lies at line-graph distance at
+most three from a special edge and hence has an ordinary color.
+
+For an external edge $ab$ the two corresponding special edges are
+at line-graph distance at most $d(a)+d(b)+2$. Consequently
+$d(a)+d(b)\geq2$, with equality forcing distance four. Summing
+over all $3t/2$ external edges gives
+\[
+ \sum_{ab\ \mathrm{external}}\bigl(3-d(a)-d(b)\bigr)
+       =\frac{9t}{2}-4t=\frac t2 .
+\]
+Every positive term equals one. The pairs it counts are distinct
+because $H$ is simple. This proves the lower bound.
+
+For equality, use $X$ on every external edge and the following
+pattern in each block, with hexagon subscripts read modulo six.
+\[
+\begin{array}{c|cccccc}
+i&0&1&2&3&4&5\\ \hline
+i(i+1)&X&Y&X&Z&X&\star\\
+i\,a_{i\bmod 3}&Z&Z&Z&Y&Y&Y
+\end{array}
+\]
+The three ordinary classes are matchings. Every special endpoint
+is on the hexagon, so crossing to another block costs at least
+three steps between endpoints. This gives a packing and attains the
+resistance lower bound. The port at distance two can be chosen
+arbitrarily by rotating the pattern.
+
+Choose a cycle in $H$ and direct it cyclically. Let each vertex
+of this cycle choose its outgoing edge. Let each remaining vertex
+choose an edge toward the cycle along a shortest path. No edge
+is chosen twice. In each block put the port at distance two on
+the chosen edge. Exactly $3t/2-t=t/2$ external edges have both
+ports at distance one. Only these give pairs at line-graph
+distance four. Indeed a path between special endpoints using
+two or more external edges has length at least four, and a path
+using one has length at least $d(a)+1+d(b)$. This proves equality.
+\end{proof}
+
+Taking $H$ to be a prism $C_m\square K_2$, $m\geq3$, gives the
+claimed bridgeless examples on $18m$ vertices. One pair at distance
+four already rules out every $k\geq4$.

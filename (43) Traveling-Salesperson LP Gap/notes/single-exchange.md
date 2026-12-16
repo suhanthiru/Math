@@ -1,0 +1,23 @@
+# All denominators, one exchange
+
+Let q be an integer at least 2, with qx integral, and suppose we have a binary tight hierarchy for x. Each piece is a q-fold triangle. Its three bundles hold q labelled units each. On each glued interface, the two partitions of the 2q labels into triples (more generally q-sets) must agree or differ by exchanging a single mark on each side. Mark the two exchanged elements. In the agreeing case choose the same arbitrary marks on both sides. Let N=q(2q-1), C=(q-1)(q-2)/2, and H=q(q-2)/3.
+
+We construct a local joint measure of mass 3N, with each bundle nonempty after adding doubles. Each of the three two-bundle projections depends only on the marks at that corner. The projection on parity masks must be invariant under exchanging the two marks.
+
+Odd part (total mass 2N). Choose one item on each bundle. Here are the desired pair weights, before multiplying by 2.
+
+* Both marked, weight q.
+* Exactly one marked, weight 1 per particular ordered pair.
+* Both unmarked, weight 2 per particular ordered pair.
+
+To realize these simultaneously, select two special labels in each bundle, including its two end marks, filling arbitrarily if the marks agree. Put k=q-2. Give mass 1 to each of six binary triples from the following construction. Each bundle has a bit indicating which special label is chosen. At the corner i require the two indicators of choosing that corner's mark to agree. The three desired XORs of the bits are fixed. If they have inconsistent parity, use the two complementary bit strings violating each one of the three equations alone. If consistent, take the two solutions with multiplicity 3/2 each, and the two complementary strings violating each specified pair of equations with multiplicity 1/2 each. Each equation is violated twice in the six units, and simultaneous complementation gives pair weights 2,1,1,2.
+
+For each corner add k mass with its two marks selected and the remaining bundle ordinary. For each special label on each bundle, let m be the number of the two ends marking that label. Add k(2-m) mass selecting it and two ordinary labels. Finally add 2k(k-1) mass selecting three ordinary labels. Whenever ordinary labels are called for, draw them independently uniformly among the k remaining labels, omitting zero-mass events for k=0. The mass is 6+9k+2k(k-1)=N. Each particular special label has marginal 3+2k=2q-1. At a corner the special/special table gained k on marked/marked only. The special/ordinary part therefore has entries 1 or 2 as required. The ordinary/ordinary part has constant entries, equal to 2 by subtraction (or by its mass 2k+2k(k-1)). Now double the measure.
+
+Even part (mass N). Select either a pair of distinct items or the empty mask on each bundle. For each of the three corners allocate H mass with the two incident bundles nonempty, independently taking uniform pairs avoiding the mark at that corner, the third bundle empty. At q=2 this step is absent. On each bundle top up each specified pair to total mass 2 by using it alone, all other masks empty. Each incident corner has charged it at most H/C=2q/[3(q-1)] <= 1 when q>=3, so this is possible. The resulting mass is 3q(q-1)-3H=N.
+
+At any corner the even projection assigns mass H/C^2 to two specified pairs if both avoid their marks, zero otherwise. A specified pair opposite an empty mask has weight 2 if marked and 2-H/C otherwise (at q=2 every pair is marked). Empty/empty is forced by subtraction. Thus all masses are independent of the other corners' marks. Exchanging the two marks leaves the law unchanged. The only positive masks requiring comparison are the singleton/singleton case with exactly one mark, and an empty mask opposite a pair containing the mark. Both have weight 2. This verifies the interface condition.
+
+The mass of empty masks per bundle is N-q(q-1)=q^2. Use a uniformly chosen double in those cases. Each label has load 2(2q-1) from singles, 2(q-1) from pairs and 2q from doubles, a total of 4(2q-1). Divide by 3N to obtain 4/(3q). All internal bundles are present. The local laws can thus be glued conditionally. For q=3 these pair laws give exactly the tables S,P of the 45-row construction, while q=2 also admits integer weights on the 18-row scale.
+
+A tree dynamic program minimizes cost over supported, compatible choices of local rows. Only the newly assigned internal bundle is charged at a nonroot node. This removes all randomization, and can use O(q^3) positive row types by choosing the doubles conditionally on blank masks after minimizing over those choices. The even part has O(q^4) explicit paired choices, so without optimization use O(q^4) instead. A binary hierarchy is part of the input for this argument.

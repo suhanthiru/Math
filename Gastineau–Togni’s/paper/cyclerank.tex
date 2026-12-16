@@ -1,0 +1,264 @@
+\section{How many special edges are needed?}\label{sec:beta}
+
+For a connected graph write $\beta(G)=|E(G)|-|V(G)|+1$ for its
+cycle rank. Call the components left after removing all bridges
+the \emph{pieces} of $G$. They may include single vertices.
+Let $D$ denote $K_4$ with one edge subdivided, and let $\mathcal H$
+consist of the connected graphs with six vertices of degree three
+and one of degree two, with no other vertices.
+
+\begin{theorem}\label{thm:beta}
+Every connected subcubic graph satisfies
+\[
+                 3\res(G)\le \beta(G).
+\]
+Equality holds exactly when every piece is a single vertex, $D$ or $P$.
+The difference $\beta(G)-3\res(G)$ is one exactly when one piece is
+a cycle, a member of $\mathcal H$, $P-v$ or $T$, and all other pieces
+are of the equality types.
+\end{theorem}
+
+For example, a connected cubic graph of order $n$ has
+$\res(G)\le\lfloor(n+2)/6\rfloor$. If it is bridgeless and distinct
+from $P$, then $\res(G)\le n/6$, with equality just for $T$.
+Equivalently at least $8/9$ of its edges admit a proper
+three-edge-coloring. For comparison, the odd-girth bound of
+Fouquet and Vanherpe~\cite{OddGirth} gives $15/17$ at odd girth
+five and is stronger at larger odd girth. Our bound also treats
+triangles. Theorem~\ref{thm:main} realizes these deletion bounds
+with the distance condition except at $P,T$. For larger bridgeless
+cubic graphs there are stronger numerical bounds, notably that of
+Steffen~\cite{Steffen}. Section~\ref{sec:fourrank} improves our
+bound for graphs with bridges.
+
+\subsection{The triangle-free case}
+
+We first prove the following statement for a connected bridgeless
+triangle-free graph $G$ of minimum degree at least two and maximum degree at
+most three. Write $t$ for its number of vertices of degree three.
+Then
+\begin{equation}\label{eq:tbound}
+  6\res(G)\le t\quad\text{unless }G=P.
+\end{equation}
+We also classify equality in this inequality as part of the induction
+on the order of a piece in Theorem~\ref{thm:beta}. In doing so we
+may assume that $6\res\le t+2$ holds for every smaller nontrivial
+piece, allowing triangles.
+
+Choose a minimum coloring of $G^+$ with the greatest total number
+of marks on its defect cycles, in place of the rank maximization.
+Lemmas~\ref{lem:rotation}, \ref{lem:adj} and~\ref{lem:two} still apply.
+All defect cycles have length at least five.
+
+\begin{lemma}\label{lem:spare}
+Suppose a position $p$ has a spoke to a vertex $w$ of degree two in
+$G$ outside all the defect cycles.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Neither cycle neighbor of $p$ is linked or marked.
+\item If the cycle has no mark, no cycle neighbor of $p$ has a spoke
+to another such vertex.
+\item If the cycle has just one mark, it is not two steps from $p$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Write $A$ for the type, $B$ for the color of the other old edge
+at $w$, and $C$ for the color of its leaf edge. We may change
+$pw$ to $C$ by interchanging it with the leaf edge, preparing at $p$
+as in Section~\ref{sec:switches}. For (a), a linked or marked
+neighbor $q$ could change its spoke to $B$ at the same time, allowing
+us to fill $pq$ with $A$. For (b), change just at $p$ with defect
+$pq$. The old spoke at $q$ enters the new cycle. If its end had
+degree two in $G$, we would gain a mark, losing none elsewhere.
+
+For (c), let $x,q,p$ be consecutive with $x$ the sole mark.
+Change the leaf color at $x$ to $B$ with defect $xq$. Now $qp$
+is a spoke of color $B$. The new cycle misses $w$, since its leaf
+edge still has color $C$. It also misses $p$, since otherwise $pw$
+of color $A$ would be a cycle edge. Prepare again with defect $xq$
+and change the leaf color at $x$ to $C$. The spoke $qp$ enters the
+cycle, and so must $pw$, still of color $A$. We have gained the mark
+$w$ while retaining $x$, a contradiction.
+\end{proof}
+
+\subhead{Counting vertices of degree three}
+Credit each such vertex on a defect cycle to that cycle. Each such
+vertex off the cycles having a cycle neighbor divides one unit equally
+among the cycles it meets. The total is at most $t$. Each share is
+at least $1/3$. No two spokes of the same cycle meet off it. In
+particular, a neutral position whose spoke is neither a chord nor
+an edge to a degree-two vertex contributes a full additional unit.
+
+\emph{Pentagons.}
+There are no chords. A pentagon with a mark has just one mark and
+no links by the spacing rules. All four remaining spokes lead to
+vertices of degree three by Lemma~\ref{lem:spare}. The two neighbors
+of the mark are neutral, giving a total strictly greater than six.
+With no mark and no link, at least three spokes lead to vertices
+of degree three by Lemma~\ref{lem:spare}(b). Equality at six
+would require three centers meeting three cycles each. Two would
+be at consecutive positions, forbidden by Lemma~\ref{lem:adj}(c).
+With some but not all positions linked, every unlinked position
+next to a link supplies a full additional unit by
+Lemmas~\ref{lem:adj} and~\ref{lem:spare}(a). There are at least two
+such positions unless exactly one is unlinked. Thus only the case
+of four links can give exactly six here.
+
+All links of a pentagon go to the same cycle by
+Lemmas~\ref{lem:adj} and~\ref{lem:two}. A fully linked pentagon has
+only five units. If its partner is another pentagon the entire graph
+is $P$, since consecutive images must take steps of size two, with
+consistent sign by injectivity. Otherwise transfer one unit to the
+pentagon from its longer partner.
+
+\emph{Cycles paying for pentagons.}
+A cycle of length at least seven paying $k>0$ units has at least
+$5k$ linked positions. If it has a mark, the four positions within
+two steps of that mark are neither marked nor linked. Hence it
+retains at least $4k+4>6$ units. If unmarked it retains at least
+$\max(7,5k)-k$, exceeding six except possibly for length seven
+with $k=1$. In that case the two remaining positions cannot be
+linked by the spacing rules and saturation of the pentagon.
+Each is next to a link, so equality requires a chord joining them.
+Their cyclic distance is three by triangle-freeness. Number them
+$3,6$ on the heptagon. By Lemma~\ref{lem:adj}(a) we can number the
+pentagon so the mates of $0,1,2$ there are $0,3,1$, respectively.
+The remaining mates are $2,4$ in either order. These are the words
+\texttt{02415} and \texttt{02514} of Table~\ref{tab:dense}. Each
+admits an ordinary coloring, including the chord colored $0$,
+contradicting minimality.
+
+\emph{Other cycles.}
+A cycle making no transfer of length $\ell\ge9$ has at least
+$\lceil 2\ell/3\rceil\ge6$ unmarked positions by mark spacing.
+A heptagon has at most two marks. With two, the four neighbors of
+the marks are distinct and neutral. At least two of these four
+spokes leave the heptagon. Indeed there are five non-leaf spokes
+counting both ends of a chord, so the number leaving in $G$ is odd,
+and it cannot be one by bridgelessness. These two give full units
+by Lemma~\ref{lem:spare}(a), for a total of at least seven. With
+at most one mark there are already six vertices of degree three.
+
+This proves \eqref{eq:tbound}. Suppose now there is equality, so
+every cycle retains exactly six units. If there is no defect, $t=0$
+and $G$ is a cycle. Otherwise consider any defect cycle.
+
+\emph{Length at least nine.}
+It must be a nine-cycle with three equally spaced marks. All six
+other positions are next to marks and hence must be chord ends by
+Lemma~\ref{lem:spare}(a) and equality. The graph consists of this
+cycle and its chords. Adding a vertex adjacent to all three marks
+gives a bridgeless triangle-free cubic graph of order ten with
+positive resistance, hence resistance at least two by parity.
+By \eqref{eq:tbound} this graph is $P$.
+
+\emph{Length seven.}
+There is just one mark, say at $0$. Positions $1,2,5,6$ are
+unlinked and must all be chord ends by Lemma~\ref{lem:spare}(a),(c)
+and equality. If all six unmarked positions are chord ends,
+$G\in\mathcal H$. Otherwise, as chords span at least three steps,
+the chords are $1,5$ and $2,6$, with exits at $3,4$.
+Each exit leads to another cycle or to a vertex of degree two,
+since any other end would contribute positive credit.
+Change just one exit color, preparing its far end by a rotation
+if linked or interchanging with a leaf edge otherwise. The two
+exit colors now differ. Calling them $0,1$ in order, give the
+cycle edges starting at $0,1$ the colors \texttt{0212021} and the
+two listed chords the colors \texttt{10}. Recolor the leaf at $0$
+accordingly. This removes a defect, a contradiction.
+
+\emph{Length five.}
+There are four links to a single partner. No longer partner can
+have equality. Such a partner would have at least seven positions of degree
+three. Indeed, if it had a mark, the four positions around the
+mark and the four links would already give eight. No cycle
+paying for a fully linked pentagon can have equality either.
+The partner is therefore another pentagon with the same four
+links. The linked runs, with successive images two apart, give
+$P$ minus an edge, the word \texttt{0-142}. The two leaving edges
+have distinct outside ends. Replace the pair by a single
+degree-two vertex as in Lemma~\ref{lem:twoport}. The resulting
+graph $H$ is simple, connected and bridgeless, since a cycle through
+the cut becomes a cycle through the new vertex. It has $t-10$
+vertices of degree three. Theorem~\ref{thm:main} on $H$ and the
+two-port certificate give $\res(G)\le\res(H)+1$. By the induction hypothesis
+$6\res(H)\le (t-10)+2$, even if a triangle is created. Hence
+$6\res(G)\le t-2$, excluding equality.
+
+\subsection{Reduction of triangles and completion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:beta}]
+Both $\beta$ and $\res$ add over the pieces, the latter by
+Corollary~\ref{cor:bridges}. Single vertices have both quantities
+zero. Every other piece is connected and bridgeless with minimum
+degree at least two, and $2\beta=t+2$ by summing degrees. We prove by
+induction on the order of such a piece that $6\res\le t+2$,
+classifying equality and $6\res=t$. The triangle-free case was
+proved above, using induction only at the final two-edge cut.
+
+We first check the claimed values on the listed graphs. Cycles
+are three-edge-colorable. Giving the five links of $P$ one color
+and alternating the others on each pentagon with one edge left
+blank gives two defects. This lifts to $T$, and parity and
+noncolorability give the reverse bounds in Section~\ref{sec:main}.
+Also $\res(P-v)=1$ by Theorem~\ref{thm:sharp} and its proof.
+Both $D$ and every member of $\mathcal H$ need a defect by the
+matching size bound. The graph $D$ is the only five-vertex graph
+with degrees $2,3,3,3,3$, as seen by complementation. It needs
+only one defect since one can subdivide an edge of a three-edge-colored
+$K_4$ and leave one half blank.
+
+For $\mathcal H$ suppress the degree-two vertex if its neighbors
+are nonadjacent. The result is $K_{3,3}$ or the triangular prism,
+since its complement is a two-factor of order six. Both are
+three-edge-colorable. The first has one edge orbit and the prism
+has two. If the neighbors are adjacent, contract the triangle
+containing the degree-two vertex to recover $D$. Indeed the two
+outgoing edges have distinct far ends, since a common end would
+separate the triangle and that common end from the other three
+vertices by a bridge. A bridge in a seven-vertex
+graph of the stated degrees is impossible, since the side missing
+the degree-two vertex has at least five vertices and the other
+needs at least three. Expansion lifts the one-defect coloring
+of $D$. Thus the four members of $\mathcal H$ arise by subdividing
+an edge of $K_{3,3}$, a triangle edge or a joining edge of the
+prism, or by expanding the degree-two vertex of $D$. They have
+zero, one, two and three triangles, respectively.
+
+Now suppose a triangle has distinct outside neighbors at its
+existing attachments. Apart from the triangle alone, it has two
+or three attachments. Contract it, preserving simplicity and
+bridgelessness and reducing $t$ by two. Every partial coloring
+lifts without additional defects by Lemma~\ref{lem:triangle}.
+Induction gives $6\res\le t$, and equality requires the contracted
+piece to be $D$ or $P$. The original is then in $\mathcal H$ or
+is $T$.
+
+Otherwise we have a diamond $K_4-e$. The two tips may be joined,
+giving $K_4$, or have no attachments, giving just the diamond.
+Both graphs have resistance zero. One attachment would be a
+bridge, and two to a common end give $D$ by bridgelessness.
+With two distinct far ends replace the diamond and both attachments
+by an edge between those ends. This reduces $t$ by four and may
+temporarily create parallel edges. Every partial coloring lifts.
+For a colored replacement edge copy its color to both attachments
+and to the central diamond edge, alternating the other two colors
+around the four-cycle. For a blank edge choose a color free at
+one end and do the same, leaving the other attachment blank.
+
+Whenever a double edge has two attachments to distinct far ends,
+replace the doubled pair with its attachments in the same way,
+reducing $t$ by two. The same lifting works, using the other two
+colors on the parallel edges. These replacements preserve degrees
+of surviving vertices and preserve bridgelessness, since any cycle
+meeting the rest of the graph and the removed part uses both
+attachments. Upon reaching a simple graph, induction gives
+$6\res\le t-4+2<t$ for the original piece. A terminal graph with
+two or three parallel edges alone is three-edge-colorable. The
+only remaining outcome is a doubled pair with both attachments
+to the same third vertex, which has no further edge by
+bridgelessness. This graph has resistance one, two vertices of
+degree three and one of degree two. Thus the original piece has
+$t\ge6$ and resistance at most one. If $t=6$, the number of
+degree-two vertices is still one, giving a member of $\mathcal H$.
+This finishes the induction and the theorem.
+\end{proof}

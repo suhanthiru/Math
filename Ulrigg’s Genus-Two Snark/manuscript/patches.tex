@@ -1,0 +1,260 @@
+\section{The four-edge boundary test}\label{sec:patches}
+
+A \emph{patch} is a finite simplicial torus with an open disk removed,
+triangulated up to a simple boundary, called the rim. Its order is its
+number of triangles. A coloring assigns nonzero Klein colors to the
+edges and makes every triangular face rainbow. Equivalently it colors
+the cubic dual fragment with one dangling end per rim edge. We write
+\emph{support} for the set of rim words realized, up to a global
+permutation of colors with positions fixed.
+
+The dual of a weak torus map with just one vertex of degree four
+and all others cubic gives such a patch on deleting its quadrilateral
+face. Indeed the two faces on an edge are different by facial
+simplicity, and the one-common-edge bound gives a simple dual graph.
+At a vertex the incident faces are distinct. Two triangles with the same
+three corners would exhaust the surface since their three edges are
+unique. The vertex links are circles before removal of the face, as is
+also clear from the original facial cycles. Conversely a quadrilateral
+rim can be capped by one quadrilateral to give a weak dual map. The
+extra opposite-face condition at a subdivision site means that the rim
+has neither diagonal in the patch.
+
+We give details of the torus input behind the boundary tests. These
+reductions come from \cite[{\ttfamily ONE-PAIR.md}, {\ttfamily
+FOLDING.md}]{notes}. The substantial external theorem used below is
+the classification of Inoue, Kawarabayashi, Miyashita, Mohar and
+Sonobe \cite[Thm.~1.3 and \S2, in particular the formulation with
+$\mathcal T_1\setminus\mathcal T_0$]{IKMMS}. We use the following
+consequence, including its small-cut hypotheses.
+
+\begin{theorem}[Toroidal classification, special case]\label{thm:torus}
+A simple bridgeless cubic graph embeddable in the torus with no Tait
+coloring and with every cut of size at most three isolating one vertex
+is the Petersen graph or has a four-edge cut with one side the Petersen
+graph minus two adjacent vertices.
+\end{theorem}
+Indeed, a reduction sequence to Petersen cannot begin with a cyclic
+two- or three-cut. The first four-cut reduction requires exactly this
+island. In applications of Theorem~\ref{thm:torus} there are no cuts
+of size one or two.
+
+\begin{lemma}[Petersen island]\label{lem:island}
+In the second case, for a graph of order greater than ten, the four
+joining edges have distinct ends on each side. The graph is a dot
+product whose central factor is Petersen and whose other factor is a
+bridgeless uncolorable cubic graph, possibly with parallel edges.
+Neither four-ended part can be drawn in a disk with all ends on its rim.
+\end{lemma}
+
+\begin{proof}
+Each side of the cut is connected, since each component needs at least
+three outgoing edges. If two cut edges meet at a vertex, moving that
+vertex across leaves a cut of size at most three with at least two
+vertices on either side. This is impossible. The island is an
+eight-cycle with alternate vertices the terminals, and with two chords
+between opposite nonterminals. The two pairs of terminals that came from
+the two deleted vertices are opposite in this cycle, by the girth of
+Petersen. Every assignment constant on each pair extends across the
+island. Starting at a terminal, for colors $1111$ use alternating
+$2,3$ on the cycle. For $1212$ use $3,1,3,2$ twice. The missing colors
+agree at each chord's ends.
+
+Join the other four ends in these pairs to form a cubic graph $J$.
+A coloring of $J$ would extend by the preceding paragraph. Neither
+restored edge can be a bridge, since the part before restoration is
+connected. A bridge of that part persisting in $J$ would either be a
+bridge in the original graph or separate the two pairs. In the latter
+case each resulting side would have three outgoing edges in the
+original graph, forcing both to be single vertices. This would give
+order ten. Finally either disk drawing would allow one to restore a
+snark with a single plane site as in Section~\ref{sec:annulus}.
+\end{proof}
+
+\begin{lemma}[Repeated edges at one vertex]\label{lem:star}
+A cellular triangulation of the torus with distinct corners on each
+face, with no loops, and with all repetitions doubles incident with one
+common vertex admits a rainbow face coloring of its edges. This includes
+simple triangulations.
+\end{lemma}
+
+\begin{proof}
+Take a smallest counterexample. A cut in its cubic dual is a null-homologous
+even edge set in the triangulation, being the boundary over
+$\mathbb F_2$ of the faces on one side. Hence there is no bridge. A cut
+of size two or three gives a digon or triangle bounding a disk. Here
+and below a simple closed curve on a torus is null-homologous modulo
+two exactly when it separates, in which case one side is a disk.
+
+Collapse a digon disk onto one edge, or replace a triangle disk of
+more than one face by a single face. These operations introduce no new
+edge pair or vertex identification. A coloring extends over the old
+disk by proper vertex four-coloring on the disk, then taking
+differences and permuting colors. Indeed the two digon edges have the
+same color and the triangle edges have three distinct colors. This
+contradicts minimality. The dual now has the cut property of
+Theorem~\ref{thm:torus}. It is simple since a loop forces a bridge
+and parallel edges force a two-cut, apart from the two-vertex graph
+which cannot give distinct corners on the torus.
+
+For Petersen the triangulation would have five vertices and fifteen
+edges, exceeding $\binom{5}{2}+4$. Otherwise take the two parts from
+Lemma~\ref{lem:island}. On each side thicken the part to an orientable
+surface and mark the four intervals at the cut. Let $h$ be its genus
+and $p$ the number of boundary circles carrying marks. Since a disk
+drawing with all ends on the rim is impossible, $2h+p\ge 2$ on each
+side. Cap all unmarked circles. Glue in the four bands and denote by
+$b$ the number of circles then left. Each uses at least two long sides
+of bands, so $b\le4$. The Euler characteristic after capping is
+\[
+  0=\sum_{i=1}^2(2-2h_i-p_i)-4+b .
+\]
+Equality forces $b=4$ and $(h_i,p_i)=(0,2)$ on both sides. A marked
+circle with only one mark would put both sides of its band on one face,
+giving a loop in the triangulation. Thus the marks on either side are
+distributed two and two. On a marked circle the two arcs between the
+marks lie in two different faces, each using both corresponding bands.
+These two bands give a repeated pair in the triangulation. The other
+marked circle on the same side gives a repeated pair disjoint from
+the first, since each of the four faces uses just one arc on this side.
+This is a contradiction.
+\end{proof}
+
+\begin{lemma}[One essential loop]\label{lem:loop}
+A cellular triangulation of the torus with just one loop, which is
+noncontractible, has a rainbow edge coloring. Parallel edges are allowed.
+\end{lemma}
+\begin{proof}
+Its dual has no bridge since a one-edge boundary would be a
+null-homologous loop. Deleting the dual edge crossing the loop leaves
+a planar graph by cutting the torus along the loop. A bridgeless cubic
+graph that becomes planar on deleting one edge is Tait colorable by
+the apex theorem \cite{apex}, since deleting an endpoint also leaves
+a planar graph. For completeness, parallel edges in the cubic graph
+can be suppressed first. Replace a double edge and its two external
+edges by a single edge. This preserves bridgelessness and the property
+of becoming planar on deleting at most one edge, by taking a minor or
+deleting the replacement edge. A coloring extends by giving both
+outer edges the replacement color and the two parallel edges the other
+colors. A triple edge by itself is immediate. A dual loop would force
+a bridge.
+\end{proof}
+
+\subsection{Square supports and the one-site equivalence}
+
+For four positions the sum rule gives exactly the following possibilities.
+\[
+\begin{array}{c|cccc}
+ \text{type}&\D&\A&\B&\C\\ \hline
+ \text{word}&1111&1212&1122&1221
+\end{array}
+\]
+Indeed, summing the triangle equations cancels the interior edges, and
+the three color multiplicities have the same parity, hence all are even.
+We write $\AD$ and $\BC$ for the two indicated sets of types.
+
+\begin{proposition}[Boundary reduction {\cite{notes}}]\label{prop:boundary}
+A square patch coming from a one-site snark $Y$ on the torus must have
+alternating order at the contraction and support $\AD$. For a compatible
+snark arm the support is $\BC$. Conversely the existence of a square
+patch of support $\AD$ suffices for a genus-two example under Lemma~2.
+It is also equivalent to a counterexample to orientable Gr\"unbaum
+coloring in genus two with a square separating its two handles.
+\end{proposition}
+
+\begin{proof}
+Adding either diagonal gives a torus triangulation with at most one
+double. Lemma~\ref{lem:star} applies. The corresponding adjacent
+pairs of edges must be unequal for extension and this suffices by
+the sum rule. Thus the support meets both $\{\A,\B\}$ and
+$\{\A,\C\}$. In particular a nonalternating split into two cubic
+vertices would be colorable. Every support has at least two elements.
+Given a word, take the two colors used, or the one used and any second
+color. The two paths of those colors in the dual fragment can each be
+switched independently. Switching just one changes the equality pattern.
+
+With an alternating split a coloring extends to $Y$ precisely for
+$\B$ or $\C$. When rejoining opposite ends directly it extends to $S$
+precisely for $\A$ or $\D$. This gives the asserted supports.
+Cutting a simplicial genus-two triangulation along a separating square
+gives two such patches. A common word would extend to both after
+permuting colors. Disjoint supports must each have size two, and the
+one omitting $\A$ must contain both $\B$ and $\C$ by the two
+diagonal tests. Its complement is $\AD$.
+
+Conversely use the reduced closure of the next lemma on an $\AD$ patch,
+and take the explicit $20$-triangle $\BC$ patch in
+Section~\ref{sec:witness}. It has neither diagonal. Both sites alternate
+and every hypothesis holds. Gluing the two quadrilateral boundaries
+in reverse order yields the genus-two triangulation, equivalently the
+map in Lemma~2. Only the rim vertices are shared and the absence of
+diagonals on the second side excludes duplicate edges or triangles.
+\end{proof}
+
+\subsection{Why the catalogue may be restricted}\label{sec:reduce}
+
+We spell out the small-cut argument from \cite[{\ttfamily
+CLOSURES.md}]{notes}. It will also be used with a marked edge.
+
+\begin{lemma}\label{lem:reduced}
+Replace any disk in a square patch bounded by a triangle and having more
+than one face by a single triangle, until no such disk remains. This
+preserves support. For support $\AD$, join opposite pairs of ends of
+the dual fragment to two new vertices $x,y$ and add $m=xy$. For
+$\BC$, join each opposite pair directly by an edge. Both closures
+are simple cyclically four-edge-connected snarks. Their orders are
+respectively the reduced triangle count plus two and the reduced
+triangle count. In either case every cut of size three isolates one vertex.
+\end{lemma}
+
+\begin{proof}
+Disk replacement is valid by the vertex four-coloring argument of
+Lemma~\ref{lem:star}. No other rim point lies inside such a disk and
+an identical facial triangle on the other side would exhaust the surface
+after replacement. The old dual fragment is connected. Its four ends
+are at distinct vertices. One triangle cannot use opposite edges of a
+simple square, and each adjacent pair can be equal in one of the two
+allowed words. Noncolorability follows from the closure conditions.
+
+Cap the patch by its quadrilateral. A nonempty set $U$ of the old
+triangles has boundary size at least three, counting exposed rim edges,
+by simplicity and the even boundary argument. At equality its boundary
+is a separating triangle. On the disk side $U$ is one triangle. If
+$U$ were the torus side, replace that side by a triangle. Every
+rainbow triple extends there by capping it by one triangle, applying
+Lemma~\ref{lem:star}, and permuting colors. We would obtain a planar
+disk with the original support. This is impossible. For either of
+$\AD,\BC$, the two-color paths on the four ends must pair opposite
+ends, since switching an adjacent pair changes to the other set of
+types. This pairing is impossible in a disk. Hence a boundary of
+size three always isolates one old triangle.
+
+We will use the following observation even before disk replacement.
+If the old triangles are partitioned into two sets each incident with
+one opposite pair of rim edges, at least four interior edges separate
+the sets. In fact these interior edges have precisely the four corners
+odd. With at most three edges they must form two disjoint paths joining
+opposite corners. A single-edge path is a diagonal, and a three-edge
+star centered at a corner would duplicate rim edges. The two paths are
+proper arcs with alternating ends. The first is nonseparating, or the
+second could not join its two ends. Cutting along it gives an annulus
+and the second arc joins its two boundary components. Cutting along
+both therefore leaves a disk, contradicting separation.
+
+For the first closure, a cut of size at most three with $x,y$ together
+isolates one old vertex by the boundary bound. Otherwise put $x$ on
+the side of $U$ and $y$ on that of $V$, where $U,V$ partition the
+old vertices. An empty part isolates $x$ or $y$. If both are nonempty,
+write $d=|E(U,V)|$, $a=|E(x,V)|$ and $b=|E(y,U)|$. Then
+\[
+ 1+d+a+b\le3,\qquad d+2-a+b\ge3,\qquad d+2-b+a\ge3.
+\]
+These force $d\in\{1,2\}$ and $a=b=0$, contrary to the observation.
+For the second closure a cut of size $c\le3$ with $p,q$ restored
+edges internal to the respective parts gives boundary sizes $c+2p$
+and $c+2q$. If either $p$ or $q$ is zero, a single vertex is isolated.
+Otherwise $p=q=1$, again contradicting the observation.
+A loop or parallel pair is now impossible by the cut bounds. Each
+closure is triangle-free since a triangle would have a three-cut and
+the four-vertex case is colorable.
+\end{proof}

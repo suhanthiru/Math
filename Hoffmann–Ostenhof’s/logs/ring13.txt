@@ -1,0 +1,18 @@
+13 (6220, 44310) 520218
+step 1 loss 31 mass 62 sup 0.954 active 62
+step 5 loss 9.71884 mass 17.2261 sup 0.155 active 14523
+step 10 loss 8.33725 mass 17.4545 sup 0.0599 active 23319
+step 20 loss 7.3206 mass 14.4298 sup 0.0336 active 20679
+step 50 loss 5.18296 mass 10.3457 sup 0.0189 active 20315
+step 100 loss 2.52739 mass 5.04377 sup 0.0137 active 20038
+step 200 loss 0.0549743 mass 0.321284 sup 0.00591 active 17882
+step 300 loss 0.000656967 mass 0.0234265 sup 0.00052 active 17931
+step 400 loss 2.68548e-05 mass 0.00342874 sup 6.49e-05 active 17414
+step 500 loss 8.19419e-07 mass 0.00045014 sup 1.31e-05 active 17872
+step 600 loss 2.08028e-08 mass 4.43264e-05 sup 2.57e-06 active 18090
+step 700 loss 6.34528e-10 mass 1.14301e-05 sup 4.61e-07 active 17553
+step 800 loss 2.06624e-11 mass 1.48517e-06 sup 7.97e-08 active 17929
+step 900 loss 4.32955e-13 mass 1.80059e-07 sup 8.05e-09 active 17643
+step 1000 loss 1.54043e-14 mass 3.68533e-08 sup 1.52e-09 active 16715
+CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH loss 3.063928e-15 mass 2.0204764e-08 max residual 1.06e-09 support 17653
+ext mass 37 constant 1.3583161262431531e-09

@@ -1,0 +1,7 @@
+'Strip.parity' does not depend on any axioms
+'Strip.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.capGaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.allocate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.gapCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]

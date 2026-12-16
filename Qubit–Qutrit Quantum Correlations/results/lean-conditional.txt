@@ -1,0 +1,4 @@
+'CQC.Bias.det_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CQC.Bias.det_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CQC.Bias.tangent_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CQC.Bias.support' depends on axioms: [propext, Classical.choice, Quot.sound]

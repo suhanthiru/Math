@@ -1,0 +1,457 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.02in,top=1.03in,bottom=1in,headheight=14pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype,booktabs,xcolor,graphicx,fancyhdr}
+\definecolor{ink}{HTML}{172E40}
+\definecolor{teal}{HTML}{006860}
+\definecolor{warm}{HTML}{873B19}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+ pdftitle={Which interpolation inequalities does the final gradient bound need?},
+ pdfsubject={Local interpolation tests, branch switches and necessary conditions for sharp certificates}]{hyperref}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}Local interpolation tests\enspace/\enspace Gradient descent}
+\fancyhead[R]{\sffamily\small\color{teal}Supplement to the audit}
+\fancyfoot[L]{\footnotesize\color{ink}Research note\enspace\textbar\enspace 15 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\G}{\Gamma_N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\code}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\pg}[1]{\clearpage\section{#1}}
+\newcommand{\paper}[2]{\href{https://optimization-online.org/wp-content/uploads/2015/03/4814.pdf\#page=#1}{#2}}
+\newcommand{\arx}[3]{\href{https://arxiv.org/pdf/#1\#page=#2}{#3}}
+\newcommand{\jj}[1]{\href{https://github.com/JD-Jones-ASES/thg-gradient-curve/tree/134788107eb28be0459555383a482a350bc953a4}{#1}}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\parindent}{1em}
+\setcounter{secnumdepth}{0}
+\linespread{1.045}
+\renewcommand{\arraystretch}{1.09}
+\raggedbottom
+\newcommand{\qstar}{\mathord{*}}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[1]{Question and results}{overview}
+\noindent{\small\bfseries\sffamily\color{teal}SUPPLEMENT TO THE REFEREE REPORT\hfill 15 DECEMBER 2026}\par
+\vspace{.5em}\hrule height .8pt
+\vspace{1em}
+\noindent{\color{ink}\LARGE\bfseries Which interpolation inequalities does\\[2pt]the final gradient bound need?\par}
+\bigskip
+\noindent
+The sharp gradient descent bound in \paper{22}{Taylor--Hendrickx--Glineur (THG), Conjecture 3} has one-dimensional extremizers. Could a proof use only the minimizer and consecutive iterates? We give a threshold in the number of steps, a dimension distinction, and a quantitative obstruction for dual certificates.
+
+\head{Data and normalization}
+Divide the objective by $0<L<\infty$ and translate a minimizer and its value to zero. Take $0\le\kappa=\mu/L<1$, $0<h\le2$, $N\ge1$. A candidate data set consists of $x_i,e_i\in\R^d$, $f_i\in\R$ for $0\le i\le N$, with $x_{i+1}=x_i-he_i$ for $i<N$ and an additional zero triple at $*$. In a genuine trajectory $e_i$ is the normalized gradient at $x_i$. For $q=1-\kappa$, $\beta=\kappa/q$ and $\Delta x=x_i-x_j$, $\Delta e=e_i-e_j$, define
+\begin{align}
+ Q_{ij}&=2(f_i-f_j-\ip{e_j}{\Delta x})-\nn{\Delta e}^2-\beta\nn{\Delta x-\Delta e}^2\label{raw}\\
+ &=2(f_i-f_j-\ip{e_j}{\Delta x})-\kappa\nn{\Delta x}^2-q^{-1}\nn{\Delta e-\kappa\Delta x}^2.\notag
+\end{align}
+By \paper{9}{THG Theorem 4}, simultaneous interpolation is equivalent to $Q_{ij}\ge0$ for all ordered pairs. The \emph{adjacent tests} keep both directions for every consecutive pair and all pairs with $*$. Equivalently, each triple $(*,i,i+1)$ admits its own interpolant.
+
+\head{Target}
+Write $p=1-\kappa h$, $r=h-1$, $b=p+r=qh$, $G_j=\sum_{i=0}^{j-1}p^i$. The proposed estimate is
+\begin{equation}
+ \nn{e_N}\le \G\nn{x_0},\qquad
+ \G=\max\{P_N,|r|^N\},\qquad P_j=\frac{p^j}{p^j+hG_j}.
+ \label{target}
+\end{equation}
+Let $H=2/(1+\kappa)$ and let $h_j\in(1,H)$ denote the unique positive crossing $P_j=r^j$ on that interval for $j\ge1$.
+
+\head{Theorem}
+The adjacent tests imply the sharp bound \eqref{target} in each of the following cases.
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{itemize}\setlength{\itemsep}{0pt}
+ \item $d=1$, with arbitrary horizon and step.
+ \item $N\le2$, in every dimension.
+ \item $0<h\le h_1$ or $H\le h\le2$, in every dimension at every horizon.
+\end{itemize}
+For \emph{every} $N\ge3$ and $0\le\kappa<1$, the bound fails in dimension two on an open interval about $h_N$ if one drops only the tests $Q_{0j}\ge0$, $2\le j\le N$. All retained inequalities between different indices can hold strictly. These data cannot arise from a common objective. The example challenges a relaxation of the proof of the conjecture.
+
+\medskip
+\noindent Pages~\pageref{single} and~\pageref{masks}--\pageref{checked} classify all 64 choices of nonconsecutive tests on a three-step parameter rectangle. Sharpness refers to positive radius and dimension.
+
+\pg{Branches, examples and the geometric margin}
+For $-1<p\le1$ the consecutive terms of $G_j$ can be paired to see $G_j>0$ for $j\ge1$. Consequently $p^j+hG_j=1+bG_j>1$. When $p>0$ put
+\[
+ S_j=\sum_{\ell=1}^j p^{-\ell},\qquad a_j=1+h S_j,\qquad
+ pS_{j+1}=1+S_j,\qquad P_j=1/a_j.
+\]
+For $0<h<1$, $p>1-h$ gives $a_j<(1-h)^{-j}$ by comparison of the sums. For $1\le h\le H$ the function $r^j a_j$ increases strictly from zero to
+$p^j a_j=1+2pG_j>1$ at $p=r$. Thus $h_j$ exists and is unique. For $h\ge H$, $|p|\le r$ and $|P_j|\le r^j$. This identifies the active term on either side, including $p=0$ and $\kappa=0$.
+
+\head{Lower examples}
+The quadratic $x^2/2$ realizes the oscillating term. For $p>0$ take $x_0=R>0$, $\tau=R/a_N$ and
+\[
+ B_\tau(x)=\frac{\kappa x^2}{2}+q
+ \begin{cases}
+    x^2/2,& |x|\le\tau,\\
+    \tau|x|-\tau^2/2,&|x|\ge\tau.
+ \end{cases}
+\]
+Its derivative is continuous with slopes $\kappa$ and $1$. The run $x_i=\tau a_{N-i}$ has $e_i=\tau p^{i-N}$ by $(1-p)S_j=p^{-j}-1$. This proves sharpness wherever the tests suffice. A quadratic on the orthogonal complement extends either example.
+
+\head{The geometric margin}
+At $h=h_N$ abbreviate $a=a_N$, $u=p/r>1$ and set
+\begin{equation}
+ \alpha=uS_N .
+ \qquad\text{Then}\quad \alpha<a \text{ for } N\ge3,\qquad
+ \alpha=a \text{ for } N=1,2 .
+ \label{margin}
+\end{equation}
+Indeed, put $A=G_N=p^N S_N$. Balance gives $a=r^{-N}$ and
+\[
+ u^N=p^N+(1+r)A=G_{N+1}+(p/u)A.
+\]
+Thus $\alpha<a$ means $A<u^{N-1}$. Equality for $N=1$ is immediate. For $N=2$ the identity $p^2-r^2(p^2+hG_2)=hb[p(1-r)-r]$ gives $u=1+p=A$.
+
+Suppose $N\ge3$ and $A\ge u^{N-1}$. Multiplying the balance equation by $u$ gives
+$(u^2-p)A\ge uG_{N+1}>uA$. Hence $u^2-u>p$, so $u>1+3p/5$ since at the proposed lower bound the value of $u^2-u-p$ is $p(9p-10)/25<0$.
+
+If $N=3$, then $u^2\le A=1+p+p^2$ and
+\[
+ u(1+p)(1+p^2)\le(A-p)A=(1+p^2)A.
+\]
+This gives $u\le1+p^2/(1+p)\le1+p/2$, a contradiction. For $N\ge4$,
+\[
+ (1+3p/5)^3-G_4=p(100+10p-98p^2)/125>0 .
+\]
+As $p^m\le pG_m/m$, we have $G_{m+1}\le(1+p/m)G_m$ for $m\ge4$. Induction gives $A<(1+3p/5)^{N-1}<u^{N-1}$, again a contradiction. This proves \eqref{margin}.
+
+\pg{A relaxation that fails in the plane}\label{plane}
+Fix $N\ge3$ and $h=h_N$, so $0<r<p\le1$. For $w_i,t_i\in\R^2$ put
+\[
+ x_i=w_i+t_i,\quad e_i=\kappa w_i+t_i,\quad
+ f_i=\frac{\kappa}{2}\nn{x_i}^2+
+ q\big(\ip{t_i}{w_i}+\tfrac12\nn{t_i}^2\big)
+\]
+and take $w_*=t_*=0$. These are candidate data. Substitution into \eqref{raw} gives
+\begin{equation}
+ Q_{ij}=2q\ip{t_i-t_j}{w_i},\qquad
+ x_{i+1}=x_i-he_i\iff p w_i=w_{i+1}+r t_i+t_{i+1}.
+ \label{reduction}
+\end{equation}
+Start with the two lower examples on orthogonal axes. Specifically, set
+\[
+ W_i=h S_{N-i},\qquad s_i=(-r)^i,\qquad
+ w_i=(W_i,0),\qquad t_i=(1,s_i),\qquad 0\le i\le N .
+\]
+The updates hold by $pS_{j+1}=1+S_j$. We have $x_0=(a,1)$, $e_N=(1,s_N)$. These give equality in \eqref{target} because $ar^N=1$.
+
+\head{Move the initial point while fixing the rest of the run}
+By \eqref{margin}, choose $\eta>0$ with
+\begin{equation}
+ \eta<1,\qquad b\eta(1+\alpha^2)<a-\alpha,\qquad
+ p\eta(1+\alpha^2)<\alpha r(1-r).
+ \label{eta}
+\end{equation}
+Change just $w_0,t_0$, adding $r\eta(-1,\alpha)$ to $w_0$ and $p\eta(-1,\alpha)$ to $t_0$. Equation \eqref{reduction} still holds at the first step. All later data, including $e_N$, are unchanged. The new initial radius satisfies
+\[
+ \nn{x_0}^2=a^2+1-b\eta\{2(a-\alpha)-b\eta(1+\alpha^2)\}<a^2+1.
+\]
+Thus $\nn{e_N}^2>r^{2N}\nn{x_0}^2$. Scaling positions and gradients by the same positive factor and values by its square gives any prescribed positive initial radius.
+
+\head{Check the directions separately}
+For $1\le j\le N$ one has, using $r\alpha=pS_N$,
+\begin{align}
+ Q_{j0}/(2q)&=p\eta W_j\ge0,\notag\\
+ Q_{0j}/(2q)&=r\eta\{p\eta(1+\alpha^2)-\alpha(r+s_j)\}.
+ \label{drops}
+\end{align}
+The second quantity is strictly positive at $j=1$. For every $j\ge2$ it is negative since $s_j\ge-r^2$ and \eqref{eta} holds. All inequalities among later iterates hold at equality. Also $Q_{*i}=0$ and $Q_{i*}=2q\ip{t_i}{w_i}\ge0$. For $i=0$ both entries of both vectors are positive by $hS_N>1$, $\eta<1$ and $0<r<p\le1$.
+
+\medskip
+\noindent
+This is the entire list of slacks. Even retaining every reverse inequality and all comparisons within the tail cannot replace the missing tests. The strict target violation also persists on both sides for sufficiently small changes in $h$, by using the same formulas with updated parameters and \eqref{eta}. The next argument makes all retained off-diagonal slacks strictly positive.
+
+\pg{Strict inequalities and stability of the obstruction}
+There are three potential concerns about the preceding construction. It lies on a boundary of the relaxed problem, uses the exact crossing step, and has Gram rank two. Each feature can be removed if desired.
+
+\head{Strict slacks without changing the dimension}
+First decrease $f_0$ by a small positive amount. This decreases $Q_{01},Q_{0*}$ from strictly positive values and increases $Q_{j0}$ for every $j\ne0$, including $j=*$. Every omitted slack stays negative. The update and the norm comparison are unchanged.
+
+The data from index one onward are exactly those of
+\[
+ \Psi(x,y)=B_1(x)+y^2/2.
+\]
+Their first coordinates are $a_{N-i}$, ending at $1$. They are distinct from each other and from zero. Starting at the same $x_1$, recompute these data for the objective
+\[
+ \Psi_\epsilon(z)=(1-\epsilon)\Psi(z)+\epsilon\,\nu\nn z^2/2,
+ \qquad \kappa<\nu<1,\quad 0<\epsilon<1.
+\]
+Every position, value and gradient is continuous in $\epsilon$ at zero. For small $\epsilon$, distinctness, all strict inequalities involving index zero and the strict target violation persist.
+
+For each pair of \emph{new} positions, the slack \eqref{raw} is concave in the two values and gradients at fixed positions. The contribution from $\Psi$ at those positions is nonnegative. The quadratic has slack
+\[
+ \frac{(\nu-\kappa)(1-\nu)}{1-\kappa}\nn{\Delta x}^2>0.
+\]
+Consequently every retained inequality between distinct indices is now strict, including those with the minimizer.
+
+\head{An open interval and rational data}
+Hold the initial point, values and gradients fixed, and vary $h$ in the update equations, recomputing all positions. Strictness, finitely many comparisons and continuity of $\G$ give an open interval about $h_N$ with the same signs. More generally the free data may also vary slightly. For rational $\kappa$, one can choose rational $h$ on either side and all free data rational. There is no claim of an interval width uniform in $\kappa$ or $N$.
+
+\head{Positive definite Gram matrices}
+If a nonsingular Gram matrix for $x_0,e_0,\ldots,e_N$ is desired, take the direct sum of the strict example with a sufficiently small scaled quadratic run. Choose $N+2$ distinct eigenvalues in $(\kappa,1)$ and nonzero initial components. In these coordinates the Gram factors evaluate the polynomials
+\[
+ 1,\ t,\ t(1-ht),\ldots,t(1-ht)^N
+\]
+at the eigenvalues, with nonzero row scales. The degrees increase strictly and $h>0$, so interpolation at the distinct eigenvalues gives full rank. The squared norm comparison and all slacks add under orthogonal sums. Small enough scaling preserves their strict signs. If needed, rescale to restore the initial radius.
+
+\medskip
+\noindent These perturbations are optional. The data on page~\pageref{plane} suffice for a strict violation of the proposed bound under the reduced test, for every admissible $\kappa$ and $N\ge3$ at balance.
+
+
+\pg{One indispensable directed test}\label{single}
+The example on page~\pageref{plane} omits a group of tests from the first iterate. A different construction shows that a \emph{single} test in the opposite direction can matter, even if every other inequality is retained.
+
+\head{Proposition}
+Take $N=3$, $h=3/2$ and $16/125\le\kappa\le5/39$. Deleting just $Q_{31}\ge0$ from the full system invalidates \eqref{target} in dimension two, on both branches and at their crossing. The same conclusion holds for each $h$ with $|h-3/2|\le 2^{-18}$.
+
+\head{Proof at the central step}
+Use the following data with the minimizer triple zero. The matrix gives the slacks at $\kappa=5/39$ in order $0,1,2,3,*$.
+\[
+\begin{array}{c|rr|rr|r}
+ i&\multicolumn{2}{c|}{2x_i}&\multicolumn{2}{c|}{e_i}&f_i\\
+ \hline
+ 0&306&-214&22&-59&6236\\
+ 1&240&-37&39&11&3109\\
+ 2&123&-70&21&-20&1431\\
+ 3&60&-10&17&-16&294
+\end{array}
+\quad
+\resizebox{.536\linewidth}{!}{$
+136 Q=\begin{pmatrix}
+0&2723&55&604&767652\\
+4627&0&254&515&473711\\
+3455&1750&0&51&237551\\
+153740&-141605&867&0&48\\
+7956&23&775&592&0
+\end{pmatrix}.
+$}
+\]
+Direct subtraction verifies the updates. For fixed data, \eqref{raw} decreases weakly with $\kappa$. Thus all 19 retained off-diagonal slacks are strictly positive throughout the interval. Even at $\kappa=0$, $Q_{31}=-120<0$. In fact $Q_{13}+Q_{31}<0$ on the interval, so the example also fails the sector test on this one pair.
+
+The progress term decreases strictly with $\kappa$ here. Its endpoint values are
+\[
+ P_3(16/125)=\frac{2060602}{16479727}>\frac18>
+ P_3(5/39)=\frac{18522}{148236},\qquad r^3=\frac18.
+\]
+As $\nn{x_0}^2=34858$, $\nn{e_3}^2=545$ and
+\[
+ 545\cdot16479727^2-34858\cdot2060602^2=1\,986\,448\,419\,673>0,
+\]
+the target fails strictly throughout. By \eqref{cert} with $a=\Gamma_3^{-1}$, any sharp certificate in this normalization has
+$\lambda_{31}\ge(545/\Gamma_3^2-34858)\,136/141605>0$. At balance this gives at least $2992/141605$.
+
+\head{Vary the step}
+Set $h_\pm=3/2\pm2^{-18}$. Keep $x_0$, the values and gradients fixed, and recompute the other positions. At $\kappa=5/39$ every retained slack between distinct indices exceeds $1/6$ at both endpoints, by substitution. For example, the two minima are $22919325855/137438953472$ and $400645403279/2336462209024$. Concavity in $h$ proves the assertion between them. At $\kappa=0$, $Q_{31}$ is affine in $h$ and negative at both ends.
+
+Write $P(h,k)$ for $P_3$ at curvature ratio $k$ and $O(h)=(h-1)^3$. Direct rational comparisons give
+\[
+ P(h_+,16/125)>O(h_+),\quad P(h_-,5/39)<O(h_-),\quad
+ 34858\,P(h_-,16/125)^2<545 .
+\]
+Since $P$ decreases in both variables and $O$ increases, at each fixed step in this interval the active branch changes as $\kappa$ varies, with $\Gamma_3\le P(h_-,16/125)$. This proves the proposition. The script \code{single_edge.py} checks the endpoint comparisons in both equivalent forms of \eqref{raw}.
+
+\pg{A quantitative test of any sharp dual certificate}\label{dual}
+At the positive switch consider an identity on all data satisfying the updates and the zero minimizer convention,
+\begin{equation}
+ \nn{x_0}^2-a^2\nn{e_N}^2=\sum_{i,j}\lambda_{ij}Q_{ij}+P,\quad
+ \lambda_{ij}\ge0,\quad P\ge0 .
+ \label{cert}
+\end{equation}
+Here the multipliers are fixed, the slacks are exactly \eqref{raw}, and $P$ is differentiable on the unrestricted update subspace. A positive semidefinite quadratic remainder qualifies. We only require that \eqref{cert} hold in dimension two. Put $W_*=s_*=0$ and use the unperturbed two-axis data on page~\pageref{plane}.
+
+\head{Proposition}
+For $N\ge1$, every such certificate satisfies
+\begin{align}
+ r\alpha\sum_{j=2}^N\lambda_{0j}(r+s_j)
+ &=h(a-\alpha)+p\sum_{j=1}^{N-1}\lambda_{j0}W_j,\label{row}\\
+ \sum_{j=2}^N\lambda_{0j}&\ \ge\ \frac{a-\alpha}{r^2\alpha}.\label{floor}
+\end{align}
+In particular the right-hand side of \eqref{floor} is strictly positive for $N\ge3$.
+
+\head{Proof}
+At equality, all terms on the right of \eqref{cert} vanish, so $P=0$ and $\lambda_{i*}=0$ for $i<N$ since $W_i>0$. Apply the initial perturbation with $\eta$ allowed to have either sign, without imposing any interpolation conditions. The derivative of $P$ at zero vanishes because zero is a minimum. The derivative of the left-hand side is $-2b(a-\alpha)$. The only potentially contributing slacks are in \eqref{drops}. Dividing by $2q$ gives \eqref{row}. Now $r+s_j\le r+r^2=rh$ for $j\ge2$, which proves \eqref{floor}.
+
+\head{Additional row identities}
+Let $l_i=\sum_j\lambda_{ij}$ and $d_i=\sum_j\lambda_{ij}(s_i-s_j)$. For $0\le i\le N$,
+\begin{align}
+ q\Big(W_i l_i-\sum_j\lambda_{ji}W_j\Big)&=
+ \begin{cases} abp^{-i-1},&i<N,\\ ap^{-N}-a^2,&i=N,\end{cases}
+ &s_i d_i&=\begin{cases} h/r,&i<N,\\1,&i=N.\end{cases}\label{rows}
+\end{align}
+Indeed, vary $t_i$ freely, keeping $w_N$ and the other $t_j$ fixed. Solve backwards using \eqref{reduction}. In
+$x_0=p^{-N}(w_N+t_N)+b\sum_{i<N}p^{-i-1}t_i$
+the coefficients are explicit. Equating first-coordinate derivatives gives the first identity since $t_i-t_j$ has zero first coordinate between iterates and $\lambda_{i*}=0$ for $i<N$.
+
+For the second coordinate and $i<N$, the variations in $w_i$ and $w_k$ for $k<i$ have factors $r/p$ and $bp^{k-i-1}$, respectively. Differentiation gives
+\[
+ bp^{-i-1}=q\big((r/p)d_i+b\sum_{k<i}p^{k-i-1}d_k\big).
+\]
+Thus $d_0=h/r$, and subtraction of the preceding row divided by $p$ gives $rd_i=-d_{i-1}$. For the terminal row vary $w_N$ instead. Then $p^{-N}-\kappa a^2s_N=q\sum_{k\le N}p^{k-N}d_k$. The earlier terms sum, including $q$, to $p^{-N}-1/s_N$. Since $a^2s_N=1/s_N$, this finishes \eqref{rows}.
+
+\head{Minimizer weights}
+Set $\lambda_{ii}=0$ without loss. Varying each $f_i$ separately at the unperturbed data shows that the incoming and outgoing weights at every vertex agree. Now translate all iterate positions by a common vector, holding gradients, values and the minimizer fixed. Only the star slacks contribute to the derivative. The derivative of $Q_{i*}$ makes no contribution since $\lambda_{i*}=0$ for $i<N$ and $x_N=e_N$. That of $Q_{*i}$ has coefficient $2(e_i-\beta(x_i-e_i))=2t_i$. Thus $x_0=\sum_i\lambda_{*i}t_i$, yielding
+\[
+ \lambda_{N*}=\sum_{i=0}^N\lambda_{*i}=a,\qquad
+ \sum_{i=0}^N\lambda_{*i}s_i=1 .
+\]
+
+\pg{When adjacent tests suffice}\label{sufficient}
+Adding opposite slacks in \eqref{raw} yields the sector inequality
+$\ip{\Delta e-\kappa\Delta x}{\Delta x-\Delta e}\ge0$.
+In particular
+\[
+ \ip{e_i-\kappa x_i}{x_i-e_i}\ge0,\qquad
+ \ip{p e_i-e_{i+1}}{r e_i+e_{i+1}}\ge0.
+\]
+The first gives both $\ip{x_i}{x_i-e_i}\ge0$ and $\nn{e_i}\le\nn{x_i}$, since
+$q\ip{x_i}{x_i-e_i}\ge\nn{x_i-e_i}^2$.
+
+\head{High steps in any dimension}
+If $H\le h\le2$, then $r\ge p$, $r\ge0$, and
+\[
+ r^2\nn{x_i}^2-\nn{x_i-he_i}^2
+ =h^2\ip{e_i-\kappa x_i}{x_i-e_i}+h(r-p)\ip{x_i}{x_i-e_i}\ge0.
+\]
+Iteration followed by the terminal norm comparison proves the result. At the other endpoint, $h=0$, all positions coincide and opposite adjacent tests force identical gradients, so the factor is one. With no updates, the two star tests alone suffice.
+
+\head{Scalar data for every step}
+It remains to consider $0<h<H$, where $p>0$. If $e_N\ne0$, all earlier gradients are nonzero by the second sector inequality. Also every $x_i$ and $e_i$ have the same sign by the first. For a block from index $i$ to $i+m$ on which the sign does not change, the second gives $|e_{j+1}|\le p|e_j|$. Summing the updates on the block,
+\[
+ |x_i|=|x_{i+m}|+h\sum_{j=i}^{i+m-1}|e_j|
+ \ge (1+hS_m)|e_{i+m}|.
+\]
+At a sign change, $|x_{j+1}|=h|e_j|-|x_j|\le r|e_j|$, which requires $r>0$. Split the run at these changes. If there are $k$ changes and the constant-sign blocks have lengths $m_1,\ldots,m_{k+1}$ measured in steps, then
+\[
+ k+\sum_\ell m_\ell=N,\qquad
+ |e_N|\le |x_0|\,|r|^k \prod_\ell P_{m_\ell}.
+\]
+Lengths zero are allowed. The ratios $a_{j+1}/a_j=(1+b/a_j)/p$ decrease with $j$, so $a_m\ge a_N^{m/N}$ for $0\le m\le N$ by averaging their logarithms. Hence $P_m\le P_N^{m/N}$ and the product is bounded by \eqref{target}. This proof uses only the two sector tests. It rules out even a scalar counterexample to the weaker test.
+
+\head{The all-horizon low-step argument}
+For $0<h\le h_1$ put $g_i=h e_i$, $F_i=h f_i$, $\widehat Q_{ij}=h Q_{ij}$ and $\omega_i=p^{-i-1}$. Thus $x_{i+1}=x_i-g_i$ and $S_j=\sum_{i<j}\omega_i$. Consider the expression
+\[
+ \mathcal H_j=2b\sum_{i<j}\omega_i(F_i-F_j)
+  -r\sum_{i<j}\omega_i\nn{g_i}^2-S_j a_j\nn{g_j}^2 .
+\]
+At $\kappa=0$ and balance, dividing by $h$ gives the history in \arx{2609.13765v2}{7}{Chikhi, (5)}. The following argument requires no nonadjacent inequalities or auxiliary curvatures.
+
+\pg{A local decomposition and the one-step bound}\label{increment}
+Direct subtraction using $pS_j=1+S_{j-1}$ gives, for $j\ge1$,
+\begin{align}
+ \mathcal H_j-\mathcal H_{j-1}= S_j\Big[&
+  (b+a_{j-1})\widehat Q_{j-1,j}+a_{j-1}\widehat Q_{j,j-1}\notag\\[-3pt]
+ &+\frac{(p-r)a_{j-1}-rb}{pb}\nn{pg_{j-1}-g_j}^2\Big].\label{increment-eq}
+\end{align}
+Indeed, the difference before substituting the slacks has value term $2b S_j(F_{j-1}-F_j)$ and squared norm coefficients $S_{j-1}a_{j-1}-r\omega_{j-1}$ and $-S_j a_j$. Expansion of \eqref{increment-eq} gives these coefficients and zero cross term. Since $p>r$, the numerator in the last term is at least $p-r-rb=p-r(p+h)\ge0$ up to $h_1$. Thus $\mathcal H_N\ge\mathcal H_0=0$. When $h_1<h<H$, the first increment on the scalar unit quadratic with $x_0\ne0$ is strictly negative. This shows precisely the limit of termwise monotonicity.
+
+For each update,
+\[
+ h(p\nn{x_i}^2-\nn{x_{i+1}}^2)=b\widehat Q_{*i}+2b F_i-r\nn{g_i}^2.
+\]
+Multiply by $\omega_i$ and sum, writing $S=S_N$, $a=a_N$. Discarding the star slacks and the history yields
+\[
+ h\nn{x_0}^2\ge hp^{-N}\nn{x_N}^2+2bS F_N+S a\nn{g_N}^2 .
+\]
+The sector bound and $Q_{N*}\ge0$ give $\nn{g_N}\le h\nn{x_N}$ and $\nn{g_N}^2\le2h F_N$. Since $p^{-N}+bS+hSa=a^2$, the claimed bound follows with factor $P_N$.
+
+\head{An independent check for one step}
+For a single update write $x=x_i$, $u=e_i$, $y=x-hu$, $v=e_{i+1}$, $w=x-u$, $z=y-v$, $m=w-z=ru+v$ and $d=u-v-\beta m$. Here $w$ is a residual in the original units. Define the following half slacks.
+\[
+ I=Q_{i,i+1}/2,\quad J=Q_{*,i}/2,\quad K=Q_{*,i+1}/2,\quad T=Q_{i+1,*}/2.
+\]
+Then $A=\ip d m=(Q_{i,i+1}+Q_{i+1,i})/2$, $D=K+T$ and $C=I+J+T=A+D+\ip d z$ are nonnegative. Put $c=1-\beta r=p/q$, $B=1+h+\beta$, $M=h^2-2c$. Expansion gives
+\begin{align*}
+ c^2\nn x^2-B^2\nn v^2
+   &= 2hc C+2(1+\beta)c(A+D)+c(c+2\beta B)\nn z^2-M\nn d^2,\\
+ h^2r^2\nn x^2-h^2\nn v^2
+   &= 4hr^2 C+2hr(1-r)(A+D)+M\nn{hm+rz}^2\\
+   &\quad+2r\{r+(2r+1)\beta\}\nn z^2 .
+\end{align*}
+As $P_1=c/B$, $c-rB=-M$ and $c+rB=h^2$, the first identity works for $M\le0$ ($c>0$) and the second for $M\ge0$ ($r>0$). This also checks the switch itself.
+
+\pg{Two updates meet at the intermediate value}\label{two}
+Retain the one-step notation. Put $Z=p(1-r)-r$ and $\gamma=1/\Gamma_2$. Since
+\[
+ p^2-r^2\{p^2+h(1+p)\}=hbZ ,
+\]
+we have $\gamma=a_2$ if $Z\ge0$ (then $p>0$), and $\gamma=r^{-2}$ if $Z\le0$ (then $r>0$). For any update we prove both
+\begin{equation}
+ \nn x^2\ \ge\ 2\gamma f_{i+1},
+ \qquad 2 f_i\ \ge\ \gamma\nn v^2 .
+ \label{mid}
+\end{equation}
+Apply the first at $i=0$ and the second at $i=1$. The intermediate value cancels and gives $\nn{x_0}^2\ge\gamma^2\nn{e_2}^2$, completing the theorem.
+
+\head{Progress term}
+Suppose $Z\ge0$. Let $\sigma=\max\{r,0\}$, $\theta=2b/p+2\sigma/p^2$, $\xi=2\{p-(1+p)\sigma\}/p^2$. With $Y=z-bv$, the identities are
+\begin{align*}
+ 2 f_i-\gamma\nn v^2
+ &=2I+2T+\beta\nn z^2+\frac{2}{p}A+\frac{qZ}{p^2}\nn d^2,\\
+ \nn x^2-2\gamma f_{i+1}
+ &=\theta(I+J)+(2\gamma-\theta)K+\xi A\\
+ &\quad+\frac{\nn{Y-q\sigma d}^2}{qp^2}
+       +\frac{q}{p^2}\big[Z-(r-\sigma)^2\big]\nn d^2 .
+\end{align*}
+In fact $2\gamma-\theta=2(p+h-\sigma)/p^2>0$. For $r\ge0$, $\xi=2Z/p^2$ and $Z-(r-\sigma)^2=Z$. For $r<0$, $\xi=2/p$ and $Z-r^2=p-r(p+h)>0$.
+
+\head{Oscillating term}
+For $Z\le0$ the corresponding identities are
+\begin{align*}
+ 2 f_i-\gamma\nn v^2
+ &=2I+2T+\beta\nn z^2+\frac{2(1-r)}{r}A-\frac{Z}{qr^2}\nn m^2,\\
+ \nn x^2-2\gamma f_{i+1}
+ &=\frac2r(I+J)+\frac{2(1-r)}{r^2}K+\frac1{r^2}
+ \begin{pmatrix}m\\ z\end{pmatrix}^{\!\top}
+ \begin{pmatrix} h^2-2c & hr-c\\ hr-c & r^2+\beta\end{pmatrix}
+ \begin{pmatrix}m\\ z\end{pmatrix}.
+\end{align*}
+The last form is summed coordinatewise. Its matrix has positive lower diagonal entry and determinant $-Z/q^2\ge0$, including equality at the switch. There is no division by $p$ here.
+
+\head{Checking the expansions}
+For $\phi=f_i-\nn u^2/2$, $\psi=f_{i+1}-\nn v^2/2$, substitute
+\begin{align*}
+ I&=\phi-\psi-\ip v m-\beta\nn m^2/2,&
+ J&=\ip u w-\beta\nn w^2/2-\phi,\\
+ K&=\ip v z-\beta\nn z^2/2-\psi,&
+ T&=\psi-\beta\nn z^2/2.
+\end{align*}
+Collect coefficients using $x=u+m+z$, $m=ru+v$, $q=1-\kappa$. The script \code{midpoint.py} checks every polynomial numerator after clearing the indicated nonzero denominators.
+
+\input{sparse.tex}
+
+\pg{Verification and scope}
+\head{Which tests are being removed?}
+An arrow $i\to j$ in this note means $Q_{ij}\ge0$ in \eqref{raw}. Some graph conventions reverse all arrows. On page~\pageref{plane} we omit the inequalities with $f_0-f_j$ and gradient $e_j$ for $j\ge2$. In particular, $Q_{j0}\ge0$ is retained. The obstruction persists under adding zero coordinates. It makes the plane the smallest possible dimension at a switch, by the scalar argument on page~\pageref{sufficient}.
+
+\head{Formal coverage}
+The Lean 4 file \code{AuditOmission.lean} imports only mathlib. Its theorem \code{Referee.Omission.strict_relaxation} assumes $N\ge3$, $0\le\kappa<1$, $0<r<1$, $r<p=1-\kappa(1+r)$ and the real equation $r^N(1+(1+r)S_N)=1$. It constructs planar data satisfying every update and both minimizer tests, proves
+\[
+ q Q_{ij}<0\quad\Longleftrightarrow\quad i=0\ \text{and}\ 2\le j
+ \qquad(0\le i,j\le N),
+\]
+and checks the strict squared norm comparison at the switch. Its \code{raw} slack is the scaled quantity $qQ_{ij}$. The separate theorem \code{margin} proves the strict part of \eqref{margin}. The file uses real Cartesian pairs and the explicit dot product. Existence of the crossing, the strict perturbations, dual necessity and sufficiency results are proved on paper here. Separately, \code{Referee.Single.violation} in \code{AuditSingle.lean} checks the integer table on page~\pageref{single} at $h=3/2$ for the whole interval of $\kappa$, against the same rate as in the audit. \code{Single.straddle} checks the two opposite branch comparisons. The classification on pages~\pageref{masks}--\pageref{checked} uses exact arithmetic outside Lean. Neither Lean construction imports the submitted proof.
+
+\head{Exact checks}
+The files below are in the referee package. Run from that directory, using its Python requirements. In the third command \code{BASE} denotes the unpacked, unmodified submission.
+\begin{quote}\small\ttfamily
+python tests/locality.py --out trials.json\\
+python tests/midpoint.py --out two.json\\
+python tests/dual\_rows.py BASE --out rows.json\\
+python tests/single\_edge.py --out single.json
+\end{quote}
+The first two scripts verify 27 algebraic identities. The first reconstructs rational data at both ends of 49 strict switch brackets with $N\in\{3,4,5,6,9,12,16\}$ and
+$\kappa\in\{0,1/8,1/4,1/2,7/8,99/100,1-2^{-16}\}$.
+All 98 runs beat the active term under the reduced test. Of 11,410 ordered slacks, including diagonals, exactly 672 are negative, all in the omitted set. These use the unmodified tail from page~\pageref{plane}, so zero slacks are expected. Thirteen initial brackets required refinement. The finest tested width bound was $2^{-616}$. The third script checks \eqref{row}--\eqref{rows} in the algebraic number fields of all ten archived switch certificates, including 96 scalar row equations. The last script checks the single-omission example and two additional tables, one at $\kappa=0$. For the classification use the four commands in the accompanying \code{README.md}, under ``Three-step certificates.''
+
+\head{Context}
+\paper{9}{THG Theorem 4} concerns the full interpolation system. The \arx{2406.17506v2}{21}{discussion of nonconsecutive tests by Rotaru, Glineur and Patrinos} concerns a function gap initial condition. The two-step factorization \eqref{mid} agrees with the one-update cases of \arx{2412.04427v2}{3}{Kim, Theorems 1.3 and 1.5} and \arx{2406.17506v2}{8}{Rotaru, Glineur and Patrinos, Theorems 2.2--2.3}. The explicit decompositions display the edges used. The issue examined here is necessity for the distance-to-gradient estimate. This note makes no priority claim.
+\end{document}

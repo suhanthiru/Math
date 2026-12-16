@@ -1,0 +1,686 @@
+\section{Computations and formal verification}\label{sec:checks}
+
+\subsection{Three ways to decide a deletion}
+
+The experiments use the connected simple cubic graph catalogues of
+House of Graphs \cite{HoG}. Each input line has a graph6 string.
+Edges are read in order of increasing larger endpoint, breaking ties
+by increasing smaller endpoint, starting at zero. For a colorable
+input the tab-separated record includes a base assignment and a
+hexadecimal integer whose bit $i$ is one precisely when edge $i$ is
+white. The low bit refers to edge zero. Relabeling a graph without
+transporting this order changes the meaning of the mask.
+
+The primary search fixes the requested edge to zero, or fixes none
+for the initial test. Maintain the XOR of assigned values and the
+number of unassigned edges at each vertex. With one edge left its
+value is forced, with zero left the sum must vanish, and with two
+left and a nonzero sum the next assignment must differ from that sum.
+Branch on all allowed nonzero values up to the next unused name.
+Permutations of nonzero names preserve all equations, so any solution
+can be normalized in order of first appearance. These are necessary
+tests and the search is exhaustive. Every returned witness is also
+checked directly at all vertices.
+
+The second search physically splices the two ends of the deleted
+edge. It colors the resulting edges by ordinary incidence conflicts,
+propagating a forced last available color and branching otherwise.
+The graph6 inputs are simple, but the spliced lists retain multiplicity.
+A separate multigraph implementation handles loops and components
+consisting solely of degree-two vertices.
+The third search enumerates perfect matchings by pairing a free
+vertex with each still-free neighbor. It computes every complementary
+circuit and uses \eqref{eq:odd}. This program has its own graph6
+decoder and no flow or suppression routine.
+
+\subsection{Finite scope}
+
+Table~\ref{tab:small} gives all orders through $22$. The two
+backtracking searches agreed on all initial tests and on all
+$252\,834\,810$ deletions of colorable inputs. Matching enumeration
+agreed on every one of these decisions, examining $330\,020\,536$
+perfect matchings in total, including those in uncolorable inputs.
+This is an exhaustive check of the supplied rows. Completeness and
+absence of isomorphic duplicates in the input lists are as reported
+by the catalogue, and were not independently re-enumerated.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Connected simple cubic inputs. The class-I column omits the
+bipartite graphs. The minimum and the last column are over that same
+nonbipartite class. The minimum is attained in one row at every order.}
+\label{tab:small}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$n$ & All & Bipartite & Class I, nonbip. & Class II & Min.\ white & All white\\
+\midrule
+ 4&1&0&1&0&6&1\\
+ 6&2&1&1&0&9&1\\
+ 8&5&1&4&0&10&3\\
+10&19&2&15&2&11&11\\
+12&85&5&75&5&12&50\\
+14&509&13&462&34&13&316\\
+16&4,060&38&3,810&212&14&2,677\\
+18&41,301&149&39,538&1,614&15&29,249\\
+20&510,489&703&495,727&14,059&16&384,122\\
+22&7,319,447&4,132&7,170,603&144,712&17&5,777,970\\
+\midrule
+Total&7,875,918&5,044&7,710,236&160,638& &6,194,400\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Among these $249\,103\,410$ successful deletions, $192\,388$ edges
+were never a chord of any bicolored circuit, and $82\,762$ were never
+a chord of any 2-factor. The latter count is a subset of the former.
+Conversely $252\,517$ black edges were chords of some 2-factor.
+The minimum number of vertices with all three incident edges white
+is six at order six, and four at all other orders in this table.
+The numbers attaining the minimum, including bipartite inputs, are
+$1,2,1,1,2,2,4,5,9,12$ in increasing order. To check this statistic
+from the masks, a graph with $b$ black edges already has at least
+$n-2b$ qualifying vertices. For every record with $n-2b$ at most the
+reported minimum, form the union of endpoints of the black edges and
+count the remaining vertices. All extremal masks were also retested
+by the Python routines.
+
+Counting unordered pairs of perfect matchings separately, we found
+$302\,128\,785$ disjoint pairs, three per Tait coloring up to names.
+On the colorable inputs $816\,719\,705$ pairs intersected in one
+edge. These witnessed $182\,042\,143$ distinct white edges across
+the inputs, of which $175\,111\,864$ had a witness with at least one
+extendible matching. To test extendibility simply record which
+matchings occur in a disjoint pair. Exactly $117$ colorable inputs
+had no pair intersecting in one edge. All contained triangles.
+In fact each of the $1\,537\,678$ triangle-free colorable inputs
+had an odd-distance chord of a bicolored circuit. The minima of
+the numbers of such edges at orders $6,8,\ldots,22$, taking all
+Tait colorings, were respectively $9,4,5,6,7,6,7,6,5$. This
+observation is confined to those lists.
+
+The differences between the chord counts explain why a search restricted to either kind of
+chord does not decide the individual deletion problem. Each colorable
+input through order $22$ contained a circuit consisting entirely of
+edges individually realizable as bicolored chords, allowing different
+colorings for different edges. Each had an acyclic black subgraph.
+At orders $8$ through $22$ the unique minimum in every row was
+identified with the diamond construction by an explicit vertex
+bijection.
+
+The two backtracking searches were also applied to the minimum-girth
+eight lists at orders $30,34,36,38,40,42,44$ ($270\,872$ graphs)
+and the minimum-girth nine lists at $58,60,62$ ($27\,661$ graphs).
+Every input there was colorable and every edge was white. The two
+ranges are separate samples by order and girth. No claim is made for
+the intervening unrestricted orders. Over the combined $8\,174\,451$
+inputs, $273\,269\,175$ individual deletions were tested.
+
+For additional checks we generated all $771$ labeled loopless cubic
+multigraphs and all $3\,998$ with loops on $2,4,6$ vertices,
+disconnected graphs included.
+The multigraph flow and coloring implementations agreed on initial
+tests and on every deletion, even of uncolorable inputs. At orders
+two and four a direct enumeration of value assignments was also used.
+The connected simple colorable lists through $12$ yielded $39$ cyclic
+two-edge cuts, $290$ cyclic three-edge cuts and $841$ cyclic four-edge
+cuts. We tabulated labeled boundary states and compared pasting to
+the full answers. All $20\,046$ internal-edge comparisons for the
+compatible four-port caps agreed. The tests of
+Lemmas~\ref{lem:shortcuts} and \ref{lem:twoturn} used all even factors
+of the simple lists through $16$, all sign choices up to reversal,
+and matching pairs differing on one circuit. The separate directed
+inequality was tested on all labeled loopless simple digraphs through
+seven vertices with both degrees in $\{1,2\}$, permitting opposite
+arcs. At order seven $52\,380$ of $69\,571\,530$ inputs met all its
+hypotheses. These checks are independent of the proofs.
+
+For Lemma~\ref{lem:trans} we formed the graph on extendible
+matchings with adjacency given by disjointness. Its components
+are the Kempe classes in matching form. Two disjoint matchings
+occur together in a Tait coloring, all colorings with a common
+matching are related by switches, and each switch preserves a
+matching. In each class form the binary rows $(t_T,m_T)$ for
+$|T|\le c$. By bilinearity it suffices to test the symmetry on
+a row basis. The colorable lists through order $16$ gave $8828$
+classes with $c=1$ and ten with $c=2$. Of these ten, nine had
+fewer than $24$ minimizing matchings. All ten had a chord in
+a minimizing factor. Replacing each edge of $K_4$ by a diamond
+with its two attachment edges gave a test with $c=3$ and $48$
+minimizers. These tests exercise the parity assertion. None of
+these $c\ge2$ examples satisfies the induced-circuit hypothesis.
+
+To test the matrix argument with induced circuits we also built
+selected families of factors. For each of $92$ spanning subsets
+of the seven nonzero binary triples, use a star with these labels
+on the leaves and zero at its center. For each star edge take an
+eight-circuit bearing the two labels alternately, with offsets
+$0,0,1,1,0,0,1,1$. At each label and offset pair the occurrences
+across successive eight-circuits cyclically, using one pair edge
+per occurrence at a leaf pair. Subdivide paired edges for the two
+center offsets twice, joining the new vertices by a matching.
+The three variants in \texttt{planes.py} specify which center
+edges and the matching order. Evaluating the labels as linear forms
+plus offsets gives eight signings. We checked that each identifies
+a matching with two induced even circuits. Across the resulting
+$276$ families we tested all $3864$ planes, recomputing the two
+circuits and using just incidence and the parity matrix for direction
+recovery. The ranks in Lemma~\ref{lem:blocks} agreed throughout.
+Analogous five-dimensional tests included examples of the three
+shapes in Proposition~\ref{prop:labels} and examples violating
+\eqref{eq:trans}. These are selected factors, with no assertion
+that they comprise the minima in a Kempe class.
+
+For Lemma~\ref{lem:near}, one enumeration generated all two-circuit
+factors via perfect matchings. A second enumeration generated
+Hamiltonian circuits after deleting $u,v$ by growing spanning
+paths from one degree-two vertex with fixed first and last steps.
+A vertex of degree one makes this count zero. The parity identities
+held on all $5\,396\,103$ edges in the $165\,215$ non-Hamiltonian
+inputs through order $22$. The second enumeration found $519\,043$
+circuits and $144\,602$ edges $uv$ for which the parity was odd for
+at least one $f$. Among all inputs through that order, $47\,019$
+had a permutation factor, with $51\,545$ such factors in total.
+The counts of graphs by order agree with Tables~1 and~2 of
+\cite{GRV}. Of the $47\,019$ graphs, $293$ passed the parity test
+of Theorem~\ref{thm:perm} for each single edge, and $24$ passed it
+for every pair. This test is only necessary.
+
+\subsection{Two deletions and insertions}\label{sec:pairtests}
+
+For Lemma~\ref{lem:fourjoin} we took two copies at each of the
+$79$ black edges on simple connected colorable inputs through
+order twelve and tested all eight pair-preserving bijections.
+For Lemma~\ref{lem:isorings} we tested $1524$ disjoint edge pairs
+through order ten. Four had uncolorable insertions. For each of
+these we tested a ring of three copies. Direct flow search agreed
+with all predictions on $18\,450$ edges of the $636$ outputs.
+
+On $580$ colorable simple connected inputs through order fourteen
+we checked Proposition~\ref{prop:reconnect} on both reconnections
+at each of $473$ black edges. We used complementary factors both
+for status and for the coloring counts, and direct flow tests for
+joint deletions. The sum of $2^c$ over even factors with $c$
+circuits counts named colorings. Fix one name for the complementary
+matching. Each named coloring then occurs once, and every factor
+contributes two choices of alternation on each circuit. The
+implementation compares one third of this sum, also for disconnected
+reconnections.
+
+In a separate search over the colorable lists through order $22$,
+there were $3\,315\,130$ unordered disjoint pairs of black edges.
+Of these $1\,787\,365$ were jointly removable and $1\,784\,786$
+were partners. In $238$ partner pairs another coloring gave the
+edges different colors. No set $P(e)$ for black $e$ contained two
+adjacent black edges. Replacing partnership by joint removability
+gave $58$ graphs with such adjacencies. The certificate
+\texttt{reconnect.json} includes the following two examples with
+all even-factor complementary matchings and explicit joint
+deletion flows.
+\begin{itemize}
+\item In \texttt{QsP@P?WC\_G?\_?W?Q?A??P?@c?D\_}, the black edges
+are $7,15,16,22$. Edges $15$ and $22$ meet, and each can be deleted
+jointly with $7$. The pair $7,22$ are not partners.
+\item In \texttt{SsX@?\_OA?I?c?\_?\_?G\_@O?C\_?P??DG?Ao}, the black
+edges $2,6$ are partners but can also receive different colors.
+\end{itemize}
+
+We tested the adjacency condition further by starting with a
+connected uncolorable cubic graph $H$, subdividing two distinct
+edges $p,q$, and joining the new vertices by $e$. If the result
+$G$ is colorable then $e$ is black by suppression. In every even
+factor witnessing a partner of $e$, the matching contains $e$ and
+restricts to a matching of $H$. After shortening the two subdivisions
+the complementary factor in $H$ has exactly two odd circuits, one
+containing $p$ and one $q$. Conversely, for every such factor in
+$H$, the matching edges joining these two circuits are partners of
+$e$ in $G$. Taking the union over factors gives $P(e)$ exactly.
+
+For the $160\,638$ uncolorable inputs through order $22$, this
+covered $83\,156\,742$ choices of a graph and an unordered edge
+pair, without identifying isomorphic outputs. Of these $31\,772\,269$
+gave nonempty $P(e)$ and $4\,335\,999$ had adjacent members of that
+set. We made $39\,723\,226$ individual deletion tests on members
+with a neighbor in the set, obtaining $9\,577$ black occurrences
+and no adjacent black pair. Subject to the input lists this tests
+every black edge of every connected simple triangle-free Tait-colorable
+cubic graph through order $24$. Indeed deletion leaves a connected
+graph, and the two suppressed edges are distinct with disjoint
+ends and have no parallel mates by triangle-freeness. The suppressed
+graph is uncolorable.
+
+The adjacency condition \emph{does} occur at larger orders. In the
+weak snark lists of \cite{HoGSnarks}, inserting at edges $31,41$
+of row $12415$ of the order-$28$ girth-at-least-four list (rows
+numbered from one) gives the following graph, in graph6 split for
+display.
+\begin{center}\small\ttfamily
+]?HI?eO???C?\_?OCa\_?CP\_???CG??O?g??GC???w@\\
+\_???O@?O?????\_c???OO??A?A?@?????w
+\end{center}
+Reindexing in graph6 order, the only black edges are
+\[
+ 16=(10,15),\quad 24=(10,20),\quad
+ 41=(23,28),\quad 44=(28,29).
+\]
+Every edge of the first pair is a partner of each edge of the
+second pair. In particular, being black does not force the black
+partners of an edge to form a matching. Direct suppression, the
+flow search and the $128$ perfect matchings independently give
+the same statuses. Of these matchings $104$ have even complementary
+factors, giving $72$ colorings up to names. The file
+\texttt{partner.json} records all matchings with component sets,
+the two witnesses for edge $44$, and all $41$ positive deletion
+flows. This graph does not have a black circuit.
+
+A second instance, in \texttt{partner32.json}, uses edges $3,44$
+of row $14645$ of the order-$30$ list. The black edges of the
+result in graph6 order are $22,31$ meeting at vertex $7$ and
+$43,47$ meeting at vertex $30$. Again all four pairs between the
+two sets are partners. There are $176$ perfect matchings, $136$
+even complementary factors and $108$ colorings up to names.
+Both searches stopped at their first such example. All $155$
+inputs at order $24$ and $1297$ inputs at $26$ from the same
+girth-at-least-four series were also tested, with no such example.
+
+\subsection{Larger targeted instances}
+
+We verified an instance of the spectral criterion of
+Theorem~\ref{thm:perm} beyond the short-circuit range.
+The data in \texttt{permutation\_lift.json} specify a matching
+between two $32$-circuits, a shift per edge for a $19$-fold cyclic
+cover as in Proposition~\ref{prop:permlift}, and six Hamiltonian
+circuits of the base. The cover is simple, connected and
+nonbipartite, with $1216$ vertices and girth $14$ by breadth-first
+search. Its two $608$-circuits give an even permutation factor with
+$266$ or $342$ same-sign edges. To check the multiplicity, work over
+$\mathbb F_{191}$ with $5$ of order $19$. The cofactor at $1$ is
+$104$, and the determinants for $5^j$, $1\le j\le9$, are
+$147,161,15,111,182,91,94,190,15$. The other nine follow by
+transposition. Thus the nullity over that field is one, giving the
+same upper bound over the rationals. Independently, all six circuits
+lift to Hamiltonian circuits that between them omit every edge.
+We checked the resulting $1824$ deletion flows.
+
+We audited Lemma~\ref{lem:smallsh} by a separate enumeration.
+Join any two nonadjacent terminals and add a vertex joined to
+the remaining three. Such a pair exists since the five terminals
+have degree two. This gives a connected simple cubic graph on
+$n+1$ vertices. Conversely, from each simple catalogue row on
+$8,10,12,14,16$ vertices remove a vertex and an edge disjoint
+from its closed neighborhood. The candidates with five distinct
+terminals and girth at least five give respectively $1,4,27,268$
+and $3413$ distinct graphs before imposing the mark and cut
+conditions. For the marks we tested whether some four-set passes
+all four forest tests, by leaf stripping. For cuts we enumerated
+connected subsets by adjoining one neighbor at a time. This
+recovers exactly the $1091$ surviving edge lists of the direct
+enumeration, which is independent of the catalogue.
+
+We constructed Theorem~\ref{thm:tree} for all $82$ unlabelled
+subcubic trees on two through ten vertices. To generate the trees,
+add a leaf at each possible vertex of degree at most two, starting
+with one edge. Classify rooted trees by enclosing the sorted child
+codes in parentheses, and minimize over roots. Induction on the
+order gives an isomorphism test, and removing a leaf proves coverage.
+For each output graph deleting any two disjoint edges left a connected
+bridgeless graph, as tested by depth-first search. The tree construction
+was also run for the radius-six ball of the cubic tree. The output on
+$956$ vertices has $378$ black edges. The supplement gives all $1\,056$
+successful deletion flows, and checks the pole table by exhaustive
+assignment and the two-copy boundary identity for each tree edge.
+
+For Theorem~\ref{thm:five} we checked all $524\,287$ nonempty subsets
+of the five-port piece. The flow solver and the spanning-tree method
+independently checked every required nonextension. The table stores
+$495$ labeled witnesses for the positive tests. We constructed the
+graph for all seven tree types satisfying the hypotheses through
+order twelve and for the radius-five ball with $94$ tree vertices.
+The latter example has $1\,004$ vertices, $234$ black edges
+including $48$ isolated ones, and $1\,272$ white edges. Each positive
+deletion has a stored witness, checked by vertex sums.
+
+For Theorem~\ref{thm:six} the three methods independently checked
+noncolorability of the parent of $Y$. We constructed the graphs
+at cyclic connectivity six for all $82$ trees through order ten,
+the empty forest, a forest with four nontrivial components and the
+radius-four ball of the cubic tree. The generator verified the
+vertex equations for each of $190\,024$ positive deletions by
+checking every changed star. The ball gives $8\,888$ vertices,
+$45$ black edges and $13\,287$ white edges. Seven examples, including
+the ball, have stored lists of changes from a base flow. A separate
+replay reconstructed all $23\,182$ corresponding deletion flows
+and scanned every star. The negative conclusions for the large
+graphs follow from the projection proof.
+
+For an independent connectivity check on these seven graphs,
+choose six vertex-disjoint connected four-vertex sets. A cut of
+size at most five leaves at least one of them intact. From each
+of the six sets to every disjoint connected four-vertex set
+verify six edge-disjoint paths by unit-capacity augmentations.
+The opposite side of a cyclic cut would contain one of these
+target sets, since girth is at least six. This excludes all such
+cuts. For the large-girth construction we check its finite
+constituents only. The file \texttt{high\_girth.json} stores the
+four base matchings, $170$ assignments for the two $K_5$ levels,
+$44$ on the three-Petersen assembly, $1\,428$ on its end piece
+and the $153$ paths of the cut verification.
+
+Two connected nonbipartite examples beyond the short-circuit range
+were constructed using orthogonal frames over a prime field, motivated
+by the sextet construction of Biggs and Hoare \cite{Biggs}.
+Start from the unordered coordinate frame of $\mathbb F_p^3$, ignoring
+individual signs. Keep one axis and replace the other two unit vectors
+$x,y$ by $(x+y)/\sqrt{2},(x-y)/\sqrt{2}$. This is well-defined up to
+signs and order, and is an involution for the kept axis. Take the
+connected component reached from the starting frame. For $p=31,47$
+respectively the computed orders were $620,2162$ and both girths
+were $15$, checked by breadth-first search from every vertex.
+A matching sampler found $18$ and $23$ Tait colorings whose chords
+together cover every edge in the corresponding graph. For each
+of the $4\,173$ edges the replay explicitly toggles an arc and
+checks the resulting unique-zero assignment. Randomness was used
+only to find the witnesses.
+
+The first coloring of each frame graph also yields four ideals for
+testing the walk equations of Section~\ref{sec:20}. Use alternating
+signs and take all sources together with the predecessor closure of
+the first zero, one, seven or all mixed vertices, ordered by their
+positive endpoints. All seven vertex letters were encountered across
+these checks. Direct enumeration verified all the extension identities
+and ball inequalities.
+
+For a test of the matching change, take pairs of determinant-one
+two-by-two matrices modulo five, identifying a pair with its
+simultaneous negative. Use the generators below, writing each matrix
+in row-major order.
+\[
+ \big((0,1,4,0),(0,1,4,0)\big),\quad
+ \big((2,0,4,3),(1,3,1,4)\big),\quad
+ \big((2,1,0,3),(2,2,0,3)\big).
+\]
+Their squares are the identity in the quotient. The generated Cayley
+graph has $7\,200$ vertices, is nonbipartite of girth nine, and its
+canonical faces all have length $60$. The paired opposite
+intersections occur without an initial chord. In the switch based at
+the identity, the two sets of incident $BC$ faces have symmetric
+difference of size $22$. The new 2-factor has $94$ circuits of length
+$60$, one of length $62$, one of length $382$ and two of length $558$.
+The stored assignments witness the original coloring, the change of
+matching and successful deletions from both $B$ and $C$. There are
+eleven single intersections of each kind. This example tests the mechanism
+of Theorem~\ref{thm:opposite} independently of its already short girth.
+
+The check of Theorem~\ref{thm:inverse} uses one permutation $x$ for
+each possible cycle type of even order greater than two in degrees
+four through seven, with every involution $a$ of the same degree.
+An additional $26$ pairs use direct products and affine permutations
+to test the intersection cases. In these $2\,002$ tests all seven
+branches occurred, and the largest generated group had order
+$110\,880$. In the two branches using bipartiteness the graph was
+tested directly by breadth-first search. In the other branches
+the factor, prescribed chord, Tait coloring and deletion flow were
+checked explicitly. The list need not be free of isomorphic graphs.
+
+For Theorem~\ref{thm:pairwalk} use the projective line over
+$\mathbb F_{11}$ with matrices acting on rows, and a dihedral
+and a cyclic factor. Explicitly, take
+\[
+  x=\left(\begin{pmatrix}0&2\\5&5\end{pmatrix},v,w\right),
+  \qquad
+  a=\left(\begin{pmatrix}0&10\\1&0\end{pmatrix},s,1\right),
+\]
+where $v,s$ are a rotation of order eleven and a reflection,
+and $w$ has order thirteen in the third factor. The computed
+orders of the group and $x$ are $188\,760$ and $858$, respectively.
+The girth is $18$ and the shortest odd circuit has length $25$.
+Here $k=3$, $h=468$, $q=78$ and $t=66$. Neither individual
+exchange gave any $x$-chord. The two walks together gave eight,
+with new circuit lengths $782$ and $7798$. The program records
+the alternating circuit, a Tait coloring and a deletion flow.
+
+For Theorem~\ref{thm:layers} use permutations on $0,\ldots,16$
+acting on the right, with omitted points fixed. Take
+\[
+\begin{aligned}
+x&=(0\,1\,2)(3\,4\,5\,6\,7\,8\,9)(10\,11\,12\,13\,14\,15\,16),\\
+a&=(1\,2)(6\,9)(7\,8).
+\end{aligned}
+\]
+The last block gives $q=7$. The computed group order is $105\,840$,
+the order of $x$ is $21$ and the nonbipartite Cayley graph has girth
+$16$. A breadth-first search at the identity suffices for girth
+by vertex transitivity. The two subgroups in the hypothesis have
+orders six with trivial intersection. The two faces used in the proof
+each have length eighteen. In contrast $\langle a_0,a_1\rangle$
+has order thirty and contains $x^7\ne1$. The transversal condition
+fails since a right $D$-invariant set containing $g$ must also
+contain $gx^7$ in the same left coset of $X$. The supplement records
+the initial coloring, the switched coloring and the deletion flow.
+
+For Theorem~\ref{thm:return} take, on $0,\ldots,18$,
+\[
+\begin{aligned}
+x &=(0\,1\,2\,3\,4)(5\,6\,7\,8\,9\,10\,11)(12\,13\,14\,15\,16\,17\,18),\\
+a &=(1\,4)(2\,3)(10\,11).
+\end{aligned}
+\]
+Here $q=7$, $x$ has order $35$, the group order is $176\,400$ and
+the girth is $16$. We obtain $|H|=30$, $|K|=20$, $|H\cap K|=5$
+and $t=(lr)^2=(bc)^6$. The generated subgroup in
+\eqref{eq:return} has order thirty. The other intersection
+$\langle l,c\rangle\cap\langle b,r\rangle$ has order five, and
+$x^7\in H$. Thus neither of the preceding two odd-order criteria
+applies. After the complementary switch a $BC$ path of length
+$303$ witnesses the chord. The replay checks that its first
+return is where the calculation predicts and verifies the actual
+flow after the deletion.
+
+\subsection{What Lean verifies}
+
+The Lean 4.19.0 files use the standard library. The structure
+\texttt{Cubic} has named edges, two distinct ends per edge and a list
+of three distinct edges at each vertex, with the incidence equivalence
+as a field. Finiteness is an explicit list covering the edge type.
+The predicate \texttt{White} asks for a conserved pair-of-bits
+assignment with the given edge as its only zero.
+A circuit is supplied as a cyclically indexed list with the neighboring
+edges at opposite ends of each edge. Injectivity on its range is required
+when counting distinct edges.
+
+The theorem \texttt{klein\_iff\_tait} in \texttt{Splice.lean}
+handles the initial assignments. For an arbitrary deletion,
+\texttt{white\_iff\_suppressed} proves the equivalence after
+suppression, modeled by a quotient of the edge names.
+At each endpoint of the deletion the two other names are identified.
+A coloring of classes is tested at every surviving star. Unused classes,
+including the deleted name, have no constraints. A repeated class
+at a surviving star prevents a proper coloring. These equivalences
+use no native evaluation. In \texttt{Results.lean} the two conclusions
+\texttt{short\_cycle\_flow} and \texttt{short\_cycle\_coloring} use
+the respective formulations directly.
+
+Instead of ordering a path, \texttt{Access} uses an edge subset avoiding
+one color and having precisely the prescribed two ends as odd boundary.
+This is equivalent to connectivity in the other two colors for distinct
+ends, by the handshake lemma in each component. Lean works directly
+with the boundary condition. It proves the swap is an involution,
+the cancellation and positivity identities, and conversion from this
+boundary witness to a unique-zero Klein flow.
+Theorems \texttt{short\_hit} and \texttt{position\_hit} apply to any
+nonempty family closed under the indicated swaps. Theorems
+\texttt{short\_cycle}, \texttt{beyond\_pair} and
+\texttt{beyond\_three} give the white-edge conclusions. For the
+position results use an indexing starting at the first exception.
+
+In \texttt{Matching.lean}, \texttt{single\_iff\_equal} proves the
+equivalence between a pair with one common edge and a proper
+assignment on all surviving stars with a common color on the four
+flanks. The theorem \texttt{white\_iff\_single\_or\_exposed}
+proves the last assertion of Proposition~\ref{prop:single}, using
+\texttt{Access} as above. Both proofs have only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound} in their printed
+axiom lists.
+
+For Theorem~\ref{thm:dyadic}, \texttt{PathCount.lean} proves
+\texttt{Cubic.path\_count} for an edge sequence with opposite
+flanks at the ten internal positions. It takes a list of
+representatives whose expansion into six color permutations is
+duplicate-free, Tait, closed under the ten indicated switches,
+and without access at those positions. It proves divisibility of
+the length of the original list by $1024$.
+
+The three finite numerical checks use \texttt{native\_decide} on the
+decoded weights and all proper words. In particular the final statements
+require no unproved correctness of the table generator.
+The printed axiom lists contain \texttt{propext},
+\texttt{Classical.choice}, \texttt{Quot.sound} and
+\texttt{Lean.ofReduceBool}. The last entry records reliance on Lean's
+native evaluation. No imported assertion of positivity or unproved
+graph lemma is used.
+
+Several further checks use kernel reduction and proofs whose printed
+axioms are at most \texttt{propext} and \texttt{Quot.sound}.
+\texttt{Example.edgewise} constructs the twelve-vertex graph, verifies
+its Tait coloring and deletion flow, and for every perfect matching
+containing edge $2$ gives an edge cut separating its ends using only
+matching edges. The theorems \texttt{Interval.first} and
+\texttt{Interval.second} check the integer inequalities following
+\eqref{eq:interval}. With no axioms, \texttt{Interval.shores}
+checks all $597$ cleared inequalities on the six intervals in
+Section~\ref{sec:smallshore}. The theorem
+\texttt{Exchange.circuit} checks the parity identity of
+Lemma~\ref{lem:twoturn} for a cyclic list of incidence labels with
+distinct labels at the intervening vertices. Translating the matching
+exchange to those labels is a paper argument.
+
+The file \texttt{Five.lean} treats the fixed piece of
+Theorem~\ref{thm:five}. Its \texttt{negative} theorem asserts that,
+under conservation and nonvanishing away from $d$, the first two
+port values agree exactly when $d$ is nonzero. Lean checks an LRAT
+certificate for the negation of this implication with
+\texttt{bv\_check}. The theorem \texttt{positive} proves existence
+for every requested state by testing packed witnesses. The theorem
+\texttt{cuts} counts both kinds of boundary for all nineteen-bit
+masks. These three results use native computation.
+The theorem \texttt{stars} checks by kernel reduction that the
+three distinct incidences at each vertex agree with the edge and
+port lists used in the cut calculation. Its only axiom is \texttt{propext}.
+
+In \texttt{Six.lean}, \texttt{proper} proves that every full
+conserved labeling of $Y$ has equal nonzero triple sums. The
+theorem \texttt{cuts} checks the boundary bound for every
+28-bit vertex mask. Both use \texttt{bv\_check} with supplied
+LRAT certificates. Counts are six-bit sums of at most $45$ bits.
+The theorems \texttt{positive} and \texttt{internal} check the
+packed table of $372$ witnesses with \texttt{native\_decide}.
+These four results use \texttt{Lean.ofReduceBool}. The incidence
+and terminal test \texttt{stars} uses kernel reduction. The
+explicit boundary sum and incidence data come from the same
+edge list in the generator. Identifying those two presentations
+of the edge list is outside the Lean proof.
+
+The integer-flow equivalence, rank and obstruction computations,
+the length-fourteen and longer pair results, general cut, reconnection, tree,
+two-circuit, directed and Cayley arguments, the signed walk bound and the survey
+remain outside Lean.
+
+\subsection{Reproduction}
+
+Run from the root of the supplementary files. Checking the finite
+weights needs only Python's standard library. The following commands
+assume a POSIX shell, Python 3.12, Rust and the stated Lean toolchain.
+The README gives PowerShell commands, data formats, optional discovery
+steps, and instructions to retrieve the catalogues separately.
+\par\medskip\noindent\begin{minipage}{\linewidth}\small
+\begin{verbatim}
+python code/check_weights.py
+python code/check_barrier.py
+python code/path_rank.py
+python code/path_mod.py
+python code/fourteen.py
+python code/parallel.py
+python code/pair_words.py
+python code/intervals.py
+python code/sign_walks.py
+python code/audit_walks.py
+(cd lean && lake build)
+mkdir -p tmp
+rustc --edition=2021 -O code/pair_audit.rs -o tmp/pair_audit
+python code/pair_audit.py
+rustc --edition=2021 -O code/census.rs -o tmp/census
+rustc --edition=2021 -O code/matchings.rs -o tmp/matchings
+rustc --edition=2021 -O code/permutation.rs -o tmp/permutation
+python code/permutation.py
+python code/perm_lift.py
+python code/replay.py --matchings
+python code/replay.py --flows --jobs 3
+python code/check_cuts.py
+python code/four_ports.py
+python code/four_glue.py
+python code/transversals.py
+python code/planes.py
+\end{verbatim}
+\end{minipage}\par\smallskip\noindent\begin{minipage}{\linewidth}\small
+\begin{verbatim}
+python code/eight.py
+python code/white_stars.py
+python code/reconnect.py
+python code/partner.py
+python code/ladders.py
+python code/black_trees.py
+python code/five_trees.py
+python code/six_pole.py
+python code/six_trees.py
+rustc --edition=2021 -O code/six_check.rs -o tmp/six_check
+python code/replay_six.py
+python code/high_girth.py
+python code/small_shores.py
+python code/shore_catalogue.py
+python code/check_structures.py --max-n 16
+python code/frames.py --replay
+python code/cayley_example.py
+python code/inverse.py --degree 7
+python code/paired.py
+python code/odd_layers.py
+python code/return_layers.py
+\end{verbatim}
+\end{minipage}\par\medskip\noindent
+The survey replay uses the input fields stored alongside the answers
+and verifies their input digests. The matching and coloring checks
+establish negative decisions by exhaustive branching. No all-black
+candidate was found, and there is no claim of an unsatisfiability
+certificate for a counterexample.
+
+\section{Remaining question}\label{sec:end}
+
+A counterexample would have to evade several mechanisms. Every
+circuit would be long, every even factor would be far from giving a
+bipartition under alternating signs, and the intersections of its
+bicolored circuits could not have the opposite-pair structure of
+Theorem~\ref{thm:opposite}. Every Kempe class would
+obey the lower bounds of Theorem~\ref{thm:minfactor}. The cut
+reduction localizes a further
+question to graphs with no small cyclic cut and white edges confined
+to two adjacent positions. The length-fourteen balance array explains a specific
+limitation of an approach using only single-position signs. None of
+these restrictions excludes all possible counterexamples. Both the
+general existence question and the full Black and White Cycle
+Conjecture remain unresolved by these results.
+
+\clearpage
+\appendix
+\section{A compact certificate for a single hit}\label{app:compact}
+For the basic conclusion with $J=\varnothing$, compute
+\[
+ q(i,D)=\min_{\sigma\in\{-1,1\}}\sum_{j\in D}2^{\,(\sigma(j-i)\bmod n)}
+\]
+using residues in $\{0,\ldots,n-1\}$. Set $W(i,D)=W_n(q(i,D))$,
+with unlisted weights zero. These $175$ entries let one check
+Corollary~\ref{cor:girth} without any supplementary file. In the
+pseudocode of Section~\ref{sec:short}, substitute the lookup by $q$
+for the lookup by $(i,m)$. The minimum scores at lengths $2$ through
+$13$ in order are $2,3,2,1,2,1,4,3,4,3,4,1$.
+\begin{center}
+\footnotesize
+\input{compact}
+\end{center}

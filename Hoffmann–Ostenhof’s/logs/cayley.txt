@@ -1,0 +1,2 @@
+{"bipartite": false, "girth": 9, "incident_BC_counts": [15, 15], "n": 7200, "new_lengths": {"60": 94, "62": 1, "382": 1, "558": 2}, "old_face_length": 60, "symmetric_difference_size": 22}
+chord and deletion witnesses {'B': 21, 'C': 10715}

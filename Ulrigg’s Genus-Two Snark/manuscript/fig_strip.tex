@@ -1,0 +1,47 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[graph,scale=.93]
+\begin{scope}
+\fill[mist] (-2,0)--(-1,1.06)--(1,1.06)--(2,0)--(1,-1.06)--(-1,-1.06)--cycle;
+\draw[forte] (-1,-1.06)--(-2,0)--(-1,1.06) (1,1.06)--(2,0)--(1,-1.06);
+\draw[cut] (-1,1.06)--(1,1.06) (-1,-1.06)--(1,-1.06);
+\foreach \x/\y/\t/\pos in {-2/0/w/left,-1/1.06/b/above,1/1.06/c/above,2/0/w'/right,1/-1.06/d/below,-1/-1.06/a/below}{
+ \node[vtx] at (\x,\y) {};
+ \node[\pos] at (\x,\y) {$\t$};
+}
+\node at (0,0) {$D$};
+\node[panel] at (0,-1.98) {Hexagonal disk};
+\end{scope}
+\begin{scope}[xshift=4.55cm]
+\fill[rust!9] (-.9,1.06) rectangle (.9,-1.06);
+\draw[cut] (-.9,1.06) rectangle (.9,-1.06);
+\foreach \x/\y/\t/\pos in {-.9/1.06/b/above,.9/1.06/c/above,.9/-1.06/d/below,-.9/-1.06/a/below}{
+ \node[vtx] at (\x,\y) {};
+ \node[\pos] at (\x,\y) {$\t$};
+}
+\node at (0,0) {$Q$};
+\node[panel] at (0,-1.98) {Band};
+\end{scope}
+\begin{scope}[xshift=9.2cm]
+\fill[mist] (-2.28,-1.06) rectangle (2.28,1.06);
+\foreach \x in {-2.28,2.28}{
+ \draw[stone,dashed] (\x,-1.06)--(\x,1.06);
+ \draw[stone,-{Stealth[length=2mm]}] (\x,-.24)--(\x,.22);}
+\foreach \y/\p/\l/\m/\r in {1.06/above/w'/d/c,-1.06/below/w/a/b}{
+ \draw[forte] (-2.28,\y)--(-.76,\y) (.76,\y)--(2.28,\y);
+ \draw[cut] (-.76,\y)--(.76,\y);
+ \foreach \x/\t in {-2.28/\l,-.76/\m,.76/\r,2.28/\l}{
+  \node[vtx] at (\x,\y) {};
+  \node[\p] at (\x,\y) {$\t$};
+ }
+}
+\node at (0,0){$R$};
+\node[panel] at (0,-1.98) {Annulus cut open};
+\end{scope}
+\end{tikzpicture}
+\caption{The five-cut through $m$ in the case of two disjoint
+essential triangles. Match equal labels on the indicated boundary
+edges. The four edges in green represent the cut apart from $m$.
+The two boundary circles of $R$ have length three.}
+\label{fig:strip}
+\end{figure}

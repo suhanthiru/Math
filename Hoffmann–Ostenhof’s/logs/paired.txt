@@ -1,0 +1,4 @@
+n,k,h,q,t,i,j,m,ell 858 3 468 78 66 6 40 33 130
+order,girth,odd girth 188760 18 25
+individual exchanges [{'cuts': 66, 'lengths': {468: 11, 858: 214}}, {'cuts': 130, 'lengths': {660: 13, 858: 210}}]
+two walks Counter({858: 210, 782: 1, 7798: 1}) chords 8 first 12

@@ -1,0 +1,8 @@
+{
+ "spheres": 130288,
+ "canonical_sha256": "2e95b900f4625d13b5588b0c638204e7a51b281b649ee8f7a5b84e6706a849d9",
+ "f2": 64416,
+ "f3": 65872,
+ "root_reversal": true,
+ "reflection": true
+}

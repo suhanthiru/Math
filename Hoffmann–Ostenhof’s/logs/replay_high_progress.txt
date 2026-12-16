@@ -1,0 +1,7 @@
+cub58g9.g6.tsv.gz 18/18
+cub60g9.g6.tsv.gz 474/474
+44.3.8.graph6.gz.tsv.gz 56000/266362
+44.3.8.graph6.gz.tsv.gz 104000/266362
+44.3.8.graph6.gz.tsv.gz 152000/266362
+44.3.8.graph6.gz.tsv.gz 200000/266362
+44.3.8.graph6.gz.tsv.gz 256000/266362

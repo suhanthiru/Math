@@ -1,0 +1,4 @@
+'roots' depends on axioms: [propext, Quot.sound]
+'leech' depends on axioms: [propext, Quot.sound]
+'szollosi' depends on axioms: [propext, Quot.sound]
+'cohnRajagopal' depends on axioms: [propext, Quot.sound]

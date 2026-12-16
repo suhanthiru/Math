@@ -1,0 +1,91 @@
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+starting THG\Local.lean
+checked THG\Local.lean 60.9 s
+starting THG\Scalar.lean
+checked THG\Scalar.lean 29.5 s
+starting THG\Balance.lean
+checked THG\Balance.lean 37.1 s
+starting THG\Cuts.lean
+checked THG\Cuts.lean 33.8 s
+starting THG\Weights.lean
+checked THG\Weights.lean 66.6 s
+starting THG\History.lean
+checked THG\History.lean 68.4 s
+starting THG\Modes.lean
+checked THG\Modes.lean 38.6 s
+starting THG\Stability.lean
+checked THG\Stability.lean 39.6 s
+starting THG\Transfer.lean
+checked THG\Transfer.lean 29.8 s
+starting THG\Saturation.lean
+checked THG\Saturation.lean 73.7 s
+starting THG\Upper.lean
+checked THG\Upper.lean 78.1 s
+starting THG\Conjecture.lean
+checked THG\Conjecture.lean 69.1 s
+starting THG\Huber.lean
+checked THG\Huber.lean 66.8 s
+starting THG\Tight.lean
+checked THG\Tight.lean 25.9 s
+starting THG\Examples.lean
+checked THG\Examples.lean 66.6 s
+starting THG\Rigid.lean
+checked THG\Rigid.lean 25.1 s
+starting THG\Switch.lean
+checked THG\Switch.lean 33.3 s
+starting THG\Gradient.lean
+checked THG\Gradient.lean 27.8 s
+starting THG\Joint.lean
+checked THG\Joint.lean 24.7 s
+starting THG\Lift.lean
+checked THG\Lift.lean 27.9 s
+starting THG\Pair.lean
+checked THG\Pair.lean 64.9 s
+starting THG\Sharp.lean
+checked THG\Sharp.lean 89.8 s
+starting THG\Printed.lean
+checked THG\Printed.lean 65.6 s
+starting THG\Region.lean
+checked THG\Region.lean 98.6 s
+starting THG\Growth.lean
+checked THG\Growth.lean 30.6 s
+starting THG\Moreau.lean
+checked THG\Moreau.lean 28.5 s
+starting THG\Textbook.lean
+checked THG\Textbook.lean 34.0 s
+starting THG\Prox.lean
+checked THG\Prox.lean 34.4 s
+starting THG\ProxRegion.lean
+checked THG\ProxRegion.lean 25.6 s
+starting THG.lean
+checked THG.lean 104.9 s
+Compiled 30 modules from source files in the extracted archive.
+Replaying 314 declarations on top of external libraries
+THG.gradient_upper passed #[propext, Classical.choice, Quot.sound]
+THG.gradient_attained passed #[propext, Classical.choice, Quot.sound]
+THG.sharp_line passed #[propext, Classical.choice, Quot.sound]
+THG.optimum passed #[propext, Classical.choice, Quot.sound]
+THG.gradient_rigidity passed #[propext, Classical.choice, Quot.sound]
+THG.gradient_attained_space passed #[propext, Classical.choice, Quot.sound]
+THG.orthogonal_example passed #[propext, Classical.choice, Quot.sound]
+THG.terminal_region passed #[propext, Classical.choice, Quot.sound]
+THG.realize_region passed #[propext, Classical.choice, Quot.sound]
+THG.sharp_space passed #[propext, Classical.choice, Quot.sound]
+THG.balanced_example passed #[propext, Classical.choice, Quot.sound]
+THG.prox_upper passed #[propext, Classical.choice, Quot.sound]
+THG.prox_attained passed #[propext, Classical.choice, Quot.sound]
+THG.prox_region passed #[propext, Classical.choice, Quot.sound]
+THG.prox_realize_region passed #[propext, Classical.choice, Quot.sound]
+THG.Region.gap passed #[propext, Classical.choice, Quot.sound]
+THG.Region.gap_possible passed #[propext, Classical.choice, Quot.sound]
+THG.prox_gap_bound passed #[propext, Classical.choice, Quot.sound]
+THG.prox_gap_attained passed #[propext, Classical.choice, Quot.sound]
+THG.conjecture_three passed #[propext, Classical.choice, Quot.sound]
+THG.sharp_all_steps passed #[propext, Classical.choice, Quot.sound]
+THG.best_step passed #[propext, Classical.choice, Quot.sound]
+THG.best_equal_curvature passed #[propext, Classical.choice, Quot.sound]
+THG.near_modes passed #[propext, Classical.choice, Quot.sound]
+THG.textbook passed #[propext, Classical.choice, Quot.sound]
+Kernel replay complete.
+
+Fresh replay agrees with the published kernel log.

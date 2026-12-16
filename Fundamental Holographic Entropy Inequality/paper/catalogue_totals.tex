@@ -1,0 +1,24 @@
+The remaining 88,117 rows use integral seeds. We reconstructed
+all their domains and checked the pins and induced edges. For closure
+programs we used the pinned catalogue engine to decode each table.
+The subsequent distance and pin checks are separate from the decoder.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Proof representation & Rows & Inputs & Edges\\
+\midrule
+Interval closure & 59,235 & 162,750,912 & 857,231,546\\
+Cut DNF & 24,884 & 115,187,316 & 639,496,643\\
+Scalar DAG & 1,514 & 15,366,776 & 90,600,793\\
+Count table & 2,484 & 12,572,340 & 68,507,044\\
+Replacement at one & 44 & 1,480,033 & 9,271,125\\
+\midrule
+All checked & 88,161 & 307,357,377 & 1,665,107,151\\
+\bottomrule
+\end{tabular}
+\end{center}
+All 88,161 catalogue entries therefore admit a contraction at primitive
+scale on realizable words, with merged inputs and unit outputs. The
+per-row record is \file{records/audit6.json.gz} for the first four kinds
+and \file{records/checksix.json} for the replacements.

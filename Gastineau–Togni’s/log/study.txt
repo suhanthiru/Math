@@ -1,0 +1,31 @@
+cubic n=4 by_r=[1] failures=0 far_fail=0
+one-edge-deleted n=4 by_r=[6] failures=0 far_fail=0
+two-edges-deleted n=4 by_r=[15] failures=0 far_fail=0
+side n=5 by_r=[0, 6] failures=0 far_fail=0
+cubic n=6 by_r=[2] failures=0 far_fail=0
+one-edge-deleted n=6 by_r=[18] failures=0 far_fail=0
+two-edges-deleted n=6 by_r=[72] failures=0 far_fail=0
+side n=7 by_r=[0, 24] failures=0 far_fail=0
+cubic n=8 by_r=[5] failures=0 far_fail=0
+one-edge-deleted n=8 by_r=[60] failures=0 far_fail=0
+two-edges-deleted n=8 by_r=[329] failures=0 far_fail=0
+side n=9 by_r=[0, 90] failures=0 far_fail=0
+check n=10 r=2 IkL?k?bBO
+cubic n=10 by_r=[17, 0, 2] failures=1 far_fail=0
+one-edge-deleted n=10 by_r=[255, 29] failures=0 far_fail=0
+two-edges-deleted n=10 by_r=[1904, 70] failures=0 far_fail=0
+side n=11 by_r=[0, 398, 1] failures=0 far_fail=0
+check n=12 r=2 K[DH?UO?IA_q
+cubic n=12 by_r=[80, 0, 5] failures=1 far_fail=0
+one-edge-deleted n=12 by_r=[1440, 86] failures=0 far_fail=0
+two-edges-deleted n=12 by_r=[12598, 297] failures=0 far_fail=0
+side n=13 by_r=[0, 2014, 5] failures=0 far_fail=0
+cubic n=14 by_r=[475, 0, 34] failures=0 far_fail=0
+one-edge-deleted n=14 by_r=[9975, 678, 6] failures=0 far_fail=0
+two-edges-deleted n=14 by_r=[102978, 3037, 8] failures=0 far_fail=0
+side n=15 by_r=[0, 13065, 42] failures=0 far_fail=0
+cubic n=16 by_r=[3848, 0, 211, 1] failures=0 far_fail=0
+one-edge-deleted n=16 by_r=[92352, 4805, 87] failures=0 far_fail=0
+side n=17 by_r=[0, 112236, 327, 3] failures=0 far_fail=0
+cubic n=18 by_r=[39687, 0, 1609, 5] failures=0 far_fail=0
+side n=19 by_r=[0, 1238197, 2581, 22] failures=0 far_fail=0

@@ -1,0 +1,199 @@
+\section{Generating inputs with a square}\label{sec:expand}
+
+There is a substantial difference between testing the published
+girth-five list at order 38 and testing all starting snarks of that
+order. We handle the square case by searching from smaller parents.
+We give details of the coverage argument, including the filter on
+the parent maps. The reduction of a square goes back to Andersen,
+Fleischner and Jackson, in the form of \cite[Lem.~2]{BVO}.
+
+\subsection{Reduction and reinsertion}
+
+\begin{lemma}\label{lem:parent}
+Let $Y$ be a reduced closure of support $\AD$ containing a square.
+There is a simple, triangle-free, cyclically four-edge-connected
+snark $G$ of order $|Y|-2$ such that $Y$ is obtained as follows.
+Choose an edge $e=uv$ of $G$, one other edge $p$ at $u$, and one
+other edge $q$ at $v$. Subdivide $p,q$ once each, and join the new
+vertices $u',v'$ by an edge $r$. The mark $m$ is an edge of $G$
+disjoint from $e$. In a smallest closure the parent has girth at
+least five.
+\end{lemma}
+\begin{proof}
+The square avoids the endpoints of $m$ by
+Proposition~\ref{prop:short}. Its four outgoing edges have distinct
+outer endpoints. Otherwise moving their common endpoint inside gives
+a cut of size at most three with at least two vertices on both sides.
+Delete a square edge and suppress its endpoints. The opposite square
+edge becomes $e$. This is the stated inverse. The different outside
+endpoints ensure simplicity.
+
+Here are details that one of the two reductions by opposite pairs
+preserves cyclic four-connectivity. Any cyclic cut of size below four
+after suppression gives such a cut before suppression by keeping
+subdivision vertices on one of the incident sides. Restoring the
+deleted edge therefore gives a cyclic four-cut containing it. This
+cut is a matching, so must contain the opposite square edge too.
+The two other crossing edges lie entirely off the square. If both
+reductions fail, the two partitions induce the two different splits
+of the four square vertices into consecutive pairs. Off the square,
+intersect the two partitions. All four resulting sets are nonempty,
+since the four outside neighbors are in the same parts as their
+respective square vertices. The sum of the four boundary sizes is
+at most $4+2(2+2)=12$. Each size is at least three. At equality
+each set is a single vertex by Lemma~\ref{lem:reduced}, giving order
+eight, impossible. Thus a suitable parent exists. It is connected
+and bridgeless by the cut bounds, and has no triangle since it has
+more than four vertices.
+
+By construction $G-\{u,v\}=Y-V(Z)$ for the chosen square $Z$.
+The latter graph is uncolorable by Lemma~\ref{lem:erase}, so $G$
+is a snark. For a smallest example, any square in $G$ lifts to a
+different square or to a pentagon meeting $Z$. Indeed if it uses
+both $p,q$ it uses $e$ by chordlessness, and one can take $r$ in
+place of $e$. If it uses just one, insert just the corresponding
+subdivision vertex. If neither, leave the square unchanged. All
+possibilities violate Corollary~\ref{cor:once}.
+\end{proof}
+
+We used \emph{all} the girth-at-least-four parents, so the
+computational exclusion does not depend on the two-wheel argument.
+For a chosen $e$ there are four choices of $p,q$. Complementing
+both choices exchanges $u,u'$ and $v,v'$ in the child, fixing all
+other vertices. This preserves every eligible mark. Thus fixing
+one choice at one endpoint and trying both at the other covers all
+possibilities. Each parent of order $s$ represents $3s$ trials,
+with multiplicity. We need no isomorphism test between children.
+
+\begin{proposition}\label{prop:parentfive}
+In a smallest closure with a square, \emph{both} reductions of that
+square give cyclically five-edge-connected snarks of girth at least
+five.
+\end{proposition}
+\begin{proof}
+Use either reduction. The four outside endpoints are again distinct,
+so the parent is simple. It is connected by the construction, and its
+uncolorability follows from Lemma~\ref{lem:erase}. The parent has no
+triangle. A triangle using neither subdivided edge would persist,
+one using just one would lift to another square, and the edges $p,q$
+are independent. The square argument of Lemma~\ref{lem:parent}
+therefore excludes every square in this parent too.
+
+Lift any cut by putting $u'$ on the side of $u$ and $v'$ on that of $v$.
+Its size increases by one if $e$ crosses it, and stays unchanged
+otherwise. A cyclic cut stays cyclic by subdivision. Thus a cyclic
+cut of size at most three in the parent would give a cyclic cut of
+size at most four in $Y$. By Theorem~\ref{thm:four} and uniqueness
+it would have to isolate $Z$, which the lift cannot do. Each side
+contains at least five old vertices. In particular the parent is
+bridgeless, since a bridge in a cubic graph is a cyclic cut.
+
+Each side of a cyclic four-cut in the parent has at least eight
+vertices. Its order is even. At order six it would have seven
+edges, impossible with girth at least five. A six-cycle with a chord
+or a five-cycle with a sixth vertex adjacent to two of its vertices
+has a shorter cycle. If the cut lifts to a four-cut we have the
+same contradiction as before. Otherwise it lifts to a five-cut
+in $Y$ with both sides larger than seven. This contradicts
+Theorem~\ref{thm:five} and Corollaries~\ref{cor:nine}
+and~\ref{cor:through}, using $|V(Y)|>34$.
+For this inequality one may use the computation below through order
+34 alone, with unrestricted parents, which does not use this
+proposition.
+\end{proof}
+
+\subsection{The exceptional pair of edges}
+
+In an admissible child, $Z=u u' v' v$ bounds a face of $Y/m$.
+Let $a,b,c,d$ be the four other faces across its successive edges,
+respectively. They are distinct by weakness. In the dual they form
+the link of the four-triangle wheel. Deleting $r=u'v'$ merges the
+face $Z$ into $b$. Suppressing $u',v'$ removes the two redundant
+incidences created at $a,c$. In the dual this replaces the entire
+wheel by triangles $abd,bcd$, with $bd$ the new diagonal corresponding
+to $e=uv$. The restored edges $p,q$ correspond to $ab,bc$.
+Deleting an edge of the other opposite pair would instead use
+$ac$. The quadrilateral $Q$ and its cyclic order are unchanged.
+On the cubic side this gives a torus rotation of $G/m$. The only
+possible new coincidence of endpoints in the dual is the new diagonal
+with an old copy.
+
+\input{fig_square}
+
+All faces in this parent rotation are simple since every triangle
+and the quadrilateral still have distinct corners. There are no
+loops in the dual. Thus the map is weak or exactly one face pair
+shares exactly two edges, $e$ and some $g$. The latter edges are
+disjoint in $G/m$, since $e$ has cubic endpoints and the same pair
+of faces cannot use two consecutive edges at a cubic vertex. In
+particular $g$ is disjoint from $e$ in $G$. The weak possibility
+is already excluded by the direct parent search.
+
+For an eligible short cycle $C$ of $G$, meaning $m\notin L_C$, the
+break proof still works in the exceptional map unless both $e$ and
+$g$ leave $C$. In fact if a side with at most two breaks does not
+close to a face, there must be two distinct shared edges, one at
+each of two vertices with a single break. They can only be $e,g$.
+An eligible cycle containing one of $e,g$ is therefore facial and
+must contain both, since the two faces incident with either edge
+are the same pair. For any eligible $C,D$ sharing at least two edges
+after contraction, one of the following must hold:
+\[
+ \{e,g\}\subseteq L_C,\quad \{e,g\}\subseteq L_D,\quad
+ (I_C\cap I_D)\setminus\{m\}=\{e,g\}.
+\]
+These are the only additional conditions imposed on parent rotations.
+They are necessary, with no assumption about the genus of the
+uncontracted parent.
+
+\subsection{Two checks of coverage}
+
+The primary program, \file{src/squares.rs}, keeps all marks disjoint
+from $e$ for which some $g$ survives the preceding tests. It can
+skip the search for $g$ if there are no overlaps. For the surviving
+central edges it tries to color $G-\{u,v\}$. A success is checked
+on every remaining vertex, with the cut ends colored too. Only a
+checked coloring permits this rejection. If a finite search budget
+is exhausted the trial is retained. In particular a timeout is never
+used to infer noncolorability.
+
+In a surviving trial the child filter can use just the following list
+of short cycles, as well as $Z$. A parent cycle missing $p,q$ persists.
+One using both uses $e$, which is replaced by $r$ along the shortened
+route. A parent square using just one gives a pentagon by subdivision.
+If that square also used $e$, there is a second route of the same
+length around the new square, replacing the two used edges of $Z$
+by its other two. Each stored cycle is a genuine cycle. On the marks
+under consideration the membership of $m$ in its leaving set agrees
+with the old test, since neither endpoint of $m$ is on $Z$. The
+ordinary short-cycle filter on even this partial list is safe.
+Survivors are explicitly constructed and their contracted rotations
+searched by the path algorithm.
+
+The independent program \file{src/square_audit.rs} starts again
+from the parent file. It locates cycles at the least edge, and for a
+mark that fails an ordinary test takes the first failed test as a
+pivot. It takes every independent candidate pair in either leaving
+set or in the common edge set, permitting either member to be $e$.
+For later clashes the common-set test is relaxed to containment.
+Marks passing every ordinary test are allowed for all disjoint $e$.
+A different bounded coloring search checks its successes again.
+The second program fixes the choice at the other endpoint, makes
+the children directly and recomputes their short cycles. It derives
+relative signs and retraces the entire partial successor permutation
+after each assignment of a sign component. Open paths are traced
+first from darts with no predecessor, then the remaining circuits.
+It rejects repeated tails, repeated edge contacts between two
+components, and violations of the length and component bounds.
+It shares no solver code with the first calculation.
+
+The raw files are read in blocks extended to whole graph6 lines.
+The tables \file{results/squares*.tsv} and \file{results/audit*.tsv}
+retain the block indices, SHA-256 digests, counts and outcomes.
+We check that the indices are consecutive, the digests and record
+counts agree block by block, and the totals equal the catalogue
+counts. The counts of retained trials can differ because the two
+filters have different strengths. A row of hits would require a
+separate graph and coloring check.
+
+\input{squarecounts}

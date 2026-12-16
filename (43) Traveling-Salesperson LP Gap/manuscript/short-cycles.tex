@@ -1,0 +1,188 @@
+\subsection{Allowing short cycles at the parent}\label{sec:short}
+
+\begin{theorem}\label{thm:allline}
+The line graph of every simple 3-edge-connected cubic $G$ admits
+the rooted rule at any parent. A choice of one forbidden input
+pairing can depend on the requests below it.
+\end{theorem}
+\begin{proof}
+Orders of $G$ at most six are covered by \cref{prop:rooted}. Assume
+at least eight vertices. We need $U$ and two biases of size $1/6$.
+The first is already available. Except for an even twisted ladder
+we supply both crossing biases and give $U$ everywhere else.
+
+Fix the parent $p=uv$. For fair endpoint bits define the signed
+difference of the two crossing classes as the probability of the
+first minus the probability of the second. Correlating two matching
+links allows any conditional difference in $[-1,1]$ at a nonmatching
+edge joining their endpoints, keeping both bits individually fair.
+Indeed each class has two complementary assignments. Correlations
+can affect only other edges between the same two links. We use
+disjoint groups of links with pairwise independence between groups.
+For the bias at $p$ the unconditional difference must be
+$\sigma/3$, $\sigma\in\{1,-1\}$. On $p\in M$ we still choose equal
+bits with conditional probability $1/2$, as in \cref{prop:line}.
+This accounts for the required empty/full mass and reduced within
+mass. All tree selections remain independent of the bits.
+
+\paragraph{A triangle through $p$.}
+Write $q=uw$, $r=vw$ for its other edges. No two triangles share
+an edge, since a diamond would have boundary at most two. The
+three-cut rule implies exactly one triangle edge is in $M$.
+At each triangle edge call the crossing class pairing its two ports
+toward the other triangle edges positive. When $q$ is matched,
+correlate the signs on $q$ and the matching link at $v$ for a
+conditional difference $\sigma/2$ at $p$. This causes
+$-\sigma/2$ at $r$, since the bits on $q$ are opposite. Use the
+symmetric rule when $r$ is matched. When $p$ is matched and its
+bits are equal, correlate them with the matching link at $w$ to
+give class $\sigma$ at both $q,r$. Otherwise use the ordinary fair
+choice. The changes at $q,r$ cancel, each $-\sigma/6+\sigma/6$,
+and the difference at $p$ is $\sigma/3$. Another affected link
+would give a second triangle sharing an edge. Connectivity and
+the double budgets are unchanged.
+
+\paragraph{Squares through $p$, with no triangle through it.}
+Let $A,B$ be the two neighbors other than each other of $u,v$
+respectively. They are disjoint. On $p\notin M$ let $a\in A,b\in B$
+be their matched neighbors. If $ab$ is absent, a perturbation at
+$p$ affects only $p$. If such events have total probability at
+least $1/3$, scale the difference there to give all the required
+bias. Otherwise the events with $ab$ present have probability
+greater than $1/3$. At most two edges join $A$ to $B$, since three
+would leave a cut of size at most two around these six vertices.
+They must be two disjoint edges, since a fixed matched neighbor
+has probability $1/3$.
+
+These two squares start a strip of three rungs with $p$ between
+the others. Continue in one direction. At the current rung take the
+two outside neighbors at its ends. If they are adjacent use their
+edge as the next rung. Otherwise stop. Each interior vertex already
+has all neighbors specified. If an extension reaches the first
+rung and continues, its two new vertices must be that entire rung.
+Indeed the reached end has as neighbors its mate, the corresponding
+vertex of the second rung and the end that just reached it. The
+second rung is saturated. Thus a return closes a prism or a twisted
+ladder occupying all of $G$. Partial contact without a new rung
+simply stops the strip.
+
+The probability $\alpha$ of both rails being matched in a square
+is constant along the strip. At an interior rung form the two by
+two table of previous or next matched neighbor at either end when
+the rung is unmatched, with unconditional probabilities. Each row
+and column sums to $1/3$, so both diagonal entries agree. Thus
+$\alpha>1/6$ in the remaining case and $2/3-2\alpha$ is available
+for a perturbation affecting only $p$. Use this much signed
+difference with sign $\sigma$. The remaining magnitude
+$b=2\alpha-1/3$ is at most $\alpha$.
+
+At each rung call the crossing class pairing the two ports toward
+the same side of the strip positive. When both rails of a square
+are matched, a correlation produces the same signed difference at
+both rungs, since both endpoint signs flip. For an open strip use
+unconditional differences $\sigma b,-\sigma b,\ldots$ on consecutive
+squares starting at $p$ and going toward the terminal rung. This
+means conditional differences divided by $\alpha$. It cancels all
+interior changes. At the last rung both outside links are matched
+with probability $\alpha$ by the same table. Their ends cannot
+coincide since $\alpha>0$, and are nonadjacent by termination. Use
+that event to cancel the last change. It affects no other rung.
+There are no additional links between the two matched edges of any
+of these squares, since the earlier rung is saturated. Consecutive
+squares cannot both be active, and nonconsecutive squares have
+distinct matching links. A perturbation affecting only $p$ uses
+one rail on either side and precludes an active incident square.
+The final outside links are distinct from all used rail links.
+Thus, within each matching, the required correlations involve
+disjoint pairs.
+
+For a closed strip with an odd number of rungs, instead use signed
+differences of magnitude $1/6$ around the entire strip with alternating
+signs, the two at $p$ having sign $\sigma$. These are feasible since
+$\alpha>1/6$ and only the changes at $p$ add. A twist interchanges
+the two rails without changing the positive class. On an even prism
+choose a fresh matching law, uniformly among all rungs and the two
+matchings alternating along the rails in opposite phases. Every
+edge still has marginal $1/3$. All unmatched events at $p$ allow
+perturbation affecting only $p$. The connectivity and cost proof
+in \cref{prop:line} applies in all these cases.
+
+\paragraph{An even twisted ladder.}
+Let $r\ge4$ be even. The rails form paths of length $r$ from $u$ to
+$v$ and from $v$ to $u$, with interior vertices at equal indices
+joined by rungs. We give the within bias and one crossing bias
+chosen to respect the requests below the piece.
+
+When the alternating matched rails have the same phase on both
+paths, call the selection paired. The remaining cycles are $r/2$
+squares. Consecutive squares have pairs of matching rail links.
+Omit the pair at the boundary incident with $p$, and independently
+of insertions take one link fairly from each other pair to form a
+tree. For $r=4$ the two squares have two distinct boundaries.
+Use the usual doubling on the noninserting side. Each internal
+edge has conditional tree-double probability at most $1/8$, and
+none occurs in the triangles of $u,v$.
+
+For the within bias, use all rungs with probability $1/3$ and
+ordinary insertions. The rails form one cycle. Otherwise choose
+the alternating phases independently and uniformly. With overall
+probability $1/3$ this gives paired rails as above. In the remaining
+$1/3$ case add $p$ to the selected rails to obtain a set $D$.
+One of $u,v$, say $z$, now has all three incident edges in $D$.
+Every other vertex has exactly one. At $z$ select the entire
+triangle in $H$ or none, fairly. At the far ends of its two selected
+rails use the opposite bit, and at the other end of $p$ use an
+independent fair bit. Use ordinary opposite fair bits on every
+remaining link of $D$.
+
+At every $H$-vertex other than $p$, membership in the selected
+set, with the ordinary matchings used in the other two cases,
+has probability $1/3$ and gives a within pair. Off the selected
+set the two bits determining the crossing class are independent.
+In particular the two constrained rail neighbors of $z$ are
+nonadjacent for $r\ge4$. At $p$ the within mass is $1/3+1/6$,
+the empty/full mass $1/6$, and the two crossing masses $1/6$
+each. All edge bits are fair.
+In the opposite-phase case $G-D$ on the vertices other than $z$
+is one cycle. It zigzags along all $r-1$ other rungs and closes
+through the other end of $p$. Removing the parent after insertion
+interrupts at most one link of this cycle. When the triangle of
+$z$ is empty, its two rail vertices are inserted in that cycle.
+When full, they are joined to one another but detached. Double a
+uniform one of the four edges joining them to the cycle at their
+far ends. The repair event has probability $1/6$ and costs at most
+$1/24$ per edge in doubling probability. The paired case adds at
+most $(1/3)(1/8)=1/24$.
+
+For a crossing bias choose an adjacent rung $q$. Use all rungs or
+one of the two paired-rail matchings with equal probabilities.
+In the rail case where the square $pq$ has its rails matched,
+correlate the insertion bits to give a deterministic crossing
+class at $p$. This produces the corresponding class at $q$ and
+nowhere else. Select the sign so the resulting heavy class at $q$
+is allowed there, possible since there are two choices and at
+most one exclusion. In the all-rung case choose $p$ or $q$ fairly
+and give its two ends equal fair bits. The other rungs retain the
+ordinary rule. This gives empty/full and within masses $1/6$ each
+at both $p,q$, and crossing masses $1/2,1/6$. Other outputs stay
+uniform.
+
+If $p$ is inserted at both ends, use the two usual restoration
+doubles, costing probability $1/12$ each. If $q$ is omitted at
+both ends, attach it by doubling one of its four incident edges
+uniformly, costing $1/48$ each on edges disjoint from the restoration
+edges. In both cases the rest of the rail cycle with its insertions
+remains connected after the stated repairs. The tree cost on a
+general edge is at most $(2/3)(1/8)=1/12$ in doubling probability.
+For an edge incident to $q$ the corresponding rail is matched in
+only one paired case, so the tree contribution there is at most
+$(1/3)(1/8)=1/24$. This proves all budgets.
+
+In each case the two admissible biases and $U$ suffice. Fair bits
+across groups need only be pairwise independent. For the prescribed
+correlations within disjoint pairs, a single extra uniform variate
+partitioned at their desired probabilities suffices to choose whether
+each pair agrees or disagrees, with the independent signs then
+supplying the fair marginal bits. The construction therefore preserves
+polynomial support.
+\end{proof}

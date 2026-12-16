@@ -1,0 +1,16 @@
+EXAMPLE splice1 8 13 OK
+EXAMPLE splice2 14 24 OK
+EXAMPLE splice3 20 35 OK
+EXAMPLE splice5 32 57 OK
+EXAMPLE splice8 50 88 OK
+EXAMPLE splice11 68 122 OK
+EXAMPLE stretch17 17 22 OK
+EXAMPLE stretch19 19 24 OK
+EXAMPLE stretch20 20 25 OK
+EXAMPLE stretch61 61 66 OK
+EXAMPLE stretch257 257 262 OK
+THIRD 8 denominator 3 1 binary 1 other 0 binary index SHA256 2e6d31a5983a91251bfae5aefa1c0a19d8ba3cf601d0e8a706b4cfa9661a6b8a seconds 0.01
+THIRD 9 denominator 3 13 binary 11 other 2 binary index SHA256 2b6ba2428fd0a72c1b185cfa49a5016696d250e5fdebcc990f48fcf1549e258a seconds 0.05
+THIRD 10 denominator 3 204 binary 152 other 52 binary index SHA256 285cfd1b9958d2e6d73991530029ee42421c2cfc62ec905055de4f18cd89e5fd seconds 0.85
+THIRD 11 denominator 3 2737 binary 1864 other 873 binary index SHA256 ca43202faddbd3f6110a72fb89345a72603f24134079a5f4146b2d44668b09e5 seconds 12.72
+THIRD 12 denominator 3 35588 binary 22474 other 13114 binary index SHA256 8f0f2ab1b36d4424de42bc4ef705435ba486c7d2cd015cb6008c40c1a7bda041 seconds 146.84

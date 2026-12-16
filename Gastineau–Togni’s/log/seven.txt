@@ -1,0 +1,8 @@
+Total nonexceptional bridgeless 44325 exceptions ['petersen', 'tietze']
+Equality [('MDR@Q?@`P@A?AB?h?', 0, 2), ('MLCAKW_@G?GBaA?i?', 0, 2), ('M`VCGC`A@?a??R?L?', 0, 2), ('Mh_Gm?@CH??B?iB@?', 0, 2), ('MqGY?CHg??aD@A?o_', 0, 2)]
+Nonzero resistance cubic layers [((14, 0, 2), 5), ((16, 0, 2), 26), ((18, 0, 2), 179)]
+Positive resistance near equality [((14, 0, 2), 5), ((16, 0, 2), 26), ((18, 0, 2), 179)]
+Total nonexceptional bridgeless 892923 exceptions ['petersen', 'tietze']
+Equality [('DZs', 1, 1), ('M`VCGC`A@?a??R?L?', 0, 2), ('Mh_Gm?@CH??B?iB@?', 0, 2), ('MqGY?CHg??aD@A?o_', 0, 2), ('MDR@Q?@`P@A?AB?h?', 0, 2), ('MLCAKW_@G?GBaA?i?', 0, 2)]
+Nonzero resistance cubic layers [((14, 0, 2), 5), ((16, 0, 2), 26)]
+Positive resistance near equality [((5, 1, 1), 1), ((7, 1, 1), 4), ((9, 1, 1), 18), ((14, 0, 2), 5), ((16, 0, 2), 26)]

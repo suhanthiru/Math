@@ -1,0 +1,38 @@
+theorem Referee.original_checked : Referee.Conjecture3 := _
+
+theorem Referee.sharp_checked : Referee.Sharp := _
+
+theorem Referee.all_checked : Referee.AllCases := _
+
+theorem Referee.Source.claim_checked : Referee.Source.Claim := _
+
+theorem Referee.Source.tight_checked : Referee.Source.Tight := _
+
+theorem Referee.printed :
+  forall {d N : Nat},
+  LT.lt (OfNat.ofNat 0) N → (forall {μ L h R : Real},
+  LT.lt (OfNat.ofNat 0) μ → LT.lt μ L → LE.le (OfNat.ofNat 0) h → LE.le h
+      (OfNat.ofNat 2) →
+  LE.le (OfNat.ofNat 0) R → Ne (HSub.hSub (OfNat.ofNat 1) (HMul.hMul (HDiv.hDiv μ L) h))
+      (OfNat.ofNat 0) →
+  (forall {D : Set (Referee.Space d)} {f : Referee.Space d → Real} {s : Referee.Space d}
+    {X : Nat → Referee.Space d},
+  Referee.Class D f μ L → Referee.Start D f s (X (OfNat.ofNat 0)) R → (forall (i : Nat),
+    LT.lt i N → Eq (X (HAdd.hAdd i (OfNat.ofNat 1)))
+      (HSub.hSub (X i) (HSMul.hSMul (HDiv.hDiv h L) (gradient f (X i))))) →
+  LE.le (Norm.norm (gradient f (X N)))
+    (HMul.hMul (HMul.hMul L R)
+      (Max.max
+        (HDiv.hDiv (HDiv.hDiv μ L)
+          (HAdd.hAdd (HSub.hSub (HDiv.hDiv μ L) (OfNat.ofNat 1))
+            (HPow.hPow (HSub.hSub (OfNat.ofNat 1) (HMul.hMul (HDiv.hDiv μ L) h))
+              (Neg.neg (Nat.cast N))))) (HPow.hPow (abs (HSub.hSub (OfNat.ofNat 1) h)) N))))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+

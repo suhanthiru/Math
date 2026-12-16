@@ -1,0 +1,257 @@
+\section{Excluding girth six at every order}\label{sec:collar}
+
+\begin{theorem}\label{thm:collar}
+Every simplicial torus patch with a square rim satisfying
+\eqref{eq:lowerdegrees} admits a rainbow coloring distinguishing
+opposite rim edges. In particular there is no admissible pair $(Y,m)$
+with $Y$ of girth at least six.
+\end{theorem}
+
+We prove the theorem by a local coloring argument. We need the
+structure in Proposition~\ref{prop:decoration}, but no bound or
+enumeration of the decorated spheres. The largest word test has
+$22\,144$ inputs. The only place the genus enters the switching
+calculation is a twelve-letter test.
+
+\subsection{A switch test with one handle}
+
+An interface of size $n$ in a cubic graph may lead to an arbitrary
+fragment, possibly disconnected. It may include a single edge
+directly joining two positions, with no vertex between them. We call
+such an edge a wire. Its two letters must agree. For each pair of
+colors, start with the positions of those colors. Any coloring of the
+fragment pairs these positions by disjoint paths, including any wires
+of the two colors. The coloring can be switched on any subset of the
+paths. We may therefore apply the deletion procedure of
+Section~\ref{sec:five} with \emph{all} pairings in place of noncrossing
+pairings.
+
+When the fragment lies outside a disk on the torus, with the
+positions on the disk boundary in the given order, one further test
+is available. Number the $2s$ selected positions in their cyclic
+order, let $\rho$ be their cyclic successor, and let $\pi$ be a
+pairing as an involution. For $s>0$ require
+\begin{equation}\label{eq:band}
+             1+s-\#\operatorname{cycles}(\rho\pi)\le 2 .
+\end{equation}
+Indeed, thicken the disk and the paths to a disk with $s$ untwisted
+bands. It is connected, has Euler characteristic $1-s$, and has one
+boundary component for every cycle in the formula, by following a
+band and then the next boundary interval. Its genus is at most one.
+An alternative necessary test is that the crossing matrix of the
+chords over $\mathbb F_2$ has rank at most two. Close the paths
+by chords in the disk, in general position. The matrix of
+intersection numbers factors through the two-dimensional homology
+of the torus. We check the deletion using each method independently.
+
+For clarity, the elementary deletion rule throughout this section
+is to retain $w$ for one more round if and only if for each of
+the three omitted colors $c$ there is at least one allowed pairing
+of the other positions for which adding $c$ to both letters of
+\emph{any subset} of the pairs still gives a current word. The empty
+pairing is allowed. Renormalize by first appearance. The true support
+survives every round by induction. We begin with zero-sum words,
+since the sum over each interior vertex is zero and each wire
+contributes twice.
+
+\subsection{The eight-edge interface}
+
+Assume the contrary in Theorem~\ref{thm:collar}. By
+Proposition~\ref{prop:boundary} the support must be $\AD$. In the notation of
+Proposition~\ref{prop:decoration} each end of the root has degree
+three or four in $G$. The square $Q$ has no diagonal in $X$. Such
+an edge would be invariant, giving an arrow whose tail is a root
+endpoint, contrary to \eqref{eq:degree}. Each rim vertex has
+degree five. The triangles incident with the rim thus form an
+abstract collar of twelve triangles as in Figure~\ref{fig:collar}.
+The eight outer positions are vertices
+$r_0,\ldots,r_7$ in order. Even positions are the third corners
+on the rim edges, and the odd ones complete the links of the rim
+vertices. The half-turn adds four to the subscripts. Write $w_i$
+for the color of $r_i r_{i+1}$, with indices modulo eight.
+Here and below the eight positions need not yet be distinct vertices.
+
+\input{fig_collar}
+
+All twelve triangles are distinct. A triangle touching two rim
+vertices must use a rim edge, and all other triangles in these
+four links touch just one rim vertex. A repeated outer edge simply
+pairs two of the eight ends by a wire. Thus we have an ordinary
+cubic fragment outside the collar. It has a coloring, by restriction
+of a coloring of $X$.
+
+To bound its support, label the vertices of the abstract octagon by
+the partial sums of the word, starting with zero. At each rim vertex
+choose any of the four labels missing from the three consecutive
+outer vertices adjacent to it. Require neighboring rim labels to be
+different. If the sum of the four rim labels is nonzero, edge
+differences color the collar with unequal colors on opposite rim
+edges. This contradicts the support of $X$. This test works also
+with identifications. Only edge colors have to agree at the join,
+and the wire equalities are already part of an exterior coloring.
+Of the 274 normalized octagon words, 193 avoid the contradiction.
+Unrestricted switching deletion leaves a set $D_8$ of size 141.
+
+We will enlarge the known fragment in several ways. Each time,
+let $u$ be the word on the new outer interface. Retain it initially
+if \emph{every} coloring of the added triangles with input $u$ gives
+an old interface word in $D_8$. Include the case of no extension in
+this initial set. This is necessary since the unchanged exterior
+could be glued to any such coloring. Next perform switching deletion
+on the retained words. An empty result is impossible, by restriction
+of a coloring of $X$ to the new exterior. This direction of the
+universal test is important.
+
+\subsection{Coincident outer positions}
+
+The two triangles on $AB$ in $G$ have distinct third corners $P,R$.
+The ends cannot both have degree three. That would close the sphere
+on four vertices, leaving too few nonroot vertices for three tails
+or for two tails and a fixed vertex. When both have degree four,
+their additional neighbors must be distinct. Otherwise the two
+closed stars exhaust a sphere on five vertices with just two
+nonroot edges. No arrow can end at a root vertex of degree four.
+There are too few edges for three arrows, and if there are only two,
+one of the three nonroot vertices is forbidden as a fixed vertex,
+leaving at most one available edge.
+
+If both degrees are four, no spike was suppressed at a root end.
+Thus the even positions have the two orbits $P,R$ alternately and
+the odd positions have the two other distinct orbits. Neither
+$P$ nor $R$ can be fixed upstairs, since it has degree at least
+four in $G$. A coincidence is therefore possible only at the
+single ordinary fixed vertex, say $r_1=r_5$ after renumbering.
+There are six distinct neighbors there, in the two link segments
+of two triangles each, which are exchanged by the half-turn.
+The gaps give just two more triangles. Their pairs of old edges
+are $(1,4)$ and $(5,0)$. On the six new letters, four words pass
+the initial test and none survives switching.
+
+In the remaining degree case the root end of degree three has a
+single incoming arrow. Its tail is $P$ or $R$, since the root
+edge is unavailable. In the original patch this puts a triangle
+on the invariant edge between two successive outer positions,
+one even and one odd. Choose the origin and direction so they
+are $r_0,r_1$. Thus $r_0=r_5$, $r_1=r_4$, and positions $0,4$ of
+the edge word form a wire. To see the indexing directly, at the
+degree-three root end the quotient link between the two root faces
+runs between $P$ and $R$. Undoing the suppression repeats one of
+them, inserting the spike between the two occurrences.
+
+At $r_0$ the sectors of three and two triangles now abut along
+the invariant edge. There are $L=1$ or $2$ remaining triangles
+according as its degree is six or seven. They form a fan joining
+letters $7,5$. Its image joins $3,1$. These two fans have no
+triangle in common. Any such triangle would have to contain the
+invariant edge, whose two triangles are already accounted for.
+Include both fans and the wire. The new interface has size
+$2L+2$. At $L=1$ the initial set is already empty. At $L=2$
+it has size four and switching again gives the empty set.
+
+\subsection{Distinct outer vertices}
+
+We can now take all eight vertices distinct. Each even position
+has three collar triangles and each odd position has two.
+Let $l_i$ count the remaining triangles in the fan at $r_i$.
+There are just two sevens, exchanged by the half-turn. If they
+are not at even positions, take three successive positions, starting
+and ending at even ones, all of degree six. If the sevens are at
+even positions, take five successive positions with one of the
+sevens in the middle and with the other four of degree six.
+After renumbering, the selected vertices are $r_0,\ldots,r_{k-1}$
+and the lists of $l_i$ are respectively
+\[
+                      (3,4,3),\qquad (3,4,4,4,3).
+\]
+
+First assume that there is no edge between nonconsecutive vertices
+of the selected list. Include the remaining fans at all selected
+vertices. Consecutive fans share just the triangle across their
+common octagon edge. Every other triangle is used once, since any
+additional coincidence would give a forbidden chord. Each fan
+has two unshared triangles. Thus the formal disk, including $Q$,
+grows by a strip having the old boundary path from $r_7$ through
+$r_0,\ldots,r_{k-1}$ to $r_k$ on one side, and a path of length
+$2k$ on the other. The new outer length is $k+7$. Coincidences
+among the new boundary vertices cause no difficulty. The open
+disk is embedded, since none of its interior triangles, edges or
+vertices are identified. Equivalently one can use a slightly
+smaller closed disk and place repeated boundary edges in the
+exterior as wires. This justifies the torus pairing test.
+
+For an explicit calculation, put partial sums $b_i$ of $u$ on
+the new boundary, starting at $r_7$ and traversing the new path
+first. Choose the label of $r_i$ outside the set
+$\{b_{2i},b_{2i+1},b_{2i+2}\}$, for $0\le i<k$. Require consecutive
+labels on the old path to differ. Read the old word by differences,
+using the remaining $7-k$ letters of $u$ unchanged. This gives all
+colorings of the strip because it is a disk. The full counts with
+simultaneous switching rounds are
+\[
+\begin{array}{c|r|r|l}
+ k &\text{words}&\text{initially retained}&\text{after successive rounds}\\\hline
+ 3&2461&1472&870,\ 343,\ 19,\ 0\\
+ 5&22144&15872&9784,\ 4955,\ 1111,\ 10,\ 0 .
+\end{array}
+\]
+Here the first line uses unrestricted pairing, the second uses
+\eqref{eq:band} or the rank bound. Thus there must be a chord.
+
+Take any chord $r_i r_j$ with $0\le i<j<k$, $j-i\ge2$.
+Use just the two fans there. Their only common triangles are the
+two on the chord. Read the links from next to previous octagon
+neighbor through the exterior. Write $a=l_i,b=l_j$, and let the
+chord be spoke $h$ out of $0,\ldots,a$ at the first fan and spoke
+$t$ out of $0,\ldots,b$ at the second. Both indices are internal.
+Exclude $(h,t)=(1,b-1)$ and $(a-1,1)$. In either case one of the
+two chord triangles has to use the immediately neighboring octagon
+vertex at both ends on the same side. These neighbors are distinct
+unless the two positions are at distance two on that side, in which
+case the intervening vertex would have just one exterior triangle.
+
+Here is a direct recipe for the remaining tests, using no genus
+restriction. Write the colors on the two fans' spokes as $x_0,\ldots,x_a$
+and $y_0,\ldots,y_b$. Identify $x_h=y_t$ and put
+\[
+ (x_0,x_a,y_0,y_b)=(w_i,w_{i-1},w_j,w_{j-1}).
+\]
+The two shared triangles require
+$(x_{h-1},x_h,y_{t+1})$ and $(x_{h+1},x_h,y_{t-1})$ to be rainbow.
+This pairing of sides follows from orientability. Each consecutive
+pair in either list other than those touching the chord makes a
+rainbow triple with a new outer letter. The remaining four old
+letters stay unchanged. The test therefore uses $a+b$ outer
+letters. There are two index choices in total for $k=3$ and 25 for
+$k=5$, counting all pairs of endpoints. For each choice the initial
+test followed by switching leaves zero words.
+
+These tests exhaust the cases, proving Theorem~\ref{thm:collar}.
+\hfill$\square$
+
+\subsection{A certificate for the finite step}
+
+The exact listings are in \file{results/collar.gz}. A line starts
+with a name and length, followed by one entry per normalized zero-sum
+word in lexicographic order. A minus sign means immediate rejection
+by a local coloring, a plus sign means retention in $D_8$, and
+$3(r-1)+c$ records deletion in round $r$ for omitted color $c$.
+All minus signs and all deletion reasons are checked. To reproduce
+the computation without any data, generate all words with first
+letter 1, each next letter at most one more than the largest so far,
+and final sum zero. Use the tests just given. For a fan with known
+outer letters a starting spoke determines the rest by adding each
+successive letter and rejecting zero. For a wire try its three
+colors. For pairing deletion, pair the first available position with
+each of the others and recurse. At every step discard a branch if
+some subset of the chosen switches already leaves the current set.
+
+The program \file{src/collar.py} uses partial sums, path propagation
+and the intersection matrix. The independent checker
+\file{src/collar.rs} constructs all 33 cubic networks instead. It
+uses a twelve-cycle with every third vertex joined alternately to
+$x,y$, and with $xy$ present, for the base test. In the strip tests
+it uses the common triangles between successive fans and a path
+of two triangles at each fan. It enumerates normalized words by
+testing base-three integers, solves the vertex constraints directly
+and traces boundary circuits for the paired bands. Thus the
+large-graph searches are unnecessary for this obstruction.

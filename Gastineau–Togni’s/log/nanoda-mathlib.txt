@@ -1,0 +1,48 @@
+Metadata {"exporter": {"name": "lean4export", "version": "3.1.0"}, "format": {"version": "3.1.0"}, "lean": {"githash": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b", "version": "4.24.0"}}
+Export SHA256 803185eadd78aedfc495550bbfd706f6d5654a6d4f3469ff71a5b25e1ea33291 bytes 76052546
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Target theorems present 41
+  Network.Subcubic.prescribed_packing
+  Network.Subcubic.fixed_edges
+  Network.Subcubic.bridge_packing
+  Network.Subcubic.minimum_packing
+  Network.Subcubic.root_packing
+  Network.Subcubic.assigned_packing
+  Network.Subcubic.root_with_colors
+  Network.Subcubic.fixed_with_roots
+  Network.Subcubic.specified_with_colors
+  Network.Subcubic.specified_bridge
+  Network.Subcubic.characterization
+  Network.Subcubic.gastineau_togni
+  CubicPacking.prescribed_packing
+  CubicPacking.fixed_edges
+  CubicPacking.bridge_packing
+  CubicPacking.minimum_packing
+  CubicPacking.root_packing
+  CubicPacking.assigned_packing
+  CubicPacking.root_with_colors
+  CubicPacking.fixed_with_roots
+  CubicPacking.specified_with_colors
+  CubicPacking.specified_bridge
+  CubicPacking.characterization
+  CubicPacking.gastineau_togni
+  CubicPacking.above_twelve
+  CubicPacking.bridge_resistance
+  CubicPacking.cycle_rank
+  CubicPacking.cubic_resistance
+  CubicPacking.bounded_packing
+  CubicPacking.bridgeless_bound
+  CubicPacking.eight_ninths
+  CubicPacking.small_cut
+  Network.Subcubic.Cut.formula
+  Network.Subcubic.Cut.realize
+  Network.Subcubic.Cut.one_blank
+  Network.Net.cycle_bound
+  Network.Subcubic.cycle_rank
+  Sharpness.Wiring.question_3_8
+  Sharpness.Wiring.exact_counts
+  Sharpness.Wiring.bridgeless
+  Sharpness.Wiring.prism_simple
+Nanoda options {"export_file_path": ".cache/mathlib.ndjson", "use_stdin": false, "num_threads": 3, "stack_size_bytes": 268435456, "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"], "unpermitted_axiom_hard_error": true, "unsafe_permit_all_axioms": false, "nat_extension": true, "string_extension": true, "pp_output_path": ".cache/mathlib-statements.txt", "pp_options": {"proofs": false, "width": 100}, "print_success_message": true}
+Checked 11917 declarations with no errors
+Checked statements saved to .cache/mathlib-statements.txt

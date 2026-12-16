@@ -1,0 +1,5 @@
+'Network.Net.cycle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Network.Subcubic.cycle_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPacking.cycle_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPacking.cubic_resistance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPacking.bounded_packing' depends on axioms: [propext, Classical.choice, Quot.sound]

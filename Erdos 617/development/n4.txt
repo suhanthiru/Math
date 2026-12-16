@@ -1,0 +1,35 @@
+Testing 20 3 60 22 630 20 1 14
+Testing 20 4 79 21 858 18 1 10
+    lambda 0 cap 136
+      D 0
+      D 1
+      D 2
+    lambda 1 cap 119
+      D 0
+      D 1
+      D 2
+      D 3
+    lambda 2 cap 102
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+    lambda 3 cap 85
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+    lambda 4 cap 64
+      D 0
+Traceback (most recent call last):
+  File "E:\Projects\Math\Erdos 617\development\n4.py", line 1031, in <module>
+    try:print(verify(r),flush=True)
+              ^^^^^^^^^
+  File "E:\Projects\Math\Erdos 617\development\n4.py", line 623, in verify
+    exclude(k,k*r-1,cap(k,k*r-1))
+  File "E:\Projects\Math\Erdos 617\development\n4.py", line 612, in exclude
+    raise ValueError((r,tests[-1],result))
+ValueError: (20, (4, 79, 21, 858, 18, 1, 10), ((0, 0, 0, 0), (1, 1, 1, 1), 6, 14, 60))

@@ -1,0 +1,4 @@
+'Opening.forced' depends on axioms: [propext]
+'Opening.quadrangle' depends on axioms: [propext, Quot.sound]
+'Opening.singleton' does not depend on any axioms
+'Opening.marked' does not depend on any axioms

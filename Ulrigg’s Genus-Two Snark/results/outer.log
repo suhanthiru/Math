@@ -1,0 +1,11 @@
+4 S?hW@eOGG??B_?O@g???C?a???wC@??Oc [1, 29] order=0 g=1 contacts=[1, 0, 0] samples=[Some("++--++++++--++--++-+-"), None, None]
+4 S?hW@eOGG??B_?O@g???C?a???wC@??Oc [9, 24] order=0 g=1 contacts=[1, 0, 0] samples=[Some("+---++---+++++++-+-+-"), None, None]
+5 S?hW@eOGGC?A_A?@gO??GO???GW?AO?@c [1, 23] order=0 g=1 contacts=[0, 1, 0] samples=[None, Some("+-++---+--+-++++--+++"), None]
+5 S?hW@eOGGC?A_A?@gO??GO???GW?AO?@c [1, 24] order=0 g=1 contacts=[0, 1, 0] samples=[None, Some("++--+++-++------+++--"), None]
+6 S?GW@E?GG?GB_AO_g_?CP_??P?G`??O?S [13, 24] order=0 g=1 contacts=[1, 0, 0] samples=[Some("+++-++++-----+-+++-+-"), None, None]
+6 S?GW@E?GG?GB_AO_g_?CP_??P?G`??O?S [19, 22] order=0 g=1 contacts=[1, 0, 0] samples=[Some("+++++++---+-+---++++-"), None, None]
+8 S?hW@eOGG?GB_A?_G?GC???_??w?O_?AS [1, 23] order=0 g=1 contacts=[0, 1, 0] samples=[None, Some("+++-++++++---++---+++"), None]
+8 S?hW@eOGG?GB_A?_G?GC???_??w?O_?AS [9, 23] order=0 g=1 contacts=[1, 0, 0] samples=[Some("+---++-+-++-+++---+++"), None, None]
+# (0, 2, 0, 1) Totals { marked: 2919, simple: 2919, positive: 8, clean: 5, maps: 8, nodes: 14530326 }
+# (0, 2, 1, 1) Totals { marked: 2919, simple: 2919, positive: 0, clean: 0, maps: 0, nodes: 12898431 }
+# (0, 2, 2, 1) Totals { marked: 2919, simple: 2919, positive: 0, clean: 0, maps: 0, nodes: 11875368 }

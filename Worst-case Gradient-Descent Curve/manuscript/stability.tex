@@ -1,0 +1,80 @@
+\appendix
+\section{Stability of the maximizing trajectories}\label{sec:stable}
+Jones \cite[Part II, (E8)--(E13)]{Jones} gives square-root estimates for $\kappa=0$ on both strict branches and shows that uniformity fails near balance. We include positive curvature and balance itself. Work in normalized coordinates $x_*=0$, $e_i=\nabla f(x_i)/L$, so $g_i=h e_i$ in the preceding proofs. Define the deficit and a distance on sampled trajectories by
+\[
+ \Delta=R^2-\Gamma_N^{-2}\nn{e_N}^2,\qquad
+ d((x,e),(y,w))=\max_{0\le i\le N}\max\{\nn{x_i-y_i},\nn{e_i-w_i}\}.
+\]
+The distance compares positions and gradients. The objectives may differ.
+
+\begin{theorem}[Stability]\label{thm:stable}
+Under the hypotheses of Proposition~\ref{prop:rigidity} every run is within $C\sqrt{\Delta}$ of an exact maximizing run in the same space with the same $N,h,L,\mu,R$. The constant depends only on $N,h,\kappa$ and is finite also at the switch. The exponent $1/2$ cannot be increased in dimension two. For fixed $N,\kappa$, as $h$ tends to $h_*$ from either strict branch, the best dimension-independent constant is of order $|h-h_*|^{-1/2}$.
+\end{theorem}
+
+\begin{proof}
+Use the auxiliary balanced pair $(q,t)$ from Section~\ref{sec:transfer}, equal to $(p,\hr)$ or $(\hp,r)$, with both descriptions agreeing at the switch. Let $\omega$ be the smallest of the $N(N+1)$ positive multipliers in \eqref{eq:cert} for $(q,t)$, multiplied by $(q+r)/(q+t)$. The proof of Theorem~\ref{thm:main} retains the following nonnegative terms.
+\begin{equation}\label{eq:retain}
+ \Delta\ge R^2-\nn{x_0}^2 + q^{-N}\nn{x_N-e_N}^2
+ +\frac{\omega}{h}\sum_{\substack{0\le i,j\le N\\i\ne j}} Q_{ij}^{q,t}.
+\end{equation}
+Indeed the factor $(q+r)/(q+t)$ comes from \eqref{eq:move} on the left and is one on the right. The terminal discrepancy follows from
+$\nn{x_N}^2-\nn{e_N}^2\ge\nn{x_N-e_N}^2$ by cocoercivity. All omitted terms are nonnegative.
+
+\emph{Strict branches.}
+Write $\rho=p$ below the switch and $\rho=-r$ above it. By \eqref{eq:uppergap}--\eqref{eq:lowergap} on the forward adjacent edges,
+\[
+ \Delta\ge \chi\sum_{i=1}^N\nn{e_i-\rho e_{i-1}}^2,\qquad
+ \chi=\frac{h\omega\,[(q-p)+(t-r)]}{(p+r)(q+t)}>0.
+\]
+In fact the corresponding $U_i$ or $V_i$ in unit-step coordinates is, up to sign, $h(e_i-\rho e_{i-1})$. Since $|\rho|\le1$, telescoping and Cauchy--Schwarz give
+\begin{equation}\label{eq:eclose}
+ \max_{0\le i\le N}\nn{e_i-w_i}\le K\sqrt{\Delta},
+ \qquad w_i=\rho^i e_0,\qquad K=\sqrt{N/\chi}.
+\end{equation}
+
+\emph{At the switch.}
+Here $q=p$ and $t=r$. Put $b=p+r$, $\epsilon^2=(1-\kappa)\Delta/\omega$, $\epsilon\ge0$, and
+\[
+ v_i=r e_{i-1}+e_i,\qquad u_i=p e_{i-1}-e_i\qquad(1\le i\le N).
+\]
+The four-point difference of \eqref{eq:q} gives
+\[
+ 2h^2\ip{v_i}{u_j}
+ =b\bigl(Q_{i-1,j}+Q_{i,j-1}-Q_{i-1,j-1}-Q_{ij}\bigr).
+\]
+Since $b/h=1-\kappa$ and every slack is between zero and $h\Delta/\omega$, \eqref{eq:retain} implies $|\ip{v_i}{u_j}|\le\epsilon^2$ for all $i,j$. Now
+\[
+ v_{i+1}-p v_i=-(u_{i+1}+r u_i).
+\]
+The squared norm of either side is at most $(1+p)(1+r)\epsilon^2\le4\epsilon^2$ by taking their inner product. Hence $v_i$ and $u_i$ differ from $p^{i-1}v_1$ and $(-r)^{i-1}u_1$ by at most $2(i-1)\epsilon$ each.
+
+Choose orthogonal $v,u$ with $\nn{v_1-v}+\nn{u_1-u}\le\epsilon$. If $\nn{v_1}\le\epsilon$ replace $v_1$ by zero. Otherwise subtract the projection of $u_1$ onto $v_1$, whose norm is at most $\epsilon^2/\nn{v_1}$. The identities $b e_0=v_1+u_1$ and $b e_i=pv_i-r u_i$ for $i\ge1$ now give \eqref{eq:eclose} with
+\[
+ w_i=\frac{p^i v+(-r)^i u}{b},\qquad
+ K=(2N+1/b)\sqrt{(1-\kappa)/\omega}.
+\]
+
+\emph{Recovering the radius.}
+In both cases set $y_N=w_N$ and $y_i=w_N+h\sum_{j=i}^{N-1}w_j$. This is the trajectory of the appropriate example in Section~\ref{sec:eq} with radius $R'=\nn{y_0}$. In fact an initial gradient component $\xi$ with ratio $p$ corresponds to initial position $p^N a_N\xi$ and breakpoint $p^N\nn{\xi}$. A component with ratio $-r$ corresponds to the same initial position as gradient. From \eqref{eq:retain} and \eqref{eq:eclose},
+\[
+ \max_i\nn{x_i-y_i}\le D\sqrt\Delta,\qquad
+ D=q^{N/2}+(1+hN)K,\qquad |R-R'|\le (1+D)\sqrt\Delta .
+\]
+The last inequality uses $0\le R-\nn{x_0}\le\sqrt\Delta$. Scale the example and its breakpoint to radius $R$. Positions and normalized gradients change by at most $|R-R'|$ since their norms are bounded by the initial radius. If $R'=0$, take any radius-$R$ maximizing example. Thus $C=1+2D$ suffices.
+
+\emph{Sharpness of the exponent.}
+On two orthogonal axes use a maximizing example of radius $\sqrt{R^2-\eta^2}$ and the quadratic $L\nu x^2/2$ started at $\eta\in(0,R)$, where $\kappa<\nu<1$ and $h\nu\ne1$. Then
+\[
+ \Delta=(1-\Gamma_N^{-2}\nu^2|1-h\nu|^{2N})\eta^2,\qquad
+ \nn{x_N-e_N}=(1-\nu)|1-h\nu|^N\eta .
+\]
+The first coefficient is positive by \eqref{eq:retain}. Every maximizing run has $y_N=w_N$, so its distance is at least half the second expression.
+
+\emph{Approach to the switch.}
+For fixed $N,\kappa$, the function $F(p,r)=r^Na_N(p,r)$ satisfies $F_p<0<F_r$ near balance. Along the true pair the derivative in $h$ is $F_r-\kappa F_p>0$. Thus the implicit function theorem and the mean value theorem give $(q-p)+(t-r)\asymp |h-h_*|$. Here $\asymp$ denotes two-sided comparison by positive constants. All other factors in $\chi$ tend to positive limits, giving the asserted upper order.
+
+For the lower order, start the \emph{other} scalar example at radius $R$ on each side. Its deficit is comparable to $R^2|h-h_*|$ by the same derivative test, since $F$ is the ratio of the two positive branches. Every exact maximizer satisfies $w_1=\rho w_0$. The other example has $\nn{e_1-\rho e_0}=b\nn{e_0}$, with $\nn{e_0}/R$ tending to a positive limit. Its distance from every maximizer is at least $b\nn{e_0}/(1+|\rho|)$, which gives the lower order.
+\end{proof}
+
+\paragraph{Verification.}
+The Lean lemma \code{THG.near_modes} checks the implication from small directed slacks to an orthogonal approximation at the switch. Its gradients are $g_i=h e_i$, and its slack hypothesis is $0\le bQ_{ij}\le (h\epsilon)^2$. Apply \eqref{eq:retain} to obtain this hypothesis, and divide the conclusion by $h$ to recover \eqref{eq:eclose}. The deficit estimate, the radius adjustment and sharpness above are analytic arguments. The standalone tests in \code{src/stability_tests.py} check the identities on rational and algebraic runs, including samples on both sides of a rational switch.

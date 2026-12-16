@@ -1,0 +1,488 @@
+\section{A protected neighborhood}\label{sec:root}
+
+The degree condition keeps special edges off deficient vertices. At
+any one such vertex we can gain another step, even when the colors
+are prescribed as in Section~\ref{sec:boundary}.
+
+\begin{theorem}\label{thm:root}
+Let $G$ be connected and subcubic, let $x$ have degree at most two,
+and let $M$ be any feasible family. There is an optimal packing as
+in Theorem~\ref{thm:main} in which the colors of $M(v)$ are absent
+at every $v$ and every special endpoint is at distance at least two
+from $x$.
+\end{theorem}
+
+There is always a feasible family. At each vertex choose the requisite
+number of absent ordinary colors in any one minimum coloring.
+
+\begin{cor}\label{cor:assigned}
+Let $S$ be a nonempty edge set of a connected subcubic graph $G$
+with $\res(G-S)=\res(G)$. In each component of $G-S$ we may name
+one vertex of degree at most two in that component. For any minimum
+coloring $f$ of $G$ there is an optimal packing as in
+Theorem~\ref{thm:main} agreeing with $f$ on $S$, with all special
+endpoints at distance at least two from every named vertex and at
+least one from every endpoint of $S$. Distances are measured in $G$.
+\end{cor}
+\begin{proof}
+Each component meets an edge of $S$. Name one of its ends there
+if no vertex was specified. In the proof of
+Corollary~\ref{cor:prescribed}, apply Theorem~\ref{thm:root} in
+each component. The same argument proves separation after restoring
+$S$. A path from a named vertex to a special endpoint using any edge
+of $S$ has length at least two, counting that edge and at least one
+step after its last use of $S$.
+\end{proof}
+
+A \emph{side} is a connected graph with one vertex of degree two,
+its \emph{root}, and every other vertex of degree three. Cutting a
+bridge in a cubic graph produces two sides. By the degree sum and
+simplicity their orders are odd and at least five.
+
+\begin{cor}\label{cor:specified}
+Given a bridge $e$ in a connected subcubic graph and any minimum
+coloring, there is a single optimal packing retaining all its bridge
+colors in which all special endpoints have distance at least two
+from both ends of $e$ and from at least one end of each other
+bridge. No special edge touches any bridge. Special edges on opposite
+sides of a bridge have line-graph distance at least five, or at least
+six if the bridge is $e$.
+\end{cor}
+\begin{proof}
+Delete every bridge. By Corollary~\ref{cor:bridges} this preserves
+resistance. Root the tree of components at a component incident
+with $e$, and name its endpoint of $e$. In every other component
+name the endpoint of the bridge toward the root.
+Apply Corollary~\ref{cor:assigned}. The endpoint distance across
+a bridge is at least $1+1+2=4$, increasing to $2+1+2=5$ across $e$.
+Now use \eqref{eq:distance}.
+\end{proof}
+
+Both the extra step and the one-vertex restriction in
+Corollary~\ref{cor:assigned} are sharp. In $K_4$ with one edge
+subdivided all vertices are within two steps of the root, and three
+matchings cover at most six of the seven edges. Join two such sides
+to obtain a cubic example. For the second claim, attach three such
+sides by bridges at the ports of $P-v$. This nine-vertex subgraph
+consists of a hexagon and three ports, each adjacent to a different
+opposite pair. It needs a defect by parity, as shown in
+Section~\ref{sec:sharp}. Avoiding all the bridge ends leaves only
+the hexagon for that defect. Requiring an extra step from two of
+the ports leaves just two opposite vertices of the hexagon. In
+particular, the extra step at both ends of all bridges is impossible.
+
+\subsection{Two additional switching rules}
+
+\begin{lemma}\label{lem:rootblock}
+Suppose $p$ is two steps from a mark $x$ on its defect cycle $C$
+and meets a position $d$ of another cycle $D$ at a center $w$.
+Then $d$ cannot be two steps from a mark or a link on $D$.
+\end{lemma}
+\begin{proof}
+For this proof name the types of $C,D$ as $Z,X$ respectively.
+Write $x,u,p$ in order on $C$. Switch at the mark $x$ twice,
+first to $Y$ and then to $X$, each time preparing with defect
+$xu$. The first switch makes $up$ a spoke at $u$, so the second
+puts it back on the cycle. Now $p$ lies on the new $X$-cycle
+through $x$. The edge $pw$ cannot be its spoke at $p$, since $wd$
+is still an $X$-spoke of $D$. Thus $w$ is on the new cycle and
+$wd$ is a link. All cycles other than the one through $x$ have
+been kept. Any original link on $D$ went to one of those unchanged
+cycles since the original type at $x$ was $Z$. The two conclusions
+follow from Lemma~\ref{lem:two}.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.9cm,y=.92cm]
+\foreach \shift/\stage/\cap in {0/0/{Before the switches},8.25/1/{After the second switch}}{
+ \begin{scope}[xshift=\shift cm]
+ \draw[M] (0,0)--(1.45,0)--(3,0);
+ \draw[M] (4.6,1.12)--(6.55,1.12);
+ \draw[S] (4.6,1.12)--(4.6,0);
+ \ifnum\stage=0
+  \draw[M] (3,0)--(3,-1.12);
+  \draw[S] (3,0)--(4.6,0);
+  \draw[M] (4.6,0)--(5.9,-.75);
+  \draw[S] (1.45,0)--(1.45,-1.12);
+  \node[L,left] at (1.42,-.55) {$Z$};
+  \node[L,left] at (3,-.55) {$X$};
+ \else
+  \draw[S] (3,0)--(3,-1.12);
+  \draw[M] (3,0)--(4.6,0)--(5.9,-.75);
+  \draw[S] (1.45,0)--(1.45,-1.12);
+  \node[L,left] at (1.42,-.55) {$X$};
+  \node[L,left] at (3,-.55) {$X$};
+ \fi
+ \draw[white,line width=2.2pt] (0,0)--(1.45,0);
+ \draw[H] (0,0)--(1.45,0);
+ \foreach \x/\y in {0/0,1.45/0,3/0,4.6/0,4.6/1.12}
+   \node[v] at (\x,\y) {};
+ \foreach \x/\name in {0/x,1.45/u,3/p}
+   \node[L,above] at (\x,.03) {$\name$};
+ \node[L,below] at (4.6,-.06) {$w$};
+ \node[L,above] at (4.6,1.16) {$d$};
+ \node[L,above] at (5.92,1.16) {$D$};
+ \node[L,below] at (2.25,0) {$Y$};
+ \node[L,above] at (3.8,0) {$Z$};
+ \node[L,right] at (4.65,.57) {$X$};
+ \node[L] at (3.3,-1.55) {\cap};
+ \end{scope}
+}
+\draw[-{Stealth[length=2.2mm]},draw=grayblue,thick] (6.25,0)--(7.55,0);
+\end{tikzpicture}
+\caption{Switching twice at $x$ turns $wd$ into a link. Thick edges are spokes and the dashed edge is a defect.}
+\label{fig:root}
+\end{figure}
+
+\begin{lemma}\label{lem:six}
+Two adjacent positions of one defect cycle cannot meet two adjacent
+positions of another at two centers.
+\end{lemma}
+\begin{proof}
+Suppose $p,q$ on the first cycle meet $a,b$ on the second at $w,z$,
+respectively. Let the types be $A,B$. Give $pq$ color $B$ with
+the defect on the other cycle edge at $p$, and give $ab$ color $A$
+with the defect on the other cycle edge at $a$. The six-cycle
+$p,w,a,b,z,q$ alternates $A,B$. Swap on it. All sets of incident
+colors are unchanged, so the two defects keep their types. The
+first alternating path must now use $pw$, colored $B$, and the
+second must use $aw$, colored $A$. This contradicts disjointness
+at $w$.
+\end{proof}
+
+\subsection{Choosing the type at the root}
+
+Suppose Theorem~\ref{thm:root} fails and take a smallest counterexample.
+In $G^+$ prescribe all new leaf colors as in Theorem~\ref{thm:pins}.
+Pick one added leaf edge $e_x$ at $x$ and name its color $Z$ by
+a global relabeling. Take a minimum coloring $f$ satisfying all
+prescriptions and maximizing the sum of the type ranks subject to
+them. The two preceding lemmas apply by unrestricted minimality,
+as do the spacing and transfer rules. In these arguments an
+intermediate coloring need not satisfy any prescriptions.
+
+If $x$ lies on a defect cycle, it is a mark of type $Z$. Otherwise
+call the positions adjacent to $x$ \emph{restricted}. Each is joined
+to $x$ by its spoke, so its type is $X$ or $Y$ and there is at most
+one of each type. Among the maximizing colorings we may arrange that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $x$ is a mark, or
+\item $x$ is off the cycles and every restricted position has two
+neutral cycle neighbors.
+\end{enumerate}
+
+To see this, let $g$ be restricted on a cycle of type $A$, and
+let $t$ be a cycle neighbor of $g$. Prepare the cycle with defect
+$gt$ and $Z$ missing at $g$. We can exchange the colors of $gx$ and
+$e_x$. If $t$ is linked or marked, we can also change its spoke to
+the third color and fill $gt$ with $A$, contradicting minimality.
+The same applies to a shared $t$ if any position meeting it at its
+center has type other than $Z$. Thus a shared $t$ meets just one
+other position $b$, of type $Z$.
+
+In that case go back to $f$ and switch at this center. Prepare with
+defect $tg$ and $Z$ missing at $t$, and prepare $b$ missing $A$.
+Exchange the two spoke colors at the center. The two defect types
+are interchanged, with no change to the sum of ranks or to any
+prescribed leaf color. The new cycle of type $Z$ through $tg$ must
+use the $A$-edge $gx$ (the old spoke at $g$). Thus $x$ is a mark
+in another maximizing coloring, as required.
+
+\subhead{Triangles with prescriptions}
+Any triangular defect cycle with a link or a shared position can
+be contracted exactly as in Theorem~\ref{thm:pins}. It does not
+contain $x$, since it has no mark. The smaller prescribed instance
+retains $x$ and lifts with distances from $x$ nondecreasing.
+
+A triangle $xyz$ carrying the mark $x$ needs a different projection.
+The three external edges all have color $Z$ and therefore distinct
+outside ends. Only $x$ can be marked. Switch three times at $x$,
+each time preparing with defect $xy$, making the new types
+$X,Y,Z$ in that order. The first switch puts the original spoke
+at $y$ on the new cycle, so $yz$ becomes the spoke there. The
+second switch puts $yz$ back on the cycle and the original spoke
+at $y$ now has color $Y$. The third switch leaves that color
+unchanged and restores $e_x$ to $Z$. No other prescribed leaf
+can change in these rotations and switches.
+
+Contract the triangle, keeping the attachments of $x,y$ and
+clearing that of $z$. This removes the defect $xy$, costs at most
+one defect and retains all prescribed colors. As in
+Theorem~\ref{thm:pins} the projection is minimum. The contraction
+vertex carries the prescribed leaf $e_x$, so it has degree at most
+two before padding. Apply Theorem~\ref{thm:pins} to the smaller
+graph. All the attachments are ordinary. On lifting, no special
+endpoint is on the triangle, which contains the entire closed
+neighborhood of $x$ in $G$.
+
+The remaining triangular defect cycles are isolated in the interference
+test. Each contains at most one mark and at most one restricted
+position. These cannot occur together since a restricted position
+has neutral neighbors. Choose an opposite edge if necessary, and
+set these triangles aside. On the remaining cycles the rank argument
+of Theorem~\ref{thm:pins} applies. All links have type $X$, and
+marks on lower cycles are blocked as in that proof.
+
+\subsection{When the root is a mark}
+
+Let $C$ be the cycle through $x$, of type $Z$, indexed from $x$ in
+cyclic order. It has no link. Keep any other marks blocked. Apply the choices in
+Proposition~\ref{prop:selection} up to the choice of the $Z$-edges.
+On $C$ use only the path of positions $2,\ldots,|C|-2$. Both its ends
+are unmarked by Lemma~\ref{lem:two}. Neither can be blocked by
+a fixed use, by Lemma~\ref{lem:rootblock}, since every fixed use
+has a witness two steps away. The path has even order and at least
+two vertices. If all unblocked runs had length one, independence
+of the blocks would force alternation, impossible with both ends
+unblocked. A run of length at least three contains an unforbidden
+edge. A maximal run of length two cannot fail if both flanks are
+blocked, by the proof of Proposition~\ref{prop:selection}.
+
+If the whole path has two vertices, the only edge cannot be forbidden.
+Indeed only these two positions of $C$ can be shared, so a requesting
+run on a higher cycle would have length exactly two. This would
+violate Lemma~\ref{lem:six}.
+
+The remaining difficulty is a forbidden run of length two at an end
+of the path. Reverse the orientation if necessary, so its positions
+are $2,3$ and position $4$ is blocked. This cannot be a mark,
+since position $3$ is shared. So the block comes from a fixed
+choice on $A$.
+Let $R$ be the cycle that requested the prohibition. Its type must
+be $X$ by Lemma~\ref{lem:adj}(c) at $3,4$. The cycles $A,R$ are
+distinct. By transfer at $3,4$ the witness of $A$ is a link to $R$.
+Since $R$ made a request, it has no mark and this is its only link.
+
+As $A$ used a link as witness, it is active and has no mark.
+The first two positions on the other side of that same link are
+both unlinked. Indeed a link there would have to go to $R$ by
+the spacing rules, but $R$ has no second link. Reverse the
+choice on $A$ to use those two positions. This keeps the arrow
+and creates no mutual pair, since $R$ is not active. The new
+choice on $A$ cannot block position $4$. Only its second position
+can use a center, and this position differs from the old second
+position since the cycle has length at least five. Position $4$
+meets just $A$ at that original position by Lemma~\ref{lem:adj}(c).
+Position $3$ meets just $R$ and hence remains unblocked.
+The edge $3,4$ cannot be forbidden since the forbidden edges form
+a matching and $2,3$ is forbidden. We can now take $3,4$ and
+complete the other lower choices as before. This completes the
+marked case, apart from pairs of dense partners.
+
+\subsection{When the root is outside the cycles}
+
+A restricted position is unlinked and has neutral neighbors. Thus
+a dense cycle has none. Avoid a restricted position on a $Y$-cycle
+by adding it to the blocked set. It has no shared neighbor, so it
+cannot flank a forbidden edge or lie next to a position of $J$.
+It cannot occur in a run giving alternatives, or immediately next
+to such a run. If it is itself shared, the corresponding restricted position on
+an $X$-cycle has neutral neighbors, so that position cannot occur
+in a requesting run either. The lower-cycle argument is unchanged.
+
+There is at most one restricted position on all $X$-cycles together.
+If there is one, call it $g$ and its cycle $D$. For a marked $D$
+choose the direction from a mark that avoids $g$. The two pairs
+are disjoint since $|D|\geq5$. If $D$ is unmarked with at most
+one link, the alternatives already avoid $g$, since its neighbors
+are neutral. In the absence of a run, include $g$ in the independent
+set to be avoided in case (2) of Proposition~\ref{prop:selection}.
+A replacement for mutual arrows never uses $g$, since it touches
+a link.
+
+For an active $D$, try to use the usual choice after a link to
+any specified partner, allowing either direction. With several
+partners take a maximal run of links to that partner in the cyclic
+list of links. The two gaps just outside this run each have at least
+two unlinked positions. At most one contains $g$. With just one
+partner, any gap of length at least two will do if it avoids $g$.
+A gap of length two cannot contain $g$ and in one of length at
+least four we can use the two positions at either end.
+
+Hence the sole outstanding case has the following form.
+All links of $D$ go to one cycle $E$. There are at least two such
+links. One gap has three unlinked positions with $g$ in the middle,
+and all other gaps have at most one unlinked position each. Every
+position except $g$ is linked or adjacent to a link. In particular,
+a choice avoiding $g$ on $D$ never uses a center.
+
+\subhead{Postponing $D$}
+Leave $D$ out of the arrow assignment. If $E$ is sparse, it is
+marked or active. A replacement edge on $E$ can interfere only
+with the cycle in its mutual pair, which is not $D$. Otherwise
+the choice on $E$ avoids linked positions and excludes at most
+two link mates on $D$. For $|D|\geq7$ there is an edge left even
+after we exclude $g$. For $|D|=5$, the two links of $D$ have
+nonadjacent mates on $E$. When $|E|\geq7$ we can avoid having both
+mates as outer neighbors of the edge chosen on $E$. Indeed, a marked
+choice has a mark as one outer neighbor. An arrow to a different
+partner uses one outer neighbor linked to that partner. For an
+arrow to $D$ choose a gap toward a different partner if one exists.
+If $E$ has just the two links, choose the longer gap, of length at
+least three. We have now excluded at most one mate besides $g$,
+which suffices.
+
+If $E$ is dense, it has no other partner and no center. Take on
+$D$ the first and second positions after $g$. The first is
+unlinked and its other neighbor is $g$, so this excludes at most
+six edges of $E$. This suffices for $|E|\geq7$.
+
+\subsection{The remaining pentagon}
+
+We need only consider $|E|=5$. Number $D$ from $g=0$ with
+$n=|D|$. Write the word of links to $E$ as in Section~\ref{sec:dense}.
+Positions $0,1,n-1$ are unlinked and $2,n-2$ are linked. Unless
+there is a separated choice, $3,n-3$ must also be linked. Otherwise
+$1,2$ or $n-2,n-1$ would rule out at most four of the five edges.
+The number of links is at most five, and consecutive linked positions
+have images two steps apart in the pentagon. A consecutive run of
+links therefore follows a constant step of $2$ or $-2$ by injectivity.
+
+Up to reversing $D$ and the symmetries of $E$ the possibilities are
+\[
+ \texttt{--02-},\qquad \texttt{--0241-},\qquad
+ \texttt{--02-314-},\qquad \texttt{--02-413-}.
+\]
+Indeed at $n=5,7$ there is just one run. At $n=9$ exactly one of
+positions $4,5$ is unlinked. Take it to be $4$ by reflection, and
+normalize the first run to $0,2$. The remaining three images
+must then be $3,1,4$ or $4,1,3$. For $n\geq11$ positions $4$
+through $n-4$ would require at least two further links in addition
+to the four at the ends.
+
+In the last two words Table~\ref{tab:gaps} gives ordinary colorings
+keeping all port colors $X$, including any chords. These contradict
+minimality. For the first word the pentagon $E$ has three ports
+$6,8,9$. If there is a chord on $E$, it can only be $6,8$ or $6,9$,
+and again we have ordinary colorings. We are left with the first
+two words without a chord on $E$.
+
+\begin{table}[htbp]
+\input{gaps}
+\caption{Local improvements when position $0$ must be avoided. Read
+the cycles, links and any indicated chord as in Table~\ref{tab:dense}.
+Switched ports receive $1$. The column at $0$ specifies its spoke
+color. All other unlisted spokes keep $0$.}
+\label{tab:gaps}
+\end{table}
+
+Use digits $0,1,2$ for $X$, the color of $e_x$, and the third
+color respectively. Remove the pair temporarily, leaving a separate
+leaf at the inner end of each exiting edge. These edges have color
+$0$. Interchange $0,1$ along the path starting at the leaf for port
+$6$ in the first word or port $10$ in the second. This changes the
+specified port and at most one further port. It cannot reach the
+port at $g$, since its leaf, $x$, and the leaf of $e_x$ form a
+separate $0,1$ component. We can independently exchange the colors
+of the two edges in that component.
+
+The table lists all possibilities, including a path reaching no
+second port. The two ends of a possible chord on $D$ are both
+treated as unchanged ports of color $0$, and the chord keeps that
+color. The incidence test gives a proper partial coloring with at
+most one defect in place of the two inside the pair. No exterior
+edge changes defect status. This contradicts minimality and finishes
+the exceptional gap case.
+
+\begin{proof}[Completion of Theorem~\ref{thm:root}]
+The gap argument may change prescribed leaf colors only in a
+contradiction to unrestricted minimality. All actual choices avoid
+every mark and every neighbor of $x$. For a pair of dense partners
+both cycles avoid $x$ and its neighbors. Use the same local steps
+as in Section~\ref{sec:dense}. In an $\mathrm R$ reduction, $x$
+survives with its prescribed leaf. The projected coloring is minimum
+and the new leaf color can be prescribed as in Theorem~\ref{thm:pins}.
+Apply induction with this same root and use Lemma~\ref{lem:twoport}.
+Distances from $x$ to surviving special endpoints cannot decrease.
+The inserted special edge has endpoint distance at least two from
+both ports. The lift retains all the original prescribed colors.
+\end{proof}
+
+\subsection{Algorithms with a protected neighborhood}
+
+\begin{cor}\label{cor:rootalg}
+The conversion of Theorem~\ref{thm:algorithm} can enforce the
+additional separation at any one specified vertex of degree at most
+two, still in $O(n^2)$ time. With an arbitrary proper partial
+coloring as input the output has at most the input number of defects.
+With a minimum input it can also retain any family of absent colors
+as in Theorem~\ref{thm:root} realized by that input.
+\end{cor}
+\begin{proof}
+For a minimum input, implement the proof just given. Relabel colors
+only once at the beginning, undoing this at the end. Compared with
+the algorithm for Theorem~\ref{thm:pins}, the three switches in
+the triangle projection affect only a bounded number of incident
+color sets. There is one new move preserving the rank sum, the
+center switch that puts $x$ on a cycle. It can occur at most once
+between promotions or reductions. Thus the same score argument
+bounds the number of scans.
+
+For an arbitrary input a decrease in the number of defects might
+change $e_x$. To avoid repeated global relabelings, use a modified
+score. The isolated vertex is immediate. For a pendant root remove
+the pendant edge, solve by Theorem~\ref{thm:algorithm} and restore
+it in an available color. Its other end was deficient after deletion.
+For a degree-two root use the general triangle contractions of
+Section~\ref{sec:algorithm}. If one contains $x$, continue by the
+unrooted algorithm. The attachment edges will be ordinary, so
+the whole neighborhood is protected after lifting.
+
+On the remaining instances subtract $\operatorname{rank}(f(e_x))$
+from the score $s(f)$ of Section~\ref{sec:algorithm}. Test regularity
+and spacing as before. Use all promotions except at the mark $x$.
+A violation of Lemma~\ref{lem:six} gives an interchange followed by
+a failed regularity test since the two new cycles would meet. For
+a violation of Lemma~\ref{lem:rootblock}, check regularity after each
+of the two switches, then check spacing. Success of all these tests
+would give the forbidden link two steps from a mark or an incompatible
+link. Each failure yields an actual decrease.
+
+Write $B=f(e_x)$. If $x$ is off the cycles, a restricted position
+of type $A$ with $B$ ranking higher gives a promotion. Exchange
+the colors of its spoke and $e_x$ after preparation. This changes
+the defect type to $B$ and improves the modified score by twice the
+difference of ranks, unless regularity fails. Hence at stabilization
+every restricted position has type $X$ or $Y$. Use the same filling
+and center-switch arguments as above, with $B$ in the role of $Z$.
+The center switch preserves the modified score and makes $x$ a
+mark. At a marked root we may switch the type to $Z$ if needed,
+as this changes the two terms by equal amounts. Again test regularity
+and restart after each change. There are at most two restarts with
+unchanged defect count and score between strict changes. The first
+can put $x$ on a cycle, and the switch to $Z$ keeps it there.
+Table~\ref{tab:gaps} gives a strict decrease where needed with at
+most one long interchange.
+
+Each scan is linear. To test gaps, scan the cyclic list of links
+in each direction, using only the first two positions after each
+link and, if necessary, the next outer neighbor. In the marked case
+one reversal at a blocked flank suffices, after which we can
+recompute the lower choices. Against a dense partner of length at
+least seven we fix the edge $1,2$ of $D$ before scanning that partner.
+A pentagonal partner bounds the size of both cycles. The leaf
+term in the modified score is bounded by two. Each additional move
+affects only constantly many incident color sets. The argument
+in Theorem~\ref{thm:algorithm} therefore still gives $O(n)$ scans.
+\end{proof}
+
+\begin{cor}\label{cor:bridgealg}
+The conversions in Corollaries~\ref{cor:assigned}
+and~\ref{cor:specified} take $O(n^2)$ time given the stated inputs.
+For a set of bridges the separation also works from an arbitrary
+proper partial coloring if we may change the bridge colors. The
+output then has at most as many special edges as there were input
+defects outside the cut set.
+\end{cor}
+\begin{proof}
+Identify the bridges, if needed, by testing connectivity after each
+single-edge deletion. Form the components of the specified deletion,
+restrict the input to each component, and apply
+Corollary~\ref{cor:rootalg} separately with the chosen roots. Their
+orders $n_i$ satisfy $\sum_i n_i^2\le n^2$. For the minimum input
+use the prescribed colors as above. For an arbitrary input and a
+set of bridges, assign the missing colors and permute them along
+the component tree as in Corollary~\ref{cor:bridges}. The assembly
+takes linear additional time and adds no defects.
+\end{proof}

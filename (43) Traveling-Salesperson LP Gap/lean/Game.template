@@ -1,0 +1,116 @@
+import Std
+
+/-!
+A kernel checked local strategy for three labelled copies per bundle.
+Generated from the human-readable checker lean/Game.template and the
+explicit responses in cert/compact3.json by src/export_game.py.
+Each color 0,1,2,3 means respectively rows 000,101,011,110.
+Three colors are the base-four digits of a label column. Three columns
+form an 18-bit side. The low side of a state is the left one.
+
+The table is smaller than the set tested by check_game.py. It need only
+be closed on its own representatives, up to relabeling of the bundles,
+their labels and the blocks and rows within each block.
+-/
+namespace Game
+set_option maxRecDepth 16000
+set_option maxHeartbeats 80000000
+
+def size : Nat := @SIZE@
+def states : Nat := @STATES@
+def responses : List Nat := [
+@RESPONSES@]
+
+def cut (x offset width : Nat) : Nat := (x >>> offset) % (2^width)
+def state (i : Nat) : Nat := cut states (36*i) 36
+def left (s : Nat) : Nat := s % (2^18)
+def right (s : Nat) : Nat := cut s 18 18
+def col (u i : Nat) : Nat := cut u (6*i) 6
+def digit (c i : Nat) : Nat := cut c (2*i) 2
+def pack (a b c : Nat) : Nat := a + 64*b + 4096*c
+
+/-- No label is active in all three blocks. -/
+def sparse (c : Nat) : Bool :=
+  digit c 0 == 0 || digit c 1 == 0 || digit c 2 == 0
+
+def side (u : Nat) : Bool :=
+  let a := col u 0
+  let b := col u 1
+  let c := col u 2
+  sparse a && sparse b && sparse c && (a ^^^ b ^^^ c) == 63
+
+/-- In an assigned bundle each block has one or two active labels.
+Together with total 3 this enforces the required row parities. -/
+def atMostTwo (u b : Nat) : Bool :=
+  digit (col u 0) b == 0 || digit (col u 1) b == 0 ||
+  digit (col u 2) b == 0
+
+def bundle (u : Nat) : Bool :=
+  side u && atMostTwo u 0 && atMostTwo u 1 && atMostTwo u 2
+
+/-- Ordered lists of 0,1,2 and ordered lists of 0 followed by a
+permutation of 1,2,3 respectively. Each entry occupies two bits. -/
+def perm (x : Nat) : Bool :=
+  x == 6 || x == 9 || x == 18 || x == 24 || x == 33 || x == 36
+def colors (x : Nat) : Bool :=
+  x == 108 || x == 120 || x == 156 || x == 180 || x == 216 || x == 228
+
+def maps (w : Nat) : Bool :=
+  perm (cut w 9 6) && perm (cut w 15 6) && perm (cut w 21 6) &&
+  colors (cut w 27 8) && colors (cut w 35 8) && colors (cut w 43 8)
+
+def newDigit (w c i : Nat) : Nat :=
+  let src := cut w (21+2*i) 2
+  let value := digit c src
+  cut w (27+8*i+2*value) 2
+
+def newCol (w c : Nat) : Nat :=
+  newDigit w c 0 + 4*newDigit w c 1 + 16*newDigit w c 2
+
+def reorder (w u offset : Nat) : Nat :=
+  pack (newCol w (col u (cut w offset 2)))
+       (newCol w (col u (cut w (offset+2) 2)))
+       (newCol w (col u (cut w (offset+4) 2)))
+
+def replace (u i v : Nat) : Nat :=
+  pack (if i == 0 then v else col u 0)
+       (if i == 1 then v else col u 1)
+       (if i == 2 then v else col u 2)
+
+/-- i=3 is no exchange. Otherwise exchange label i with label j in K.
+The witness w includes the child state index and actual permutations. -/
+def child (u k i j w : Nat) : Bool :=
+  let a := if i == 3 then u else replace u i (col k j)
+  let b := if i == 3 then k else replace k j (col u i)
+  let flip := cut w 8 1 == 1
+  let index := w % 256
+  let dest := state index
+  index < size && maps w &&
+  reorder w (if flip then b else a) 9 == left dest &&
+  reorder w (if flip then a else b) 15 == right dest
+
+/-- The first sixteen cases have mark 0 in K when an exchange occurs.
+The next nine have an exchange on both sides with marks 0 and 1. -/
+def test (s t w : Nat) : Bool :=
+  let i := if t < 16 then t%4 else (t-16)%3
+  let j := if t < 16 then t/4 else (t-16)/3
+  let k := left w
+  bundle k &&
+  child (left s) k i 0 (cut w 18 51) &&
+  child (right s) k j (if t < 16 then 0 else 1) (cut w 72 51)
+
+def entry (i r : Nat) : Bool :=
+  let s := state i
+  side (left s) && side (right s) &&
+  (List.range 25).all fun t => test s t (cut r (128*t) 128)
+
+def complete : Bool :=
+  left (state 0) == pack 3 12 48 && right (state 0) == pack 3 12 48 &&
+  responses.length == size && size > 0 &&
+  responses.zipIdx.all fun (r,i) => entry i r
+
+theorem finiteStrategy : complete = true := by
+  decide +kernel
+
+#print axioms finiteStrategy
+end Game

@@ -1,0 +1,15 @@
+{
+  "balanced": 21,
+  "raw_pairs": 441,
+  "full_annulus": [
+    297,
+    84,
+    0
+  ],
+  "weak_annulus": [
+    297,
+    129,
+    12,
+    0
+  ]
+}

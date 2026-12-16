@@ -1,0 +1,193 @@
+
+> node controls.js
+S15 {"n":42,"variables":861,"clauses":1701336,"seen":850668,"bad":[]}
+S16 {"n":43,"variables":903,"clauses":1925196,"seen":962598,"bad":[[0,6,12,17,36,42],[0,6,12,31,36,42]]}
+catalogue line 1 {"n":42,"variables":861,"clauses":1701336,"seen":850668,"bad":[]}
+
+> node template.js
+{"before":8930,"after":8422,"free":47,"occurrences":206,"patterns":132,"clean":540,"one":7052}
+
+> node controls.js structure/sharp.txt
+structure/sharp.txt {"n":43,"variables":903,"clauses":1925196,"seen":962598,"bad":[[0,4,18,23,28,42],[0,4,18,23,37,42]]}
+
+> python -B audit.py
+42 1701336 dd26ba5a747861cd104ff51d94f13c7560611b30afab646e26401ac1c0d0e2ed []
+43 1925196 3180c45001b34a68b037eedc7b12f730a5b58fa723a762626c636b2ea7fefc14 [(0, (6, 12, 17, 36, 42)), (0, (6, 12, 31, 36, 42))]
+
+> lean Reduction.lean
+'Ramsey.refutation' does not depend on any axioms
+'Ramsey.sat_iff' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Ramsey.restrict_budget' does not depend on any axioms
+'Ramsey.discard_fibre' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Ramsey.centre' does not depend on any axioms
+
+> node verify.cjs
+{ k: 0, nf: 1, all: 1048576, pass: 0, trees: 0, nodes: 0 }
+{ k: 1, nf: 1, all: 524288, pass: 1762, trees: 2, nodes: 8 }
+{ k: 2, nf: 10, all: 2621440, pass: 48959, trees: 46, nodes: 98 }
+{ k: 3, nf: 64, all: 8388608, pass: 485262, trees: 4833, nodes: 11247 }
+{
+  k: 4,
+  nf: 285,
+  all: 18677760,
+  pass: 2387641,
+  trees: 99955,
+  nodes: 443615
+}
+Verified 104836 trees; at least two defects for all stated templates.
+{ total: 962598, blue: 54, red: 53 }
+
+> node negative.cjs
+Rejected omit
+Rejected false_leaf
+Rejected truncated_tree
+
+> node check.js proof.json 5
+┌─────────┬───┬───────┬───────┬───────┬─────────┐
+│ (index) │ k │ all   │ trees │ nodes │ largest │
+├─────────┼───┼───────┼───────┼───────┼─────────┤
+│ 0       │ 0 │ 1     │ 1     │ 57    │ 57      │
+│ 1       │ 1 │ 20    │ 0     │ 0     │ 0       │
+│ 2       │ 2 │ 190   │ 5     │ 17    │ 11      │
+│ 3       │ 3 │ 1140  │ 33    │ 71    │ 29      │
+│ 4       │ 4 │ 4845  │ 323   │ 1413  │ 159     │
+│ 5       │ 5 │ 15504 │ 2150  │ 48504 │ 1123    │
+└─────────┴───┴───────┴───────┴───────┴─────────┘
+All cases verified through 5 extra lengths.
+
+> node challenge.js
+rejected reduced scope
+rejected missing support
+rejected unavailable length
+rejected unproved leaf
+rejected truncated split
+rejected extra branch
+Sharp example is in P and has the two stated blue fives.
+
+> .\four.exe ..\star.cert
+cases 100 rows 4996 compatible 3681 k1 3681/4996 k2 13504/29568 k3 7511/13044 k4 0/1591 seconds 0.819743
+cases 200 rows 13255 compatible 10126 k1 10126/13255 k2 38945/83123 k3 20565/33605 k4 0/3015 seconds 1.72179
+cases 300 rows 21593 compatible 16072 k1 16072/21593 k2 59815/126094 k3 31210/49865 k4 0/4377 seconds 2.54254
+cases 400 rows 29620 compatible 21385 k1 21385/29620 k2 79326/170821 k3 41001/65508 k4 0/5669 seconds 3.32917
+cases 500 rows 36222 compatible 25937 k1 25937/36222 k2 96939/207933 k3 50762/81131 k4 0/7469 seconds 4.13027
+cases 600 rows 42363 compatible 30149 k1 30149/42363 k2 113221/240635 k3 59706/95629 k4 0/9414 seconds 4.95119
+cases 700 rows 48308 compatible 34600 k1 34600/48308 k2 128786/275195 k3 68143/109154 k4 0/11031 seconds 5.69325
+cases 800 rows 56344 compatible 41021 k1 41021/56344 k2 151059/326803 k3 77244/123356 k4 0/12589 seconds 6.59837
+cases 900 rows 63581 compatible 46044 k1 46044/63581 k2 167680/361734 k3 85307/136621 k4 0/14259 seconds 7.41643
+cases 1000 rows 70108 compatible 50757 k1 50757/70108 k2 184017/397864 k3 93615/150483 k4 0/16080 seconds 8.22807
+cases 1100 rows 76635 compatible 55407 k1 55407/76635 k2 199885/433469 k3 101591/162932 k4 0/17473 seconds 8.99661
+cases 1200 rows 84044 compatible 60458 k1 60458/84044 k2 217868/472681 k3 110562/176572 k4 0/18630 seconds 9.8235
+cases 1300 rows 94855 compatible 67907 k1 67907/94855 k2 243110/532991 k3 121027/192243 k4 0/19816 seconds 10.7883
+cases 1400 rows 104068 compatible 74251 k1 74251/104068 k2 263556/578903 k3 130568/207585 k4 0/21229 seconds 11.7038
+cases 1500 rows 112961 compatible 80751 k1 80751/112961 k2 287378/632540 k3 141712/225700 k4 0/22754 seconds 12.6618
+cases 1540 rows 116011 compatible 83226 k1 83226/116011 k2 297296/655010 k3 146529/233185 k4 0/23525 seconds 13.0574
+All four-vertex replacements verified.
+
+> node challenge-four.js
+rejected missing orbits
+rejected duplicate orbit
+rejected unsupported orbit
+rejected lost row
+rejected extra row
+
+> node upper/scan.js
+{
+  "stats": {
+    "124": [
+      67209,
+      33149,
+      50578
+    ],
+    "125": [
+      31996,
+      15009,
+      25606
+    ],
+    "126": [
+      11485,
+      4165,
+      8176
+    ],
+    "127": [
+      3401,
+      763,
+      1745
+    ],
+    "128": [
+      843,
+      83,
+      221
+    ],
+    "129": [
+      147,
+      6,
+      20
+    ],
+    "130": [
+      32,
+      0,
+      0
+    ],
+    "131": [
+      3,
+      0,
+      0
+    ],
+    "132": [
+      2,
+      0,
+      0
+    ]
+  },
+  "shapesAtLeast": {
+    "124": 23,
+    "125": 22,
+    "126": 16,
+    "127": 12,
+    "128": 3,
+    "129": 1
+  }
+} 106235 lower-density partners
+
+> node upper/verify.js
+Verified 352366 catalogue lines, 86346 dense subsets, 106235 partner subsets and 23 unlabelled seven-vertex types.
+
+> node upper/join.js
+1 16205 0 excluded
+2 118 0 excluded
+3 3991 0 excluded
+4 199 0 excluded
+5 266 56 excluded
+6 614 1 survives
+7 147 0 excluded
+8 24 4 excluded
+9 1981 1 survives
+10 1922 2 survives
+11 400 1 survives
+12 71544 2277 survives
+13 12 1 survives
+14 8 1 survives
+15 512 1 survives
+16 63 9 excluded
+17 21 1 survives
+18 660 356 excluded
+19 58648 1 survives
+20 25792 52055 excluded
+21 440 26 excluded
+22 8929 69 survives
+23 85 1 survives
+
+> node upper/check-join.js
+Excluded type 1 using 72 automorphisms
+Excluded type 2 using 8 automorphisms
+Excluded type 3 using 12 automorphisms
+Excluded type 4 using 12 automorphisms
+Excluded type 5 using 2 automorphisms
+Excluded type 7 using 4 automorphisms
+Excluded type 8 using 2 automorphisms
+Excluded type 16 using 2 automorphisms
+Excluded type 18 using 2 automorphisms
+Excluded type 20 using 48 automorphisms
+Excluded type 21 using 16 automorphisms
+Independently checked 11 exclusions and 12 surviving witnesses.
+Finished the restricted checks.

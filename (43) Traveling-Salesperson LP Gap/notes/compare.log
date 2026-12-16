@@ -1,0 +1,6 @@
+LIST n=18 k=9 file=data\augmented\9_18.g6 supports=39866 full=3742158 orbits=3300421
+LIST n=18 k=9 file=data\supports\9_18.g6 supports=39866 full=3742158 orbits=3300421
+EXACT_MATCH n=18 k=9 supports=39866 full=3742158 orbits=3300421
+LIST n=17 k=9 file=data\augmented\9_17.g6 supports=276110 full=9497528 orbits=9008824
+LIST n=17 k=9 file=data\supports\9_17.g6 supports=276110 full=9497528 orbits=9008824
+EXACT_MATCH n=17 k=9 supports=276110 full=9497528 orbits=9008824

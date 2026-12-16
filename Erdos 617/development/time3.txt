@@ -1,0 +1,76 @@
+Pivot 23 6 138 24 12 [0, 0, 0]
+6 (0.25, 9.44) [0, 0, 0, 0]
+None [0, 0, 0] [11, 1854, 1854, 1854] (24.01, 6.41)
+         11418562 function calls (10494161 primitive calls) in 23.782 seconds
+
+   Ordered by: internal time
+   List reduced from 255 to 24 due to restriction <24>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+204921/106540    8.816    0.000    9.867    0.000 E:\Projects\Math\Erdos 617\development\time3.py:211(visitor_floor)
+     9087    2.161    0.000   13.535    0.001 E:\Projects\Math\Erdos 617\development\time3.py:226(prefix_cost)
+     3708    1.956    0.001    2.394    0.001 E:\Projects\Math\Erdos 617\development\time3.py:372(plan)
+3582833/3576176    1.689    0.000    1.754    0.000 {built-in method builtins.max}
+      639    1.514    0.002   17.317    0.027 E:\Projects\Math\Erdos 617\development\time3.py:320(detailed_choices)
+1693773/1510910    1.319    0.000    3.460    0.000 {built-in method builtins.min}
+604677/65285    1.269    0.000    2.195    0.000 E:\Projects\Math\Erdos 617\development\time3.py:513(<genexpr>)
+56768/56217    0.448    0.000    0.912    0.000 E:\Projects\Math\Erdos 617\development\time3.py:115(coarse_price)
+    24391    0.445    0.000    1.468    0.000 E:\Projects\Math\Erdos 617\development\time3.py:144(fixed_price)
+   751567    0.393    0.000    0.393    0.000 {method 'get' of 'dict' objects}
+   388868    0.351    0.000    0.574    0.000 {built-in method builtins.sum}
+   920024    0.320    0.000    0.320    0.000 {built-in method builtins.len}
+      661    0.280    0.000    1.412    0.002 E:\Projects\Math\Erdos 617\development\time3.py:157(simple_choices)
+   277625    0.272    0.000    0.378    0.000 {built-in method builtins.sorted}
+   425507    0.249    0.000    0.422    0.000 E:\Projects\Math\Erdos 617\development\time3.py:26(B)
+81611/3926    0.238    0.000    2.269    0.001 E:\Projects\Math\Erdos 617\development\time3.py:508(scalable)
+   440806    0.213    0.000    0.213    0.000 E:\Projects\Math\Erdos 617\development\time3.py:512(<genexpr>)
+   425507    0.173    0.000    0.173    0.000 {built-in method math.comb}
+     1289    0.167    0.000    0.291    0.000 E:\Projects\Math\Erdos 617\development\time3.py:452(single_swap)
+   272829    0.158    0.000    0.158    0.000 {method 'count' of 'tuple' objects}
+20250/1865    0.130    0.000    2.438    0.001 E:\Projects\Math\Erdos 617\development\time3.py:572(branch)
+       29    0.128    0.004    0.232    0.008 E:\Projects\Math\Erdos 617\development\time3.py:169(triple_bounds)
+   267135    0.127    0.000    0.127    0.000 {method 'append' of 'list' objects}
+   297125    0.110    0.000    0.110    0.000 {built-in method math.isqrt}
+
+
+vectors CacheInfo(hits=74134, misses=208, maxsize=4096, currsize=208)
+light_slots CacheInfo(hits=4646, misses=11, maxsize=13000, currsize=11)
+misses CacheInfo(hits=7805, misses=145, maxsize=10000, currsize=145)
+coarse_price CacheInfo(hits=30386, misses=56768, maxsize=80000, currsize=56768)
+choices CacheInfo(hits=11086, misses=677, maxsize=4096, currsize=677)
+fixed_price CacheInfo(hits=98100, misses=24391, maxsize=80000, currsize=24391)
+simple_choices CacheInfo(hits=16, misses=661, maxsize=2048, currsize=661)
+triple_bounds CacheInfo(hits=1561, misses=29, maxsize=10000, currsize=29)
+double_ranks CacheInfo(hits=533, misses=106, maxsize=5000, currsize=106)
+visitor_floor CacheInfo(hits=101445, misses=204921, maxsize=24000, currsize=24000)
+prefix_cost CacheInfo(hits=128396, misses=9087, maxsize=50000, currsize=9087)
+conflict_limit CacheInfo(hits=970, misses=41, maxsize=13000, currsize=41)
+conflict_test CacheInfo(hits=135531, misses=1535, maxsize=35000, currsize=1535)
+detailed_choices CacheInfo(hits=10485, misses=639, maxsize=4096, currsize=639)
+room_cap CacheInfo(hits=21730, misses=518, maxsize=2000, currsize=518)
+single_swap CacheInfo(hits=21996, misses=1289, maxsize=13000, currsize=1289)
+double_capacity CacheInfo(hits=10991, misses=133, maxsize=13000, currsize=133)
+scalable CacheInfo(hits=449963, misses=81611, maxsize=50000, currsize=50000)
+approx_row CacheInfo(hits=0, misses=274, maxsize=12000, currsize=274)
+approx_choices CacheInfo(hits=52, misses=222, maxsize=10000, currsize=222)
+aggregate CacheInfo(hits=9219, misses=202, maxsize=5000, currsize=202)
+light_options CacheInfo(hits=0, misses=0, maxsize=5000, currsize=0)
+match_one CacheInfo(hits=0, misses=0, maxsize=2000, currsize=0)
+replacement_cap CacheInfo(hits=106, misses=22, maxsize=13000, currsize=22)
+restore_test CacheInfo(hits=1726, misses=128, maxsize=13000, currsize=128)
+four_price CacheInfo(hits=0, misses=0, maxsize=13000, currsize=0)
+group_limit CacheInfo(hits=44, misses=65, maxsize=15000, currsize=65)
+group_max CacheInfo(hits=888, misses=206, maxsize=25000, currsize=206)
+group_edges CacheInfo(hits=280, misses=26, maxsize=5000, currsize=26)
+oriented_price CacheInfo(hits=0, misses=0, maxsize=13000, currsize=0)
+scaled CacheInfo(hits=0, misses=0, maxsize=13000, currsize=0)
+reserve_price CacheInfo(hits=0, misses=0, maxsize=13000, currsize=0)
+mixed_charge CacheInfo(hits=0, misses=0, maxsize=13000, currsize=0)
+split_charge CacheInfo(hits=0, misses=0, maxsize=13000, currsize=0)
+transfer_price CacheInfo(hits=0, misses=0, maxsize=13000, currsize=0)
+transfer_floor CacheInfo(hits=0, misses=0, maxsize=15000, currsize=0)
+transfer_prefix CacheInfo(hits=0, misses=0, maxsize=10000, currsize=0)
+hprice CacheInfo(hits=0, misses=0, maxsize=13000, currsize=0)
+many_fee CacheInfo(hits=0, misses=0, maxsize=13000, currsize=0)
+transferred_row CacheInfo(hits=0, misses=0, maxsize=10000, currsize=0)
+orientation_bound CacheInfo(hits=0, misses=0, maxsize=13000, currsize=0)

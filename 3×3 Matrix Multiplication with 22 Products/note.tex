@@ -1,0 +1,416 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.93in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{RGB}{19,49,72}
+\definecolor{sea}{RGB}{0,101,108}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Testing length 22 for three by three matrix multiplication}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{myheadings}
+\markright{\normalfont\small\color{ink}\textsc{Exact bilinear complexity}\quad / \quad Research note \hfill 16 December 2026\qquad}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\heading}[1]{\par{\large\bfseries\color{ink}#1}\par}
+\raggedbottom
+\begin{document}
+{\color{sea}\bfseries RESEARCH NOTE \ \ / \ \ TENSOR RANK}\par
+{\color{ink}\LARGE\bfseries Testing length 22 for \(3\times3\) matrix multiplication\par}
+\medskip
+\textbf{The question remains open.} We found no exact 22-product algorithm
+over $\Q$ or $\C$. The strongest reported bounds we located give
+\[
+                 21\ \leq\ R_{\C}(T)\ \leq\ R_{\Q}(T)\ \leq\ 23 .
+\]
+\href{https://github.com/AIV5/mmrank21/blob/main/MMRank/PublicTheorem.lean}{Ivanov's Lean theorem}
+gives 21 over every field, improving the classical
+\href{https://doi.org/10.1016/S0885-064X(02)00007-9}{Bl\"aser bound of 19}.
+We inspected the unrestricted theorem statement and
+\href{https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/38306239835}{verification record}.
+We did not rebuild that development. The middle inequality follows by extension
+of scalars. The upper witness is
+\href{https://doi.org/10.1090/S0002-9904-1976-13988-2}{Laderman's integer algorithm}.
+A shorter decomposition could be padded, so excluding length 22 even with
+zero terms would give equality at 23.
+
+\heading{What the computations exclude}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item For a putative rational solution with just two nonintegral summands at 2,
+the other twenty summands must have nonzero reductions. At most 16 of these
+can coincide with full terms from any one of 64,159 tested binary records,
+including the specified repairs and their images under symmetries.
+\item Over every field, a solution of length at most 22 can have at
+most 16 terms in the span of the 23 Laderman input pairs, even allowing
+arbitrary coefficients in the remaining factor. This holds in all three
+pairings, with multiplicities.
+\item Deleting one Laderman product and allowing up to four extra nonzero
+factor entries cannot work over any field, even when every coefficient
+in the retained support is free.
+\end{itemize}
+These tests impose necessary conditions. There is no classification showing
+that every short solution must violate one.
+
+\heading{Conventions and controls}
+With zero-based row-major input and output coordinates, the target is
+\[
+ T=\sum_{i,j,k=0}^2 e_{3i+j}\otimes e_{3j+k}\otimes e_{3i+k}.
+\]
+Each simple tensor $a\otimes b\otimes c$ evaluates to
+$(a^\top\operatorname{vec} A)(b^\top\operatorname{vec} B)c$.
+The third coordinate stores output weights. For the trace convention one
+transposes this factor. We checked all $9^3$ entries over $\Z$ with direct
+coefficient sums, an independent matrix-unit evaluator and Lean 4.12
+by kernel reduction. Doubling the first factor of product 23 changes
+only entry $(8,8,8)$, by $+1$. The Lean file proves these controls.
+The computational proofs below use ordinary programs with mathematical
+arguments and independently checkable certificates. The reference file
+uses the \href{https://www.algebra.uni-linz.ac.at/people/mkauers/publications/kauers19d.pdf}{Kauers presentation}
+of Laderman's formula.
+
+\newpage
+\section{Two nonintegral summands over the rationals}
+We use \href{https://arxiv.org/html/2612.19539v1#S5}{Tomar, Rousseau and Rudich, Theorem 5.1},
+$R_{\F}(T)=23$, as an external result. Reduction gives $R_{\Z}(T)=23$.
+Work in $\Q_2$ with ring $R=\Z_2$, which covers rational inputs. For a
+nonzero summand $U$, let $v(U)$ be the minimum valuation of its entries.
+For a simple tensor this is the sum of the minima in its factors.
+Write $U=2^{v(U)}abc$, absorbing units in a factor, where juxtaposition denotes
+tensor product and each vector is primitive over $R$. This avoids mistaking
+a rescaling of factors for an intrinsic pole.
+
+If $T$ is a sum of $r\le22$ nonzero terms, some $v(U)$ is negative. Set $-d=\min v(U)$. Multiplication by
+$2^d$ and reduction give $\sum_{v(U)=-d}\bar a\bar b\bar c=0$. The lowest
+layer contains at least two terms. For successive precisions $1\le h\le d$,
+the sum of the scaled terms with $v(U)<h-d$ vanishes modulo $2^h$.
+Thus higher layers must cancel the carries of the lower ones.
+
+\heading{Proposition 1. A necessary binary equation at every depth}
+Suppose exactly two summands have negative valuation. Their valuations
+coincide at $-d$. Put $t=2^d$. Write them as $P'/t$ and $-P/t$.
+Then $P'\equiv P\bmod t$ entrywise. Choose one unit entry in $P$,
+also a unit in $P'$. Normalize the second and third vectors to have
+pivot 1 there. The first vector is the corresponding fiber, and the
+other two fibers divided by the pivot entry give the normalized vectors.
+Consequently all three pairs of factors are congruent modulo $t$.
+For integral $a,b,c,x,y,z$ we have the exact polynomial identity
+\begin{align*}
+ D_t&=\frac{(a+tx)(b+ty)(c+tz)-abc}{t}\\
+    &=\underbrace{xbc+ayc+abz}_{W}
+      +t\underbrace{(xyc+xbz+ayz)}_{Q_2'}+t^2 xyz .
+\end{align*}
+Reduction of the sum gives $\bar W$. If any direction is proportional
+to its base vector modulo 2, including zero, its term can be absorbed
+into another. Rank would then be at most two, impossible. Therefore
+$r=22$, each of the twenty other summands has valuation zero, and
+\[
+       T_{\F}=W+\sum_{\nu=1}^{20}u_\nu v_\nu w_\nu,
+       \qquad (a,x),(b,y),(c,z)\ \text{independent over }\F .
+\]
+Here and below bars are omitted on binary vectors. $W$ has rank three
+because otherwise $T_{\F}$ would cost at most 22. The formula for $D_t$
+also exhibits a two-term degeneration of $W$ as $t$ tends to zero
+over characteristic zero. It supplies no degeneration of $T$ by itself.
+
+\heading{The original half-integral case}
+When $d=1$, the two poles have identical primitive binary factors.
+Their first differences after division by 2 must all be transverse to
+these factors. For example $x\bmod 2$ cannot be $0$ or $a\bmod 2$.
+The same test on unnormalized rational coefficients would be unsound.
+Replacing $(a,b,c)$ by $(a/2,2b,c)$ leaves the summand unchanged.
+
+\newpage
+\section{Finite tests for the collision}
+\heading{Binary equations and the first lift}
+The necessary equation above has $66\cdot9=594$ bits of vector data.
+\texttt{collision.py} generates a Boolean formula with 35,289 variables
+including gates and 120,948 clauses. It requires nonzero vectors and unequal
+partners in each binary pair. The formula is a finite test for an obstruction.
+Its unsatisfiability would exclude the entire two-pole pattern.
+We have no such refutation. Satisfiability would supply only a residue.
+
+For a binary vector assignment $s$, use its $0/1$ lift and put
+$G=W+\sum_\nu u_\nu v_\nu w_\nu$. A lift of these parameters modulo 4
+exists precisely when the following linear system is consistent over $\F$,
+\[
+ J_G(s)h=\frac{T-G(s)}2-\mathbf 1_{d=1} Q_2'(s)\pmod2 .
+\]
+Indeed, substitute $s+2h$ in the polynomial for $D_t$ and the twenty
+other summands. Terms quadratic in the correction vanish modulo 4.
+The program returns a checked lift or rows whose sum is $0=1$.
+For a control with no ordinary terms, take target $W$ and base vectors
+$e_0$ with directions $e_1$. At depth one, rows $(0,1,1),(1,0,1),(1,1,0)$
+cancel on the left and sum to one on the right. At greater depth the same
+control passes modulo 4. This example concerns a local block only.
+
+\heading{Additional constraints from binary quotients}
+For any field, annihilating a subspace $S$ of first factors gives
+$\#\{i:a_i\in S\}\le r-R_F(S)$, where $R_F(S)$ is the restricted rank.
+The binary point quotients have rank 21 by
+\href{https://arxiv.org/html/2610.11823v3}{Tomar's table}.
+The expanded decomposition has 23 terms, so $a$ occurs exactly twice.
+The line $\langle a,x\rangle$ has quotient rank at most 20.
+Both statements apply cyclically.
+
+In addition, no ordinary binary term can meet the two direction planes
+$\langle a,x\rangle$ and $\langle b,y\rangle$ simultaneously in its
+first two factors. Indeed its factors there must equal
+$X=x+\alpha a$, $Y=y+\beta b$ by point capacity. Put
+$Z=z+(\alpha+\beta)c$. Then $W=Xbc+aYc+abZ$ and, in characteristic two,
+\[
+                W+XYw=(a+X)(b+Y)c+ab(Z+c)+XY(w+c).
+\]
+Four terms become three, contradicting rank 23. The same argument
+holds for the other pairings. These restrictions use the rank of the
+binary target. They impose no such condition on arbitrary complex decompositions.
+
+\heading{Why the test is one-sided}
+If $W$ with these independence conditions is found in a binary scheme,
+the displayed divided difference realizes it locally as a residue using
+two poles of any prescribed common depth. This fixes only the reduction
+of their sum. Matching every higher digit of the entire multiplication
+tensor is a separate problem. Even an identity over $\Q_2$ would not
+by itself give one over $\Q$.
+
+\newpage
+\section{An exhaustive test against binary reference schemes}
+\textbf{Proposition 2.} Assume $R_{\F}(T)=23$. In a representation
+$T=W+\sum_{\nu=1}^{20}u_\nu v_\nu w_\nu$ as above, at most 16 ordinary
+terms coincide with terms of any single scheme tested here. This remains
+true under invertible mode changes preserving $T$ and permutations of modes
+with their corresponding coordinate changes.
+
+\textbf{Data.} We used
+\href{https://www.algebra.uni-linz.ac.at/people/mkauers/333x23.tgz}{Kauers' archive}
+with the digest in \href{https://arxiv.org/html/2612.19539v1}{the December paper}.
+Of 64,159 files, 62,239 pass directly. For the other 1,920 we factor the
+nonzero residual over $\F$, match two vectors of a listed term, adjust
+its third vector by addition, and check all entries again. This reproduces
+the counts in \href{https://arxiv.org/html/2610.11823v3#S3}{Tomar, Section 3}.
+The catalogue is not a classification.
+
+\textbf{Proof and replay.} If 17 terms coincide, cancel them. The remaining
+six reference terms sum to a tensor $D$ of rank exactly six, since any saving
+would shorten the reference scheme. We would have $D=W+$ three simple terms.
+Every pair of modes in a minimal decomposition gives a linearly independent
+list of paired vectors. A dependence would let one eliminate a term by
+reassigning coefficients in the third mode. Hence the dimension of a mode's
+factor span equals the corresponding flattening rank. In particular these
+spaces depend only on $D$, and each dimension must be at most five.
+
+For instance the space of first-mode slices must lie inside
+\[
+ L=\spn\{bc,\ yc+bz,\ v_1w_1,\ v_2w_2,\ v_3w_3\}.
+\]
+This space has dimension five by pair independence. Its simple matrices
+span exactly four dimensions. They span at least four and a fifth would
+give rank at most five for $D$. There must be a matrix outside their span
+tangent to a simple member $pq$, meaning it belongs to
+$p\otimes C+B\otimes q$. Here $B,C$ are the intrinsic mode spaces.
+
+\texttt{overlap.rs} lists the three spaces of relations on six ordered
+indices up to permutation of modes. These determine the vectors up to
+invertible changes of bases. \texttt{screen.py} checks 283,611 resulting
+signatures. When a mode has dimension five its slice space is $L$.
+If no mode has dimension five, all three have dimension four in the data.
+Then extend the slice space by every simple matrix outside it. This covers
+all possibilities since the four independent simple members of $L$ cannot
+all lie in the slice space without giving rank at most four.
+
+\begin{center}\small
+\begin{tabular}{lr}
+\toprule
+First obstruction after the dimension filter & Six-subsets with multiplicity\\
+\midrule
+Insufficient span of simple matrices & 73,594,101\\
+No required tangent & 59,164,384\\
+No admissible extension in the $(4,4,4)$ case & 23,395\\
+\midrule
+Total tested after the filter & 132,781,880\\
+Unresolved & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+As an independent audit, enumerating short binary relations reproduced
+every signature multiplicity. Testing the differentials of all two-by-two
+minors gave the same exclusions. The saved replay uses the equivalent
+test $M\in p\otimes C+B\otimes q$.
+
+\newpage
+\section{A third pole}
+\textbf{Proposition 3.} Three nonintegral simple tensors over $\Q_2$ with
+integral sum reduce together to a tensor of rank at most five over $\F$.
+The full argument is in \texttt{three\_poles.md}. Here are the key steps,
+including a further restriction at length 21.
+
+Write the terms as $\lambda_iP_i$ with primitive pure $P_i$. If the
+reductions are all distinct, the lowest-layer relation forces three points
+on a line varying in just one factor. If two agree and the third differs,
+divide the sum of the coinciding pair by the third scalar. The result is
+integral and reduces to the third point. After pivot normalization,
+a basis of the pair's span consists of the base point and the difference
+divided by its content. Their reductions are independent and the latter
+is tangent at the base. A pure point in this tangent space differs in at
+most one factor. In both cases the three points thus share two factors.
+
+Let these be $b,c$. Normalize the corresponding integral vectors at common
+unit pivots, taking term zero as base and the other two first factors
+independent modulo 2. Contracting at the pivots shows that the sum of first
+vectors weighted by $\lambda_i$ is integral. Contracting at just one pivot
+now isolates the two weighted differences in the other mode, which are
+integral by independence. Products involving two differences vanish modulo
+2. The result is
+$Xbc+a_1y_1c+a_2y_2c+a_1bz_1+a_2bz_2$.
+
+If all three points agree, write the normalized differences from the base
+in complementary coordinates as $u,v$ with even entries. The linear part
+is $\lambda u+\mu v$. Choose $u_j$ of smallest finite valuation among both
+vectors and set $v=du+w$ with $w_j=0$. The case of two zero differences
+is immediate. Then $(\lambda+\mu d)u$ and $\mu w$ are integral. Expanding,
+the only possible nonlinear residue is the quadratic part multiplied
+by $\mu d(d-1)$. Indeed terms containing $\mu w$ or $(\lambda+\mu d)u$
+and another even factor vanish. In the remaining cubic contribution each
+integral weighted quadratic block is multiplied by another even vector
+and $d+1$. Thus the result is $Xbc+aYc+abZ$ plus a subset of
+$pqc,pbr,aqr$ for the reduced primitive directions $p,q,r$.
+With all three present use
+\[
+ Xbc+aYc+ab(Z-r)+pq(c-r)+(p+a)(q+b)r .
+\]
+This gives the bound. It is sharp for
+$P(t)=(e_0+t e_1+t^2e_2)^{\otimes3}$ and
+$(P(4)-2P(2)+P(0))/8$, whose reduction has entries $[i+j+k=2]$.
+Killing two independent first factors by contraction with $(1,s,t)$
+leaves an invertible three-by-three matrix, proving rank at least five.
+
+\textbf{Consequence for $T$.} Length 21 with three poles needs binary
+rank five from the group and 18 nonzero ordinary reductions. The common-line
+form has three terms sharing $b$, violating point capacity two. With just
+two surviving quadratic blocks the three linear terms and those two blocks
+also repeat a base factor three times. With fewer, rank is too low.
+All three blocks must survive. Since $d(d-1)$ is even and $u$ is even,
+one pole must have depth at least three. In particular three poles of
+depth at most two force length at least 22.
+
+The displayed five-term expression with all three blocks also consists
+of a tangent block and two simple terms. At length 21 each of the three
+direction pairs in that block must be independent, or the reduced sum
+would cost at most four. Proposition 2 therefore applies to the eighteen
+ordinary terms together with the two remaining terms in the display.
+
+\newpage
+\begingroup\fontsize{10.4}{12.8}\selectfont
+\setlength{\parskip}{4pt}
+\input{search/projection}
+\endgroup
+
+\newpage
+\section{Allowing four extra coefficient positions}
+\textbf{Proposition 5 (all fields).} Delete any one of the 23 products in
+\texttt{laderman.json}. In the 22 retained triples, allow every originally
+nonzero coefficient to vary arbitrarily, including zero. Permit up to four
+additional scalar positions, anywhere in the $22\cdot27$ coefficients,
+to be nonzero. No resulting tensor equals $T$. The same holds after
+permuting the products, and in any corresponding basis transformed by
+a symmetry of $T$.
+
+\heading{Proof by a finite branching calculation}
+For each tensor entry, its coefficient equation is a sum of monomials,
+each the product of three coordinates of one term. Only the 27 target
+cells have right side 1. Maintain the lists of possible monomials for
+the allowed support, with no commitment to use every position.
+The following implications hold over every field.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item A target cell requires a nonzero monomial. If just one remains
+possible, all three coordinates in it are nonzero.
+\item A zero cell cannot have just one nonzero monomial. If it has one
+possible monomial and two factors are forced nonzero, force the third
+to vanish. If one monomial is already nonzero and only one other can
+be nonzero, force that other monomial to be nonzero too.
+\end{itemize}
+The program iterates the implications. It can branch on a
+single undecided scalar being zero or nonzero and checks both outcomes,
+up to three levels. A separate test looks for three diagonal ones and
+three zeros above them in a three-by-three submatrix of a flattening.
+If at most two terms together can affect those six cells, their contribution
+alone has a unit triangular minor, yet is a sum of at most two rank-one
+matrices. Lower triangular entries can take any values.
+
+To search over enlargements, take a set of cells already witnessing a
+contradiction. A successful enlargement must add at least one possible
+monomial in one of these cells, or the same argument still applies.
+For each such cell and each product, adjoin all missing coordinates of
+its monomial together, provided they fit the budget and add something.
+Recurse, caching repeated masks. This includes a submask of every
+potentially successful enlargement at each step, so the search is
+exhaustive without visiting every four-subset. When branching on scalar
+values we may simply retain all 729 cells as the contradiction set.
+\texttt{python support.py 4} checks 65,517 distinct masks counted across
+the 23 deletions. It reports zero unresolved nodes. \hfill$\square$
+
+This argument allows changes in the paired directions themselves.
+The obstruction applies to sparse candidates even if their paired
+directions avoid all 23 reference lines. Dense candidates need not
+satisfy the support hypothesis.
+
+\newpage
+\section{Experiments and limits of inference}
+\heading{What carries over from the December search}
+The binary proof reduces first-factor choices to 511 nonzero matrices.
+The quotient inequality from Section 2 and the point bound force distinct
+factors at length 22. The proof uses about 3.8 million subspace constraints,
+rank conditions from a $27\times27$ split flattening and its pair equations,
+and orderly enumeration under a group of order 56,448. It then excludes
+completions in the other two modes. Over any field, that flattening of
+$T$ is a permutation matrix and each summand contributes matrix rank
+$\rk a_i$. Thus $\sum_i\rk a_i\geq27$. For example at equality, an
+invertible $a_i$ forces length 25 by the proof of
+\href{https://arxiv.org/html/2610.11823v3#S4}{Tomar's Lemma 4.3},
+whose excess-zero equations are field independent. The binary exhaustive
+enumeration does not transfer.
+
+We reproduced 496 orbits of 8,283,458 binary subspaces and all 18 ranks in
+rows 7--9 of the table. As a check on field dependence, restrict the first
+matrix to $xA+yB$ with
+\[
+ A=\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix},\quad
+ B=\begin{pmatrix}1&1&0\\0&0&1\\0&1&0\end{pmatrix}.
+\]
+This restriction has rank 14 over $\F$, 12 over $\Q$ and 9 over $\C$.
+Over $\F$ all three nonzero slices have matrix rank 9 and each term
+appears in two, giving the lower bound $\lceil27/2\rceil$.
+The program supplies a matching witness. The characteristic polynomial
+of $A^{-1}B$ is $t^3-t-1$. The rational obstruction comes from three
+copies of a nonrational eigenvalue, while over $\C$ all three blocks
+diagonalize. See \texttt{finite/README.md} for both bounds.
+
+\heading{Search log}
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Numerical family & Starts & Best absolute Frobenius error\\
+\midrule
+Single deletion, fixed support & 23 & 1.00000\\
+Same starts with zeros released & 23 & 1.00000\\
+Unrestricted real & 8 & 0.05520\\
+Unrestricted complex & 4 & 0.11845\\
+\bottomrule
+\end{tabular}
+\end{center}
+We checked 174 reconstructions over $\Q$ or $\Q(i)$, all unsuccessful.
+\href{https://arxiv.org/html/2602.21797v2}{Andreini et al., Figure 6}
+report relative residual $4.5\cdot10^{-6}$ at weight $6.3\cdot10^5$ for
+length 22, and $5.3\cdot10^{-16}$ at weight 76 for length 23.
+Small error with large cancelling terms does not settle exact rank.
+
+Over $\mathbb F_3,\mathbb F_5,\mathbb F_7$, four families keeping 17 input
+pairs and using five new pairs from specified two-dimensional spans gave
+no seeds. Lifting to $p^5$ and rational reconstruction succeeded for the
+control $T-e_8\otimes e_8\otimes e_8$ only.
+\texttt{search/README.md} specifies all runs. The full binary collision
+formula, additional denominator patterns and unrestricted characteristic-zero
+rank remain unresolved.
+\end{document}

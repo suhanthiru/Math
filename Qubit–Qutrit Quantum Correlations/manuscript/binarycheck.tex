@@ -1,0 +1,220 @@
+\section{Proof of the binary partition estimates}\label{sec:bincheck}
+
+This appendix proves Lemmas~\ref{lem:inc} and~\ref{lem:geometry}
+and the final scalar comparison in Section~\ref{sec:binary}.
+The programs \path{src/binary.rs} and \path{src/check_binary.py}
+use integer intervals with scales $2^{44}$ and $2^{56}$
+respectively. They need no input tables.
+
+\subsection{The increasing chord}
+The following inequality will be used twice:
+\begin{equation}\label{eq:tslope}
+ T(y^2+M^2)-T(y^2)\ge M^2 T'(y^2+M^2/2)
+       \ge \frac{M^2}{3J(y^2+M^2/2)},\qquad
+ J(e)=(1-e)(1-e/5).
+\end{equation}
+The first step is Jensen's inequality for $T'$ using the series.
+For the second multiply $3T'$ by $J$. The constant is one,
+the linear term vanishes, and in degree $n\ge2$ the coefficient is
+\[
+ \frac{3(n+1)}{2n+3}-\frac{18n}{5(2n+1)}
+                    +\frac{3(n-1)}{5(2n-1)}>0 .
+\]
+
+For the rest of this subsection the names $p,q$ denote squares,
+and $J$ is the polynomial just defined.
+Consider the segment from $(y,M)=(x_2,y_2)$ to $(x_1,y_1)$
+in Lemma~\ref{lem:inc}. The direction per unit increase of the
+first coordinate is $(1,-h)$ with $h>0$, and $M>0$.
+At a point $(t,z_0)$ of opposite signs, $k_0$ has nonnegative
+second derivative along this direction by its series. The segment
+cannot enter the strictly negative quadrant since the mean has
+both coordinates positive. By continuity we need only bound
+the negative second derivative at $t,z_0>0$.
+
+Set $p=t^2$, $q=z_0^2$, $s=p+q$, $j=th/z_0$, and use $d_0,B$
+from \eqref{eq:Rcurve}. Put $H=(1-q)B(s)$. Completing the
+square in the second derivative gives
+\begin{align*}
+ -k_0''[(1,-h),(1,-h)]&=q R,\qquad
+ R=g_*-\frac{(H-j(1-H))^2}{(1-H)(1-q)(1-s)},\\
+ g_*&=\frac{d_0(s)}{(1-p)(1-p+q d_0(s))}.
+\end{align*}
+In fact the second partial in the second coordinate is
+$p(1-H)/[(1-q)(1-s)]$, and the maximum over $h$ is
+\eqref{eq:Rcurve}. We may assume $R>0$, so $s<43/50$.
+The goal, by \eqref{eq:tslope}, is
+\begin{equation}\label{eq:ray}
+      R\left(\frac{q J(y^2+M^2/2)}{M^2}+\frac{34q}{15}\right)\le1 .
+\end{equation}
+It gives the desired bound on curvature, hence \eqref{eq:bininc}
+by adding a constant times the first coordinate squared and
+applying convexity on this segment.
+
+If $y<0$, the fraction in \eqref{eq:ray} can only increase when
+we replace the initial point by the one at first coordinate zero.
+Thus assume $y=t(1-L)$ with $0\le L\le1$, so
+$M=z_0(1+jL)$. Define
+\[
+ e=p+q/2,\quad J_0=J(e),\quad J_1=(6-2e)/5,\qquad
+             j_0=\frac{p J_1}{J_0+q J_1/2}.
+\]
+The function $\sqrt J$ is concave by Cauchy--Schwarz
+or direct differentiation. Its tangent at $e$ gives
+\[
+ \frac{\sqrt{J(y^2+M^2/2)}}{1+jL}
+ \ \le\ \sqrt{J_0}
+ +\frac{p J_1}{2\sqrt{J_0}}\,
+      \frac{2(1-j/j_0)L-L^2}{1+jL}.
+\]
+Here the term in $q j^2 L^2$ on the right was discarded with
+the favorable sign. We use three ranges.
+
+\paragraph{When $j\ge j_0$.}
+It suffices to verify $g_*(J_0+34q/15)\le1$. After clearing
+denominators the required sign, writing $d=d_0(s)$, is
+\begin{gather*}
+ A_0+B_0 q+C_0 q^2\ge0,\qquad
+ A_0=(1-s)^2-J(s)d,\\
+ B_0=2(1-s)-(28/15+4s/5)d,\qquad
+ C_0=1+19d/20 .
+\end{gather*}
+The full expression decreases in $d$ for the parameters at hand
+since the subtracted coefficient is $J_0+(19/15+p)q$.
+For $s\le1/10$ the bound \eqref{eq:dpoly} gives $A_0\ge0$
+and $B_0\ge0$ by $(28/15+2/25)(1+1/50)<2$.
+
+For the remaining interval the first program uses lower bounds on
+$A(s)=(T(s)-1)/s$ from its first 37 terms. On a bin replace $d$
+by the positive part of the resulting upper bound at the left
+endpoint, using monotonicity in \eqref{eq:dcur}. Evaluate $A_0$
+and $B_0$ with this value and interval arithmetic in $s$.
+Require $A_0>0$ and $4A_0C_0>(-B_0)_+^2$.
+This takes 820 leaves on $[0,43/50]$, including the analytic range.
+In the second program use
+\[
+ a_*=\sum_{i=0}^{12}\frac{s^i}{2i+3},\qquad d_*=1+(s-2)a_*
+\]
+and $d=d_*/a_*$. The Bernstein coefficients of $d_*$ and
+$a_* A_0$ on $[0,43/50]$, of $a_* B_0$ on $[0,11/100]$
+and of $a_*^2(4A_0 C_0-B_0^2)$ on $[11/100,43/50]$
+are nonnegative. All four checks succeed without subdivision.
+
+\paragraph{When $0\le j\le j_0$.}
+With the local variables above use
+\[
+ R_b=g_*-\frac{(H-bj_0(1-H))_+^2}{(1-H)(1-q)(1-s)} .
+\]
+For $j\le4j_0/5$ use $J(y^2+M^2/2)\le1$ and $M^2\ge q$.
+In the rest use $2(1-j/j_0)L-L^2\le1/25$ in the tangent bound.
+Thus the two sufficient tests are
+\[
+ R_{4/5}(1+34q/15)<1,\qquad
+ R_1\left[J_0\left(1+\frac{p J_1}{50J_0}\right)^2+34q/15\right]<1 .
+\]
+Bisect boxes in $(p,q)$ on $p,q\ge0,\ p+q\le43/50$,
+beginning with the square of side $43/50$.
+Use the same upper bound on $d$ as above, omitting a box if
+$d\le0$. In $g_*$ use this bound and the upper endpoint
+of $p$, lower endpoint of $q$. For $H$ use a lower bound
+from the first 37 terms of $B(s)$ as in \eqref{eq:dm} and
+the upper endpoint of $q$. Bound $j_0$ above and the remaining
+quantities by direct interval arithmetic. This takes 309 leaves.
+The second program uses coordinates $(s,p)$, 43 terms for
+both series and 340 leaves. This proves Lemma~\ref{lem:inc}.
+
+\subsection{Verification of the geometric tests}
+
+Return to the notation of \eqref{eq:bingram}. First restrict
+$a,b$ to $[1/4096,4095/4096]$. For $a$ outside the interval
+one has $|u|\le \sqrt{8a(1-a)}<1/20$ and
+$5/4<|v|<7/5$ from $3v=8a+u-4$.
+Writing $h=3\delta_0\in[1,19/15]$, we have
+\[
+ D=a(1/3-t)+(4+hv)u/24
+  =b(1-p)-2(1-a)/3-(4-hv)u/24.
+\]
+For $a\le1/4096$ use the first expression, where $0<4+hv<11/4$,
+to obtain $|D|<(7/20)\sqrt a$. For $1-a\le1/4096$ use the
+second expression with $0<4-hv<11/4$ and $b<7/20$.
+After dividing by $y=\sqrt{1-p}$ the bound is
+\[
+ (7/20)y+\frac{2(1-a)/3+11\sqrt{8(1-a)}/96}{y}.
+\]
+It is convex in $y$, and at both endpoints
+$\sqrt{1-a},1$ it is less than $3/8$. In either case
+$D^2<3 A N$, contradicting failure of $\mathcal B(k,0)$.
+Exchange for $b$.
+
+Here are the remaining finite checks, on this square times
+$0\le\lambda\le1$. The endpoint $\lambda=1$ is used only in
+polynomial inequalities. All tests can be made with lower bounds
+on $C_0,C_2,C_3$ and an upper bound on $C_1$.
+\begin{enumerate}
+ \item Discard $m>1$ or either strict cap test at $(k,0)$.
+ One may discard $C_1\le0$ when $D\ne0$, since then $LN>0$.
+ For $D<0$ use the two inequalities on $p$ and
+ \eqref{eq:binroot} directly. Bound the parenthesis below by
+ interval arithmetic and require a positive lower bound. For
+ the left side use lower bounds on $p(1-p)$, $\delta_0 A$
+ and $|v|$, then floor the scaled square roots.
+ Check both branches on a box straddling $D=0$.
+ \item For $D>0$, first test the increasing bound for all
+ $0<w\le215/1538$. For larger $w$ the coefficient is $k$
+ and monotonicity in the penalty suffices.
+ In the variable $\omega=w/(1+w)$ it suffices to check
+ \[
+  5 C_0+(14 C_0+5 C_2-15 C_1)\omega
+      +(14 C_2+15 C_3)\omega^2>0
+     \quad(0<\omega\le215/1753).
+ \]
+ Check the endpoints and any interior minimum of the lower
+ quadratic, interpreting zero at the left endpoint by its
+ right-hand sign. The second program uses Bernstein subdivision
+ of the equivalent quadratic in $w$, obtained by multiplying by
+ $(1+w)^2$.
+ \item If the preceding test is unresolved, require
+ $t\le1/25$ and $\mathcal B(k,3/20)$. Thus failure of the
+ increasing test requires $w<3/20$, since the quadratic form
+ comparison at a given penalty continues to hold with any
+ larger penalty. Equivalently the corrected dual Gram matrix
+ decreases as the penalty increases, so the strict determinant
+ test persists.
+ \item Require $\mathcal B'(3/20,0)$ and
+ $\mathcal B'(k,13/180)$. For the range $w\ge49/500$ one
+ can use the same increasing quadratic test restricted to
+ $49/549\le\omega\le215/1753$. If it fails to certify, require
+ $\mathcal B'(7/40,0)$ and $\mathcal B'(k,4/65)$.
+ Linear interpolation of the \emph{cost} in $w'$ between the
+ two verified bounds, followed by monotonicity, gives the two
+ coefficients in part 2 of Lemma~\ref{lem:geometry}.
+\end{enumerate}
+For the first program use the two forms of $m$ and intersect
+the direct interval for $D$ with that obtained by expanding
+$(a+b-2/3)/2-\lambda ab$ about $a=b=1/2$. Intersect
+$D^2-LN$ with the product $(D-huv/24)(D+huv/24)$.
+One may multiply all $C_i$ by $1-a$. Bisect a largest side
+with weights $(8,8,4)$ on $(a,b,\lambda)$. This takes
+64,595 leaves at depth at most 38. The second program uses
+corner extrema of the multi-affine part of $D$, weights
+$(9,10,3)$ and 32,962 leaves at depth at most 40.
+
+\subsection{Final comparison for the decreasing chord}
+Here $x,z$ are the original global means before exchange.
+For $0\le x\le16/25$ take
+$K=\min\{k,\max(L(z,x),M(z^2,x^2))\}$, using the functions
+of Lemma~\ref{lem:direction}. For $16/25<x\le1$ take $K=k$.
+Let $w_0$ denote the right side of \eqref{eq:binw}. The checks are
+\[
+ \begin{array}{lll}
+ 0\le z\le 1/2:& K<3/20+9 w_0/10,\\
+ 0\le z\le 3/5:& K<7/40+13 w_0/20.
+ \end{array}
+\]
+Use the cap on boxes crossing $16/25$ in $x$, and the greater
+upper bound from the two formulas for $L$ on boxes crossing
+$1/10$. Otherwise use direct interval arithmetic. The first
+program uses $(z,x)$ with weights $(1,3)$ and 152 and 47 leaves.
+The second uses $(z^2,x)$ with weights $(2,5)$ and
+115 and 46 leaves. This completes the comparisons for
+Theorem~\ref{thm:binary}.

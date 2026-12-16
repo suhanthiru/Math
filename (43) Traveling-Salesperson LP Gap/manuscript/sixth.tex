@@ -1,0 +1,169 @@
+\section{Exchange of weight at most one sixth}\label{sec:sixth}
+
+Here the labels are the links themselves. On bundle $i$ give a label
+$u$ probability $\mu_i(u)=x_u$. The size of a corner $e$ is the common
+mass $a_e$ of its marks in the two incident bundles. At a leaf use
+no marks. The two marks on a bundle, one at each end, are sets and may
+overlap arbitrarily. Put
+\[
+ h=1/6,\qquad \rho=\frac1{2-h}=\frac6{11},\qquad C=\frac7{11}.
+\]
+In this section we build a measure of mass three. Densities use products
+of the original bundle measures. A pair consists of two independent draws
+before any conditioning is imposed. Repetition is allowed and contributes
+a double. All statements about active pairs below refer to the draws,
+before canceling equal labels modulo two.
+
+\subsection{A simultaneous singleton law}
+
+At each corner $e$ let $D_e$ be the density which selects marked or
+unmarked with probabilities $a_e,1-a_e$ and then draws independently
+in that category on both bundles. It equals $1/a_e$ for two marked labels,
+$1/(1-a_e)$ for two unmarked labels, and zero for a mismatch. An impossible
+category is always omitted. Each one-coordinate marginal has density one.
+
+For a triple of selected labels let $m_e$ count the marks containing
+the label on the opposite bundle, whose two mark sizes are denoted $b,c$.
+Put
+\[
+ w_e=3(1-h)+b+c-m_e,\qquad
+ f=1+\frac{\sum_e(D_e-1)w_e}{3(2-h)} .
+\]
+Use density $2f$ for the odd part. Integration over the label opposite
+$e$ annihilates the other two summands, since their $w$'s are fixed
+and their $D$'s integrate to one. The expectation of $w_e$ is $3(1-h)$.
+Thus the corner density is $2(\rho+(1-\rho)D_e)$.
+
+To see that $f\ge0$, write $A=\sum_e a_e$ and let $y,z$ count corners
+with two marked and with two unmarked labels, respectively. There are
+$3+y-z$ marked incidences. Consequently
+\[
+  3(2-h)f=2(3h-A)+y-z+\sum_e D_ew_e .
+\]
+All $w_e$ are nonnegative. If $z\ge2$ the bundle opposite any corner
+counted by $z$ meets another such corner, whence $m_e\le1$ and $w_e\ge1$.
+Each such term contributes at least one. If $z=1$, its one term contributes
+at least $1-(3h-A)/(1-a_e)$, using $m_e\le2$. The initial term
+$2(3h-A)$ pays the deficit. For $z=0$ all terms are nonnegative.
+
+\subsection{The simultaneous pair law}
+
+In mass one, each bundle will either be inactive or carry a pair.
+Its marginal active-pair density is to be $\rho$.
+At corner $e$ prescribe the joint measure where \emph{both} bundles
+are active as follows. Use independent pairs, each conditioned to avoid
+the mark at this corner, on mass $\rho C(1-a_e)^2$. Use independent
+pairs, each conditioned to lie entirely in the mark, on mass
+$\rho(1-C)a_e^2$. We must realize the three prescriptions simultaneously.
+
+Let $M_{i,e}$ be the mark at $e$ on bundle $i$. For the two ends $e,f$ put
+\[
+ z_i=\big(1-\mu_i(M_{i,e}\cup M_{i,f})\big)^2,\qquad
+ G=\rho(2C-1)\max_i z_i .
+\]
+Choose $i$ attaining the maximum. Name the other bundles $j,k$ and call
+the corners $e=jk$, $f=ij$, $g=ik$. Write $a=a_e$, $b=a_f$, $c=a_g$, and
+\[
+ s=\mu_j(M_{j,e}\setminus M_{j,f}),\qquad
+ t=\mu_k(M_{k,e}\setminus M_{k,g}).
+\]
+Then $z_j=(1-b-s)^2$ and $z_k=(1-c-t)^2$. Use all three bundles on
+mass $G$, split into two events.
+\begin{enumerate}
+ \item On mass $G_0=\min\{G,\rho C z_j z_k/(1-a)^2\}$, draw each pair
+ conditioned to avoid both marks on its bundle.
+ \item On mass $G_1=G-G_0$, use the same conditioning at $i$. At $j,k$
+ condition the respective pairs to lie in the differences of sizes $s,t$.
+\end{enumerate}
+In each event the three draws of pairs are independent conditional on
+that event. Subtract the three two-bundle projections from the prescribed
+joint measures. Realize each remainder with only those two bundles active.
+Top up the single-bundle densities to $\rho$ using only one active bundle.
+Put any unused mass on no active bundles.
+
+\begin{lemma}\label{lem:allocation}
+Every subtraction in this construction gives a nonnegative measure.
+\end{lemma}
+\begin{proof}
+First consider the two-bundle projections. At $f$ the first projection
+fits in the unmarked prescription since
+$z_j/(1-b)^2\ge(4/5)^2$ and $C(4/5)^2>2C-1$. At $g$ use $z_k/(1-c)^2$.
+At $e$ it fits by definition of $G_0$. The second projection at $e$
+fits if
+\begin{equation}\label{eq:spill}
+ (2C-1)z_i\ \le\
+ C\frac{z_jz_k}{(1-a)^2}+(1-C)\frac{s^2t^2}{a^2}.
+\end{equation}
+For $a=0$ omit the last term, since $z_jz_k/z_i\ge(1-h)^2$ suffices.
+For $a>0$ set $r=1-\max(b,c)$. Then $z_i\le r^2$ and the right side
+divided by $z_i$ is at least
+\[
+ F=\frac1{r^2}\left(
+ C\frac{(r-s)^2(r-t)^2}{(1-a)^2}+(1-C)\frac{s^2t^2}{a^2}\right).
+\]
+It decreases in each of $s,t\in[0,a]$, since
+$C(1-2h)^3>(1-C)h$. At $s=t=a$, it increases in $r$ and decreases
+in $a$. Indeed the two derivative tests reduce to
+\[
+ C\frac{(r-a)^3(r+a)}{(1-a)^2}\ge(1-C)a^2,\qquad
+ C\frac{(r-a)^3(2-r-a)}{(1-a)^3}\ge(1-C)a.
+\]
+Both hold by $r-a\ge2/3$, $r+a\ge5/6$, $2-r-a\ge5/6$ and $a\le1/6$.
+At $r=5/6$ and $a=1/6$ we obtain
+\[
+ F\ \ge\ C(4/5)^4+(1-C)/25
+       =1892/6875>1875/6875=2C-1 .
+\]
+This proves \eqref{eq:spill}. It gives $G_1\le\rho(1-C)s^2t^2/a^2$,
+so that either difference of size zero forces $G_1=0$.
+At $f$ we have $G_1\le\rho(1-C)s^2\le\rho C z_i s^2/(1-b)^2$
+because $z_i/(1-b)^2\ge(4/5)^2$. The same argument works at $g$.
+At each corner the two projections have disjoint supports.
+
+Next consider the marginal demand at one pair on one bundle.
+An incident corner charges density $\rho C$ if both labels avoid its
+mark, $\rho(1-C)$ if both are inside, and zero otherwise.
+One charge of each kind sums to $\rho$ and two inside charges sum to
+at most $\rho$. For two outside charges the triple measure must remove
+at least $\rho(2C-1)$ from the sum, because it was counted twice.
+At $i$ it removes $G/z_i=\rho(2C-1)$.
+At $j,k$ the first event alone suffices, since
+\[
+ G\ge\rho(2C-1)\max(z_j,z_k),\qquad
+ C\min(z_j,z_k)/(1-a)^2\ge C(4/5)^2>2C-1.
+\]
+
+Lastly, inclusion-exclusion requires
+\[
+ G\le 1-3\rho+\rho\sum_e\big(C(1-a_e)^2+(1-C)a_e^2\big).
+\]
+Bound $G$ above using $\max z_i\le(1-\min_e a_e)^2$.
+Subtracting this bound from the right side leaves a decreasing
+function of each size when they are ordered. Indeed the term for the
+smallest size after division by $\rho$ is
+$(1-C)((1-a_e)^2+a_e^2)$ and the other two terms are unchanged.
+At all sizes $h$ the slack divided by $\rho$ is
+$C(1-2h-2h^2)-3h+4h^2=0$. This proves the claim.
+\end{proof}
+
+\subsection{The interface identity}
+
+The two-active prescriptions are unchanged by exchanging the marked
+subsets. Both pairs avoid the marks, or both lie in them and exchange
+bundles. For one active pair entirely outside or inside the mark the
+residual density is respectively $\rho(1-C)$ or $\rho C$, identical
+on either side. A pair with precisely one mark has density $\rho$
+in each order and cannot occur together with another active pair.
+It becomes two singletons with precisely one mark, of density $2\rho$
+in the odd part. This accounts for the reverse change as well.
+Two singletons with the same mark status keep their density. The
+comparison uses the unchanged product of label weights in all cases.
+Canceling even multiplicities now proves equality of the parity laws.
+
+Fill every inactive bundle by a double drawn according to its original measure.
+The load in the mass-three law on each bundle is distributed as
+$(2+2\rho+2(1-\rho))\mu_i=4\mu_i$. Every bundle is present, so
+\cref{lem:glue} proves case \textup{(ii)}. At most six labels need be
+drawn in any local outcome. All masses use a bounded number of arithmetic
+operations after computing the mark sizes and overlaps. This gives
+polynomial tables also for nonuniform rational weights.

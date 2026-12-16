@@ -1,0 +1,14 @@
+name = "cqc"
+version = "0.1.0"
+defaultTargets = ["Curvature", "Discrimination"]
+
+[[lean_lib]]
+name = "Curvature"
+
+[[lean_lib]]
+name = "Discrimination"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.24.0"

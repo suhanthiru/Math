@@ -1,0 +1,44 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[graph]
+\begin{scope}
+\foreach \x/\s in {-1.45/h,1.08/k}{
+ \begin{scope}[xshift=\x cm]
+ \fill[mist] (0,0) circle (.73);
+ \draw[stone,dashed] (0,0) circle (.73);
+ \foreach \a/\i in {90/0,210/1,330/2}{
+   \draw[forte] (0,0)--(\a:.86);
+   \node at (\a:1.14){$e_\i$};
+ }
+ \node[vtx] at (0,0){};
+ \node at (0,-.30){$\s$};
+ \end{scope}}
+\node[panel] at (-.18,-2.04) {Local rotations on the torus};
+\end{scope}
+\draw[stone,-{Stealth[length=2mm]}] (2.12,0)--node[above,panel]{cut}(3.14,0);
+\begin{scope}[xshift=6.62cm]
+\foreach \i/\x/\y in {0/-2.4/0,1/-1.2/1.25,2/1.2/1.25,3/2.4/0,4/1.2/-1.25,5/-1.2/-1.25}
+ \coordinate (t\i) at (\x,\y);
+\coordinate (U) at (-.70,.18);
+\coordinate (V) at (.70,-.18);
+\fill[mist] (t0)--(t1)--(t2)--(U)--cycle;
+\fill[mist] (t3)--(t4)--(t5)--(V)--cycle;
+\draw[forte] (t0)--(t1)--(t2)--(t3)--(t4)--(t5)--cycle;
+\draw[cut] (t0)--(U)--(t2) (t3)--(V)--(t5);
+\foreach \i/\p/\t in {0/left/h,1/above/k,2/above/h,3/right/k,4/below/h,5/below/k}{
+ \node[vtx] at (t\i) {};
+ \node[\p] at (t\i) {$\t$};
+}
+\node[vtx,fill=rust] at (U) {};
+\node[vtx,fill=rust] at (V) {};
+\foreach \i/\j/\t/\p in {0/1/0/above left,1/2/1/above,2/3/2/above right,3/4/0/below right,4/5/1/below,5/0/2/below left}
+ \path (t\i)--node[\p,inner sep=2pt] {$e_\t$} (t\j);
+\node[panel] at (0,-2.04) {Four-sided disks in the hexagon};
+\end{scope}
+\end{tikzpicture}
+\caption{In the left schematic the local rotation is the same at
+$h$ and $k$, as required on the torus. On cutting open, opposite
+sides are paired by name. The two red paths become disjoint digons.
+The shaded disks are joined along $e_0$ and $e_1$.}
+\label{fig:theta}
+\end{figure}

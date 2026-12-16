@@ -1,0 +1,50 @@
+\section{A facet where the left presentation changes the answer}\label{sec:seven}
+
+Write \(F_7=L-R\) for Hippel\"ainen's facet \cite[(5.1), Thm.~5.2]{hip}. In our orientation it has
+\begin{align*}
+L={}&2(ABC+ADE+AFG)+BDF+BEG+CDG+CEF\\
+ &+4(BDG+BEF+CDF)+2(ABDF+ABEG+ACDG+ACEF)\\
+ &+BCDE+BCFG+DEFG+2(BCDEG+BCEFG+CDEFG),\\
+R={}&3(B+D+F)+2(C+E+G)+2(AB+AD+AF)\\
+ &+3(BE+BG+CD+CF+DG+EF)+ABDG+ABEF+ACDF\\
+ &+3ACEG+BCDEF+BCDFG+BDEFG+4BCDEFG+2ABCDEFG .
+\end{align*}
+There are 20 positive and 24 negative supports, of masses 39 and 54. A unit coefficient witnesses gcd one. All 28 Bell values vanish by substitution.
+
+\begin{thm}\label{thm:F}
+The primitive facet \(F_7\) has an unscaled iCM on the full merged input cube and on its realizable domain. It has no unscaled iCM on the full unit input cube, even with unit outputs. The least multiplier in the fixed 39-coordinate convention is two.
+\end{thm}
+
+The positive terms containing \(A\) all have coefficient two. Their labels after erasing \(A\), and the corresponding output labels with multiplicities, are exactly those of Figure~\ref{fig:tetra}. Splitting any three stars gives the box of Proposition~\ref{prop:three} on the full cube, by taking prefix words. Its obstruction applies regardless of all other integer partitions. In contrast, the two copies of each split star must agree on the realizable domain. The next calculation identifies every split pattern obstructed just by the interval.
+
+\input{pattern}
+
+\subsection{Positive maps and facet rank}\label{sec:tables}
+The following checks use the displayed primitive vector. They constitute the finite positive and rank portions of Theorem~\ref{thm:F}. All map data use cardinality then lexicographic order of subsets, separately on each side.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Checked domain & Inputs & Induced edges & Output bits\\
+\midrule
+Merged realizable & 11,046 & 58,601 &54\\
+Merged full cube &1,048,576 &10,485,760 &54\\
+Intermediate grid \(K_s\)&19,821&107,156&54\\
+Unit grid \(K_1\), doubled distances&489,056&3,123,480&108\\
+\bottomrule
+\end{tabular}
+\end{center}
+\heading{Unscaled maps}
+The file \file{F7_full.u64.gz} gives one 54-bit value per input mask, in 64-bit little-endian words. The first left support is the low input bit. Output blocks are consecutive, starting at the low end. All eight pins and all weighted edges pass a direct bit count. There are 2,014 distinct output words. This certificate alone proves validity. The separate realizable table is imported from \cite{hiprepo}. We check its pins and all \(\binom{11046}{2}=61{,}001{,}535\) ambient pairs. Repeated inputs agree on that domain.
+
+\heading{Multiplier two on the 39 fixed inputs}
+Use Lemma~\ref{lem:fold} to pass from the full unit inputs to the compatible unit grid \(K_1\). Within it take \(K_s\) with steps \(s_i=\gcd(2,\alpha_i)\), imposing all the same compatibility rules. The table \file{F7_half.bits.gz} gives an unscaled contraction \(g\) there. Round each coordinate of \(x\in K_1\) down and up to the nearest allowed levels for \(K_s\), giving \(x^-,x^+\). Both are compatible since endpoints are fixed, zero stays zero and a full coordinate stays full. Each rounding is nondecreasing and \(x^-+x^+=2x\). Thus
+\[
+ d(x^-,z^-)+d(x^+,z^+)=2d(x,z).
+\]
+Concatenating \(g(x^-),g(x^+)\) proves the upper bound and has the doubled pins. The last line of the table explicitly checks the resulting map. Proposition~\ref{prop:three} supplies the lower bound. This construction does not decide the full 78-bit input problem.
+
+\heading{Rank}
+We use two lists of 126 tight graph models from \cite{hiprepo}. For each of their 127 nonempty coordinates we minimize the cut again. With at most four bulk vertices we also enumerate every bulk assignment. For every graph, a separate check verifies integral flow capacities, conservation and a cut of equal value after contracting each terminal class. Each resulting row has zero dot product with \(F_7\). Each list separately has rank 126 modulo both \(1{,}000{,}003\) and \(1{,}000{,}033\). One such nonzero minor already proves the same lower bound over \(\QQ\). Hence the tight hyperplane supports a facet. This completes Theorem~\ref{thm:F}.
+

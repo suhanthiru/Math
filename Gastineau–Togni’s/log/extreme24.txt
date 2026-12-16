@@ -1,0 +1,8 @@
+603791 orders (5, 5, 5, 9) 7-vertex triangle count None
+805393 orders (1, 3, 5, 5, 5, 5) 7-vertex triangle count None
+805394 orders (4, 5, 5, 5, 5) 7-vertex triangle count None
+870745 orders (1, 1, 5, 5, 5, 7) 7-vertex triangle count 3
+870844 orders (1, 1, 5, 5, 5, 7) 7-vertex triangle count 1
+872717 orders (1, 1, 5, 5, 5, 7) 7-vertex triangle count 0
+872719 orders (1, 1, 5, 5, 5, 7) 7-vertex triangle count 2
+All seven are distinct and each has resistance exactly four.

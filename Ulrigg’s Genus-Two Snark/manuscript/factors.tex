@@ -1,0 +1,175 @@
+\section{Passing to a central factor}\label{sec:factors}
+
+Call $(Y,m)$ \emph{admissible} when $Y$ is a snark and contracting
+the edge $m$ gives a simple graph with a weak torus map. By
+Proposition~\ref{prop:boundary} its site must alternate. We must keep
+track of which factor of a dot product lost vertices. Write
+$R\star J$ for the dot product in which the endpoints of $e$ are
+deleted from $R$ and two independent edges are cut in $J$.
+
+\begin{theorem}\label{thm:pass}
+Suppose that $Y=R\star J$ for snarks $R,J$ with four distinct terminals
+in $R-V(e)$. If $(Y,m)$ is admissible, then $m$ is internal to the
+part from $J$, and $(R,e)$ is admissible.
+\end{theorem}
+
+\begin{proof}
+Denote the two four-ended parts by $U$ and $V$ in that order.
+Neither has a disk drawing with its four ends on one circle.
+Such a drawing would give a forbidden sphere site for the corresponding
+snark by Section~\ref{sec:annulus}.
+
+If $m$ is a joining edge, deleting its endpoints leaves one pair of
+opposite ends on each side at the alternating site. Only the other
+three joining edges run between the sets of old triangles. This is
+impossible by the two-arc argument in Lemma~\ref{lem:reduced}.
+
+Otherwise the four joining edges remain a cut in $Y/m$. They trace a
+null-homologous even subgraph in the simple dual of its weak map.
+With four edges this is a simple separating square, and the sides are
+a disk and a punctured torus. Indeed the faces on each connected side
+of the curve have a constant part label. The disk side contains the
+site, since the other part cannot be drawn in a disk.
+
+If $m$ is in $U$, cap the disk by a quadrilateral. Dually this gives
+a plane drawing of $R$ with the two independent edges $m,e$ contracted.
+Restoring any nonalternating split and applying
+Lemma~\ref{lem:annulus} contradicts the choice of $R$. Thus $m$ is
+in $V$. Capping the torus side by a quadrilateral now gives a weak
+torus map of $R/e$. The four ends are distinct. The remaining graph
+is simple because it is a subgraph of $Y/m$. This is the assertion.
+\end{proof}
+
+The direction matters. If $(R,e)$ works, it is possible to move the
+site into a new Petersen factor. Start with an eight-cycle numbered
+$0,\ldots,7$. Join the four even vertices to a new vertex on one side
+of the cycle and the four odd vertices to another on the other side.
+This weak sphere map has eight quadrangular faces. Smooth the first
+site in opposite pairs and split the second in opposite pairs. The
+result is Petersen, as is also seen by the two chords $04,26$ and
+the split vertices with neighbors $1,5$ and $3,7$. Attach this sphere
+map at the first site to $R/e$ as in Section~\ref{sec:setup}. The
+result is an admissible contraction at the new split edge. Its
+uncontracted graph is bridgeless since every other edge belongs to a
+cycle after contraction and the split vertices are connected via the
+eight-cycle even without their joining edge. It is uncolorable by
+the dot product argument.
+
+\begin{corollary}\label{cor:genus}
+The minimum orientable genus of any admissible starting snark $Y$ is
+exactly two. Also, all iterated products obtained from an excluded
+central factor by the operation of Theorem~\ref{thm:pass} remain
+excluded, with unrestricted snark arms.
+\end{corollary}
+
+\begin{proof}
+One handle suffices to undo the alternating contraction on the torus,
+by routing one branch over the single crossing. If $Y$ itself were
+toroidal, the reduced closure from Lemma~\ref{lem:reduced} would also
+be toroidal. Each disk reduction contracts a connected set of old dual
+vertices to one vertex and deletes internal edges, so gives a minor
+even after the split. It leaves an admissible contraction. The reduced
+graph is simple and satisfies the cut hypothesis of
+Theorem~\ref{thm:torus}. Petersen itself cannot work. Its contracted
+torus map would have five faces and fourteen edges, exceeding
+$\binom52$ possible face pairs. In the other case Lemma~\ref{lem:island}
+and Theorem~\ref{thm:pass} would make Petersen admissible after all.
+The last assertion follows by iterating Theorem~\ref{thm:pass}.
+\end{proof}
+
+\section{A smallest obstruction and four-edge cuts}\label{sec:four}
+
+From here on, let $X$ have support $\AD$ and as few triangles as
+possible, if such a patch exists. Denote its closure by $Y$, its
+marked edge by $m=xy$, and the quadrilateral capping $X$ by $Q$.
+It suffices to consider this case by Lemma~\ref{lem:reduced}.
+A cut is cyclic when both sides contain a cycle.
+
+\begin{theorem}\label{thm:four}
+Every cyclic four-edge cut isolates a facial square of $Y/m$ on the
+side away from the site. In particular $m$ belongs to no such cut.
+\end{theorem}
+\begin{proof}
+A cyclic four-cut is a matching. Otherwise moving a vertex across
+leaves at most three edges in the cut and at least two vertices on each
+side. If $m$ is in the cut, the two-arc argument again gives a
+contradiction. Thus in the dual of $Y/m$ the cut is a separating
+quadrilateral, as in Theorem~\ref{thm:pass}.
+
+Suppose first that the disk side contains $Q$. Restore $m$ inside
+the corresponding four-ended fragment, getting a fragment $P$.
+Its support meets each of $\{\A,\B\}$ and $\{\A,\C\}$. Indeed, put
+one of the two diagonals in the exterior quadrilateral, four-color the
+resulting plane graph, take edge differences and repair the site
+at $Q$ by switching. Even a doubled diagonal has two distinct
+endpoints. Also $P$ realizes $\B$ or $\C$ by leaving both quadrilaterals
+in place and applying Lemma~\ref{lem:annulus}. All the dual plane
+graphs used here are bridgeless since no primal edge is a loop.
+Thus the support has at least two elements. The torus side has at
+least two elements and passes both diagonal tests. Since the
+supports are disjoint, the one without $\A$ must be $\BC$, and the
+other must be $\AD$. The disk with $m$ restored meets $\BC$.
+Consequently the torus side gives a smaller $\AD$ patch. It is
+strictly smaller since the side containing $x,y$ contained a cycle.
+
+Now suppose the disk side avoids $Q$. It has no diagonal. Such a
+diagonal would split the disk into two triangles by reduction, too
+small for a cyclic cut. Its support has at least three elements.
+To see this, it passes both diagonal tests by the Four Color Theorem
+and has size at least two by switching. The two-element possibility
+$\BC$ is impossible in a disk by the opposite-path argument, as is
+$\AD$. The remaining possibilities with $\A$ omit one of $\B,\C$
+and also omit $\D$. But either pair of opposite vertices can be
+identified across the exterior disk without a loop. Four-coloring
+then realizes one of $\{\B,\D\}$ or one of $\{\C,\D\}$, as prescribed.
+
+If this disk had more than four triangles, replace it by a wheel
+with a fresh center and four triangles. The new patch is simplicial.
+By minimality it admits $\B$ or $\C$ at $Q$, since the absence of both
+would force support $\AD$. Its restriction to the unchanged part
+therefore colors the exterior fragment with $m$ restored. This
+fragment has support of size at least two at the cut by switching
+in the cubic fragment, so meets the original disk support. That would
+color $Y$. Hence the disk has at most four triangles. A chordless
+quadrangular disk with at most four triangles is the four-triangle
+wheel by Euler's formula. Its dual side is the claimed square.
+\end{proof}
+
+\begin{lemma}[Square deletion {\cite[Lem.~1]{BVO}}]\label{lem:erase}
+For a four-cycle $Z$ of a simple triangle-free cubic graph, the graph
+is Tait colorable if and only if deleting $V(Z)$ leaves a properly
+three-edge-colorable subcubic graph.
+\end{lemma}
+\begin{proof}
+Restriction gives one direction. Conversely extend the coloring up to
+the four free ends by assigning unused colors at their old vertices.
+The parity rule applies. A monochromatic word extends by alternating
+the other two colors on the square. A word with adjacent equal pairs
+also extends, since its successive partial sums from zero miss one
+element of the Klein group. Translating the partial sums by that
+element gives the four nonzero square colors. For an alternating word,
+exchange the two colors on one path between free ends. The word
+becomes monochromatic or has adjacent equal pairs.
+\end{proof}
+
+\begin{lemma}\label{lem:K5}
+In a smallest patch, the neighbors of each interior vertex of degree
+four, together with it, induce a $K_5$. Each such neighbor has degree
+at least six if interior and at least five if on the rim.
+\end{lemma}
+\begin{proof}
+The four incident triangles give a square in $Y$ avoiding $x,y$.
+If a link diagonal were missing, replace the four triangles by two
+using this diagonal. The patch stays simplicial. As above it now
+has a coloring allowing $m$ to be restored. Restricting away from
+the two new triangles would color the old graph minus its square,
+contrary to Lemma~\ref{lem:erase}. Hence both diagonals exist.
+
+Write $a,b,c,d$ for the cyclic link at the center $v$.
+Neither $abd$ nor $bcd$ can be a facial triangle. For example, at
+$a$ the former would close the link segment $b,v,d$ to a triangle,
+although $a$ also has neighbor $c$. In the link at $b$, the segment
+$a,v,c$ occurs and the vertex $d$ cannot be next to $a$ or $c$.
+A circular link therefore has length at least six, and an interval
+link has at least five vertices. The same applies at each neighbor.
+\end{proof}

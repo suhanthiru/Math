@@ -1,0 +1,24 @@
+{
+  "arrow": {
+    "centered": "support",
+    "grid": "support"
+  },
+  "directed": {
+    "centered": "balance",
+    "grid": "balance"
+  },
+  "indefinite_2": {
+    "centered": "minor_2",
+    "det_at_21_26_and_half": "-7162167157373807588297286837774329163777/49248956641657258486373394307201630208",
+    "grid": "minor_2"
+  },
+  "indefinite_3": {
+    "centered": "minor_3",
+    "det_at_21_26_and_half": "-75834238540452111938594174725462494124659087/3462398647735071900625995113373503410143232",
+    "grid": "minor_3"
+  },
+  "symmetric": {
+    "centered": "kernel",
+    "grid": "kernel"
+  }
+}

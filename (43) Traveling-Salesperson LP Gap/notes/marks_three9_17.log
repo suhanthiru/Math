@@ -1,0 +1,4 @@
+THREE n=17 k=9 all=9497528 nonempty=762263 cuts=780498 fast=486135 individual=0 missed=0 rows=778306 terms=5156346 pivots=25136060 slow=2501346 seconds=1833.00
+THREE_OK n=17 k=9 all=9497528 nonempty=762263 cuts=780498 one=746602 dist=778306 terms=5156346 maxterms=20 maxmass=4068 seconds=626.25
+THREE n=16 k=9 all=10241189 nonempty=542306 cuts=547515 fast=358535 individual=0 missed=0 rows=546874 terms=3504835 pivots=15586184 slow=1404148 seconds=710.04
+THREE_OK n=16 k=9 all=10241189 nonempty=542306 cuts=547515 one=537776 dist=546874 terms=3504835 maxterms=19 maxmass=1710 seconds=327.80

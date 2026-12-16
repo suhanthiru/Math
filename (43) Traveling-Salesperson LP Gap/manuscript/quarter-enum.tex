@@ -1,0 +1,156 @@
+\section{Local certificates on small pieces}\label{sec:quartic}
+
+We specify the proof carried by the data. The four ports of each
+vertex are ordered by edge index. The class of a two-element mask
+is determined by the partner of the first port, taking the complement
+if necessary. At a parent $p$ the four test inputs are $U$ and
+$S(i,1/6)$ for $i=0,1,2$.
+
+\begin{table}[ht]
+\centering\small
+\caption{Simple quartic graphs up to isomorphism. Columns at right
+describe the rooted certificates. A root record can serve more
+vertices via explicit automorphisms.}
+\label{tab:roots}
+\begin{tabular}{rrrrrr}
+\toprule
+Order & Connected & Prime & Root records & Local laws & Terms\\\midrule
+5&1&1&1&4&27\\
+6&1&1&1&10&56\\
+7&2&2&3&23&205\\
+8&6&5&10&81&691\\
+9&16&14&44&214&1\,938\\
+10&59&49&248&1\,276&12\,283\\
+11&265&227&1\,688&6\,991&76\,779\\
+12&1\,544&1\,354&13\,094&55\,703&658\,357\\
+13&10\,778&9\,722&114\,016&459\,456&6\,705\,185\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}\label{prop:rooted}
+Every prime piece of order at most 13 admits the rooted rule, for
+all parent vertices and all three input biases.
+\end{proposition}
+\begin{proof}
+For each recorded input and parent the certificate gives a list
+of laws. Each law is specified by terms $(w,F,A,B)$, of positive
+integer weight $w$ with total $W$. Choose a term proportionally to
+weight, then choose fairly between taking $F$ singly and $A$ doubly
+or taking its edge complement singly and $B$ doubly.
+The singles at $p$ are used only for conditioning on their parity.
+The checker \file{src/check_local.py} verifies all the following.
+\begin{enumerate}
+\item $F$ is even. The doubles are internal and avoid their own
+singles. Both resulting graphs are connected after deleting $p$.
+\item Every edge belongs to $A\cup B$ with total term weight at most
+$W/6$. Since $A\cap B=\varnothing$, its doubled probability is at
+most $1/12$ and its mean at most $2/3$.
+\item The four class weights at $p$, multiplied by six, are
+$W(2,2,2,0)$ for $U$, or $W(3,1,1,1)$ with the 3 at the bias
+for a biased input. Complement symmetry checks the whole law.
+\item At each child the arithmetic conditions on $d,y_i$ in
+\cref{sec:rules} hold with at least one vanishing $y_i$.
+The set of all such $i$ is the set of requests served there.
+\end{enumerate}
+Consequently each law serves a Cartesian product of request sets.
+The checker branches on each of the three possible requests at one
+child at a time, retaining precisely the laws still applicable.
+A branch is finished when a surviving law accepts all remaining
+choices. Absence of a surviving law is failure. This proves coverage
+of the product even when no single law works for all assignments.
+Explicit permutations preserving the edge sets take the recorded
+parents onto all vertices, with the biases permuted accordingly.
+The positive checks are summarized in \cref{tab:roots}. The proof
+of input completeness follows below.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\caption{Center certificates. The middle method uses complementary
+two-factors. The last two columns describe the alternative tables.}
+\label{tab:center}
+\begin{tabular}{rrrrrr}
+\toprule
+Order & Connected & Prime & Two-factor laws & Exceptions & Table terms\\\midrule
+14&88\,168&81\,305&81\,304&1&6\\
+15&805\,491&755\,643&754\,917&726&89\,148\\
+16&8\,037\,418&7\,635\,677&7\,635\,674&3&54\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}\label{prop:center}
+Every prime piece of order at most 16 can serve as a center with
+arbitrary requests at all vertices.
+\end{proposition}
+\begin{proof}
+Use \cref{prop:rooted} and \cref{lem:compose} through order 13.
+For the next three orders the first test gives an integer-weighted
+mixture of two-factors. For a chosen term take the factor or its
+complement fairly. The program \file{src/check_center.c} verifies
+degree two, that each pairing at each vertex has weight exactly
+one third, and that for \emph{both} choices the contracted graph
+satisfies the six-tree partition inequalities. It enumerates
+partitions of the cycles into blocks, giving consecutive numbers to
+the blocks in order of first appearance. Thus the argument of
+\cref{sec:color} gives a center with output $U$. For every exception
+the second test checks a local table exactly as in
+\cref{prop:rooted}, now on the full graph with no parent. The
+program \file{src/center_aux.py} matches the exception list in order
+and requires exhaustion. See \cref{tab:center}. These are counts
+for this certificate scheme. An exception need not preclude all
+two-factor rules.
+\end{proof}
+
+\subsection{Why no prime piece is missing}
+Start with connected simple quartics from \texttt{genquarticg}
+\cite{nauty}. The proof of completeness uses the following separate
+check. For each list, verify the graph predicates and compute a
+canonical code and automorphism order. Start with one cell and
+refine ordered cells by neighbor counts in a splitter, ordering
+subcells by count. At stability take a smallest nonsingleton cell,
+breaking ties by cell order, and try each member as its first
+singleton, recursively. At discrete leaves minimize the full
+adjacency code. This search commutes with relabeling. Its minimum
+is attained exactly $|\operatorname{Aut}H|$ times. Indeed any two
+orders giving the same code differ by an automorphism, and the
+leaf order determines the individualizations. Twin vertices
+interchangeable by a transposition may be processed together,
+multiplying the leaf counts accordingly. Check pairwise distinctness
+of the canonical codes.
+
+Independently count labeled quartics $a_r$ by a degree recursion.
+Given a fixed sequence on fixed labels, remove one vertex of maximum
+degree $d$. If the remaining classes of degree $j$ have sizes $c_j$,
+sum over the choices of $b_j$ neighbors in each class satisfying
+$\sum b_j=d$. Decrement the selected degrees and recurse with
+coefficient $\prod_j\binom{c_j}{b_j}$. Ignore vertices of resulting
+degree zero, count the empty sequence once and infeasible sequences
+zero. Now count connected labeled graphs by
+\[
+ a_r^*=a_r-\sum_{s=5}^{r-1}\binom{r-1}{s-1}a_s^*a_{r-s}.
+\]
+This classifies the component of one distinguished vertex.
+In every order tested the result equals
+$\sum_H r!/|\operatorname{Aut}H|$, proving completeness.
+
+Through order 16, \file{src/cover.c} and \file{src/quartic.py}
+check these counts and extract the prime graphs by cut tests.
+For orders through 13, \file{src/census.py} separately tests all
+nontrivial cuts, matches the prime sublist bijectively with the
+table inputs, and checks every vertex permutation giving the match.
+For 14--16 the ordered prime stream is used directly, with a SHA-256
+checksum to identify it.
+
+\input{large-centers}
+\begin{proof}[Proof of \cref{thm:main}]
+The integral and two-vertex cases have already been handled.
+By \eqref{eq:mass} there is at most one piece of order greater
+than 13. Root the tree there if it exists and anywhere otherwise.
+Through center order 16, \cref{prop:center} applies, with
+\cref{prop:rooted} and \cref{lem:binary} at the other pieces.
+\largerootproof
+Restore all unit paths by binary splits. The assertion follows from
+\cref{lem:compose}.
+\end{proof}

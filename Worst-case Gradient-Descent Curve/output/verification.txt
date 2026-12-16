@@ -1,0 +1,11 @@
+THG-Conjecture-3.zip 201 payloads OK
+THG-referee-audit.zip 115 payloads OK
+THG-independent.zip 43 payloads OK
+All 359 archived payloads agree with the workspace.
+Five source files and 102 lines of external target definitions agree.
+Each transcript reports proofs of Referee.Source.Claim and Referee.Source.Tight.
+Frozen statement is byte-identical in both streams.
+Matched bytes 91896972 SHA256 1f8f1d5342075b07c2454b392c44cc2294b56fcf8179671617accb025ec688ba
+THG-referee-proof.ndjson.gz 175017836 expanded bytes OK
+THG-independent-proof.ndjson.gz 153334001 expanded bytes OK
+Integrity and target comparison complete. No type checker was invoked by this command.

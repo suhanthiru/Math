@@ -1,0 +1,25 @@
+t 4 14 36 proper 3 alts 1
+cols 28
+4 Optimization terminated successfully. (HiGHS Status 7: Optimal) 2.0
+4 Optimization terminated successfully. (HiGHS Status 7: Optimal) -2.0
+4 The problem is unbounded. (HiGHS Status 10: model_status is Unbounded; primal_status is Feasible) None
+t 5 50 138 proper 6 alts 1
+cols 139
+5 Optimization terminated successfully. (HiGHS Status 7: Optimal) 2.0
+5 Optimization terminated successfully. (HiGHS Status 7: Optimal) -2.0
+5 The problem is unbounded. (HiGHS Status 10: model_status is Unbounded; primal_status is None) None
+t 6 141 409 proper 10 alts 1
+cols 576
+6 Optimization terminated successfully. (HiGHS Status 7: Optimal) 2.0
+6 Optimization terminated successfully. (HiGHS Status 7: Optimal) -2.0
+6 The problem is unbounded. (HiGHS Status 10: model_status is Unbounded; primal_status is None) None
+t 7 469 1372 proper 20 alts 1
+cols 3078
+7 Optimization terminated successfully. (HiGHS Status 7: Optimal) 2.0
+7 Optimization terminated successfully. (HiGHS Status 7: Optimal) -2.0
+7 The problem is unbounded. (HiGHS Status 10: model_status is Unbounded; primal_status is None) None
+t 8 1421 4221 proper 36 alts 1
+cols 16160
+8 Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None) None
+8 Optimization terminated successfully. (HiGHS Status 7: Optimal) -1.999999999999988
+8 Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None) None

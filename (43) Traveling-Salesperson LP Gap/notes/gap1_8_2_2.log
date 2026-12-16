@@ -1,0 +1,19 @@
+rays 1 320
+rays 2 544
+rays 3 720
+rays 4 1166
+rays 5 1484
+rays 6 3212
+rays 7 3300
+rays 8 3204
+rays 9 4260
+rays 10 5316
+rays 11 6176
+rays 12 7036
+rays 13 9660
+rays 14 10260
+rays 15 13244
+rays 16 12270
+rays 17 14231
+rays 18 11982
+GAP_STRIP 1/8 2 2 vertices 11982 covered 11982 failed 0 seconds 112.09

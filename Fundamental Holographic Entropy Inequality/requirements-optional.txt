@@ -1,0 +1,4 @@
+# Not used by verify_t8.py, replay.py or check_lean.py.
+numpy==2.5.4
+python-sat==1.9.dev27
+zstandard==0.26.0

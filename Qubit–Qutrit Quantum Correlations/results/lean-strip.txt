@@ -1,0 +1,6 @@
+'CQC.Strip.quartic_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CQC.Strip.two_signals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CQC.Strip.one_sided_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CQC.Strip.strict_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CQC.Strip.positive_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CQC.Strip.one_surviving_ray' depends on axioms: [propext, Classical.choice, Quot.sound]

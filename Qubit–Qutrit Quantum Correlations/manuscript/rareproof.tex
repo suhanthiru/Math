@@ -1,0 +1,299 @@
+\section{No violations near any product}\label{sec:rareproof}
+
+We now resolve the two-qubit test left by Theorem~\ref{thm:edge}.
+The following statement concerns an external reference state, which
+can differ arbitrarily from the marginal of the input state.
+
+\begin{theorem}[Two selected outcomes]\label{thm:rare}
+Let $\alpha$ be a faithful qubit state with both complementary biases
+nonzero. Let $q,r$ be two unit vectors in a second qubit with
+$|\langle q,r\rangle|^2=1/3$. Then
+\[
+        \Lambda_\alpha(q,r)<1 .
+\]
+In other words there is a constant $\theta<1$ depending on $\alpha$
+such that, for every two-qubit state $\Psi$,
+\begin{equation}\label{eq:rarefull}
+ \begin{split}
+ & p_q D_2(\mathbb E_\Psi[Z\mid q]\Vert z)
+    +p_r D_2(\mathbb E_\Psi[X\mid r]\Vert x)\\
+ &\hspace{4em}\le \theta
+       \left(I(A:B)_\Psi+D(\Psi_A\Vert\alpha)\right).
+ \end{split}
+\end{equation}
+Here $p_q,p_r$ are probabilities for $\Psi_B$ and $z,x$ are biases
+of $\alpha$. Each setting contributes just its selected outcome.
+\end{theorem}
+
+\begin{corollary}[Uniform product neighborhood]\label{cor:uniformproduct}
+There is a constant $c>0$ such that in dimension $2\times3$,
+\[
+       I(A:B)_\rho<c\quad\Longrightarrow\quad G\ge0 .
+\]
+For every $\eta>0$ there are also $c_\eta>0$ and $\theta_\eta<1$
+such that $\min\{|x|,|z|\}\ge\eta$ and $I(A:B)_\rho<c_\eta$
+imply $I_Q+I_R\le\theta_\eta I(A:B)_\rho$.
+\end{corollary}
+
+\begin{proof}[Deduction of the corollary]
+For the second assertion consider any sequence of nonproducts
+with both absolute biases at least $\eta$ and mutual information
+tending to zero. Pass to a convergent subsequence. The limit is a
+product. When its Alice marginal is faithful, the splitting argument
+of Theorem~\ref{thm:edge} bounds the upper limit of the ratio
+strictly below one, using Theorem~\ref{thm:rare} if the two absent
+outcomes occur. For a pure limiting Alice marginal, the two
+$b$ coefficients in \eqref{eq:cap} stay bounded whereas
+$T(\|r\|^2)\to\infty$. Apply the relative entropy comparisons
+there separately to the two conditional ensembles. Each measured
+information is $o(I(A:B))$. Thus compactness proves the second
+assertion. Take $\eta$ in the strip of Theorem~\ref{thm:strip}
+to obtain the first.
+\end{proof}
+
+Consequently the infimum of the quantum mutual information of
+any counterexamples is strictly positive. Together with
+Theorem~\ref{thm:strip}, this removes all the product and fair
+readout limits. These compactness arguments do not assign numerical
+values to the widths.
+
+\subsection{Two different costs for changing a qubit bias}
+
+We prove Theorem~\ref{thm:rare} in several steps. Flip Alice's signs
+so $x,z>0$. Let $E$ be the remainder defined in
+Section~\ref{sec:small}, now at this external $(x,z)$.
+Use
+\[
+ w(x,z)=T(x^2+z^2)-T(x^2),\qquad k=43/200.
+\]
+For clarity $w(x,z)$ always multiplies the square of a change
+in the \emph{first} coordinate. We will use the following estimates.
+\begin{lemma}\label{lem:direction}
+For all points $(x+d,z+e)$ of the closed disk,
+\begin{align}
+ E(d,e)+D_2(z+e\Vert z)&\ge w(x,z)d^2/2, \label{eq:commonstrong}\\
+ 2 E(d,e)&\ge-kd^2. \label{eq:capE}
+\end{align}
+Also $E(d,e)\ge0$ if $de\ge0$, strictly unless $d=e=0$.
+If $0<x,z\le16/25$, one can replace $k$ in \eqref{eq:capE} by
+the smaller of $k$ and the following coefficient, according
+to the sign of the change:
+\begin{align}
+ d<0:\quad
+ L(x,z)&=
+ \begin{cases}
+ \displaystyle\frac{11z}{10(1-x^2)},&z\le1/10,\\[4pt]
+ \displaystyle\frac{3z}{4(1+3z/2+3z^2/10)
+                      (1-16x^2/25+2zx^2/5)},&z>1/10,
+ \end{cases} \label{eq:dec}\\
+ d>0:\quad M(x^2,z^2)&=\frac{(1+x^2/5)z^2}
+ {(1-x^2)[1+(45+31x^2+21z^2)z^2/25]} .\label{eq:inc}
+\end{align}
+\end{lemma}
+\begin{proof}
+For \eqref{eq:commonstrong} fix the first coordinate $t=x+d$.
+Use the common-field minimization of Section~\ref{sec:tracial}
+in the other coordinate with field $b=zT(x^2+z^2)$.
+The left side is at least
+$g_b(t)-g_b(x)-g_b'(x)(t-x)$ by minimization, with equality
+at the mean. In fact $g_b$ is convex as a function of $t^2$.
+To see this put $p=t^2$ and $s=p+b^2/T(s)^2$. The derivative
+in $p$ is $[T(s)-T(p)]/2$ by the defining stationarity.
+It is nondecreasing since
+\[
+ \frac1{T'(p)}-\frac1{T'(s)}\ge
+ 2\int_p^s\frac{du}{T(u)}\ge\frac{2(s-p)}{T(s)} .
+\]
+The first step follows from $T''T\ge2(T')^2$ by
+Cauchy--Schwarz in the integral for $T$. Differentiating
+$s=p+b^2/T(s)^2$ gives the asserted sign.
+The tangent at $x^2$ proves \eqref{eq:commonstrong}.
+
+The positive series of $k_0$ consists of monomials $c_{ij}x^{2i}z^{2j}$
+with $i,j\ge1$. On the nonnegative quadrant its second partials,
+including the mixed one, are nonnegative. This proves the
+same-sign assertion by integration when the new point is
+nonnegative. If both coordinates decrease, replacing any negative
+endpoint coordinate by zero decreases the tangent remainder,
+so the same proof applies. Strictness follows already from the
+single-coordinate second derivatives at the starting point.
+The proof of the three directional bounds is given in
+Appendix~\ref{sec:rarecurve}.
+\end{proof}
+
+\subsection{Two crossed estimates on the small space}
+
+Write $\beta=\Psi_B$, $a=\langle q|\beta|q\rangle$,
+$b=\langle r|\beta|r\rangle$ and take unit orthogonal complements
+$q',r'$ in the second qubit. We assume $\beta$ faithful for now.
+Use $P,U,R_0,V$ for the conditional deviations as in
+Section~\ref{sec:small}, subtracting the external reference
+biases. Define
+\[
+ K=\Tr_A[((X-xI)\otimes I)\Psi],\qquad
+ P'=\mathbb E_\Psi[X\mid q']-x,
+\]
+so the tests of $K$ on $q,r,q'$ give $aP,bR_0,(1-a)P'$.
+Denote the right side of \eqref{eq:rarefull} at $\theta=1$ less
+its left side by $H$. Then
+\begin{equation}\label{eq:rareone}
+ 2H\ge 2aE(P,U)+
+ \underbrace{\mathcal K_\beta(K)-bR_0^2
+        +w(x,z)(1-a)(P')^2}_{N_q}.
+\end{equation}
+There is a second bound with $q,r$ and $X,Z$ interchanged.
+In it $P$ becomes $V$, $U$ becomes $R_0$, and the function
+$E$ is taken at $(z,x)$.
+
+Indeed the crossed pinching with $q,q'$ and $X$ gives
+\[
+ M_\alpha(\Psi)\ \ge\
+ \sum_{j=q,q'} p_j
+ \big[D(\tau_j\Vert\alpha)-D_2(x_j\Vert x)\big]
+ +I(X:B)_\Psi+D_2(\Tr\Psi_A X\Vert x),
+\]
+where $\tau_j$ is the conditional qubit and $x_j$ its $X$ bias.
+This is the usual crossed inequality with the marginal relative
+entropies added and subtracted. The conditional quantum terms
+may be bounded below by projecting the two qubits $\tau_j,\alpha$
+onto the real disk, by conjugation averaging. After subtracting
+the selected $Z$ contribution, the two terms in the sum are
+bounded using $E$ and \eqref{eq:commonstrong}, respectively.
+For the rest, subtract the selected $X$ term. What remains is
+the information loss from measuring $r,r'$ in $I(X:B)$ plus
+$(1-b)D_2(\mathbb E[X\mid r']\Vert x)$. Apply
+Lemma~\ref{lem:metric} and $2D_2(t\Vert x)\ge(t-x)^2$.
+The difference between the two quadratic forms in
+\eqref{eq:loss2} does not change when centering at $x$
+instead of the actual mean, since $\Omega_\beta(I)=\beta$.
+This proves \eqref{eq:rareone} and also $N_q\ge0$.
+
+\subsection{A real matrix test for the second qubit}
+Put
+\begin{equation}\label{eq:raregeom}
+ \begin{gathered}
+ u=a+3b-2,\quad v=3a+b-2,\quad
+ \lambda=u^2/24,\quad \nu=v^2/24,\quad
+ D=(a+b-2/3)/2+uv/24,\\
+ 3\lambda\le a(1-a),\qquad 3\nu\le b(1-b).
+ \end{gathered}
+\end{equation}
+The Gram matrix of $P_q,P_r,P_{q'}$ in the $\Omega_\beta$
+form is bounded above in positive semidefinite order by
+\begin{equation}\label{eq:realgram}
+ \begin{pmatrix}
+ a-\lambda&D&\lambda\\
+ D&b-\nu&b-D\\
+ \lambda&b-D&1-a-\lambda
+ \end{pmatrix}.
+\end{equation}
+Here is a direct derivation. The Bloch axes of $P_q,P_r$ have
+inner product $-1/3$. Take their two-dimensional coordinates
+to be $(1,0),(-1/3,2\sqrt2/3)$. The first two coordinates
+of $\beta$'s Bloch vector $h$ are $2a-1,u/\sqrt2$.
+In the coordinates starting from the second axis toward the
+first they are $2b-1,v/\sqrt2$. This proves the last two
+inequalities in \eqref{eq:raregeom}. For a test
+$J=cI+j\cdot\boldsymbol\sigma/2$, where $\boldsymbol\sigma$
+denotes the Pauli triple, one has
+\[
+ \Tr\beta J^2-\Tr J\Omega_\beta(J)
+ =\delta(\|h\|^2)\|h\times j\|^2/4 .
+\]
+This follows by diagonalizing $\beta$, as in
+Section~\ref{sec:anchors}. Keep just the component perpendicular
+to the two axes and use $\delta\ge1/3$. Subtract this lower
+bound from the arithmetic form $\Tr\beta J^2$, whose $q,r$
+entry is $(a+b-2/3)/2$. The result is \eqref{eq:realgram}.
+In particular this estimate allows arbitrary imaginary entries
+in $\beta$.
+
+For $\ell\in(0,1)$ and $w\ge0$ define $J=w/[1-a+(1-a-\lambda)w]$
+and the following strict test, with entries from
+\eqref{eq:raregeom}:
+\begin{equation}\label{eq:raretest}
+ \mathcal T(a,b;\ell,w):\quad
+ [a(1-\ell)+\ell\lambda+\ell J\lambda^2]\,[\nu+J(b-D)^2]
+      >\ell[D-J\lambda(b-D)]^2 .
+\end{equation}
+If this test holds with $w\le w(x,z)$, then
+\begin{equation}\label{eq:Npay}
+              N_q > a\ell P^2\qquad(P\ne0).
+\end{equation}
+Indeed add $w(\Tr K P_{q'})^2/(1-a)$ to $\mathcal K_\beta(K)$.
+The dual form decreases by a rank-one correction. Its Gram
+matrix on the first two tests is bounded above by
+\[
+ B=\begin{pmatrix}a-\lambda&D\\D&b-\nu\end{pmatrix}
+       -J\binom{\lambda}{b-D}\begin{pmatrix}\lambda&b-D\end{pmatrix}.
+\]
+To justify the use of the upper bound, the corrected dual
+form on $H_0$ is the minimum over real $t$ of
+$\Tr (H_0+tP_{q'})\Omega_\beta(H_0+tP_{q'})+(1-a)t^2/w$,
+by completing the square. Use \eqref{eq:realgram} before
+minimizing. For $w=0$ take $t=0$. Now
+\eqref{eq:raretest} is exactly the determinant test for
+$\diag(a/\ell,b)-B$ to be positive definite, since the first
+diagonal entry is positive. Test on $\ell P P_q+R_0P_r$
+and complete the square against $K$ to get \eqref{eq:Npay}.
+The comparison persists for smaller $\ell$ and larger $w$.
+Also $N_q>0$ whenever $P\ne0$. Indeed with $w=w(x,z)>0$
+the test holds for sufficiently small positive $\ell$.
+If $\nu=0$ then $D=b/3$, so $\nu+J(b-D)^2>0$ even then.
+
+\begin{lemma}[Opposite directions]\label{lem:opposite}
+Suppose $0<a,b<1$ satisfy \eqref{eq:raregeom} with $D>0$.
+If $x,z\le16/25$ then at least one of the following tests holds:
+\begin{align}
+ &\mathcal T(a,b;\min(k,L(x,z)),\,w(x,z)),\notag\\
+ &\mathcal T(b,a;\min(k,M(z^2,x^2)),\,w(z,x)).
+ \label{eq:opp_tests}
+\end{align}
+If either bias is at least $16/25$, at least one test holds
+with both coefficients set to $k$.
+\end{lemma}
+The verification over four real variables, including the
+scaling for small $x$, is given in Appendix~\ref{sec:rarecurve}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:rare}]
+By the attainment statement of Theorem~\ref{thm:edge}, it
+suffices to rule out $H\le0$ with $M_\alpha(\Psi)>0$.
+Both selected terms must be positive by the strict marginal
+contractions $\eta_J(\alpha)<1$ there. Thus $U,R_0\ne0$.
+
+If $\beta$ has rank one then $\Psi$ is a product, say
+$\tau\otimes\beta$. Since $a+b\le1+1/\sqrt3<1+18/23$,
+the supporting plane argument for Lemma~\ref{lem:weighted}
+at $\alpha$ with weights $a,b$ gives
+\[
+ D(\tau\Vert\alpha)>
+    aD_2(\Tr\tau Z\Vert z)+bD_2(\Tr\tau X\Vert x)
+\]
+for every $\tau\ne\alpha$. This is a contradiction.
+
+For faithful $\beta$, \eqref{eq:rareone} and its transpose,
+the same-sign assertion and \eqref{eq:Npay} for small $\ell$
+show $PU<0$ and $R_0 V<0$. Neither test at $\ell=k,w=0$
+can hold, by \eqref{eq:capE}. In particular
+\[
+ D^2\ge (157a/43+\lambda)\nu,\qquad
+ D^2\ge (157b/43+\nu)\lambda .
+\]
+In fact $D>0$. Otherwise
+$D=a/3+(4+v)u/24=b/3+(4+u)v/24$ gives $u,v<0$.
+Thus $D^2\le (2/3)\min(\lambda,\nu)$.
+It follows that $a+b\le4\cdot43/(3\cdot157)$, impossible
+since the least eigenvalue of $P_q+P_r$ is $1-1/\sqrt3$.
+
+Now $P$ and $R_0$ must have the same sign.
+If $P R_0<0$, test the unpenalized form against
+$P P_q+R_0 P_r$. By \eqref{eq:realgram} its dual squared norm
+is at most $aP^2+bR_0^2$, so $\mathcal K_\beta(K)\ge
+aP^2+bR_0^2$. This contradicts \eqref{eq:rareone} and
+\eqref{eq:capE}. Hence $P$ and $V$ have opposite signs.
+Exchange the two settings if necessary so $P<0<V$.
+Lemma~\ref{lem:opposite} now gives a strict test in at least
+one of the two directions, contradicting \eqref{eq:rareone}
+or its transpose by Lemma~\ref{lem:direction} and
+\eqref{eq:Npay}.
+\end{proof}

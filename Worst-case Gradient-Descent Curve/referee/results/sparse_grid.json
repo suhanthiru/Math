@@ -1,0 +1,14 @@
+[
+  {
+    "endpoint": 2,
+    "nodes": 225,
+    "positive_definite_coefficient_matrices": 225,
+    "strict_scalar_coefficients": 3150
+  },
+  {
+    "endpoint": 3,
+    "nodes": 225,
+    "positive_definite_coefficient_matrices": 225,
+    "strict_scalar_coefficients": 3150
+  }
+]

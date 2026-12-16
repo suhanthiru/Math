@@ -1,0 +1,8 @@
+Q=4 sides=3036 internal=690 init=1387909
+orbits=30103
+round=1 alive=3621497 orbits=9262 removed=5595799 root=1 elapsed=16.191
+round=2 alive=1944701 orbits=4348 removed=1676796 root=1 elapsed=26.732
+round=3 alive=1412261 orbits=2978 removed=532440 root=1 elapsed=34.245
+round=4 alive=685593 orbits=1378 removed=726668 root=1 elapsed=47.921
+round=5 alive=17969 orbits=41 removed=667624 root=1 elapsed=58.431
+round=6 alive=0 orbits=0 removed=17969 root=0 elapsed=65.183

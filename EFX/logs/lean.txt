@@ -1,0 +1,2 @@
+'EFX.favorites' depends on axioms: [propext]
+'EFX.commonBlock' depends on axioms: [propext]

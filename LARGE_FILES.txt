@@ -1,0 +1,128 @@
+(43) Traveling-Salesperson LP Gap/cert/balanced/8_14.bal.gz
+(43) Traveling-Salesperson LP Gap/cert/balanced/8_15.bal.gz
+(43) Traveling-Salesperson LP Gap/cert/balanced/8_16.bal.gz
+(43) Traveling-Salesperson LP Gap/cert/balanced/9_13.bal.gz
+(43) Traveling-Salesperson LP Gap/cert/balanced/9_14.bal.gz
+(43) Traveling-Salesperson LP Gap/cert/balanced/9_15.bal.gz
+(43) Traveling-Salesperson LP Gap/cert/balanced/9_16.bal.gz
+(43) Traveling-Salesperson LP Gap/cert/balanced/9_17.bal.gz
+(43) Traveling-Salesperson LP Gap/cert/balanced/9_18.bal.gz
+(43) Traveling-Salesperson LP Gap/cert/center15.txt.gz
+(43) Traveling-Salesperson LP Gap/cert/center16.txt.gz
+(43) Traveling-Salesperson LP Gap/cert/large/q17_00of01.col.gz
+(43) Traveling-Salesperson LP Gap/cert/large/q18_00of32.col.gz
+(43) Traveling-Salesperson LP Gap/cert/large/q18_01of32.col.gz
+(43) Traveling-Salesperson LP Gap/cert/large/q18_02of32.col.gz
+(43) Traveling-Salesperson LP Gap/cert/large/q18_03of32.col.gz
+(43) Traveling-Salesperson LP Gap/cert/large/q18_04of32.col.gz
+(43) Traveling-Salesperson LP Gap/cert/large/q18_05of32.col.gz
+(43) Traveling-Salesperson LP Gap/cert/large/q18_06of32.col.gz
+(43) Traveling-Salesperson LP Gap/cert/large/q18_07of32.col.gz
+(43) Traveling-Salesperson LP Gap/cert/large/q18_08of32.col.gz
+(43) Traveling-Salesperson LP Gap/cert/large/q18_09of32.col.gz
+(43) Traveling-Salesperson LP Gap/cert/large/q18_10of32.col.gz
+(43) Traveling-Salesperson LP Gap/cert/large/q18_11of32.col.gz
+(43) Traveling-Salesperson LP Gap/cert/large/q18_12of32.col.gz
+(43) Traveling-Salesperson LP Gap/cert/large/q18_13of32.col.gz
+(43) Traveling-Salesperson LP Gap/cert/large/q18_14of32.col.gz
+(43) Traveling-Salesperson LP Gap/cert/large/q18_15of32.col.gz
+(43) Traveling-Salesperson LP Gap/cert/large/q18_16of32.col.gz
+(43) Traveling-Salesperson LP Gap/cert/large/q18_17of32.col.gz
+(43) Traveling-Salesperson LP Gap/cert/large/q18_18of32.col.gz
+(43) Traveling-Salesperson LP Gap/cert/large/q18_19of32.col.gz
+(43) Traveling-Salesperson LP Gap/cert/large/q18_20of32.col.gz
+(43) Traveling-Salesperson LP Gap/cert/large/q18_21of32.col.gz
+(43) Traveling-Salesperson LP Gap/cert/large/q18_22of32.col.gz
+(43) Traveling-Salesperson LP Gap/cert/large/q18_23of32.col.gz
+(43) Traveling-Salesperson LP Gap/cert/large/q18_24of32.col.gz
+(43) Traveling-Salesperson LP Gap/cert/large/q18_25of32.col.gz
+(43) Traveling-Salesperson LP Gap/cert/large/q18_26of32.col.gz
+(43) Traveling-Salesperson LP Gap/cert/large/q18_27of32.col.gz
+(43) Traveling-Salesperson LP Gap/cert/large/q18_28of32.col.gz
+(43) Traveling-Salesperson LP Gap/cert/large/q18_29of32.col.gz
+(43) Traveling-Salesperson LP Gap/cert/large/q18_30of32.col.gz
+(43) Traveling-Salesperson LP Gap/cert/large/q18_31of32.col.gz
+(43) Traveling-Salesperson LP Gap/cert/marked/8_14.mark.gz
+(43) Traveling-Salesperson LP Gap/cert/marked/8_15.mark.gz
+(43) Traveling-Salesperson LP Gap/cert/marked/8_16.mark.gz
+(43) Traveling-Salesperson LP Gap/cert/marked/9_13.mark.gz
+(43) Traveling-Salesperson LP Gap/cert/marked/9_14.mark.gz
+(43) Traveling-Salesperson LP Gap/cert/marked/9_15.mark.gz
+(43) Traveling-Salesperson LP Gap/cert/rooted13.jsonl.gz
+(43) Traveling-Salesperson LP Gap/cert/roots/q14_00of08.jsonl.gz
+(43) Traveling-Salesperson LP Gap/cert/roots/q14_01of08.jsonl.gz
+(43) Traveling-Salesperson LP Gap/cert/roots/q14_02of08.jsonl.gz
+(43) Traveling-Salesperson LP Gap/cert/roots/q14_03of08.jsonl.gz
+(43) Traveling-Salesperson LP Gap/cert/roots/q14_04of08.jsonl.gz
+(43) Traveling-Salesperson LP Gap/cert/roots/q14_05of08.jsonl.gz
+(43) Traveling-Salesperson LP Gap/cert/roots/q14_06of08.jsonl.gz
+(43) Traveling-Salesperson LP Gap/cert/roots/q14_07of08.jsonl.gz
+(43) Traveling-Salesperson LP Gap/cert/sparse/9_13.pack.gz
+(43) Traveling-Salesperson LP Gap/cert/sparse/9_14.pack.gz
+(43) Traveling-Salesperson LP Gap/cert/sparse/9_15.pack.gz
+(43) Traveling-Salesperson LP Gap/cert/sparse/9_16.pack.gz
+(43) Traveling-Salesperson LP Gap/cert/sparse/9_17.pack.gz
+(43) Traveling-Salesperson LP Gap/cert/sparse/9_18.pack.gz
+(43) Traveling-Salesperson LP Gap/cert/three/9_17.three.gz
+(43) Traveling-Salesperson LP Gap/data/augmented/9_17.txt
+(43) Traveling-Salesperson LP Gap/data/augmented/9_18.txt
+(43) Traveling-Salesperson LP Gap/data/cores/9_14.txt
+(43) Traveling-Salesperson LP Gap/data/cores/9_15.txt
+(43) Traveling-Salesperson LP Gap/data/cores/9_16.txt
+(43) Traveling-Salesperson LP Gap/data/cores/9_17.txt
+(43) Traveling-Salesperson LP Gap/data/cores/9_18.txt
+(43) Traveling-Salesperson LP Gap/data/quartic/q16.g6.gz
+(43) Traveling-Salesperson LP Gap/data/quartic/q17_00of01.g6.gz
+(43) Traveling-Salesperson LP Gap/data/quartic/q18_00of32.g6.gz
+(43) Traveling-Salesperson LP Gap/data/quartic/q18_01of32.g6.gz
+(43) Traveling-Salesperson LP Gap/data/quartic/q18_02of32.g6.gz
+(43) Traveling-Salesperson LP Gap/data/quartic/q18_03of32.g6.gz
+(43) Traveling-Salesperson LP Gap/data/quartic/q18_04of32.g6.gz
+(43) Traveling-Salesperson LP Gap/data/quartic/q18_05of32.g6.gz
+(43) Traveling-Salesperson LP Gap/data/quartic/q18_06of32.g6.gz
+(43) Traveling-Salesperson LP Gap/data/quartic/q18_07of32.g6.gz
+(43) Traveling-Salesperson LP Gap/data/quartic/q18_08of32.g6.gz
+(43) Traveling-Salesperson LP Gap/data/quartic/q18_09of32.g6.gz
+(43) Traveling-Salesperson LP Gap/data/quartic/q18_10of32.g6.gz
+(43) Traveling-Salesperson LP Gap/data/quartic/q18_11of32.g6.gz
+(43) Traveling-Salesperson LP Gap/data/quartic/q18_12of32.g6.gz
+(43) Traveling-Salesperson LP Gap/data/quartic/q18_13of32.g6.gz
+(43) Traveling-Salesperson LP Gap/data/quartic/q18_14of32.g6.gz
+(43) Traveling-Salesperson LP Gap/data/quartic/q18_15of32.g6.gz
+(43) Traveling-Salesperson LP Gap/data/quartic/q18_16of32.g6.gz
+(43) Traveling-Salesperson LP Gap/data/quartic/q18_17of32.g6.gz
+(43) Traveling-Salesperson LP Gap/data/quartic/q18_18of32.g6.gz
+(43) Traveling-Salesperson LP Gap/data/quartic/q18_19of32.g6.gz
+(43) Traveling-Salesperson LP Gap/data/quartic/q18_20of32.g6.gz
+(43) Traveling-Salesperson LP Gap/data/quartic/q18_21of32.g6.gz
+(43) Traveling-Salesperson LP Gap/data/quartic/q18_22of32.g6.gz
+(43) Traveling-Salesperson LP Gap/data/quartic/q18_23of32.g6.gz
+(43) Traveling-Salesperson LP Gap/data/quartic/q18_24of32.g6.gz
+(43) Traveling-Salesperson LP Gap/data/quartic/q18_25of32.g6.gz
+(43) Traveling-Salesperson LP Gap/data/quartic/q18_26of32.g6.gz
+(43) Traveling-Salesperson LP Gap/data/quartic/q18_27of32.g6.gz
+(43) Traveling-Salesperson LP Gap/data/quartic/q18_28of32.g6.gz
+(43) Traveling-Salesperson LP Gap/data/quartic/q18_29of32.g6.gz
+(43) Traveling-Salesperson LP Gap/data/quartic/q18_30of32.g6.gz
+(43) Traveling-Salesperson LP Gap/data/quartic/q18_31of32.g6.gz
+(43) Traveling-Salesperson LP Gap/data/supports/9_13.g6
+(43) Traveling-Salesperson LP Gap/data/supports/9_14.g6
+(43) Traveling-Salesperson LP Gap/data/supports/9_15.g6
+(43) Traveling-Salesperson LP Gap/data/supports/9_16.g6
+(43) Traveling-Salesperson LP Gap/data/vertices13.txt
+Gastineau–Togni’s/results/bridges24.tsv
+Hoffmann–Ostenhof’s/data/tables/cub22.g6.gz.tsv.gz
+Ramsey Number R(5,5)/glue45/pairs.txt
+Ramsey Number R(5,5)/glue45/pass.txt
+Turán’s Tetrahedron Conjecture/correia/hosts.txt
+Turán’s Tetrahedron Conjecture/extension/variations/scores.npy
+Turán’s Tetrahedron Conjecture/october/cache/candidate.bin
+Turán’s Tetrahedron Conjecture/october/scores.txt
+Ulrigg’s Genus-Two Snark/data/hog/34.04.sn.cyc4.g6.gz
+Ulrigg’s Genus-Two Snark/data/hog/36.04.sn.cyc4.g6.gz
+Ulrigg’s Genus-Two Snark/data/hog/38.05.sn.cyc4.g6.xz
+Ulrigg’s Genus-Two Snark/data/hog/38.05.sn.cyc5.g6.gz
+Ulrigg’s Genus-Two Snark/results/kept36.txt
+Ulrigg’s Genus-Two Snark/results/kept38.txt
+Worst-case Gradient-Descent Curve/output/THG-independent-proof.ndjson.gz
+Worst-case Gradient-Descent Curve/output/THG-referee-proof.ndjson.gz

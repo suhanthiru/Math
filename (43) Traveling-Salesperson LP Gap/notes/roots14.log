@@ -1,0 +1,105 @@
+PROPOSAL 6 ROOT_FAST n=14 first=60978 end=71141 rejected=0,368,349,499 graphs_left=230 modes=564938,2367,607 terms=13701579 peak=33 steps=25314038 seconds=250.248
+PROPOSAL 2 ROOT_FAST n=14 first=20326 end=30489 rejected=0,1015,1023,1026 graphs_left=465 modes=557937,7378,749 terms=14300223 peak=34 steps=25521957 seconds=259.480
+PROPOSAL 0 ROOT_FAST n=14 first=0 end=10163 rejected=0,1576,1597,1593 graphs_left=723 modes=558493,4894,975 terms=14408563 peak=34 steps=25407198 seconds=263.404
+PROPOSAL 7 ROOT_FAST n=14 first=71141 end=81305 rejected=0,239,255,260 graphs_left=128 modes=562325,5579,526 terms=13861404 peak=33 steps=25408499 seconds=279.034
+PROPOSAL 4 ROOT_FAST n=14 first=40652 end=50815 rejected=18,3010,2913,3065 graphs_left=1325 modes=553580,5026,1516 terms=15124179 peak=37 steps=25532925 seconds=282.981
+PROPOSAL 1 ROOT_FAST n=14 first=10163 end=20326 rejected=0,418,401,406 graphs_left=197 modes=562654,4803,446 terms=14178395 peak=33 steps=25409166 seconds=290.835
+PROPOSAL 3 ROOT_FAST n=14 first=30489 end=40652 rejected=1,1589,1597,1585 graphs_left=714 modes=533643,29040,1673 terms=13391216 peak=34 steps=25269508 seconds=295.036
+PROPOSAL 5 ROOT_FAST n=14 first=50815 end=60978 rejected=1,571,571,580 graphs_left=283 modes=564404,2602,399 terms=14683636 peak=34 steps=25509256 seconds=295.051
+TABLES 6 61978 {'fallback': 12} 21
+TABLES 5 51815 {'fallback': 78} 41
+TABLES 7 72141 {'fallback': 75} 61
+TABLES 7 73141 {'fallback': 75} 66
+TABLES 7 74141 {'fallback': 75} 72
+TABLES 6 62978 {'fallback': 95} 75
+TABLES 7 75141 {'fallback': 89} 82
+TABLES 1 11163 {'fallback': 195} 89
+TABLES 7 76141 {'fallback': 109} 94
+TABLES 0 1000 {'fallback': 199} 115
+TABLES 1 12163 {'fallback': 284} 131
+TABLES 5 52815 {'fallback': 348} 137
+TABLES 6 63978 {'fallback': 204} 140
+TABLES 3 31489 {'fallback': 173} 142
+TABLES 7 77141 {'fallback': 259} 150
+TABLES 1 13163 {'fallback': 413} 180
+TABLES 2 21326 {'fallback': 373} 198
+TABLES 1 14163 {'fallback': 518} 219
+TABLES 1 15163 {'fallback': 537} 231
+TABLES 5 53815 {'fallback': 642} 237
+TABLES 4 41652 {'fallback': 784} 245
+TABLES 3 32489 {'fallback': 318} 278
+TABLES 1 16163 {'fallback': 654} 280
+TABLES 1 17163 {'fallback': 676} 294
+TABLES 7 78141 {'fallback': 644} 312
+TABLES 5 54815 {'fallback': 815} 313
+TABLES 1 18163 {'fallback': 742} 320
+TABLES 6 64978 {'fallback': 441} 336
+TABLES 7 79141 {'fallback': 739} 347
+TABLES 5 55815 {'fallback': 945} 361
+TABLES 7 80141 {'fallback': 742} 379
+TABLES 7 81141 {'fallback': 754} 390
+TABLES_DONE 7 {'fallback': 754} 390
+TABLES 3 33489 {'fallback': 448} 394
+TABLES 1 19163 {'fallback': 1039} 410
+TABLES 5 56815 {'fallback': 1096} 421
+TABLES 2 22326 {'fallback': 803} 424
+TABLES 1 20163 {'fallback': 1154} 458
+TABLES 5 57815 {'fallback': 1214} 465
+TABLES_DONE 1 {'fallback': 1225} 478
+TABLES 3 34489 {'fallback': 539} 485
+TABLES 5 58815 {'fallback': 1381} 520
+TABLES 5 59815 {'fallback': 1454} 546
+TABLES 0 2000 {'fallback': 1763} 574
+TABLES 5 60815 {'fallback': 1665} 614
+TABLES_DONE 5 {'fallback': 1723} 630
+TABLES 4 42652 {'fallback': 2131} 631
+TABLES 3 35489 {'fallback': 722} 658
+TABLES 6 65978 {'fallback': 783} 670
+TABLES 6 66978 {'fallback': 909} 796
+TABLES 2 23326 {'fallback': 1525} 841
+TABLES 3 36489 {'fallback': 947} 857
+TABLES 4 43652 {'fallback': 2894} 910
+TABLES 3 37489 {'fallback': 1042} 915
+TABLES 6 67978 {'fallback': 1034} 918
+TABLES 6 68978 {'fallback': 1048} 935
+TABLES 6 69978 {'fallback': 1066} 958
+TABLES 4 44652 {'fallback': 3232} 1022
+TABLES 0 3000 {'fallback': 3296} 1026
+TABLES 2 24326 {'fallback': 1987} 1062
+TABLES 6 70978 {'fallback': 1216} 1066
+TABLES_DONE 6 {'fallback': 1216} 1067
+TABLES 0 4000 {'fallback': 3657} 1144
+TABLES 0 5000 {'fallback': 3761} 1193
+TABLES 3 38489 {'fallback': 1801} 1286
+TABLES 0 6000 {'fallback': 4117} 1337
+TABLES 2 25326 {'fallback': 2808} 1392
+TABLES 2 26326 {'fallback': 2815} 1402
+TABLES 2 27326 {'fallback': 2815} 1409
+TABLES 0 7000 {'fallback': 4299} 1410
+TABLES 0 8000 {'fallback': 4390} 1439
+TABLES 2 28326 {'fallback': 2926} 1458
+TABLES 2 29326 {'fallback': 2938} 1477
+TABLES 0 9000 {'fallback': 4601} 1514
+TABLES 0 10000 {'fallback': 4709} 1551
+TABLES 2 30326 {'fallback': 3045} 1553
+TABLES_DONE 2 {'fallback': 3064} 1562
+TABLES_DONE 0 {'fallback': 4766} 1574
+TABLES 3 39489 {'fallback': 2728} 1625
+TABLES 4 45652 {'fallback': 5676} 1778
+TABLES 4 46652 {'fallback': 6212} 1915
+TABLES 4 47652 {'fallback': 6761} 2056
+TABLES 4 48652 {'fallback': 7135} 2163
+TABLES 3 40489 {'fallback': 4272} 2205
+TABLES 4 49652 {'fallback': 7777} 2335
+TABLES_DONE 3 {'fallback': 4772} 2364
+TABLES 4 50652 {'fallback': 8850} 2626
+TABLES_DONE 4 {'fallback': 9006} 2674
+CHECKED 7 71141 81305 {'terms': 13914349, 'witnesses': 571614, 'families': 569184, 'one_box': 568438, 'records': 142296, 'graphs': 10164} peak 238536 sec 615
+CHECKED 1 10163 20326 {'terms': 14243951, 'witnesses': 571825, 'families': 569128, 'one_box': 567920, 'records': 142282, 'graphs': 10163} peak 513180 sec 621
+CHECKED 2 20326 30489 {'terms': 14464079, 'witnesses': 574946, 'families': 569128, 'one_box': 566112, 'records': 142282, 'graphs': 10163} peak 437640 sec 641
+CHECKED 0 0 10163 {'terms': 14672666, 'witnesses': 578609, 'families': 569128, 'one_box': 564462, 'records': 142282, 'graphs': 10163} peak 739368 sec 643
+CHECKED 5 50815 60978 {'terms': 14783324, 'witnesses': 572960, 'families': 569128, 'one_box': 567445, 'records': 142282, 'graphs': 10163} peak 336960 sec 652
+CHECKED 3 30489 40652 {'terms': 13661786, 'witnesses': 580057, 'families': 569128, 'one_box': 564397, 'records': 142282, 'graphs': 10163} peak 479016 sec 836
+CHECKED 6 60978 71141 {'terms': 13784380, 'witnesses': 573825, 'families': 569128, 'one_box': 567919, 'records': 142282, 'graphs': 10163} peak 1175340 sec 847
+CHECKED 4 40652 50815 {'terms': 15650222, 'witnesses': 586873, 'families': 569128, 'one_box': 560346, 'records': 142282, 'graphs': 10163} peak 10010208 sec 901
+ROOT_ALL_OK 14 {'terms': 115174757, 'witnesses': 4610709, 'families': 4553080, 'one_box': 4527039, 'records': 1138270, 'graphs': 81305} peak 10010208

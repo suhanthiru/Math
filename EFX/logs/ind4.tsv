@@ -1,0 +1,3 @@
+file	m	leaves	conditions	depth	sha256_decompressed	seconds
+certs4\cert_n4_2_1_1.json.gz	(2, 1, 1)	1	12	0	f261db17fd8f16132bff74cf84cbeef1efbc0c98a41f69ab3805beb6a67f3bf9	0.008
+PASS 1 certificates, 1 leaves, 12 type-removal conditions, all positive partitions of 4

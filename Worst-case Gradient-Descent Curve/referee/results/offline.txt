@@ -1,0 +1,22 @@
+gzip 28438647 11609478b1f73a78ae9c738b5a2bb7616f1d0a057861c03cd0e393e5b55d0270
+isolated-target digest on prefix 91896972 1f8f1d5342075b07c2454b392c44cc2294b56fcf8179671617accb025ec688ba
+all proof terms 175017836 e963172859e28bbcf92fadc2be3af84bb50f75cb3b8e17b5bd3d0907a39922c6
+The complete mathlib-only target stream is the prefix of the joint stream.
+Exact closed goal types and proof bodies found. Axioms ['propext', 'Classical.choice', 'Quot.sound']
+SHA256 e963172859e28bbcf92fadc2be3af84bb50f75cb3b8e17b5bd3d0907a39922c6
+Running independent type checker on joint.ndjson
+Checked 28305 declarations with no errors
+theorem Referee.original_checked : Referee.Conjecture3 := _
+
+theorem Referee.sharp_checked : Referee.Sharp := _
+
+theorem Referee.all_checked : Referee.AllCases := _
+
+theorem Referee.Source.claim_checked : Referee.Source.Claim := _
+
+theorem Referee.Source.tight_checked : Referee.Source.Tight := _
+Running independent type checker on negative-control.ndjson
+Rejected altered proof term, exit 101
+Expected failure of definitional equality of the purported proof type.
+Independent recheck passed for 73 explicit theorems.
+Offline replay of the checked snapshot passed.

@@ -1,0 +1,129 @@
+\section{Finite metric tests and reproduction}\label{sec:tests}
+
+\paragraph{Fixed-vector separation.}
+For an unmarked point use all walks in \eqref{eq:walk} with the
+compulsory set replaced by the empty set. Minimize $ax$ over prices
+$a\ge0$ subject to $aw\ge1$ for every walk. By
+\cref{lem:finite} with lengths one, the reciprocal optimum is the
+worst metric ratio for this point. The dual, normalized to a probability
+law, gives the upper certificate. The program \file{src/opt.py} uses
+column generation with integer cycle-space pricing. At the final
+rational prices it separates again, computes the shortest-path
+closure, finds a minimum Hamilton cycle by integer subset dynamic
+programming and solves the full subtour LP by cut generation.
+The assignment of prices need not make the input point optimal
+in the latter LP. We retain a primal and dual for the actual optimum
+in that metric. The numerical solver proposes values, which are
+reconstructed as rationals and checked independently.
+
+The standalone \file{src/audit.py} compares the Bonn vectors term
+by term, checks every degree and every cut up to complementation,
+certifies tight rank, checks every integer triangle inequality,
+tests every row and load, and verifies the independent LP primal and
+dual including all edges outside the support. To verify the tour it
+uses prefix search with a spanning-tree bound through order 15.
+In any completion the remaining vertices support a tree in the
+remaining path, plus an entrance edge and a return edge. It suffices
+to keep a cheapest prefix for each endpoint and remaining set.
+Through order 8 the Bonn check also enumerates all tours.
+Above order 12 the checker independently verifies closure by repeated
+edge relaxation and certifies the lower bound by enumerating the
+binary kernel of the incidence matrix and minimizing doubles by
+Kruskal's algorithm. This is legitimate because every metric tour
+expands to a walk. For compulsory tests it uses the corresponding
+kernel calculation, with all units present, without a metric claim.
+
+\begin{table}[ht]
+\centering\small
+\caption{Reproduction using the supplied lists of \cite{Bonndata}.
+The half-integral counts include the integral tour. The last column
+counts inputs optimal for the particular maximizing metric retained.}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & All & Half-integral & Maximum ratio & Input optimal\\\midrule
+6&2&2&$10/9$&2\\
+7&3&3&$9/8$&3\\
+8&13&12&$8/7$&13\\
+9&56&42&$7/6$&56\\
+10&462&208&$20/17$&455\\
+11&4\,973&1\,023&$19/16$&4\,604\\
+12&68\,342&5\,638&$6/5$&57\,524\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Exploratory sample.}
+The four samples below use orders 17--20. The first selects vertices
+by randomized clustered objectives. The second joins two catalogue
+points by deleting one vertex in each and matching the incident
+weights in random order by successive transportation allocations.
+Both retain excesses 10--14 with denominator filters specified in
+\file{src/search.py}. The third randomly lengthens units of smaller
+points. The fourth replaces a vertex of a catalogue point of
+order 12 or 13 by six vertices with three units inside. The five
+external weights at the replacement are $1-2a-b,a,a+b,1-b,b$,
+and the five remaining internal weights are
+$1-a-b,a,b,a+b,1-a-b$. The program \file{src/port_search.py}
+matches two cumulative sums to determine $a,b$, splits links
+by common refinement, then filters for extremality and excess
+10--14. We checked each final vector directly. These are selected
+samples, with no assertion of genericity or exhaustiveness.
+The final column gives the maximum ratio to the reoptimized relaxation
+in the retained metrics. The maximizing row can differ by column.
+Metrics here may have zeros, understood by a uniform perturbation.
+A separate compulsory run on the same points reached $4/3$ in each
+sample and found no strict violation.
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Method & Inputs & $\max C/(cx)$ & $\max C/L$\\\midrule
+Clustered objectives &100&$23/20$&$37/31$\\
+Joining &160&$20/17$&$20/17$\\
+Lengthening &48&$157/127$&$157/127$\\
+Six-vertex replacement &240&$26/23$&$7/6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Replay.}
+Use a 64-bit host. See the supplement README for the compiler,
+dependencies, data checksums, discovery commands and archive layout.
+The following are independent checks from the project root. The
+three ranges are written separately so that the more expensive
+marked checks can run independently of the others.
+\begin{verbatim}
+python src/build.py --checkers
+python src/sparse_run.py 3 4 5 6 7 8 9 --universes --strong
+python src/recheck.py 3 4 5 6 7 8 9
+python src/compare.py 17 18
+python src/marks_run.py 3 4 5 6 7 8 9 --mode three
+python src/marks_run.py 3 4 5 6 7 8 9 --mode balanced
+python src/match_bonn.py 6 7 8 9 10 11 12 13 --maxk 9
+python src/audit.py 6 7 8 9 10 11 12 --file cert/envelopes.jsonl
+python src/audit.py --file cert/split_envelopes.jsonl.gz
+python src/audit.py --file cert/search_random.jsonl.gz
+python src/audit.py --file cert/search_splice.jsonl.gz
+python src/audit.py --file cert/search_stretch.jsonl.gz
+python src/audit.py --file cert/search_ports.jsonl.gz
+python src/positive.py --check
+python src/check_halve.py
+lean lean/Halve.lean
+\end{verbatim}
+The supplementary program \file{src/split_envelope.py} with
+\texttt{--limit 18} constructs 259 tests up to order 204 and writes
+the 115 of order at most 18 for the independent audit. The
+large positive example uses the all-order proof in
+\cref{sec:envelope}, with explicit support, degree, dual-value,
+distance and cycle checks in the script. We do not enumerate its
+cuts or tours by brute force.
+
+For an extreme point with the stated support bound the reduction
+and finite lookup yield a constructive method. An isomorphism can
+be found by trying all permutations of a bounded core. A support-face
+decomposition of a rational nonvertex also takes polynomial time
+for fixed excess, using ordinary linear optimization with cut
+separation on the face, or enumerating the finitely many possible
+core vectors after suppression. Indeed the original suppressed
+support has bounded size, and zeros and original units stay fixed.
+The constants of finite lookup are substantial. Nothing in these
+computations bounds the excess required in a general instance.

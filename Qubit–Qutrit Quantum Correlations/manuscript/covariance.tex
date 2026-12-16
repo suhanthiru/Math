@@ -1,0 +1,95 @@
+\section{A sharp covariance inequality in dimension three}
+\label{sec:covariance}
+Let $\beta$ be a qutrit state, $S=\sqrt\beta$, and let the Hermitian
+observables $D,F$ be diagonal in the two qutrit bases, respectively.
+We may subtract their expectations, so for now
+$\operatorname{Tr}\beta D=\operatorname{Tr}\beta F=0$. Write
+\begin{align*}
+ V_D&=\operatorname{Tr}\beta D^2,&
+ L_D&=V_D-\operatorname{Tr}SDSD
+       =\tfrac12\|[S,D]\|_2^2,\\
+ C+iM&=\operatorname{Tr}\beta DF,&
+ K&=\operatorname{Tr}SDSF .
+\end{align*}
+Here $\|\cdot\|_2$ is the Hilbert--Schmidt norm and $L_D$ is
+Wigner--Yanase skew information. The scalar $K$ is real. Define
+$V_F,L_F$ in the same way as on $D$.
+
+\begin{theorem}[Qutrit covariance]\label{thm:cov}
+For every qutrit state and every such pair of observables,
+\begin{equation}\label{eq:cov}
+ |C+K|\le\sqrt{(V_D+2L_D)(V_F+2L_F)} .
+\end{equation}
+The coefficient $2$ is best possible, even for full-rank states.
+\end{theorem}
+\begin{proof}
+We give a finite certificate over the rationals. Homogenize by letting
+$S$ be any Hermitian matrix, $N=\operatorname{Tr}S^2$, and set
+\begin{align*}
+ v(D)&=N\operatorname{Tr}S^2D^2-(\operatorname{Tr}S^2D)^2,\\
+ l(D)&=N(\operatorname{Tr}S^2D^2-\operatorname{Tr}SDSD),\\
+ b(D,F)&=N\bigl(\Re\operatorname{Tr}S^2DF+\operatorname{Tr}SDSF\bigr)
+       -2(\operatorname{Tr}S^2D)(\operatorname{Tr}S^2F).
+\end{align*}
+They are invariant under adding scalar multiples of the identity to
+either observable. It suffices to prove the polynomial identity and
+positive semidefinite sign
+\begin{equation}\label{eq:gram}
+ v(D)+2l(D)+v(F)+2l(F)-2b(D,F)
+    =\Phi^T J\Phi,\qquad J\succeq0 .
+\end{equation}
+Indeed take $S=\sqrt\beta$, allow arbitrary real rescalings of
+$D,F$, and use the discriminant of the resulting quadratic form.
+
+Here are the exact conventions for reproducing \eqref{eq:gram}.
+By the basis reduction use $U=F_3$, $D=\operatorname{diag}d$ and
+$F=U(\operatorname{diag}f)U^\dagger$ with $d_2=f_2=0$.
+Use nine real coordinates $s$ via
+\[
+ S_{ii}=s_i,\qquad S_{i+1,i+2}=s_{3+i}+\sqrt{-3}\,s_{6+i},
+ \qquad i=0,1,2,
+\]
+with matrix indices read modulo three and remaining entries given by
+Hermiticity. For each coordinate let $E_i$ be its set of matrix
+indices, so $E_0=\{0\}$, $E_3=E_6=\{1,2\}$, and so on.
+For $0\le i\le j\le8$ in lexicographic order take
+$m=\min(E_i\cup E_j)$ and append, in increasing order of $k$,
+\[
+ s_i s_j(d_k-d_m),\qquad k\in(E_i\cup E_j)\setminus\{m\}.
+\]
+This gives a 60-vector $\phi(S,d)$. Stack $\phi(S,d)$ above
+$\phi(U^\dagger SU,f)$ to form $\Phi$. The accompanying
+\path{inputs/covariance_sharp.json} specifies integer matrices $G,B$
+and a positive integer $h$ with
+\[
+ J=\frac1h\begin{pmatrix} G&B\\ B^T&G\end{pmatrix}.
+\]
+Only this data file is needed, besides either verifier.
+
+The first verifier expands both sides in the thirteen real variables
+using $\sqrt{-3}^{\,2}=-3$. There are 1,780 nonzero monomials on
+each side and the difference is the zero polynomial. The symmetric
+integer matrix $hJ$ has rank 111. All coefficients of
+$\det(tI+hJ)$ are nonnegative, so it has no positive real root.
+Consequently $J$ has no negative eigenvalue. The second verifier
+uses a different identity test and integer linear algebra, described
+in Appendix~\ref{sec:repro}. No floating-point eigenvalue or
+optimization tolerance enters the proof.
+
+For sharpness let $q\in Q$, $r\in R$ be two basis vectors and let
+$w$ be a unit vector perpendicular to them both. Use the centered
+versions of $D=P_q,F=P_r$ and put
+\[
+ S_t=P_w+t(P_q+P_r),\qquad \beta_t=S_t^2/\operatorname{Tr}S_t^2
+ \quad(t>0).
+\]
+These states have full rank. With $c=|\langle q,r\rangle|^2=1/3$,
+the respective coefficients at order $t^2$ in $V_D,L_D,C,K$ are
+\[
+ 1+3c=2,\qquad 2-(1+c)^2=2/9,\qquad
+ c(3+c)=10/9,\qquad 4c=4/3 .
+\]
+Indeed the centering products are $O(t^4)$ and the normalizer is
+$1+O(t^2)$. The same local coefficients hold for $F$.
+Thus $(C+K-V_D)/L_D\to 2$, as claimed.
+\end{proof}

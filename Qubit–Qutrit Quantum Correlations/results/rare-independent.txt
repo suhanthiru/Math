@@ -1,0 +1,7 @@
+Independent scalar checks passed. 294589 derivative tests.
+Independent Bob case 0. 43012 leaves. Depth 28.
+Independent Bob case 1. 1351709 leaves. Depth 32.
+Independent Bob case 2. 727 leaves. Depth 13.
+Independent Bob total 1395448.
+Independent stationary curve. 2072 leaves. Depth 13.
+RARE TESTS VERIFIED ("all").

@@ -1,0 +1,104 @@
+\section{Line graphs of cubic graphs}\label{sec:cubic}
+
+Let $G$ be simple, cubic and 3-edge-connected. Its line graph
+$H=L(G)$ has one vertex for each edge of $G$. Every vertex $z$ of
+$G$ gives a triangle of $H$ on its three incident edges. These
+triangles partition the edges of $H$.
+
+\begin{proposition}\label{prop:line}
+The graph $H$ is prime and works as a center giving law $U$ everywhere.
+With a parent $p=uv$, it accepts $U$ at $p$ for any such $G$.
+If $p$ lies on no triangle or quadrilateral of $G$, it also accepts
+$\mathcal A_Q$ with $Q$ grouping the two ports in the triangle
+at $u$ and the two in that at $v$. All other vertices receive $U$.
+\end{proposition}
+\begin{proof}
+An edge coloring of $G$ by the two shores of a cut in $H$ contributes
+two crossing edges per vertex seeing both colors. If at most two
+vertices see both, deleting them leaves $G$ connected. Indeed a
+separating vertex pair would have to be nonadjacent with two
+remaining components, each attached by three edges. A distribution
+of attachments $2,1$ on one component gives a cut of size two
+after moving the first vertex into that component. An attachment
+distribution $3,0$ would disconnect $G$. A single separating vertex
+is also impossible. Thus all edges incident to remaining vertices
+have one color. The other color has at most one edge by simplicity,
+proving primeness.
+
+Use a perfect matching $M$ of $G$ drawn with marginal $1/3$ on
+each edge. This law exists by the perfect matching polytope theorem
+\cite{Schrijver}, since every odd cut has size at least three.
+Every three-cut meets each supported matching exactly once by parity
+and expectation. Contract all the cycles of $G-M$ to form $K$, with
+matching links retained separately and loops ignored. Each proper
+cut of $K$ has at least four edges since a three-cut cannot consist
+of matching edges. With parent $p$, delete from $K$ the matching
+links at $u$ or $v$, at most two. Every partition into $r\ge2$
+parts initially had at least $2r$ crossing edges by summing cuts.
+It retains at least $2(r-1)$, so there are two edge-disjoint spanning
+trees. The center uses the same conclusion with no deletions.
+
+At a vertex $z$ write $a$ for its matching edge and $b,c$ for its
+other edges. Bit zero selects the single edge $bc$ of $H$. Bit one
+selects the two edges $ab,ac$, inserting $a$ between $b$ and $c$.
+For each matching edge choose one endpoint for insertion with a fair
+coin, independently between matching edges. This is the center rule
+and the baseline for $U$ at a parent. To obtain $S(h,t)$ there for
+a crossing pairing $h$ and $0\le t\le1/6$, make the following changes.
+\begin{itemize}
+\item For $p\in M$, with conditional probability $3t$ the two
+bits at $p$ are equal, fairly zero or one. Otherwise retain the
+usual opposite bits.
+\item For $p\notin M$, the matching edges at $u$ and $v$ are
+distinct. Correlate their choices so that the crossing class at $p$
+is $h$ with probability $1/2+3t/2$. Use the other crossing class
+otherwise. In either class choose fairly between its two complementary
+possibilities and keep the opposite bit at the far end of each
+matching edge.
+\end{itemize}
+
+All individual bits are fair, giving probability $1/2$ for each
+edge of $H$. At a matching edge other than $p$ we have a within-triangle
+pair, and at a nonmatching edge one port is selected on each side.
+Any second nonmatching edge affected by the special correlation
+would join endpoints of the two distinguished matching edges and
+give a triangle or quadrilateral through $p$. Thus all other
+vertices receive $U$. At $p$ the mass of empty/full is
+$(1/3)3t=t$, that of the within pair $1/3-t$, and that of the
+preferred crossing $(2/3)(1/2+3t/2)=1/3+t$. The last class has
+mass $1/3-t$. Complementary masks are equally likely.
+
+Each cycle of $G-M$ gives a cycle in $H$ with the indicated
+insertions. Drop $p$ if present as a parent. If $p\notin M$ this
+opens one cycle into a path. If $p\in M$ it was inserted zero,
+one or two times. Only the last case may require repairs. There
+double the edge opposite $p$ at each of $u$ and $v$, restoring
+both connections even if the two cuts were on the same cycle.
+All other matching vertices were inserted once. We now have
+connected blocks indexed by the cycles of $G-M$.
+Choose fairly among the two trees of $K$ independently of the
+insertions. At each tree link $a$, at its noninserting end,
+double one of $ab,ac$ fairly. This joins the blocks and avoids the
+parent edges.
+
+A restoration double occurs on a specified opposite edge with
+probability $t/2\le1/12$. No tree double touches either triangle
+at the parent. On any other edge of $H$ a tree double requires
+one of its two incident $G$-edges to be in $M$ (probability $2/3$),
+that matching link to be in the chosen tree (at most $1/2$), its
+noninsertion at this end ($1/2$), and selection of the correct
+edge ($1/2$). The product is at most $1/12$. This yields mean
+at most $1/2+2/12=2/3$ on every charged edge.
+
+A polynomial-size realization suffices. Use polynomial perfect
+matching decomposition and matroid union for the trees
+\cite{Schrijver}. For ordinary choices it suffices to use pairwise
+independent fair bits, for instance inner products of distinct
+nonzero length-$\lceil\log_2(|M|+1)\rceil$ binary vectors with
+one uniform vector. Use separate randomness for the exceptional
+choices and tree. A single fair bit can make all final edge choices.
+\end{proof}
+
+In particular there is no limit on the number or orders of the
+prime pieces in a tree of such line graphs of cubic graphs of girth
+at least five. No assumption of three-edge-colorability is used.

@@ -1,0 +1,47 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[graph]
+\begin{scope}
+\foreach \j in {0,...,7} {
+    \coordinate (r\j) at ({45*\j}:2.02);
+    \node at ({45*\j}:2.39) {$r_{\j}$};}
+\foreach \j in {0,1,2,3} {
+    \coordinate (s\j) at ({45+90*\j}:1.08);}
+\fill[mist] (s0)--(s1)--(s2)--(s3)--cycle;
+\draw[forte] (s0)--(s1)--(s2)--(s3)--cycle;
+\draw[cut] (r0)--(r1)--(r2)--(r3)--(r4)--(r5)--(r6)--(r7)--cycle;
+\foreach \j in {0,1,2,3} {
+ \foreach \i in {0,1,2} {
+   \pgfmathtruncatemacro{\t}{mod(2*\j+\i,8)}
+   \draw (s\j)--(r\t);}
+ \node[vtx] at (s\j){};}
+\foreach \j in {0,...,7} {\node[vtx] at (r\j){};}
+\node[sea] at (0,0) {$Q$};
+\node[panel] at (0,-3) {Twelve triangles around the rim};
+\end{scope}
+\begin{scope}[xshift=4.7cm]
+\foreach \t in {0,...,6} {
+ \coordinate (b\t) at (\t,{-1+0.082*(\t-3)^2});
+ \node[below=4pt] at (b\t) {$b_{\t}$};}
+\foreach \t in {0,1,2} {
+ \coordinate (a\t) at ({1+2*\t},1.02);
+ \node[above=4pt] at (a\t) {$r_{\t}$};
+ \foreach \i in {0,1,2} {
+   \pgfmathtruncatemacro{\j}{2*\t+\i}
+   \draw (a\t)--(b\j);}}
+\fill[mist] (a0)--(a1)--(b2)--cycle (a1)--(a2)--(b4)--cycle;
+\draw (a0)--(b2)--(a1)--(b4)--(a2);
+\draw[cut] (b0)--(a0)--(a1)--(a2)--(b6);
+\draw[forte] (b0)--(b1)--(b2)--(b3)--(b4)--(b5)--(b6);
+\foreach \t in {0,...,6}{\node[vtx] at (b\t){};}
+\foreach \t in {0,1,2}{\node[vtx] at (a\t){};}
+\node[left=2pt] at (b0) {$r_7$};
+\node[right=2pt] at (b6) {$r_3$};
+\node[panel] at (3,-3) {Three fans without a chord};
+\end{scope}
+\end{tikzpicture}
+\caption{The first interface and an enlargement. On the right the
+old edges run across the top and the new ones across the bottom.
+The shaded triangles are shared by consecutive fans.}
+\label{fig:collar}
+\end{figure}

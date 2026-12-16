@@ -1,0 +1,36 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[graph,scale=.86]
+\foreach \dx in {0,7.2}{
+  \begin{scope}[xshift=\dx cm]
+    \fill[mist,even odd rule] (-2.35,-1.83) rectangle (2.35,1.83) (0,0) circle (.98);
+    \draw (-2.35,-1.83) rectangle (2.35,1.83);
+    \draw (0,0) circle (.98);
+    \foreach \j in {-1,1}{
+      \draw[forte] (0,.98*\j)--(0,1.83*\j);
+      \draw[cut] (.98*\j,0)--(2.35*\j,0);
+      \draw[-{Stealth[length=2.1mm]}] (.92,1.83*\j)--(1.13,1.83*\j);
+      \foreach \k in {.58,.84}\draw[-{Stealth[length=1.8mm]}] (2.35*\j,\k)--++(0,.18);
+    }
+    \foreach \ang in {0,90,180,270}\node[vtx] at (\ang:.98) {};
+    \node[font=\scriptsize] at (90:.62) {$1$};
+    \node[font=\scriptsize] at (180:.62) {$1$};
+    \node[font=\scriptsize] at (270:.62) {\ifdim\dx pt=0pt $1$\else $2$\fi};
+    \node[font=\scriptsize] at (0:.62) {\ifdim\dx pt=0pt $1$\else $2$\fi};
+    \node[panel,above,sea] at (.34,1.16) {$P$};
+    \node[panel,above,rust] at (1.65,.03) {$R$};
+  \end{scope}
+}
+\draw[draw=stone,densely dotted] (2.64,0)--(4.56,0);
+\node[panel,above] at (3.6,.06) {glue rims};
+\node[panel,below] at (3.6,-.06) {by reflection};
+\node[panel] at (0,-2.29) {Rim word $1111$};
+\node[panel] at (7.2,-2.29) {Rim word $1122$};
+\end{tikzpicture}
+\caption{The two paths on each side in the square case. Opposite
+sides of each rectangle are identified. Numbers give colors at the
+ends. The vertical paths join to one odd cycle and the horizontal
+ones to the other. Path colors in the drawing distinguish the two
+cycles.}
+\label{fig:odd}
+\end{figure}

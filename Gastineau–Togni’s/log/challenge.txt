@@ -1,0 +1,12 @@
+regular and subcubic 24 80 each
+regular and subcubic 32 60 each
+regular and subcubic 50 35 each
+regular and subcubic 62 12 each
+regular and subcubic 64 12 each
+regular and subcubic 86 10 each
+regular and subcubic 100 8 each
+regular and subcubic 128 6 each
+regular and subcubic 256 4 each
+regular and subcubic 500 2 each
+Verified inputs: [(('atlas', 'blank'), 113), (('atlas', 'partial'), 113), (('bridge chains', 'blank'), 6), (('bridge chains', 'partial'), 6), (('cubic', 'blank'), 229), (('cubic', 'partial'), 229), (('subcubic', 'blank'), 229), (('subcubic', 'partial'), 229), (('triangle expansions', 'blank'), 8), (('triangle expansions', 'partial'), 8), (('two-edge cuts', 'blank'), 6), (('two-edge cuts', 'partial'), 6)] 1182
+Moves: [('Tietze expansion', 16), ('active choice', 68), ('adjacent defects', 683), ('dense to sparse', 20), ('fixed center', 0), ('foreign defect', 224), ('incompatible offers', 28), ('intersecting cycles', 6), ('linked square', 50), ('marked choice', 23), ('promote link', 16), ('promote mark', 10), ('separate alternating paths', 5805), ('triangle', 1850), ('two-step mark', 1)]

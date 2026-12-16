@@ -1,0 +1,58 @@
+cub04.g6.tsv.gz 1/1
+cub06.g6.tsv.gz 2/2
+cub08.g6.tsv.gz 5/5
+cub10.g6.tsv.gz 19/19
+cub12.g6.tsv.gz 85/85
+cub14.g6.tsv.gz 509/509
+cub16.g6.tsv.gz 4060/4060
+cub18.g6.tsv.gz 41301/41301
+cub20.g6.tsv.gz 510489/510489
+Generated_graphs.30.08.g6.tsv.gz 1/1
+Generated_graphs.34.08.g6.tsv.gz 1/1
+Generated_graphs.36.08.g6.tsv.gz 3/3
+Generated_graphs.38.08.g6.tsv.gz 13/13
+Generated_graphs.40.08.g6.tsv.gz 155/155
+42.3.8.graph6.gz.tsv.gz 4337/4337
+cub58g9.g6.tsv.gz 18/18
+cub60g9.g6.tsv.gz 474/474
+cub22.g6.gz.tsv.gz 560000/7319447
+cub22.g6.gz.tsv.gz 1040000/7319447
+cub22.g6.gz.tsv.gz 1520000/7319447
+cub22.g6.gz.tsv.gz 2000000/7319447
+cub22.g6.gz.tsv.gz 2560000/7319447
+cub22.g6.gz.tsv.gz 3040000/7319447
+cub22.g6.gz.tsv.gz 3520000/7319447
+cub22.g6.gz.tsv.gz 4000000/7319447
+cub22.g6.gz.tsv.gz 4560000/7319447
+cub22.g6.gz.tsv.gz 5040000/7319447
+cub22.g6.gz.tsv.gz 5520000/7319447
+cub22.g6.gz.tsv.gz 6000000/7319447
+cub22.g6.gz.tsv.gz 6560000/7319447
+cub22.g6.gz.tsv.gz 7040000/7319447
+Traceback (most recent call last):
+  File "E:\Projects\Math\Hoffmann–Ostenhof’s\code\replay.py", line 80, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "E:\Projects\Math\Hoffmann–Ostenhof’s\code\replay.py", line 64, in main
+    if args.flows:list(pool.map(search,batch))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jarna\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jarna\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jarna\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jarna\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\jarna\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Projects\Math\Hoffmann–Ostenhof’s\code\replay.py", line 28, in search
+    actual=subprocess.run(cmd,input=data,stdout=subprocess.PIPE,check=True).stdout.replace(b'\r\n',b'\n')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jarna\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['tmp\\census.exe', '--check']' returned non-zero exit status 3221225786.

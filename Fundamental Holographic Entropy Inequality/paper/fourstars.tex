@@ -1,0 +1,48 @@
+\section{The obstruction without the extra pin}\label{sec:four}
+The proof in \S\ref{sec:forced} used the pin \(H\). Here we discard
+all information at that pin. The following argument needs only the
+incidences of Figure~\ref{fig:tetra} and the availability of three
+midpoints. It explains the seven-party examples and gives a second
+proof for \(T_8\).
+
+\subsection{A reusable half-integrality obstruction}
+The following calculation does not use the matchings. Write \(e_i\) for unit mass on \(D_i\), keeping all other coordinates at zero.
+
+\begin{lem}[Four stars]\label{lem:pair}
+Suppose the mass, order and coverage rules hold on all sums of at most three distinct \(k e_i\), where \(k>0\). The available output labels on the six edges are \(U\) of capacity \(k\), the triangles and possibly single edges or the empty set. Then the output at \(k e_i\) is \(kU\). At \(k(e_i+e_j)\) it is \(kU+\tfrac{k}{2}(T_u+T_v)\) for \(\{u,v\}=\{0,1,2,3\}\setminus\{i,j\}\). Every full triple has output \(kU+\frac{k}{2}\sum_v T_v\).
+\end{lem}
+\begin{proof}
+All \(k\) slots at a single full star must cover its three edges. Only \(U\) can do so. After the forced \(kU\), each of the \(k\) slots \(P_{ij}\) at a pair must cover \(ij\), which is demanded twice. At a triple \(i,j,h\) missing vertex \(l\), the only label that can occur in two of \(P_{ij},P_{ih},P_{jh}\) is \(T_l\). Write its three multiplicities as \(a,b,c\). The coordinatewise union has mass
+\[
+ 3k-(a+b+c)+\max(a,b,c)\ \le\ 2k .
+\]
+In particular any two of \(a,b,c\) sum to at least \(k\).
+
+Fix \(i\). For each of the three triples containing \(i\), take the bound for the two pairs incident to \(i\). Their left sides sum to at most \(3k\), since each \(P_{ij}\) contributes its two possible triangle counts, at most \(k\) in total. All three bounds are equalities. Repeating for each \(i\) gives \(a+b=b+c=c+a=k\) at each triple. Thus both complementary triangle counts at every pair equal \(k/2\), leaving no singleton. The three pair outputs now force all \(2k\) extra slots of the triple.
+\end{proof}
+
+\subsection{Three midpoints give a contradiction at weight two}\label{sec:mid}
+The half-masses of Lemma~\ref{lem:pair} are integral at \(k=2\). The additional points at the midpoints are decisive.
+
+\begin{prop}\label{prop:three}
+Assume the mass, order and coverage rules of Figure~\ref{fig:tetra} on the star box of side length two. If the available levels are \(0,1,2\) on three stars and \(0,2\) on the fourth, there is no integral assignment.
+\end{prop}
+\begin{proof}
+Count each unit output slot separately and group identical labels by multiplicity. Denote the three split vertices by \(i,j,k\), the other by \(d\). A color means one triangle slot. Write \(UU\) for the two universal slots. By the pair and triple rules, the colors after \(UU\) at each full pair are exactly its two complementary vertices, and at a full triple they are all four vertices once each.
+
+At \(2e_s+e_t\), with \(t\) split and \(s\ne t\), denote the extra color after \(UU\) by \(c_{st}\). It is outside \(\{s,t\}\). At \(2e_s+e_t+e_u\), for distinct indices with \(t,u\) split, write \(M_s(t,u)\) for the two extra colors. They are distinct because this word lies below a full triple, and they include \(c_{st},c_{su}\). At \(2e_s+2e_t+e_u\) the three extra colors include the complement of \(\{s,t\}\). They cannot include both \(s\) and \(t\) as well.
+
+It follows that
+\begin{equation}
+ i\in M_d(i,j)\ \Longrightarrow\ c_{ij}=k .
+ \label{eq:rule}
+\end{equation}
+Indeed \(2e_d+2e_i+e_j\) already requires \(j,k,i\), so \(c_{ij}\ne d\). Also \(M_i(j,k)\) and \(M_j(i,k)\) together cannot contain both \(i\) and \(j\). These two statements hold with the split indices permuted.
+
+At \(e_i+e_j+e_k\) there is a color \(t\), since \(U\) has capacity two and the word lies below a full triple. That color belongs to all three \(M_i(j,k),M_j(i,k),M_k(i,j)\). The three slots after \(UU\) at \(2e_d+e_i+e_j+e_k\) must include \(t\), all \(c_{ds}\) and every \(M_d(s,u)\) for split \(s,u\).
+
+If \(c_{di}=k\), then \(k\in M_d(k,i)\), whence \(c_{ki}=j\) by \eqref{eq:rule}. Since \(c_{kj}\in\{i,d\}\), the two colors of \(M_k(i,j)\) exclude \(k\). Consequently \(t\) is outside the image of the three \(c_{ds}\). An image of size three would use all three slots just described. Its size is at least two, as each \(c_{ds}\) avoids \(s,d\).
+
+Rename the split vertices so \(c_{di}=c_{dj}=k\), \(c_{dk}=j\). We get \(c_{ki}=j,\ c_{kj}=i\), hence \(M_k(i,j)=\{i,j\}\) and \(t=i\). The three slots at the four-star point are now exactly \(\{i,j,k\}\). If \(c_{ij}=k\), then \(M_i(j,k)\) contains \(k\) and \(c_{ik}\in\{j,d\}\), leaving no \(i\). So \(c_{ij}=d\). Equation~\eqref{eq:rule} rules out \(i\in M_d(i,j)\), forcing \(M_d(i,j)=\{j,k\}\). Thus \(c_{ji}=k\). Now \(M_j(i,k)\) contains \(k\) and \(M_k(i,j)\) contains \(j\), the forbidden combination. No symmetry of a map was assumed.
+\end{proof}
+

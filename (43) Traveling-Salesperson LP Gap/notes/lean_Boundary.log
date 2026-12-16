@@ -1,0 +1,4 @@
+'Boundary.parity' does not depend on any axioms
+'Boundary.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.breakPoint' depends on axioms: [propext, Classical.choice, Quot.sound]

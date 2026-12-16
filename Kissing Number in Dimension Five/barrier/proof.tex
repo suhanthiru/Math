@@ -1,0 +1,119 @@
+\section{An obstruction at every three-point degree}
+\label{sec:barrier}
+\noindent\textbf{Proposition.}
+The untyped three-point relaxation specified below admits formal size
+$N=447/10$, even with all degrees imposed simultaneously. For $N=44$
+it remains feasible when the first and second moments of the neighbor
+counts must come from a probability law on integer histograms with at most
+14 contacts. In particular all three-point tests below can hold at $N=43$.
+These witnesses concern the relaxation only.
+
+\paragraph{Normalization and constraints.}
+Think of choosing a uniform pole from a code of size $N$. Let $a_i$
+be the mean number of other points making inner product $t_i$ with it.
+Write $b_{ij\ell}$ for the mean number of ordered pairs of distinct
+other points at products $t_i,t_j$ with the pole and mutual product
+$t_\ell$. We use nonnegative real weights, with $b$ invariant under
+all permutations. The other constraints are
+\[
+ \sum_i a_i=N-1,\qquad \sum_{j,\ell} b_{ij\ell}=(N-2)a_i,\qquad
+ t_i\in[-1,1/2],\quad
+ 1+2t_it_jt_\ell-t_i^2-t_j^2-t_\ell^2\ge0
+\]
+on the support of $b$. Set $B_{ij}=\sum_\ell b_{ij\ell}$, $D=\operatorname{diag}(a)$,
+$R_i=1-t_i^2$ and $w_{ij\ell}=(t_\ell-t_it_j)/\sqrt{R_i R_j}$.
+Our grids avoid $-1$. With $P_k^{(n)}$ the zonal Gegenbauer polynomial
+for $S^{n-1}$ normalized to one at $1$, impose
+\begin{align*}
+ &D+B-aa^\top\succeq0,\\
+ &1+\sum_i a_i P_k^{(5)}(t_i)\ge0,\qquad
+ M_k=D+\left[\sum_\ell b_{ij\ell} P_k^{(4)}(w_{ij\ell})\right]_{ij}
+ \succeq0\qquad(k\ge1).
+\end{align*}
+For a code these are covariance, the addition theorem, and the Gram
+matrix of sums of degree-$k$ harmonics on the projected sphere $S^3$,
+averaged over poles. The lifted version, multiplying row and column $i$
+by $R_i^{k/2}$, extends to a pole or its antipode by continuity for $k>0$.
+
+These tests imply all ordinary Bachoc--Vallentin polynomial block
+conditions \cite{bv}. Indeed, if $f$ ranges over a polynomial basis
+in the pole inner product, the rows $[R_i^{k/2}f(t_i)]_i$ give a
+congruence of $M_k$. The diagonal term $D$ accounts for twice choosing
+the same neighbor. For $k=0$, including the pole gives the block
+$\left(\begin{smallmatrix}1&a^\top\\ a&D+B\end{smallmatrix}\right)$,
+positive semidefinite by its Schur complement. The sums are already
+symmetric in the three points once the pole coincidences are included.
+The usual scalar count block with entries $1,N-1,(N-1)^2$ has rank one.
+No polynomial restriction on the degree of $f$ is needed.
+
+\paragraph{Rational data.}
+The two files in \texttt{barrier/} give the complete certificate. Each
+row $(i,j,\ell,h)$ uses zero-based indices and assigns $h$ to
+\emph{each distinct permutation} of the indices. Let $W$ be the sum of
+these ordered weights. Multiply them by $(N-1)(N-2)/W$ to obtain $b$,
+and recover $a$ by its marginal. Decimal grid entries denote exact rationals.
+\[
+\begin{array}{lrrrrr}
+\text{file} & N & \#t & \#\text{rows} & k_0 & k_1\\ \hline
+\texttt{counts44.json}&44&8&97&27&53\\
+\texttt{trial44.7\_15.json}&447/10&15&543&31&59
+\end{array}
+\]
+In the first file, the last entry of each of 641 histogram rows is
+its weight, normalized by the sum of all histogram weights. Every
+histogram $c$ has nonnegative integer entries, sum 43 and $c_{1/2}\le14$,
+where the subscript denotes the contact shell. Direct summation gives
+$\mathbb E c=a$ and $\mathbb E cc^\top=D+B$. Thus even every quadratic
+inequality valid on such histograms holds in expectation. This imposes
+no geometric realizability of individual histograms or mutual consistency
+of their assignments to vertices. To decrease $N=44$ to $m$ with
+$3\le m\le44$, sample $m-1$ of the 43 neighbors without replacement.
+The scaling factors for $a,b$ are $u=(m-1)/43$ and $v=u(m-2)/42$.
+The new projected block is $vM_k+(u-v)D$ and the new scalar sum is a
+convex combination with 1. The sampled histogram supplies the covariance.
+
+\paragraph{Finite calculations and tails.}
+The program \texttt{verify.py} checks strict positivity of every
+three-point determinant in the files. The covariance has zero row sums
+and a positive definite principal submatrix omitting the last index.
+For the scalar tests it uses $p_0=1$, $p_1=t$ and
+\[
+ (k+3)p_{k+1}=(2k+3)t p_k-kp_{k-1}.
+\]
+At each grid point
+$E_k=p_k^2+(tp_k-p_{k-1})^2/(1-t^2)$ is nonincreasing. Indeed
+$E_{k+1}=p_k^2+(p_{k+1}-tp_k)^2/(1-t^2)$ and the last numerator
+is the previous one times $(k/(k+3))^2$. We check the scalar tests
+through $k_0$ and verify $(N-1)^2 E_{k_0}<1$ at every node.
+This proves strict positivity for every remaining degree.
+
+For $1\le k<k_1$, use $(k+1)P_k^{(4)}(w)=U_k(w)$, the Chebyshev
+polynomial of the second kind. With $t_i=X_i/L$, put
+$A_i=L^2-X_i^2$, $c=LX_\ell-X_iX_j$, $z=A_iA_j$.
+Then $z^{k/2}U_k(c/\sqrt z)$ starts at $1,2c$ and obeys
+$F_{k+1}=2cF_k-zF_{k-1}$. This gives an integer test for $M_k$ by
+positive diagonal congruence and clearing denominators.
+Fraction-free elimination checks every leading minor. Finally
+$|U_k(w)|\le1/\sqrt{1-w^2}$ by the sine formula. For every row we check
+\[
+ \sum_{j,\ell} b_{ij\ell}\,
+ \frac{1+\lfloor1000/\sqrt{1-w_{ij\ell}^2}\rfloor}{1000}
+ < (k_1+1)a_i
+\]
+on the support. This gives strict diagonal dominance with positive
+diagonal for $k\ge k_1$.
+
+\paragraph{Independent arithmetic.}
+The second verifier \texttt{replay.py} computes the scalar sums through
+degree 127 from $p_k(t)=\mathbb E(t+\mathrm i\sqrt{1-t^2}\,Z)^k$,
+where $Z$ is the first coordinate on the uniform $S^3$. The even moments
+$\binom{2j}{j}/(4^j(j+1))$ follow by integrating the semicircle density.
+The formula follows by averaging the harmonic polynomial
+$(x_1+\mathrm i x_2)^k$ over rotations fixing the first axis.
+For $k\ge128$ the absolute value is bounded by
+$\mathbb E(T^2+(1-T^2)Z^2)^{64}$, $T=\max_i|t_i|$, checked strictly
+below $1/(N-1)$. For the projected blocks it instead removes square
+roots only in odd degrees, checks through degree 98 by rational Schur
+complements in reverse order after rounding down and subtracting an
+error allowance, then proves diagonal dominance from 99. Both checks
+use exact arithmetic. \hfill$\square$

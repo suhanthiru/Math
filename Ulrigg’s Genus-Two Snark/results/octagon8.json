@@ -1,0 +1,17 @@
+{
+  "h": 8,
+  "raw": 3696,
+  "rejected": 40,
+  "disks": 3656,
+  "chosen": 484,
+  "zero": 302,
+  "one": 121,
+  "more": 61,
+  "processed": 423,
+  "k4": 302,
+  "k5a": 9000,
+  "k5b": 8785,
+  "colors": 2837,
+  "extra": 413,
+  "hits": 0
+}

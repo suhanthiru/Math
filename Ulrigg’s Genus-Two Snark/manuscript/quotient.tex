@@ -1,0 +1,225 @@
+\section{A catalogue-free search in girth six}\label{sec:sphere}
+
+The cyclic connectivity and symmetry have an additional consequence.
+They permit a search on ordinary plane triangulations of about one
+quarter the order of the putative snark. In this section $n=|V(Y)|$,
+and $f=f_0\in\{2,3\}$ is the number of fixed edge midpoints in
+Theorem~\ref{thm:involution}. No minimal-order hypothesis is made.
+
+\subsection{The sphere with marked edges}
+
+\begin{proposition}\label{prop:decoration}
+Every patch of support $\AD$ satisfying \eqref{eq:lowerdegrees}
+gives a simple sphere
+triangulation $G$ with $v=(n+6-2f)/4$ vertices, a root edge $AB$,
+and $f$ further distinct edges directed $u_i\to w_i$. It has one
+designated vertex $p$ outside $\{A,B\}$. When $f=2$ there is also
+one vertex $q$ distinct from $p,A,B$ and incident with no directed
+edge. The tails $u_i$ are distinct and avoid $A,B$. The degree equation
+at every vertex $t$ is
+\begin{equation}\label{eq:degree}
+ d_G(t) + 2\#\{i:u_i=t\}+\#\{i:w_i=t\}
+ =
+ \begin{cases}
+  4 & t=A,B,\\
+  7 & t=p,\\
+  3 & t=q\ \text{if present},\\
+  6 & \text{otherwise}.
+ \end{cases}
+\end{equation}
+The marked sphere determines the abstract pair $(Y,m)$ up to
+isomorphism.
+\end{proposition}
+
+\begin{proof}
+Pass to the quotient disk in Theorem~\ref{thm:involution}. In its
+triangulated description $A,B$ are the two orbits of the rim vertices.
+In its cubic description there are two ends $a,b$ on the boundary
+and $f$ dangling ends in the interior arising from invariant edges.
+Call the latter ends spikes. The $3-f$ remaining fixed points outside
+the cone star are ordinary vertices of the triangulation.
+
+An invariant edge of the triangulation joins $u$ to $\tau u$.
+The two incident triangles are exchanged and have third vertices
+$w,\tau w$ with $w\ne\tau w$, by simplicity of the complex. In the
+quotient dual there is a vertex carrying the spike, incident with
+two other edges. The spike lies on the $[u]$ side between them, where
+brackets denote orbits. Two different invariant edges cannot use
+the same endpoint orbit, by simplicity. Two spike vertices cannot be
+adjacent. Otherwise, upstairs triangles at two invariant edges share
+an edge, so the four triangles and their images together form the
+boundary of a tetrahedron, exhausting a closed surface. A spike
+vertex cannot carry a rim end either. In that case $u,\tau u$ are
+opposite rim vertices, and the two triangles exhaust the link at $u$
+between its two rim edges, giving degree three instead of five.
+
+Delete all spikes and suppress their bivalent vertices. Mark each
+resulting edge. Join $a,b$ in the exterior and mark this edge as the
+root. This makes a connected spherical cubic graph $H$. Its order
+is $(n-2)/2-f$. It has no cut of size one or two. In fact a cut of
+size $c$ lifts to a cut of size at most $2c$ in $Y$. Assign both
+copies of a suppressed vertex to the side containing one chosen end
+of the corresponding marked edge. Their mutual edge stays on that
+side. Assign both split vertices of $m$ to the side of a chosen end
+of the root, so that the only possible contributions from the root
+are two edges to the other side. A bridge would now contradict
+Lemma~\ref{lem:reduced} and Corollary~\ref{cor:cyc6}, since no disk
+reduction was needed. Thus $H$ has no loop. A two-cut has at least
+two vertices on each side. Its lift has at least four on each side,
+hence is cyclic, since a forest of order $s$ with $k$ components in
+a cubic graph has $s+2k$ outgoing edges. This too is impossible.
+
+The rim patch $X$ has $n/2$ vertices by Euler's formula, so the
+degree-seven vertices imply $n\ge16$. In particular $H$ has more
+than two vertices. Parallel edges in $H$ would give a two-cut.
+Its plane dual $G$ is a simple triangulation, as a loop or a pair
+of parallel edges in the dual would give a cut of size one or two.
+Euler's formula gives $v$ as claimed. Each suppressed edge is dual
+to an edge from $u_i=[u]$ to $w_i=[w]$.
+
+One can read the degrees directly before and after suppression.
+Joining the rim ends replaces two copies of the edge $AB$ bounding
+the quotient digon by one, dropping both rim degrees by one.
+Each ordinary orbit starts with its original degree. The orbit of
+the two sevens is $p$, and an ordinary fixed point $q$ starts with
+degree three, half of six. At a suppressed spike the two edges to
+$[w]$ in the quotient triangulation become one, and the folded
+edge ending at the fixed point disappears. Thus $[u]$ loses two
+incidences and $[w]$ loses one. Equivalently, at a representative
+$u$ the neighbors $\tau u,w,\tau w$ contribute one after suppression,
+and at $w$ the neighbors $u,\tau u$ contribute one. This proves
+\eqref{eq:degree}.
+
+\input{fig_lift}
+
+To see uniqueness, remove the root edge of $H$ and subdivide each
+other marked edge once. The two sheets of this plane graph upstairs
+are related along each edge by a bit recording whether the sheets
+interchange. The branch points in its bounded faces are precisely
+in the faces $u_i$, and $q$ when present, taking the deleted root
+as exterior. A circuit around a bounded face changes sheets exactly
+when it surrounds one branch point. This follows from the local
+half-turn, taking the midpoint of each invariant edge inside the face
+on the side of its deleted spike. All cycles are generated modulo two
+by the bounded facial boundaries. Hence any two valid assignments
+of bits differ by exchanging the two sheet names at some vertices.
+For example, make the bits on a spanning tree zero by such exchanges.
+Each remaining bit is then fixed by a fundamental cycle. It suffices
+to put bit zero on one half of each subdivided edge, keeping its
+total bit on the other half. These bits can be computed by taking
+paths in $G$ from each of the three branch faces to $A$ or $B$,
+stopping on first reaching either. Mark a dual edge with one if used
+oddly by those paths.
+
+Finally join the two copies of each subdivision vertex to one another.
+Add $x,y$ and $m=xy$, joining $x$ to both copies at $a$ and $y$ to
+both copies at $b$. None of these operations depends on a choice of
+sheet names. This recovers $Y$ with its mark.
+\end{proof}
+
+\subsection{Enumerating the marked spheres}
+
+We give details of both enumerations to specify the finite argument.
+They use the same mathematical class from Proposition~\ref{prop:decoration}
+and no list of snarks. We color the entire class, allowing even those
+instances whose reconstruction fails a further girth or cut test.
+
+In the first generation (\file{src/sphere.rs}), start with the
+oriented triangular face $(0,1,2)$ at the root $01$. Maintain the
+unfilled regions as disks with simple boundary, starting with the
+oppositely oriented triangle. Choose a current disk and an oriented
+edge $i j$ of its boundary. Try every possible third vertex $k$ of
+the incident triangle on the unfilled side.
+\begin{itemize}
+\item If new, assign the next unused number, replacing $ij$ by $ik,kj$.
+\item Otherwise $k$ must be a different vertex on this boundary.
+Along the two remaining arcs from $j$ to $k$ and from $k$ to $i$,
+discard an arc of length one. For a longer arc insert its closing
+edge, rejecting an already present edge, and keep the resulting disk.
+\end{itemize}
+The disk property follows inductively from the Jordan curve theorem.
+An already numbered vertex off the boundary cannot be in the open
+disk. Edges of a larger completion lying strictly inside a disk have
+not yet been drawn. Thus the branches are exhaustive, and the deterministic
+choice of the next side fixes the order of first appearances. All
+branches terminate because a triangle is used at every step and a
+sphere on at most $v$ vertices has at most $2v-4$ triangles.
+The cases with at most three vertices need not be retained.
+
+No degree may exceed seven, and the root degrees cannot exceed four.
+There is at most one seven. For closed vertices count the positive
+deficits from four at the root ends and six elsewhere. Their sum is
+at most nine by \eqref{eq:degree}. Among nonroot vertices at most
+three can have degree three, at most four can have degree three or
+four, and at most four can have degree five. For clarity, besides
+the possible $q$, a vertex of degree at most four must be a tail or
+receive at least two arrows. In degree three a tail must also receive
+an arrow, and a nontail other than $q$ must receive at least three.
+Thus at most $f$ such threes other than $q$ are possible. A five
+either receives an arrow or is $p$ and a tail. For $f=2$ at most
+three fives are possible and $q$ is required. These justify the
+numerical pruning bounds. Upon completion try all $f,p,q$ and
+assign the directed edges in increasing order of tail, subtracting
+the required two units and one unit of degree deficit. Skip negative
+remainders, repeated underlying edges, and a deficit greater than
+$f+1$ at $p$ since its own outgoing edge cannot end there.
+
+The second generation (\file{src/fans.rs}) starts with both root stars
+complete. Their two facial common neighbors are $2,3$, incident
+with $012$ and $103$. Each end has degree three or four. Thus
+it has zero or one additional neighbor. Try the five possibilities
+according to the two degrees and whether the additional neighbors
+coincide. With two threes or coinciding additional neighbors the
+surface is already closed. Otherwise the remaining disk has length
+three or four. Select a boundary vertex $a$ of an open disk and
+complete \emph{all} the triangles at $a$ in this disk in one step.
+Their link is a path from the successor to the predecessor of $a$.
+Besides fresh vertices, it may visit old boundary vertices only in
+their boundary order by planarity. Try all such paths subject to
+simplicity and degree at most seven. Consecutive visits to old
+vertices enclose a new disk when the path segment and old arc
+together have length at least three. Keep all these disks. A vertex
+can meet several open disks and is closed only when the number of
+incident triangles equals its degree. This generation uses the total
+positive and negative deficit bounds without the separate multiplicity
+bounds. It assigns arrows in decreasing order of tail and recovers
+$p$ as the unique residual deficit $-1$, and $q$ if present from a
+residual $+3$. All other residuals must vanish. The deficit sum before
+assigning arrows is eight, by the degree sum. These steps are exactly
+the reverse of \eqref{eq:degree}.
+
+We compare the two complete lists as follows. Start at the oriented
+root with the face on a specified side, numbering vertices at their
+first occurrence in a breadth-first traversal of triangles. Record all
+oriented triples with their new numbers, the special vertices and
+the sorted directed edges. In a connected triangulated sphere the
+image of an oriented flag determines the whole map by propagation.
+Thus these codes distinguish all rooted oriented cases. We compare
+the actual sets after checking for repetitions. We also check closure
+under reversing the root and under reflecting the sphere.
+
+\subsection{Checking the lifted colorings}\label{sec:lift}
+
+In each sphere dual, first look for a perfect matching avoiding the
+root and the $f$ other marked edges. Lift it to both sheets and add
+the invariant edges and $m$. This is a perfect matching of the cubic
+graph. For finding it efficiently, consider a complementary circuit
+not containing the root. Each marked edge on it adds one to its
+length upon subdivision. An odd expanded circuit lifts to an even
+circuit if the sheets interchange, and otherwise gives two odd ones.
+The root circuit gives two paths joined into one even circuit by the
+split vertices. This gives a short search test. We need no theorem
+that such a symmetric matching always exists. When the search returns
+no matching we use direct coloring of the reconstructed cubic graph.
+
+The certificates have a still simpler check. Each digit gives the
+position of a matched neighbor in a cyclic row, starting at zero.
+An ordinary line specifies the matching on the sphere dual in the
+order of the sides of each printed triangle. A line prefixed by
+\texttt{!} specifies the matching directly on the large graph. The
+verifier \file{src/liftcheck.py} builds the large graph from scratch,
+checks the pairs of mates in both directions, follows and alternately
+colors every remaining circuit, and tests the three incident colors
+at every vertex. In particular, its acceptance is independent of the
+heuristic for choosing a matching and of the shortcut about lifted
+circuit lengths.

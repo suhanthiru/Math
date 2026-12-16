@@ -1,0 +1,133 @@
+\subsection{Black neighborhoods without cyclic four-edge cuts}
+\label{sec:fivetree}
+
+A five-port replacement gives a stronger connectivity conclusion
+for trees with no vertices of degree two. It introduces additional
+isolated black edges. The use of a five-port graph forcing equality
+on two ports was suggested by the piece $Z$ in the work of
+Mattiolo, Negrini and Pagani \cite[Lemma 3.3]{MNP}. Their application
+concerns uncolorable graphs. The following piece was found by a
+search which also tested all its internal deletions.
+
+\begin{theorem}\label{thm:five}
+Let $T$ be a tree with $\ell\ge3$ leaves and every other vertex
+of degree three. There is a simple connected nonbipartite cubic
+graph with a Tait coloring, of order
+$21\ell-4+(\ell\bmod 2)$ and cyclic edge connectivity five,
+whose nontrivial black components are two induced copies of $T$
+and $\ell$ isolated edges. Consequently the distance from a vertex
+to the nearest white edge can be arbitrarily large even with this
+connectivity.
+\end{theorem}
+
+\begin{proof}
+Use a piece $Q$ with vertices $0,\ldots,18$, ports at
+$0,15,16,17,2$ in that order, and the following internal edges.
+\[
+\begin{array}{rrrrr}
+ (0,10)&(0,11)&(1,7)&(1,11)&(1,12)\\
+ (2,8)&(2,12)&(3,9)&(3,12)&(3,13)\\
+ (4,10)&(4,14)&(4,15)&(5,11)&(5,15)\\
+ (5,18)&(6,16)&(6,17)&(6,18)&(7,13)\\
+ (7,16)&(8,13)&(8,14)&(9,14)&(9,17)\\
+ (10,18)&&&&
+\end{array}
+\]
+Write $d=(6,18)$. We need these finite facts.
+\begin{enumerate}
+\item With no deletion the states are exactly $(a,a,x,y,z)$ for
+arbitrary nonzero $a$ and pairwise distinct nonzero $x,y,z$.
+All eighteen such states extend after any one internal deletion
+other than $d$. None extends after deletion of $d$.
+\item If one of the last three ports is deleted, all states in
+which the first pair have a common nonzero color and the two
+remaining ports have a common nonzero color extend.
+\item Each nonempty proper vertex subset has at least two internal
+edges to its complement. Every subset of at least three vertices,
+including the whole piece, has boundary at least five when ports
+are counted.
+\end{enumerate}
+
+Here are exact enumeration instructions for these facts. For the
+first item, five nonzero port values of sum zero have multiplicities
+$3,1,1$ in some order. Choose the two singleton positions and give
+them $2,3$ in increasing order, putting $1$ elsewhere. There are ten
+tests before deletion and three with the first pair equal for each
+internal deletion. For the second item fix the first pair at $1$
+and try $1,2$ for the common value of the two other ports. For each
+test take a spanning tree in the undeleted internal graph, try the
+three nonzero values independently on each edge outside that tree,
+and solve by leaf stripping. At most $3^8$ trials are needed per test.
+Accept exactly when some trial yields nonzero tree values and zero
+final sum. The counts of successful tests up to color names are
+$3$, $25\cdot3$, $0$ for $d$, and $3\cdot2$ for the deleted ports.
+For the cut check, on all $2^{19}-1$ nonempty subsets $U$ compute
+$3|U|-2|E(Q[U])|$. The minimum for $|U|\ge3$ is five. Subtracting
+the number of ports in $U$ and restricting to proper subsets gives
+minimum two over all nonempty proper subsets. The supplement gives
+both replay code and labeled extensions.
+
+Put $m=\ell+(\ell\bmod2)$. Let $J$ be an $m$-circuit with a matching
+of diameters. Every nontrivial cut in $J$ has size at least three.
+Indeed a cut using only two perimeter edges has a proper interval
+as one shore, and some diameter leaves that interval. Every edge
+of $J$ can be omitted from a Hamiltonian circuit. For a perimeter
+edge replace it and the opposite edge by the two diameters through
+their ends. Thus $J$ has a Tait coloring and every edge is white.
+
+Use two copies of $T$ and identify each pair of corresponding leaves
+with the first two port vertices of a new $Q$. These pieces replace
+$\ell$ vertices of $J$, connecting the last three ports of each
+piece to the three incident edges of $J$ in any order. If $m>\ell$
+keep one ordinary vertex of $J$. We call the resulting edges between
+pieces, or to this vertex, links. There are $\ell-2$ nonleaves per
+tree, giving the stated order. The graph is simple, connected and
+cubic. Each tree is induced. The circuit $0,10,18,5,11,0$ in $Q$
+has length five.
+
+Use identical proper colorings on the two trees and a Tait coloring
+of $J$. Item 1 supplies the extensions and permits each internal
+deletion other than $d$. For a link deletion use the corresponding
+flow on $J$ with one zero, applying item 2 at affected pieces.
+This gives all the claimed white edges.
+
+For a proposed tree deletion or deletion of one copy of $d$, all
+but at most one piece force agreement on the two tree values and
+zero total on their three links. Summing over the links, including
+the vertex equation at the ordinary vertex if present, gives zero
+link total at the exceptional piece too. Its first two values must
+agree, including in the case of a missing port. Thus deletion of $d$
+is excluded by item 1. A tree deletion is impossible by adding the
+two tree assignments and stripping leaves as in
+Theorem~\ref{thm:tree}. The edges $d$ have no endpoint among the
+first two ports, so are isolated in the black subgraph.
+
+Finally consider a cyclic cut of size at most four. At most two
+pieces can be split, by item 3. Round each split piece in turn to
+the side containing at least three of its five external neighbors,
+with multiplicity. This costs at most two boundary edges and saves
+at least two. If pieces are now on both sides, $J$ contributes at
+least three cut edges and the two trees at least one each, impossible.
+
+Thus all pieces now lie on the same side. The other side $U$ consists
+of a forest of tree vertices and possibly the ordinary vertex.
+If nonempty it has boundary at least $|U|+2$, so $|U|\le2$. With
+no split it was already acyclic. With a split and $|U|=2$ the two
+vertices must be adjacent in one tree. The last rounded piece then
+has at most one neighbor in $U$, so rounding it strictly decreased
+the boundary, impossible since the final boundary is four.
+If $|U|=1$ and two pieces were split, the singleton has at least one
+neighbor outside these pieces, giving an original cut of size at least
+$2+2+1$. If just one piece was split, the singleton attaches by at
+most one edge. An original circuit must then lie in that piece and
+already costs at least five by item 3, with adding the singleton
+increasing the boundary. If $U$ is empty, the original shore consists
+of parts of at most two pieces, joined by at most one edge since
+$J$ is simple. Again a circuit must lie in one piece. Its part has
+boundary at least five and a nonempty second part has boundary at
+least three before subtracting at most two for the join. This
+excludes every smaller cyclic cut. The five ports of a piece give
+a cyclic cut of size five.
+
+Taking cubic tree balls of increasing radius proves the last assertion.
+\end{proof}

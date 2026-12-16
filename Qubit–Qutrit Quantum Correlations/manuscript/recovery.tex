@@ -1,0 +1,316 @@
+\section{Remainders for the two crossed bounds}\label{sec:recovery}
+
+The obstruction in Proposition~\ref{prop:plane} raises a quantitative
+question. How much was lost on passing from $G$ to $B_1,B_2$?
+We give a lower bound using just the two singly pinched states,
+then a separate estimate for the information loss on Bob's side.
+Neither estimate needs mutual unbiasedness.
+
+\subsection{A bound from rectangles of the crossed table}
+Work in any product basis, with indices $i=(a,q)$, $j=(b,s)$.
+Let $A$ be $\rho$ pinched on Bob, $B$ be $\rho$ pinched on
+Alice and $p$ be the diagonal matrix obtained by both pinchings.
+Here $A,B$ denote matrices on the joint space. Define
+\begin{align*}
+ C&=S(A)+S(B)-S(p)-S(\rho),&
+ Y&=\sqrt A\,p^{-1/2}\sqrt B,\\
+ \lambda_{ij}&=\tfrac12\log\frac{p_{bq}p_{as}}{p_{aq}p_{bs}},&
+ k_{ij}&=\lambda_{ij}/\sinh\lambda_{ij}.
+\end{align*}
+Use the value 1 at $\lambda_{ij}=0$, the support inverse for $p$,
+and $k_{ij}=0$ at a rectangle containing a zero probability. For
+the basis $X,Q$ one has $C=G-B_1$, and for $Z,R$ one has $C=G-B_2$,
+by expanding the entropies.
+
+\begin{theorem}\label{thm:rectangles}
+In all finite dimensions $\|Y\|_2=1$ and
+\begin{align}
+ C&\ \ge -\log\sum_{ij} k_{ij}\Re(Y_{ij}Y_{ji})
+ \ \ge -\log\frac{1+\Re\Tr Y^2}{2}
+ \ \ge \tfrac14\|Y-Y^\dagger\|_2^2 .\label{eq:remainder}
+\end{align}
+The first logarithm has strictly positive argument.
+\end{theorem}
+
+The proof specializes multivariate trace interpolation~\cite{sbt}
+to the two pinching algebras. The last expression measures the
+anti-Hermitian part of a recovery amplitude. The self-commutator
+considered in~\cite{lzhang} is a different quantity.
+
+\begin{proof}
+First suppose $\rho$ is positive definite. Write
+$A^q$ and $B^b$ for the blocks on the two individual spaces.
+The common index in the product defining $Y$ is forced, giving
+\begin{equation}\label{eq:yentry}
+ Y_{aq,bs}=(\sqrt{A^q})_{ab}(\sqrt{B^b})_{qs}/\sqrt{p_{bq}} .
+\end{equation}
+For fixed $b,q$, summation of the squared modulus over $a,s$
+gives $p_{bq}^2/p_{bq}=p_{bq}$. This proves normalization.
+
+Let $H=\log A-\log p+\log B$. Comparing $\rho$ to
+$e^H/\Tr e^H$ by relative entropy gives $C\ge-\log\Tr e^H$,
+since the three logarithms pair with $\rho$ as with their own
+pinchings. We use
+\begin{equation}\label{eq:strip4}
+ \Tr e^H\le\int_{\mathbb R}
+ \Tr\big|A^{1/4}p^{-(1+it)/4}B^{1/4}\big|^4
+ \,\frac{\pi\,dt}{2(\cosh(\pi t)+1)} .
+\end{equation}
+Here is a derivation. On $0\le\Re z\le1$ take
+$F(z)=A^{z/4}p^{-z/4}B^{z/4}$. Fix $0<\theta<1$,
+let $F(\theta)=U|F(\theta)|$ be its polar decomposition,
+and put $D=|F(\theta)|^{4/\theta}/\Tr|F(\theta)|^{4/\theta}$.
+The bounded holomorphic test
+\[
+ f(z)=\Tr D^{1-z/4}U^\dagger F(z)
+\]
+has $f(\theta)=(\Tr|F(\theta)|^{4/\theta})^{\theta/4}$.
+On the left edge $|f|\le1$ by unitarity. On the right edge
+$|f|\le\|F(1+it)\|_4$ by H\"older's inequality. Equivalently,
+use scalar H\"older on the diagonal entries in the eigenbasis
+of $D$, with $\sum|T_{ii}|^4\le\Tr(T^\dagger T)^2$ by
+Cauchy--Schwarz.
+
+For clarity the right-edge Poisson kernel at $\theta$ is
+\[
+ P_\theta(t)=\frac{\sin(\pi\theta)}
+ {2(\cosh(\pi t)+\cos(\pi\theta))}.
+\]
+It follows from the half-plane kernel by $w=e^{i\pi z}$,
+and has integral $\theta$ by the harmonic function $\Re z$.
+The sub-mean inequality for $\log|f|$ gives
+$\log|f(\theta)|\le\int P_\theta(t)\log\|F(1+it)\|_4\,dt$.
+One can map the half-plane to the disk centered at the test
+point and apply the circle mean inequality on radii tending to
+one. Boundedness from above permits the upper limit under the
+integral, and the two endpoints of the strip have measure zero.
+Multiplying by $4/\theta$, exponentiating and using Jensen gives
+\[
+ \Tr|F(\theta)|^{4/\theta}
+ \le\int (P_\theta(t)/\theta)\|F(1+it)\|_4^4\,dt .
+\]
+Since $F(\theta)^\dagger F(\theta)=I+\theta H/2+O(\theta^2)$,
+the left side tends to $\Tr e^H$. The kernels near zero are
+dominated by a constant times $1/\cosh(\pi t)$, the norms are
+bounded, and the outer imaginary powers are unitary. This proves
+\eqref{eq:strip4}.
+
+The Fourier transform of the measure in \eqref{eq:strip4} at
+frequency $h$ is $h/\sinh h$. For $h>0$ integrate
+$\pi e^{iht}/(4\cosh^2(\pi t/2))$ around a rectangle of height
+$2i$ with vertical sides going to infinity. The top contributes
+$-e^{-2h}$ times the bottom and the pole at $i$ has residue
+$-ih e^{-h}/\pi$. Evenness and continuity give the other cases.
+
+Put $u=p_{bq}p_{as}$, $v=p_{aq}p_{bs}$ and
+$N_{ij}=\sqrt u\,Y_{ij}Y_{ji}$. Expanding the fourth power in
+\eqref{eq:strip4} around its trace gives terms
+\[
+ N_{ij}(uv)^{-1/4}e^{-it\lambda_{ij}/2}.
+\]
+Indeed the successive indices are $(a,q),(b,q),(b,s),(a,s)$.
+Interchanging $a,b$ exchanges $u,v$ and conjugates $N_{ij}$.
+After integration take real parts and average over that
+interchange. To replace $(uv)^{-1/4}$ by the average
+$(u^{-1/2}+v^{-1/2})/2$ one divides by $\cosh(\lambda_{ij}/2)$.
+Thus the multiplier of $\Re(Y_{ij}Y_{ji})$ in the sum becomes
+\[
+ \frac{\lambda_{ij}/2}
+ {\sinh(\lambda_{ij}/2)\cosh(\lambda_{ij}/2)}=k_{ij}.
+\]
+This proves the first inequality. For $0\le k\le1$ and complex
+$w$ one has $k\Re w\le(\Re w+|w|)/2$. Now
+$\sum|Y_{ij}Y_{ji}|\le1$, which proves the second inequality.
+Use $-\log t\ge1-t$ and expand the square for the last one.
+
+To remove faithfulness mix in white noise. Formula~\eqref{eq:yentry}
+bounds $|Y_{aq,bs}|$ by $\sqrt{p_{bq}}$, so every entry converges
+with the stated convention. If $u$ tends to zero so does
+$Y_{ij}Y_{ji}$. If only $v$ tends to zero then $k_{ij}\to0$.
+This justifies the limiting sum, which stays at least $e^{-C}>0$
+by entropy continuity.
+\end{proof}
+
+\begin{example}\label{ex:remainder}
+Consider the two states of Proposition~\ref{prop:plane}. The
+compressed $X,D$ blocks, indexed by signs $q,s$, are
+\[
+ A^q=\frac{I+(a-qt/3)Z+(a+qt)X}{4},
+ \qquad B^s=\frac{(1+sa)I+stF}{4}.
+\]
+The order of Alice's basis here is $X$-plus then $X$-minus.
+Compression is legitimate since the split adds no information,
+so the differences $G-B_j$ are unchanged. The other orientation
+has the same value by simultaneously interchanging $Z,X$ and $D,F$.
+Substitution in \eqref{eq:yentry} gives the following certified
+lower bounds on $G$, rounded down. In each column add the indicated
+term in \eqref{eq:remainder} to $B_1$.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$t$ at $a=1/5$ & Squared norm & Middle logarithm & First logarithm\\
+\midrule
+$1/5$ & $8.97\,10^{-5}$ & $8.97\,10^{-5}$ & $1.93\,10^{-4}$\\
+$10^{-4}$ & $1.43\,10^{-11}$ & $1.43\,10^{-11}$ & $3.89\,10^{-11}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For verification use $\sqrt M=(M+\sqrt{\det M}\,I)/
+\sqrt{\Tr M+2\sqrt{\det M}}$ on the $2\times2$ blocks.
+The same lower bounds hold for every state on the plane with
+these two singly pinched matrices, as they fix both marginals and
+both measured tables. For example one may add a sufficiently
+small multiple of $Z\otimes X$ in the original plane coordinates.
+It is killed by each of these two pinchings.
+\end{example}
+
+\subsection{A spectral estimate for an ordinary recovery map}
+
+In \eqref{eq:b1} one can bound the loss $I(X:B)-I_R$ directly
+from the two conditional Bob matrices. We give a general estimate
+for this purpose. We use the resolvent approach to data processing
+as in~\cite{cv}. For related spectral bounds see
+Yang~\cite[Theorem IV.5]{yang}, who treats prescribed modular
+parameters. In his notation the spectral-count term at parameter
+zero is $2(r_\rho+r_{\Phi(\sigma)})$ with $r$ counting distinct
+eigenvalues. The following estimate instead uses the active ratios
+at the output. In particular it needs at most three for a
+three-outcome measurement.
+
+\begin{theorem}\label{thm:petz}
+Let $\rho,\sigma$ be faithful finite-dimensional states and
+$\Phi(T)=\sum_j K_j T K_j^\dagger$ be a channel. Put
+$P=\Phi(\rho),Q=\Phi(\sigma)$, restricting the output to their
+common support. Let $m$ be the number of distinct ratios $p/q$
+between eigenvalues of $P,Q$ whose corresponding spectral
+projections have nonzero product. Then, with
+$\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$,
+\begin{equation}\label{eq:petz}
+ \sum_j\|K_j\sqrt\rho-\sqrt P\,Q^{-1/2}K_j\sqrt\sigma\|_2^2
+ \le m\Delta .
+\end{equation}
+Consequently $\|\rho-\sqrt\sigma\,\Phi^\dagger(Q^{-1/2}P Q^{-1/2})
+\sqrt\sigma\|_1\le2\sqrt{m\Delta}$.
+\end{theorem}
+
+\begin{proof}
+Use the isometry $W\xi=\sum_j K_j\xi\otimes e_j$, where $e_j$
+is an orthonormal basis, and set $R=W\rho W^\dagger$,
+$S=W\sigma W^\dagger$. On the Hilbert space of matrices with
+columns on the right restricted to $\operatorname{ran} W$
+(that is, $T=TWW^\dagger$), use the nonnegative operator
+$M(T)=RTS^{-1}$ with inverse on the support. On the output
+matrix space use $K(T)=PTQ^{-1}$. Define
+\[
+ V(T)=(T Q^{-1/2}\otimes I)\sqrt S,\qquad v=\sqrt Q.
+\]
+Thus $V$ is an isometry by partial trace, $Vv=\sqrt S$ and
+$V^\dagger M V\preceq K$. For the last assertion, with
+$L=T Q^{-1/2}\otimes I$, the quadratic form of the left side is
+$\Tr WW^\dagger L^\dagger R L\le\Tr L^\dagger R L$.
+There is equality at $v$. Also $\sqrt M Vv=\sqrt R$ and
+$\sqrt K v=\sqrt P$ by commuting left and right multiplication.
+The squared norm of $\sqrt M Vv-V\sqrt K v$ is the left side of
+\eqref{eq:petz}, by multiplying on the right by $W$.
+
+With $f(x)=x\log x$, diagonalization shows
+$\Delta=\langle v,(V^\dagger f(M)V-f(K))v\rangle$.
+For $t>0$ set
+$e(t)=(M+tI)^{-1}Vv-V(K+tI)^{-1}v$.
+From the scalar integral for the logarithm, cancelling the
+affine terms by the equalities at $v$, we get
+\begin{align*}
+ \Delta
+ &=\int_0^\infty t\langle v,[V^\dagger(M+tI)^{-1}V
+                              -(K+tI)^{-1}]v\rangle\,dt\\
+ &\ge\int_0^\infty t\|(M+tI)^{1/2}e(t)\|_2^2\,dt
+ \ \ge\int_0^\infty\|t e(t)\|_2^2\,dt .
+\end{align*}
+Indeed the difference in the first inequality is the integral of
+$t\langle w,(K-V^\dagger MV)w\rangle$ for $w=(K+tI)^{-1}v$,
+as seen by expanding the square. The integral formula at zero
+follows by using $0\log0=0$.
+
+In one eigen-coordinate of $M$ of eigenvalue $a$, let $c_i$
+be the coordinates of $Vv_i$ for the orthogonal components
+$v_i$ of $v$ in the eigenspaces of $K$ with eigenvalues $s_i$.
+There are just $m$ nonzero components, since the component
+for $p/q$ has summands $\sqrt q\,P_p Q_q$ for spectral
+projections $P_p,Q_q$, mutually orthogonal in Hilbert--Schmidt
+inner product. When $a=0$, $Vv=\sqrt S$ has zero coordinate
+because $\sqrt S$ is supported on the range of $R$.
+Then $\sum_i c_i=0$ and we use the following formula
+without index 0. For $a>0$ put $s_0=a$,
+$d_0=-\sqrt a\sum_i c_i$. For $i\ge1$ put $d_i=\sqrt{s_i}c_i$.
+The coordinate of $t e(t)$ is
+\[
+ \sum_i d_i\frac{\sqrt{s_i}}{s_i+t},\qquad
+ \sum_i\frac{d_i}{\sqrt{s_i}}=0 .
+\]
+The corresponding coordinate of $V\sqrt K v-\sqrt M Vv$ is
+$\sum_i d_i$.
+
+The Gram matrix of the rational functions in $L^2(0,\infty)$ is
+\[
+ J_{ij}=\sqrt{s_i s_j}\frac{\log s_i-\log s_j}{s_i-s_j}
+       =\frac{x_{ij}}{\sinh x_{ij}},\qquad
+ x_{ij}=\tfrac12(\log s_i-\log s_j),
+\]
+with diagonal limit one. Its entrywise square root is positive
+semidefinite. Indeed $x/\sinh x=\prod_{k\ge1}\operatorname{sech}(x/2^k)$
+by doubling. Each factor after taking square roots is a Gram
+kernel since
+\[
+ \sqrt{\operatorname{sech}(u-v)}
+ =\frac{\sqrt2\,e^{(u+v)/2}}{\sqrt{e^{2u}+e^{2v}}},
+ \qquad y^{-1/2}=\frac1{\sqrt\pi}\int_0^\infty t^{-1/2}e^{-ty}\,dt .
+\]
+Use tensor products and a limit. Take unit vectors $b_i$ with
+Gram entries $\sqrt{J_{ij}}$. For real $d_i$ the Hermitian
+matrix $T=\sum_i d_i P_{b_i}$ satisfies
+$\Tr T=\sum_i d_i$ and $\Tr T^2=d^T Jd$. The displayed linear
+constraint implies either all coefficients vanish or both signs
+occur. There are at most $m+1$ indices, hence at most $m$ of
+each sign. A positive subspace of $T$ has dimension at most the
+number of positive coefficients by restriction to the orthogonal
+complement of their vectors, and likewise for the negative part.
+Cauchy--Schwarz on the part with the sign of $\Tr T$ gives
+$(\Tr T)^2\le m\Tr T^2$. Apply this to real and imaginary parts
+and sum over the eigen-coordinates. This proves \eqref{eq:petz}.
+
+Finally stack the two lists $K_j\sqrt\rho$ and
+$\sqrt P Q^{-1/2}K_j\sqrt\sigma$ into matrices $U_1,U_2$.
+They have Hilbert--Schmidt norm one, and their Gram matrices are
+$\rho$ and the stated recovery. Expanding their difference gives
+$\|U_1^\dagger U_1-U_2^\dagger U_2\|_1\le2\|U_1-U_2\|_2$.
+\end{proof}
+
+For the application let $B_s$ be Bob's two subnormalized states
+given Alice's $X$ sign $s$ and put
+$d_{sj}=\langle r_j|B_s|r_j\rangle/\langle r_j|\beta|r_j\rangle$.
+Write $D_s$ for the diagonal matrix of these numbers in $R$.
+Then
+\begin{equation}\label{eq:lossx}
+ I(X:B)-I_R\ \ge\
+ \tfrac13\sum_s\|\sqrt{B_s}-\sqrt{D_s}\sqrt\beta\|_2^2 .
+\end{equation}
+Indeed apply \eqref{eq:petz} to each normalized state and reference
+$\beta$ with measurement in $R$, multiply by the probability
+of $s$ and sum. Approximation with white noise includes singular
+states. At a vanishing denominator take $d_{sj}=0$, since the
+row of $\sqrt\beta$ then vanishes and $0\le d_{sj}\le1$.
+There is also the separate estimate
+\begin{equation}\label{eq:skewx}
+ I(X:B)-I_R\ \ge\
+ \tfrac12\sum_s\|[\sqrt{D_s},\sqrt\beta]\|_2^2 .
+\end{equation}
+For faithful states the left side equals
+$\sum_s\Tr B_s(\log B_s-\log\beta-\log D_s)$.
+The variational estimate used above, now on the direct sum,
+bounds it below by $-\log\sum_s\Tr e^{\log\beta+\log D_s}$.
+The two-factor version of \eqref{eq:strip4} (set the middle
+matrix to the identity) bounds the sum by
+$\sum_s\Tr\sqrt\beta\sqrt{D_s}\sqrt\beta\sqrt{D_s}$.
+Use $\sum_s D_s=I$, expand the commutators, and pass to the limit.
+These estimates give explicit sufficient tests in conjunction with
+\eqref{eq:b1}, \eqref{eq:b2} and \eqref{eq:remainder}.

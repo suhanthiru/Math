@@ -1,0 +1,6 @@
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+AuditKink 8305f0942af480129e72613ac821bfec7e5dd96ade07cb4176330f577b92f4b9 with THG
+'Referee.Kink.perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Kink.two_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Kink.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 1 audit modules compiled.

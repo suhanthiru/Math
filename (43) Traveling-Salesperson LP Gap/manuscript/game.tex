@@ -1,0 +1,162 @@
+\section{Nine walks for all third-integral binary points}\label{sec:game}
+
+The three-row construction can adapt its choices to the state of a
+whole cut. With three labels per bundle a finite closure argument
+removes both matrix tests of \cref{thm:triple}.
+
+\begin{theorem}\label{thm:nine}
+Suppose $3x$ is integral and $x$ admits a binary tight hierarchy.
+Then there are nine walk vectors, all using the units, with
+\[
+                         \sum_{j=1}^9 W_j=12x.
+\]
+A list of such walks can be constructed in polynomial time.
+\end{theorem}
+This is the number of walks reported for bounded excess by
+Fischetti \cite{Fischetti}. Here only the binary hierarchy is
+required in addition to third-integrality.
+
+\subsection{States on a pending cut}
+
+Use three distinguished labels of weight $1/3$ on each bundle and
+three blocks of three walks. Write a column for the three colors
+of a single label, one color in each block. Encode the colors
+$000,101,011,110$ by the digits $0,1,2,3$ respectively.
+Thus addition in $\mathcal H$ is bitwise XOR also on digits.
+A column is allowed to be nonzero in at most two blocks.
+In each block the two bundles on the pending boundary have the
+same nonzero total color. Permute the three row names within
+each block to make this total 3. The same permutation applies to
+all labels on both bundles. This is a temporary change of notation,
+undone when assigning a new bundle.
+
+A side is the unordered triple of columns of one bundle in this
+normalization. Repetitions are possible. A state is an ordered
+pair of sides. Encode a column by its three base-four digits,
+least significant block first, and use sorted triples as names.
+The starting side is $(3,12,48)$. Indeed root the hierarchy at
+a singleton. At its adjacent triangle the two bundles incident
+with that singleton can each use one label per block, once in the
+first and second rows and twice in the third. Use every label for
+one block. These assignments respect the weights, positive use
+and the required color totals.
+
+\subsection{The transition}
+
+The pending state describes two exterior bundles $L,R$.
+At the next triangle insert the new bundle $K$. At the next
+cut below the left part the partition of $L\cup K$ exchanges
+a set $I$ of labels of $L$ with an equally large set $A$ of $K$.
+By swapping the two future bundles if necessary this size is
+zero or one. Use $J\subseteq R$, $B\subseteq K$ for the right
+part. A leaf needs no test, so choose empty marks there.
+After the positions on $L,R$ are given, the joint type of $A,B$
+is determined by $|A\cap B|$, up to renaming the labels of $K$.
+
+In each block select a label of $K$ for the first row and one
+for the second row. If different, use one of each in the third
+row. If equal, leave the third row blank for now. Demand that
+each label be active in at most two blocks, where active means
+having nonzero parity color. If a label is active in $r$ blocks
+it has used $2r$ copies and needs $2-r$ blank rows to double it.
+These requirements add up to the number of blanks, because
+each block uses one or two active labels, and one or zero blanks
+respectively. There is no other restriction on placing these
+doubles. This assigns four copies of each label over the nine
+rows, leaves $K$ nonempty in each and gives it the same total
+color as the exterior sides in each block.
+
+Exchange the indicated columns, obtaining the two pairs
+\begin{align*}
+ &( (L\setminus I)\cup A,\ (K\setminus A)\cup I),\\
+ &( (R\setminus J)\cup B,\ (K\setminus B)\cup J).
+\end{align*}
+Here the set operations are on label identities. Each pair has
+equal totals on both sides by XOR. Require nonzero totals in all
+blocks. Renormalize each pair separately by swapping the zero
+position of its total color with position three in each block.
+The two resulting states will be passed to the children.
+
+\begin{lemma}[Finite closure]\label{lem:game}
+There is a set of $10\,695$ states containing the starting pair,
+closed under reversal, such that for every member and all choices
+of $I,J,A,B$ as above there is a transition with both new states
+in the set.
+\end{lemma}
+\begin{proof}
+The certificate \file{cert/game3.txt.gz} gives 126 lines, each with
+three integers for a side and a string of 126 membership bits in
+that same side order. The checker \file{src/check_game.py} uses
+tuples of physical parity bits. It tests all column restrictions,
+side totals, the starting pair and reversal symmetry. It constructs
+all ordered options for $K$ by trying the $9^3$ choices of the
+first and second labels across the blocks. Exactly 378 survive the
+activity test. It also checks the blank count in each.
+
+For a side $U$, an outgoing position set $I$ and an incoming
+position set $A$, form a 378-bit integer whose bit for a candidate
+is set if the exchanged pair has nonzero totals and renormalizes
+to a listed member. Compute this by direct exchange of the columns.
+For each listed pair of sides take the bitwise intersection of the
+two corresponding integers and require it to be nonzero.
+For fixed $I,J$ one can choose $A$ to be a prefix of length $|I|$.
+Take $B$ to use the first $|A\cap B|$ positions and the last
+$|J|-|A\cap B|$ positions. A common relabeling of $K$ covers
+every case because the candidates are ordered.
+There are $1+3+3+2\cdot 3^2=25$ tests per pair, hence
+$267\,375$ successful tests. The checker needs no assertion that
+this is the largest closed set or that every possible side was listed.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:nine}]
+Starting with the two assigned bundles, use \cref{lem:game}
+at every triangle, mapping labels back to physical links and undoing
+the temporary row renaming within each block. Each extension keeps
+all earlier multiplicities. Both child states are available
+simultaneously and may use different temporary row names.
+Induction reaches all the leaves. Connectivity and even degree
+follow as in \cref{lem:glue}. Every label was used four times,
+giving the claimed total after merging parallel labels. There is
+a bounded amount of table work per triangle. The recognition
+procedure and choosing a cheapest row complete the algorithm.
+\end{proof}
+
+For reproducibility the generating program \file{src/color_game.c}
+starts with every pair on the list of 126 sides, testing all
+moves as above. It deletes pairs failing any required choice.
+The first two passes leave $10\,848$ and $10\,695$ pairs and
+the third makes no change. This discovery step uses symmetries.
+The independent closure test needs no orbit reductions.
+
+\subsection{A shorter kernel-checked certificate}\label{sec:compact}
+Only a closed family containing the initial state is needed.
+The file \file{cert/compact3.json} gives such a family on just
+36 representatives. The equivalences allowed are swapping sides,
+permuting the three labels on either side, permuting the blocks
+and applying the same row permutation to all six labels within
+each block. A permutation of the three nonzero colors is just
+such a row permutation, since the zero position names the color.
+These changes of notation preserve all possible future requests
+after relabeling their positions.
+
+For each representative the file supplies 25 answers. An answer
+contains the three new columns and two witnesses giving child
+indices and explicit allowed permutations. The labels of $K$ are
+numbered $0,1,2$. The first 16 answers use the index
+$i+4j$ for $i,j\in\{0,1,2,3\}$ with 3 indicating no exchange.
+Every exchange uses label 0 of $K$. The last nine use index
+$16+i+3j$, exchanging label 0 on the left and label 1 on the
+right. This covers every possibility up to relabeling $K$.
+
+The Lean theorem \file{Game.finiteStrategy} checks this
+certificate with kernel reduction. It checks the starting state,
+both normalized totals and column activity on all representatives,
+the new columns, the one-or-two activity condition at each block
+of $K$, and both explicit permutations and equality to their
+destination representatives in all 900 answers.
+Here the total 3 and one or two active labels force precisely the
+possibilities listed above. The six permitted color maps are
+encoded as their four base-four values, starting with zero.
+The row interpretation, assignment of the blank doubles,
+equivalence under relabeling and the induction over the tree
+are mathematical arguments outside the formal check.

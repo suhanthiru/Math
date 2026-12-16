@@ -1,0 +1,38 @@
+base orbits 21480 time 0.828948
+0 time 0.830918
+2000 time 2.34256
+4000 time 4.68576
+6000 time 6.38643
+8000 time 7.2568
+10000 time 8.14059
+12000 time 8.64511
+14000 time 8.85669
+16000 time 8.93695
+18000 time 8.9826
+20000 time 9.00079
+orientation_orbits 2142288 orientation_mass 10460353203 productive 917287 records 81768143 labelled 398344168371
+0 rainbow-freq 1 covered_by_cycles_of_count 0
+1 rainbow-freq 6 covered_by_cycles_of_count 0
+2 rainbow-freq 11 covered_by_cycles_of_count 0
+3 rainbow-freq 21 covered_by_cycles_of_count 1234824
+4 rainbow-freq 40 covered_by_cycles_of_count 2228253
+5 rainbow-freq 115 covered_by_cycles_of_count 1870699
+6 rainbow-freq 271 covered_by_cycles_of_count 942871
+7 rainbow-freq 509 covered_by_cycles_of_count 349988
+8 rainbow-freq 1032 covered_by_cycles_of_count 101788
+9 rainbow-freq 3810 covered_by_cycles_of_count 24234
+10 rainbow-freq 11522 covered_by_cycles_of_count 5291
+11 rainbow-freq 21822 covered_by_cycles_of_count 867
+12 rainbow-freq 47035 covered_by_cycles_of_count 202
+13 rainbow-freq 85936 covered_by_cycles_of_count 25
+14 rainbow-freq 279739 covered_by_cycles_of_count 3
+15 rainbow-freq 939316 covered_by_cycles_of_count 0
+16 rainbow-freq 2455100 covered_by_cycles_of_count 0
+17 rainbow-freq 6450234 covered_by_cycles_of_count 0
+18 rainbow-freq 14268337 covered_by_cycles_of_count 0
+19 rainbow-freq 23121278 covered_by_cycles_of_count 0
+20 rainbow-freq 21929415 covered_by_cycles_of_count 0
+21 rainbow-freq 10795144 covered_by_cycles_of_count 0
+22 rainbow-freq 1339691 covered_by_cycles_of_count 0
+23 rainbow-freq 17758 covered_by_cycles_of_count 0
+all covered 6759045 elapsed 9.01985

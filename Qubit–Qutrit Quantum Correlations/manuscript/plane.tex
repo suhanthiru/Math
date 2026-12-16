@@ -1,0 +1,169 @@
+\section{A finite-correlation result on qutrit planes}\label{sec:plane}
+Here we allow two independent directions of measured correlation,
+both biases nonzero, and entanglement. In particular this result
+covers the \emph{entire physical parameter range} of
+Proposition~\ref{prop:plane}, where the unmodified crossed proof can
+fail in both orientations.
+
+Let $q\in Q$, $r\in R$ be any two rays and restrict Bob to
+$W=\operatorname{span}\{q,r\}$. Each measurement is a binary projective
+measurement followed by an independent fair split of one outcome, by
+the argument in Proposition~\ref{prop:plane}. Write the two binary
+observables as $D,F$ on $W$. Relabeling either binary result is
+allowed. Their Bloch inner product is $\pm1/3$. Introduce Pauli
+coordinates $Z_A,X_A,Z_B,X_B$ in which the two settings are
+\[
+ \big(a(Z_A+X_A),\,b Z_B+v X_B\big),\qquad
+ \big(a(Z_A-X_A),\,b Z_B-v X_B\big),
+\]
+where $a=1/\sqrt2$, $b>0$, $b^2\in\{1/3,2/3\}$ and
+$v=\sqrt{1-b^2}$. Take the normalizations of the sums and differences
+of the two observables on each side. Write $P=Z_A\otimes Z_B$.
+
+\begin{theorem}[Symmetric plane]\label{thm:plane}
+CQC holds for every state on $\mathbb C^2\otimes W$ commuting with $P$.
+Equivalently, in the displayed coordinates its only possibly nonzero
+entries lie on the diagonal and antidiagonal. More generally it
+suffices that the two binary joint tables coincide, after the chosen
+relabelings, and at least one marginal commute with its respective
+$Z_A$ or $Z_B$.
+\end{theorem}
+\begin{proof}
+Conjugation by $P$ exchanges the two measurements. In the more
+general case, averaging the state with its conjugate preserves the
+tables. If one marginal is invariant, the same average applied to
+the product of the marginals gives the product of the new marginals.
+The pinching inequality for relative entropy thus shows that mutual
+information cannot increase. It remains to treat states commuting
+with $P$.
+
+Suppress tensor symbols and write $Z_AI$ for $Z_A\otimes I$, and
+similarly elsewhere. The marginals are diagonal in the $Z_A,Z_B$
+coordinates. Denote their biases by $r,s$. Put
+\[
+ W_0=b Z_A Z_B+v X_A X_B,\qquad y=\Tr\rho W_0 .
+\]
+Both binary tables have means $ar,bs$ and product moment $ay$,
+since odd terms under conjugation by $P$ have expectation zero.
+At fixed $r,s,y$ the worst gap is attained at the maximum-entropy
+state. For a positive definite feasible state, the argument of
+Proposition~\ref{prop:gibbs} with just these three constraints gives
+\begin{equation}\label{eq:planeG}
+ \rho\ \propto\ \exp(A Z_A I+B I Z_B+t W_0).
+\end{equation}
+This state commutes with $P$ automatically, so the enlarged
+maximization over all states subject to three constraints is exact.
+
+The product has $y_0=brs$. At fixed $r,s$ the derivative of the
+quantum mutual information of \eqref{eq:planeG} with respect to $y$
+is $t$, by the gradient argument of Section~\ref{sec:gibbs}.
+This derivative is strictly increasing, by the positive definite
+Jacobian there, and is zero at $y_0$. For the common table
+\[
+ p_{ij}=(1+i ar+j bs+ij ay)/4,\qquad i,j\in\{-1,1\},
+\]
+the derivative of twice its mutual information is
+$(a/2)\log(p_{++}p_{--}/(p_{+-}p_{-+}))$.
+For $y>y_0$, Lemma~\ref{lem:odds} below bounds this derivative by
+$t$. Integration from the product proves the claim. If $y<y_0$,
+flip both Bob axes by a half turn about the remaining Pauli axis,
+preserving the gap and negating $s,y$. For $y=y_0$ the measured
+terms vanish. A positive definite feasible state throughout the
+interpolation is obtained by mixing the original positive definite
+state with its product of marginals. Finally, approximation within
+$\mathbb C^2\otimes W$ by mixing with $I_4/4$ proves the boundary
+cases.
+\end{proof}
+
+\begin{example}[Entanglement with both crossed bounds negative]
+Take $b^2=1/3$ and
+\[
+ \rho=\tfrac14(I+r Z_AI+g Z_A Z_B+c X_A X_B+k Y_A Y_B),
+ \qquad(r,g,c,k)=(2/5,4/25,6/25,-3/5).
+\]
+Here the Pauli triples are right handed. Its eigenvalues are
+$(1+\epsilon g\pm\sqrt{r^2+(c-\epsilon k)^2})/4$ for
+$\epsilon=\pm1$, directly from the two parity blocks. They are
+strictly positive. Partial transpose changes the sign of $k$ and
+produces a negative eigenvalue, certifying entanglement since
+partial transpose preserves positivity of any convex combination
+of product states. Both Alice biases are $ar$. In the notation
+of \eqref{eq:b1}--\eqref{eq:b2} the intervals are
+\[
+ -4.354\,10^{-5}< B_1=B_2<-4.353\,10^{-5},\qquad
+ 0.1930<G<0.1931 .
+\]
+For a direct check let $J(w)=h(ar)-[h(ar+w)+h(ar-w)]/2$.
+Here $I_Q=I_R=J(a(bg+vc))$ and the crossed classical term is
+$J(a(bg-vc))$. The other quantities in \eqref{eq:b1} are
+\begin{align*}
+ I(A:Q)&=h(r)-\tfrac12\sum_{\pm}h(\sqrt{(r\pm bg)^2+v^2c^2}),\\
+ I(X:B)&=\log2-\tfrac12\sum_{\pm}(1\pm ar)\,
+                         h(a\sqrt{g^2+c^2}/(1\pm ar)).
+\end{align*}
+These follow by conditioning on the binary outcomes and are
+evaluated by \path{src/checks.py}. The two information losses
+$I(X:B)-I_R=I(Z:B)-I_Q$ are each below $1.743\,10^{-5}$.
+\end{example}
+
+\begin{lemma}[Odds ratio on a plane]\label{lem:odds}
+For all $A,B\in\mathbb R$, $t>0$, and both choices of $b$ in
+\eqref{eq:planeG}, one has
+\begin{equation}\label{eq:odds}
+ \log \frac{p_{++}p_{--}}{p_{+-}p_{-+}} < 2\sqrt2\, t .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We reduce the claim to elementary functions of three nonnegative
+real variables. Appendix~\ref{sec:planecheck} gives the two unbounded
+range estimates and specifies the finite interval checks.
+
+Set
+\[
+ U=\sqrt2\,t,\quad d=ab,\quad l=av,\quad
+ z=lU,\quad \xi_\pm=A\pm B,\quad L_\pm=\sqrt{z^2+\xi_\pm^2}.
+\]
+Thus $\{d^2,l^2\}=\{1/6,1/3\}$. For $\epsilon=\pm1$ write
+\[
+ C_\epsilon=\cosh L_\epsilon,\quad
+ H_\epsilon=\sinh(L_\epsilon)/L_\epsilon,\quad
+ S_\epsilon=zH_\epsilon,\quad X_\epsilon=\xi_\epsilon H_\epsilon,
+ \quad E_\epsilon=e^{\epsilon dU},\qquad
+ c_\epsilon=|a-\epsilon b|.
+\]
+In particular $C_\epsilon^2-S_\epsilon^2-X_\epsilon^2=1$.
+The exponent on the parity block $\epsilon$ is
+$\epsilon dU I+\xi_\epsilon Z+zX$. Exponentiating this two-dimensional
+block gives $E_\epsilon(C_\epsilon I+X_\epsilon Z+S_\epsilon X)$.
+Hence, up to one common factor, the table is
+\[
+ p_{ij}\ \propto\
+ \sum_{\epsilon=\pm1} E_\epsilon
+ \left[(1+\epsilon ijd)C_\epsilon+
+ (ia+\epsilon jb)X_\epsilon+ij l S_\epsilon\right].
+\]
+Use these unnormalized entries to form the opposite-sign product
+$\mathcal A$ and same-sign product $\mathcal N$. Expansion yields
+\begin{align}
+ \mathcal A&=\sum_{\epsilon=\pm1} E_\epsilon^2
+ \big[(l C_\epsilon-(1-\epsilon d)S_\epsilon)^2+c_\epsilon^2\big]
+       +2\big[D_+D_--(a^2-b^2)X_+X_-\big],\label{eq:opposite}\\
+ D_\epsilon&=(1-\epsilon d)C_\epsilon-l S_\epsilon,\notag\\
+ \mathcal N-\mathcal A&=4d\big[E_+^2(1+S_+^2)-E_-^2(1+S_-^2)\big]
+       +4l(E_+C_++E_-C_-)(E_+S_++E_-S_-).\label{eq:diff}
+\end{align}
+For example the self term in the opposite-sign product uses
+$D_\epsilon^2-c_\epsilon^2 X_\epsilon^2=
+(l C_\epsilon-(1-\epsilon d)S_\epsilon)^2+c_\epsilon^2$.
+Here $(1-\epsilon d)^2=l^2+c_\epsilon^2$, and $D_\epsilon>0$.
+It follows that the mixed term in \eqref{eq:opposite} is nonnegative,
+even with the worst sign of $X_+ X_-$.
+
+It suffices to replace $(a^2-b^2)X_+X_-$ in \eqref{eq:opposite} by
+$|X_+X_-|/6$, and keep \eqref{eq:diff} unchanged. With this convention
+put $\mathcal B=(\mathcal N-\mathcal A)/(e^{2U}-1)$. We show
+$\mathcal A-\mathcal B>0$ for every $U>0$ and all $L_\pm\ge lU$.
+This is precisely the sufficient inequality for
+\eqref{eq:odds}. The verification follows in
+Appendix~\ref{sec:planecheck}.
+\end{proof}

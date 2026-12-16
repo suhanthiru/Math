@@ -1,0 +1,5 @@
+4 {}
+6 {}
+8 {'boundary queries': 252, 'cuts': 14, 'internal transfer tests': 224, 'joined deletions': 168, 'side 012': 10, 'side 013': 2, 'side 023': 3, 'side 13': 2, 'side 23': 11, 'valid caps': 56}
+10 {'boundary queries': 2457, 'cuts': 119, 'internal transfer tests': 2280, 'joined deletions': 1743, 'side 012': 56, 'side 013': 13, 'side 023': 30, 'side 12': 10, 'side 123': 9, 'side 13': 18, 'side 23': 102, 'valid caps': 432}
+12 {'boundary queries': 19785, 'cuts': 841, 'internal transfer tests': 20046, 'joined deletions': 14739, 'side 01': 3, 'side 012': 325, 'side 0123': 28, 'side 013': 86, 'side 02': 1, 'side 023': 175, 'side 03': 2, 'side 12': 75, 'side 123': 104, 'side 13': 150, 'side 23': 733, 'valid caps': 3033}

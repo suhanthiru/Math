@@ -1,0 +1,1779 @@
+{
+  "totals": {
+    "symbolic": 16,
+    "intervals": 49,
+    "trajectories": 98,
+    "negative": 672,
+    "zero": 9198,
+    "positive": 1540,
+    "checks": 11410,
+    "initial_brackets_refined": 13,
+    "largest_precision": 616
+  },
+  "identities": [
+    "all-horizon history increment",
+    "history sign threshold",
+    "adjacent contraction",
+    "one-step progress",
+    "one-step oscillation",
+    "cycle",
+    "comparison at h>=1",
+    "comparison at h<=1",
+    "branch conversion",
+    "comparison in curvature coordinates",
+    "positive geometric majorant",
+    "test for u",
+    "reduced slack",
+    "perturbed step",
+    "discarded slacks",
+    "radius reduction"
+  ],
+  "bracket_width_at_most": "2^-104",
+  "cases": [
+    {
+      "n": 3,
+      "k": "0",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "7912298100325506877168567448503/5070602400912917605986812821504",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -15,
+          "slacks": {
+            "negative": 2,
+            "zero": 17,
+            "positive": 6
+          }
+        },
+        {
+          "h": "31649192401302027508674269794013/20282409603651670423947251286016",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -14,
+          "slacks": {
+            "negative": 2,
+            "zero": 17,
+            "positive": 6
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 3,
+      "k": "1/8",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "137048575103412883246143231078239/91270843216432516907762630787072",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -15,
+          "slacks": {
+            "negative": 2,
+            "zero": 17,
+            "positive": 6
+          }
+        },
+        {
+          "h": "274097150206825766492286462156485/182541686432865033815525261574144",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -16,
+          "slacks": {
+            "negative": 2,
+            "zero": 17,
+            "positive": 6
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 3,
+      "k": "1/4",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "4547042686481775289739893892797/3169126500570573503741758013440",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -17,
+          "slacks": {
+            "negative": 2,
+            "zero": 17,
+            "positive": 6
+          }
+        },
+        {
+          "h": "145505365967416809271676604569507/101412048018258352119736256430080",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -17,
+          "slacks": {
+            "negative": 2,
+            "zero": 17,
+            "positive": 6
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 3,
+      "k": "1/2",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "814889283185737928532853664859/633825300114114700748351602688",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -21,
+          "slacks": {
+            "negative": 2,
+            "zero": 17,
+            "positive": 6
+          }
+        },
+        {
+          "h": "39114685592915420569576975913233/30423614405477505635920876929024",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -20,
+          "slacks": {
+            "negative": 2,
+            "zero": 17,
+            "positive": 6
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 3,
+      "k": "7/8",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "2531546916904881690916436766139/2376844875427930127806318510080",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -36,
+          "slacks": {
+            "negative": 2,
+            "zero": 17,
+            "positive": 6
+          }
+        },
+        {
+          "h": "8100950134095621410932597651645/7605903601369376408980219232256",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -37,
+          "slacks": {
+            "negative": 2,
+            "zero": 17,
+            "positive": 6
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 3,
+      "k": "99/100",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "15845499125617668967462252210813/15766404340338603181115246116864",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -65,
+          "slacks": {
+            "negative": 2,
+            "zero": 17,
+            "positive": 6
+          }
+        },
+        {
+          "h": "31690998251235337934924504421627/31532808680677206362230492233728",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -66,
+          "slacks": {
+            "negative": 2,
+            "zero": 17,
+            "positive": 6
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 3,
+      "k": "65535/65536",
+      "final_bits": 168,
+      "points": [
+        {
+          "h": "748288838298903358257823276183753339623306535348989/748283129322651470280762401206859108083291931017216",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -140,
+          "slacks": {
+            "negative": 2,
+            "zero": 17,
+            "positive": 6
+          }
+        },
+        {
+          "h": "374144419149451679128911638091876669811653267674495/374141564661325735140381200603429554041645965508608",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -141,
+          "slacks": {
+            "negative": 2,
+            "zero": 17,
+            "positive": 6
+          }
+        }
+      ],
+      "rejected_brackets": [
+        {
+          "bits": 104,
+          "failures": [
+            {
+              "rejected_h": "40564819206516267757681478875365/40564509722293519502825777790976",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "k": "0",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "63613463712368974847856970735/39614081257132168796771975168",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -13,
+          "slacks": {
+            "negative": 3,
+            "zero": 25,
+            "positive": 8
+          }
+        },
+        {
+          "h": "32570093420732915122102769016321/20282409603651670423947251286016",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -14,
+          "slacks": {
+            "negative": 3,
+            "zero": 25,
+            "positive": 8
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 4,
+      "k": "1/8",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "281012404110528301252310400527425/182541686432865033815525261574144",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -14,
+          "slacks": {
+            "negative": 3,
+            "zero": 25,
+            "positive": 8
+          }
+        },
+        {
+          "h": "35126550513816037656538800065929/22817710804108129226940657696768",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -15,
+          "slacks": {
+            "negative": 3,
+            "zero": 25,
+            "positive": 8
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 4,
+      "k": "1/4",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "9274054390794974884423188645461/6338253001141147007483516026880",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -16,
+          "slacks": {
+            "negative": 3,
+            "zero": 25,
+            "positive": 8
+          }
+        },
+        {
+          "h": "148384870252719598150771018327379/101412048018258352119736256430080",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -17,
+          "slacks": {
+            "negative": 3,
+            "zero": 25,
+            "positive": 8
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 4,
+      "k": "1/2",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "39441098896305292759623909756385/30423614405477505635920876929024",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -22,
+          "slacks": {
+            "negative": 3,
+            "zero": 25,
+            "positive": 8
+          }
+        },
+        {
+          "h": "19720549448152646379811954878193/15211807202738752817960438464512",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -22,
+          "slacks": {
+            "negative": 3,
+            "zero": 25,
+            "positive": 8
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 4,
+      "k": "7/8",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "2701315698323795356926383763061/2535301200456458802993406410752",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -43,
+          "slacks": {
+            "negative": 3,
+            "zero": 25,
+            "positive": 8
+          }
+        },
+        {
+          "h": "10129933868714232588473939111479/9507379501711720511225274040320",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -43,
+          "slacks": {
+            "negative": 3,
+            "zero": 25,
+            "positive": 8
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 4,
+      "k": "99/100",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "31691064939324811884294242202301/31532808680677206362230492233728",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -80,
+          "slacks": {
+            "negative": 3,
+            "zero": 25,
+            "positive": 8
+          }
+        },
+        {
+          "h": "15845532469662405942147121101151/15766404340338603181115246116864",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -80,
+          "slacks": {
+            "negative": 3,
+            "zero": 25,
+            "positive": 8
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 4,
+      "k": "65535/65536",
+      "final_bits": 232,
+      "points": [
+        {
+          "h": "13803492693380257254310249039103107323055799594838886132729057612434097/13803387381289459017682813806526367234469899049245372561213794136621056",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -173,
+          "slacks": {
+            "negative": 3,
+            "zero": 25,
+            "positive": 8
+          }
+        },
+        {
+          "h": "6901746346690128627155124519551553661527899797419443066364528806217049/6901693690644729508841406903263183617234949524622686280606897068310528",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -173,
+          "slacks": {
+            "negative": 3,
+            "zero": 25,
+            "positive": 8
+          }
+        }
+      ],
+      "rejected_brackets": [
+        {
+          "bits": 104,
+          "failures": [
+            {
+              "rejected_h": "40564819206713036030231314366455/40564509722293519502825777790976",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        },
+        {
+          "bits": 168,
+          "failures": [
+            {
+              "rejected_h": "93536104787816636527922002483989074064577579707933/93535391165331433785095300150857388510411491377152",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "k": "0",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "16646437504659600102694982380101/10141204801825835211973625643008",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -13,
+          "slacks": {
+            "negative": 4,
+            "zero": 35,
+            "positive": 10
+          }
+        },
+        {
+          "h": "33292875009319200205389964760203/20282409603651670423947251286016",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -13,
+          "slacks": {
+            "negative": 4,
+            "zero": 35,
+            "positive": 10
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 5,
+      "k": "1/8",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "47722763432740345438530092959949/30423614405477505635920876929024",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -15,
+          "slacks": {
+            "negative": 4,
+            "zero": 35,
+            "positive": 10
+          }
+        },
+        {
+          "h": "286336580596442072631180557759701/182541686432865033815525261574144",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -15,
+          "slacks": {
+            "negative": 4,
+            "zero": 35,
+            "positive": 10
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 5,
+      "k": "1/4",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "75250380846957420788991611986369/50706024009129176059868128215040",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -17,
+          "slacks": {
+            "negative": 4,
+            "zero": 35,
+            "positive": 10
+          }
+        },
+        {
+          "h": "150500761693914841577983223972741/101412048018258352119736256430080",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -17,
+          "slacks": {
+            "negative": 4,
+            "zero": 35,
+            "positive": 10
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 5,
+      "k": "1/2",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "13217823437507210674886709197703/10141204801825835211973625643008",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -25,
+          "slacks": {
+            "negative": 4,
+            "zero": 35,
+            "positive": 10
+          }
+        },
+        {
+          "h": "19826735156260816012330063796555/15211807202738752817960438464512",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -24,
+          "slacks": {
+            "negative": 4,
+            "zero": 35,
+            "positive": 10
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 5,
+      "k": "7/8",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "168869759733869270796609706191/158456325028528675187087900672",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -50,
+          "slacks": {
+            "negative": 4,
+            "zero": 35,
+            "positive": 10
+          }
+        },
+        {
+          "h": "40528742336128624991186329485841/38029518006846882044901096161280",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -50,
+          "slacks": {
+            "negative": 4,
+            "zero": 35,
+            "positive": 10
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 5,
+      "k": "99/100",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "31691104952368499544649456629235/31532808680677206362230492233728",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -94,
+          "slacks": {
+            "negative": 4,
+            "zero": 35,
+            "positive": 10
+          }
+        },
+        {
+          "h": "7922776238092124886162364157309/7883202170169301590557623058432",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -96,
+          "slacks": {
+            "negative": 4,
+            "zero": 35,
+            "positive": 10
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 5,
+      "k": "65535/65536",
+      "final_bits": 232,
+      "points": [
+        {
+          "h": "13803492693420431318421563727176545217031605066105065575521700978459587/13803387381289459017682813806526367234469899049245372561213794136621056",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -207,
+          "slacks": {
+            "negative": 4,
+            "zero": 35,
+            "positive": 10
+          }
+        },
+        {
+          "h": "3450873173355107829605390931794136304257901266526266393880425244614897/3450846845322364754420703451631591808617474762311343140303448534155264",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -207,
+          "slacks": {
+            "negative": 4,
+            "zero": 35,
+            "positive": 10
+          }
+        }
+      ],
+      "rejected_brackets": [
+        {
+          "bits": 104,
+          "failures": [
+            {
+              "rejected_h": "40564819206831096993762371411369/40564509722293519502825777790976",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        },
+        {
+          "bits": 168,
+          "failures": [
+            {
+              "rejected_h": "748288838304710932602728985914055933520851283800481/748283129322651470280762401206859108083291931017216",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "k": "0",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "16939179381796105112575715816605/10141204801825835211973625643008",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -13,
+          "slacks": {
+            "negative": 5,
+            "zero": 47,
+            "positive": 12
+          }
+        },
+        {
+          "h": "33878358763592210225151431633211/20282409603651670423947251286016",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -13,
+          "slacks": {
+            "negative": 5,
+            "zero": 47,
+            "positive": 12
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 6,
+      "k": "1/8",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "96855289146370648821812696822855/60847228810955011271841753858048",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -15,
+          "slacks": {
+            "negative": 5,
+            "zero": 47,
+            "positive": 12
+          }
+        },
+        {
+          "h": "72641466859777986616359522617143/45635421608216258453881315393536",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -15,
+          "slacks": {
+            "negative": 5,
+            "zero": 47,
+            "positive": 12
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 6,
+      "k": "1/4",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "1188329661320657664931450750213/792281625142643375935439503360",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -18,
+          "slacks": {
+            "negative": 5,
+            "zero": 47,
+            "positive": 12
+          }
+        },
+        {
+          "h": "152106196649044181111225696027267/101412048018258352119736256430080",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -18,
+          "slacks": {
+            "negative": 5,
+            "zero": 47,
+            "positive": 12
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 6,
+      "k": "1/2",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "19900147973032812094495520379715/15211807202738752817960438464512",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -27,
+          "slacks": {
+            "negative": 5,
+            "zero": 47,
+            "positive": 12
+          }
+        },
+        {
+          "h": "13266765315355208062997013586477/10141204801825835211973625643008",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -27,
+          "slacks": {
+            "negative": 5,
+            "zero": 47,
+            "positive": 12
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 6,
+      "k": "7/8",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "40534750108614188278123520499169/38029518006846882044901096161280",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -58,
+          "slacks": {
+            "negative": 5,
+            "zero": 47,
+            "positive": 12
+          }
+        },
+        {
+          "h": "4053475010861418827812352049917/3802951800684688204490109616128",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -58,
+          "slacks": {
+            "negative": 5,
+            "zero": 47,
+            "positive": 12
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 6,
+      "k": "99/100",
+      "final_bits": 168,
+      "points": [
+        {
+          "h": "584598194544245276980070764487986201590206883352979/581677651657699361445066563421080641823061152104448",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -109,
+          "slacks": {
+            "negative": 5,
+            "zero": 47,
+            "positive": 12
+          }
+        },
+        {
+          "h": "146149548636061319245017691121996550397551720838245/145419412914424840361266640855270160455765288026112",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -110,
+          "slacks": {
+            "negative": 5,
+            "zero": 47,
+            "positive": 12
+          }
+        }
+      ],
+      "rejected_brackets": [
+        {
+          "bits": 104,
+          "failures": [
+            {
+              "rejected_h": "7922782906949678687081461358273/7883202170169301590557623058432",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "k": "65535/65536",
+      "final_bits": 296,
+      "points": [
+        {
+          "h": "127314748519670245926650793171421216828135876907938745029614480521669527400619148054982195/127313777186459267527242395794632723306263453400701489594998152178443961783065941532213248",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -240,
+          "slacks": {
+            "negative": 5,
+            "zero": 47,
+            "positive": 12
+          }
+        },
+        {
+          "h": "254629497039340491853301586342842433656271753815877490059228961043339054801238296109964391/254627554372918535054484791589265446612526906801402979189996304356887923566131883064426496",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -240,
+          "slacks": {
+            "negative": 5,
+            "zero": 47,
+            "positive": 12
+          }
+        }
+      ],
+      "rejected_brackets": [
+        {
+          "bits": 104,
+          "failures": [
+            {
+              "rejected_h": "40564819206909804302783536372841/40564509722293519502825777790976",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        },
+        {
+          "bits": 168,
+          "failures": [
+            {
+              "rejected_h": "46768052394135176636810799187310372009402602143799/46767695582665716892547650075428694255205745688576",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        },
+        {
+          "bits": 232,
+          "failures": [
+            {
+              "rejected_h": "3450873173361803506957315868144021477301920450078935051290787459478207/3450846845322364754420703451631591808617474762311343140303448534155264",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "k": "0",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "35127701057787469776213232479831/20282409603651670423947251286016",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -13,
+          "slacks": {
+            "negative": 8,
+            "zero": 95,
+            "positive": 18
+          }
+        },
+        {
+          "h": "4390962632223433722026654059979/2535301200456458802993406410752",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -12,
+          "slacks": {
+            "negative": 8,
+            "zero": 95,
+            "positive": 18
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 9,
+      "k": "1/8",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "18703295534139840276706064228767/11408855402054064613470328848384",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -17,
+          "slacks": {
+            "negative": 8,
+            "zero": 95,
+            "positive": 18
+          }
+        },
+        {
+          "h": "299252728546237444427297027660279/182541686432865033815525261574144",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -16,
+          "slacks": {
+            "negative": 8,
+            "zero": 95,
+            "positive": 18
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 9,
+      "k": "1/4",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "155154360511588775302702189560263/101412048018258352119736256430080",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -22,
+          "slacks": {
+            "negative": 8,
+            "zero": 95,
+            "positive": 18
+          }
+        },
+        {
+          "h": "77577180255794387651351094780133/50706024009129176059868128215040",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -22,
+          "slacks": {
+            "negative": 8,
+            "zero": 95,
+            "positive": 18
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 9,
+      "k": "1/2",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "40050999743522333819266434562177/30423614405477505635920876929024",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -35,
+          "slacks": {
+            "negative": 8,
+            "zero": 95,
+            "positive": 18
+          }
+        },
+        {
+          "h": "20025499871761166909633217281089/15211807202738752817960438464512",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -35,
+          "slacks": {
+            "negative": 8,
+            "zero": 95,
+            "positive": 18
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 9,
+      "k": "7/8",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "13514922575293406970171494139153/12676506002282294014967032053760",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -80,
+          "slacks": {
+            "negative": 8,
+            "zero": 95,
+            "positive": 18
+          }
+        },
+        {
+          "h": "2027238386294011045525724120873/1901475900342344102245054808064",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -80,
+          "slacks": {
+            "negative": 8,
+            "zero": 95,
+            "positive": 18
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 9,
+      "k": "99/100",
+      "final_bits": 168,
+      "points": [
+        {
+          "h": "146149753667775767575408374210554813604417404658653/145419412914424840361266640855270160455765288026112",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -154,
+          "slacks": {
+            "negative": 8,
+            "zero": 95,
+            "positive": 18
+          }
+        },
+        {
+          "h": "584599014671103070301633496842219254417669618634613/581677651657699361445066563421080641823061152104448",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -155,
+          "slacks": {
+            "negative": 8,
+            "zero": 95,
+            "positive": 18
+          }
+        }
+      ],
+      "rejected_brackets": [
+        {
+          "bits": 104,
+          "failures": [
+            {
+              "rejected_h": "159252141140526439245253322807/158456325028528675187087900672",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "k": "65535/65536",
+      "final_bits": 424,
+      "points": [
+        {
+          "h": "86645927940715071722811377782279296107258815025570168299406695577780231152685626409744294201504629025390252377183338718256575917/86645266885306674113226491339163332961348830200811303692858202245411641463134564408653375001543922100258627751331836596297138176",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -342,
+          "slacks": {
+            "negative": 8,
+            "zero": 95,
+            "positive": 18
+          }
+        },
+        {
+          "h": "43322963970357535861405688891139648053629407512785084149703347788890115576342813204872147100752314512695126188591669359128287959/43322633442653337056613245669581666480674415100405651846429101122705820731567282204326687500771961050129313875665918298148569088",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -342,
+          "slacks": {
+            "negative": 8,
+            "zero": 95,
+            "positive": 18
+          }
+        }
+      ],
+      "rejected_brackets": [
+        {
+          "bits": 104,
+          "failures": [
+            {
+              "rejected_h": "5070602400880122893894116433481/5070563715286689937853222223872",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        },
+        {
+          "bits": 168,
+          "failures": [
+            {
+              "rejected_h": "748288838308582648832726969844219574923691125075689/748283129322651470280762401206859108083291931017216",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        },
+        {
+          "bits": 232,
+          "failures": [
+            {
+              "rejected_h": "6901746346745925938421182062274964556086963978209301500903608382773481/6901693690644729508841406903263183617234949524622686280606897068310528",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        },
+        {
+          "bits": 296,
+          "failures": [
+            {
+              "rejected_h": "254629497040163914830047142551895371084399385149422323085071681490874409780993227290241485/254627554372918535054484791589265446612526906801402979189996304356887923566131883064426496",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        },
+        {
+          "bits": 360,
+          "failures": [
+            {
+              "rejected_h": "4697085165517287509945764451852308346821159665185805713865616126133418039292597270282553906581672025366972953/4697049329631791610911592274502184959642915151488683987022023543238802629559278004352271902729645060350017536",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "k": "0",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "17971651263686057880842673022407/10141204801825835211973625643008",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -14,
+          "slacks": {
+            "negative": 11,
+            "zero": 161,
+            "positive": 24
+          }
+        },
+        {
+          "h": "35943302527372115761685346044815/20282409603651670423947251286016",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -13,
+          "slacks": {
+            "negative": 11,
+            "zero": 161,
+            "positive": 24
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 12,
+      "k": "1/8",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "152288264011445380563751720538171/91270843216432516907762630787072",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -18,
+          "slacks": {
+            "negative": 11,
+            "zero": 161,
+            "positive": 24
+          }
+        },
+        {
+          "h": "304576528022890761127503441076349/182541686432865033815525261574144",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -18,
+          "slacks": {
+            "negative": 11,
+            "zero": 161,
+            "positive": 24
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 12,
+      "k": "1/4",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "19604755138655023546995176057563/12676506002282294014967032053760",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -25,
+          "slacks": {
+            "negative": 11,
+            "zero": 161,
+            "positive": 24
+          }
+        },
+        {
+          "h": "156838041109240188375961408460507/101412048018258352119736256430080",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -25,
+          "slacks": {
+            "negative": 11,
+            "zero": 161,
+            "positive": 24
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 12,
+      "k": "1/2",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "40178130734927688986267011330031/30423614405477505635920876929024",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -45,
+          "slacks": {
+            "negative": 11,
+            "zero": 161,
+            "positive": 24
+          }
+        },
+        {
+          "h": "837044390310993520547229402709/633825300114114700748351602688",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -45,
+          "slacks": {
+            "negative": 11,
+            "zero": 161,
+            "positive": 24
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 12,
+      "k": "7/8",
+      "final_bits": 168,
+      "points": [
+        {
+          "h": "748011388391906550289052878075017172336529665542077/701520785918833400737768719703815849434847620628480",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -104,
+          "slacks": {
+            "negative": 11,
+            "zero": 161,
+            "positive": 24
+          }
+        },
+        {
+          "h": "124668564731984425048175479679169528722754944257013/116920130986472233456294786617302641572474603438080",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -104,
+          "slacks": {
+            "negative": 11,
+            "zero": 161,
+            "positive": 24
+          }
+        }
+      ],
+      "rejected_brackets": [
+        {
+          "bits": 104,
+          "failures": [
+            {
+              "rejected_h": "8109955723384035147967598980369/7605903601369376408980219232256",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "k": "99/100",
+      "final_bits": 232,
+      "points": [
+        {
+          "h": "10783955973733574601682714132099723484760504108908786419039226535585057/10730058773525954638277472004633813008107583480171147847479236879187968",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -201,
+          "slacks": {
+            "negative": 11,
+            "zero": 161,
+            "positive": 24
+          }
+        },
+        {
+          "h": "5391977986866787300841357066049861742380252054454393209519613267792529/5365029386762977319138736002316906504053791740085573923739618439593984",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -201,
+          "slacks": {
+            "negative": 11,
+            "zero": 161,
+            "positive": 24
+          }
+        }
+      ],
+      "rejected_brackets": [
+        {
+          "bits": 104,
+          "failures": [
+            {
+              "rejected_h": "31691198316600194083168704159791/31532808680677206362230492233728",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        },
+        {
+          "bits": 168,
+          "failures": [
+            {
+              "rejected_h": "292299712367749374346431054928170284889677726754449/290838825828849680722533281710540320911530576052224",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "k": "65535/65536",
+      "final_bits": 488,
+      "points": [
+        {
+          "h": "1598335257754034957772852056939052882625582812150971717852346815457115998072341178765051219011263583454308211237234434892947377698828246268757026853/1598323063431513350622723947289922268987400418582970444196330319746316793667365232792143129822792797468319045660210497927848678204140604856956092416",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -443,
+          "slacks": {
+            "negative": 11,
+            "zero": 161,
+            "positive": 24
+          }
+        },
+        {
+          "h": "799167628877017478886426028469526441312791406075485858926173407728557999036170589382525609505631791727154105618617217446473688849414123134378513427/799161531715756675311361973644961134493700209291485222098165159873158396833682616396071564911396398734159522830105248963924339102070302428478046208",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -444,
+          "slacks": {
+            "negative": 11,
+            "zero": 161,
+            "positive": 24
+          }
+        }
+      ],
+      "rejected_brackets": [
+        {
+          "bits": 104,
+          "failures": [
+            {
+              "rejected_h": "20282409603553286287668992733637/20282254861146759751412888895488",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        },
+        {
+          "bits": 168,
+          "failures": [
+            {
+              "rejected_h": "748288838309792560154610636645233242282830786135279/748283129322651470280762401206859108083291931017216",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        },
+        {
+          "bits": 232,
+          "failures": [
+            {
+              "rejected_h": "13803492693514170801349035744840694102865795859561588847605684457333075/13803387381289459017682813806526367234469899049245372561213794136621056",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        },
+        {
+          "bits": 296,
+          "failures": [
+            {
+              "rejected_h": "254629497040575626318422158141402437564039150250045775136311094422763301750232991611487765/254627554372918535054484791589265446612526906801402979189996304356887923566131883064426496",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        },
+        {
+          "bits": 360,
+          "failures": [
+            {
+              "rejected_h": "4697085165524882246404024409631232683921631408894891453021624231949194450169421252320644077880028630635193503/4697049329631791610911592274502184959642915151488683987022023543238802629559278004352271902729645060350017536",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        },
+        {
+          "bits": 424,
+          "failures": [
+            {
+              "rejected_h": "43322963970427584941282085263928975668286261851735544587271365873089030758755787542051011481272412651430333067513793544188292027/43322633442653337056613245669581666480674415100405651846429101122705820731567282204326687500771961050129313875665918298148569088",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "k": "0",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "4585358168727080233820957685793/2535301200456458802993406410752",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -14,
+          "slacks": {
+            "negative": 15,
+            "zero": 277,
+            "positive": 32
+          }
+        },
+        {
+          "h": "36682865349816641870567661486345/20282409603651670423947251286016",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -14,
+          "slacks": {
+            "negative": 15,
+            "zero": 277,
+            "positive": 32
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 16,
+      "k": "1/8",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "4829169020329900353432470377219/2852213850513516153367582212096",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -20,
+          "slacks": {
+            "negative": 15,
+            "zero": 277,
+            "positive": 32
+          }
+        },
+        {
+          "h": "309066817301113622619678104142023/182541686432865033815525261574144",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -21,
+          "slacks": {
+            "negative": 15,
+            "zero": 277,
+            "positive": 32
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 16,
+      "k": "1/4",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "158151821883900139085862481731053/101412048018258352119736256430080",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -31,
+          "slacks": {
+            "negative": 15,
+            "zero": 277,
+            "positive": 32
+          }
+        },
+        {
+          "h": "9884488867743758692866405108191/6338253001141147007483516026880",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -31,
+          "slacks": {
+            "negative": 15,
+            "zero": 277,
+            "positive": 32
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 16,
+      "k": "1/2",
+      "final_bits": 104,
+      "points": [
+        {
+          "h": "40274074463282155136131665273085/30423614405477505635920876929024",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -57,
+          "slacks": {
+            "negative": 15,
+            "zero": 277,
+            "positive": 32
+          }
+        },
+        {
+          "h": "20137037231641077568065832636543/15211807202738752817960438464512",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -57,
+          "slacks": {
+            "negative": 15,
+            "zero": 277,
+            "positive": 32
+          }
+        }
+      ],
+      "rejected_brackets": []
+    },
+    {
+      "n": 16,
+      "k": "7/8",
+      "final_bits": 168,
+      "points": [
+        {
+          "h": "374040365321332587315188535860174201961728173520863/350760392959416700368884359851907924717423810314240",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -135,
+          "slacks": {
+            "negative": 15,
+            "zero": 277,
+            "positive": 32
+          }
+        },
+        {
+          "h": "249360243547555058210125690573449467974485449013909/233840261972944466912589573234605283144949206876160",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -135,
+          "slacks": {
+            "negative": 15,
+            "zero": 277,
+            "positive": 32
+          }
+        }
+      ],
+      "rejected_brackets": [
+        {
+          "bits": 104,
+          "failures": [
+            {
+              "rejected_h": "6758922944644342082713025224323/6338253001141147007483516026880",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "k": "99/100",
+      "final_bits": 296,
+      "points": [
+        {
+          "h": "198928980603016365926950651204126170346081905910255238041949909772363375379591187475913587/197934648091095083577842134762434694359981548017344391541304662803477479810988283462156288",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -262,
+          "slacks": {
+            "negative": 15,
+            "zero": 277,
+            "positive": 32
+          }
+        },
+        {
+          "h": "49732245150754091481737662801031542586520476477563809510487477443090843844897796868978397/49483662022773770894460533690608673589995387004336097885326165700869369952747070865539072",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -261,
+          "slacks": {
+            "negative": 15,
+            "zero": 277,
+            "positive": 32
+          }
+        }
+      ],
+      "rejected_brackets": [
+        {
+          "bits": 104,
+          "failures": [
+            {
+              "rejected_h": "31691214988848987120674459815211/31532808680677206362230492233728",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        },
+        {
+          "bits": 168,
+          "failures": [
+            {
+              "rejected_h": "292299866142102683534348074075075446542395994663051/290838825828849680722533281710540320911530576052224",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        },
+        {
+          "bits": 232,
+          "failures": [
+            {
+              "rejected_h": "5391980823502927895622342672103096218000229146185654252608257762715383/5365029386762977319138736002316906504053791740085573923739618439593984",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "k": "65535/65536",
+      "final_bits": 616,
+      "points": [
+        {
+          "h": "543885304642390835654277525118138622380437723866113203523393182847857689547248042328329285031397673469178098814563038369090241021313836696078098036104163452917427054059413957963401938421/543881155128800628065179811101864183224352340106248446919330801859883554644701283656756002612545841421148385196029805738925714846605296801380040571382151334426796160153639254778965917696",
+          "branch": "progress",
+          "relative_squared_excess_greater_than_power_of_two": -579,
+          "slacks": {
+            "negative": 15,
+            "zero": 277,
+            "positive": 32
+          }
+        },
+        {
+          "h": "271942652321195417827138762559069311190218861933056601761696591423928844773624021164164642515698836734589049407281519184545120510656918348039049018052081726458713527029706978981700969211/271940577564400314032589905550932091612176170053124223459665400929941777322350641828378001306272920710574192598014902869462857423302648400690020285691075667213398080076819627389482958848",
+          "branch": "quadratic",
+          "relative_squared_excess_greater_than_power_of_two": -579,
+          "slacks": {
+            "negative": 15,
+            "zero": 277,
+            "positive": 32
+          }
+        }
+      ],
+      "rejected_brackets": [
+        {
+          "bits": 104,
+          "failures": [
+            {
+              "rejected_h": "40564819207155764643476927081469/40564509722293519502825777790976",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        },
+        {
+          "bits": 168,
+          "failures": [
+            {
+              "rejected_h": "187072209577674998411506543579704764519681283209087/187070782330662867570190600301714777020822982754304",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        },
+        {
+          "bits": 232,
+          "failures": [
+            {
+              "rejected_h": "6901746346765454997364545440850633937969690686708198442995742418884381/6901693690644729508841406903263183617234949524622686280606897068310528",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        },
+        {
+          "bits": 296,
+          "failures": [
+            {
+              "rejected_h": "127314748520442204967352184197705892632196041053988597294613491755466450443504982981821053/127313777186459267527242395794632723306263453400701489594998152178443961783065941532213248",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        },
+        {
+          "bits": 360,
+          "failures": [
+            {
+              "rejected_h": "4697085165530578298747736875843646809297497137793252049425310432643902682479135325823692490526263982423732361/4697049329631791610911592274502184959642915151488683987022023543238802629559278004352271902729645060350017536",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        },
+        {
+          "bits": 424,
+          "failures": [
+            {
+              "rejected_h": "86645927940960243502379087865923316130711617577192419461008024945124018416394930818702928649310856306348336402309928144661477681/86645266885306674113226491339163332961348830200811303692858202245411641463134564408653375001543922100258627751331836596297138176",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        },
+        {
+          "bits": 488,
+          "failures": [
+            {
+              "rejected_h": "799167628877986611973238046929366866073290852553471089577375262366705365030678547347460035333017900075368531090617031832380317823068645404661786771/799161531715756675311361973644961134493700209291485222098165159873158396833682616396071564911396398734159522830105248963924339102070302428478046208",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        },
+        {
+          "bits": 552,
+          "failures": [
+            {
+              "rejected_h": "29484081443811027714231886888328740182662957831250037672211264667957499038735381465606792262461282621968341306683920441795415029316673385857070922210386283545661959409/29483856498228564654568004637045466411195503549647525750857456682890308176809629332529349088416153926874864183882310862234701532007984667726901754663558894582818144256",
+              "side": "quadratic",
+              "margin_sign": -1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Executing inventory
+{
+  "plausible": {
+    "required": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "actual": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "tracked_changes": 0,
+    "library_dir": true
+  },
+  "LeanSearchClient": {
+    "required": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "actual": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "tracked_changes": 0,
+    "library_dir": true
+  },
+  "importGraph": {
+    "required": "d768126816be17600904726ca7976b185786e6b9",
+    "actual": "d768126816be17600904726ca7976b185786e6b9",
+    "tracked_changes": 0,
+    "library_dir": true
+  },
+  "proofwidgets": {
+    "required": "556caed0eadb7901e068131d1be208dd907d07a2",
+    "actual": "556caed0eadb7901e068131d1be208dd907d07a2",
+    "tracked_changes": 0,
+    "library_dir": true
+  },
+  "aesop": {
+    "required": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "actual": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "tracked_changes": 0,
+    "library_dir": true
+  },
+  "Qq": {
+    "required": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "actual": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "tracked_changes": 0,
+    "library_dir": true
+  },
+  "batteries": {
+    "required": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "actual": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "tracked_changes": 0,
+    "library_dir": true
+  },
+  "Cli": {
+    "required": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+    "actual": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+    "tracked_changes": 0,
+    "library_dir": false
+  },
+  "mathlib": {
+    "required": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "actual": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "tracked_changes": 0,
+    "library_dir": true
+  }
+}
+External library directories: 8
+Executing clean_compile
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+starting THG\Local.lean
+checked THG\Local.lean 65.5 s
+starting THG\Scalar.lean
+checked THG\Scalar.lean 22.2 s
+starting THG\Balance.lean
+checked THG\Balance.lean 22.1 s
+starting THG\Cuts.lean
+checked THG\Cuts.lean 23.5 s
+starting THG\Weights.lean
+checked THG\Weights.lean 27.1 s
+starting THG\History.lean
+checked THG\History.lean 20.2 s
+starting THG\Modes.lean
+checked THG\Modes.lean 22.9 s
+starting THG\Stability.lean
+checked THG\Stability.lean 41.9 s
+starting THG\Transfer.lean
+checked THG\Transfer.lean 24.6 s
+starting THG\Saturation.lean
+checked THG\Saturation.lean 30.3 s
+starting THG\Upper.lean
+checked THG\Upper.lean 66.8 s
+starting THG\Conjecture.lean
+checked THG\Conjecture.lean 77.4 s
+starting THG\Huber.lean
+checked THG\Huber.lean 60.9 s
+starting THG\Tight.lean
+checked THG\Tight.lean 77.6 s
+starting THG\Examples.lean
+checked THG\Examples.lean 333.4 s
+starting THG\Rigid.lean
+checked THG\Rigid.lean 70.4 s
+starting THG\Switch.lean
+checked THG\Switch.lean 72.1 s
+starting THG\Gradient.lean
+checked THG\Gradient.lean 110.6 s
+starting THG\Joint.lean
+checked THG\Joint.lean 36.3 s
+starting THG\Lift.lean
+checked THG\Lift.lean 43.6 s
+starting THG\Pair.lean
+checked THG\Pair.lean 125.5 s
+starting THG\Sharp.lean
+checked THG\Sharp.lean 105.1 s
+starting THG\Printed.lean
+checked THG\Printed.lean 43.1 s
+starting THG\Region.lean
+checked THG\Region.lean 48.5 s
+starting THG\Growth.lean
+checked THG\Growth.lean 80.9 s
+starting THG\Moreau.lean
+checked THG\Moreau.lean 45.6 s
+starting THG\Textbook.lean
+checked THG\Textbook.lean 85.6 s
+starting THG\Prox.lean
+checked THG\Prox.lean 46.2 s
+starting THG\ProxRegion.lean
+checked THG\ProxRegion.lean 40.8 s
+starting THG.lean
+checked THG.lean 190.6 s
+Compiled 30 modules from source files in the extracted archive.
+Replaying 314 declarations on top of external libraries
+THG.gradient_upper passed #[propext, Classical.choice, Quot.sound]
+THG.gradient_attained passed #[propext, Classical.choice, Quot.sound]
+THG.sharp_line passed #[propext, Classical.choice, Quot.sound]
+THG.optimum passed #[propext, Classical.choice, Quot.sound]
+THG.gradient_rigidity passed #[propext, Classical.choice, Quot.sound]
+THG.gradient_attained_space passed #[propext, Classical.choice, Quot.sound]
+THG.orthogonal_example passed #[propext, Classical.choice, Quot.sound]
+THG.terminal_region passed #[propext, Classical.choice, Quot.sound]
+THG.realize_region passed #[propext, Classical.choice, Quot.sound]
+THG.sharp_space passed #[propext, Classical.choice, Quot.sound]
+THG.balanced_example passed #[propext, Classical.choice, Quot.sound]
+THG.prox_upper passed #[propext, Classical.choice, Quot.sound]
+THG.prox_attained passed #[propext, Classical.choice, Quot.sound]
+THG.prox_region passed #[propext, Classical.choice, Quot.sound]
+THG.prox_realize_region passed #[propext, Classical.choice, Quot.sound]
+THG.Region.gap passed #[propext, Classical.choice, Quot.sound]
+THG.Region.gap_possible passed #[propext, Classical.choice, Quot.sound]
+THG.prox_gap_bound passed #[propext, Classical.choice, Quot.sound]
+THG.prox_gap_attained passed #[propext, Classical.choice, Quot.sound]
+THG.conjecture_three passed #[propext, Classical.choice, Quot.sound]
+THG.sharp_all_steps passed #[propext, Classical.choice, Quot.sound]
+THG.best_step passed #[propext, Classical.choice, Quot.sound]
+THG.best_equal_curvature passed #[propext, Classical.choice, Quot.sound]
+THG.near_modes passed #[propext, Classical.choice, Quot.sound]
+THG.textbook passed #[propext, Classical.choice, Quot.sound]
+Kernel replay complete.
+
+Fresh replay agrees with the published kernel log.
+Executing compile_review
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+AuditTarget b0c0ea6611b31f603745d41af8372c471a79abbe62c9c1e26df1390101f93f39 without THG
+AuditDomain 50d0898f61a7f47e25975ccbedbd03575323c7169e5fb92f3d85f27f5c8655e2 without THG
+AuditEquiv 65820262d6f99b3998669e56f627daab1b4f7ea8dd637e6fefc1bf8ba4895146 without THG
+AuditRate 7e5787cfa8e22ec4f5c73af05bea809b5e86f4ed03fbe00e188333be29433b5a without THG
+AuditSource 9ef8d3c890d98cc5d910337bed7b7f2ee73a2af10d47b9a91038c6ee3a655de9 without THG
+AuditSolution cd4f82facb4d95f211f5900ab146fe9ca4e58619dcf4ea3d82c37b7c219b998b with THG
+'Referee.Class.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Class.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.same_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.sharp_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.original_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditFull 5a69f1e445d054dbbfbc0a35b75c93029404bca13a55055529a45749aec4154d with THG
+'Referee.regular_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.polynomial_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.zero_iterations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.all_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditSourceProof 0bfcee31bf916ed2229feed29ea10cd6d271a37f6d0039a02562574f02d587eb with THG
+'Referee.Source.class_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Source.subgradient_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Source.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Source.lift_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Source.same_outcomes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Source.rhs_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Source.tight_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Source.claim_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+EdgeWitness cd0503c9796d9e5e6cd4968b93f103aec311541a97ef47d05e6a55cfd399917b without THG
+'Referee.Edges.local_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditHistory 6a4dd2d74e4637bc6861009eadeedc8db66622c57aef5a4cff2f1b3b30bb05e8 with THG
+'Referee.weights_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.exact_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditPrimitive e39c2bd4c98f4806a68d42da76b338960c67d6cf01885ebed3598e8c242683c1 with THG
+'Referee.history_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.primitive_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditRetention e7fcd331578335976e166a000243e24a69602e26833a0ddf6ea0dd438b4a7620 with THG
+'Referee.positive_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditProx 6d27882d5fd721039697abe1ff64de15c82dffda3c95bb26878bee7811741e79 with THG
+'Referee.prox_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.prox_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditGeometry cbb4d1f3a8ae7207b5fd1f65eb04c0dcc99f775e805c03dbbc6af81446f593fc without THG
+'Referee.Face.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Face.widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Face.diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 14 audit modules compiled.
+Executing compile_review
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+AuditBoundary 52baf913c522a86f24dedacc7b695db03e16e3b8fc82fd97cffb0f86ffd65936 with THG
+'Referee.Boundary.upper_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Boundary.attained_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Boundary.specific' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditGap c956f7ca04b538906c29cf2628c3ad47e3235f5792c4de79022a57951672679b with THG
+'Referee.Gap.left_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Gap.right_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Gap.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditGapSharp 5dbf8ad4dc4d5da624a9be28bca5edad135ce78536a116e09569daefa149e8db with THG
+'Referee.Gap.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Gap.coincide' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditGapSwitch 2275c70b308ec791bb3ddb809f1111ea30e6c4ae938f5ddf45884babe62929ee with THG
+'Referee.Gap.unique_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Gap.after_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 4 audit modules compiled.
+Executing compile_review
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+AuditKink 8305f0942af480129e72613ac821bfec7e5dd96ade07cb4176330f577b92f4b9 with THG
+'Referee.Kink.perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Kink.two_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Kink.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 1 audit modules compiled.
+Executing cross_kernel
+Exporting ['AuditSource'] to statement.ndjson
+{'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '797c613eb9b6d4ec95db23e3e00af9ac6657f24b', 'version': '4.24.0'}} 91896972 bytes
+Exporting ['AuditFull', 'THG', 'AuditRetention', 'AuditPrimitive', 'AuditProx', 'AuditGeometry', 'EdgeWitness', 'AuditGapSharp', 'AuditGapSwitch', 'AuditSourceProof', 'AuditKink'] to joint.ndjson
+{'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '797c613eb9b6d4ec95db23e3e00af9ac6657f24b', 'version': '4.24.0'}} 175017836 bytes
+The complete mathlib-only target stream is the prefix of the joint stream.
+Exact closed goal types and proof bodies found. Axioms ['propext', 'Classical.choice', 'Quot.sound']
+SHA256 e963172859e28bbcf92fadc2be3af84bb50f75cb3b8e17b5bd3d0907a39922c6
+Running independent type checker on joint.ndjson
+Checked 28305 declarations with no errors
+theorem Referee.original_checked : Referee.Conjecture3 := _
+
+theorem Referee.sharp_checked : Referee.Sharp := _
+
+theorem Referee.all_checked : Referee.AllCases := _
+
+theorem Referee.Source.claim_checked : Referee.Source.Claim := _
+
+theorem Referee.Source.tight_checked : Referee.Source.Tight := _
+Running independent type checker on negative-control.ndjson
+Rejected altered proof term, exit 101
+Expected failure of definitional equality of the purported proof type.
+Independent recheck passed for 73 explicit theorems.
+Stage all passed.

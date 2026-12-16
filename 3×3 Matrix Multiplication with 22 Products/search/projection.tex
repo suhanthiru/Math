@@ -1,0 +1,154 @@
+\section{A restriction relative to Laderman's pair spans}
+\label{sec:pairspans}
+Work over any field. Write the 23 terms of
+\texttt{laderman.json} as $a_i\otimes b_i\otimes c_i$. Define
+$M_i=a_i b_i^{\mathsf T}$ and $S=\operatorname{span}\{M_i\}$.
+The following statement also holds after either cyclic permutation of the
+three factors.
+
+\paragraph{Proposition 4.}
+Suppose $T$ has a decomposition into $n\leq 22$ nonzero terms.
+Write $U_j$ for the rank-one matrix formed from the first two factors
+of its $j$th term and put $V=\operatorname{span}\{U_j\}$.
+Then
+\[
+ d=\dim((V+S)/S)\geq 2,
+ \qquad
+ \#\{j:U_j\in S\}\leq 16.
+\]
+The same assertions apply to a reference scheme obtained from Laderman's
+by invertible changes of basis on the three factors preserving $T$,
+since these preserve all dimensions and incidences used here.
+
+\paragraph{Exact linear algebra.}
+The script \texttt{search/universal.py} verifies the
+identity for $T$, independence of the 23 matrices $M_i$, and the following
+calculations for all three orderings. The matrix $W_r$ has columns
+\[
+ \left(\bigwedge_{i\in I}a_i\right)\otimes
+ \left(\bigwedge_{i\in I}b_i\right),\qquad |I|=r
+\]
+with increasing index order. By Cauchy--Binet, the vector of $r$-minors of
+$\sum_i x_i M_i$ is $W_r(\prod_{i\in I} x_i)_I$.
+The rank of $W_2$ is 253, its number of columns. Thus the only rank-one
+directions of $S$ are those of the $M_i$. The rank of $W_3$ is 1667.
+The kernel basis shows that 1531 of the 1771 coordinates vanish
+on $\ker W_3$. Call such triples forbidden. Form a graph on the 23 indices
+by joining $i,j$ when every triple containing both is forbidden. There are
+133 edges. For a matrix in $S$ of rank at most two, any nonzero
+coordinates at both ends of an edge force all other coordinates to vanish.
+Also, for an edge $ij$ and any third index $h$, the triples of $a$'s and
+of $b$'s at $i,j,h$ are both independent. Indeed, dependence would give a
+zero column in $W_3$, incompatible with a forbidden triple.
+
+\paragraph{Proof of the proposition.}
+Let $t$ count the $U_j$ in $S$ with multiplicities, and let $H$ be the
+indices of the $M_i$ absent among these $t$ directions. Then
+$|H|\geq 23-t$. Let $E_H$ be the image of
+$\ell\mapsto(\ell(c_i))_{i\in H}$ for linear forms $\ell$ on the third space,
+and $r_H=\dim E_H$. Contracting $T$ with $\ell$ and discarding the
+coordinates outside $H$ shows that $E_H$ lies in the $H$-coordinate
+projection of $S\cap\operatorname{span}\{U_j:U_j\notin S\}$. Hence
+\[
+  1\leq r_H\leq n-t-d\leq |H|-1-d.
+\]
+Here $H$ is nonempty and every $c_i$ is nonzero. If $d=0$, every $U_j$
+is in $S$ and the inequalities contradict $n=t$.
+
+Suppose $d=1$. Rescale the outside $U_j$ to have the same nonzero
+image modulo $S$. The intersection just used is spanned by pairwise
+differences of the rescaled matrices. Subtract one fixed outside matrix
+from each and use the $M_i$-coordinates of these differences as points.
+Each coordinate indexed by $H$ varies among the points, since the
+projected difference span contains $E_H$.
+For any edge $ij$ inside $H$, two points differ in both coordinates.
+Indeed, if a pair differs in $i$ and agrees in $j$, a third point
+with a different $j$ must differ in $i$ from one of the pair.
+The two corresponding matrices differ by a rank-at-most-two matrix,
+so their difference is supported exactly on $\{i,j\}$.
+
+The induced graph on $H$ has maximum degree at most one.
+Otherwise let $ij,ih$ be edges. Take the two endpoints just found for
+$ij$ and a third point differing from both in coordinate $h$. It differs in
+$i$ from at least one endpoint. The corresponding matrix difference is
+supported exactly on $\{i,h\}$. Both differences have rank two by pairwise
+independence of the factors. The column space of the common endpoint
+therefore lies in
+$\operatorname{span}(a_i,a_j)\cap\operatorname{span}(a_i,a_h)=
+\operatorname{span}(a_i)$, and its row space lies in the corresponding
+line of $b_i$. This puts the endpoint in $S$, a contradiction.
+
+\newpage
+The script exhausts these induced matchings, including isolated vertices,
+by adjoining indices and rejecting extensions of degree greater
+than one. Of those with $r_H\leq |H|-2$, there are respectively
+$4,12,12,4$ of sizes $5,6,7,8$, and none of other sizes.
+Every survivor has $r_H=|H|-2$ and an edge $ij$ with
+$r_{H\setminus\{i,j\}}=r_H$. Equality in the dimension bound forces
+the projected difference span to equal $E_H$. Deleting coordinates
+$i,j$ is injective on $E_H$, yet the difference for this edge gives a
+nonzero vector there supported on those coordinates. This proves $d\geq 2$.
+
+Finally the minimum $r_H$ for sets of size $1,2,3,4,5$ is respectively
+$1,2,2,3,3$, as verified by exhaustive exact elimination. Thus
+$r_H\leq |H|-3$ requires $|H|\geq6$ and $r_H\geq3$.
+It follows that $t\leq22-2-3=17$.
+
+\heading{Eliminating equality by substitution}
+If $t=17$, then $r_H=3$. An exhaustive check of sextuples of $c_i$ and their
+one-element extensions proves that the largest rank-three sets have size six,
+and there are exactly four such sextuples in each ordering. Thus $|H|=6$.
+Subtracting the 17 inside terms would express the residual
+\[
+ R=\sum_{i\in H} M_i\otimes c_i+
+       \sum_{i\notin H}M_i\otimes z_i
+\]
+with at most five terms for some vectors $z_i$.
+For each sextuple the certificate selects three coordinates by a projection
+$P$. Apply the linear Koszul flattening
+\[
+ K(M\otimes v)=M\otimes
+ \begin{pmatrix}
+ 0&w_3&-w_2\\
+ -w_3&0&w_1\\
+ w_2&-w_1&0
+ \end{pmatrix},\qquad w=Pv.
+\]
+Here the right-hand side denotes a Kronecker product. Each rank-one
+tensor contributes matrix rank at most two, hence $\operatorname{rank}K(R)
+\leq10$ would be necessary.
+
+Instead, write $K(R)=F+\sum_j x_j D_j$, with $F$ the fixed contribution
+from $H$ and $D_j$ the coefficient matrices for the three projected
+components of each $z_i$. For every case \texttt{search/koszul.json}
+gives 11 integer row vectors $u_s$ of length 27. Exact elimination checks
+\[
+ u_s F\notin
+ \operatorname{span}\bigl(\{u_r F:r<s\}
+ \cup\{u_rD_j:r\leq s,\ \text{all }j\}\bigr)
+ \qquad (1\leq s\leq 11).
+\]
+A linear relation on the rows $u_s K(R)$, considered at its largest
+nonzero index, would violate this check. Thus the rank is at least 11
+independently of all substitutions, proving $t\leq16$. \hfill$\square$
+
+
+\heading{Why the certificate works in every characteristic}
+The first checker, \texttt{search/projection.py}, uses exact elimination
+over $\Q$. The independent checker \texttt{search/universal.py} clears
+integer columns using only pivots $\pm1$. Independent columns therefore
+remain independent after base change. Each rejected column has an integral
+relation with coefficient 1 on that column and zero on every other rejected
+column. These relations form a kernel basis over every field. Each active
+coordinate of the third exterior kernel takes value $\pm1$ on at least one
+basis vector. For the small subset tests it suffices to stop after finding
+four independent columns.
+
+For each of the 132 row tests the second checker constructs an integer
+column annihilating the displayed constraint span and pairing to $\pm1$
+with $u_sF$. This proves the desired independence over any field. The
+skew matrix still has rank at most two in characteristic two, since it
+annihilates $w$ and is zero when $w=0$.
+
+The bound concerns paired directions. A candidate may have all pairs
+outside $S$. No argument here forces 17 pairs into $S$.

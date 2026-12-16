@@ -1,0 +1,234 @@
+def THG.SmoothSC.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → [CompleteSpace E] → ℝ → ℝ → (E → ℝ) → (E → E) → Prop :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E] μ L f g =>
+  (∀ (x : E), HasGradientAt f (g x) x) ∧
+    (∀ (x y : E), ‖g x - g y‖ ≤ L * ‖x - y‖) ∧ ∀ (x y : E), μ * ‖x - y‖ ^ 2 ≤ 2 * (f x - f y - inner ℝ (g y) (x - y))
+def THG.run.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → ℝ → (E → E) → E → ℕ → E :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] γ g start x =>
+  Nat.brecOn x fun x f =>
+    (match (motive := (x : ℕ) → Nat.below x → E) x with
+      | 0 => fun x => start
+      | i.succ => fun x => x.1 - γ • g x.1)
+      f
+def THG.curve : ℕ → ℝ → ℝ → ℝ :=
+fun n h κ => THG.rate (1 - κ * h) (h - 1) n
+def THG.rate : ℝ → ℝ → ℕ → ℝ :=
+fun p r n => max (THG.prog p r n) (|r| ^ n)
+def THG.prog : ℝ → ℝ → ℕ → ℝ :=
+fun p r n => p ^ n / (p ^ n + (1 + r) * THG.geo p n)
+def THG.geo : ℝ → ℕ → ℝ :=
+fun p x =>
+  Nat.brecOn x fun x f =>
+    (match (motive := (x : ℕ) → Nat.below x → ℝ) x with
+      | 0 => fun x => 0
+      | j.succ => fun x => x.1 + p ^ j)
+      f
+structure THG.Balanced (p r : ℝ) (n : ℕ) : Prop
+number of parameters: 3
+fields:
+  THG.Balanced.nr : 0 < n
+  THG.Balanced.r0 : 0 < r
+  THG.Balanced.r1 : r < 1
+  THG.Balanced.rp : r < p
+  THG.Balanced.eqn : THG.a p r n = THG.t r n
+constructor:
+  THG.Balanced.mk {p r : ℝ} {n : ℕ} (nr : 0 < n) (r0 : 0 < r) (r1 : r < 1) (rp : r < p)
+    (eqn : THG.a p r n = THG.t r n) : THG.Balanced p r n
+THG.gradient_upper.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E] {μ L h R : ℝ}
+  {f : E → ℝ} {g : E → E} (hf : THG.SmoothSC μ L f g) (hμ : 0 ≤ μ) (hμL : μ ≤ L) (hL : 0 < L) (hh : 0 ≤ h) (hh2 : h ≤ 2)
+  {s x : E} (hmin : ∀ (y : E), f s ≤ f y) (hx : ‖x - s‖ ≤ R) (n : ℕ) :
+  ‖g (THG.run (h / L) g x n)‖ ≤ L * R * THG.curve n h (μ / L)
+THG.gradient_attained {μ L h R : ℝ} (hμ : 0 ≤ μ) (hμL : μ ≤ L) (hL : 0 < L) (hh : 0 ≤ h) (hh2 : h ≤ 2) (hR : 0 ≤ R)
+  (n : ℕ) :
+  ∃ f g,
+    THG.SmoothSC μ L f g ∧
+      (∀ (y : ℝ), f 0 ≤ f y) ∧ ‖R - 0‖ ≤ R ∧ ‖g (THG.run (h / L) g R n)‖ = L * R * THG.curve n h (μ / L)
+THG.sharp_line {μ L h R : ℝ} (hμ : 0 ≤ μ) (hμL : μ ≤ L) (hL : 0 < L) (hh : 0 ≤ h) (hh2 : h ≤ 2) (hR : 0 ≤ R) (n : ℕ) :
+  IsGreatest
+    {v | ∃ f g s x, THG.SmoothSC μ L f g ∧ (∀ (y : ℝ), f s ≤ f y) ∧ ‖x - s‖ ≤ R ∧ ‖g (THG.run (h / L) g x n)‖ = v}
+    (L * R * THG.curve n h (μ / L))
+THG.optimum {n : ℕ} {κ : ℝ} (hn : 0 < n) (hk : 0 ≤ κ) (hk1 : κ < 1) :
+  ∃ H,
+    1 < H ∧
+      H < 2 / (1 + κ) ∧
+        THG.Balanced (1 - κ * H) (H - 1) n ∧
+          THG.curve n H κ = (H - 1) ^ n ∧ ∀ (h : ℝ), 0 ≤ h → h ≠ H → THG.curve n H κ < THG.curve n h κ
+THG.gradient_rigidity.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+  {μ L h R : ℝ} {n : ℕ} {f : E → ℝ} {g : E → E} (hf : THG.SmoothSC μ L f g) (hμ : 0 ≤ μ) (hμL : μ < L) (hL : 0 < L)
+  (hh : 0 < h) (hh2 : h < 2) (hR : 0 < R) (hn : 0 < n) {s x : E} (hmin : ∀ (y : E), f s ≤ f y) (hx : ‖x - s‖ ≤ R)
+  (att : ‖g (THG.run (h / L) g x n)‖ = L * R * THG.curve n h (μ / L)) :
+  ‖x - s‖ = R ∧
+    L • (THG.run (h / L) g x n - s) = g (THG.run (h / L) g x n) ∧
+      ∃ u v,
+        inner ℝ u v = 0 ∧
+          (∀ i ≤ n, g (THG.run (h / L) g x i) = (1 - μ / L * h) ^ i • u + (1 - h) ^ i • v) ∧
+            (|h - 1| ^ n < THG.prog (1 - μ / L * h) (h - 1) n → v = 0) ∧
+              (THG.prog (1 - μ / L * h) (h - 1) n < |h - 1| ^ n → u = 0)
+def THG.Region : ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun a β R q φ => 0 ≤ q ∧ ∃ z, 0 ≤ z ∧ z + a * q ≤ R ∧ β * z ≤ q ∧ 2 * φ = q ^ 2 + 2 * q * z - β * z ^ 2
+THG.gradient_attained_space.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+  [Nontrivial E] {μ L h R : ℝ} (hμ : 0 ≤ μ) (hμL : μ ≤ L) (hL : 0 < L) (hh : 0 ≤ h) (hh2 : h ≤ 2) (hR : 0 ≤ R) (n : ℕ) :
+  ∃ f g x,
+    THG.SmoothSC μ L f g ∧
+      (∀ (y : E), f 0 ≤ f y) ∧ ‖x - 0‖ = R ∧ ‖g (THG.run (h / L) g x n)‖ = L * R * THG.curve n h (μ / L)
+THG.orthogonal_example.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+  {μ L h R : ℝ} (hμ : 0 ≤ μ) (hμL : μ ≤ L) (hL : 0 < L) (hh : 0 ≤ h) (hh2 : h ≤ 2) (hR : 0 ≤ R) (n : ℕ) {e v : E}
+  (he : ‖e‖ = 1) (hv : inner ℝ e v = 0) (active : v = 0 ∨ THG.curve n h (μ / L) = |h - 1| ^ n) :
+  ∃ f g,
+    THG.SmoothSC μ L f g ∧
+      (∀ (y : E), f 0 ≤ f y) ∧ ‖g (THG.run (h / L) g (R • e + v) n)‖ = L * ‖R • e + v‖ * THG.curve n h (μ / L)
+THG.terminal_region.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E] {κ h R : ℝ}
+  {n : ℕ} {f : E → ℝ} {g : E → E} (hf : THG.SmoothSC κ 1 f g) (hk : 0 ≤ κ) (hk1 : κ < 1) (hh : 0 < h) (hn : 0 < n)
+  (hp : 0 < 1 - κ * h) (act : |h - 1| ^ n ≤ THG.prog (1 - κ * h) (h - 1) n) {s x : E} (hmin : ∀ (y : E), f s ≤ f y)
+  (hx : ‖x - s‖ ≤ R) :
+  have y := THG.run h g x n;
+  THG.Region (THG.a (1 - κ * h) (h - 1) n) (κ / (1 - κ)) R ‖g y‖ (f y - f s)
+THG.realize_region {κ h R q φ : ℝ} {n : ℕ} (hk : 0 ≤ κ) (hk1 : κ < 1) (hh : 0 ≤ h) (hp : 0 < 1 - κ * h)
+  (member : THG.Region (THG.a (1 - κ * h) (h - 1) n) (κ / (1 - κ)) R q φ) :
+  ∃ τ x,
+    0 ≤ τ ∧
+      THG.SmoothSC κ 1 (THG.huber κ 1 τ) (THG.dhuber κ 1 τ) ∧
+        (∀ (y : ℝ), THG.huber κ 1 τ 0 ≤ THG.huber κ 1 τ y) ∧
+          ‖x - 0‖ ≤ R ∧
+            ‖THG.dhuber κ 1 τ (THG.run h (THG.dhuber κ 1 τ) x n)‖ = q ∧
+              THG.huber κ 1 τ (THG.run h (THG.dhuber κ 1 τ) x n) - THG.huber κ 1 τ 0 = φ
+def THG.StrongOn.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → ℝ → Set E → (E → ℝ) → Prop :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] β C ψ =>
+  ∀ x ∈ C,
+    ∀ y ∈ C,
+      ∀ (t : ℝ),
+        0 ≤ t →
+          t ≤ 1 →
+            x + t • (y - x) ∈ C ∧
+              2 * ψ (x + t • (y - x)) ≤ (1 - t) * (2 * ψ x) + t * (2 * ψ y) - β * t * (1 - t) * ‖y - x‖ ^ 2
+def THG.Prox.{u_1} : {E : Type u_1} → [NormedAddCommGroup E] → Set E → (E → ℝ) → (E → E) → Prop :=
+fun {E} [NormedAddCommGroup E] C ψ P =>
+  ∀ (y : E), P y ∈ C ∧ ∀ u ∈ C, 2 * ψ (P y) + ‖P y - y‖ ^ 2 ≤ 2 * ψ u + ‖u - y‖ ^ 2
+def THG.residual.{u_1} : {E : Type u_1} → [NormedAddCommGroup E] → (E → E) → E → E :=
+fun {E} [NormedAddCommGroup E] P x => x - P x
+THG.sharp_space.{u_2} (F : Type u_2) [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F] [Nontrivial F]
+  {μ L h R : ℝ} (hμ : 0 ≤ μ) (hμL : μ ≤ L) (hL : 0 < L) (hh : 0 ≤ h) (hh2 : h ≤ 2) (hR : 0 ≤ R) (n : ℕ) :
+  IsGreatest
+    {v | ∃ f g s x, THG.SmoothSC μ L f g ∧ (∀ (y : F), f s ≤ f y) ∧ ‖x - s‖ ≤ R ∧ ‖g (THG.run (h / L) g x n)‖ = v}
+    (L * R * THG.curve n h (μ / L))
+THG.balanced_example.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E] {μ L h R : ℝ}
+  {n : ℕ} (hμ : 0 ≤ μ) (hμL : μ ≤ L) (hL : 0 < L) (hh : 0 ≤ h) (hR : 0 ≤ R)
+  (bal : THG.Balanced (1 - μ / L * h) (h - 1) n) {e v : E} (he : ‖e‖ = 1) (hv : inner ℝ e v = 0) :
+  have d := THG.a (1 - μ / L * h) (h - 1);
+  have τ := R / d n;
+  have x := R • e + v;
+  have f := THG.liftF L e (THG.huber μ L τ);
+  have g := THG.liftG L e (THG.dhuber μ L τ);
+  THG.SmoothSC μ L f g ∧
+    (∀ (y : E), f 0 ≤ f y) ∧
+      (∀ i ≤ n, THG.run (h / L) g x i = (τ * d (n - i)) • e + (1 - h) ^ i • v) ∧
+        ‖g (THG.run (h / L) g x n)‖ = L * ‖x‖ * THG.curve n h (μ / L)
+THG.prox_upper.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {β h R : ℝ} {C : Set E} {ψ : E → ℝ}
+  {P : E → E} (hb : 0 ≤ β) (hc : THG.StrongOn β C ψ) (hp : THG.Prox C ψ P) (hh : 0 ≤ h) (hh2 : h ≤ 2) {s x : E}
+  (hs : s ∈ C) (hm : ∀ y ∈ C, ψ s ≤ ψ y) (hx : ‖x - s‖ ≤ R) (n : ℕ) :
+  ‖THG.residual P (THG.run h (THG.residual P) x n)‖ ≤ R * THG.curve n h (β / (1 + β))
+THG.prox_attained {β h R : ℝ} (hb : 0 ≤ β) (hh : 0 ≤ h) (hh2 : h ≤ 2) (hR : 0 ≤ R) (n : ℕ) :
+  ∃ C ψ P,
+    THG.StrongOn β C ψ ∧
+      THG.Prox C ψ P ∧
+        0 ∈ C ∧
+          (∀ y ∈ C, ψ 0 ≤ ψ y) ∧
+            ‖R - 0‖ ≤ R ∧ ‖THG.residual P (THG.run h (THG.residual P) R n)‖ = R * THG.curve n h (β / (1 + β))
+THG.prox_region.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E] {β h R : ℝ}
+  {C : Set E} {ψ : E → ℝ} {P : E → E} {n : ℕ} (hb : 0 ≤ β) (hc : THG.StrongOn β C ψ) (hp : THG.Prox C ψ P) (hh : 0 < h)
+  (hn : 0 < n) (hp0 : 0 < 1 - β / (1 + β) * h) (act : |h - 1| ^ n ≤ THG.prog (1 - β / (1 + β) * h) (h - 1) n) {s x : E}
+  (hs : s ∈ C) (hm : ∀ y ∈ C, ψ s ≤ ψ y) (hx : ‖x - s‖ ≤ R) :
+  have y := THG.run h (THG.residual P) x n;
+  THG.Region (THG.a (1 - β / (1 + β) * h) (h - 1) n) β R ‖y - P y‖ (ψ (P y) - ψ s + ‖y - P y‖ ^ 2 / 2)
+THG.prox_realize_region {β h R q Δ : ℝ} {n : ℕ} (hb : 0 ≤ β) (hh : 0 ≤ h) (hp : 0 < 1 - β / (1 + β) * h)
+  (member : THG.Region (THG.a (1 - β / (1 + β) * h) (h - 1) n) β R q (Δ + q ^ 2 / 2)) :
+  ∃ ψ P x,
+    THG.StrongOn β Set.univ ψ ∧
+      THG.Prox Set.univ ψ P ∧
+        (∀ y ∈ Set.univ, ψ 0 ≤ ψ y) ∧
+          ‖x - 0‖ ≤ R ∧
+            ‖THG.residual P (THG.run h (THG.residual P) x n)‖ = q ∧ ψ (P (THG.run h (THG.residual P) x n)) - ψ 0 = Δ
+THG.Region.gap {A β R q Δ : ℝ} (ha : 0 < A) (hb : 0 ≤ β) (h : THG.Region A β R q (Δ + q ^ 2 / 2)) :
+  Δ ≤ R ^ 2 / (2 * A * (2 + β * A))
+THG.Region.gap_possible {A β R : ℝ} (ha : 0 < A) (hb : 0 ≤ β) (hR : 0 ≤ R) :
+  ∃ q, THG.Region A β R q (R ^ 2 / (2 * A * (2 + β * A)) + q ^ 2 / 2)
+THG.prox_gap_bound.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E] {β h R : ℝ}
+  {C : Set E} {ψ : E → ℝ} {P : E → E} {n : ℕ} (hb : 0 ≤ β) (hc : THG.StrongOn β C ψ) (hp : THG.Prox C ψ P) (hh : 0 < h)
+  (hn : 0 < n) (hp0 : 0 < 1 - β / (1 + β) * h) (act : |h - 1| ^ n ≤ THG.prog (1 - β / (1 + β) * h) (h - 1) n) {s x : E}
+  (hs : s ∈ C) (hm : ∀ y ∈ C, ψ s ≤ ψ y) (hx : ‖x - s‖ ≤ R) :
+  have A := THG.a (1 - β / (1 + β) * h) (h - 1) n;
+  ψ (P (THG.run h (THG.residual P) x n)) - ψ s ≤ R ^ 2 / (2 * A * (2 + β * A))
+THG.prox_gap_attained {β h R : ℝ} {n : ℕ} (hb : 0 ≤ β) (hh : 0 ≤ h) (hp0 : 0 < 1 - β / (1 + β) * h) (hR : 0 ≤ R) :
+  have A := THG.a (1 - β / (1 + β) * h) (h - 1) n;
+  ∃ ψ P x,
+    THG.StrongOn β Set.univ ψ ∧
+      THG.Prox Set.univ ψ P ∧
+        (∀ y ∈ Set.univ, ψ 0 ≤ ψ y) ∧
+          ‖x - 0‖ ≤ R ∧ ψ (P (THG.run h (THG.residual P) x n)) - ψ 0 = R ^ 2 / (2 * A * (2 + β * A))
+THG.near_modes.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {p r ε : ℝ} {n : ℕ} (hn : 0 < n)
+  (hp : 0 < p) (hp1 : p ≤ 1) (hr : 0 < r) (hr1 : r ≤ 1) (he : 0 ≤ ε) {x g : ℕ → E} {f : ℕ → ℝ}
+  (step : ∀ (i : ℕ), x (i + 1) = x i - g i)
+  (sat : ∀ (i j : ℕ), i ≤ n → j ≤ n → 0 ≤ THG.Fwd p r x g f i j ∧ THG.Fwd p r x g f i j ≤ ε ^ 2) :
+  ∃ a b, inner ℝ a b = 0 ∧ ∀ i ≤ n, ‖g i - (p ^ i • a + (-r) ^ i • b)‖ ≤ (2 * ↑i + 1 / (p + r)) * ε
+def THG.fullCurve : ℕ → ℝ → ℝ → ℝ :=
+fun n h κ => if h ≤ 2 then THG.curve n h κ else (h - 1) ^ n
+THG.conjecture_three.{u_1} (F : Type u_1) [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
+  [Nontrivial F] {μ L h R : ℝ} (hμ : 0 ≤ μ) (hμL : μ ≤ L) (hL : 0 < L) (hh : 0 ≤ h) (hh2 : h ≤ 2) (hR : 0 ≤ R) {n : ℕ}
+  (hn : 0 < n) :
+  have κ := μ / L;
+  have P := if κ = 0 then 1 / (1 + ↑n * h) else if 1 - κ * h = 0 then 0 else κ / (κ - 1 + (1 - κ * h)⁻¹ ^ n);
+  IsGreatest
+    {v | ∃ f g s x, THG.SmoothSC μ L f g ∧ (∀ (y : F), f s ≤ f y) ∧ ‖x - s‖ ≤ R ∧ ‖g (THG.run (h / L) g x n)‖ = v}
+    (L * R * max P (|1 - h| ^ n))
+THG.textbook.{u_2} (H : Type u_2) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H] [Nontrivial H]
+  {μ L h R : ℝ} (hμ : 0 ≤ μ) (hμL : μ ≤ L) (hL : 0 < L) (hh : 0 ≤ h) (hh2 : h ≤ 2) (hR : 0 ≤ R) {n : ℕ} (hn : 0 < n) :
+  have κ := μ / L;
+  have P := if κ = 0 then 1 / (1 + ↑n * h) else if 1 - κ * h = 0 then 0 else κ / (κ - 1 + (1 - κ * h)⁻¹ ^ n);
+  IsGreatest
+    {v |
+      ∃ f s x,
+        Differentiable ℝ f ∧
+          StrongConvexOn Set.univ μ f ∧
+            (∀ (y z : H), ‖gradient f y - gradient f z‖ ≤ L * ‖y - z‖) ∧
+              (∀ (y : H), f s ≤ f y) ∧ ‖x - s‖ ≤ R ∧ ‖gradient f ((fun y => y - (h / L) • gradient f y)^[n] x)‖ = v}
+    (L * R * max P (|1 - h| ^ n))
+THG.sharp_all_steps.{u_2} (F : Type u_2) [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F] [Nontrivial F]
+  {μ L h R : ℝ} (hμ : 0 ≤ μ) (hμL : μ ≤ L) (hL : 0 < L) (hh : 0 ≤ h) (hR : 0 ≤ R) (n : ℕ) :
+  IsGreatest
+    {v | ∃ f g s x, THG.SmoothSC μ L f g ∧ (∀ (y : F), f s ≤ f y) ∧ ‖x - s‖ ≤ R ∧ ‖g (THG.run (h / L) g x n)‖ = v}
+    (L * R * THG.fullCurve n h (μ / L))
+THG.best_step {n : ℕ} {κ : ℝ} (hn : 0 < n) (hk : 0 ≤ κ) (hk1 : κ < 1) :
+  ∃ H,
+    1 < H ∧
+      H < 2 / (1 + κ) ∧
+        THG.Balanced (1 - κ * H) (H - 1) n ∧
+          THG.fullCurve n H κ = (H - 1) ^ n ∧ ∀ (h : ℝ), 0 ≤ h → h ≠ H → THG.fullCurve n H κ < THG.fullCurve n h κ
+THG.best_equal_curvature {n : ℕ} (hn : 0 < n) :
+  THG.fullCurve n 1 1 = 0 ∧ ∀ (h : ℝ), 0 ≤ h → h ≠ 1 → 0 < THG.fullCurve n h 1
+'THG.gradient_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'THG.gradient_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'THG.sharp_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'THG.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'THG.gradient_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'THG.gradient_attained_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'THG.orthogonal_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'THG.terminal_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'THG.realize_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'THG.sharp_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'THG.balanced_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'THG.prox_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'THG.prox_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'THG.prox_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'THG.prox_realize_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'THG.Region.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'THG.Region.gap_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'THG.prox_gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'THG.prox_gap_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'THG.conjecture_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'THG.textbook' depends on axioms: [propext, Classical.choice, Quot.sound]
+'THG.sharp_all_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'THG.best_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'THG.best_equal_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'THG.near_modes' depends on axioms: [propext, Classical.choice, Quot.sound]

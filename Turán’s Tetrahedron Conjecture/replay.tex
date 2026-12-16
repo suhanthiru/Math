@@ -1,0 +1,63 @@
+\section{Reproducibility and trust boundary}\label{sec:replaycommands}
+Use the project root as the initial directory. The shortest replay of
+Theorem~\ref{thm:main} uses CPython 3.12 and its standard library.
+The two inputs are \texttt{candidate.json} and Correia's unmodified
+\texttt{correia/verify\_turan\_3graph.py}. The wrapper imports the
+hash-checked routines without the Linux memory limit. It computes the
+Gram tables from the embedded integers, uses canonical deletion keys,
+maps each deleted link to its canonical base, and averages the curvature
+form over the automorphisms of that base. It needs no saved host table.
+\begin{verbatim}
+python -I -B verify.py
+node split/check.cjs
+python -I -B split/classify.py
+node split/tests.cjs
+\end{verbatim}
+The independent route builds a new degree-sorted census, expands flags
+and uses pushforwards of each direction under all permutations. The
+Rust components require 64-bit targets and enabled overflow checks.
+Only Python handles the final large cross-products. From the root,
+using a shell with standard relative paths, run
+\begin{verbatim}
+cd correia
+python -I -B decode.py
+rustc --edition=2021 -O -C overflow-checks=yes audit.rs
+./audit
+rustc --edition=2021 -O -C overflow-checks=yes cuts.rs
+python -I -B validate.py ../candidate.json
+python -B peak.py
+python -I -B upstream.py
+cd ..
+\end{verbatim}
+For the October comparison, check out the pinned revision in
+\texttt{jeong/}, supply NumPy, SciPy, HiGHS and a C++17 compiler with
+128-bit integer support. The last command below uses the independent
+December census. Full setup details and optional search commands are
+in \texttt{README.md}.
+\begin{verbatim}
+python baseline.py
+python october.py --cross-check-pricing
+python october_slack.py
+\end{verbatim}
+\noindent\textbf{Input fingerprints.} SHA-256 digests below wrap after
+32 hexadecimal characters. The template trace is pinned separately in
+Section~\ref{sec:sixcolours}.
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+October JSON & \texttt{36f31cb3e30fa353c83a4a23b20cfed5}\\
+&\texttt{846594d9983cd4f881ec7cf4cdc18625}\\
+December checker &\texttt{c4e2dc052ed164534e452db3b2f7a314}\\
+&\texttt{83b38b657ed83ee34eed92f75f51dec1}\\
+New certificate &\texttt{6b18a89092fb62d4bc04e47e5f02ab21}\\
+&\texttt{ecc37aabe931a6cc9faa8947c55c0c4f}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\input{lean/formalization}
+\paragraph{Disclosure.}
+This is an AI-assisted computational research draft. The quoted earlier
+results belong to their respective authors. The claims made here rely
+on the specified finite computations together with the mathematical
+arguments above. Independent specialist review would be valuable.

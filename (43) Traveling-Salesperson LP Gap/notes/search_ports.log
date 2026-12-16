@@ -1,0 +1,28 @@
+SOURCE 12 6000
+NEW ports fixed 0 12/11 n 17 denom 6 {'base': 12, 'base_id': 37234, 'vertex': 3, 'order': (3, 1, 4, 0, 2), 'stubs': [(2, 3), (1, 2), (7, 1)], 'a': 1, 'b': 1, 'exact_sixth': True, 'method': 'ports', 'serial': 0, 'binary': True, 'units': 8, 'excess': 14}
+NEW ports true 0 12/11 n 17 denom 6 {'base': 12, 'base_id': 37234, 'vertex': 3, 'order': (3, 1, 4, 0, 2), 'stubs': [(2, 3), (1, 2), (7, 1)], 'a': 1, 'b': 1, 'exact_sixth': True, 'method': 'ports', 'serial': 0, 'binary': True, 'units': 8, 'excess': 14}
+NEW ports force 0 7/6 n 17 denom 6 {'base': 12, 'base_id': 37234, 'vertex': 3, 'order': (3, 1, 4, 0, 2), 'stubs': [(2, 3), (1, 2), (7, 1)], 'a': 1, 'b': 1, 'exact_sixth': True, 'method': 'ports', 'serial': 0, 'binary': True, 'units': 8, 'excess': 14}
+ports 1 elapsed 18.52
+NEW ports fixed 1 10/9 n 17 denom 12 {'base': 12, 'base_id': 15239, 'vertex': 2, 'order': (2, 4, 0, 1, 3), 'stubs': [(0, 2), (9, 2), (3, 4)], 'a': 2, 'b': 2, 'exact_sixth': True, 'method': 'ports', 'serial': 1, 'binary': True, 'units': 7, 'excess': 14}
+NEW ports true 1 10/9 n 17 denom 12 {'base': 12, 'base_id': 15239, 'vertex': 2, 'order': (2, 4, 0, 1, 3), 'stubs': [(0, 2), (9, 2), (3, 4)], 'a': 2, 'b': 2, 'exact_sixth': True, 'method': 'ports', 'serial': 1, 'binary': True, 'units': 7, 'excess': 14}
+NEW ports force 2 6/5 n 17 denom 6 {'base': 12, 'base_id': 48135, 'vertex': 0, 'order': (2, 1, 3, 4, 0), 'stubs': [(2, 2), (10, 6), (1, 4)], 'a': 1, 'b': 1, 'exact_sixth': True, 'method': 'ports', 'serial': 2, 'binary': True, 'units': 7, 'excess': 14}
+NEW ports fixed 3 9/8 n 17 denom 12 {'base': 12, 'base_id': 5880, 'vertex': 3, 'order': (0, 4, 2, 3, 1), 'stubs': [(11, 2), (1, 2), (10, 4)], 'a': 2, 'b': 2, 'exact_sixth': True, 'method': 'ports', 'serial': 3, 'binary': True, 'units': 8, 'excess': 13}
+NEW ports true 3 9/8 n 17 denom 12 {'base': 12, 'base_id': 5880, 'vertex': 3, 'order': (0, 4, 2, 3, 1), 'stubs': [(11, 2), (1, 2), (10, 4)], 'a': 2, 'b': 2, 'exact_sixth': True, 'method': 'ports', 'serial': 3, 'binary': True, 'units': 8, 'excess': 13}
+ports 21 elapsed 39.0
+ports 41 elapsed 60.91
+NEW ports true 56 8/7 n 17 denom 9 {'base': 12, 'base_id': 15435, 'vertex': 10, 'order': (0, 3, 1, 4, 2), 'stubs': [(11, 1), (8, 3), (4, 1), (3, 1)], 'a': 2, 'b': 2, 'exact_sixth': False, 'method': 'ports', 'serial': 56, 'binary': False, 'units': 7, 'excess': 13}
+ports 61 elapsed 82.59
+ports 81 elapsed 111.18
+ports 101 elapsed 136.7
+NEW ports fixed 109 26/23 n 17 denom 12 {'base': 12, 'base_id': 66960, 'vertex': 2, 'order': (0, 4, 2, 1, 3), 'stubs': [(0, 2), (1, 2), (3, 4)], 'a': 2, 'b': 2, 'exact_sixth': True, 'method': 'ports', 'serial': 109, 'binary': False, 'units': 9, 'excess': 11}
+NEW ports force 109 4/3 n 17 denom 12 {'base': 12, 'base_id': 66960, 'vertex': 2, 'order': (0, 4, 2, 1, 3), 'stubs': [(0, 2), (1, 2), (3, 4)], 'a': 2, 'b': 2, 'exact_sixth': True, 'method': 'ports', 'serial': 109, 'binary': False, 'units': 9, 'excess': 11}
+SOURCE 13 6000
+ports 121 elapsed 199.95
+ports 141 elapsed 229.36
+NEW ports true 151 22/19 n 18 denom 6 {'base': 13, 'base_id': 15825, 'vertex': 12, 'order': (0, 4, 3, 1, 2), 'stubs': [(2, 1), (4, 1), (1, 3), (3, 1)], 'a': 1, 'b': 1, 'exact_sixth': True, 'method': 'ports', 'serial': 31, 'binary': False, 'units': 8, 'excess': 12}
+ports 161 elapsed 266.14
+ports 181 elapsed 297.76
+NEW ports true 189 7/6 n 18 denom 6 {'base': 13, 'base_id': 10701, 'vertex': 6, 'order': (3, 1, 2, 0, 4), 'stubs': [(0, 3), (9, 1), (8, 2)], 'a': 1, 'b': 1, 'exact_sixth': True, 'method': 'ports', 'serial': 69, 'binary': True, 'units': 8, 'excess': 14}
+ports 201 elapsed 329.37
+ports 221 elapsed 357.72
+SAMPLE ports cases 240 seed 821765 forced? True best {'fixed': ('26/23', 109), 'true': ('7/6', 189), 'force': ('4/3', 109)} summary {6: 114, 'binary': 161, 12: 59, 9: 28, 8: 23, 5: 13, 'positive': 2, 21: 2, 10: 1} seconds 379.3

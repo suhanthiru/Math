@@ -1,0 +1,110 @@
+\subsection{Two disjoint white edges}\label{sec:glue}
+
+For two disjoint edges $p,q$ let an \emph{insertion} mean
+subdividing each once and joining the new vertices by an edge.
+Use the minimum distance between an end of $p$ and an end of $q$
+as their distance. We give two further equivalent questions,
+one with distance one and one allowing large separation.
+
+\begin{theorem}\label{thm:glue}
+The following assertions are equivalent.
+\begin{enumerate}
+\item A counterexample exists.
+\item A connected simple Tait-colorable cubic graph has exactly two
+white edges, disjoint and at distance one.
+\item A connected simple Tait-colorable cubic graph has exactly two
+white edges, disjoint, whose insertion gives an uncolorable graph.
+\end{enumerate}
+In item 3 one can additionally require the distance between the two
+edges to exceed any prescribed bound.
+\end{theorem}
+
+The proof uses two assembly rules. They give the status of every edge
+even when there are other white edges.
+
+\begin{lemma}\label{lem:fourjoin}
+Take a black edge in each of two simple Tait-colorable cubic graphs.
+In each remove both ends of that edge, leaving four ports in two
+pairs according to the removed end. Join the two pieces by any
+bijection of their ports preserving the division into pairs, allowing
+the pairs to be interchanged. The resulting graph is Tait-colorable.
+Every internal edge retains its status. A joining edge is white
+exactly when both old edges at its ports were white.
+\end{lemma}
+\begin{proof}
+With the pairs in consecutive positions, each piece has type set
+exactly $\{2,3\}$. Types $0,1$ would allow deletion of the black
+edge, and Lemma~\ref{lem:four} gives both remaining types. These are
+precisely the full types of the removed pair of vertices joined by
+the black edge. Pasting therefore preserves every internal status.
+With one port zero the other three values are distinct, so the
+missing two vertices with that port deleted always extend the tuple.
+Consequently each piece permits this port deletion exactly when the
+old edge was white. The single orbit of the tuple gives the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:isorings}
+Take $k\ge3$ simple Tait-colorable cubic graphs, each with two
+disjoint edges $p,q$ whose insertion gives an uncolorable graph.
+Remove both edges in each graph. Join the two ports from $q$ in each
+piece to the two ports from $p$ in the next, in cyclic order, using
+either bijection at each step. The result is Tait-colorable.
+Internal edges retain their statuses and all joining edges are black.
+\end{lemma}
+\begin{proof}
+Each piece has full type set $\{0,1\}$ in the two-pair order. The
+insertion forbids $2,3$, and again Lemma~\ref{lem:four} applies.
+Thus each pair carries an arbitrary common color, independently
+of the other pair. With one internal deletion the two neighboring
+pieces enforce these same pair equations on the affected piece,
+and every pair of common colors extends round the rest of the ring.
+This gives exactly the old status. With a joining edge deleted,
+one of the affected pieces still has its other pair forced equal
+by an unaffected neighbor. The sum on the damaged pair must then
+vanish, impossible with just one surviving port.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:glue}]
+In item 2 take an edge joining the two white edges. Use it for
+Lemma~\ref{lem:fourjoin} on two copies, matching each white port to
+a black one within its pair. In item 3 take three copies for
+Lemma~\ref{lem:isorings}. Either construction gives a counterexample.
+
+Conversely let $D$ be a connected counterexample. It is simple and
+has girth at least fourteen. Replacing a vertex of a connected simple
+cubic graph by $D$ minus one vertex means joining the three free
+ports on each side by a bijection. This operation preserves and
+reflects colorability by the three-port rule. In a colorable graph
+all internal statuses are unchanged and the three joins are black.
+The graph stays connected and simple, since the terminals are
+distinct and removing one vertex of $D$ leaves it connected.
+
+For item 2 join two diamonds $K_4-e$ along their two terminal pairs
+by two edges, as in Section~\ref{sec:ladder}. Keep the ends of one
+joining edge and one degree-three vertex of each original diamond.
+These four vertices induce a path with white end edges and black
+middle edge. Replace all other vertices by the operation above.
+Only the two end edges remain white.
+
+For item 3 use the piece $P$ of Section~\ref{sec:ladder}, joining
+$0,2$ by $p$ and $1,3$ by $q$. The displayed type table gives
+colorability and rules out the insertion. Both new edges are white.
+For example, the two four-circuits $0,5,6,2,0$ and $1,4,7,3,1$
+form an even factor. The remaining matching is
+$04,16,27,35$. For direct deletion witnesses, in the displayed
+order on $P$ followed by $p,q$, use
+\[
+       \texttt{121212321303}\qquad\text{and}\qquad\texttt{122121321330}.
+\]
+The four terminals induce just $p,q$. Replace all other vertices.
+The insertion stays uncolorable since the replacements take place
+away from its endpoints and preserve and reflect colorability.
+
+Repeat on all vertices except these four terminals. Every path from
+the ends of $p$ to the ends of $q$ must traverse a replaced vertex.
+On projection to the preceding graph it gives a walk between the
+same sets. A traversal through a replacement uses distinct terminals
+and at least one internal edge. Thus the minimum distance strictly
+increases at every round, while the two statuses and the obstruction
+to insertion persist.
+\end{proof}

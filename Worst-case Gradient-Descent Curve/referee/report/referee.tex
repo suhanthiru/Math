@@ -1,0 +1,140 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.02in,top=1.03in,bottom=1in,headheight=14pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{172E40}
+\definecolor{teal}{HTML}{006860}
+\definecolor{warm}{HTML}{873B19}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+ pdftitle={Referee report on the worst-case final gradient norm},
+ pdfsubject={Independent statement, proof and certificate checks for THG Conjecture 3}]{hyperref}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}Referee report\enspace/\enspace Final gradient norm}
+\fancyhead[R]{\sffamily\small\color{teal}THG Conjecture 3}
+\fancyfoot[L]{\footnotesize\color{ink}Submission \texttt{e334a5a89778}\enspace\textbar\enspace 15 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\G}{\Gamma_N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\code}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\pg}[1]{\clearpage\section{#1}}
+\newcommand{\paper}[2]{\href{https://optimization-online.org/wp-content/uploads/2015/03/4814.pdf\#page=#1}{#2}}
+\newcommand{\arx}[3]{\href{https://arxiv.org/pdf/#1\#page=#2}{#3}}
+\newcommand{\jj}[1]{\href{https://github.com/JD-Jones-ASES/thg-gradient-curve/tree/134788107eb28be0459555383a482a350bc953a4}{#1}}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\parindent}{1em}
+\setcounter{secnumdepth}{0}
+\linespread{1.045}
+\renewcommand{\arraystretch}{1.09}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[1]{Recommendation}{overview}
+\noindent{\small\bfseries\sffamily\color{teal}REFEREE REPORT\hfill 15 DECEMBER 2026}\par
+\vspace{0.5em}\hrule height 0.8pt
+\vspace{1.1em}
+\noindent{\color{ink}\LARGE\bfseries The worst-case final gradient norm\\[2pt]of fixed-step gradient descent\par}
+\medskip
+\noindent\large Review of the proof of Taylor--Hendrickx--Glineur Conjecture 3\normalsize\par
+\bigskip
+\noindent\textbf{\color{teal}Recommendation\quad Minor revision.}
+I found no mathematical defect in the main result and no admissible counterexample. On the intended domain, the submitted Lean result implies the original conjecture and establishes sharpness. I recommend making the interpretation of the function class and the endpoints explicit before circulation. I would retain the proof and the stated rate.
+
+\head{The main risk}
+The paper and \code{THG.textbook} work with everywhere differentiable real functions. \paper{5}{THG Definition 1} starts with a closed convex epigraph and a Lipschitz condition on pairs of subgradients. Uniqueness \emph{where a subgradient exists} alone does not establish that the domain is all of $\R^d$. I checked both directions in Lean under the initial hypotheses. A short proof is given on page~\pageref{sec:domain}.
+
+\head{What the formal proof establishes}
+I stated the claim independently using Euclidean spaces, the effective domain, supporting vectors, an explicit sequence and an integer negative exponent. I then recovered the exact upper bound from \code{THG.textbook}. I checked equality of the attainable sets, the removable singularities and the attained maximum. There is no dimension or iteration cutoff. The equality cases, stability and extension claims have different verification coverage, detailed on page~\pageref{sec:lean}.
+
+\head{What failed under attack}
+Successive pairs plus all minimizer edges are insufficient. A three-step planar example passes those tests strictly and exceeds the target. Its nonadjacent data contradict interpolation. I also found a terminal pair incorrectly predicted by an extension of Theorem~6 past the switch. Both examples test the need for assumptions the paper actually uses. See pages~\pageref{sec:witness}--\pageref{sec:prox}.
+
+\head{Independence and limits}
+This is a second, adversarial AI-assisted pass over work produced in the same collaboration. I used new statement files, an alternative coefficient argument, new arithmetic checkers and an external proof checker. The main result still uses the submitted proof. A human referee should review the translation and argument, and the literature review cannot certify priority. I left the submission unchanged.
+
+\head{Reading guide}
+The original claim and the domain argument are on pages~\pageref{sec:target}--\pageref{sec:domain}. The proof audit starts on page~\pageref{sec:history}, the computational audit on page~\pageref{sec:data}, and the proposed revisions on page~\pageref{sec:changes}. Page~\pageref{sec:gap} gives the exact one-step proximal gap. Page~\pageref{sec:kink} explains how twice differentiability would change attainment.
+
+\medskip\noindent{\small\textbf{Version examined}\quad \code{THG-Conjecture-3.zip}, 202 entries, including the manifest.\\
+\texttt{\footnotesize e334a5a897788da199008777f585c7ad299c2905d00e55cd95a7aaecb0bde121}}
+\pg{What exactly was conjectured?}\label{sec:target}
+The sources are the \paper{3}{initial condition}, \paper{5}{Definition 1}, the \paper{17}{gradient method} and \paper{22}{\S4.1.3, (11) and Conjecture 3} of the author manuscript. The \arx{1502.05666v6}{23}{arXiv version} has different pagination. The radius bound is inherited from the performance estimation problem. A minimizer $x_*$ with $\nn{x_0-x_*}\le R$ is given. With $0<L<\infty$, $0\le\mu<L$, $\kappa=\mu/L$, and $0\le h\le2$, the iteration and claim are
+\[
+ x_{i+1}=x_i-(h/L)\nabla f(x_i),\qquad
+ \nn{\nabla f(x_N)}\le LR\max\left\{\frac{\kappa}{\kappa-1+(1-\kappa h)^{-N}},\, |1-h|^N\right\}.
+\]
+Here $N$ counts updates. The terminal gradient is evaluated at $x_N$. The criterion is a norm, the initial condition is a distance, and $\kappa$ is the inverse condition number. The source gives an inequality. An attained maximum for each $d\ge1$ is stronger. If the initial condition is read as distance to the solution set, this is equivalent to the existence of a permitted $x_*$. The minimizer set is nonempty, closed and convex, so a nearest point exists.
+
+\head{Denominators}
+Write $p=1-\kappa h$, $r=h-1$, $G=\sum_{i<N}p^i$ (indices start at zero), $D=p^N+hG$, $P=p^N/D$ and $\G=\max\{P,|r|^N\}$. The identity $(1-p)G=1-p^N$ gives
+\[
+ D=1+(p+r)G,\qquad
+ \kappa D=1-(1-\kappa)p^N,\qquad
+ (\kappa-1+p^{-N})p^N=\kappa D\quad(p\ne0).
+\]
+On $[-1,1]$ the finite geometric sum is nonnegative by pairing consecutive terms. Thus $D\ge1$. For $\kappa>0$, $p\ne0$, the last product is positive even when the printed denominator is negative. It is legitimate to divide. At the two singular cases the polynomial ratio gives the continuous extension. The limit is independent of the path by continuity. \code{Scope.extension_limit} checks this with all four real parameters varying. At either singularity, $\mu_t=(1-t)\mu+tL/4$ supplies regular instances as $t\downarrow0$. No default value for division by zero is used.
+
+\medskip
+\noindent\begin{tabular}{@{}p{.232\linewidth}p{.723\linewidth}@{}}
+\toprule
+Case & Result of the boundary check\\
+\midrule
+$\kappa=0$ & $P=1/(1+Nh)$, the limit explicitly stated by THG.\\
+$p=0,\ N>0$ & $P=0$. The oscillating quadratic attains the maximum.\\
+$p<0$ & $|P|\le |p|^N\le r^N$. For odd $N$ and $R>0$, $RP$ is negative and cannot be a breakpoint. Use the quadratic.\\
+$h=0$ or $N=0$ & $\G=1$. If $N=0$, even $p=0$ uses the zeroth power convention.\\
+$h=2$ & Nonexpansiveness about a minimizer and the quadratic give $\G=1$.\\
+$\mu=L$ & Both models coincide. $\G=|1-h|^N$ including zero at $h=1$, $N>0$. THG sets equal curvature aside.\\
+$R=0$ or $d=0$ & Every terminal gradient vanishes. The formula for attainment requires $d\ge1$ in general. If $R=0$ every step is optimal.\\
+\bottomrule
+\end{tabular}
+
+\head{Beyond the conjecture}
+For $h>2$ use $(h-1)^N$ separately. A step at $2$ followed by the triangle inequality gives the upper bound, sharp on the quadratic. For example $D=0$ at $\kappa=3/4$, $h=4$, $N=2$. The submitted \code{fullCurve} makes the correct split.
+
+\head{Two tests of Definition 1}
+Set $f(x)=x^2/2$ on $D=(-1/4,\infty)$ and $+\infty$ elsewhere. For $\mu=1/4$ and $L=1$ it satisfies the shifted convexity and subgradient tests and has a minimizer at zero. Yet $x_0=1$, $h=3/2$ gives $x_1=-1/2$ outside $D$. This epigraph fails closedness. Closing $D$ repairs that condition, but now every $u\le-1/4$ is a subgradient at $-1/4$. Testing just interior gradients would miss this violation. Neither objective belongs to the stated class.
+
+\pg{The function class and the formal target}\label{sec:domain}
+Encode a proper function by a nonempty effective domain $D$ and a real map $f$ whose values outside $D$ are ignored. Its epigraph is $\{(x,t):x\in D,\ f(x)\le t\}$. A support $u$ at $x\in D$ satisfies $f(y)\ge f(x)+\ip{u}{y-x}$ for $y\in D$. Require closedness of this epigraph, convexity of $f$ and $f-\mu\nn{\cdot}^2/2$ on $D$, and $\nn{u-v}/L\le\nn{x-y}$ for every two supports. This is the content of \paper{5}{THG Definition 1} for finite $L$. We need no assumption that $x_0$ belongs to $D$.
+
+\head{Full domain}
+Let $s\in D$ minimize $f$ and $c=3L$. For each $x$, choose $Px$ minimizing
+$f(y)+c\nn{y-x}^2/2$ on $D$. In finite dimension minimize $t+c\nn{y-x}^2/2$ on the closed epigraph intersected with
+\[
+ \nn{y-x}\le\nn{s-x},\qquad f(s)\le t\le f(s)+c\nn{s-x}^2/2 .
+\]
+The set is compact, contains $(s,f(s))$ and includes every competing point with a smaller objective. Testing a chord from $Px$ to $y\in D$, dividing by its parameter and letting that parameter decrease to zero gives $c(x-Px)\in\partial f(Px)$.
+
+Fix any $a\in\R^d$ and put $Tx=a+x-Px$. The condition on the two supports and the triangle inequality give
+\[
+ 3\nn{Tx-Ty}\le\nn{Px-Py}\le\nn{x-y}+\nn{Tx-Ty}.
+\]
+Thus $T$ contracts by $1/2$. Its fixed point satisfies $Px=a$, so $a\in D$ and has a support. The Lean proof minimizes the fixed point residual on the invariant closed ball of radius $2\nn{T0}$ about zero. At a minimizer, contraction forces that residual to vanish.
+
+\head{Actual gradients}
+With supports at every point, the two supporting inequalities give
+\[
+ 0\le f(y)-f(x)-\ip{u}{y-x}
+ \le \ip{v-u}{y-x}\le L\nn{y-x}^2.
+\]
+This proves Fréchet differentiability with gradient $u$. Conversely, for a differentiable convex function on the full space, directional derivatives along chords give a supporting gradient. Testing arbitrary directions shows every support equals that gradient. Continuity gives a closed epigraph, and the shifted convexity condition is equivalent to mathlib's \code{StrongConvexOn}. The initial minimizer and distance remain unchanged throughout.
+
+\head{Consequence}
+In \code{AuditEquiv.lean}, \code{same_values} proves equality of sets of attainable norms, even allowing an arbitrary supporting vector at each visited point. Induction identifies the explicit finite recurrence with $N$ applications of the submitted map. \code{Referee.printed} uses the literal exponent $-(N:\mathbb Z)$ where defined. \code{Referee.original_checked} covers the extensions for $N>0$. \code{Referee.all_checked} proves the polynomial maximum for all $N\ge0$, $0\le\mu\le L$ and $d>0$. Finite dimension suffices for the domain argument. The original submission separately proves the result on nonzero real Hilbert spaces for everywhere differentiable objectives.
+
+\head{A second encoding}
+\code{AuditSource.lean} uses \code{WithTop}~$\R$ directly. The convexity predicates concern the epigraph and the epigraph after subtracting the lower quadratic. The subgradient inequality ranges over all points, including infinite values. \code{Source.claim_checked} concludes that the objective equals a real differentiable function everywhere and that its explicit runs satisfy the bound. \code{Source.tight_checked} proves sharpness with this encoding. These allow $N=0$ even when $p=0$, and use $0\le\mu<L$.
+
+\input{main-proof.tex}
+\input{consequences.tex}
+\input{experiments.tex}
+\input{regularity.tex}
+\end{document}

@@ -1,0 +1,3 @@
+'FourPorts.binary' does not depend on any axioms
+'FourPorts.intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourPorts.cyclicCharge' depends on axioms: [propext, Classical.choice, Quot.sound]

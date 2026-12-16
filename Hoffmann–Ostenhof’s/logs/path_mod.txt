@@ -1,0 +1,5 @@
+level 0 extra pivots 364 remaining rows 656
+level 1 extra pivots 543 remaining rows 113
+level 2 extra pivots 4 remaining rows 109
+level 3 extra pivots 2 remaining rows 107
+path congruence: 882 weights, 6144 words, residue 8 mod 8192

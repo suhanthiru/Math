@@ -1,0 +1,140 @@
+\subsection{An extension without matching tables}
+\begin{theorem}\label{thm:trattach}
+Let $q\in Q,r\in R$, $W=\operatorname{span}\{q,r\}$ and let $w_0$
+be a unit vector perpendicular to $W$. For any state $\Psi$ with
+$\Psi_B=\Pi_W/2$, any qubit state $\tau$ and $0\le\lambda\le1$,
+\begin{equation}\label{eq:trattach}
+ \rho=\lambda\Psi+(1-\lambda)\tau\otimes P_{w_0}
+ \quad\Longrightarrow\quad
+ G(\rho)\ge \frac{\lambda(1+11\lambda)}{12}G(\Psi)\ge0 .
+\end{equation}
+If both measured informations are positive then $G(\rho)>0$.
+\end{theorem}
+\begin{proof}
+Use the notation of \eqref{eq:detmargin} with $q,r$ positive
+and let $r_0$ be the vector of the two biases of $\tau$. Thus
+$u-s$ is the corresponding vector of plane biases at the two
+undistinguished outcomes. The proof of Theorem~\ref{thm:attach},
+retaining the two conditional label informations with $d=1/2$,
+gives
+\begin{align*}
+ G(\rho)&\ge\lambda G(\Psi)+\lambda(1-\lambda)
+    \left(\frac{\|r_0-u+s\|^2}{2(2-\lambda)}
+               -\frac{11}{120}\det(u,r_0)^2\right)\\
+ &\ge\lambda G(\Psi)
+    -\lambda(1-\lambda)\frac{11}{120-44\|u\|^2}\det(u,s)^2 .
+\end{align*}
+For the last step replace $1/[2(2-\lambda)]$ by $1/4$ and
+minimize the quadratic in $r_0$. In detail, with $y=r_0-u+s$,
+$\det(u,r_0)=\det(u,y)-\det(u,s)$, and the squared norm of the
+linear functional $y\mapsto\det(u,y)$ is $\|u\|^2$.
+Now use \eqref{eq:detmargin} and
+$11(10-4\|u\|^2)/(120-44\|u\|^2)\le 11/12$.
+
+To see strictness, first suppose both measured informations are
+positive for $\Psi$. If a bias vanishes apply
+Theorem~\ref{thm:equality}. Otherwise the two biases and the
+signal $v$ in the ordered argument for Theorem~\ref{thm:tracial}
+are strictly positive. Alice's marginal is mixed since the state
+is correlated, so $b$ is finite. The matrix \eqref{eq:fieldmat}
+is positive definite, and $X_0v\ne0$, giving strictness even at
+$e=0$. At a boundary use the same argument by approximation.
+The finite cover gives a uniform positive lower bound on the
+determinant wherever the normalized variables are defined, and
+at the limit under consideration all entries are bounded since
+$X_0,v,a>0$. Thus the lower bound on the quadratic form stays
+strict. This also applies to the original state before averaging
+with its conjugate.
+
+If $G(\Psi)=0$ then one measured information for $\Psi$ vanishes,
+and \eqref{eq:detmargin} gives $\det(u,s)=0$. When $0<\lambda<1$
+the first displayed bound is then strict unless $r_0=u-s$, since
+$1/4>11\|u\|^2/120$. In the latter case the missing signal
+remains absent for $\rho$. The endpoints are immediate.
+\end{proof}
+
+In particular, in \eqref{eq:rare} a state $\Psi$ with tracial Bob
+marginal cannot give an excess over one. Take $\tau=\alpha$,
+divide \eqref{eq:trattach} by $\lambda$ and let $\lambda\downarrow0$.
+The expansion in the proof of Theorem~\ref{thm:edge} gives
+\[
+ M_\alpha(\Psi)-L_{Z,q}(\Psi;\alpha)-L_{X,r}(\Psi;\alpha)
+ \ \ge\ G(\Psi)/12.
+\]
+
+\begin{corollary}[Commuting conditional biases]\label{cor:commuting}
+Define the two Hermitian matrices on Bob
+\[
+ D_Q=\sum_{q\in Q}\mathbb E[Z\mid q]P_q,\qquad
+ F_R=\sum_{r\in R}\mathbb E[X\mid r]P_r,
+\]
+using any values at zero probabilities. CQC holds if
+\begin{equation}\label{eq:comm}
+ [\beta,D_Q]=[\beta,F_R]=0 .
+\end{equation}
+In particular it holds if $I(Z:B)=I_Q$ and $I(X:B)=I_R$
+simultaneously. The gap is strict for nonproducts with both
+qubit biases nonzero.
+\end{corollary}
+\begin{proof}
+If a measured outcome on Bob is absent, use
+Theorem~\ref{thm:support} with $2/3<18/23$. The bound is
+strict if both measured informations are positive. If either
+information vanishes, data processing suffices, with strictness
+for two nonzero biases by the last paragraph of
+Theorem~\ref{thm:equality}. This includes the case where one
+of $D_Q,F_R$ is scalar.
+
+If $\beta$ is diagonal in $Q$, then, with $\xi=\Delta_Q\rho$,
+\[
+ I(A:B)-I(A:Q)=D(\rho\Vert\xi)\ge I_R .
+\]
+In fact measuring $X,R$ in $\xi$ gives the product of the $X$
+law and the uniform law, also the product of the corresponding
+marginals for $\rho$. This proves CQC. For $I_Q>0$, equality in
+$I(A:Q)\ge I_Q$ forces $\rho_A$ diagonal in $Z$ by
+Lemma~\ref{lem:saturation}. The exchanged argument applies to
+$\beta$ diagonal in $R$. This settles in particular every case of
+\eqref{eq:comm} in which one of the two matrices has simple
+spectrum.
+
+Otherwise each matrix is scalar plus a nonzero multiple of a
+basis projection, say $P_q,P_r$. By \eqref{eq:comm}, $q,r$
+are nonorthogonal eigenvectors of $\beta$, hence have the same
+eigenvalue. Thus $\beta=\lambda\Pi_W/2+(1-\lambda)P_{w_0}$.
+Pinch Bob into $W,W^\perp$. This preserves the two measured
+informations as explained after Theorem~\ref{thm:attach}, since
+within each table the two undistinguished columns have the same
+conditional law. It cannot increase quantum mutual information.
+Theorem~\ref{thm:trattach} applies to the result. Finally, the
+two information equalities imply \eqref{eq:comm} by applying
+Lemma~\ref{lem:saturation} to the conditional states on Bob.
+\end{proof}
+
+\begin{example}[Two simultaneous equalities with entanglement]
+Use $q=q_0$, $r=r_0$ and the ordered coordinates
+$q_0,(q_1+q_2)/\sqrt2$ on $W$, with Pauli matrices $X_B,Y_B,Z_B$
+and $F=(2\sqrt2 X_B-Z_B)/3$. In \eqref{eq:trattach} take
+$\lambda=1/2$ and
+\begin{align*}
+ 4\Psi={}&\big(I+(Z+X)/8\big)\otimes I
+ +\tfrac12 Z\otimes Z_B+\tfrac38 X\otimes F
+ -\tfrac12 Y\otimes Y_B,\\
+ 2\tau={}& I-\tfrac38 Z-\tfrac14 X.
+\end{align*}
+Removing the local bias and replacing $F$ by $X_B$ gives least
+eigenvalue $3/8$ for $4\Psi$ in the Bell basis. The operator norm
+of the change is at most
+$\sqrt2/8+(3/8)\sqrt{2-4\sqrt2/3}<3/8$. Thus $\rho$ has rank
+six. On the plane the partial transpose of $4\Psi$ has expectation
+$1-1/2-\sqrt2/4-1/2<0$ in the singlet, proving entanglement.
+The biases for $\rho$ are $z=-1/8,x=-1/16$.
+For $Z$ on Alice the Bob coefficient
+$\Tr_A[(Z\otimes I)\rho]$ equals $\beta D_Q$ with
+$D_Q=-3I/8+P_q$. For $X$ the coefficient is $\beta F_R$
+with $F_R=-I/4+3P_r/4$. The two measurements on Bob thus
+retain all the respective informations by
+Lemma~\ref{lem:saturation}. Both are positive. Even the
+three conditional-bias points consisting of the mean and the
+two distinguished columns $(5/8,0),(-1/24,1/2)$ are noncollinear.
+\end{example}

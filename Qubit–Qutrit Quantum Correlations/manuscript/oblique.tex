@@ -1,0 +1,290 @@
+\section{All states on the nine planes}\label{sec:oblique}
+We now drop both the symmetry condition of Section~\ref{sec:plane}
+and the marginal condition of Section~\ref{sec:tracial}.
+The main estimate here uses only one of the two crossed bounds,
+with a remainder from the quadratic part of the coherence. The
+phase of the coherence can differ in every column.
+
+\begin{theorem}[Oblique qubit measurements]\label{thm:oblique}
+Let Alice and Bob each hold a qubit. Take two projective binary
+measurements on each side. Suppose Alice's Bloch axes are
+orthogonal and Bob's unit Bloch axes have inner product
+$c$ satisfying $|c|\le1/3$. Then $G\ge0$ for every state.
+For faithful nonproducts with both Alice biases nonzero, $G>0$.
+\end{theorem}
+\begin{corollary}\label{cor:fullmin}
+In the qubit--qutrit problem CQC holds for every state supported
+on $\mathbb C^2\otimes\operatorname{span}\{q,r\}$ with $q\in Q,r\in R$.
+Every negative local minimum of $G$ in the full state space must
+have rank six. Moreover, every nonproduct nonpositive local minimum
+with both Alice biases nonzero has rank six.
+\end{corollary}
+\begin{proof}
+Use the split binary description in Proposition~\ref{prop:plane}
+and $c=-1/3$, then Theorem~\ref{thm:minima}. For a negative
+minimum, the biases cannot vanish by~\cite{zq}.
+\end{proof}
+
+The case $c=0$ of the theorem is the two-qubit result of
+Wang, Wang and Chen~\cite{wwc}. The extension is limited by geometry.
+The small-signal test in Proposition~\ref{prop:plane} has a
+cross term proportional to $|c|$ in place of $1/3$. The limiting
+curvature changes sign for $|c|>1/2$, as in the construction
+of~\cite{ep}. We do not determine the best angle.
+
+\subsection{A crossed estimate that keeps the phases}
+Use Alice's $X$ eigenbasis, in which $Z$ exchanges the two
+eigenvectors. Use Bob's $Q$ eigenbasis. Write
+\[
+ \rho=\begin{pmatrix}P&C\\C^\dagger&T_-\end{pmatrix},\qquad
+ \beta=P+T_-,\qquad H=P-T_-,\quad K=H-x\beta .
+\]
+The subscript on $T_-$ distinguishes a block from the function $T(s)$.
+Put
+\[
+ p_i=\beta_{ii},\qquad x_i=H_{ii}/p_i,\qquad
+ z_i=2C_{ii}/p_i,\qquad m_i=|z_i|,\qquad
+ \bar z=\sum_i p_i z_i .
+\]
+Thus $x=\sum p_i x_i$, the conditional $Z$ biases are $\Re z_i$,
+and $z=\Re\bar z$. In this section $z_i$ may be complex.
+We can start with faithful states. With the notation $k_0$ and
+$L_X$ of Section~\ref{sec:small}, set
+\begin{align*}
+ E_*&=2\left(\sum_i p_i k_0(x_i,m_i)-k_0(x,|\bar z|)\right),
+ & V&=\sum_i p_i(x_i-x)^2,\\
+ \mathcal R&=2\mathcal E(C)-\sum_i p_i T(x_i^2)m_i^2 ,
+\end{align*}
+where \eqref{eq:delta} now uses $P,T_-$.
+
+\begin{lemma}\label{lem:odd}
+For arbitrary finite Bob one has
+\begin{equation}\label{eq:odd}
+ 2G\ge 2L_X+E_*+\mathcal R,\qquad
+ \mathcal R\ge0,\qquad E_*\ge-\frac{43}{200}V .
+\end{equation}
+For a more precise lower bound use an interval $J\subset[0,1]$
+and real weight $w$ on $J$, with
+\[
+ A_i=3\int_J\frac{u^2 w(u)}{1-u^2 x_i^2}\,du,\qquad
+ n=3\int_J u^2 w(u)^2\,du>0 .
+\]
+For two distinct indices $i,j$, define
+\[
+ W_{ij}=P_{ij}(1-x_j)A_j z_j-(T_-)_{ij}(1+x_i)A_i z_i .
+\]
+Then
+\begin{equation}\label{eq:wloss}
+ \mathcal R\ \ge\ \frac1{3n}\left(
+ \frac{|W_{ij}|^2}{P_{ii}+(T_-)_{jj}}+
+ \frac{|W_{ji}|^2}{P_{jj}+(T_-)_{ii}}\right).
+\end{equation}
+These bounds can be summed over disjoint intervals $J$ up to
+common endpoints, and over disjoint pairs within each interval.
+\end{lemma}
+\begin{proof}
+By the entropy chain rule
+$2G=2L_X+2[I(A:Q)-I(X:Q)-I_Q]+2C_0$,
+where $C_0$ is the crossed pinching remainder of
+Section~\ref{sec:recovery} in the $X,Q$ basis.
+It equals the relative entropy to the $X$ pinching before Bob's
+$Q$ measurement less the same relative entropy after it.
+The proof of \eqref{eq:cohdiff}, with this measurement in place
+of the partial trace, gives $2C_0\ge\mathcal R\ge0$.
+For the middle bracket evaluate the three entropies of the
+conditional qubits. Twice the bracket less $E_*$ is twice
+the Holevo information of the qubit ensemble with transverse
+vectors $(\Re z_i,\Im z_i)$ and zero longitudinal components,
+less $2I_Q$. This is nonnegative by measuring $Z$.
+The inequality $|\bar z|\le\sum p_i m_i$ and monotonicity
+of $k_0(x,m)$ in $m\ge0$ allow replacing $|\bar z|$ by that
+average in a lower bound. Apply Lemma~\ref{lem:direction} at
+the average pair to obtain the last bound of \eqref{eq:odd}.
+The zero-bias cases follow by continuity and sign changes.
+
+Here are details of the remainder. Put
+\[
+ M_u(B)=(1+u)PB+(1-u)BT_-,\qquad
+ D_u=\diag\big(z_i/(1+u x_i)\big).
+\]
+With $\langle A,B\rangle=\Tr A^\dagger B$, diagonalization on
+the left and right gives
+\begin{equation}\label{eq:oddintegral}
+ \mathcal R=\frac12\int_{-1}^1
+ \left\langle 2C-M_u D_u, M_u^{-1}(2C-M_u D_u)\right\rangle du.
+\end{equation}
+Indeed $\frac12\int_{-1}^1((1+u)a+(1-u)b)^{-1}du=1/(2L(a,b))$.
+The diagonal of $M_uD_u$ equals that of $2C$, so the
+subtracted term integrates to the indicated conditional sum.
+Use the inverse quadratic form in variational form,
+testing against $u w(|u|)B$ on $|u|\in J$, zero elsewhere.
+The linear term in $2C$ integrates to zero. The pairing with
+$M_uD_u$ gives the entries $W_{ij}/3$ since
+\[
+ \frac12\int_{|u|\in J}
+  \frac{u(1\pm u)w(|u|)}{1+u x_i}\,du
+     =\pm(1\mp x_i)A_i/3 .
+\]
+The quadratic cost is $n\langle B,M_0 B\rangle/3$.
+If $B$ is supported on the two off-diagonal positions of
+each disjoint pair, this cost is diagonal in those entries,
+because they occupy distinct rows and columns. Optimization
+gives \eqref{eq:wloss}.
+\end{proof}
+
+\subsection{The cost of the second measurement on Bob}
+Specialize to two qubits. Write $D_B=Z_B$ for the sign in $Q$,
+$F_B=cZ_B+\sqrt{1-c^2}X_B$ for the sign in $R$, choosing a
+phase on Bob. Define
+\[
+ d=p_1-p_2,\quad t=1-d^2,\quad
+ x_0=(x_1+x_2)/2,\quad P_0=(x_1-x_2)/2,\quad V=tP_0^2.
+\]
+Suppose $V>0$ and set
+\[
+ \zeta=\frac{2\beta_{12}}{\sqrt t},\quad
+ \eta=\frac{2(H-x_0\beta)_{12}}{P_0\sqrt t},\quad
+ r=\Re\zeta,\quad h=\Re\eta,\quad
+ a=c\sqrt{t/(1-c^2)},\quad \ell=a-dr,\quad m=1-r^2.
+\]
+The variable $\eta$ measures the change of the off-diagonal
+coefficient relative to the difference of the two $X$ biases.
+
+\begin{lemma}\label{lem:oblbob}
+With $h_*=14/5$ and $|c|\le1/3$,
+\begin{equation}\label{eq:oblbob}
+ |d|\le3/8\ \Longrightarrow\ 
+ \frac{2L_X}{V}\ge\frac{(h_*-|\eta|)_+^2}{11},\qquad
+ |d|\ge3/8\ \Longrightarrow\ \frac{2L_X}{V}>\frac{43}{200}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $\beta=(I+\mathbf b\cdot\boldsymbol\sigma)/2$ and
+$K=\mathbf k\cdot\boldsymbol\sigma/2$. Use the complex coordinate
+$b_x-i b_y$ for the first two components, and similarly for $\mathbf k$.
+Thus $\mathbf b=(\sqrt t\,\zeta,d)$,
+$\mathbf k=P_0(\sqrt t(\eta-d\zeta),t)$.
+By Lemma~\ref{lem:metric}, the cost $2L_X$ is at least
+$\mathcal K_\beta(K)-(\Tr K F_B)^2/(1-(\Tr\beta F_B)^2)$.
+The second term divided by $V$ is $(\ell+h)^2/(m+\ell^2)$.
+By diagonalization
+\[
+ \mathcal K_\beta(K)=|\mathbf k|^2+
+   \frac{(\mathbf k\cdot\mathbf b)^2}{1-|\mathbf b|^2}
+      +\frac{T(|\mathbf b|^2)-1}{|\mathbf b|^2}
+            |\mathbf k\times\mathbf b|^2 .
+\]
+The first two terms divided by $V$ are
+$1+|\eta|^2+(\Re\bar\eta\zeta)^2/(1-|\zeta|^2)$.
+Their sum is at least $1+h^2/m$, by minimizing in $\Im\eta$.
+One component of the cross product divided by $P_0\sqrt t$
+is $r-dh$. Thus with $C(s)=(T(s)-1)/s$,
+\begin{equation}\label{eq:obldual}
+ \frac{2L_X}{V}\ge
+ g=\frac{(m-\ell h)^2}{m(m+\ell^2)}
+                 +C(d^2+tr^2)(r-dh)^2 .
+\end{equation}
+
+For $a=\sqrt{t/8}$, we use the following two scalar signs, verified
+in Appendix~\ref{sec:oblcheck} by rational intervals with an independent
+verifier. On $|d|\ge3/8$ the bound $g>43/200$ holds for all real
+$h$. On $|d|\le3/8$ one has $11g\ge(h_*-|h|)_+^2$.
+Changing $(r,h)$ to $(-r,-h)$ also gives the signs at
+$a=-\sqrt{t/8}$.
+
+To interpolate in $a$, with the other parameters fixed, the first
+term in $g$ is minimized at an endpoint or where $\ell h=m$.
+Indeed the other possible critical point $\ell=-h$ is a maximum,
+as is also seen by subtracting $(\ell+h)^2/(m+\ell^2)$ from
+$1+h^2/m$. If $\ell h=m$ and $|d|\ge3/8$, then $|d|>|a|$,
+and $|r-dh|=|ar-d|/|\ell|>1$ since
+$(ar-d)^2-\ell^2=(d^2-a^2)m$. This suffices.
+If instead $|h|\le h_*$, then $r(r-dh)=1-ah\ge1-|h|/\sqrt8$.
+We have $C(d^2+tr^2)\ge 8r^2/11$, for example by keeping
+$1/3+r^2/5+r^4/7+r^6/9$. After dividing this polynomial by
+$r^2>0$, use $1/r^2\ge2-r^2$ and complete the square.
+This proves the needed second comparison. Finally $|\eta|\ge|h|$.
+\end{proof}
+
+\subsection{Paying for a negative conditional difference}
+In Lemma~\ref{lem:odd}, use the ten equal subintervals of $[0,1]$
+with the weight
+\[
+ w(u)=(1-u^2x_1^2)(1-u^2x_2^2).
+\]
+On each subinterval write $z'_i=A_i z_i$ and put
+\[
+ \begin{split}
+ k&=p_1 x_1-p_2 x_2=P_0+d x_0,\qquad g_i=1-x_0 x_i,\\
+ D_0&=g_1 z'_1-g_2 z'_2,\qquad D_1=P_0(z'_1-z'_2),\\
+ B_J&=\frac{\big[(1-x_1^2)|z'_1|^2-(1-x_2^2)|z'_2|^2\big]^2}
+        {4n\big(|D_0|^2+|D_1|^2-2k\Re(\bar D_0D_1)\big)},\qquad
+ B_*=\sum_J B_J .
+ \end{split}
+\]
+Use zero for a vanishing denominator. In the application $x_1\ne x_2$
+and $|k|<1$.
+
+\begin{lemma}\label{lem:oblchord}
+If $V>0$, then $\mathcal R\ge V|\eta|^2 B_*/3$. For $|d|\le3/8$
+one has
+\begin{equation}\label{eq:oblchord}
+ E_*+\tfrac95 V B_*\ge0 .
+\end{equation}
+The last inequality is strict when $x,z$ are nonzero.
+\end{lemma}
+\begin{proof}
+For the first assertion use
+\[
+ 4P_{12}=\sqrt t\big((1+x_0)\zeta+P_0\eta\big),\qquad
+ 4(T_-)_{12}=\sqrt t\big((1-x_0)\zeta-P_0\eta\big).
+\]
+Then $(W_{12},\overline{W}_{21})^T$ equals
+$(\sqrt t/4)(\zeta b+P_0\eta e)$ where
+\[
+ b=\binom{-D_0-D_1}{\overline{D_0-D_1}},\qquad
+ e=\binom{(1-x_2)z'_2+(1+x_1)z'_1}
+          {(1-x_1)\bar z'_1+(1+x_2)\bar z'_2}.
+\]
+Direct expansion gives
+$|\det(b,e)|=2\left|(1-x_1^2)|z'_1|^2-(1-x_2^2)|z'_2|^2\right|$.
+The two denominators in \eqref{eq:wloss} are $(1\pm k)/2$.
+For positive weights $s_1,s_2$, the minimum of
+$\sum_i |e_i+\gamma b_i|^2/s_i$ over complex $\gamma$, for $b\ne0$,
+is $|\det(b,e)|^2/(s_2|b_1|^2+s_1|b_2|^2)$.
+Using this lower bound in each test gives exactly the first
+assertion.
+
+The scalar inequality \eqref{eq:oblchord} involves only the two
+conditional qubits and $p_1$. Its proof in Appendix~\ref{sec:oblcheck}
+combines a bound on curvature along the chord with a finite
+four-dimensional interval cover. The angle between the transverse
+components is treated separately, including opposite phases.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:oblique}]
+First take faithful states. A zero measured information is
+settled by data processing. With $xz\ne0$, equality for a nonproduct
+in this case is excluded by Lemma~\ref{lem:saturation}.
+If $V=0$, $E_*\ge0$ follows from \eqref{eq:odd}. Here it is
+strict for $x\ne0$ and $I_Q>0$, since $k_0(x,|z'|)$ is strictly
+convex in the complex variable $z'$ as a real two-vector.
+This follows from its series starting with a positive multiple
+of $|z'|^2$.
+
+Take $V>0$. For $|d|\ge3/8$, \eqref{eq:odd} and \eqref{eq:oblbob}
+give strict positivity. Otherwise by the last two lemmas
+\[
+ \frac{2L_X+\mathcal R}{V}
+ \ \ge\ \frac{(14/5-|\eta|)_+^2}{11}+\frac{|\eta|^2}{3}B_*
+ \ \ge\ \frac{196 B_*}{25(3+11B_*)}.
+\]
+The last quotient is strictly greater than
+$\min(43/200,9B_*/5)$ for $B_*>0$.
+Indeed at the crossover the strict comparison reduces to
+$196/25>27/5+11(43/200)$, and one uses monotonicity on
+either side. This pays for any negative $E_*/V$. If $B_*=0$
+use \eqref{eq:oblchord} directly, with strictness when $xz\ne0$.
+This proves the theorem for faithful states and approximation
+gives nonnegativity at all ranks.
+\end{proof}

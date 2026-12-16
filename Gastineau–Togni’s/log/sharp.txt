@@ -1,0 +1,9 @@
+Block identified, no ordinary 3-coloring. Port distances [((0, 2, 2), 6), ((1, 1, 2), 6)]
+order 18 resistance 2 from scratch 2 tight pairs in explicit coloring 1
+order 36 resistance 4 from scratch 4 tight pairs in explicit coloring 2
+order 54 resistance 6 from scratch 6 tight pairs in explicit coloring 3
+order 72 resistance 8 from scratch 8 tight pairs in explicit coloring 4
+order 90 resistance 10 from scratch 10 tight pairs in explicit coloring 5
+order 162 resistance 18 from scratch 18 tight pairs in explicit coloring 9
+order 288 resistance 32 from scratch 32 tight pairs in explicit coloring 16
+order 594 resistance 66 from scratch 66 tight pairs in explicit coloring 33

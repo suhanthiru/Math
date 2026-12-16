@@ -1,0 +1,169 @@
+\section{A limitation of one-cut extension}\label{sec:conditional}
+
+The strong input condition of \cref{sec:branch} suffices for a branch
+followed by chains. Can one use an arbitrary strong input at the next
+branch as well? The following small configuration shows a limitation
+even when the entire continuation can be chosen at once.
+
+Use vertices $p,X_0,X_1,Y_0,Y_1,R_0,R_1$. Write $X,Y,R$ for the
+three pairs of vertices. Join each pair by a unit edge, or replace
+each of these three units by a path of $h$ units, with new and distinct
+internal vertices. The other edges and their weights are as follows.
+Use the five edges incident to $p$ in the order in the first display.
+\[
+\begin{array}{c|rrrrr}
+ &pX_0&pX_1&pY_1&pR_0&pR_1\\ \hline
+ 6x&3&1&2&5&1\\
+\end{array}
+\qquad
+\begin{array}{c|rrrrr}
+ \text{edge name}&k&a&b&c&d\\
+ \text{endpoints}&Y_0R_1&X_0R_1&X_1R_0&X_0Y_0&X_1Y_1\\ \hline
+ 6x&4&1&1&2&4
+\end{array}
+\]
+There are $3h+4$ vertices. At $h=1$ the degree and cut constraints
+hold by direct inspection, or by the 63 checks in
+\file{src/check_conditional.py}. The nonsingleton shores $X,Y,R$
+and $X\cup Y$ have tight cuts, giving a binary hierarchy.
+Subdividing a unit preserves feasibility. A cut separating old
+vertices receives at least the original crossing weight. A nonempty
+shore confined to new vertices cuts at least two unit segments.
+The hierarchy extends by splitting a leaf at a unit endpoint into
+two leaves and repeating along the path.
+
+Fix the following distribution of multiplicities at $p$.
+\[
+\begin{array}{c|ccccc|r}
+ &pX_0&pX_1&pY_1&pR_0&pR_1&\text{probability}\\ \hline
+ A&0&0&1&1&0&4/9\\
+ B&0&1&0&0&1&2/9\\
+ C&2&0&0&2&0&3/9
+\end{array}
+\]
+Every exterior edge receives its exact $4x/3$ mean. The two
+bundles at $p$, the first three and the last two positions, are
+nonempty in every row with common parity odd with probability $2/3$.
+Every subset has odd probability at most $2/3$ since $C$ is all even.
+On contracting $X\cup Y$ and $R$ to two vertices, the edge between
+them can be used once in $A,B$ and twice in $C$. Thus this is an
+actual exterior law of a rounded triangle.
+
+\begin{theorem}\label{thm:conditional}
+Keep the distribution at $p$ fixed. Let $\lambda_h$ be the least
+common factor multiplying the budgets $4x_e/3$ on all the remaining
+edges that permits a law of walks. No internal edge is required.
+For every $h\ge6$,
+\[
+                       \lambda_h=\frac{27h+10}{26h+16}.
+\]
+Hence the prescribed law extends within the budgets exactly for
+$h\le6$. On the seven-vertex graph with the three units compulsory,
+the least factor is $27/26$.
+\end{theorem}
+
+\begin{proof}
+Use $k,a,b,c,d$ also for the corresponding nonnegative counts.
+Let $m=a+b+c+d$. Along any one of the three paths the parities agree
+by even degree. Write $x',y',w'$ for the bits indicating \emph{even}
+multiplicity on the $X,Y,R$ paths, and $e=x'+y'+w'$.
+At most one segment of each path can be missing, or vertices
+between two missing segments would be disconnected. Write $z$ for
+the number of paths having such a gap. Then $z\le e$.
+Let $f$ indicate case $B$ and $g$ case $A$.
+
+Summing the degree equations at $X_0,X_1$ shows $m\equiv f$
+modulo two. The equations at $X_1,Y_1,R_0$ give
+\[
+  x'\equiv1+b+d+f,\qquad y'\equiv1+d+g,\qquad
+  w'\equiv1+b+g\pmod 2 .
+\]
+Thus $m+e$ is odd. When $f=1$ and $e=0$, both $b$ and $d$ are odd.
+Delete the paths with gaps and suppress the intact paths, retaining
+parity. The resulting support on seven vertices is connected, since a
+path with a gap never connects different old vertices. It has at least
+six distinct edges, and at least seven if $e<3$, since a tree cannot
+support an odd edge of an even multigraph. There are two distinct edges
+at $p$ in every row. Consequently, writing $u={\bf1}_{k>0}$,
+\begin{equation}\label{eq:supportcount}
+             m+u\ge1+z+{\bf1}_{e<3}.
+\end{equation}
+We have $m+e\ge3$. Indeed $m=0,e=1$ contradicts
+\eqref{eq:supportcount}, while $m=1,e=0$ requires odd $b,d$.
+For compulsory units this already gives a lower bound of six
+on the number of copies of $a,b,c,d$ and the three units together.
+Their sum of budgets is $52/9$, giving the factor $27/26$.
+
+For the general lower bound, charge price two on $k$, price $h+1$
+on each of $a,b,c,d$, and price one per path segment. The price in a
+row is at least
+\[
+       h(3+m+e)+m+2k-2z\ \ge\ 6h+2+f .
+\]
+For $m+e\ge5$ the second bound uses $h\ge6$ and $z\le3$.
+When $m+e=3$ and $m=0,1$, \eqref{eq:supportcount} gives $k\ge1$
+and $z=0$. When $m=2$ it gives $k\ge z$. Finally $m=3$ implies
+$z=0$. These prove the bound in every case. Multiplying the mean
+price by nine gives a lower bound $54h+20$ against a budget
+$52h+32$ before multiplication by $\lambda_h$.
+
+For the reverse inequality put $t=h-6$,
+$D=(26h+16)h(h-1)$ and $N=(27h+10)h(h-1)$.
+The entries on the right in the following table are coefficients
+in ascending powers of $t$. Use the polynomial divided by $9D$
+as the probability of a row. Its code lists $k,a,b,c,d$ and
+then the three path states in order $X,Y,R$. State 1 or 2 uses
+that many copies on each segment. State 0 doubles all segments
+except one uniformly chosen gap.
+\[
+\begin{array}{clrrrr}
+ \toprule
+  &\text{code}&1&t&t^2&t^3\\
+ \midrule
+ A&\mathtt{00110112}&1032&0&0&0\\
+ A&\mathtt{01001121}&2580&956&88&0\\
+ A&\mathtt{01010211}&1548&764&138&9\\
+ A&\mathtt{10011101}&15480&8316&1484&88\\
+ A&\mathtt{11100110}&0&652&122&7\\
+ B&\mathtt{00111111}&0&240&88&8\\
+ B&\mathtt{10001212}&7740&4088&718&42\\
+ B&\mathtt{10010122}&2580&1016&110&2\\
+ C&\mathtt{00011112}&0&472&56&1\\
+ C&\mathtt{10101011}&9288&4512&728&39\\
+ C&\mathtt{11001110}&6192&3032&590&38\\
+ \bottomrule
+\end{array}
+\]
+Each code with its prescribed exterior is connected and even on the
+seven old vertices when path state 0 is absent. The doubled portions
+at a gap only attach vertices and preserve parity. The sums of the
+polynomials on $A,B,C$ are $4D,2D,3D$. Their weighted totals on
+$k,a,b,c,d$ are $N(8,2,2,4,8)$. On each path the total is $12hN$,
+using $h,2h,2(h-1)$ for states $1,2,0$ respectively. Dividing by
+$9D$ and using the uniform choice of gap proves the desired means.
+For $h<6$ use the distribution at $h=6$ with the new path lengths.
+The mean per segment in a gap state only decreases.
+For the compulsory case use the leading coefficients, normalized by
+$9\cdot26$, and replace state 0 by state 2. Taking leading
+coefficients in the identities above proves the claim.
+\end{proof}
+
+The example concerns preservation of a given distribution.
+If allowed to choose the exterior, \cref{thm:binary} applies by
+the branching condition. In particular the example gives no
+separation of the optimal tour from the subtour bound. It shows
+why a rule that keeps only \eqref{eq:basic} and \eqref{eq:strong}
+and accepts every actual exterior satisfying them cannot simply
+be iterated without further conditions.
+
+The standalone verifier \file{src/check_conditional.py} checks the
+table by polynomial coefficients, vertex degrees, connectivity and
+all subsets of the exterior. It also checks the lower bounds on
+all 436 reduced connected rows. The formal check
+\file{lean/Boundary.lean} covers the parity calculation, the row
+inequality from the two support counts, the compulsory contradiction
+and the threshold arithmetic. The separate file
+\file{lean/Weights.lean} checks connectivity and parity of all
+eleven codes on the seven vertices and the coefficient identities
+for the probabilities and edge loads. The interpretation of support
+counts and the expansion of the three paths remain mathematical arguments.

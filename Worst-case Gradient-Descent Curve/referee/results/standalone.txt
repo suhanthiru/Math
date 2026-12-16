@@ -1,0 +1,32 @@
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+AuditTarget b0c0ea6611b31f603745d41af8372c471a79abbe62c9c1e26df1390101f93f39 without THG
+AuditDomain 50d0898f61a7f47e25975ccbedbd03575323c7169e5fb92f3d85f27f5c8655e2 without THG
+AuditEquiv 65820262d6f99b3998669e56f627daab1b4f7ea8dd637e6fefc1bf8ba4895146 without THG
+AuditRate 7e5787cfa8e22ec4f5c73af05bea809b5e86f4ed03fbe00e188333be29433b5a without THG
+AuditSource 9ef8d3c890d98cc5d910337bed7b7f2ee73a2af10d47b9a91038c6ee3a655de9 without THG
+AuditScope 932761e6c63cb42c412021e0969ffe5e537c7c420cf6377a8160a4d9961971d4 without THG
+'Referee.Scope.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Scope.extension_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Scope.singular_approach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Scope.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Scope.radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Scope.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditOmission 01091ac4c25bc663b730f78e0c4f33019c1cb2396ea5f923b28ecafb87625209 without THG
+'Referee.Omission.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Omission.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Omission.follows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Omission.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Omission.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Omission.strict_relaxation' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditSingle 430486914937467b9a92f56f45a59bf09334758b4924cab09b81c6e474367164 without THG
+'Referee.Single.straddle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Single.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Single.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Single.violation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Built eight review-only modules in isolation.
+target 91896972 1f8f1d5342075b07c2454b392c44cc2294b56fcf8179671617accb025ec688ba
+Matches archived statement byte stream: True
+independent 149737170 857ce9fdd32a6e917a435c0991a558399073774909aa640b0cff5e0687e99b1e
+Same prefix for statement and independent lemmas.
+Checked 27872 declarations with no errors
+Checked 31 review theorems with no submitted proof on the search path.

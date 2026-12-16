@@ -1,0 +1,51 @@
+\subsection{Every proper restriction of the counterexample}\label{sec:projections}
+Isolating a terminal means allowing it to have no incident edges.
+On the remaining terminals the resulting normal is computed by intersecting
+every region with the remaining set, using purity, dropping constants and
+collecting coefficients. We then divide a nonzero normal by its gcd.
+
+\begin{prop}\label{prop:delete}
+Every proper restriction of \(T_8\) obtained by isolating terminals has an
+unscaled integer map on the full merged cube with unit outputs. After
+isolating at least two terminals, one can also take unit inputs.
+\end{prop}
+\begin{proof}
+Validity is preserved because any graph on the remaining terminals
+extends by isolated vertices. Bell values on the remaining pairs are
+unchanged before division, so they still vanish after division. With at
+most five named parties Theorem~\ref{thm:five} applies. A zero normal
+has the empty map.
+
+For one or two isolated terminals, the 9 and 36 collected vectors,
+respectively, all have gcd one. We verified the indicated maps directly
+with \file{projcheck.py}. Use the order \(A,\ldots,H,O\) and let the last
+remaining terminal be the purifier. Here are the one-terminal checks.
+\begin{center}
+\small
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+Isolated & Left supports & Folded words & Edges & Output bits & Images\\
+\midrule
+\(A\)&19&106,496&837,632&44&1,082\\
+\(B\)&27&907,200&7,301,760&48&3,637\\
+\(C\)&21&261,120&2,186,240&41&2,430\\
+\(D\)&24&495,936&4,181,760&43&1,218\\
+\(E\)&23&235,008&1,853,568&39&825\\
+\(F\)&23&391,680&3,240,960&44&1,889\\
+\(G\)&22&172,608&1,346,752&38&1,612\\
+\(H\)&20&121,344&941,824&44&1,179\\
+\(O\)&17&73,728&577,536&44&2,260\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every table uses the grouping by equal step in Lemma~\ref{lem:fold}.
+For \(B\) the certificate first refines some left weights into unit
+steps. Every step divides the weight, so the full grid contains the
+merged cube isometrically. For all other rows the step is the weight.
+The \(H\) row uses the same certificate as \(V'_7\). The 36 two-terminal
+checks use step one throughout and cover 1,969,088 folded words and
+12,925,027 edges. All pin and edge tests pass.
+\end{proof}
+This establishes minimality of this example under isolation. It leaves
+open the minimum number of parties for a counterexample to the merged
+realizable test.

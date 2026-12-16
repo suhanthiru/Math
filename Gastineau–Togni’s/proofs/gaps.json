@@ -1,0 +1,14 @@
+[
+  {"word":"--02-","chord":[6,8],"switched":[],"root":0,"colors":"1201201012122"},
+  {"word":"--02-","chord":[6,9],"switched":[],"root":0,"colors":"1201220120121"},
+  {"word":"--02-","chord":[],"switched":[6],"root":0,"colors":"231210212120"},
+  {"word":"--02-","chord":[],"switched":[6,1],"root":0,"colors":"201210212120"},
+  {"word":"--02-","chord":[],"switched":[6,4],"root":0,"colors":"121022012102"},
+  {"word":"--02-","chord":[],"switched":[6,8],"root":0,"colors":"210210202121"},
+  {"word":"--02-","chord":[],"switched":[6,9],"root":0,"colors":"120122012012"},
+  {"word":"--0241-","chord":[],"switched":[10],"root":0,"colors":"1232012012021012"},
+  {"word":"--0241-","chord":[],"switched":[10,1],"root":1,"colors":"0232012012021012"},
+  {"word":"--0241-","chord":[],"switched":[10,6],"root":1,"colors":"2123020202010121"},
+  {"word":"--02-314-","chord":[],"switched":[],"root":0,"colors":"1202102120201211210"},
+  {"word":"--02-413-","chord":[],"switched":[],"root":0,"colors":"1201202122012012110"}
+]

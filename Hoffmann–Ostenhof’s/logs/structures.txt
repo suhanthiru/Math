@@ -1,0 +1,7 @@
+4 {'graphs': 1, 'even complements': 3, 'sign choices up to reversal': 3, 'shortcut occurrences': 12, 'alternating switches': 6}
+6 {'graphs': 2, 'even complements': 9, 'sign choices up to reversal': 9, 'shortcut occurrences': 54, 'alternating switches': 39, 'single intersections': 18, 'two marks together': 18}
+8 {'graphs': 5, 'even complements': 30, 'sign choices up to reversal': 36, 'shortcut occurrences': 250, 'alternating switches': 184, 'two marks together': 70, 'single intersections': 36, 'single-turn chords': 32}
+10 {'graphs': 19, 'even complements': 120, 'sign choices up to reversal': 144, 'shortcut occurrences': 1074, 'alternating switches': 961, 'two marks together': 430, 'single-turn chords': 116, 'single intersections': 205}
+12 {'graphs': 85, 'even complements': 712, 'sign choices up to reversal': 921, 'shortcut occurrences': 7347, 'alternating switches': 7706, 'two marks together': 3203, 'single-turn chords': 1068, 'single intersections': 1140}
+14 {'graphs': 509, 'even complements': 5112, 'sign choices up to reversal': 6774, 'shortcut occurrences': 58545, 'alternating switches': 70847, 'two marks together': 28454, 'single-turn chords': 8600, 'single intersections': 7231}
+16 {'graphs': 4060, 'even complements': 51262, 'sign choices up to reversal': 70260, 'shortcut occurrences': 642456, 'single intersections': 54812, 'alternating switches': 918032, 'two marks together': 337325, 'single-turn chords': 107104}

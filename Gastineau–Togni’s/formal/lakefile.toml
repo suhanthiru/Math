@@ -1,0 +1,12 @@
+name = "gastineau"
+version = "1.0.0"
+defaultTargets = ["Packing", "Selection", "Network"]
+
+[[lean_lib]]
+name = "Packing"
+
+[[lean_lib]]
+name = "Selection"
+
+[[lean_lib]]
+name = "Network"

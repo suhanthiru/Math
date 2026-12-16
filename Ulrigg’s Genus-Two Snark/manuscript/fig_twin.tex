@@ -1,0 +1,62 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[graph,x=.94cm,y=.94cm,
+ lab/.style={fill=white,inner sep=.9pt,font=\small},
+ inside/.style={fill=mist,inner sep=1.1pt,font=\small}]
+\begin{scope}
+\coordinate (a) at (-.62,0);
+\coordinate (b) at (.62,0);
+\foreach \i/\ang in {0/90,1/150,2/210,3/270,4/330,5/30}
+  \coordinate (t\i) at (\ang:1.85);
+\fill[mist] (t0)--(a)--(t3)--(b)--cycle;
+\draw[forte] (t0)--(t1)--(t2)--(t3)--(t4)--(t5)--cycle;
+\foreach \i in {0,...,3} \draw (a)--(t\i);
+\foreach \i in {3,4,5,0} \draw (b)--(t\i);
+\draw[cut] (a)--(b);
+\foreach \i in {0,...,5} \node[lab] at (t\i){$\i$};
+\node[inside] at (a){$A$};
+\node[inside] at (b){$H$};
+\node[panel] at (0,-2.46){Two adjacent fives};
+\end{scope}
+\begin{scope}[xshift=5.05cm]
+\foreach \i in {0,...,7}
+   \coordinate (t\i) at ({247.5-45*\i}:1.99);
+\coordinate (u) at (0,.68);
+\coordinate (p) at (0,-.68);
+\coordinate (z) at (-.83,0);
+\coordinate (h) at (.83,0);
+\fill[mist] (u)--(z)--(p)--(h)--cycle;
+\draw[forte] (t0)--(t1)--(t2)--(t3)--(t4)--(t5)--(t6)--(t7)--cycle;
+\foreach \i in {0,1,2,3} \draw (z)--(t\i);
+\foreach \i in {4,5,6,7} \draw (h)--(t\i);
+\draw (t3)--(u)--(t4) (t0)--(p)--(t7) (u)--(z)--(p)--(h)--cycle;
+\draw[cut] (u)--(p);
+\foreach \i/\txt in {0/q,1/w,2/d,3/l,4/q',5/w',6/d',7/l'}
+    \node[lab] at (t\i){$\txt$};
+\foreach \i/\txt in {u/U,p/P,z/z,h/h}
+    \node[inside] at (\i){$\txt$};
+\node[panel] at (0,-2.46){The edge $UP$};
+\end{scope}
+\begin{scope}[xshift=10.1cm]
+\foreach \i in {0,...,7}
+   \coordinate (t\i) at ({90-45*\i}:1.91);
+\coordinate (z) at (-.68,0);
+\coordinate (p) at (.68,0);
+\fill[mist] (t0)--(z)--(t4)--(p)--cycle;
+\draw[forte] (t0)--(t1)--(t2)--(t3)--(t4)--(t5)--(t6)--(t7)--cycle;
+\foreach \i in {0,1,2,3,4} \draw (p)--(t\i);
+\foreach \i in {4,5,6,7,0} \draw (z)--(t\i);
+\draw[cut] (z)--(p);
+\foreach \i/\txt in {0/U,1/r',2/d',3/l',4/V,5/r,6/d,7/l}
+    \node[lab] at (t\i){$\txt$};
+\node[inside] at (z){$z$};
+\node[inside] at (p){$P$};
+\node[panel] at (0,-2.46){The rhombus at $zP$};
+\end{scope}
+\end{tikzpicture}
+\caption{Three local disks before the openings are made. The shaded
+pair of triangles is invariant under the half-turn. In each of the
+last two disks the left center $z$ is replaced by three corners
+of the square. A prime denotes the image under the half-turn.}
+\label{fig:twin}
+\end{figure}

@@ -1,0 +1,80 @@
+\section{A sharp exclusion for four arbitrary cyclic lengths}
+\label{sec:fourlengths}
+
+Use labels in $\mathbb Z/43\mathbb Z$. Length $d\in\{1,\ldots,21\}$
+consists of the 43 unordered pairs $\{i,i+d\}$. Say that a length is
+constant if all 43 edges have the same colour.
+
+\paragraph{Proposition.}
+If at least 17 lengths are constant, the colouring has at least two
+monochromatic five-sets. The minimum is exactly two. In particular,
+in \emph{every} cyclic labelling of a hypothetical colouring of order 43
+with at most one defect, at least five lengths must contain both colours.
+
+The four remaining lengths can vary edge by edge on 172 pairs. There is no
+restriction on the colours chosen for the 17 constant lengths. A completion
+need have no translation symmetry. The known two-defect examples obtained
+by changing unit edges of Exoo's cyclic colouring attain equality, since
+20 lengths stay constant. This family intersects the neighbourhoods in
+rStation papers 17 and 41. Its definition does not prescribe the Exoo
+background.
+
+\paragraph{Proof by finite enumeration.}
+Partition the lengths into fixed red $R$, fixed blue $B$, and free $F$,
+and induct on $k=|F|$ from zero through four. Store a set $D$ by the mask
+$\sum_{d\in D}2^{d-1}$. Multiplication by a nonzero residue relabels vertices
+and sends $d$ to the representative of $\pm ad$ in $[1,21]$. Hence one
+may use only the smallest mask in each multiplier orbit of $F$. For each
+such $F$ enumerate every assignment of the other lengths in which the
+largest fixed length is red. Colour exchange supplies the omitted half.
+No assumption is made about the stabilizer of $F$.
+
+A monochromatic five-set using only fixed edges gives 43 such sets by
+translation, since nonzero translations act transitively on all vertices.
+Discard those templates. For a free length $d$, consider $\{0,d\}$.
+If there are two distinct five-sets through this edge with the other
+nine edges fixed red, then \emph{every} edge of length $d$ must be blue
+in a completion with at most one defect. Indeed translate both five-sets
+to that edge. Fix $d$ blue and apply the inductive assertion for $k-1$.
+The same argument applies with colours reversed. For $k=0$ the first
+test already eliminates every template.
+
+For the remaining templates use a Boolean variable for each free edge.
+For a five-set $S$ define its centroid $c(S)=26\sum_{v\in S}v\bmod 43$,
+where $5\cdot26\equiv1\bmod43$. Translation by $t$ adds $t$ to $c(S)$
+and preserves the template. Thus a completion with a unique defect can
+be translated to one in which this defect has centroid zero. A clean
+completion also has no nonzero-centroid defect. Consequently it suffices
+to forbid each colour on each five-set of \emph{nonzero} centroid. Drop
+a clause if a fixed edge already prevents that colour, and omit fixed
+edges from each remaining clause. When all edges are free both clauses
+are needed. In each recorded tree we use only clauses of length at most
+the recorded cutoff $2$, $3$ or $10$. A refutation of this weaker
+formula refutes the full formula.
+
+\begin{center}
+\small
+\begin{tabular}{r r r r r r}
+$k$ & $F$ masks & Templates & Pass fixed test & Trees & Tree nodes\\
+\hline
+0 & 1 & 1,048,576 & 0 & 0 & 0\\
+1 & 1 & 524,288 & 1,762 & 2 & 8\\
+2 & 10 & 2,621,440 & 48,959 & 46 & 98\\
+3 & 64 & 8,388,608 & 485,262 & 4,833 & 11,247\\
+4 & 285 & 18,677,760 & 2,387,641 & 99,955 & 443,615\\
+\hline
+Total & 361 & 31,260,672 & 2,923,624 & 104,836 & 454,968
+\end{tabular}
+\end{center}
+
+The table counts template checks. A given colouring may satisfy several
+templates. The trees cover exactly the templates passing both tests.
+Each internal node partitions assignments by the two values of one free
+edge. At each leaf the recorded path alone, followed by unit propagation,
+yields a conflict. The certificate is \texttt{lower/trees.txt}.
+The Rust generator counts translation orbits by least cyclic gap words.
+The independently written \texttt{lower/verify.cjs} enumerates five-sets
+through 0, centres them, and separately counts witnesses through each
+$\{0,d\}$. It reconstructs the template list, tests exact coverage, and
+checks all leaves by repeated clause scans from scratch. This proves the
+proposition within the stated family. $\square$

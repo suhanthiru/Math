@@ -1,0 +1,3 @@
+inputs/covariance_sharp.json f0a9b81509a6535a748843a5dcea2ad063d6aea011345008c880f7af8e8adbea
+exact Gram rank 111 of 120, characteristic coefficients nonnegative
+coefficient 2 | 1780 nonzero target monomials | exact identity VERIFIED

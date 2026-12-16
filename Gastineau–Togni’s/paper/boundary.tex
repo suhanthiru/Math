@@ -1,0 +1,213 @@
+\section{Prescribed colors at a boundary}\label{sec:boundary}
+
+The proof allows us to keep the ordinary colors on a set of edges
+whose removal leaves the resistance unchanged. First we give a local
+version. Call a family of sets $M(v)\subseteq\{X,Y,Z\}$ of sizes
+$3-\deg_G(v)$ \emph{feasible} if there is a minimum coloring of $G$
+in which no color of $M(v)$ occurs at $v$. Equivalently, we can give
+the new leaf edges at each $v$ the colors of $M(v)$, in some specified
+order, in a minimum coloring of $G^+$. Minimality here is among all
+partial colorings, with no constraints.
+
+\begin{theorem}\label{thm:pins}
+In Theorem~\ref{thm:main} we may require any feasible family $M(v)$
+to remain absent at the specified vertices.
+\end{theorem}
+\begin{proof}
+Take a smallest counterexample, with a minimum coloring of $G^+$
+respecting the prescribed leaf colors. Maximize the sum of the type
+ranks subject to these prescriptions. If there are no leaves the
+conclusion is Theorem~\ref{thm:main}. The alternating-cycle,
+adjacency, two-step and transfer lemmas apply without change. They
+are consequences of unrestricted minimality. In particular, when
+proving a spacing rule by contradiction we may temporarily change a
+leaf color. None of these four arguments needs a lower bound of five
+on cycle lengths.
+
+\subhead{Triangles}
+We cannot simply start with the projection in
+Lemma~\ref{lem:triangle}, as a two-color interchange could reach
+a prescribed leaf. Instead consider a triangular defect cycle
+that has a link or a shared position. Its three spokes have the same
+color $A$, hence three distinct outside ends. By Lemma~\ref{lem:adj}(b)
+it has no mark, since all its positions are consecutive in pairs.
+Change the spoke at a linked or shared position to a different color
+$B$ by operation (b) or (c) of Section~\ref{sec:switches}.
+This uses no leaf edge. Contract the triangle, keeping the $B$-edge
+and one of the $A$-edges and clearing the other $A$-edge. This
+removes one internal defect and adds one defect. It preserves all
+prescribed colors.
+
+The contracted graph is simple, connected and subcubic. Its resistance
+cannot be smaller, since \emph{any} partial coloring lifts with no
+additional defect by the opposite-edge rule of Lemma~\ref{lem:triangle}.
+Thus our projection is minimum. The contracted graph still has
+a deficient vertex, so it is neither exception. By minimality its
+solution with the same prescribed colors lifts as before, a contradiction.
+
+Every triangular defect cycle left is therefore isolated from all
+other cycles in the interference test. It has at most one mark.
+Choose the opposite edge if marked, and any edge otherwise, and
+set these triangles aside.
+
+\subhead{Selection}
+On the remaining cycles both arguments of Lemma~\ref{lem:rank}
+that use links or the five-edge path preserve all leaf colors.
+Consequently every link still has type $X$, and consecutive downward
+contacts still have a single lower partner. Marks can now occur
+on the lower types as well.
+
+Use the proof of Proposition~\ref{prop:selection}, adding every
+lower mark to the blocked positions of its own cycle. Its two
+neighbors are neutral by Lemma~\ref{lem:adj}(b). Hence the enlarged
+blocked set is independent. No added mark can flank a forbidden edge,
+because its endpoint would be shared. Nor can a mark lie in or
+immediately next to a run used for alternatives. Thus the proof for
+$Y$ and $Z$, including the argument with the set $J$, applies with
+these added exclusions. The choices avoid every mark. Rotations and
+the local $\mathrm O$ and $\mathrm S$ actions preserve the prescribed
+leaf colors.
+
+\subhead{Two ports}
+For an unchorded $\mathrm R$ row use the projection of
+Lemma~\ref{lem:twoport}. No vertex removed is marked, so all old
+prescriptions remain. The smaller graph $H$ has resistance exactly
+$\res(G)-1$. The projection gives one inequality. For the reverse,
+apply Theorem~\ref{thm:main} on $H$ without prescriptions and lift
+the result with one additional defect. Thus the projected coloring
+is minimum. At the new vertex $b$ one incident edge is colored $X$
+and the other is blank. Give its new leaf edge any other ordinary
+color. This makes the augmented prescriptions feasible. By minimality
+of the counterexample we can now use the prescribed result on $H$.
+The lift removes the new leaf and keeps the original prescriptions,
+giving the final contradiction.
+\end{proof}
+
+\begin{cor}\label{cor:prescribed}
+Let $G$ satisfy Theorem~\ref{thm:main}, let $S\subseteq E(G)$ satisfy
+$\res(G-S)=\res(G)$, and let $f$ be any minimum coloring of $G$.
+There is an optimal packing that agrees with $f$ on $S$ and uses
+only ordinary colors on all edges meeting $S$.
+\end{cor}
+\begin{proof}
+For $S=\varnothing$ apply Theorem~\ref{thm:main}. Otherwise the
+equality forces every edge of $S$ to be colored by $f$, and the
+restriction to each component of $G-S$ to be minimum there. Each
+component has a vertex of degree below three. Reserve at each vertex
+the colors on the removed incidences there, extending to a full
+set of absent colors of the required size. These sets are feasible.
+Apply Theorem~\ref{thm:pins} to each component and restore $S$
+with its original colors. No special edge touches an endpoint of an edge in $S$,
+by the degree condition in the components. A path between special
+endpoints that uses $S$ must therefore have length at least
+$1+1+1=3$, even if it returns to the same component. The number
+of special edges is the sum of the component resistances.
+\end{proof}
+
+\subhead{Constructive version}
+Given a minimum coloring with its prescribed absences, the conversion
+of Theorem~\ref{thm:pins} also takes $O(n^2)$ time. Use only the
+interacting-triangle projection above, and test the regularity and
+spacing rules as before. Their failure would decrease the unrestricted
+number of defects, which is impossible. In the promotion test omit
+promotions at leaf edges. Each remaining promotion increases the same
+score as in Section~\ref{sec:algorithm}. The triangle projection uses
+only a bounded number of rotations and local changes, so the score
+estimate is unchanged. All projected colorings are minimum. In
+Corollary~\ref{cor:prescribed} apply this procedure on the separate
+components. Their squared orders sum to at most $n^2$. The input
+promises of optimality and unchanged resistance are not tested by
+this procedure.
+
+\subsection{Two- and three-edge cuts}
+
+Take a bipartition $U,V$ of the vertex set. Write $\res(U)$ and
+$\res(V)$ for the resistances of the induced subgraphs, whether
+connected or not. Number the $k$ edges crossing the cut. For a
+shore $W$, replace each cut incidence there by a separate pendant
+edge. Let $\mathcal B(W)$ be the set of words of length $k$ of
+ordinary colors possible on these edges when the internal coloring
+is minimum. The word lists colors in cut order. Each set is nonempty
+since we can fill the pendant edges greedily. It is closed under
+all permutations of the three colors. We allow cut edges to share
+endpoints, in which case the corresponding colors must differ on
+that side.
+
+\begin{prop}\label{prop:smallcuts}
+For a connected subcubic graph and $k\in\{2,3\}$,
+\[
+ \res(G)=\res(U)+\res(V)+
+ \begin{cases}
+ 0 & \text{if }\mathcal B(U)\cap\mathcal B(V)\ne\varnothing,\\
+ 1 & \text{otherwise}.
+ \end{cases}
+\]
+In the first case every common word is realized in an optimal
+packing, with all edges incident to the cut edges ordinary.
+In the second case a minimum partial coloring can leave exactly
+one of the cut edges blank.
+\end{prop}
+\begin{proof}
+Restriction gives the sum as a lower bound. Equality requires
+every cut edge to be ordinary and the coloring on each shore to be
+minimum, hence a common word. Conversely join any two minimum
+colorings with a common word. Corollary~\ref{cor:prescribed} with
+the cut as $S$ gives the packing assertion. Its proof for nonempty
+$S$ needs no exceptions, since each resulting component has a
+deficient vertex. These observations apply to cuts of any size.
+
+For two edges the words on the two shores can always be made to
+agree at one position by a permutation. For three edges both shores
+admit nonconstant words. Indeed, if the three pendant edges all
+have color $X$, interchange $X,Y$ on the two-color path from the
+first leaf. The path contains one or two of the three pendant edges,
+so the new word is nonconstant. The internal blanks are unchanged.
+
+In a nonconstant word of length three at least two of the three
+pairs of positions have different colors. Thus on the two shores
+there is a pair with different colors in both words. Permute the
+colors on one shore to agree on that pair. Leaving the remaining
+cut edge blank gives the claimed upper bound.
+\end{proof}
+
+\subhead{Sharpness}
+For two edges take $P$ minus one link of its pentagons, and $K_4$
+minus an edge, joined at the two pairs of deficient vertices.
+The first shore is \texttt{0-142}, since filling the dash with
+$3$ gives the pentagon word of step $-2$. It has resistance
+one by the certificate and the obstruction for $P$.
+Equal incidence colors would extend to $P$ with just one defect.
+The second shore is three-edge-colorable and requires equal colors
+by parity.
+
+For three edges join $P-v$ to $K_{3,3}-w$ by matching the three
+deficient vertices of each shore. The first has resistance one
+as proved in Section~\ref{sec:sharp}, and its word cannot have
+three distinct colors, since we could restore $v$ with no new defect.
+The second is three-edge-colorable. Each color misses an odd
+number of its five vertices in an internal three-edge-coloring,
+so the three missing incidences have distinct colors. Again the
+extra unit is necessary. Both examples have order 14.
+
+\subsection{Across bridges}
+\begin{cor}\label{cor:bridges}
+In a connected subcubic graph with bridges, the resistance is the sum
+of the resistances of the components obtained by deleting all bridges.
+An optimal packing can be chosen so that every bridge and every edge
+sharing a vertex with a bridge has an ordinary color. The colors
+on the bridges may be taken from any minimum coloring.
+\end{cor}
+\begin{proof}
+Each component has a vertex of degree at most two and so is neither
+exception. Apply Theorem~\ref{thm:main} in each. A vertex incident
+with $k$ deleted bridges has at least $k$ available ordinary colors.
+Root the tree of components. Assign different available colors to the
+child bridges at each vertex, permuting the ordinary colors of a fresh
+child component to match the parent bridge. Every special endpoint
+within a component is at distance at least one from each bridge
+endpoint in that component. Thus between components the endpoint
+distance is at least $1+1+1=3$. Distances within a component cannot
+be shortened by a bridge. Restricting any partial coloring back to
+the components proves the reverse inequality for resistance. The
+last assertion now follows from Corollary~\ref{cor:prescribed}.
+\end{proof}

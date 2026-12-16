@@ -1,0 +1,166 @@
+\section{Reproduction and formal scope}\label{sec:reproduce}
+
+The accompanying archive has a single project root. All commands in
+this appendix run there. The recorded calculations used CPython
+3.12.14, Rust 1.97.0 (edition 2021), and Lean 4.24.0. Only standard
+libraries are needed for the mathematical checks. The two rotation
+programs and the two sphere generators are ordinary Rust executables.
+The worker count changes only the number of concurrent blocks.
+
+\subsection{Small calculations and data}
+
+The inputs in \file{data/ulrigg} are the numeric rotation and face
+lists of \cite{supp}, together with its label file for $B'$. Compare
+them with the pinned remote copy, if desired, using
+\file{python src/fetch.py --supplement}. The order-$18$ example
+allowing parallel edges is stored as seven directed polygons in
+\file{data/even18.txt}. The project uses zero-based labels except
+in the raw files of \cite{supp}. For the offline checks run
+\begin{verbatim}
+python src/replay.py quick
+\end{verbatim}
+This regenerates the assembled maps and odd-cycle certificates, runs
+the independent witness verifier, computes the small boundary and
+two-wheel tables, and checks the recorded arm rotations and the two
+pentagons. In particular \file{src/cuts.py} computes the two pentagon
+conflicts and the star exclusion. The two separate programs
+\file{src/hex_disk.py} and \file{src/seam.py} implement the tests in
+Sections~\ref{sec:nine} and \ref{sec:seam}. The arm listings are in
+\file{results/arms*.txt}. Each line gives graph6, the two zero-based
+edge indices and a hexadecimal mask of reversed cubic rows. At the
+site the canonical order interleaves the first and second endpoints
+of the selected edges, each written smaller endpoint first. Other
+rows start with increasing neighbors, with the site numbered first.
+For the literal enumeration controls and the fresh arm search run
+\begin{verbatim}
+python src/replay.py controls -j 4
+\end{verbatim}
+
+For the proof at girth six, \file{python src/collar.py --write}
+regenerates the tables from their definitions. For a comparison
+against the archive and independent verification of every deletion
+and transfer, run \file{python src/collar.py --audit}. The latter
+compiles the Rust verifier and sends it the uncompressed certificate.
+For the parity calculation, \file{python src/even.py --build} runs
+both generators, compares the lists and constructs the matching
+witnesses. The command \file{python src/even.py} checks the stored
+witnesses without invoking a solver. Both Python checks are included
+in the quick replay.
+
+\subsection{Search replay}
+
+The smaller catalogues are included. The compressed larger files
+must be supplied for the independent coverage check over all inputs.
+The first command here retrieves missing files identified by
+\file{data/sha256.txt} and the extra list pinned in
+\file{src/cyclic5.py}. The second rebuilds the two filters, both
+rotation searches, and both versions of the parent enumeration.
+\begin{verbatim}
+python src/fetch.py --all
+python src/replay.py catalogues -j 4
+\end{verbatim}
+For abbreviated checks, \file{python src/replay.py rotations -j 4}
+starts at the retained masks. The separate command
+\file{python src/replay.py records} checks the numerical accounts,
+matching witnesses and small data. These shorter checks do not test
+completeness of filtering. The block and aggregate tables, including
+weighted counts of sign assignments, permit comparison of a fresh
+calculation with the archived one. Full commands, including optional
+restarts, are in the accompanying \file{README.md}.
+
+To enumerate the decorated spheres from their definitions, produce
+the colorings and verify them again, run
+\begin{verbatim}
+python src/replay.py spheres
+\end{verbatim}
+A sphere record starts with $v,f,p,q$, using $0$ as the unused $q$.
+It lists the $f$ ordered endpoint pairs and then $2v-4$ oriented
+triples. The root is $01$. The corresponding line of the matching
+file uses the scheme of Section~\ref{sec:lift}. All reconstructed graphs
+are checked for Tait colorability, so necessity of the sphere model
+suffices. The tests never infer an obstruction from a failed attempt
+to find a matching.
+
+\subsection{Lean 4}\label{sec:lean}
+
+From a stock installation with \texttt{lean} on the path run
+\begin{verbatim}
+python src/leancheck.py --regenerate
+\end{verbatim}
+The files under \file{lean} have the following precise roles.
+\begin{itemize}
+\item \file{MapCheck.lean} defines the graph, consecutive-dart,
+polygon, intersection and Euler tests. It defines a Tait coloring
+as a function on unordered endpoint pairs, proper on the three edges
+of each row. For the finite map predicate a set of darts is
+represented by bits at positions $nu+v$ for a dart $(u,v)$ on $n$
+vertices. The successor tests ensure valid endpoints. Equal bit sets
+and equal lengths force exact coverage because the required list
+has no duplicates. For intersections we remove the lowest set bit by
+$x\mapsto x\mathbin{\&}(x-1)$, once or twice as appropriate.
+\item \file{Palette.lean} gives a verified coloring test on a binary
+tree of constraints. Its leaves are vertex rows, each with six
+assignments. Edge colors are encoded with three bit positions per
+edge and each address is decoded and checked. At a join require
+agreement on shared edges, take the symmetric difference of the
+two sets of assignments to edges, and discard duplicate states.
+The theorem \texttt{live\_of\_proper} proves that a coloring would
+leave at least one compatible state at every node. Consequently
+\texttt{sound} turns an empty root table into a proof of
+noncolorability. The Python choice of tree affects only the cost.
+\item \file{Witness.lean} instantiates these tests on explicit numeric
+constants. The maps checked are $B'$, the spherical Petersen center,
+the arm with its opposite-face test, and all four assembled maps.
+The coloring test proves the noncolorability of Petersen, $B$,
+$\mathrm{Sn}_7$ and the parallel-edge control's cubic graph.
+\file{Join.lean} checks the vertex permutations, splits of the centers,
+smoothing of the arm, orientation-reversing attachments and agreement
+of the assembled rotations for both genus-three examples.
+\item \file{Transfer.lean} proves an implication between coloring
+problems by interpreting subsets of old edges as sums in the Klein
+group. Each target edge is assigned a sum known to be nonzero, and
+each target vertex equation is checked as an explicit sum of known
+zero equations. In \file{TransferData.lean} a zero sum on a chosen
+pair of joining edges would color the corresponding $\mathrm{Sn}_7$.
+If all such sums are nonzero they color the deleted edges of $B$
+or Petersen. In the two genus-four examples the equations on the
+inserted Heawood fragment sum to the equation at a deleted vertex of
+the respective genus-three graph. This proves all four negative
+coloring statements in Lean, independently of the matching files.
+\item \file{Annulus.lean} proves the abstract two-site switching
+assertion for any nonempty symmetric relation satisfying balance and
+the return-or-through implications. Take both orders of the two sites
+to obtain symmetry. The topology proving those implications is the
+argument of Lemma~\ref{lem:annulus}.
+\item \file{Height.lean} proves the choices of predecessor-closed sets
+in the length-three path arguments of Sections~\ref{sec:paritypaths}
+and~\ref{sec:lastfive}.
+It assumes a transitive cost relation with no positive-cost cycle,
+the named steps, and the two cost-four conditions. It also proves
+the local step and Gray-code arithmetic. The surface arguments
+establishing those hypotheses are separate. The extra bound for the
+pentagon uses simplicity across two copies of a cut vertex.
+\file{Pentagon.lean} checks the parity lists, the rim matching
+patterns and the finite prefix arithmetic of
+Section~\ref{sec:evenfive}. The elementary calculation can also be
+run with \file{python src/pentagon.py}.
+\item \file{Disk.lean} checks implications on arbitrary 10-bit and
+31-bit support masks. The claims are the two pentagon conflicts,
+the planar pentagon test, the star exclusion, and the sufficiency of
+one of the three small disks for the chordless hexagon reduction.
+\file{Wheels.lean} checks intersection with the generated projection
+sets for ordinary and special hexagons. The programs generating
+these propositions use a second enumeration of the caps, words,
+rotations and projections. Lean checks the resulting logical
+implications. It does not derive the encoding of those tests from
+the topology.
+\end{itemize}
+The printed axiom reports distinguish kernel decisions from compiled
+evaluation. The graph, coloring, gluing and annular theorems use only
+standard logical axioms. In the last two files \texttt{bv\_decide}
+uses the Lean compiler and the built-in Boolean reduction axiom.
+The programs that convert
+source files into Lean numerals, the surface theory, the published
+graph lists and the completeness of the large searches are outside
+the formalization. These finite verifications should not be read as
+a formal proof of the entire article.

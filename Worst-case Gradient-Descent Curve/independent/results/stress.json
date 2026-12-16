@@ -1,0 +1,18 @@
+{
+  "coefficient_checks": 54,
+  "direct_runs": 1101,
+  "margin_checks": 24,
+  "missing_rows": 138,
+  "ordered_scale_checks": 54589,
+  "p_negative": 84,
+  "p_positive": 435,
+  "p_zero": 24,
+  "parameter_triples": 543,
+  "polarization_batches": 54,
+  "polarization_rows": 2430,
+  "progress": 169,
+  "quadratic": 223,
+  "single_failed_edge": 227,
+  "switch_brackets": 35,
+  "tie": 151
+}

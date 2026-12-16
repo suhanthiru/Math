@@ -1,0 +1,147 @@
+\section{The other side and the size of a separating example}\label{sec:arms}
+
+The two transformations on the $R$ side of \eqref{eq:fans} are useful
+even though $\BC$ patches are known. They impose a local condition on
+the square that arises. In particular, using only the minimum size of
+an arbitrary $\BC$ patch would give weaker estimates for a pentagon.
+
+\begin{lemma}\label{lem:peel}
+Let a pentagonal patch have no chord cutting off a disk. Replace its
+nontrivial triangular disks by single triangles. Then apply one or both
+of the successive fans on its side of \eqref{eq:fans}, ending at a
+square. The resulting patch is still simplicial and has no nontrivial
+triangular disk. In the square, some rim vertex has degree four and the
+two middle vertices of its link are off the rim.
+\end{lemma}
+\begin{proof}
+Each replacement preserves the support by the argument in
+Lemma~\ref{lem:reduced}. It adds no edge. The old triangular boundary
+encloses no rim point strictly in its disk, and no new separating chord
+is possible. Attaching a fan retracts to the original patch by pushing
+the fan back to its attaching arc. Thus any triangle of old edges
+that becomes contractible was already contractible. A new triangle
+uses the new center and two of the old vertices of the attaching arc.
+Consecutive vertices give one fan face. Otherwise the old edge would
+be a chord bounding a disk with a segment of the arc, impossible.
+After the two-triangle fan there is still no such chord. The only new
+rim vertex has no edges to nonconsecutive rim vertices, and an old
+chord would separate already before attachment. Finally the three
+triangles of the last fan give precisely the indicated link.
+\end{proof}
+
+\begin{proposition}[Minimum orders on the $R$ side]\label{prop:R}
+For a pentagonal patch with no chord cutting off a disk and support
+$R_2$ or $R_3$, the minimum numbers of triangles are respectively
+$23$ and $25$. The minimum for a square patch with support $\BC$
+is $20$. These lower bounds use the catalogue through order $26$.
+\end{proposition}
+\begin{proof}
+By Lemmas~\ref{lem:peel} and \ref{lem:reduced} it suffices to search
+the alternating subdivision sites on the cyclically four-edge-connected
+snarks, including those with squares. We allow opposite faces to
+share an edge away from the site. This is important because no
+diagonal restriction was made on these auxiliary caps.
+
+For every unordered independent pair of edges there is one alternating
+order up to reversal. The path search of Section~\ref{sec:search} lists
+every successful rotation with this order fixed. As a count check the
+number of choices in a cubic graph of order $s$ is
+$\binom{3s/2}{2}-3s$. There was one successful rotation per successful
+choice. We give the numbers of maps passing the weak conditions, those
+also passing the opposite-face condition, and the total number of
+possible last fan centers over \emph{all} weak maps.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$s$ & graphs & edge pairs & weak & also opposite & fan centers\\
+\midrule
+10 & 1 & 75 & 0 & 0 & 0\\
+18 & 2 & 594 & 0 & 0 & 0\\
+20 & 6 & 2\,250 & 8 & 5 & 0\\
+22 & 31 & 14\,322 & 11 & 9 & 0\\
+24 & 155 & 86\,490 & 21 & 18 & 0\\
+26 & 1\,297 & 859\,911 & 71 & 62 & 0\\
+28 & 12\,517 & 9\,725\,709 & 290 & 256 & 24\\
+\bottomrule
+\end{tabular}
+\end{center}
+The direct face tracer also searches the three site orders through
+order $26$. The independent reconstruction in \file{src/armverify.py}
+traces inverse dart permutations from the stored rotation bits.
+For every rim face of length four it counts neighbors off the rim
+in the dual. In particular the zero in the last column through $26$
+uses neither an assumption about the word of the smaller patch nor
+a choice of reflection.
+
+It follows that $20$ triangles are needed on a square, and that a
+square obtained from a pentagon by the indicated fans needs at least
+$28$. The respective additions have sizes five and three. The square
+bound is attained in Section~\ref{sec:witness}. For the other two bounds
+here is a pair of witnesses, written as triples of hexadecimal digits
+with $\mathrm{a},\ldots,\mathrm{e}$ denoting $10,\ldots,14$.
+The $23$ triangles with rim $\mathrm{b830a}$ are
+\[
+\begin{array}{rrrrrrrr}
+\mathtt{654}&\mathtt{789}&\mathtt{cba}&\mathtt{b68}&
+\mathtt{adc}&\mathtt{cd7}&\mathtt{87e}&\mathtt{486}\\
+\mathtt{984}&\mathtt{e74}&\mathtt{94b}&\mathtt{db7}&
+\mathtt{7b4}&\mathtt{5e4}&\mathtt{56d}&\mathtt{6bd}\\
+\mathtt{a5d}&\mathtt{e5a}&\mathtt{e38}&\mathtt{0ea}&
+\mathtt{03e}&\mathtt{9c7}&\mathtt{c9b}&
+\end{array}
+\]
+For $25$ triangles add $\mathtt{82b},\mathtt{328}$ and use rim
+$\mathrm{b230a}$. Triples specify unordered triangles. In each case
+the edge incidence counts are one on the specified rim and two
+elsewhere. The links are paths on the rim and circles elsewhere,
+the complex is connected and consistently orientable, and the Euler
+characteristic is $-1$. Neither rim has a chord. These checks can be
+made by propagating a choice of orientation from the first triangle
+and tracing the incident triangles at each vertex.
+
+The first list realizes $R_2$, the second $R_3$. In each case there
+are eleven colorings per listed singleton pair modulo global color
+permutation and none for any other pair. One enumeration fixes the
+first triple to have colors $1,2,3$ in order around it. Repeatedly
+take an unprocessed triangle sharing an assigned edge, trying all
+orders of the colors that agree on previously assigned edges.
+A second enumeration eliminates triangles keeping counts at each
+assignment on the exposed edges, retaining the five rim edges to the
+end. It gives $66$ labeled colorings per allowed singleton pair.
+The complete data are in \file{results/peel28.json} and
+\file{results/armverify.json}.
+\end{proof}
+
+\begin{theorem}\label{thm:orders}
+Subject to the input catalogues, a counterexample to the construction
+conjecture has at least $\Ybound$ vertices in $Y$ and at least
+$\Finalbound$ vertices in the assembled snark. Every uncolorable
+simplicial triangulation of genus two with a cycle of length at most
+five separating the handles has at least $\Finalbound$ triangles,
+or equivalently at least $\Primalbound$ vertices.
+\end{theorem}
+\begin{proof}
+The search in Sections~\ref{sec:catalog} and \ref{sec:expand}, with
+Lemma~\ref{lem:reduced}, gives $|Y|\ge\Ybound$ and at least
+$\Xbound$ triangles for a patch of support $\AD$. The arm contributes
+at least $20$, by Proposition~\ref{prop:R}. Deleting two vertices
+in the product gives the first assertion.
+
+Now take a shortest simple cycle separating the two handles. A
+triangle is impossible. Capping each side by a triangle and using
+Lemma~\ref{lem:star} gives matching rainbow triples. A square gives
+the bounds just proved by Proposition~\ref{prop:boundary}. A pentagon
+has no chord cutting off a disk on either side, as this would shorten
+the separator. By the pentagon computation of Section~\ref{sec:five}
+the only conflicts are $L_2,R_2$ and $L_3,R_3$. The respective
+$L$ patches have at least $\Xbound-3$ and $\Xbound-5$ triangles by
+\eqref{eq:fans}. Add $23$ and $25$, respectively. This gives the
+same bound in both cases. For a closed triangulation of genus two,
+$F=2V+4$, giving the vertex count.
+\end{proof}
+
+In particular, by the converse in Proposition~\ref{prop:boundary},
+existence of a simplicial counterexample with such a separator is
+equivalent to failure of the construction conjecture, as in
+\cite{notes}. The passage from a pentagon to a square need not
+preserve the size of an individual example.

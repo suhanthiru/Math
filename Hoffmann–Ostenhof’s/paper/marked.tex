@@ -1,0 +1,284 @@
+\section{Reducing to high cyclic connectivity}\label{sec:smallshore}
+
+For a Tait-colorable graph define $\tau$ to be the least number of
+vertices meeting every white edge. We call a set of such vertices
+marks. We may add unused marks for counting. The next theorem
+bounds $\tau$ in two reductions. The outputs need not coincide.
+
+\begin{theorem}\label{thm:marked}
+If Conjecture~\ref{conj:main} fails, then both of the following
+connected simple nonbipartite Tait-colorable cubic graphs exist.
+\begin{enumerate}
+\item A graph of cyclic edge connectivity at least five, of order
+at least $248$, with $\tau\le3$ and at most eight white edges.
+\item A graph of cyclic edge connectivity at least five, of order
+at least $210$, with $\tau\le9$, in which every cyclic five-edge
+cut has a shore consisting of a five-circuit.
+\end{enumerate}
+\end{theorem}
+
+Thus it would suffice, for example, to find a white edge outside
+any prescribed three vertex stars in the first class. In the
+second class one may allow nine prescribed stars. The hypothesis
+in the second part on the cyclic five-cuts also arises in
+decompositions of critical snarks by Nedela and \v Skoviera
+\cite{NS}, as discussed by Chladn\'y and \v Skoviera
+\cite[p.~52]{CS}. Here we need to preserve colorability and an
+upper bound on the number of marks.
+
+\subsection{The size of a retained shore}
+
+If a simple graph has all white edges covered by marks, any circuit
+containing at most one mark has length at least fourteen by
+Theorem~\ref{thm:short}. Indeed a triangle needs three exposed
+edges, and two adjacent positions cannot suffice on any other
+circuit of length at most thirteen. This observation depends on
+simplicity only to exclude digons. Deleting \emph{all} marks
+gives girth at least fourteen even with parallel edges.
+
+We use the following arithmetic of Lemma~\ref{lem:moore}.
+If an induced subgraph on $s$ vertices of a cubic graph has
+boundary at most $D\le s$, and is simple of girth at least
+fourteen, then
+\[
+     s\ \ge\ 2B\left(\frac{3(s-D)}{3s-D}\right).
+\]
+The following integer intervals contradict this bound. For
+$u=3(s-D)$, $v=3s-D$ and $h_j=\lfloor ju/v\rfloor$, the last
+column gives the minimum over the interval of
+$\sum_{j=0}^6 2^{h_j+1}((1-h_j)v+ju)-sv$.
+\begin{center}
+\begin{tabular}{@{}rrr@{\qquad\quad}rrr@{}}
+\toprule
+$D$ & $s$ & Min. & $D$ & $s$ & Min.\\
+\midrule
+4&14--247&23&17&19--49&52\\
+8&8--15&96&24&34--200&252\\
+14&15--21&95&27&41--190&84\\
+\bottomrule
+\end{tabular}
+\end{center}
+These finite ranges may be verified by the displayed formula or
+by \texttt{small\_shores.py} in the supplement.
+
+\begin{proof}[Proof of Theorem~\ref{thm:marked}, part 1]
+Begin with a connected counterexample with no marks. It is simple
+and has order at least $254$. At each step we have at most three
+marks. If there is a cyclic cut of size at most four, take one
+of minimum size $k$. One shore $X$ contains at most one mark.
+Among the choices with this $k$, minimize $|X|$ subject to that
+condition. Every circuit in $X$ has length at least fourteen.
+In particular $|X|\ge14$, hence $|X|\ge248$ by the first interval.
+
+The two shores are connected. For $k=2,3$ this follows from
+bridgelessness. For $k=4$ every nonempty proper subset has
+boundary at least three, since any two-edge cut is cyclic.
+Terminals on either shore are distinct. For $k=2,3$ use the
+cut argument of Theorem~\ref{prop:atom}. For $k=4$ a repeated
+terminal would leave at most three edges out of the remainder
+after removing that vertex. This remainder has at least three
+vertices since the shore is cyclic and no triangle can occur
+at this step. A triangle would give a smaller cyclic cut given
+the order of the graph. Thus the remainder contains a circuit,
+contrary to minimality of $k$.
+
+For $k=2,4$ no two terminals of $X$ are adjacent. Removing two
+adjacent terminals from $X$ leaves a set of boundary at most $k$
+and order at least $246$, which must contain a circuit by the
+forest formula. Its complement still contains the other cyclic
+shore. This contradicts one of the two minimality choices.
+
+Close $X$ by a compatible cap of Section~\ref{sec:cuts}. The graph
+is simple and connected. The internal white edges are covered by
+the surviving mark, if any. The new edges can be covered by at
+most two new marks. Use the new vertices when there are any and
+one endpoint per new edge otherwise. There are at most five new
+edges, so the graph has at most eight white edges. Its order has
+strictly decreased, since the discarded simple cyclic shore has
+at least three vertices. Iterate. A final bipartite graph is
+impossible by Lemma~\ref{lem:bip}, since then all edges would
+be white.
+\end{proof}
+
+\subsection{Five-port caps}
+
+For a five-port piece let $L$ be the simple graph on its five port
+indices in which $ij$ is an edge if a full state has its two
+singleton colors at $i,j$. All full balanced states have
+multiplicities $3,1,1$. Hence one edge represents one complete
+orbit of assignments under renaming.
+
+\begin{lemma}\label{lem:fivecap}
+Every edge of $L$ belongs to a circuit of length three, four or
+five in $L$. Each such circuit is itself the exact state graph of
+a cap. In the three cases, respectively, these caps add $1,3,5$
+vertices and their new edges can be covered by $2,3,5$ marks.
+\end{lemma}
+\begin{proof}
+In a state giving $ij$, switch the tripled color with the color
+of $i$ on the two-color path from $i$. The other end is one
+of the three ports of the tripled color, say $k$. The new edge
+is $kj$. The symmetric argument at $j$ shows that each nonisolated
+vertex has degree at least two. A bridge would require a circuit
+on each side, hence at least six vertices.
+
+For a triangle attach its three positions to one new vertex
+and join the other two positions by an edge. For a square use a
+three-vertex path with the two pairs of opposite positions
+attached at the respective ends and the fifth port at the middle.
+Both endpoint pairs must have unequal letters, so the two
+singletons lie one in each pair. Conversely this suffices, since
+the middle equation follows by summation. For a pentagon use a
+five-circuit in the given order. Its proper edge words have
+multiplicities $2,2,1$ and the singleton port colors are at the
+ends of the uniquely colored edge. Every such pair is possible.
+These constructions give the claimed covers.
+\end{proof}
+
+For a cyclic five-cut choose a common edge of the two state graphs.
+A circuit through it on the discarded side gives a compatible
+cap. As with four ports, every white edge internal to the retained
+shore then was already white. This implication only uses inclusion
+of the cap states in those of the discarded side.
+
+\subsection{A small-shore computation}
+
+\begin{lemma}\label{lem:smallsh}
+Let $A$ be a simple five-port graph of odd order $n$ from seven to
+fifteen. Its five terminals are distinct, it has girth at least
+five and every set of at least three vertices has boundary at least
+five counting ports. Suppose four vertices can be marked so that
+deleting any three of them leaves a forest. Then every edge of
+$L(A)$ belongs to a triangle or a square. At orders seven and nine
+a triangle always suffices.
+\end{lemma}
+\begin{proof}
+Here are the full finite enumeration instructions, with counts for
+a check. They require no catalogue. Ignore the names of the ports
+since the assertion is invariant under permutation.
+\begin{enumerate}
+\item Generate the subcubic forests $F$ on $n-4$ vertices with
+$c$ components, $n-4+2c\le17$. This is necessary since all edges
+leaving $F$ go to the marks or the five ports. Use nondecreasing
+lists of unrooted tree types. Generate the trees by adjoining one
+leaf to a smaller tree at any vertex of degree below three, starting
+at a singleton. The minimum, over roots, of the parenthesis code
+for the sorted rooted subtrees gives an isomorphism test by
+induction. Removing a leaf proves completeness.
+\item On the four marks place any simple forest $H$. Choose final
+degrees two or three, and let $r_i$ be the chosen degree minus the
+degree in $H$ at mark $i$. Keep nonnegative $r_i$ with
+\[
+             |E(F)|+|E(H)|+\sum_i r_i=(3n-5)/2 .
+\]
+One ordering per permutation orbit of $(H,r)$ suffices.
+\item For mark $i$ select $r_i$ distinct components of $F$, choosing
+one neighbor in each. Two in one component would make a circuit
+surviving the deletion of the other three marks. Reject any
+degree above three, triangle or square, and finally any degree
+below two. When consecutive marks have the same demand at least
+two and their transposition preserves $H$, one may sort the
+neighbor lists. Identical such lists would give a square.
+\item Retain one copy of each resulting edge list up to relabeling.
+For each vertex subset $S$ with $|S|\ge3$ test
+$3|S|-2|E(A[S])|\ge5$. For every survivor, take its degree-two
+vertices as the terminals. For each pair put $2,3$ there and
+$1$ at the other three terminals. The extension test of
+Lemma~\ref{lem:sixpole} computes $L$. For each edge look for a
+return path of length two or three through distinct other vertices.
+\end{enumerate}
+\[
+\begin{array}{@{}rrrrrr@{}}
+\toprule
+n&\text{Completions}&\text{Distinct}&\text{Pass cuts}&
+\text{Triangles suffice}&\text{Need a square}\\
+\midrule
+7&43&1&1&1&0\\
+9&687&4&4&4&0\\
+11&7598&27&25&23&2\\
+13&30516&264&240&231&9\\
+15&18206&961&821&808&13\\
+\bottomrule
+\end{array}
+\]
+The first count uses the ordering conventions in
+\texttt{small\_shores.py}. The last two columns exhaust the
+survivors. The supplement also checks every type by completing
+a matching from the three ports of color $1$. On the complement
+the other two colors must alternate. All closed components must
+have even order, and the path between the other ports must have
+odd order in internal vertices, so its end colors differ.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:marked}, part 2]
+Among connected Tait-colorable cubic graphs of order at least $50$
+with $\tau\le9$, choose one of smallest order $n$. Parallel edges
+are allowed in this minimization. A connected counterexample
+qualifies. Fix nine marks covering the white edges. Delete the
+nine marks. The remaining graph is simple of girth at least
+fourteen with at most $27$ edges out. The interval for $D=27$
+gives $n\ge200$. There is no digon. Otherwise its two vertices
+are separated from the remainder by two edges and at least one
+of the two vertices is marked. Discard them and cap the remainder,
+using at most one replacement mark. This contradicts minimality.
+Thus the graph is simple. Deleting any eight marks gives girth at
+least fourteen and boundary at most $24$. Using the $D=24$ interval
+and the even order gives $n\ge210$. By Lemma~\ref{lem:bip}, once
+we prove the cyclic connectivity assertion, bipartiteness will
+again be impossible.
+
+Suppose there is a cyclic cut of size at most five and take one of
+minimum size $k$. Both shores are connected and have distinct
+terminals. For $k\le4$ use the argument of part 1. For $k=5$
+every nonempty proper set has boundary at least three, and any
+repeated terminal leaves at least four vertices behind with at most
+four edges out, a contradiction. Here the girth is at least $k$,
+since a shorter circuit would already give a smaller cyclic cut
+at this order.
+
+Let $A$ be a shore with at most four marks and write $a=|A|$.
+If $a\ge23$, discard the other shore and attach a compatible cap
+using at most five new marks. This retains a graph of order at
+least $50$. Indeed, removing four vertices of $A$ including all
+its marks gives girth at least fourteen and boundary at most
+$k+12\le17$, so $a-4\ge50$ by the $D=17$ interval.
+The order decreases, since the other shore has more vertices
+than the cap, except possibly when $k=5$ and the other shore
+is a pentagon. In that case the required assertion holds for
+this cut already. Thus for a violation we may take $a\le22$.
+
+The shore $A$ has at least two marks. Otherwise its girth is at
+least fourteen, so $a\ge14$. The intervals
+for $D=8,14,17$ together exclude orders fourteen through
+twenty-two at boundary at most five. If $k\le4$, replace $A$ by a compatible cap
+requiring at most two marks. The order strictly decreases and
+at least $50$ vertices remain. Hence there is no cyclic cut
+of size below five.
+
+It remains to exclude a cyclic five-cut neither of whose shores is
+a pentagon. Take such a cut and choose $A$ as above. The degree sum
+makes $a$ odd, and girth gives $7\le a\le21$. Add unused marks in
+$A$ to make four there for the next argument only. Delete any three
+of these four. What remains has girth at least fourteen, boundary
+at most $14$, and so by the $D=14$ interval has at most fourteen
+vertices. Thus $a\le17$. At $a=17$ the remaining fourteen vertices
+have at least fourteen edges, hence form exactly a fourteen-circuit.
+Equality in the boundary estimate requires all three removed vertices
+to be nonterminals and pairwise nonadjacent. Since the choice of
+three was arbitrary, this holds for all four marks. The remaining
+mark therefore has degree three on the fourteen-circuit, impossible.
+
+Consequently $a\le15$ and deletion of any three marks leaves a
+forest. Apply Lemma~\ref{lem:smallsh} to $A$. Its boundary bound
+holds since a subset of at least three vertices with boundary at
+most four would be cyclic, and the opposite shore already has a
+circuit. At $a=7,9$ a cap on the other shore using at most two
+marks suffices. For $a\ge11$ there were at least three original
+marks in $A$. Otherwise deleting one vertex would leave at most
+one mark there, giving girth at least fourteen on $a-1$ vertices
+with boundary at most eight, contrary to the $D=8$ interval.
+Thus we may use a cap requiring three marks. In both cases the
+compatible cap preserves the cover bound, the graph stays connected,
+and the new order is smaller and still at least $50$. This is the
+last contradiction.
+\end{proof}

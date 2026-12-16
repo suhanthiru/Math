@@ -1,0 +1,124 @@
+\pg{A complete three-step classification on a rectangle}\label{masks}
+Write $ij$ for the directed test $Q_{ij}\ge0$. Retain both directions for consecutive iterates and all pairs with the minimizer. Choose any subset $J$ of the six remaining tests
+\[
+ \mathcal D=\{02,03,13,20,30,31\}.
+\]
+\head{Theorem}
+Let $N=3$, $d\ge2$ and
+\begin{equation}
+ |h-3/2|\le 2^{-18},\qquad 16/125\le\kappa\le5/39.
+ \label{rectangle}
+\end{equation}
+At each point of \eqref{rectangle}, the sharp bound \eqref{target} follows from the retained tests and $J$ if and only if
+\[
+ \boxed{\quad 31\in J\qquad\text{and}\qquad J\cap\{02,03\}\ne\varnothing.\quad}
+\]
+Thus 24 choices suffice and 40 fail. Both branches and their common boundary occur. The proof gives two explicit dual certificates and uses exact integer computations for polynomial signs. It is independent of the submitted upper bound.
+
+\head{Necessity}
+Page~\pageref{single} handles every choice without $31$. For the remaining obstruction modify page~\pageref{plane}. Throughout the rectangle,
+\begin{equation}
+ .80768\le p\le .80801,\qquad .499996\le r\le .500004.
+ \label{box}
+\end{equation}
+Put $a=1+hS_3$ and $\alpha=pS_3/r$. Set $w_i=(hS_{3-i},0)$ and $t_i=(1,6s_i)$, where $s_i=(-r)^i$. With $\eta=1/8$ add $r\eta z$ to $w_0$ and $p\eta z$ to $t_0$ for $z=(-1,\alpha/6)$. The first update is preserved. Write $C=\nn{z}^2=1+\alpha^2/36$. For $1\le j\le3$, \eqref{reduction} gives
+\[
+ \frac{Q_{0j}}{2q}=r\eta\big[p\eta C-\alpha(r+s_j)\big],\qquad
+ \frac{Q_{j0}}{2q}=p\eta hS_{3-j}.
+\]
+Indeed, the terms linear in the perturbation of $Q_{0j}/(2q)$ are $-p\eta hS_3+r\eta\alpha(1-s_j)$. The other slacks are nonnegative as on page~\pageref{plane}. Now
+\[
+ \nn{x_0}^2=a^2+36-E,\quad E=b\eta\big[2(a-\alpha)-b\eta C\big],\quad
+ \nn{e_3}^2=1+36 r^6 .
+\]
+Using \eqref{box} gives $7.997<a<8.004$, $7.538<\alpha<7.543$, $1.307<b<1.309$ by the monotonicity of their defining sums. Substituting these rational endpoints gives
+\[
+ p\eta C<\alpha r(1-r),\quad E>.078,\quad
+ 36(1-a^2r^6)<.03,\quad a^2-r^{-6}<.07.
+\]
+Hence exactly $02$ and $03$ fail. The last three comparisons give $\nn{x_0}^2<\min(a^2,r^{-6})\nn{e_3}^2$. Extra zero coordinates preserve the violation.
+
+\head{Counting}
+When the two stated conditions hold there are three choices on $\{02,03\}$ and eight on $\{13,20,30\}$. It remains to prove sufficiency for each of the two minimal sets.
+
+\pg{Two sparse upper certificates}\label{twocerts}
+Fix $\ell\in\{2,3\}$. Use the following 13 tests, with $*$ denoting the minimizer.
+\[
+ \mathcal E_\ell=\{01,10,12,21,23,32,0\ell,31,3*,*0,*1,*2,*3\}.
+\]
+Define the quadratic form
+\begin{equation}
+ T=\nn{x_0}^2-a^2\nn{e_3}^2-(1-a^2r^6)
+           \left\|\frac{pe_0-e_1}{b}\right\|^2 .
+ \label{strong}
+\end{equation}
+We certify throughout \eqref{box} that
+\begin{equation}
+ T\ \ge\ \sum_{ij\in\mathcal E_\ell}\frac{W_{ij}}{D_\ell}Q_{ij},\qquad W_{ij}>0,\quad
+ \begin{aligned}
+ D_2&=3p^6r(1+p+p^2),\\
+ D_3&=6p^7r(1-r)(1+p+p^2).
+ \end{aligned}
+ \label{twoweights}
+\end{equation}
+Here $W_{ij}$ are polynomial numerators indexed by edges. Write $D=D_\ell$.
+
+\head{Why this suffices}
+If $P_3\ge r^3$ then $ar^3\le1$. Nonnegative retained slacks imply the required bound directly from \eqref{strong}--\eqref{twoweights}. If $P_3<r^3$, hold $h$ fixed and decrease $\kappa$ to the tie inside \eqref{rectangle} proved on page~\pageref{single}. Each retained slack can only increase by \eqref{raw}. Apply the tie estimate to these same data. Its right-hand side is $r^3\nn{x_0}$, as required. Page 2 supplies exact equality examples.
+
+\head{Constructing the multipliers}
+In one coordinate take $y=(x_0,e_0,e_1,e_2,e_3)^T$, numbered 0 through 4. Let $T_0$ and $B_{ij}$ be the symmetric matrices of $T$ and $Q_{ij}$ after setting all values to zero and using the updates. Set
+\begin{align*}
+ A&=p^3+h(1+p+p^2)=p^3a,\qquad F=T_0-\sum\lambda_{ij}B_{ij},\\
+ v&=(A,1,p,p^2,p^3)^T,\qquad w=(1,1,-r,r^2,-r^3)^T .
+\end{align*}
+In these coordinates $x_i=x_0-h\sum_{j<i}e_j$ for $0\le i\le3$. The choices $v,w$ represent the two examples on page 2, scaled to $e_0=1$. The term $(pe_0-e_1)/b$ vanishes on $v$ and equals one on $w$. Thus $T$ vanishes at each example even away from the switch. Both columns must be killed by any positive semidefinite residual sharp on the two examples.
+
+At each of the 70 auxiliary nodes $p=2,\ldots,11$, $r=2,\ldots,8$, solve 13 rational linear equations for the 13 multipliers.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item Incoming and outgoing weights agree at vertices $0,1,2,3$.
+\item $(Fv)_k=0$ for $k=0,1,3,4$ and $(Fw)_k=0$ for $k=0,3,4$.
+\item $(\lambda_{10},\lambda_{*3})=(1/3,1/3)$ for $\ell=2$, or $(1/6,2)$ for $\ell=3$.
+\end{itemize}
+Interpolate the values $D\lambda_{ij}$ by tensor Lagrange interpolation of bidegree at most $(9,6)$ to define $W_{ij}$. These nodes only construct polynomials. They need not be valid optimization parameters. The file \code{generate_sparse.py} gives the rational elimination and \code{sparse_weights.json} gives every integer coefficient ($4=*$, key \code{i,j} for $p^ir^j$). The verification uses the coefficients alone. A direct way to assemble the equations is to evaluate each quadratic form $B$ on $v+u_k$, $v$, $u_k$ for the $k$th coordinate vector $u_k$. The first value minus the other two is $2(Bv)_k$. Use the same procedure for $w$.
+
+\pg{Verifying both polynomial certificates}\label{checked}
+Set $h=1+r$, $\beta=(1-p)/b$ and form
+\[
+ M=Db^2 T_0-b^2\sum_{ij\in\mathcal E_\ell} W_{ij}B_{ij}.
+\]
+The entries are polynomials since $D$ is divisible by $p^6$. For each support, \code{sparse.py} checks all five weight balances and $Mv=Mw=0$ as polynomial identities. Balance cancels every function value in \eqref{twoweights}. The two rows for $e_0,e_1$ in $[v\ w]$ have determinant $-b\ne0$. Thus every vector is a sum of a null vector and one supported on $x_0,e_2,e_3$. It suffices to prove positive definiteness of the corresponding principal block $K$. Summing over coordinates proves \eqref{twoweights} in every dimension.
+
+\head{Integer signs}
+For each of $D$, the 13 numerators $W_{ij}$, and the three leading principal minors $\Delta_j$ of $K$, substitute
+\[
+ p=(161569+33X)/200000,\qquad r=(125000+Y)/250000 .
+\]
+If the resulting coefficients are $c_{ij}$, the polynomial is at least $c_{00}-\sum_{i+j>0}|c_{ij}|$ for $|X|,|Y|\le1$. Binomial expansion after clearing positive denominators gives the following strict lower bounds. The last column bounds the largest ratio of the absolute tail to $c_{00}$ from above.
+\begin{center}
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+$\ell$ & $D$ & $\min W_{ij}$ & $\Delta_1$ & $\Delta_2$ & $\Delta_3$ & Tail ratio\\
+\midrule
+2 &1.02&.34 &5.87&6.77&35.42&.002526\\
+3 &.82&.137&4.74&7.19&4.20&.015973\\
+\bottomrule
+\end{tabular}
+\end{center}
+Sylvester's criterion finishes the proof. All fractions are in \code{sparse.json}.
+
+\head{A second verification}
+The separate file \code{sparse_grid.py} evaluates $hM$ by scalar polarization with the second expression in \eqref{raw}. The slack contribution per unit numerator is
+\[
+ 2hb^2\ip{e_j}{\Delta x}+(1-p)b^2\nn{\Delta x}^2+
+ b\nn{h\Delta e-(1-p)\Delta x}^2.
+\]
+Every entry of $hM$ has degree at most 11 in each variable, using $(1-p)b^2+b(1-p)^2=(1-p)bh$. Multiplication by $v,w$ raises the bound to 14. The grid $\{0,\ldots,14\}^2$ therefore suffices to check the identities. For $D,W_{ij},2hK$, interpolate on this grid, substitute
+\[
+ p=\frac{80768+80801u}{100000(1+u)},\qquad
+ r=\frac{124999+125001z}{250000(1+z)}
+\]
+and multiply by $(14!)^2[100000(1+u)\,250000(1+z)]^{14}$. Across both supports, all 6,300 scalar coefficients are positive. All seven principal minors of each of the 450 coefficient matrices are positive. This proves the signs for $u,z\ge0$ and at infinity using leading coefficients.
+
+\head{Negative controls}
+\code{sparse_controls.py} tests both methods against five corruptions. For instance, replace $\lambda_{*3}=2$ by $1$ for $\ell=3$ and regenerate. The weights stay positive and both null directions persist. At $(p,r)=(21/26,1/2)$ every smaller principal minor of $2hK$ is positive but its determinant is less than $-21$.

@@ -1,0 +1,19 @@
+vars 6156 eq 5619 ineq 37
+E:\Projects\Math\Hoffmann–Ostenhof’s\tmp\extent.py:72: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  u=so.linprog(zeros,A_ub=Z,b_ub=H,A_eq=E,b_eq=f,method='highs',options={'time_limit':80,'threads':1})
+56 20 20 status 2 time 0.86 nit 2565
+51 20 20 status 2 time 1.01 nit 2678
+48 20 20 status 2 time 0.95 nit 2597
+46 20 20 status 0 time 0.81 nit 2175
+{0: np.float64(-0.0), 1: np.float64(9.493), 2: np.float64(10.507), 3: np.float64(-0.0), 4: np.float64(30.507), 5: np.float64(5.493), 6: np.float64(36.0)}
+65 20 20 status 2 time 1.07 nit 2889
+70 20 20 status 0 time 1.07 nit 2461
+{0: np.float64(-0.0), 1: np.float64(6.265), 2: np.float64(13.735), 3: np.float64(-0.0), 4: np.float64(33.735), 5: np.float64(26.265), 6: np.float64(60.0)}
+75 20 20 status 0 time 0.83 nit 2168
+{0: np.float64(-0.0), 1: np.float64(8.919), 2: np.float64(11.081), 3: np.float64(0.0), 4: np.float64(31.081), 5: np.float64(33.919), 6: np.float64(65.0)}
+60 22 22 status 0 time 0.79 nit 2071
+{0: np.float64(0.0), 1: np.float64(14.947), 2: np.float64(7.053), 3: np.float64(0.758), 4: np.float64(27.538), 5: np.float64(20.705), 6: np.float64(49.0)}
+65 22 22 status 0 time 0.69 nit 1947
+{0: np.float64(-0.0), 1: np.float64(14.641), 2: np.float64(7.359), 3: np.float64(0.258), 4: np.float64(28.843), 5: np.float64(24.899), 6: np.float64(54.0)}
+70 22 22 status 0 time 0.73 nit 1958
+{0: np.float64(-0.0), 1: np.float64(13.342), 2: np.float64(8.658), 3: np.float64(-0.0), 4: np.float64(30.658), 5: np.float64(28.342), 6: np.float64(59.0)}

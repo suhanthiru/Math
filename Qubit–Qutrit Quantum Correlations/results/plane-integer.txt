@@ -1,0 +1,6 @@
+d^2 = 1 / 6. Small intervals: 1024 coefficient test lower bound times 10^6: 34481
+Middle box leaves: 72884 max depth: 37 minimum positive lower bound times 10^12: 3389306
+d^2 = 2 / 6. Small intervals: 1024 coefficient test lower bound times 10^6: 15923
+Middle box leaves: 3868 max depth: 33 minimum positive lower bound times 10^12: 13581514
+SHA256 762280bfbe7306f94dcd41014eff428099a29a2b59bb8dab6f34baf49127e191
+VERIFIED

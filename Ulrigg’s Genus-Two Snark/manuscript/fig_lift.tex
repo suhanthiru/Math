@@ -1,0 +1,47 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[graph]
+\begin{scope}
+\draw (-1.3,0)--(1.3,0);
+\draw[cut] (0,0)--(0,.82);
+\node[vtx] at (0,0) {};
+\draw[rust,fill=white] (0,.82) circle (1.8pt);
+\foreach \x in {-1,1}{
+ \draw (1.28*\x,0)--(1.61*\x,.37) (1.28*\x,0)--(1.61*\x,-.37);
+ \node[vtx] at (1.28*\x,0) {};}
+\node at (.63,.69) {$[u]$};
+\node at (0,-.71) {$[w]$};
+\node[panel] at (0,-1.59) {Spike in the quotient};
+\end{scope}
+\draw[stone,-{Stealth[length=2mm]}] (1.9,0)--(2.44,0);
+\begin{scope}[xshift=4.58cm]
+\draw[forte] (-1.28,0)--(1.28,0);
+\foreach \x in {-1,1}{
+ \draw (1.28*\x,0)--(1.61*\x,.37) (1.28*\x,0)--(1.61*\x,-.37);
+ \node[vtx] at (1.28*\x,0) {};}
+\draw[cut,-{Stealth[length=2mm]}] (0,.72)--(0,-.70);
+\node[right] at (.05,.63) {$u_i$};
+\node[right] at (.05,-.63) {$w_i$};
+\node[panel] at (0,-1.59) {Marked dual edge};
+\end{scope}
+\draw[stone,-{Stealth[length=2mm]}] (6.48,0)--(7.02,0);
+\begin{scope}[xshift=9.31cm]
+\foreach \y in {-.65,.65}{
+ \draw[forte] (-1.38,\y)--(1.38,\y);
+ \foreach \x in {-1,1}{
+  \draw (1.38*\x,\y)--(1.68*\x,\y+.27) (1.38*\x,\y)--(1.68*\x,\y-.27);
+  \node[vtx] at (1.38*\x,\y) {};}
+ \node[vtx] at (0,\y) {};}
+\draw[cut] (0,-.65)--(0,.65);
+\node[vtx] at (0,.65){};
+\node[vtx] at (0,-.65){};
+\draw[rust,fill=white] (0,0) circle (1.8pt);
+\node[panel] at (0,-1.59) {Two sheets with fixed midpoint};
+\end{scope}
+\end{tikzpicture}
+\caption{The cubic graph near an invariant edge. The direction
+$u_i\to w_i$ in the sphere triangulation records the side of the
+suppressed spike. In the lift, sheet labels can be chosen locally
+so that the two horizontal paths are uncrossed.}
+\label{fig:lift}
+\end{figure}

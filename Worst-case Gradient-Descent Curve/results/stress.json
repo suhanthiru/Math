@@ -1,0 +1,169 @@
+{
+  "cases": 586,
+  "rotations": [
+    {
+      "n": 1,
+      "h": "4/3",
+      "kappa": "1/4",
+      "dimension": 2,
+      "mixture": true,
+      "all_pairs": 9,
+      "exact_equality": true
+    },
+    {
+      "n": 1,
+      "h": "4/3",
+      "kappa": "1/4",
+      "dimension": 5,
+      "mixture": true,
+      "all_pairs": 9,
+      "exact_equality": true
+    },
+    {
+      "n": 1,
+      "h": "4/3",
+      "kappa": "1/4",
+      "dimension": 13,
+      "mixture": true,
+      "all_pairs": 9,
+      "exact_equality": true
+    },
+    {
+      "n": 1,
+      "h": "4/3",
+      "kappa": "1/4",
+      "dimension": 37,
+      "mixture": true,
+      "all_pairs": 9,
+      "exact_equality": true
+    },
+    {
+      "n": 2,
+      "h": "4/3",
+      "kappa": "3/8",
+      "dimension": 2,
+      "mixture": true,
+      "all_pairs": 16,
+      "exact_equality": true
+    },
+    {
+      "n": 2,
+      "h": "4/3",
+      "kappa": "3/8",
+      "dimension": 5,
+      "mixture": true,
+      "all_pairs": 16,
+      "exact_equality": true
+    },
+    {
+      "n": 2,
+      "h": "4/3",
+      "kappa": "3/8",
+      "dimension": 13,
+      "mixture": true,
+      "all_pairs": 16,
+      "exact_equality": true
+    },
+    {
+      "n": 2,
+      "h": "4/3",
+      "kappa": "3/8",
+      "dimension": 37,
+      "mixture": true,
+      "all_pairs": 16,
+      "exact_equality": true
+    },
+    {
+      "n": 2,
+      "h": "3/2",
+      "kappa": "0",
+      "dimension": 2,
+      "mixture": true,
+      "all_pairs": 16,
+      "exact_equality": true
+    },
+    {
+      "n": 2,
+      "h": "3/2",
+      "kappa": "0",
+      "dimension": 5,
+      "mixture": true,
+      "all_pairs": 16,
+      "exact_equality": true
+    },
+    {
+      "n": 2,
+      "h": "3/2",
+      "kappa": "0",
+      "dimension": 13,
+      "mixture": true,
+      "all_pairs": 16,
+      "exact_equality": true
+    },
+    {
+      "n": 2,
+      "h": "3/2",
+      "kappa": "0",
+      "dimension": 37,
+      "mixture": true,
+      "all_pairs": 16,
+      "exact_equality": true
+    },
+    {
+      "n": 7,
+      "h": "1/2",
+      "kappa": "1/10",
+      "dimension": 11,
+      "mixture": false,
+      "all_pairs": 81,
+      "exact_equality": false
+    },
+    {
+      "n": 7,
+      "h": "3/2",
+      "kappa": "1/10",
+      "dimension": 11,
+      "mixture": false,
+      "all_pairs": 81,
+      "exact_equality": false
+    },
+    {
+      "n": 7,
+      "h": "5/3",
+      "kappa": "3/5",
+      "dimension": 11,
+      "mixture": false,
+      "all_pairs": 81,
+      "exact_equality": false
+    },
+    {
+      "n": 7,
+      "h": "7/4",
+      "kappa": "4/5",
+      "dimension": 11,
+      "mixture": false,
+      "all_pairs": 81,
+      "exact_equality": false
+    },
+    {
+      "n": 7,
+      "h": "2",
+      "kappa": "0",
+      "dimension": 11,
+      "mixture": false,
+      "all_pairs": 81,
+      "exact_equality": false
+    }
+  ],
+  "negative": {
+    "rejected": [
+      "missing_edge",
+      "flipped_sign",
+      "missing_square",
+      "wrong_constant",
+      "wrong_square"
+    ],
+    "false_extension_at_h_8_5_N_2_k_0": "-160768/78125"
+  },
+  "switch_enclosures": 105
+}

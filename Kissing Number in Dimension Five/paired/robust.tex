@@ -1,0 +1,62 @@
+% Requires amsmath. This subsection may be included verbatim.
+\subsection{Excluding a sixth pair close to antipodality}
+For any kissing code $X\subset S^4$ with $|X|\ge43$,
+\[
+ \#\{\{x,y\}\subset X:x\cdot y\le-1+10^{-10}\}\ \le\ 5.
+\]
+In particular, if five exact antipodal pairs are present, every pair
+of remaining points satisfies $t>-1+10^{-10}$. This leaves the
+five-pair case open.
+
+\paragraph{Certificate with enlarged intervals.}
+Take certificate A at degree 12 from Nyam-Osor
+\cite{pair}, marking six exact antipodal pairs
+as $P$ and the remaining 31 points as $U$. Set $\delta=1/160000$.
+We check the certificate on the enlarged intervals
+\[
+ UU:\ [-1,1/2],\qquad
+ PU:\ [-1/2-\delta,1/2+\delta],\qquad
+ PP:\ [-1/2-2\delta,1/2+2\delta]
+\]
+for distinct points, excluding the six marked $PP$ pairs.
+For any triple we use the corresponding three intervals and
+$1+2uvt-u^2-v^2-t^2\ge0$. For a marked pair with a third point
+the triple has entries $(-1,w,-w)$ with $w$ in the appropriate
+$PU$ or $PP$ interval. The kernel positivity and counting formulas
+are unchanged. The independent exact check
+\texttt{python paired/verify\_pairs.py --snap} proves
+all the required strict polynomial signs, positive definiteness of
+32 matrices and nonnegativity of six scalar coefficients.
+The count satisfies
+$-0.373200<D+6H_{PP}(-1)<-0.373199$.
+Thus there is no such enlarged-interval configuration.
+
+\paragraph{Reduction.}
+Put $\eta=10^{-10}$ and $\rho=1/140000$. Two pairs with dot product
+at most $-1+\eta$ cannot share a point $x$. Both other points would
+be within $\sqrt{2\eta}$ of $-x$ and hence at distance less than
+$1$ from each other, since $8\eta<1$. If there were six pairs,
+select them and any 31 further points. Replace each selected pair
+$(x,y)$ by $(p,-p)$ where $p=(x-y)/\|x-y\|$. Each endpoint moves
+by at most $\rho$, because
+\[
+ \|p-x\|^2=\|-p-y\|^2=2-\sqrt{2-2x\cdot y}
+ \le 2-\sqrt{4-2\eta}<\rho^2.
+\]
+The last comparison follows by squaring $2-\rho^2>0$.
+
+For any interaction between different selected pairs or between
+a selected point and an unselected one, move one endpoint at a
+time. Write $s=z\cdot x$ for the current inner product and $x'$
+for the new unit vector with $d=\|x'-x\|\le\rho$. If $s\le49/100$
+then $z\cdot x'\le49/100+\rho<1/2$. Otherwise resolving along $x$
+and its orthogonal complement gives
+\[
+ z\cdot x'\le s(1-d^2/2)+d\sqrt{1-s^2}
+ \le s+(7/8)\rho=s+\delta,
+\]
+since $1-(49/100)^2<(7/8)^2$. Thus the ceilings after one or two
+moves are as stated. The two-sided ranges follow since $P=-P$.
+All ceilings are below $1$, so distinct points remain distinct.
+This contradicts the enlarged-interval certificate. \hfill$\square$
+

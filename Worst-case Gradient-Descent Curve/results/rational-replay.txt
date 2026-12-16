@@ -1,0 +1,17 @@
+near_03_left {'n': 3, 'weights': 17, 'rank': 4, 'branch': 'slow', 'positive_leading_minors': 4, 'largest_minor_bits': 2372}
+near_03_right {'n': 3, 'weights': 17, 'rank': 4, 'branch': 'fast', 'positive_leading_minors': 4, 'largest_minor_bits': 2928}
+near_05_left {'n': 5, 'weights': 37, 'rank': 6, 'branch': 'slow', 'positive_leading_minors': 6, 'largest_minor_bits': 4727}
+near_05_right {'n': 5, 'weights': 37, 'rank': 6, 'branch': 'fast', 'positive_leading_minors': 6, 'largest_minor_bits': 7150}
+near_07_left {'n': 7, 'weights': 65, 'rank': 8, 'branch': 'slow', 'positive_leading_minors': 8, 'largest_minor_bits': 1628}
+near_07_right {'n': 7, 'weights': 65, 'rank': 8, 'branch': 'fast', 'positive_leading_minors': 8, 'largest_minor_bits': 11883}
+near_11_left {'n': 11, 'weights': 145, 'rank': 12, 'branch': 'slow', 'positive_leading_minors': 12, 'largest_minor_bits': 19525}
+near_11_right {'n': 11, 'weights': 145, 'rank': 12, 'branch': 'fast', 'positive_leading_minors': 12, 'largest_minor_bits': 27914}
+negative_p {'n': 7, 'weights': 65, 'rank': 8, 'branch': 'fast', 'positive_leading_minors': 8, 'largest_minor_bits': 1026}
+p_zero {'n': 5, 'weights': 37, 'rank': 6, 'branch': 'fast', 'positive_leading_minors': 6, 'largest_minor_bits': 406}
+small {'n': 3, 'weights': 17, 'rank': 4, 'branch': 'slow', 'positive_leading_minors': 4, 'largest_minor_bits': 610}
+solver_506 {'n': 12, 'weights': 170, 'rank': 13, 'branch': 'fast', 'positive_leading_minors': 13, 'largest_minor_bits': 8923}
+solver_515 {'n': 12, 'weights': 170, 'rank': 13, 'branch': 'fast', 'positive_leading_minors': 13, 'largest_minor_bits': 8898}
+solver_620 {'n': 20, 'weights': 442, 'rank': 21, 'branch': 'fast', 'positive_leading_minors': 21, 'largest_minor_bits': 25086}
+solver_629 {'n': 20, 'weights': 442, 'rank': 21, 'branch': 'fast', 'positive_leading_minors': 21, 'largest_minor_bits': 25505}
+solver_672 {'n': 20, 'weights': 442, 'rank': 21, 'branch': 'fast', 'positive_leading_minors': 21, 'largest_minor_bits': 87181}
+16 rational certificates passed

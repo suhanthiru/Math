@@ -1,0 +1,92 @@
+BEGIN q18_01of32
+genquarticg  >A E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.work\genquarticg.exe n = 18 c class= 1/32
+
+>Z 31553264 graphs written to E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.work\qt_chbygzd4\graphs.g6 in 475.70 seconds 476.46
+GRAPH_INPUT q18_01of32 915044656 a7530bc03b4fd25871898538391242c3dc5102bf376fcbfe20fe8b219935a9c8
+colorbase COLORBASE n=18 start=0 graphs=31553264 proper=30638195 split=0 skipped=915065 unresolved=4 late=291748 probes=1872673167 found=42983877 rejected=12345682 seconds=311.12 unresolved graph 74049
+
+unresolved graph 12295505
+
+unresolved graph 12295510
+
+unresolved graph 30453141 311.7
+check_color COLOR_CHECK n=18 graphs=31553264 proper=30638195 split=0 skipped=915065 extra=4 seconds=244.16  244.2
+fastcanon CANON n=18 count=31553264 seed=0 seconds=217.77
+  218.22
+BATCH_OK q18_01of32 {'graphs': 31553264, 'proper': 30638195, 'split': 0, 'skipped': 915065, 'extra': 4}
+BEGIN q18_05of32
+genquarticg  >A E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.work\genquarticg.exe n = 18 c class= 5/32
+
+>Z 30682585 graphs written to E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.work\qt_soidayrs\graphs.g6 in 500.88 seconds 501.95
+GRAPH_INPUT q18_05of32 889794965 2ed9ae3a9beae90fbcd53e67bdf4384f3e70627858a1e5ab8f65f4f661f8d337
+colorbase COLORBASE n=18 start=0 graphs=30682585 proper=29789392 split=0 skipped=893193 unresolved=0 late=273850 probes=1811275508 found=41736852 rejected=11947460 seconds=163.20  163.33
+check_color COLOR_CHECK n=18 graphs=30682585 proper=29789392 split=0 skipped=893193 extra=0 seconds=270.85  271.26
+fastcanon CANON n=18 count=30682585 seed=0 seconds=113.05
+  113.15
+BATCH_OK q18_05of32 {'graphs': 30682585, 'proper': 29789392, 'split': 0, 'skipped': 893193, 'extra': 0}
+BEGIN q18_09of32
+genquarticg  >A E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.work\genquarticg.exe n = 18 c class= 9/32
+
+>Z 30828490 graphs written to E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.work\qt__2q2f86m\graphs.g6 in 453.22 seconds 454.3
+GRAPH_INPUT q18_09of32 894026210 c2492701dd9dff52185d0e3f1141720ed182dd0095681a594bd64235702a1cca
+colorbase COLORBASE n=18 start=0 graphs=30828490 proper=29970844 split=0 skipped=857646 unresolved=0 late=281474 probes=1828473713 found=42212876 rejected=12242032 seconds=169.46  170.26
+check_color COLOR_CHECK n=18 graphs=30828490 proper=29970844 split=0 skipped=857646 extra=0 seconds=442.28  442.58
+fastcanon CANON n=18 count=30828490 seed=0 seconds=288.21
+  289.71
+BATCH_OK q18_09of32 {'graphs': 30828490, 'proper': 29970844, 'split': 0, 'skipped': 857646, 'extra': 0}
+BEGIN q18_13of32
+genquarticg  >A E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.work\genquarticg.exe n = 18 c class= 13/32
+
+>Z 29616529 graphs written to E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.work\qt_cw6mnme3\graphs.g6 in 554.23 seconds 554.99
+GRAPH_INPUT q18_13of32 858879341 baea6e23ae4d68b42de6e6d0d518431450c498c73774c77b3b7e50d4a1021503
+colorbase COLORBASE n=18 start=0 graphs=29616529 proper=28776166 split=0 skipped=840360 unresolved=3 late=280469 probes=1758143891 found=40935795 rejected=12159629 seconds=162.62 unresolved graph 3166999
+
+unresolved graph 10967494
+
+unresolved graph 26813284 162.9
+check_color COLOR_CHECK n=18 graphs=29616529 proper=28776166 split=0 skipped=840360 extra=3 seconds=237.50  237.65
+fastcanon CANON n=18 count=29616529 seed=0 seconds=96.28
+  96.41
+BATCH_OK q18_13of32 {'graphs': 29616529, 'proper': 28776166, 'split': 0, 'skipped': 840360, 'extra': 3}
+BEGIN q18_17of32
+genquarticg  >A E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.work\genquarticg.exe n = 18 c class= 17/32
+
+>Z 30752529 graphs written to E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.work\qt_7ew6_0hy\graphs.g6 in 458.16 seconds 459.36
+GRAPH_INPUT q18_17of32 891823341 76232fc1cea2878facb838501fc94291e27741ceb4d866c57ec28f4d629e34e8
+colorbase COLORBASE n=18 start=0 graphs=30752529 proper=29833171 split=0 skipped=919357 unresolved=1 late=281560 probes=1822605494 found=41866510 rejected=12033339 seconds=180.70 unresolved graph 18925082 181.19
+check_color COLOR_CHECK n=18 graphs=30752529 proper=29833171 split=0 skipped=919357 extra=1 seconds=261.81  262.03
+fastcanon CANON n=18 count=30752529 seed=0 seconds=97.34
+  97.67
+BATCH_OK q18_17of32 {'graphs': 30752529, 'proper': 29833171, 'split': 0, 'skipped': 919357, 'extra': 1}
+BEGIN q18_21of32
+genquarticg  >A E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.work\genquarticg.exe n = 18 c class= 21/32
+
+>Z 30596626 graphs written to E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.work\qt_0pksw18i\graphs.g6 in 360.77 seconds 361.04
+GRAPH_INPUT q18_21of32 887302154 db05788c85f0cd9094170cdb5c414523b8ffbf11b7f58936e7a825223036e0d2
+colorbase COLORBASE n=18 start=0 graphs=30596626 proper=29720050 split=0 skipped=876575 unresolved=1 late=277181 probes=1809925474 found=41693371 rejected=11973321 seconds=171.79 unresolved graph 27325338 171.99
+check_color COLOR_CHECK n=18 graphs=30596626 proper=29720050 split=0 skipped=876575 extra=1 seconds=568.51  568.72
+fastcanon CANON n=18 count=30596626 seed=0 seconds=358.79
+  360.98
+BATCH_OK q18_21of32 {'graphs': 30596626, 'proper': 29720050, 'split': 0, 'skipped': 876575, 'extra': 1}
+BEGIN q18_25of32
+genquarticg  >A E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.work\genquarticg.exe n = 18 c class= 25/32
+
+>Z 30753047 graphs written to E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.work\qt_drrw_am9\graphs.g6 in 379.38 seconds 380.03
+GRAPH_INPUT q18_25of32 891838363 08b43050bcc72ba88c80bb80ffcc04c7485e665e4ac10b1ea908b050f437a40d
+colorbase COLORBASE n=18 start=0 graphs=30753047 proper=29900515 split=0 skipped=852530 unresolved=2 late=285239 probes=1824514045 found=42154375 rejected=12253860 seconds=197.20 unresolved graph 0
+
+unresolved graph 1 198.17
+check_color COLOR_CHECK n=18 graphs=30753047 proper=29900515 split=0 skipped=852530 extra=2 seconds=295.41  295.71
+fastcanon CANON n=18 count=30753047 seed=0 seconds=218.05
+  218.49
+BATCH_OK q18_25of32 {'graphs': 30753047, 'proper': 29900515, 'split': 0, 'skipped': 852530, 'extra': 2}
+BEGIN q18_29of32
+genquarticg  >A E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.work\genquarticg.exe n = 18 c class= 29/32
+
+>Z 30691469 graphs written to E:\Projects\Math\(43) Traveling-Salesperson LP Gap\.work\qt_rez4ppou\graphs.g6 in 358.46 seconds 359.39
+GRAPH_INPUT q18_29of32 890052601 7836e30eade9c712f996a03d4bc46d937f6e32f5c82a515219695d9e9d8dd17a
+colorbase COLORBASE n=18 start=0 graphs=30691469 proper=29811364 split=0 skipped=880105 unresolved=0 late=283038 probes=1816306658 found=42202109 rejected=12390745 seconds=309.77  310.93
+check_color COLOR_CHECK n=18 graphs=30691469 proper=29811364 split=0 skipped=880105 extra=0 seconds=268.27  268.39
+fastcanon CANON n=18 count=30691469 seed=0 seconds=120.75
+  120.89
+BATCH_OK q18_29of32 {'graphs': 30691469, 'proper': 29811364, 'split': 0, 'skipped': 880105, 'extra': 0}

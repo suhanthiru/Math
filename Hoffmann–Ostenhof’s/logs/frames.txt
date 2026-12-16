@@ -1,0 +1,4 @@
+p 31 n 620 girth 15 bip False trials 60 even 29 witnesses 18 uncovered 0
+verified 31 620 15 False 930 deletion digest 6827afc35584945ec42092fb4fcf6296d7a83195edc36d9f51550f8da7cae256
+p 47 n 2162 girth 15 bip False trials 96 even 23 witnesses 23 uncovered 0
+verified 47 2162 15 False 3243 deletion digest 3ca00f0840697aff654ddcb55270e811a5975405096f1062062f09ce8eecc25f

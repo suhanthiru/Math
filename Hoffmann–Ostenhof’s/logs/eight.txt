@@ -1,0 +1,3 @@
+dual [255, 15, 51] dimension 5 forms, pass first test, max live dimension (64, 20, 4) histogram [(2, 12), (4, 8)]
+dual [255, 15] dimension 6 forms, pass first test, max live dimension (1024, 1024, 4) histogram [(2, 316), (3, 384), (4, 324)]
+dual [255] dimension 7 forms, pass first test, max live dimension (32768, 10752, 2) histogram [(1, 6832), (2, 3920)]

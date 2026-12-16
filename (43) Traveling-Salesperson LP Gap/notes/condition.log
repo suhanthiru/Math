@@ -1,0 +1,30 @@
+INPUT_OK 11 tight cuts
+CONDITIONAL True False False False length 1 terms 173 factor 27/26
+dual ['3/26', '3/26', '3/26'] ['0', '1/52', '1/52', '1/52', '1/52', '1/52', '1/52', '1/52']
+0 (0, 0, 1, 1, 0, 1, 1, 2) 7/26
+0 (0, 1, 0, 0, 1, 1, 2, 1) 23/13
+0 (1, 0, 0, 0, 2, 2, 1, 1) 21/13
+0 (1, 0, 0, 2, 0, 2, 1, 1) 9/26
+1 (1, 0, 0, 1, 0, 1, 2, 2) 22/13
+1 (1, 1, 1, 0, 1, 1, 1, 1) 4/13
+2 (0, 0, 0, 1, 1, 1, 1, 2) 1/13
+2 (1, 0, 1, 0, 1, 2, 1, 1) 3/2
+2 (2, 0, 0, 1, 1, 1, 1, 2) 37/26
+CONDITIONAL False False False False length 1 terms 436 factor 18/19
+CONDITIONAL False False False False length 2 terms 436 factor 25/26
+CONDITIONAL False False False False length 3 terms 436 factor 33/34
+CONDITIONAL False False False False length 4 terms 436 factor 63/64
+CONDITIONAL False False False False length 5 terms 436 factor 153/154
+CONDITIONAL False False False False length 6 terms 436 factor 1
+CONDITIONAL False False False False length 7 terms 436 factor 199/198
+dual ['1/9', '5/44', '1/9'] ['1/198', '2/99', '2/99', '2/99', '2/99', '1/396', '1/396', '1/396']
+CONDITIONAL False False False False length 8 terms 436 factor 113/112
+dual ['25/224', '51/448', '25/224'] ['1/224', '9/448', '9/448', '9/448', '9/448', '1/448', '1/448', '1/448']
+CONDITIONAL False False False False length 9 terms 436 factor 253/250
+dual ['14/125', '57/500', '14/125'] ['1/250', '1/50', '1/50', '1/50', '1/50', '1/500', '1/500', '1/500']
+CONDITIONAL False False False False length 10 terms 436 factor 70/69
+dual ['31/276', '21/184', '31/276'] ['1/276', '11/552', '11/552', '11/552', '11/552', '1/552', '1/552', '1/552']
+CONDITIONAL False False False False length 11 terms 436 factor 307/302
+dual ['17/151', '69/604', '17/151'] ['1/302', '3/151', '3/151', '3/151', '3/151', '1/604', '1/604', '1/604']
+CONDITIONAL False False False False length 12 terms 436 factor 167/164
+dual ['37/328', '75/656', '37/328'] ['1/328', '13/656', '13/656', '13/656', '13/656', '1/656', '1/656', '1/656']

@@ -1,0 +1,49 @@
+PRICED 4 rho 6/5 n 8 terms 5
+PRICED 5 rho 5/4 n 10 terms 6
+PRICED 6 rho 14/11 n 12 terms 7
+PRICED 7 rho 9/7 n 14 terms 8
+PRICED 8 rho 22/17 n 16 terms 9
+PRICED 9 rho 13/10 n 18 terms 10
+ROW CONSTRUCTION 4 100 OK
+LENGTHS 4 1 1 n 8 ratio 10/9 true 10/9 eff 6 costs 
+LENGTHS 4 2 3 n 11 ratio 23/20 true 23/20 eff 11/3 costs 
+LENGTHS 4 3 3 n 12 ratio 22/19 true 22/19 eff 10/3 costs 
+LENGTHS 4 5 5 n 16 ratio 34/29 true - eff 14/5 costs 
+LENGTHS 4 7 8 n 21 ratio 183/155 true - eff 71/28 costs 
+LENGTHS 4 11 11 n 28 ratio 70/59 true - eff 26/11 costs [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 0, 0, 2, 12, 12, 11, 11, 12, 12]
+LENGTHS 4 17 17 n 40 ratio 106/89 true - eff 38/17 costs 
+LENGTHS 5 1 1 n 10 ratio 9/8 true 9/8 eff 5 costs 
+LENGTHS 5 2 3 n 13 ratio 20/17 true 20/17 eff 8/3 costs 
+LENGTHS 5 3 3 n 14 ratio 19/16 true 19/16 eff 7/3 costs 
+LENGTHS 5 5 5 n 18 ratio 29/24 true - eff 9/5 costs 
+LENGTHS 5 7 8 n 23 ratio 155/127 true - eff 43/28 costs 
+LENGTHS 5 11 11 n 30 ratio 59/48 true - eff 15/11 costs [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 0, 0, 0, 4, 13, 13, 11, 11, 11, 11, 13, 13]
+LENGTHS 5 17 17 n 42 ratio 89/72 true - eff 21/17 costs 
+LENGTHS 6 1 1 n 12 ratio 26/23 true 26/23 eff 14/3 costs 
+LENGTHS 6 2 3 n 15 ratio 19/16 true 19/16 eff 7/3 costs 
+LENGTHS 6 3 3 n 16 ratio 6/5 true 6/5 eff 2 costs 
+LENGTHS 6 5 5 n 20 ratio 82/67 true - eff 22/15 costs 
+LENGTHS 6 7 8 n 25 ratio 437/353 true - eff 101/84 costs 
+LENGTHS 6 11 11 n 32 ratio 166/133 true - eff 34/33 costs [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 6, 0, 0, 0, 0, 6, 14, 14, 11, 11, 11, 11, 11, 11, 14, 14]
+LENGTHS 6 17 17 n 44 ratio 250/199 true - eff 46/51 costs 
+LENGTHS 7 1 1 n 14 ratio 17/15 true 17/15 eff 9/2 costs 
+LENGTHS 7 2 3 n 17 ratio 37/31 true 37/31 eff 13/6 costs 
+LENGTHS 7 3 3 n 18 ratio 35/29 true 35/29 eff 11/6 costs 
+LENGTHS 7 5 5 n 22 ratio 53/43 true - eff 13/10 costs 
+LENGTHS 7 7 8 n 27 ratio 141/113 true - eff 29/28 costs 
+LENGTHS 7 11 11 n 34 ratio 107/85 true - eff 19/22 costs [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 8, 0, 0, 0, 0, 0, 8, 15, 15, 11, 11, 11, 11, 11, 11, 11, 11, 15, 15]
+LENGTHS 7 17 17 n 46 ratio 161/127 true - eff 25/34 costs 
+LENGTHS 8 1 1 n 16 ratio 42/37 true 42/37 eff 22/5 costs 
+LENGTHS 8 2 3 n 19 ratio 91/76 true 91/76 eff 31/15 costs 
+LENGTHS 8 3 3 n 20 ratio 86/71 true - eff 26/15 costs 
+LENGTHS 8 5 5 n 24 ratio 26/21 true - eff 6/5 costs 
+LENGTHS 8 7 8 n 29 ratio 691/551 true - eff 131/140 costs 
+LENGTHS 8 11 11 n 36 ratio 262/207 true - eff 42/55 costs [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 10, 0, 0, 0, 0, 0, 0, 10, 16, 16, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 16, 16]
+LENGTHS 8 17 17 n 48 ratio 394/309 true - eff 54/85 costs 
+LENGTHS 9 1 1 n 18 ratio 25/22 true 25/22 eff 13/3 costs 
+LENGTHS 9 2 3 n 21 ratio 6/5 true - eff 2 costs 
+LENGTHS 9 3 3 n 22 ratio 17/14 true - eff 5/3 costs 
+LENGTHS 9 5 5 n 26 ratio 77/62 true - eff 17/15 costs 
+LENGTHS 9 7 8 n 31 ratio 409/325 true - eff 73/84 costs 
+LENGTHS 9 11 11 n 38 ratio 155/122 true - eff 23/33 costs [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 12, 0, 0, 0, 0, 0, 0, 0, 12, 17, 17, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 17, 17]
+LENGTHS 9 17 17 n 50 ratio 233/182 true - eff 29/51 costs 

@@ -1,0 +1,16 @@
+[
+  {"triple":[1,2,3],"ranks":[1,1,1],"size":98,"bounds":{"triangle":5,"rowSpan":6,"colSpan":3},"X":[0,0,0,0,0,0,0,0,0],"costs":[0,3,3],"value":6},
+  {"triple":[10,11,1],"ranks":[2,2,1],"size":441,"bounds":{"triangle":8,"rowSpan":6,"colSpan":6,"projection0":6,"projection1":9},"X":[2,0,0,16,0,0,128,0,0],"costs":[3,3,3],"value":9},
+  {"triple":[17,1,16],"ranks":[2,1,1],"size":882,"bounds":{"triangle":6,"rowSpan":6,"colSpan":6,"projection0":6,"projection1":6},"X":[1,0,0,8,0,0,64,0,0],"costs":[3,3,0],"value":6},
+  {"triple":[20,21,1],"ranks":[2,2,1],"size":3528,"bounds":{"triangle":8,"rowSpan":9,"colSpan":6},"X":[0,2,0,0,16,0,0,128,0],"costs":[3,3,3],"value":9},
+  {"triple":[84,85,1],"ranks":[3,3,1],"size":1764,"bounds":{"triangle":11,"rowSpan":9,"colSpan":9,"projection0":9,"projection1":12},"X":[4,2,0,32,16,0,256,128,0],"costs":[6,3,3],"value":12},
+  {"triple":[161,160,1],"ranks":[3,2,1],"size":4704,"bounds":{"triangle":9,"rowSpan":9,"colSpan":9,"projection0":9,"projection1":9},"X":[0,4,2,0,32,16,0,256,128],"costs":[6,3,0],"value":9},
+  {"triple":[10,19,25],"ranks":[2,2,2],"size":98,"bounds":{"triangle":9,"rowSpan":6,"colSpan":6,"projection0":6,"projection1":6},"X":[3,0,0,24,0,0,192,0,0],"costs":[3,3,3],"value":9},
+  {"triple":[10,20,30],"ranks":[2,2,2],"size":2352,"bounds":{"triangle":9,"rowSpan":9,"colSpan":6},"X":[2,2,0,16,16,0,128,128,0],"costs":[3,3,3],"value":9},
+  {"triple":[10,68,78],"ranks":[2,2,2],"size":1176,"bounds":{"triangle":9,"rowSpan":9,"colSpan":9,"substitution":12},"X":[0,0,0,0,0,0,0,0,0],"costs":[0,6,6],"value":12},
+  {"triple":[84,94,10],"ranks":[3,3,2],"size":3528,"bounds":{"triangle":12,"rowSpan":9,"colSpan":9,"projection0":9,"projection1":12},"X":[6,0,1,48,0,8,384,0,64],"costs":[6,3,3],"value":12},
+  {"triple":[106,10,96],"ranks":[3,2,2],"size":14112,"bounds":{"triangle":11,"rowSpan":9,"colSpan":9,"projection0":12,"projection1":9},"X":[2,0,0,16,0,0,128,0,0],"costs":[3,6,3],"value":12},
+  {"triple":[10,258,264],"ranks":[2,2,2],"size":4704,"bounds":{"triangle":9,"rowSpan":9,"colSpan":9},"X":[2,0,0,16,0,0,128,0,0],"costs":[3,3,3],"value":9},
+  {"triple":[275,281,10],"ranks":[3,3,2],"size":4704,"bounds":{"triangle":12,"rowSpan":9,"colSpan":9,"projection0":9,"projection1":9},"X":[1,0,4,8,0,32,64,0,256],"costs":[6,3,3],"value":12},
+  {"triple":[84,163,247],"ranks":[3,3,3],"size":1344,"bounds":{"triangle":14,"rowSpan":9,"colSpan":9,"projection0":9,"projection1":9},"X":[498,379,233,379,89,498,290,402,283],"costs":[4,5,5],"value":14}
+]

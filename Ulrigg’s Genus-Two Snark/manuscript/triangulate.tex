@@ -1,0 +1,208 @@
+\section{Generating the minimum-degree-five maps}\label{sec:triang}
+
+We give the completeness argument, including the pruning used to
+avoid generating all triangulations of minimum degree four. A map
+and its global reflection count just once. The two programs use
+different choices of reductions, hence different generation trees.
+
+\subsection{Reductions}
+In a simple torus triangulation consider an edge $uv$ and the third
+vertices $a,b$ of its incident faces. Call the edge ordinary if
+\[
+                 N(u)\cap N(v)=\{a,b\}.
+\]
+Exactly in this case one may contract the edge, removing the two
+incident triangles and identifying their matching sides, to get
+another simple triangulation. Indeed the two link paths concatenate
+without repeating a vertex, and an extra common neighbor would give
+a double edge. The torus cannot be exhausted by two coincident
+triangles. We use the classification by Lawrencenko
+\cite{Law,Sul} that precisely 21 simple torus triangulations have no
+ordinary edge. The file \file{data/genus1.alpha} from \cite{surf}
+gives 21 such maps. We verify irreducibility, the links, Euler
+characteristic, and pairwise inequivalence. Thus we need only the
+cardinality from the classification. In particular each of the 21
+has minimum degree at least four.
+
+\begin{lemma}\label{lem:generate}
+A simple torus triangulation of minimum degree four is obtained from
+one of the 21 by a sequence of the following two operations preserving
+minimum degree four.
+\begin{enumerate}
+\item Split a vertex $x$ along two nonconsecutive neighbors $a,b$.
+Replace it by two adjacent vertices, assigning one inclusive interval
+of the old link to each. Thus the new vertices have precisely $a,b$
+as common neighbors.
+\item Replace a triangle by the other seven triangles of an octahedron.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+An ordinary edge is \emph{legal} for contraction if $d(a),d(b)\ge5$.
+These two degrees drop by one, and the merged degree is
+$d(u)+d(v)-4\ge4$. The inverse is just the split in the statement.
+
+Suppose there is an ordinary edge $uv$ but no legal edge. Some
+opposite vertex $p$ has degree four, say with link $u,v,w,t$.
+Neither $uw$ nor $vt$ exists. For instance $uw$ would force $w$ to
+be the other vertex opposite $uv$, and the three triangles at $v$
+on $p,u,w$ would close its link with degree three. Thus every spoke
+at $p$ is ordinary. To block them all, both $\{u,w\}$ and $\{v,t\}$
+must contain a four. There is a triangular face with three fours.
+
+The three opposite vertices across the edges of this face are
+distinct, or a link closes with length three. At each of the three
+fours the last gap in the link forces the edge joining the two
+adjacent opposite vertices. We obtain precisely an octahedron
+minus its outer face, on six distinct vertices. An outer four would
+close the whole octahedral sphere. If an outer vertex has degree
+five, it has one further neighbor $z$. This neighbor lies outside
+the six vertices since the three inner links are full. Its edge to
+the outer five has as opposite vertices the two other outer vertices,
+both of degree at least five as they too meet $z$. There is no other
+common neighbor, so the edge is legal. Thus all outer degrees are at
+least six. Replacing the seven faces by their boundary triangle
+reduces them by two and finishes the induction.
+\end{proof}
+
+\subsection{Counting once}
+The following description fixes the conventions of \file{src/triang.rs}
+and \file{src/independent.rs}. A flag is a directed edge together with
+a choice of incident face. Start a breadth-first numbering with this
+directed edge and scan each cyclic link starting just after the parent
+and ending with the parent. At the first vertex take the second as
+parent. The face specifies a direction of scan, used consistently on
+the oriented surface. Give new numbers in order of discovery, starting
+at one. The code lists each link, preceded by its degree plus $32$,
+in this numbering. The code recovers the whole rooted map. Equal
+codes give the unique isomorphism taking one flag to the other.
+All automorphisms are obtained by comparing one flag with its entire
+orbit, since fixing a flag fixes the connected triangulation.
+
+Prefer any legal edge to an octahedral reduction. Write $x,y$ for
+its endpoint degrees, $a,b$ for the opposite degrees, and set
+\[
+ \delta={\bf1}_{\min(x,y)=4}-{\bf1}_{a=5}-{\bf1}_{b=5}.
+\]
+This is the decrease in the number of fours on contraction, including
+the case of two four-valent endpoints. Maximize, lexicographically,
+\[
+\begin{array}{c|lllll}
+\mathrm{I}&\delta & a+b & \max(a,b)&x+y&\max(x,y)\\
+\mathrm{II}&\delta & \min(x,y)&\max(x,y)&\min(a,b)&\max(a,b).
+\end{array}
+\]
+For I take flags from the higher-degree endpoint and towards the
+higher-degree side, keeping ties. Take the largest code. For II take
+the lower degrees and the smallest code. For octahedral reductions
+use all six flags specifying the inner triangle of three fours,
+with the outer degrees at least six. In each case the optimal flags
+specify one orbit of reductions under the child's automorphism group.
+
+At a parent, try one expansion per orbit under its automorphisms.
+A split is specified by the center and an unordered pair, and the
+second operation by an unordered facial triple. Retain a child just
+when undoing this expansion is in the optimal orbit described above.
+The equal optimal codes furnish the automorphisms needed at the next
+step. At a seed use all flags. Every nonseed has a parent by
+Lemma~\ref{lem:generate}. Two retained isomorphic children have an
+isomorphism matching the two inverse reductions after composition
+with an automorphism. It descends to an isomorphism of their parents
+matching the two expansions. Induction proves coverage and uniqueness.
+
+\subsection{Skipping branches}
+Let $b$ be the current number of fours and $r$ the remaining number
+of vertices up to the limit. A split on a degree-$d$ link with
+interval lengths $k,d-k$ gives degrees $k+2,d-k+2$. The two
+neighbors at the ends of the intervals each gain one. Thus
+\[
+ b'= b+{\bf1}_{\min(k,d-k)=2}
+       -\#\{\text{four-valent interval ends}\}.
+\]
+An octahedral insertion adds three fours and raises each of three
+old degrees by two. Consequently $b>2r$ precludes all desired
+descendants, and an octahedral insertion can never decrease $b$.
+
+Associate to a legal edge its four vertices, the two ends and two
+opposites, and call this set a diamond. Assign to a split its center
+and to an octahedral insertion any one of the three corners of the
+face. The following observation gives two further tests.
+
+\begin{lemma}\label{lem:survives}
+If the assigned vertex is outside an old diamond, its edge stays
+legal with the same opposite vertices. No degree within the diamond
+decreases.
+\end{lemma}
+\begin{proof}
+A split away from the four preserves both faces. A new common
+neighbor would have come from an old common neighbor. In an
+octahedral insertion the face being changed cannot contain the edge
+since every corner of either incident face is in the diamond.
+No new vertex can meet both ends of the edge. This proves the claim.
+\end{proof}
+
+First omit the positive endpoint term in $\delta$ in computing a
+lower bound for the score of an old edge. The result can only increase
+under the changes in Lemma~\ref{lem:survives}. If it already beats
+the score of the inverse reduction, discard the expansion. An
+octahedral insertion loses to every surviving legal edge.
+
+Second, consider all diamonds with both opposite degrees at least
+six. Every such diamond must be hit by the assigned vertices at or
+before the first subsequent decrease in $b$. Otherwise its surviving
+edge offers $\delta\ge0$ while undoing the decrease offers $\delta<0$.
+If $b>0$, the number of operations up to and including this first
+decrease is at most
+\[
+                         r+1-\lceil b/2\rceil.
+\]
+Indeed from just before that operation we still have to remove
+at least $b$ fours. After a proposed split leaving $b'>0$, the old
+diamonds missed by its center must similarly be hit in at most
+$r-\lceil b'/2\rceil$ more operations. This last test also works if
+$b=0$ at the parent. Hitting by $q$ vertices is decided by branching
+on the four members of any unhit set, or the test is omitted for a
+large budget. I stores the sets as vertex masks. II also indexes
+them at the vertices and bounds $b'$ from below by the number of
+fours outside the link and the first component of the surviving
+score. None of these tests can remove the unique construction path
+of a desired map.
+
+\subsection{Independent checks}\label{sec:checks}
+I uses triangle successors on ordered pairs and stores the triangles
+incident with each site. To color a cubic graph it orders the rows
+starting with one arbitrary row. Process first a row with at least
+two known edges if available. Two different colors force the third.
+With one known color try both assignments. A new component starts
+with the colors in one fixed order. This is exhaustive, although
+only success with a checked coloring is used.
+
+II updates the cyclic neighbor lists directly. It assigns different
+edge numbers and recomputes the ordered triples. It searches for
+a perfect matching by branching on the matched edge at a free
+vertex. Remove both ends from further matching choices. The
+complement must consist of even cycles. In that case give the matching
+one color and alternate the other two on each cycle. Conversely
+one color in any Tait coloring gives such a matching. Both programs
+vary the trial order to obtain multiple witnesses on $T$, then
+use the particular remaining openings as in
+Section~\ref{sec:cert}. Each full coloring is checked against every
+row and the edge incidences. The four-edge tests look at different
+pairs of opposite positions in the two programs.
+
+The two traversals split their work at the first map on a path
+reaching or passing a prescribed order. This includes jumps across
+the threshold. Every worker reconstructs the initial part of the tree
+and takes its specified residue class of these successive subtrees.
+For every order from seven through seventeen the enumeration agrees
+with the counts in \cite{surf,seq}. We also compare the two programs
+on the total by order, the distribution by number of fives, and the
+numbers of trials of each type. At the last two orders we compute
+two order-independent checksums over the maps, using for each map
+a common choice of flag unrelated to either reduction. Maximize the
+degrees of the initial vertex, the next vertex, the chosen third
+vertex and the opposite third vertex, in this order, then maximize
+the code. The two checksums agree. These checks detect errors in the
+implementation. Coverage rests on the generation proof.
+No collision-resistance assumption is needed.
+
+\input{tricounts}

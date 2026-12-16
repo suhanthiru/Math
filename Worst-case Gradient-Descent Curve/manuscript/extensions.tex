@@ -1,0 +1,84 @@
+\section{Where a maximizing run determines the objective}\label{sec:extensions}
+Fix an attaining run, including its gradients, under the hypotheses of Proposition~\ref{prop:rigidity}. Take $x_*=0$, $f_*=0$ and normalize $L=1$. Jones \cite[Part II]{Jones} obtains agreement on segments on the strict branches at $\kappa=0$. At a mixed equality case the forced set has interior in the plane of the run. For general smooth convex data the largest interpolant is classical \cite[Rem.~2]{THG}, \cite[Thm.~2.4]{ALM}. Here we compute both extremal interpolants and their separation.
+
+Remove the lower curvature by writing
+\[
+ f(x)=\tfrac{\kappa}{2}\nn{x}^2+(1-\kappa)g(x),\qquad
+ u_i=\nabla g(x_i),\qquad y_i=x_i-u_i .
+\]
+The two quadratic models show that $g$ ranges over convex functions of upper curvature one. In particular it obeys \eqref{eq:q} with $m=0$, $h=1$. Write $d$ for the final position in the first mode and $w$ for the initial position in the second. Proposition~\ref{prop:rigidity} gives
+\begin{equation}\label{eq:fixed}
+ d\perp w,\quad u_i=d+(-r)^i w,\qquad y_i=(a_{N-i}-1)d,\qquad
+ g(x_i)=\ip{d}{y_i}+\tfrac12\nn{u_i}^2 .
+\end{equation}
+If $d=0$ read $y_i=0$, even if $a_{N-i}$ is undefined. These identities follow by evaluating the orthogonal example, using the fixed sample values. Include $u_*=y_*=0$. Put
+\[
+ D=[d-rw,d+w],\qquad K=\operatorname{conv}(\{0\}\cup D),\qquad Y=[0,y_0],
+\]
+where brackets denote line segments. The convex hulls of all $u_i$ and $y_i$, including the minimizer, are respectively $K$ and $Y$. Indeed $w\ne0$ implies $0<r<1$. Also $d\in K$ and $\ip{d-z}{y}\ge0$ for $z\in K$, $y\in Y$.
+
+\begin{theorem}[Extremal extensions]\label{thm:extensions}
+Define
+\[
+ g_-(x)=\max_{z\in K}\{\ip{z}{x}-\tfrac12\nn{z}^2\},\qquad
+ g_+(x)=\min_{y\in Y}\{\ip{d}{y}+\tfrac12\nn{x-y}^2\}.
+\]
+Both functions realize the prescribed data \eqref{eq:fixed}. A convex $g$ of upper curvature one realizes the data, including the minimizer, if and only if $g_-\le g\le g_+$ everywhere. Put
+\begin{equation}\label{eq:polygon}
+           \Omega=K\cup(D+Y)=K+Y,\qquad \delta(x)=\operatorname{dist}(x,\Omega).
+\end{equation}
+At any $x$ the possible values form the interval $[g_-(x),g_+(x)]$ of length $\delta(x)^2/2$. The possible gradients have diameter $\delta(x)$, attained by the same two functions. Thus both quantities are fixed precisely on $\Omega$. In the original units the respective widths for $f$ are $(L-\mu)\delta(x)^2/2$ and $(L-\mu)\delta(x)$.
+\end{theorem}
+\begin{proof}
+For any realization put $u=\nabla g(x)$. Interpolation between $x$ and all the samples in both directions gives
+\begin{equation}\label{eq:squeeze}
+ \tfrac12\nn{u}^2+\ip{z}{x-u}\le g(x)\le
+ \ip{u}{x}-\tfrac12\nn{u}^2+\ip{d-u}{y},
+ \qquad z\in K,\ y\in Y .
+\end{equation}
+Indeed the left inequality at $z=u_i$ uses $g(x_i)=\ip{u_i}{x_i}-\nn{u_i}^2/2$, and the right at $y=y_i$ uses \eqref{eq:fixed}. Extend each by linearity. Subtract $\nn{u-z}^2/2$ on the left and add $\nn{x-y-u}^2/2$ on the right to obtain $g_-\le g\le g_+$.
+
+\newpage
+For a compact convex set $C$ put $\sigma_C(v)=\max_{z\in C}\ip{z}{v}$. The two functions are the unit Moreau envelopes of $\sigma_K$ and $\ip{d}{\cdot}+\iota_Y$, respectively, where $\iota_Y$ is zero on $Y$ and $+\infty$ elsewhere. Indeed for $z=\Pi_K x$, the nearest point of $K$ to $x$, one has $\sigma_K(x-z)=\ip{z}{x-z}$ by the projection inequality. Thus $z\in\partial\sigma_K(x-z)$, giving the first formula. The second follows from the definition. Section~\ref{sec:proximal} gives convexity, unit smoothness and
+\[
+ \nabla g_-(x)=\Pi_K x,\qquad \nabla g_+(x)=x-\Pi_Y(x-d).
+\]
+
+The difference of the two expressions under the extrema is
+\begin{equation}\label{eq:separate}
+ \ip{d}{y}+\tfrac12\nn{x-y}^2-\ip{z}{x}+\tfrac12\nn{z}^2
+       =\tfrac12\nn{x-y-z}^2+\ip{d-z}{y}\ge0 .
+\end{equation}
+For every sample, including the minimizer, $(z,y)=(u_i,y_i)$ gives zero with the prescribed value. The optimizers are unique, so both gradients equal $u_i$. Any differentiable function between the two envelopes has the same values and gradients at their contact points.
+
+To see \eqref{eq:polygon}, write $z=\lambda v$ with $v\in D$, $0\le\lambda\le1$, and $y=s d\in Y$, $s\ge0$. If $\lambda+s\le1$ then $z+y\in K$. Otherwise
+\[
+ z+y=\bigl(\lambda v+(1-\lambda)d\bigr)+(\lambda+s-1)d\in D+Y .
+\]
+The reverse inclusion is immediate. Moreover every point of $\Omega$ admits a decomposition with $\ip{d-z}{y}=0$ by taking $y=0$ or $z\in D$. Minimizing \eqref{eq:separate} over $y,z$ therefore gives exactly $\delta(x)^2/2$. Convex combinations attain all intermediate values.
+
+At the optimizing $z,y$ we have $\nn{x-y-z}=\delta(x)$, which is the gradient separation. For any realization, let $c=\Pi_\Omega x$ and write $u_c$ for the common gradient at $c$. By cocoercivity, $\nn{\nabla g(x)-u_c}^2\le\ip{\nabla g(x)-u_c}{x-c}$. Thus all gradients belong to the ball of center $u_c+(x-c)/2$ and radius $\delta(x)/2$.
+\end{proof}
+
+\noindent\begin{minipage}{0.49\linewidth}
+\centering\input{polygon.tex}
+\end{minipage}\hfill
+\begin{minipage}{0.488\linewidth}
+\small\raggedright\textbf{Figure 3.} This maximizing step at $N=1$, $\kappa=1/4$, $h=4/3$, $R=1$ fixes $f$ and $\nabla f$ throughout the shaded polygon for $x_*=0$, $f_*=0$. Here $d=(4/15,0)$ and $w=(0,3/5)$. The convex hull of $0,x_0,x_1$ is strictly smaller. Outside the polygon both the value and gradient can vary.
+\end{minipage}
+
+\begin{corollary}[One additional evaluation]\label{cor:extra}
+A pair $(t,u)$ occurs as $(g(x),\nabla g(x))$ at a prescribed $x$ with the given run if and only if
+\[
+ \tfrac12\nn{u}^2+\sigma_K(x-u)
+ \le t\le
+ \ip{u}{x}-\tfrac12\nn{u}^2-\sigma_Y(u-d).
+\]
+\end{corollary}
+\begin{proof}
+Necessity is \eqref{eq:squeeze}. For sufficiency take the unit Moreau envelope of
+\[
+ \psi(v)=\max\{\sigma_K(v),\ t-\tfrac12\nn{u}^2+\ip{u}{v-(x-u)}\}.
+\]
+The inequalities make the affine term active at $x-u$ and the support term active at every $y_i$, including $y_*=0$. At $y_i$, the linear piece with slope $u_i$ is active since $\ip{u_i}{y_i}=\ip{d}{y_i}$. Hence $u\in\partial\psi(x-u)$ and $u_i\in\partial\psi(y_i)$. Proximal optimality gives all the values and gradients claimed.
+\end{proof}

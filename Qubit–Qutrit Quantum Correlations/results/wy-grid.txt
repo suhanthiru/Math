@@ -1,0 +1,3 @@
+VERIFIED 7920 integer grid identities
+exact nonnegative elimination, rank 102
+exact nonnegative elimination, rank 93

@@ -1,0 +1,84 @@
+\subsection{Explicit classification on the positive support}\label{sec:class}
+There is also a short list without recursion. A \emph{cyclic refinement}
+partitions the colours into three nonempty groups and accepts exactly
+the triples whose group multiset passes the cyclic rule. We write $ij$
+for the arc $i\to j$ and $ijk$ for a rainbow triple.
+\begin{theorem}[Computer-assisted equality classification]
+After deletion of zero weights and up to a permutation of colours,
+the equality cases on at most six colours are precisely the following.
+\begin{enumerate}
+\item Any cyclic refinement, with total weight $1/3$ in each group.
+\item The following six-colour template, with weight $t/3$ at each of
+$0,2,5$ and $(1-t)/3$ at each of $1,3,4$, where $0<t<1$:
+\[
+\begin{array}{rl}
+\text{arcs}&02,\ 03,\ 12,\ 14,\ 24,\ 25,\ 31,\ 35,\ 40,\ 43,\ 50,\ 51,\\
+\text{rainbow}&012,\ 013,\ 123,\ 014,\ 024,\ 134,\ 234,\\
+&025,\ 125,\ 035,\ 235,\ 045,\ 145,\ 345 .
+\end{array}
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Identify a core with its uniform vector. Call two cores $u,v$ compatible
+if $A(u,u,v)=A(v,v,u)=5/9$. We show that an equality vector admits a
+decomposition into \emph{pairwise compatible} cores. This strengthens
+the preceding recursion. Throughout, $A(u,u,e_i)\le5/9$ by taking the
+one-sided derivative at $u$ towards $e_i$ and using the proved bound.
+Consequently $A(u,u,w)\le5/9$ for every probability vector $w$.
+
+For the finite step, use the verified records on the positive support,
+which is maximal. Only records covered by their cyclic cores can occur,
+by the preceding decomposition. For each such record the following
+implications are checked, using the specific proof attached to it.
+\begin{itemize}
+\item For a tree record, if $u,v$ are compatible cores and $w$ is
+any core, then $A(u,v,w)\le5/9$.
+\item For an anchor record let $w$ be its designated core. If $u,v$
+are compatible cores and $A(w,w,u)=A(w,w,v)=5/9$, then
+$A(u,v,w)\le5/9$.
+\end{itemize}
+Both tests simply count ordered triples out of $27$, with threshold $15$.
+They are checked in \texttt{split/classify.py}. The case $u=v$ already
+follows from the derivative inequality.
+
+Apply induction to the two smaller-support endpoints in the decomposition.
+For a curvature leaf these are $y,z$ with
+$A(y,y,z)=A(y,z,z)=5/9$. Expand each endpoint into its pairwise
+compatible cores. Each summand of the mixed averages is bounded by $5/9$
+by the first test. Hence each with positive weight has equality,
+including the terms using the same core twice. Thus every core on one
+side is compatible with every core on the other. For an anchor record
+one endpoint is $w$. Denote the other by $y$. From $A(w,w,y)=5/9$
+every core $u$ used for $y$ satisfies $A(w,w,u)=5/9$. The second
+test applied to $A(w,y,y)=5/9$ now forces $A(w,u,u)=5/9$ for each
+such $u$. The base case of a single core is immediate.
+
+For a used core $u$, compatibility with all the other used cores gives
+$A(u,u,x)=5/9$. Since $x$ is positive and $A(u,u,e_i)\le5/9$,
+each of these last inequalities is an equality. Call such cores stationary
+on the support. Their union must cover the support. Counting records
+surviving these two necessary coverage tests gives
+\[
+\begin{array}{c|rrrrrr}
+\text{colours}&1&2&3&4&5&6\\ \hline
+\text{covered by cores}&0&0&1&2&35&4316\\
+\text{covered by stationary cores}&0&0&1&1&2&5 .
+\end{array}
+\]
+For eight of the nine surviving records the checker exhibits a map onto
+three groups and compares the cyclic rule on every multiset. The
+three-colour equality case gives the balance condition. The last
+record, in the arc and rainbow encoding of \texttt{split/README.md},
+is $(110715206,768827)$ as displayed above. It has just two stationary
+cores, $025$ and $134$. The checker verifies their compatibility, so
+the whole segment between them is optimal. It also checks admissibility
+directly on all four-colour multisets with repetitions. No two of its
+colours have identical links. Thus it cannot be a cyclic refinement.
+\end{proof}
+
+The six-class phenomenon has classical precedents. Simonovits
+\cite[p.~41]{S} describes Brown's one-parameter construction and the
+larger families of Kostochka. The classification here concerns a fixed
+multiset rule on the stated support. It makes no uniqueness assertion
+for general extremal hypergraphs.

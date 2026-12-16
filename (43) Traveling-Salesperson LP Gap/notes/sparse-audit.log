@@ -1,0 +1,42 @@
+OK n 6 k 3 blocks 2 extra 0 active 1 full 1 orbits 1 seconds 0.00 labelled 70 den {2: 1}
+OK n=6 k=3 points=1 denom<=2 three-unit=1 extra-double=0 terms=3 maxterms=3 maxmass=3 saturated=1 seconds=0.00
+OK n 7 k 4 blocks 4 extra 0 active 1 full 2 orbits 1 seconds 0.00 labelled 5670 den {2: 1}
+OK n=7 k=4 points=2 denom<=2 three-unit=0 extra-double=0 terms=6 maxterms=3 maxmass=3 saturated=2 seconds=0.00
+OK n 8 k 4 blocks 5 extra 1 active 3 full 13 orbits 4 seconds 0.00 labelled 19355 den {2: 4}
+OK n=8 k=4 points=13 denom<=2 three-unit=2 extra-double=0 terms=49 maxterms=5 maxmass=6 saturated=13 seconds=0.00
+OK n 8 k 5 blocks 33 extra 2 active 3 full 4 orbits 4 seconds 0.00 labelled 518000 den {2: 3, 3: 1}
+OK n=8 k=5 points=4 denom<=3 three-unit=0 extra-double=0 terms=20 maxterms=7 maxmass=18 saturated=4 seconds=0.00
+OK n 9 k 5 blocks 25 extra 3 active 8 full 19 orbits 14 seconds 0.01 labelled 3815910 den {2: 12, 3: 2}
+OK n=9 k=5 points=19 denom<=3 three-unit=1 extra-double=0 terms=108 maxterms=8 maxmass=45 saturated=18 seconds=0.00
+OK n 10 k 5 blocks 18 extra 3 active 11 full 93 orbits 26 seconds 0.00 labelled 11180820 den {2: 22, 3: 4}
+OK n=10 k=5 points=93 denom<=3 three-unit=13 extra-double=0 terms=484 maxterms=9 maxmass=46 saturated=85 seconds=0.00
+OK n 9 k 6 blocks 277 extra 12 active 16 full 21 orbits 18 seconds 0.01 labelled 59381280 den {2: 8, 3: 9, 4: 1}
+OK n=9 k=6 points=21 denom<=4 three-unit=0 extra-double=0 terms=160 maxterms=11 maxmass=63 saturated=17 seconds=0.00
+OK n 10 k 6 blocks 340 extra 22 active 73 full 146 orbits 125 seconds 0.00 labelled 686280420 den {2: 61, 3: 55, 4: 9}
+OK n=10 k=6 points=146 denom<=4 three-unit=4 extra-double=0 terms=959 maxterms=10 maxmass=99 saturated=133 seconds=0.00
+OK n 11 k 6 blocks 195 extra 19 active 95 full 391 orbits 294 seconds 0.02 labelled 4294243800 den {2: 159, 3: 117, 4: 18}
+OK n=11 k=6 points=391 denom<=4 three-unit=33 extra-double=0 terms=2731 maxterms=11 maxmass=155 saturated=351 seconds=0.07
+OK n 12 k 6 blocks 81 extra 13 active 52 full 629 orbits 279 seconds 0.13 labelled 11555272575 den {2: 171, 3: 88, 4: 20}
+OK n=12 k=6 points=629 denom<=4 three-unit=90 extra-double=0 terms=4187 maxterms=12 maxmass=164 saturated=559 seconds=0.01
+OK n 10 k 7 blocks 3387 extra 97 active 125 full 167 orbits 158 seconds 0.02 labelled 8610134400 den {2: 22, 3: 99, 4: 33, 5: 4}
+OK n=10 k=7 points=167 denom<=5 three-unit=0 extra-double=0 terms=1477 maxterms=13 maxmass=326 saturated=125 seconds=0.01
+OK n 11 k 7 blocks 4788 extra 194 active 782 full 1454 orbits 1372 seconds 0.14 labelled 136430651280 den {2: 252, 3: 824, 4: 259, 5: 33, 6: 4}
+OK n=11 k=7 points=1454 denom<=6 three-unit=16 extra-double=0 terms=12420 maxterms=14 maxmass=576 saturated=1135 seconds=0.41
+OK n 12 k 7 blocks 4111 extra 227 active 1590 full 5586 orbits 5050 seconds 0.06 labelled 1343211213960 den {2: 1224, 3: 2767, 4: 930, 5: 108, 6: 21}
+OK n=12 k=7 points=5586 denom<=6 three-unit=239 extra-double=0 terms=46334 maxterms=14 maxmass=534 saturated=4511 seconds=0.26
+OK n 13 k 7 blocks 1853 extra 146 active 1128 full 9479 orbits 7997 seconds 0.14 labelled 7651779510375 den {2: 2413, 3: 3949, 4: 1426, 5: 167, 6: 42}
+OK n=13 k=7 points=9479 denom<=6 three-unit=830 extra-double=0 terms=78053 maxterms=15 maxmass=502 saturated=7817 seconds=0.38
+OK n 14 k 7 blocks 480 extra 60 active 331 full 7850 orbits 4809 seconds 0.14 labelled 19506631814670 den {2: 1802, 3: 2048, 4: 825, 5: 102, 6: 32}
+OK n=14 k=7 points=7850 denom<=6 three-unit=1060 extra-double=28 terms=64812 maxterms=15 maxmass=545 saturated=6602 seconds=0.15
+OK n 11 k 8 blocks 49738 extra 878 active 1336 full 1841 orbits 1792 seconds 0.24 labelled 1557611655600 den {2: 58, 3: 1040, 4: 549, 5: 120, 6: 22, 7: 2, 8: 1}
+OK n=11 k=8 points=1841 denom<=8 three-unit=0 extra-double=0 terms=18611 maxterms=16 maxmass=1286 saturated=1183 seconds=0.08
+OK n 12 k 8 blocks 83588 extra 2011 active 10480 full 20278 orbits 19693 seconds 0.66 labelled 31411349519418 den {2: 978, 3: 10879, 4: 5974, 5: 1461, 6: 349, 7: 35, 8: 17}
+OK n=12 k=8 points=20278 denom<=8 three-unit=154 extra-double=0 terms=202522 maxterms=16 maxmass=4266 saturated=13384 seconds=0.77
+OK n 13 k 8 blocks 87666 extra 2780 active 28611 full 95211 orbits 91787 seconds 1.00 labelled 427336316837430 den {2: 7223, 3: 48353, 4: 27087, 5: 6857, 6: 1944, 7: 213, 8: 110}
+OK n=13 k=8 points=95211 denom<=8 three-unit=2107 extra-double=0 terms=926735 maxterms=16 maxmass=2536 saturated=67181 seconds=4.47
+OK n 14 k 8 blocks 57432 extra 2395 active 31486 full 232464 orbits 218809 seconds 2.07 labelled 3819510244104555 den {2: 25296, 3: 109012, 4: 62738, 5: 15757, 6: 5101, 7: 593, 8: 312}
+OK n=14 k=8 points=232464 denom<=8 three-unit=11289 extra-double=3 terms=2227409 maxterms=17 maxmass=2074 saturated=170266 seconds=11.30
+OK n 15 k 8 blocks 21008 extra 1178 active 14789 full 278934 orbits 254821 seconds 3.36 labelled 20467525071643650 den {2: 40382, 3: 118768, 4: 70256, 5: 17660, 6: 6548, 7: 782, 8: 425}
+OK n=15 k=8 points=278934 denom<=8 three-unit=23440 extra-double=242 terms=2680912 maxterms=16 maxmass=2152 saturated=210174 seconds=13.71
+OK n 16 k 8 blocks 3874 extra 333 active 2852 full 148725 orbits 114847 seconds 5.08 labelled 50262958713792825 den {2: 24240, 3: 49177, 4: 29987, 5: 7543, 6: 3254, 7: 403, 8: 243}
+OK n=16 k=8 points=148725 denom<=8 three-unit=17434 extra-double=1034 terms=1445183 maxterms=17 maxmass=1752 saturated=115679 seconds=13.84

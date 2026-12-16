@@ -1,0 +1,641 @@
+theorem Network.Subcubic.prescribed_packing :
+  forall {V E : Type 0} {G : Network.Subcubic V E},
+  Network.Catalog V → (forall (M : Network.Catalog E),
+  Network.Subcubic.Connected G → Not (Network.Subcubic.Exceptional G) → (forall {r :
+      V → List Network.Hue},
+  Network.Subcubic.Reserves G r → (forall {f : Network.Paint E},
+  Network.Subcubic.Proper G f → Network.Subcubic.Optimal G M f → Network.Subcubic.Avoids G r
+      f →
+  Exists
+    (fun (g : Network.Paint E) =>
+    And (Network.Subcubic.LinePacking G g)
+      (And (Network.Subcubic.FullEnds G g)
+        (And (Network.Subcubic.Optimal G M g) (Network.Subcubic.Avoids G r g))))))) :=
+  _
+
+theorem Network.Subcubic.fixed_edges :
+  forall {V E : Type 0} {G : Network.Subcubic V E},
+  Network.Catalog V → (forall (M : Network.Catalog E),
+  Network.Subcubic.Connected G → Not (Network.Subcubic.Exceptional G) → (forall {S :
+      E → Sort 0} {f : Network.Paint E},
+  Network.Subcubic.Proper G f → Network.Subcubic.OffOptimal G S M f → Exists
+    (fun (g : Network.Paint E) =>
+    And (Network.Subcubic.LinePacking G g)
+      (And (Network.Subcubic.FullEnds G g)
+        (And (Network.Subcubic.Optimal G M g)
+          (And (forall (e : E), S e → Eq (g e) (f e)) (Network.Subcubic.Protected G S g))))))) :=
+  _
+
+theorem Network.Subcubic.bridge_packing :
+  forall {V E : Type 0} {G : Network.Subcubic V E},
+  Network.Catalog V → (forall (M : Network.Catalog E),
+  Network.Subcubic.Connected G → Exists (fun (e : E) => Network.Subcubic.Bridge G e) →
+  (forall {f : Network.Paint E},
+  Network.Subcubic.Proper G f → Network.Subcubic.Optimal G M f → Exists
+    (fun (g : Network.Paint E) =>
+    And (Network.Subcubic.LinePacking G g)
+      (And (Network.Subcubic.FullEnds G g)
+        (And (Network.Subcubic.Optimal G M g)
+          (And (forall (e : E), Network.Subcubic.Bridge G e → Eq (g e) (f e))
+            (Network.Subcubic.Protected G (Network.Subcubic.Bridge G) g))))))) :=
+  _
+
+theorem Network.Subcubic.minimum_packing :
+  forall {V E : Type 0} {G : Network.Subcubic V E},
+  Network.Catalog V → (forall (M : Network.Catalog E),
+  Network.Subcubic.Connected G → Not (Network.Subcubic.Exceptional G) → Exists
+    (fun (f : Network.Paint E) =>
+    And (Network.Subcubic.LinePacking G f)
+      (And (Network.Subcubic.FullEnds G f) (Network.Subcubic.Optimal G M f)))) :=
+  _
+
+theorem Network.Subcubic.root_packing :
+  forall {V E : Type 0} {G : Network.Subcubic V E},
+  Network.Catalog V → (forall (M : Network.Catalog E),
+  Network.Subcubic.Connected G → (forall (x : V),
+  LE.le (List.length (Network.Subcubic.row G x)) (OfNat.ofNat 2) → Exists
+    (fun (f : Network.Paint E) =>
+    And (Network.Subcubic.LinePacking G f)
+      (And (Network.Subcubic.FullEnds G f)
+        (And (Network.Subcubic.Optimal G M f) (Network.Subcubic.Avoid G x f)))))) :=
+  _
+
+theorem Network.Subcubic.assigned_packing :
+  forall {V E : Type 0} {G : Network.Subcubic V E},
+  Network.Catalog V → (forall (M : Network.Catalog E),
+  Network.Subcubic.Connected G → (forall {S : E → Sort 0} {U : V → Sort 0},
+  (forall (d : E), S d → Network.Subcubic.Bridge G d) → Exists
+      (fun (val._@.Init.Data.Option.Basic.18944134._hygCtx._hyg.106 : E) =>
+      S val._@.Init.Data.Option.Basic.18944134._hygCtx._hyg.106) →
+  Network.Subcubic.Assigned G S U → Exists
+    (fun (g : Network.Paint E) =>
+    And (Network.Subcubic.LinePacking G g)
+      (And (Network.Subcubic.FullEnds G g)
+        (And (Network.Subcubic.Optimal G M g)
+          (And (Network.Subcubic.Protected G S g)
+            (forall (x : V), U x → Network.Subcubic.Avoid G x g))))))) :=
+  _
+
+theorem Network.Subcubic.root_with_colors :
+  forall {V E : Type 0} {G : Network.Subcubic V E},
+  Network.Catalog V → (forall (M : Network.Catalog E),
+  Network.Subcubic.Connected G → (forall (x : V),
+  LE.le (List.length (Network.Subcubic.row G x)) (OfNat.ofNat 2) → (forall {r :
+      V → List Network.Hue},
+  Network.Subcubic.Reserves G r → (forall {f : Network.Paint E},
+  Network.Subcubic.Proper G f → Network.Subcubic.Optimal G M f → Network.Subcubic.Avoids G r
+      f →
+  Exists
+    (fun (g : Network.Paint E) =>
+    And (Network.Subcubic.LinePacking G g)
+      (And (Network.Subcubic.FullEnds G g)
+        (And (Network.Subcubic.Optimal G M g)
+          (And (Network.Subcubic.Avoids G r g) (Network.Subcubic.Avoid G x g))))))))) :=
+  _
+
+theorem Network.Subcubic.fixed_with_roots :
+  forall {V E : Type 0} {G : Network.Subcubic V E},
+  Network.Catalog V → (forall (M : Network.Catalog E),
+  Network.Subcubic.Connected G → (forall {S : E → Sort 0} {U : V → Sort 0},
+  Exists (fun (h : E) => S h) → Network.Subcubic.Assigned G S U → (forall {f : Network.Paint E},
+  Network.Subcubic.Proper G f → Network.Subcubic.OffOptimal G S M f → Exists
+    (fun (g : Network.Paint E) =>
+    And (Network.Subcubic.LinePacking G g)
+      (And (Network.Subcubic.FullEnds G g)
+        (And (Network.Subcubic.Optimal G M g)
+          (And (forall (e : E), S e → Eq (g e) (f e))
+            (And (Network.Subcubic.Protected G S g)
+              (forall (x : V), U x → Network.Subcubic.Avoid G x g))))))))) :=
+  _
+
+theorem Network.Subcubic.specified_with_colors :
+  forall {V E : Type 0} {G : Network.Subcubic V E},
+  Network.Catalog V → (forall (M : Network.Catalog E),
+  Network.Subcubic.Connected G → (forall {d : E},
+  Network.Subcubic.Bridge G d → (forall {u : Network.Paint E},
+  Network.Subcubic.Proper G u → Network.Subcubic.Optimal G M u → Exists
+    (fun (f : Network.Paint E) =>
+    And (Network.Subcubic.LinePacking G f)
+      (And (Network.Subcubic.FullEnds G f)
+        (And (Network.Subcubic.Optimal G M f)
+          (And (forall (e : E), Network.Subcubic.Bridge G e → Eq (f e) (u e))
+            (And (Network.Subcubic.Protected G (Network.Subcubic.Bridge G) f)
+              (And
+                (forall (x : V),
+                Membership.mem (Network.Subcubic.row G x) d → Network.Subcubic.Avoid G x f)
+                (forall (e : E),
+                Network.Subcubic.Bridge G e → Exists
+                  (fun (x : V) =>
+                  And (Membership.mem (Network.Subcubic.row G x) e)
+                    (Network.Subcubic.Avoid G x f)))))))))))) :=
+  _
+
+theorem Network.Subcubic.specified_bridge :
+  forall {V E : Type 0} {G : Network.Subcubic V E},
+  Network.Catalog V → (forall (M : Network.Catalog E),
+  Network.Subcubic.Connected G → (forall {d : E},
+  Network.Subcubic.Bridge G d → Exists
+    (fun (f : Network.Paint E) =>
+    And (Network.Subcubic.LinePacking G f)
+      (And (Network.Subcubic.FullEnds G f)
+        (And (Network.Subcubic.Optimal G M f)
+          (And (Network.Subcubic.Protected G (Network.Subcubic.Bridge G) f)
+            (And
+              (forall (x : V),
+              Membership.mem (Network.Subcubic.row G x) d → Network.Subcubic.Avoid G x f)
+              (forall (e : E),
+              Network.Subcubic.Bridge G e → Exists
+                (fun (x : V) =>
+                And (Membership.mem (Network.Subcubic.row G x) e)
+                  (Network.Subcubic.Avoid G x f)))))))))) :=
+  _
+
+theorem Network.Subcubic.characterization :
+  forall {V E : Type 0} {G : Network.Subcubic V E},
+  Network.Catalog V → Network.Catalog E → Network.Subcubic.Connected G → Iff
+    (Exists (fun (f : Network.Paint E) => Network.Subcubic.LinePacking G f))
+    (Not (Network.Subcubic.Exceptional G)) :=
+  _
+
+theorem Network.Subcubic.gastineau_togni :
+  forall {V E : Type 0} {G : Network.Subcubic V E},
+  Network.Catalog V → Network.Catalog E → Network.Subcubic.Connected G →
+  Network.Subcubic.Cubic G → Not (Network.Subcubic.Petersen G) → Not
+      (Network.Subcubic.Tietze G) →
+  Exists (fun (f : Network.Paint E) => Network.Subcubic.LinePacking G f) :=
+  _
+
+theorem CubicPacking.prescribed_packing :
+  forall {V : Type 0} [inst._@.MathlibPacking.48254042._hygCtx._hyg.3 : Fintype V]
+    [inst._@.MathlibPacking.48254042._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.MathlibPacking.48254042._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  SimpleGraph.Connected G → (forall (x : V), LE.le (SimpleGraph.degree G x) (OfNat.ofNat 3)) →
+  Not (Nonempty (SimpleGraph.Iso G CubicPacking.Petersen)) → Not
+      (Nonempty (SimpleGraph.Iso G CubicPacking.Tietze)) →
+  (forall (R : V → Finset (Fin (OfNat.ofNat 3))),
+  (forall (x : V), Eq (Finset.card (R x)) (HSub.hSub (OfNat.ofNat 3) (SimpleGraph.degree G x))) →
+  (forall (f : Set.Elem (SimpleGraph.edgeSet G) → Fin (OfNat.ofNat 4)),
+  CubicPacking.Partial G f → Eq (CubicPacking.Count G f) (CubicPacking.resistance G) →
+  CubicPacking.Avoids G R f → Exists
+    (fun (g : Set.Elem (SimpleGraph.edgeSet G) → Fin (OfNat.ofNat 4)) =>
+    And (CubicPacking.Packing G g)
+      (And (CubicPacking.Full G g)
+        (And (Eq (CubicPacking.Count G g) (CubicPacking.resistance G))
+          (CubicPacking.Avoids G R g)))))) :=
+  _
+
+theorem CubicPacking.fixed_edges :
+  forall {V : Type 0} [inst._@.MathlibPacking.2643803801._hygCtx._hyg.3 : Fintype V]
+    [inst._@.MathlibPacking.2643803801._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.MathlibPacking.2643803801._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  SimpleGraph.Connected G → (forall (x : V), LE.le (SimpleGraph.degree G x) (OfNat.ofNat 3)) →
+  Not (Nonempty (SimpleGraph.Iso G CubicPacking.Petersen)) → Not
+      (Nonempty (SimpleGraph.Iso G CubicPacking.Tietze)) →
+  (forall (S : Set (Set.Elem (SimpleGraph.edgeSet G))),
+  Eq (CubicPacking.afterDeleting G S) (CubicPacking.resistance G) → (forall (f :
+      Set.Elem (SimpleGraph.edgeSet G) → Fin (OfNat.ofNat 4)),
+  CubicPacking.Partial G f → Eq (CubicPacking.Count G f) (CubicPacking.resistance G) → Exists
+    (fun (g : Set.Elem (SimpleGraph.edgeSet G) → Fin (OfNat.ofNat 4)) =>
+    And (CubicPacking.Packing G g)
+      (And (CubicPacking.Full G g)
+        (And (Eq (CubicPacking.Count G g) (CubicPacking.resistance G))
+          (And
+            (forall (e : Set.Elem (SimpleGraph.edgeSet G)), Membership.mem S e → Eq (g e) (f e))
+            (forall (e : Set.Elem (SimpleGraph.edgeSet G)),
+            Membership.mem S e → (forall (d : Set.Elem (SimpleGraph.edgeSet G)) (x : V),
+            Membership.mem (Subtype.val e) x → Membership.mem (Subtype.val d) x → Ne (g d)
+              (OfNat.ofNat 3))))))))) :=
+  _
+
+theorem CubicPacking.bridge_packing :
+  forall {V : Type 0} [inst._@.MathlibPacking.310937010._hygCtx._hyg.3 : Fintype V]
+    [inst._@.MathlibPacking.310937010._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.MathlibPacking.310937010._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  SimpleGraph.Connected G → (forall (x : V), LE.le (SimpleGraph.degree G x) (OfNat.ofNat 3)) →
+  Exists (fun (e : Sym2 V) => SimpleGraph.IsBridge G e) → (forall (f :
+      Set.Elem (SimpleGraph.edgeSet G) → Fin (OfNat.ofNat 4)),
+  CubicPacking.Partial G f → Eq (CubicPacking.Count G f) (CubicPacking.resistance G) → Exists
+    (fun (g : Set.Elem (SimpleGraph.edgeSet G) → Fin (OfNat.ofNat 4)) =>
+    And (CubicPacking.Packing G g)
+      (And (CubicPacking.Full G g)
+        (And (Eq (CubicPacking.Count G g) (CubicPacking.resistance G))
+          (And
+            (forall (e : Set.Elem (SimpleGraph.edgeSet G)),
+            SimpleGraph.IsBridge G (Subtype.val e) → Eq (g e) (f e))
+            (forall (e d : Set.Elem (SimpleGraph.edgeSet G)),
+            SimpleGraph.IsBridge G (Subtype.val e) → (forall (x : V),
+            Membership.mem (Subtype.val e) x → Membership.mem (Subtype.val d) x → Ne (g d)
+              (OfNat.ofNat 3)))))))) :=
+  _
+
+theorem CubicPacking.minimum_packing :
+  forall {V : Type 0} [inst._@.MathlibPacking.2474480945._hygCtx._hyg.3 : Fintype V]
+    [inst._@.MathlibPacking.2474480945._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.MathlibPacking.2474480945._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  SimpleGraph.Connected G → (forall (x : V), LE.le (SimpleGraph.degree G x) (OfNat.ofNat 3)) →
+  Not (Nonempty (SimpleGraph.Iso G CubicPacking.Petersen)) → Not
+      (Nonempty (SimpleGraph.Iso G CubicPacking.Tietze)) →
+  Exists
+    (fun (f : Set.Elem (SimpleGraph.edgeSet G) → Fin (OfNat.ofNat 4)) =>
+    And (CubicPacking.Packing G f)
+      (And (CubicPacking.Full G f)
+        (forall (g : Set.Elem (SimpleGraph.edgeSet G) → Fin (OfNat.ofNat 4)),
+        CubicPacking.Partial G g → LE.le (CubicPacking.Count G f) (CubicPacking.Count G g)))) :=
+  _
+
+theorem CubicPacking.root_packing :
+  forall {V : Type 0} [inst._@.MathlibPacking.4158223781._hygCtx._hyg.3 : Fintype V]
+    [inst._@.MathlibPacking.4158223781._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.MathlibPacking.4158223781._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  SimpleGraph.Connected G → (forall (x : V), LE.le (SimpleGraph.degree G x) (OfNat.ofNat 3)) →
+  (forall (x : V),
+  LE.le (SimpleGraph.degree G x) (OfNat.ofNat 2) → Exists
+    (fun (f : Set.Elem (SimpleGraph.edgeSet G) → Fin (OfNat.ofNat 4)) =>
+    And (CubicPacking.Packing G f)
+      (And (CubicPacking.Full G f)
+        (And (Eq (CubicPacking.Count G f) (CubicPacking.resistance G))
+          (CubicPacking.ClearAt G x f))))) :=
+  _
+
+theorem CubicPacking.assigned_packing :
+  forall {V : Type 0} [inst._@.MathlibPacking.131388333._hygCtx._hyg.3 : Fintype V]
+    [inst._@.MathlibPacking.131388333._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.MathlibPacking.131388333._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  SimpleGraph.Connected G → (forall (x : V), LE.le (SimpleGraph.degree G x) (OfNat.ofNat 3)) →
+  (forall (S : Set (Set.Elem (SimpleGraph.edgeSet G))),
+  (forall (e : Set.Elem (SimpleGraph.edgeSet G)),
+    Membership.mem S e → SimpleGraph.IsBridge G (Subtype.val e)) →
+  Set.Nonempty S → (forall (U : Set V),
+  (forall (x : V),
+    Membership.mem U x → Or (LE.le (SimpleGraph.degree G x) (OfNat.ofNat 2))
+      (Exists
+        (fun (e : Set.Elem (SimpleGraph.edgeSet G)) =>
+        And (Membership.mem S e) (Membership.mem (Subtype.val e) x)))) →
+  (forall (x : V),
+    Membership.mem U x → (forall (y : V),
+    Membership.mem U y → Ne x y → Not
+      (SimpleGraph.Reachable (SDiff.sdiff G (SimpleGraph.fromEdgeSet (Set.image Subtype.val S))) x
+        y))) →
+  Exists
+    (fun (f : Set.Elem (SimpleGraph.edgeSet G) → Fin (OfNat.ofNat 4)) =>
+    And (CubicPacking.Packing G f)
+      (And (CubicPacking.Full G f)
+        (And (Eq (CubicPacking.Count G f) (CubicPacking.resistance G))
+          (And (forall (x : V), Membership.mem U x → CubicPacking.ClearAt G x f)
+            (forall (e : Set.Elem (SimpleGraph.edgeSet G)),
+            Membership.mem S e → (forall (d : Set.Elem (SimpleGraph.edgeSet G)) (x : V),
+            Membership.mem (Subtype.val e) x → Membership.mem (Subtype.val d) x → Ne (f d)
+              (OfNat.ofNat 3))))))))) :=
+  _
+
+theorem CubicPacking.root_with_colors :
+  forall {V : Type 0} [inst._@.MathlibPacking.1264425379._hygCtx._hyg.3 : Fintype V]
+    [inst._@.MathlibPacking.1264425379._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.MathlibPacking.1264425379._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  SimpleGraph.Connected G → (forall (x : V), LE.le (SimpleGraph.degree G x) (OfNat.ofNat 3)) →
+  (forall (x : V),
+  LE.le (SimpleGraph.degree G x) (OfNat.ofNat 2) → (forall (R :
+      V → Finset (Fin (OfNat.ofNat 3))),
+  (forall (x : V), Eq (Finset.card (R x)) (HSub.hSub (OfNat.ofNat 3) (SimpleGraph.degree G x))) →
+  (forall (f : Set.Elem (SimpleGraph.edgeSet G) → Fin (OfNat.ofNat 4)),
+  CubicPacking.Partial G f → Eq (CubicPacking.Count G f) (CubicPacking.resistance G) →
+  CubicPacking.Avoids G R f → Exists
+    (fun (g : Set.Elem (SimpleGraph.edgeSet G) → Fin (OfNat.ofNat 4)) =>
+    And (CubicPacking.Packing G g)
+      (And (CubicPacking.Full G g)
+        (And (Eq (CubicPacking.Count G g) (CubicPacking.resistance G))
+          (And (CubicPacking.Avoids G R g) (CubicPacking.ClearAt G x g)))))))) :=
+  _
+
+theorem CubicPacking.fixed_with_roots :
+  forall {V : Type 0} [inst._@.MathlibPacking.2816838003._hygCtx._hyg.3 : Fintype V]
+    [inst._@.MathlibPacking.2816838003._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.MathlibPacking.2816838003._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  SimpleGraph.Connected G → (forall (x : V), LE.le (SimpleGraph.degree G x) (OfNat.ofNat 3)) →
+  (forall (S : Set (Set.Elem (SimpleGraph.edgeSet G))),
+  Eq (CubicPacking.afterDeleting G S) (CubicPacking.resistance G) → Set.Nonempty S →
+  (forall (U : Set V),
+  (forall (x : V),
+    Membership.mem U x → Or (LE.le (SimpleGraph.degree G x) (OfNat.ofNat 2))
+      (Exists
+        (fun (e : Set.Elem (SimpleGraph.edgeSet G)) =>
+        And (Membership.mem S e) (Membership.mem (Subtype.val e) x)))) →
+  (forall (x : V),
+    Membership.mem U x → (forall (y : V),
+    Membership.mem U y → Ne x y → Not
+      (SimpleGraph.Reachable (SDiff.sdiff G (SimpleGraph.fromEdgeSet (Set.image Subtype.val S))) x
+        y))) →
+  (forall (f : Set.Elem (SimpleGraph.edgeSet G) → Fin (OfNat.ofNat 4)),
+  CubicPacking.Partial G f → Eq (CubicPacking.Count G f) (CubicPacking.resistance G) → Exists
+    (fun (g : Set.Elem (SimpleGraph.edgeSet G) → Fin (OfNat.ofNat 4)) =>
+    And (CubicPacking.Packing G g)
+      (And (CubicPacking.Full G g)
+        (And (Eq (CubicPacking.Count G g) (CubicPacking.resistance G))
+          (And
+            (forall (e : Set.Elem (SimpleGraph.edgeSet G)), Membership.mem S e → Eq (g e) (f e))
+            (And (forall (x : V), Membership.mem U x → CubicPacking.ClearAt G x g)
+              (forall (e : Set.Elem (SimpleGraph.edgeSet G)),
+              Membership.mem S e → (forall (d : Set.Elem (SimpleGraph.edgeSet G)) (x : V),
+              Membership.mem (Subtype.val e) x → Membership.mem (Subtype.val d) x → Ne (g d)
+                (OfNat.ofNat 3))))))))))) :=
+  _
+
+theorem CubicPacking.specified_with_colors :
+  forall {V : Type 0} [inst._@.MathlibPacking.728456100._hygCtx._hyg.3 : Fintype V]
+    [inst._@.MathlibPacking.728456100._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.MathlibPacking.728456100._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  SimpleGraph.Connected G → (forall (x : V), LE.le (SimpleGraph.degree G x) (OfNat.ofNat 3)) →
+  (forall (d : Set.Elem (SimpleGraph.edgeSet G)),
+  SimpleGraph.IsBridge G (Subtype.val d) → (forall (u :
+      Set.Elem (SimpleGraph.edgeSet G) → Fin (OfNat.ofNat 4)),
+  CubicPacking.Partial G u → Eq (CubicPacking.Count G u) (CubicPacking.resistance G) → Exists
+    (fun (f : Set.Elem (SimpleGraph.edgeSet G) → Fin (OfNat.ofNat 4)) =>
+    And (CubicPacking.Packing G f)
+      (And (CubicPacking.Full G f)
+        (And (Eq (CubicPacking.Count G f) (CubicPacking.resistance G))
+          (And
+            (forall (e : Set.Elem (SimpleGraph.edgeSet G)),
+            SimpleGraph.IsBridge G (Subtype.val e) → Eq (f e) (u e))
+            (And (forall (x : V), Membership.mem (Subtype.val d) x → CubicPacking.ClearAt G x f)
+              (And
+                (forall (e : Set.Elem (SimpleGraph.edgeSet G)),
+                SimpleGraph.IsBridge G (Subtype.val e) → Exists
+                  (fun (x : V) =>
+                  And (Membership.mem (Subtype.val e) x) (CubicPacking.ClearAt G x f)))
+                (forall (e a : Set.Elem (SimpleGraph.edgeSet G)),
+                SimpleGraph.IsBridge G (Subtype.val e) → (forall (x : V),
+                Membership.mem (Subtype.val e) x → Membership.mem (Subtype.val a) x → Ne (f a)
+                  (OfNat.ofNat 3))))))))))) :=
+  _
+
+theorem CubicPacking.specified_bridge :
+  forall {V : Type 0} [inst._@.MathlibPacking.1227766276._hygCtx._hyg.3 : Fintype V]
+    [inst._@.MathlibPacking.1227766276._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.MathlibPacking.1227766276._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  SimpleGraph.Connected G → (forall (x : V), LE.le (SimpleGraph.degree G x) (OfNat.ofNat 3)) →
+  (forall (d : Set.Elem (SimpleGraph.edgeSet G)),
+  SimpleGraph.IsBridge G (Subtype.val d) → Exists
+    (fun (f : Set.Elem (SimpleGraph.edgeSet G) → Fin (OfNat.ofNat 4)) =>
+    And (CubicPacking.Packing G f)
+      (And (CubicPacking.Full G f)
+        (And (Eq (CubicPacking.Count G f) (CubicPacking.resistance G))
+          (And (forall (x : V), Membership.mem (Subtype.val d) x → CubicPacking.ClearAt G x f)
+            (And
+              (forall (e : Set.Elem (SimpleGraph.edgeSet G)),
+              SimpleGraph.IsBridge G (Subtype.val e) → Exists
+                (fun (x : V) =>
+                And (Membership.mem (Subtype.val e) x) (CubicPacking.ClearAt G x f)))
+              (forall (e a : Set.Elem (SimpleGraph.edgeSet G)),
+              SimpleGraph.IsBridge G (Subtype.val e) → (forall (x : V),
+              Membership.mem (Subtype.val e) x → Membership.mem (Subtype.val a) x → Ne (f a)
+                (OfNat.ofNat 3))))))))) :=
+  _
+
+theorem CubicPacking.characterization :
+  forall {V : Type 0} [inst._@.MathlibPacking.1681335628._hygCtx._hyg.3 : Fintype V]
+    [inst._@.MathlibPacking.1681335628._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.MathlibPacking.1681335628._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  SimpleGraph.Connected G → (forall (x : V), LE.le (SimpleGraph.degree G x) (OfNat.ofNat 3)) →
+  Iff
+    (Exists
+      (fun (f : Set.Elem (SimpleGraph.edgeSet G) → Fin (OfNat.ofNat 4)) =>
+      CubicPacking.Packing G f))
+    (And (Not (Nonempty (SimpleGraph.Iso G CubicPacking.Petersen)))
+      (Not (Nonempty (SimpleGraph.Iso G CubicPacking.Tietze)))) :=
+  _
+
+theorem CubicPacking.gastineau_togni :
+  forall {V : Type 0} [inst._@.MathlibPacking.1077053270._hygCtx._hyg.3 : Fintype V]
+    [inst._@.MathlibPacking.1077053270._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.MathlibPacking.1077053270._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  SimpleGraph.Connected G → SimpleGraph.IsRegularOfDegree G (OfNat.ofNat 3) → Not
+      (Nonempty (SimpleGraph.Iso G CubicPacking.Petersen)) →
+  Not (Nonempty (SimpleGraph.Iso G CubicPacking.Tietze)) → Exists
+    (fun (f : Set.Elem (SimpleGraph.edgeSet G) → Fin (OfNat.ofNat 4)) =>
+    And
+      (forall {{e d : Set.Elem (SimpleGraph.edgeSet G)}},
+      SimpleGraph.Adj (SimpleGraph.lineGraph G) e d → Eq (f e) (f d) → Eq (f e) (OfNat.ofNat 3))
+      (forall {{e d : Set.Elem (SimpleGraph.edgeSet G)}},
+      Ne e d → Eq (f e) (OfNat.ofNat 3) → Eq (f d) (OfNat.ofNat 3) → LE.le (OfNat.ofNat 4)
+        (SimpleGraph.dist (SimpleGraph.lineGraph G) e d))) :=
+  _
+
+theorem CubicPacking.above_twelve :
+  forall {V : Type 0} [inst._@.MathlibPacking.3149654193._hygCtx._hyg.3 : Fintype V]
+    [inst._@.MathlibPacking.3149654193._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.MathlibPacking.3149654193._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  SimpleGraph.Connected G → SimpleGraph.IsRegularOfDegree G (OfNat.ofNat 3) → LT.lt
+      (OfNat.ofNat 12) (Fintype.card V) →
+  Exists
+    (fun (f : Set.Elem (SimpleGraph.edgeSet G) → Fin (OfNat.ofNat 4)) =>
+    CubicPacking.Packing G f) :=
+  _
+
+theorem CubicPacking.bridge_resistance :
+  forall {V : Type 0} [inst._@.MathlibPacking.4167094812._hygCtx._hyg.3 : Fintype V]
+    [inst._@.MathlibPacking.4167094812._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.MathlibPacking.4167094812._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  (forall (x : V), LE.le (SimpleGraph.degree G x) (OfNat.ofNat 3)) → (forall (S :
+      Set (Set.Elem (SimpleGraph.edgeSet G))),
+  (forall (e : Set.Elem (SimpleGraph.edgeSet G)),
+    Membership.mem S e → SimpleGraph.IsBridge G (Subtype.val e)) →
+  Eq (CubicPacking.afterDeleting G S) (CubicPacking.resistance G)) :=
+  _
+
+theorem CubicPacking.cycle_rank :
+  forall {V : Type 0} [inst._@.CycleRank.1502773009._hygCtx._hyg.3 : Fintype V]
+    [inst._@.CycleRank.1502773009._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.CycleRank.1502773009._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  SimpleGraph.Connected G → (forall (x : V), LE.le (SimpleGraph.degree G x) (OfNat.ofNat 3)) →
+  LE.le (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) (CubicPacking.resistance G)) (Fintype.card V))
+    (HAdd.hAdd (Fintype.card (Set.Elem (SimpleGraph.edgeSet G))) (OfNat.ofNat 1)) :=
+  _
+
+theorem CubicPacking.cubic_resistance :
+  forall {V : Type 0} [inst._@.CycleRank.3664098027._hygCtx._hyg.3 : Fintype V]
+    [inst._@.CycleRank.3664098027._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.CycleRank.3664098027._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  SimpleGraph.Connected G → SimpleGraph.IsRegularOfDegree G (OfNat.ofNat 3) → LE.le
+    (HMul.hMul (OfNat.ofNat 6) (CubicPacking.resistance G))
+    (HAdd.hAdd (Fintype.card V) (OfNat.ofNat 2)) :=
+  _
+
+theorem CubicPacking.bounded_packing :
+  forall {V : Type 0} [inst._@.CycleRank.2438957473._hygCtx._hyg.3 : Fintype V]
+    [inst._@.CycleRank.2438957473._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.CycleRank.2438957473._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  SimpleGraph.Connected G → SimpleGraph.IsRegularOfDegree G (OfNat.ofNat 3) → Not
+      (Nonempty (SimpleGraph.Iso G CubicPacking.Petersen)) →
+  Not (Nonempty (SimpleGraph.Iso G CubicPacking.Tietze)) → Exists
+    (fun (f : Set.Elem (SimpleGraph.edgeSet G) → Fin (OfNat.ofNat 4)) =>
+    And (CubicPacking.Partial G f)
+      (And
+        (forall {{e d : Set.Elem (SimpleGraph.edgeSet G)}},
+        Ne e d → Eq (f e) (OfNat.ofNat 3) → Eq (f d) (OfNat.ofNat 3) → LE.le (OfNat.ofNat 4)
+          (SimpleGraph.dist (SimpleGraph.lineGraph G) e d))
+        (And (Eq (CubicPacking.Count G f) (CubicPacking.resistance G))
+          (LE.le (HMul.hMul (OfNat.ofNat 6) (CubicPacking.Count G f))
+            (HAdd.hAdd (Fintype.card V) (OfNat.ofNat 2)))))) :=
+  _
+
+theorem CubicPacking.bridgeless_bound :
+  forall {V : Type 0} [inst._@.Bridgeless.2596537300._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Bridgeless.2596537300._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.Bridgeless.2596537300._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  SimpleGraph.Connected G → (forall (x : V), LE.le (SimpleGraph.degree G x) (OfNat.ofNat 3)) →
+  (forall (e : Sym2 V), Not (SimpleGraph.IsBridge G e)) → Not
+      (Nonempty (SimpleGraph.Iso G CubicPacking.Petersen)) →
+  And
+    (LE.le (HMul.hMul (OfNat.ofNat 6) (CubicPacking.resistance G))
+      (HAdd.hAdd (Fintype.card V) (OfNat.ofNat 1)))
+    (LE.le (HAdd.hAdd (Fintype.card V) (OfNat.ofNat 3))
+        (Fintype.card (Set.Elem (SimpleGraph.edgeSet G))) →
+    LE.le (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) (CubicPacking.resistance G)) (Fintype.card V))
+      (Fintype.card (Set.Elem (SimpleGraph.edgeSet G)))) :=
+  _
+
+theorem CubicPacking.eight_ninths :
+  forall {V : Type 0} [inst._@.Bridgeless.4050538636._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Bridgeless.4050538636._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.Bridgeless.4050538636._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  SimpleGraph.Connected G → SimpleGraph.IsRegularOfDegree G (OfNat.ofNat 3) → (forall (e :
+        Sym2 V),
+    Not (SimpleGraph.IsBridge G e)) →
+  Not (Nonempty (SimpleGraph.Iso G CubicPacking.Petersen)) → And
+    (LE.le (HMul.hMul (OfNat.ofNat 6) (CubicPacking.resistance G)) (Fintype.card V))
+    (LE.le (HMul.hMul (OfNat.ofNat 9) (CubicPacking.resistance G))
+      (Fintype.card (Set.Elem (SimpleGraph.edgeSet G)))) :=
+  _
+
+theorem CubicPacking.small_cut :
+  forall {V : Type 0} [inst._@.SmallCuts.3963564534._hygCtx._hyg.3 : Fintype V]
+    [inst._@.SmallCuts.3963564534._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.SmallCuts.3963564534._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)]
+    (bound : (forall (x : V), LE.le (SimpleGraph.degree G x) (OfNat.ofNat 3))) {n : Nat}
+    (D : Network.Subcubic.Cut (CubicPacking.Proof.model G _) n),
+  Or (Eq n (OfNat.ofNat 2)) (Eq n (OfNat.ofNat 3)) → Eq (CubicPacking.resistance G)
+    (HAdd.hAdd
+      (HAdd.hAdd (Network.Subcubic.Cut.best D Bool.false) (Network.Subcubic.Cut.best D Bool.true))
+      (ite (Network.Subcubic.Cut.Compatible D) (OfNat.ofNat 0) (OfNat.ofNat 1))) :=
+  _
+
+theorem Network.Subcubic.Cut.formula :
+  forall {V E : Type 0} [inst._@.SmallCuts.133941262._hygCtx._hyg.4 : Fintype E] {n : Nat}
+    {G : Network.Subcubic V E} (D : Network.Subcubic.Cut G n),
+  Or (Eq n (OfNat.ofNat 2)) (Eq n (OfNat.ofNat 3)) → (forall (M : Network.Catalog E)
+    {f : Network.Paint E},
+  Network.Subcubic.Proper G f → Network.Subcubic.Optimal G M f → Eq (Network.Catalog.cost M f)
+    (HAdd.hAdd
+      (HAdd.hAdd (Network.Subcubic.Cut.best D Bool.false) (Network.Subcubic.Cut.best D Bool.true))
+      (ite (Network.Subcubic.Cut.Compatible D) (OfNat.ofNat 0) (OfNat.ofNat 1)))) :=
+  _
+
+theorem Network.Subcubic.Cut.realize :
+  forall {V E : Type 0} [inst._@.SmallCuts.2474384835._hygCtx._hyg.4 : Fintype E] {n : Nat}
+    {G : Network.Subcubic V E} (D : Network.Subcubic.Cut G n),
+  Network.Catalog V → (forall (M : Network.Catalog E),
+  Network.Subcubic.Connected G → LT.lt (OfNat.ofNat 0) n → (forall (u : Fin n → Network.Hue),
+  Network.Subcubic.Cut.Allows D Bool.false u → Network.Subcubic.Cut.Allows D Bool.true u →
+  Exists
+    (fun (g : Network.Paint E) =>
+    And (Network.Subcubic.LinePacking G g)
+      (And (Network.Subcubic.FullEnds G g)
+        (And (Network.Subcubic.Optimal G M g)
+          (And
+            (Eq (Network.Catalog.cost M g)
+              (HAdd.hAdd (Network.Subcubic.Cut.best D Bool.false)
+                (Network.Subcubic.Cut.best D Bool.true)))
+            (And (Network.Subcubic.Protected G (Network.Subcubic.Cut.Port D) g)
+              (forall (i : Fin n),
+              Eq (g (Network.Subcubic.Cut.edge D i)) (Option.some (u i)))))))))) :=
+  _
+
+theorem Network.Subcubic.Cut.one_blank :
+  forall {V E : Type 0} [inst._@.SmallCuts.74090828._hygCtx._hyg.4 : Fintype E] {n : Nat}
+    {G : Network.Subcubic V E} (D : Network.Subcubic.Cut G n),
+  Or (Eq n (OfNat.ofNat 2)) (Eq n (OfNat.ofNat 3)) → (forall (M : Network.Catalog E),
+  Not (Network.Subcubic.Cut.Compatible D) → Exists
+    (fun (h : Network.Paint E) =>
+    And (Network.Subcubic.Proper G h)
+      (And (Network.Subcubic.Optimal G M h)
+        (And
+          (Eq (Network.Subcubic.Cut.cost D Bool.false h) (Network.Subcubic.Cut.best D Bool.false))
+          (And
+            (Eq (Network.Subcubic.Cut.cost D Bool.true h) (Network.Subcubic.Cut.best D Bool.true))
+            (Eq (Network.Subcubic.Cut.blanks D h) (OfNat.ofNat 1))))))) :=
+  _
+
+theorem Network.Net.cycle_bound :
+  forall {V E : Type 0} [inst._@.CycleRank.1629623028._hygCtx._hyg.4 : Fintype V]
+    {G : Network.Net V E} (M : Network.Catalog E),
+  Network.Net.Connected G → Network.Net.Bound G M :=
+  _
+
+theorem Network.Subcubic.cycle_rank :
+  forall {V E : Type 0} [inst._@.CycleRank.1502773008._hygCtx._hyg.4 : Fintype V]
+    [inst._@.CycleRank.1502773008._hygCtx._hyg.7 : Fintype E] {G : Network.Subcubic V E},
+  Network.Catalog V → (forall (M : Network.Catalog E),
+  Network.Subcubic.Connected G → (forall {f : Network.Paint E},
+  Network.Subcubic.Optimal G M f → LE.le
+    (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) (Network.Catalog.cost M f)) (Fintype.card V))
+    (HAdd.hAdd (Fintype.card E) (OfNat.ofNat 1)))) :=
+  _
+
+theorem Sharpness.Wiring.question_3_8 (n k : Nat) (hk : LE.le (OfNat.ofNat 4) k) :
+  let G : SimpleGraph (Prod (Sharpness.Wiring.Base n) Sharpness.Point) :=
+    Sharpness.Wiring.graph (Sharpness.Wiring.prism n);
+  And (LT.lt n (Fintype.card (Prod (Sharpness.Wiring.Base n) Sharpness.Point)))
+    (And (SimpleGraph.Connected G)
+      (And (SimpleGraph.IsRegularOfDegree G (OfNat.ofNat 3))
+        (Not
+          (Exists
+            (fun (f : Set.Elem (SimpleGraph.edgeSet G) → Fin (OfNat.ofNat 4)) =>
+            And
+              (forall {{e d : Set.Elem (SimpleGraph.edgeSet G)}},
+              SimpleGraph.Adj (SimpleGraph.lineGraph G) e d → Eq (f e) (f d) → Eq (f e)
+                (OfNat.ofNat 3))
+              (forall {{e d : Set.Elem (SimpleGraph.edgeSet G)}},
+              Ne e d → Eq (f e) (OfNat.ofNat 3) → Eq (f d) (OfNat.ofNat 3) → LE.le
+                (HAdd.hAdd k (OfNat.ofNat 1))
+                (SimpleGraph.dist (SimpleGraph.lineGraph G) e d))))))) :=
+  _
+
+theorem Sharpness.Wiring.exact_counts :
+  forall {B : Type 0} (w : Sharpness.Wiring B)
+    [inst._@.Sharpness.3298294960._hygCtx._hyg.5 : Fintype B]
+    [inst._@.Sharpness.3298294960._hygCtx._hyg.8 : DecidableEq B],
+  SimpleGraph.Connected (Sharpness.Wiring.graph w) → Sharpness.Wiring.SimpleBase w → And
+    (forall (f : Set.Elem (SimpleGraph.edgeSet (Sharpness.Wiring.graph w)) → Fin (OfNat.ofNat 4)),
+    Sharpness.Wiring.Partial w f → LE.le (Fintype.card B)
+      (Finset.card (Sharpness.Wiring.defects w f)))
+    (And
+      (forall (f :
+          Set.Elem (SimpleGraph.edgeSet (Sharpness.Wiring.graph w)) → Fin (OfNat.ofNat 4)),
+      Sharpness.Wiring.Partial w f → Sharpness.Wiring.Separated w f → And
+        (Eq (Finset.card (Sharpness.Wiring.defects w f)) (Fintype.card B))
+        (LE.le (Fintype.card B) (Finset.card (Sharpness.Wiring.pairs w f))))
+      (Exists
+        (fun (f :
+            Set.Elem (SimpleGraph.edgeSet (Sharpness.Wiring.graph w)) → Fin (OfNat.ofNat 4)) =>
+        And (Sharpness.Wiring.Partial w f)
+          (And (Sharpness.Wiring.Separated w f)
+            (And (Eq (Finset.card (Sharpness.Wiring.defects w f)) (Fintype.card B))
+              (Eq (Finset.card (Sharpness.Wiring.pairs w f)) (Fintype.card B))))))) :=
+  _
+
+theorem Sharpness.Wiring.bridgeless (m : Nat)
+  (e : Sym2 (Prod (Sharpness.Wiring.Base m) Sharpness.Point)) :
+  Not (SimpleGraph.IsBridge (Sharpness.Wiring.graph (Sharpness.Wiring.prism m)) e) :=
+  _
+
+theorem Sharpness.Wiring.prism_simple (m : Nat) :
+  Sharpness.Wiring.SimpleBase (Sharpness.Wiring.prism m) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

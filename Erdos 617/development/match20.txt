@@ -1,0 +1,41 @@
+Testing 20 3 60 22 630 20 1 14
+Testing 20 4 80 22 880 20 2 10
+Testing 20 4 80 23 880 20 2 10
+Testing 20 5 101 22 1079 19 3 6
+Testing 20 5 100 21 1085 18 2 6
+Testing 20 5 100 22 1085 18 2 6
+Testing 20 6 121 21 1350 19 2 5
+Testing 20 6 121 22 1350 18 2 5
+    lambda 6 cap 51
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+      D 9
+      D 10
+    lambda 7 cap 33
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+      D 9
+[(0, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 0), (2, 0, 1, 12), (14, 2, 7, 33)] 5400 61
+Traceback (most recent call last):
+  File "E:\Projects\Math\Erdos 617\development\match20.py", line 1111, in <module>
+    try:print(verify(r),flush=True)
+              ^^^^^^^^^
+  File "E:\Projects\Math\Erdos 617\development\match20.py", line 668, in verify
+    exclude(k,k*r+1,min(cap(k,k*r+1),k*B(r)+B(r+1)))
+  File "E:\Projects\Math\Erdos 617\development\match20.py", line 664, in exclude
+    raise ValueError((r,tests[-1],result))
+ValueError: (20, (6, 121, 22, 1350, 18, 2, 5), ((0, 0, 0, 0, 1, 8), (0, 0, 0, 0, 3, 4), 2, 7, 61))

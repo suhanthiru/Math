@@ -1,0 +1,380 @@
+\section{The rim when there is no short return}\label{sec:rim}
+
+Assume, as in the proof of Theorem~\ref{thm:interior}, that $X$
+is smallest with support $\AD$ and has no interior five.
+All interior degrees are at least six. Exactly one or two corners
+of the rim $Q=abcd$ have degree four. By
+Theorem~\ref{thm:returns} there is no essential return of length
+at most four.
+
+\subsection{The outer polygon}
+
+We give some detail about this last restriction. A walk of length at
+most four from $Q$ to $Q$ cannot be nonzero in homology when closed
+across $Q$. Otherwise split it at every contact with $Q$ and take
+a nonzero piece. An internal loop of that piece away from $Q$
+would need at least three edges and two further edges to reach $Q$.
+Removing backtracks, we have a forbidden return.
+
+In a patch with interior degrees at least six and boundary angles
+at least three, no chord can cut off a disk. A two-edge return
+cutting off a disk bounds just one triangular face with a boundary
+edge. Indeed the two endpoints of a chord can contribute at most
+four to the disk curvature sum. With a two-edge path the additional
+vertex contributes at most two. Equality requires all three to have
+angle one, forcing the single triangle. A return between distinct
+vertices which is inessential always cuts off a disk, as is seen
+by closing it through the cap.
+
+Put
+\[
+ t=(d_X(a)-3,d_X(b)-3,d_X(c)-3,d_X(d)-3),\qquad B=\sum t_i.
+\]
+Thus $6\le B\le10$, with $\sum_{\rm int}(d-6)=10-B$.
+There is no rim diagonal by the preceding observations. The rim
+triangles form a collar with $B+4$ triangles and $B$ outer vertices
+$r_0,\ldots,r_{B-1}$. Start with the third corner at $da$ and
+let the intervals seen from $a,b,c,d$ have $t_i$ steps each,
+including both endpoints. Indeed the link of each rim vertex is
+a simple interval. A repeated outer position in two links would
+give a two-edge return. The only shared positions are therefore
+the prescribed third corners on rim edges. The remaining patch
+outside the collar has angles at least three. The collar uses
+three triangles at each shared position and two at each other
+position.
+
+There is no chord on this new boundary, nor do two nonconsecutive
+positions have a common neighbor off the boundary in the remaining
+patch. Otherwise the chord or two-edge path must be essential by
+the curvature argument. Extending each end to $Q$ by a single
+spoke gives a nonzero walk of length at most four, a contradiction.
+
+Up to dihedral symmetry the possible lists $t$ are as follows. The
+notation uses a single digit per entry. These are all the lists
+with one or two ones, other entries at least two and sum at most
+ten. For example, enumerate each entry from one to seven and
+retain the least cyclic reading in either direction.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Reduction & Lists\\\midrule
+Shorten the polygon & $1122,\ 1212,\ 1123,\ 1213,\ 1222,\ 1124,\ 1214$\\
+Even cap & $1216,\ 1234,\ 1252,\ 1414$\\
+A single five and seven & $1323,\ 1324,\ 1333$\\
+One edge at a five & $1223,\ 1224,\ 1225,\ 1233,\ 1243$\\
+Two adjacent fours & $1133,\ 1134,\ 1135,\ 1144$\\
+Two opposite fours & $1313,\ 1314,\ 1315$\\
+A four-valent center & $1232,\ 1242$\\
+A six-valent center & $1125,\ 1126,\ 1215$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the even-cap row all interior degrees are six. Add a diagonal
+between the two odd rim degrees and use Lemma~\ref{lem:even}.
+In the next row adding $ac$ produces a single five and seven,
+impossible by the residue argument of Lemma~\ref{lem:defects}.
+
+\subsection{Conventions for the local calculations}
+
+Here and in the remaining reductions, take a polygonal interface
+around $Q$, with vertices numbered from zero and letter $i$
+on the edge from $i$ to $i+1$. The part within, including $Q$,
+is described by an abstract disk. Its exterior support is nonempty
+by restriction of a coloring of $X$. As in
+Section~\ref{sec:collar}, if the disk has identified boundary
+elements, distinct boundary occurrences are used in the local test
+and an identified edge gives an exterior wire.
+
+To test a zero-sum word, assign vertex labels by partial sums and
+try all labels from the Klein group on the other vertices of the
+abstract disk. Require different labels at the two ends of each
+edge. Reject the word if this can be done with nonzero sum of the
+four labels of $Q$. Such labels give edge differences of type
+$\B$ or $\C$, so the exterior cannot realize this word.
+For several forbidden openings in the same disk, reject if any
+one succeeds. Apply switching deletion as in
+Section~\ref{sec:collar}, with \emph{unrestricted} pairings for
+all tests of length at most eight. Write $S$ for the surviving set.
+All counts are up to color permutation only.
+
+For the first row of the table use the outer polygon and the four
+intervals just described. Thus the unknowns are the four rim labels,
+each avoiding the labels on its interval. The following table gives
+the count before switching, the final $|S|$ and a reduction. Here
+$E_{ijk}$ attaches a triangular ear over the two edges $ij,jk$.
+$D_{ijk}$ folds these two edges together, identifying $i,k$. The
+indices always refer to the original outer polygon. Apply the
+moves left to right.
+\begin{center}
+\begin{tabular}{crrll}
+\toprule
+$t$ & Initial & $|S|$ & Moves & Remaining types\\\midrule
+$1122$&13&11&$D_{234}$&$\AD$\\
+$1212$&13&6&$E_{123}\ E_{450}$&$\AD$\\
+$1123$&53&39&$E_{456}\ D_{460}$&$\AD$\\
+$1213$&53&21&$E_{123}\ E_{456}\ E_{460}$&$\AD$\\
+$1222$&50&29&$E_{123}\ D_{560}$&$\AD$\\
+$1124$&194&168&$E_{456}\ E_{467}\ D_{470}$&$\AD$\\
+$1214$&194&130&$E_{012}\ E_{023}\ D_{034}$&$\varnothing$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $E$ require unequal letters and replace them by their sum.
+For $D$ require equal letters and delete them. These rules on $S$
+give the last column. Both moves preserve the topology of a
+punctured torus. For the fold the middle link closes, and the
+endpoint links concatenate. No ear duplicates an edge. In each
+fold the endpoints are nonconsecutive on the original polygon
+and their only common neighbor among its vertices and added edges
+is the middle vertex, as can be checked in the table. There is
+no other common neighbor by the preceding argument. Thus each
+new square patch is simplicial. It is smaller, and its support
+misses $\BC$, contradicting Proposition~\ref{prop:boundary}
+and minimality.
+
+\subsection{Pairs of fives}
+
+\begin{lemma}\label{lem:twin}
+In an equilateral torus triangulation with degrees $5,5,7,7$
+or $5,5,8$ and all remaining degrees six there is an
+orientation-preserving isometric involution interchanging the
+two fives. It is simplicial if the two fives are adjacent or
+are opposite vertices across two incident triangles forming
+a rhombus.
+\end{lemma}
+\begin{proof}
+Use $f$ of Section~\ref{sec:geometry}. Its two simple poles $P,R$
+have opposite residues in the uniformizing coordinate. Thus
+$f(z)-f(P+R-z)$ has removable poles and is constant, hence zero
+by antisymmetry. This gives the isometry. In the adjacent case
+the image of the edge is an edge. To see this, develop the segment
+starting in its first sector. Its interior is free of cone
+singularities and its ends develop to triangular lattice vertices
+one unit apart. Hence it follows an edge. Likewise a straight
+segment of length $\sqrt3$ across the rhombus must go to a
+segment of that kind, since every such lattice vector goes from
+one tip of two equilateral triangles to the other across the
+common midpoint. The image of the rhombus is the corresponding
+pair of faces, by the local flat charts along the segment.
+In either case preservation of all faces follows by continuation
+across edges.
+\end{proof}
+
+\input{fig_twin}
+
+First consider any two adjacent fives $A,H$ with a simplicial
+orientation-preserving involution interchanging them. Their links
+can be written in the notation of Figure~\ref{fig:twin} as
+\[
+                  (H,0,1,2,3),\qquad(A,3,4,5,0).
+\]
+The link intervals at the two ends of their common edge are
+interchanged, shifting the hexagon by three. Only the outer
+positions can coincide. The eight displayed triangles are
+distinct since the graph is simple and any common triangle of
+the two stars uses $AH$.
+
+If deleting $A0$ or $A1$ leaves a patch of support $\AD$, so
+does deleting the corresponding image edge. For $A0$ the hole
+is $(A,H,0,1)$, for $A1$ it is $(A,0,1,2)$.
+Use the local calculation for the chosen hole and its image,
+omitting the deleted edge when testing label differences. Of the
+31 hexagon words the two calculations retain respectively 11
+and 12 initially. The successive switching counts are $3,0$
+and $5,2,0$. Reflection treats the two other spokes. This proves
+that no edge at just one of these two fives can be the deleted
+edge of an $\AD$ patch. In the fourth row of the table adding
+$ac$ produces exactly such a situation at $a,b$, by
+Lemma~\ref{lem:twin}.
+
+In the fifth row $a,b$ have degree four. Write their links as
+$b,u,l,d$ and $c,p,u,a$. Remove these two vertices and cone
+$c,p,u,l,d$ to $y$. The polygon is simple by the outer polygon
+argument. The degree of $u$ drops by one, the new degree of $y$
+is five, and all other degrees are unchanged. If $u$ originally
+had degree above six the new torus would have just one five
+and seven. Thus $y,u$ are adjacent fives with the remaining
+defect as in Lemma~\ref{lem:twin}. Use the hexagon with
+$A=y$, $H=u$ and $0,1,2,3=l,d,c,p$. In this opening undo
+the coning. Keep the three triangles of $H$ on $3,4,5,0$.
+The extra edges needed to attach the hole $abcd$ are those
+from $a$ to $l,u$ and from $b$ to $u,p$, in addition to
+its rim. Test this opening and the one shifted by three.
+The counts are $31$ words, $9$ initially retained, then $6,5$.
+All five remaining words satisfy $w_i=w_{i+3}$.
+
+Here the exterior is a genuine hexagonal patch. Indeed $4,5$ are
+the two neighbors of $u$ in its exterior link strictly between
+$p,l$. They are distinct and lie off the outer polygon by the
+absence of chords. They cannot lie on $Q$ by the description of
+the collar. The angles left at $p,l$ are at least three, since
+each loses three triangles of $X$. Those at $c,d$ are at least
+four and those at $4,5$ at least four. Hence no chord cuts off
+a disk. In fact there is no need to assume the absence of essential
+chords to contradict the equality of $w_0,w_3$. Use the following
+fold from \cite[{\ttfamily FOLDING.md}]{notes}.
+Between edges $0$ and $3$ lie two arcs of length two. Choose one
+whose endpoints are joined by a chord if possible. Fold that arc.
+In the remaining quadrilateral add the diagonal making the two
+specified edges sides of a triangle. With a chord on the folded
+side the result has just one loop, which is essential, so
+Lemma~\ref{lem:loop} applies. Without such a chord neither arc
+had a chord and all multiple edges are doubles at the identified
+vertex. Apply Lemma~\ref{lem:star}. Either way the coloring pulls
+back with $w_0\ne w_3$, a contradiction.
+
+\subsection{Two octagons and their strips}
+
+In the sixth row $a,c$ have degree four. Add $ac$. The two
+new fives are exchanged by Lemma~\ref{lem:twin}. The two third
+corners $b,d$ on this edge must be exchanged as well. This leaves
+only $1313$. Its outer polygon is an octagon, with shared
+positions $0,1,4,5$ and the symmetry shifting all indices by
+four. The calculation on the four intervals gives 194 words
+initially and 190 after switching.
+
+In the seventh row use $bd$ as diagonal. In the resulting torus
+$a$ has degree four and two vertices have degree seven. As in
+Theorem~\ref{thm:involution} the half-turn fixes $a$ and turns
+its link $b,u,v,d$ by two steps. Thus all four neighbors of
+$a$ have degree six. In the square patch obtained by removing $a$
+they have degree five. The exterior of their collar has eight
+positions, with $r_0=c$ across $db$ and shared positions
+$0,2,4,6$. We check the use of an ordinary octagon here.
+
+Call the new rim $Z$. Its edges and the four spokes at $a$
+lie in the union of the closed star of $a$ in $X$ and the cap
+on $Q$, with $bd$ drawn across the cap. A nonzero return to
+$Z$ can thus be closed using the spokes. Appending an edge to
+$a$ at each end $u$ or $v$, and no edge at the ends $b,d$,
+gives a walk from $Q$ to $Q$ with the same homology when closed.
+The walk uses only edges of $X$, since $bd$ is on $Z$.
+This excludes essential returns to $Z$ of length one or two.
+In length three, if both ends require spokes, the half-turn sends
+them to ends not requiring spokes. This excludes length three too.
+The same curvature and collar proof as before gives a simple
+chordless octagon, since for a chord the two spokes to the new
+rim only require the length-three exclusion.
+
+For this octagon choose labels on $b,u,v,d$ using intervals of
+lengths $2,2,2,2$. Require $b\ne u$, $u\ne v$, $v\ne d$ in
+labels. The edge $bd$ is absent in the opening. Choose the label
+at $a$ different from all four. Reject for nonzero sum on
+$a,b,r_0,d$ or by the same test shifted by four. This leaves
+125 words initially and 50 after switching.
+
+In both octagons a degree-seven vertex at a boundary position
+comes with the opposite one. Only two units of excess are
+possible. In $1313$ one eight elsewhere is also possible, but
+cannot be on the octagon since its opposite vertex would be
+distinct. To finish use the strip transfer of
+Section~\ref{sec:collar}. A strip starting at $j$ with $k$
+vertices uses the remaining fans at $r_j,\ldots,r_{j+k-1}$.
+Every fan has two unshared triangles. Thus for $k\ge2$ the
+numbers of exterior triangles there are
+$3,4,\ldots,4,3$ with $k-2$ entries equal to four. For $k=1$
+there are two triangles. On the new word take all extensions
+through this strip and retain the word if every extension gives
+a member of the previous set $S$. Then perform switching deletion.
+Use the one-handle pairing test for lengths ten and twelve.
+
+For $1313$ if all shared positions have degree six, take two
+strips of length two starting at $0,4$. The strips have no common
+face because the octagon is chordless. Otherwise, with sevens
+at $0,4$ start at $1$ and take five vertices. With sevens at
+$1,5$ start at $0$ and take five vertices. In the $bd$ opening
+take three positions starting at $0$ or $2$ with degrees all six
+if no shared position has degree seven. Otherwise take five starting
+at $0$ or $2$ with a seven in the middle. In the $bd$ case all
+indices can be shifted by four. The no-chord condition gives
+precisely the strip incidences, as in
+Section~\ref{sec:collar}. In the double strip the two new paths
+replace the paths from $r_7$ to $r_2$ and $r_3$ to $r_6$, leaving
+old edges $2$ and $6$ between them. In each case the enlarged
+disk has embedded interior even when its new boundary has repeated
+vertices or wires.
+\begin{center}
+\begin{tabular}{lcrrl}
+\toprule
+Opening & $(j,k)$ & Length & Initial & Subsequent sizes\\\midrule
+$1313$&$(0,2),(4,2)$&10&1664&$1113,630,189,0$\\
+$1313$&$(0,5)$ or $(1,5)$&12&17729&$14570,12287,9182,5533,1919,94,0$\\
+$bd$&$(0,3)$ or $(2,3)$&10&961&$274,16,0$\\
+$bd$&$(0,5)$&12&12858&$4497,304,0$\\
+$bd$&$(2,5)$&12&12951&$4884,927,10,0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Three consecutive corners}
+
+It remains to handle $1125,1126,1215$. Remove $a,b,c$ and cone
+the resulting hexagon to $z$. In the first two cases the hexagon
+is $d,l,U,P,q,w$, and in the last case it is $d,l,U,P,V,r$.
+Here the five letters following $d$ are the first five vertices
+of the original outer polygon. At $d$ the degree drops by one,
+to seven or eight. It also drops by one at $U,P$ in the first
+two cases and at $U,V$ in the last. All other old degrees are
+unchanged. Both of these latter drops must give fives. Otherwise
+we would have just one five and one seven, since $10-B\le1$.
+Use Lemma~\ref{lem:twin}.
+
+For $1125,1126$, the half-turn exchanges $U,P$ and takes $z$ to
+the vertex $h$ on the other side of $UP$. Use a prime to denote
+the image of an outer vertex. The two stars of $z,h$ together
+with the two triangles $Ulq'$ and $Pql'$ give an octagon
+\[
+                      q,w,d,l,q',w',d',l'.
+\]
+Indeed the link of $U$ already has $l,z,P,h$ in order, and
+the remaining slot is $q'$ by symmetry. The link of $P$ gives
+the other triangle. The two centers are distinct from each
+other's other neighbors. In particular $h$ lies off the original
+outer polygon by the chord condition, and cannot be $d$ by the
+original rim links. The remaining positions are exchanged in
+opposite pairs. Possible identifications on the boundary are
+harmless. In the test keep the star of $h$ and the two additional
+triangles. Replace the star of $z$ by the original rim, with
+$a,b,c$ adjacent respectively to the lists
+\[
+                     (l,U),\qquad(U,P),\qquad(P,q,w)
+\]
+in addition to their rim edges. With this test and its shift by
+four, 128 words are retained initially and then 46 and zero.
+
+For $1215$, the two fives $U,V$ lie opposite across $zP$.
+They have only $z,P$ as common neighbors in the coned graph.
+There is no other common neighbor on the original outer polygon
+by the absence of chords, nor off it by the two-edge condition.
+The vertex $d$ was not adjacent to them. Thus the half-turn
+exchanges $z,P$. Their stars give the octagon
+\[
+                         U,r',d',l',V,r,d,l .
+\]
+As before the two open stars and the interior of the combined
+disk have exactly the indicated incidences. The vertices $U,V$
+cannot be repeated since they are the two fives and are exchanged.
+Keep the four triangles from $P$ to the path $U,r',d',l',V$ and
+attach the original rim with lists
+\[
+                      (l,U),\qquad(U,P,V),\qquad(V,r).
+\]
+The two openings leave 161 words initially and then 106 and 60.
+In $X$ the degree of $U$ is six and four of its triangles have
+been used. Add the single strip at $U$, with two triangles,
+joining letters seven and zero. Of the 274 possible words on
+the new octagon 43 pass the transfer rule, one survives a first
+round of switching, and none survives the second.
+
+This exhausts the table and proves Theorem~\ref{thm:interior}.
+\hfill$\square$
+
+The local listings \file{results/rim.gz} use the same format as
+the collar calculation. The program \file{src/rim.py} computes the
+tests from partial sums and the chord intersection rank.
+\file{src/rim_audit.rs} builds the triangles explicitly and
+introduces one edge variable per dual edge. Its two extra cubic
+vertices join the opposite edges of each specified opening. It
+uses the circuit test for the switches, checking all initial
+exclusions and the recorded deletion reasons in the 22 lists.

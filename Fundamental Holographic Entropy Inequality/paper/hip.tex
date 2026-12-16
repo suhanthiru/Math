@@ -1,0 +1,110 @@
+\section{Two further facets and sharp multipliers}\label{sec:hip}
+The examples in \cite[Remarks 5.8--5.9 and App.~C]{hip} permit additional tests of the interval obstruction. We keep the names in that paper. All integer normals in this section are in \file{records/hip.json}, keyed by their original names, with the prime written as an apostrophe. Each has gcd one.
+
+\subsection{The two missing rank witnesses}
+\begin{thm}\label{thm:V}
+Both \(V_7\) and \(V'_7\) are facets of \(\HEC_7\). Each has the same four answers as \(F_7\) in \S\ref{sec:more}. The minimum full-cube multiplier with the primitive unit inputs held fixed is two for both.
+\end{thm}
+
+Both have the same terms containing \(A\) as \(F_7\), on both sides. Write their common signed part as \(\mathcal A\). Put
+\[
+ W=BDF+BEG+CDG+CEF,\qquad Z=BDG+BEF+CDF .
+\]
+The remaining terms are
+\begin{align*}
+ V_7-\mathcal A={}& W+2(Z+CEG)+3BCFG+BCDEF+2BCDEG\\
+ &+BDEFG+2CDEFG-(B+2C+3D+4E+F+2G)\\
+ &-(BE+2BF+3BG+CD+3CF+2CG+DG+EF)\\
+ &-(BCDE+DEFG+BCDFG+4BCDEFG),\\[3pt]
+ V'_7-\mathcal A={}& W+Z+3CEG+2DEFG+BCDEF+BCDEG\\
+ &+2BCDFG+2BCEFG-(2B+4C+2E+F+3G)\\
+ &-(BD+BE+CD+CE+2DF+2DG+2EF+2EG)\\
+ &-(2BCFG+4BCDEFG).
+\end{align*}
+
+\begin{proof}
+All Bell values vanish. Proposition~\ref{prop:three} only needs balance and the terms containing \(A\). It therefore gives the split obstruction unchanged. We supply unscaled merged maps and the intermediate maps for the rounding construction of \S\ref{sec:tables}. The following entries give numbers of inputs and edges on the checked domains. The merged certificates use the retraction grouping equal weights.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+& \(V_7\) & \(V'_7\)\\
+\midrule
+Primitive input and output masses & \(35,\ 48\) & \(32,\ 44\)\\
+Merged box & \(73{,}632,\ 528{,}656\)& \(121{,}344,\ 941{,}824\)\\
+Intermediate grid & \(16{,}720,\ 92{,}576\)& \(13{,}152,\ 70{,}928\)\\
+Unit grid with doubled distances & \(374{,}544,\ 2{,}499{,}066\)& \(260{,}640,\ 1{,}747{,}812\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each normal \cite{hiprepo} provides 125 independent tight graph vectors. Append the respective graph in Table~\ref{tab:missing}. Recomputing all cuts gives zero on the target normal. Each augmented matrix has rank 126 modulo both primes of \S\ref{sec:tables}. More specifically, deleting the last coordinate gives a nonsingular square matrix in all four checks. The cut values for both new graphs were also obtained by enumerating all bulk assignments, \(2^8\) and \(2^{13}\) per cut. For the first graph \(F_7(S)=8\), whereas \(F_7\) vanishes on all 125 old vectors for \(V_7\). This supplies the witness requested in \cite[Remark 5.8]{hip}.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rll@{}}
+\toprule
+Bulk vertex & Neighbors in the \(V_7\) graph & Neighbors in the \(V'_7\) graph\\
+\midrule
+8 & \(A^2,D^2,O^2\) & \(A^2,B^2,O^2\)\\
+9 & \(A,B^2,C,G\)& \(A^2,E^2,F^4,G^2\)\\
+10 & \(A,C,F^2,G\)& \(A^2,B^2,O^2\)\\
+11 & \(B,F,O\)& \(A^2,D^2,F^2,G^4\)\\
+12 & \(B,C,D,G^2\)& \(A^2,D,F^2,G^3\)\\
+13 & \(C^2,D,F,G\)& \(A^2,E,F^3,G^2\)\\
+14 & \(O,12,13\)& \(B^2,D^3,G,12^2\)\\
+15 & \(8^2,9,10,11,14\)& \(B^2,E^3,F,13^2\)\\
+16 & & \(D^2,F^2,O^2\)\\
+17 & & \(E^2,G^2,O^2\)\\
+18 & & \(8^2,9^2,16^2\)\\
+19 & & \(10^2,11^2,17^2\)\\
+20 & & \(14^2,15^2,18^2,19^2\)\\
+\bottomrule
+\end{tabular}
+\caption{One new tight graph per normal. Each edge appears once, in the row for its higher-numbered endpoint. Terminals \(A,\ldots,G,O\) have numbers \(0,\ldots,7\). Superscripts give capacities and the default is one. \(E\) is isolated in the first graph and \(C\) in the second.}\label{tab:missing}
+\end{table}
+
+\heading{How the extra graphs were found}
+The 125 old rows leave a two-dimensional nullspace. Take a second direction \(D\) in it and perturb a known valid normal \(V\) to \(mV+D\). An inconsistent partial assignment search supplies a small set of words to test. On those words minimize the maximum additive violation of the pin and pair distance bounds, now allowing real outputs. When this is positive, the dual multipliers suggest graph capacities on the tested pairs. We retained integer graphs only after recomputing all minimum cuts. Our witnesses have \(V(S)=0\) and \(D(S)\ne0\). The perturbation, the dual solution, and subsequent graph simplification are unnecessary for checking the result.
+
+\input{eight}
+\input{odd}
+\subsection{Twelve even-multiplier laws}
+\begin{thm}\label{thm:even}
+For each of the twelve rows above the divider in Table~\ref{tab:even}, a contraction with merged input terms and unit outputs at multiplier \(m\ge1\) exists exactly when \(m\) is even. This holds on both the full and realizable domains. In particular \(X_7\) has no unscaled realizable map. Both \(P_7\) and \(Y_7\) admit unscaled full merged maps.
+\end{thm}
+\begin{proof}
+Inspect the terms containing \(A\), restricting labels to \(B,\ldots,G\) even when \(H\) is present. Write \(s\) for the common star weight in the table. The active positive supports are incomparable. In particular all the star combinations used in Lemma~\ref{lem:pair} are realizable. The terminals used for coverage are balanced, the universal output has capacity \(s\), and every other label is contained in a triangle or a matching. These checks are repeated by \file{hipcheck.py}. Corollary~\ref{cor:adj} requires \(ms\) even. Each listed \(s\) is odd.
+
+The matching upper bounds are explicit maps at \(m=2\) on the equal-weight boxes of Lemma~\ref{lem:fold}. Repeat the outputs for larger even multipliers with the input bits held fixed. The last two rows use \(m=1\). We also verified a separate unscaled table on the 12,774 realizable words of \(Y_7\).
+\end{proof}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Inequality & \(s\)& \(m\)& Inputs & Edges & Output bits\\
+\midrule
+\(E_0\)&3&2&16,384&114,688&166\\
+\(E_1\)&3&2&16,384&114,688&150\\
+\(E_2\)&3&2&32,768&245,760&150\\
+\(E_3\)&3&2&13,824&89,856&138\\
+\(E_4\)&3&2&13,824&89,856&132\\
+\(E_5\)&3&2&110,592&884,736&132\\
+\(X_7\)&7&2&110,592&884,736&276\\
+\((V'_7+P_7)/2\)&3&2&165,888&1,354,752&120\\
+\(Q_8^A\)&1&2&128&448&14\\
+\(Q_8\)&1&2&16,384&114,688&82\\
+\(Q'_8\)&3&2&16,384&114,688&182\\
+\(Q''_8\)&3&2&16,384&114,688&176\\
+\midrule
+\(P_7\)&4&1&62,208&456,192&80\\
+\(Y_7\)&4&1&1,179,648&11,730,944&93\\
+\bottomrule
+\end{tabular}
+\caption{Full merged maps checked on equal-weight boxes. Here \(Q_8^A\) denotes the centered part labeled \file{Q8A} in \cite{hiprepo}. The table gives exact minima, without a facet assumption.}\label{tab:even}
+\end{table}
+
+The odd obstruction for \(X_7\) and the unscaled map for \(Y_7\) resolve the realizable questions in \cite[Remark 5.8]{hip}. The two full maps for \(V'_7,P_7\) address \cite[Remark 5.9]{hip}. The identity
+\[
+ 2X_7=V'_7+P_7+2g(P_7),\qquad g=(DF)(EG),
+\]
+from that remark proves that \(X_7\) is not a facet. It also suggests a way of constructing its map. A useful detail is that the \(BCFG\) input of weight two in \(P_7\) can be split into units. The corresponding full map uses a box with 93,312 words and 699,840 edges. In a product with \(V'_7\), that block can now cancel the two \(BCFG\) outputs of \(V'_7\). The two single outputs \(BCDEF,BCDEG\) of \(P_7\) feed the corresponding inputs of \(V'_7\). Following the finite-state iteration of Lemma~\ref{lem:cancel} after sorting the two identical units requires at most \(3\cdot2\cdot2=12\) states. External repeated inputs can be set equal. We check the resulting tables directly.

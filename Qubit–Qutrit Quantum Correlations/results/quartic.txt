@@ -1,0 +1,2 @@
+symbolic plane quartic and discriminant verified: (3*t - 4)*(9*t**3 - 18*t**2 + 24*t - 16)/864
+300 Taylor challenges, maximum error 1.2101430968414206e-14 minimum coefficient 1.787825090478936e-05

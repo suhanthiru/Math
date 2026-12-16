@@ -1,0 +1,110 @@
+{
+  "E0": {
+    "points": 16384,
+    "edges": 114688,
+    "outputs": 6044,
+    "bits": 166
+  },
+  "E1": {
+    "points": 16384,
+    "edges": 114688,
+    "outputs": 3741,
+    "bits": 150
+  },
+  "E2": {
+    "points": 32768,
+    "edges": 245760,
+    "outputs": 10470,
+    "bits": 150
+  },
+  "E3": {
+    "points": 13824,
+    "edges": 89856,
+    "outputs": 5015,
+    "bits": 138
+  },
+  "E4": {
+    "points": 13824,
+    "edges": 89856,
+    "outputs": 4803,
+    "bits": 132
+  },
+  "E5": {
+    "points": 110592,
+    "edges": 884736,
+    "outputs": 27694,
+    "bits": 132
+  },
+  "X7": {
+    "points": 110592,
+    "edges": 884736,
+    "outputs": 46232,
+    "bits": 276
+  },
+  "halfVP": {
+    "points": 165888,
+    "edges": 1354752,
+    "outputs": 18782,
+    "bits": 120
+  },
+  "Q8A": {
+    "points": 128,
+    "edges": 448,
+    "outputs": 25,
+    "bits": 14
+  },
+  "Q8": {
+    "points": 16384,
+    "edges": 114688,
+    "outputs": 335,
+    "bits": 82
+  },
+  "Q8p": {
+    "points": 16384,
+    "edges": 114688,
+    "outputs": 5354,
+    "bits": 182
+  },
+  "Q8pp": {
+    "points": 16384,
+    "edges": 114688,
+    "outputs": 6845,
+    "bits": 176
+  },
+  "V7": {
+    "points": 73632,
+    "edges": 528656,
+    "outputs": 1695,
+    "bits": 48
+  },
+  "V7p": {
+    "points": 121344,
+    "edges": 941824,
+    "outputs": 1179,
+    "bits": 44
+  },
+  "P7": {
+    "points": 62208,
+    "edges": 456192,
+    "outputs": 6255,
+    "bits": 80
+  },
+  "P7split": {
+    "points": 93312,
+    "edges": 699840,
+    "outputs": 7651,
+    "bits": 80
+  },
+  "Y7_real": {
+    "points": 12774,
+    "edges": 67673,
+    "outputs": 3221,
+    "bits": 93
+  },
+  "Y7": {
+    "points": 1179648,
+    "edges": 11730944,
+    "outputs": 7405,
+    "bits": 93
+  }
+}

@@ -1,0 +1,125 @@
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Executing inventory
+{
+  "plausible": {
+    "required": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "actual": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "tracked_changes": 0,
+    "library_dir": true
+  },
+  "LeanSearchClient": {
+    "required": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "actual": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "tracked_changes": 0,
+    "library_dir": true
+  },
+  "importGraph": {
+    "required": "d768126816be17600904726ca7976b185786e6b9",
+    "actual": "d768126816be17600904726ca7976b185786e6b9",
+    "tracked_changes": 0,
+    "library_dir": true
+  },
+  "proofwidgets": {
+    "required": "556caed0eadb7901e068131d1be208dd907d07a2",
+    "actual": "556caed0eadb7901e068131d1be208dd907d07a2",
+    "tracked_changes": 0,
+    "library_dir": true
+  },
+  "aesop": {
+    "required": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "actual": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "tracked_changes": 0,
+    "library_dir": true
+  },
+  "Qq": {
+    "required": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "actual": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "tracked_changes": 0,
+    "library_dir": true
+  },
+  "batteries": {
+    "required": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "actual": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "tracked_changes": 0,
+    "library_dir": true
+  },
+  "Cli": {
+    "required": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+    "actual": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+    "tracked_changes": 0,
+    "library_dir": false
+  },
+  "mathlib": {
+    "required": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "actual": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "tracked_changes": 0,
+    "library_dir": true
+  }
+}
+External library directories: 8
+Executing compile_review
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+AuditTarget b0c0ea6611b31f603745d41af8372c471a79abbe62c9c1e26df1390101f93f39 without THG
+AuditDomain 50d0898f61a7f47e25975ccbedbd03575323c7169e5fb92f3d85f27f5c8655e2 without THG
+AuditEquiv 65820262d6f99b3998669e56f627daab1b4f7ea8dd637e6fefc1bf8ba4895146 without THG
+AuditRate 7e5787cfa8e22ec4f5c73af05bea809b5e86f4ed03fbe00e188333be29433b5a without THG
+AuditSource 9ef8d3c890d98cc5d910337bed7b7f2ee73a2af10d47b9a91038c6ee3a655de9 without THG
+AuditSolution cd4f82facb4d95f211f5900ab146fe9ca4e58619dcf4ea3d82c37b7c219b998b with THG
+'Referee.Class.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Class.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.same_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.sharp_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.original_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditFull 5a69f1e445d054dbbfbc0a35b75c93029404bca13a55055529a45749aec4154d with THG
+'Referee.regular_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.polynomial_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.zero_iterations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.all_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditSourceProof 0bfcee31bf916ed2229feed29ea10cd6d271a37f6d0039a02562574f02d587eb with THG
+'Referee.Source.class_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Source.subgradient_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Source.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Source.lift_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Source.same_outcomes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Source.rhs_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Source.tight_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Source.claim_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+EdgeWitness cd0503c9796d9e5e6cd4968b93f103aec311541a97ef47d05e6a55cfd399917b without THG
+'Referee.Edges.local_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditHistory 6a4dd2d74e4637bc6861009eadeedc8db66622c57aef5a4cff2f1b3b30bb05e8 with THG
+'Referee.weights_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.exact_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditPrimitive e39c2bd4c98f4806a68d42da76b338960c67d6cf01885ebed3598e8c242683c1 with THG
+'Referee.history_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.primitive_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditRetention e7fcd331578335976e166a000243e24a69602e26833a0ddf6ea0dd438b4a7620 with THG
+'Referee.positive_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditProx 6d27882d5fd721039697abe1ff64de15c82dffda3c95bb26878bee7811741e79 with THG
+'Referee.prox_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.prox_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditGeometry cbb4d1f3a8ae7207b5fd1f65eb04c0dcc99f775e805c03dbbc6af81446f593fc without THG
+'Referee.Face.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Face.widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Face.diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 14 audit modules compiled.
+Executing compile_review
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+AuditBoundary 52baf913c522a86f24dedacc7b695db03e16e3b8fc82fd97cffb0f86ffd65936 with THG
+'Referee.Boundary.upper_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Boundary.attained_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Boundary.specific' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditGap c956f7ca04b538906c29cf2628c3ad47e3235f5792c4de79022a57951672679b with THG
+'Referee.Gap.left_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Gap.right_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Gap.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditGapSharp 5dbf8ad4dc4d5da624a9be28bca5edad135ce78536a116e09569daefa149e8db with THG
+'Referee.Gap.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Gap.coincide' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditGapSwitch 2275c70b308ec791bb3ddb809f1111ea30e6c4ae938f5ddf45884babe62929ee with THG
+'Referee.Gap.unique_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Gap.after_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 4 audit modules compiled.
+Stage review passed.

@@ -1,0 +1,32 @@
+\subsection{Exactly which splits survive the interval test?}\label{sec:pattern}
+Use indices \(0,1,2\) for \(BC,DE,FG\), and \(3,4,5,6\) for \(D_0,D_1,D_2,D_3\), in that order. A split axis takes the masses \(0,1,2\), an unsplit one only \(0,2\). Let \(S\) be the set of split indices. The interval problem imposes mass, order and coverage against the original pins. It has a useful intrinsic interpretation. Keep only terms of \(F_7\) containing \(A\), including \(A\) itself if present. This balanced inequality centered at \(A\) is the null reduction at \(A\).
+
+\begin{prop}\label{prop:pattern}
+The full interval problem admits an integer solution if and only if \(S\) contains at most two matching indices and at most two star indices. Equivalently, the null reduction has a full contraction for exactly these \(77\) of the \(128\) patterns.
+\end{prop}
+\begin{proof}
+For the equivalence with the null reduction, the projected lengths agree for each pin since the Bell values of \(F_7\) vanish. At the projected pin of \(t\), coverage of \(t\) and mass force exactly its required output. On a box, order and mass give contractivity along every edge, hence everywhere. Conversely the interval lemma applies to the whole box of the null reduction. This is the centered-map argument of \cite{comb,scale}.
+
+For a direct finite check, take the output counts in order
+\[
+ (B,D,F,BDG,BEF,CDF,CEG,U),\qquad
+ \text{with bounds }(2,2,2,1,1,1,3,2).
+\]
+For each of the \(\binom32\binom42=18\) maximal positive patterns, the file \file{interval_charts.json.gz} gives all \(3^4 2^3=648\) values in lexicographic input order. Check mass, all six coverages, the projected pins and monotonicity at every predecessor. Restriction proves all smaller patterns.
+
+For the negative patterns use the following small subsets of the input points, listed explicitly in \file{interval_cores.json}. A string of digits in the first row lists the split indices.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Minimal failed pattern & 012 & 345 & 346 & 356 & 456\\
+\midrule
+Number of points &41&26&30&26&26\\
+Search nodes, including the root &28&18&18&18&16\\
+\bottomrule
+\end{tabular}
+\end{center}
+At each point enumerate all eight-tuples in the bounds above with the required mass and coverage. For every pair of points use the \emph{ambient} distance. Delete an output option only when at some other point no surviving option is within that distance. Iterate until a list empties or no deletion is possible. In the latter case branch on every value in a shortest nonsingleton list. Singletons everywhere would give a solution. Each search instead empties a list on every branch. These steps and the positive table checks are implemented in \file{interval_check.py} without a solver. The last four failures also follow from Proposition~\ref{prop:three}. A failed pattern rules out every refinement. The count of successes is \((1+3+3)(1+4+6)=77\).
+\end{proof}
+
+The \(51\) failures obstruct the original full-cube problem even if all other terms are merged. The \(77\) successes certify only the interval at this stage. In particular a point created by splitting a weight-two axis need not be realizable for the original inequality.

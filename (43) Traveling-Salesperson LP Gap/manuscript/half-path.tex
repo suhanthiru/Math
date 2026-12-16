@@ -1,0 +1,55 @@
+\subsection{A marked unit and the path relaxation}
+\label{sec:halfpath}
+
+Call a cover balanced if every unit is used once with probability
+$2/3$ and twice with probability $1/3$. It allows deletion of a
+unit if removing all its copies still leaves a connected graph
+in every row. The law can depend on the unit.
+
+\begin{theorem}\label{thm:halfmark}
+Suppose every piece satisfies the rooted rule at every possible
+parent. Then for any specified unit a balanced cover allows its
+deletion. In particular this holds when all pieces are among the
+off-center classes in \cref{thm:structure}.
+\end{theorem}
+\begin{proof}
+An integral tour uses the mixture of the single and doubled
+tour with probabilities $2/3,1/3$. Otherwise let $p$ denote the
+vertex of $H$ contracted from the path containing the unit.
+In the decomposition tree start at the unique piece containing
+this original vertex, with $p$ as an external parent. Use the
+rooted rule with input $U$. For $|V(H)|=2$ simply use $U$ on
+the four labels to the one remaining vertex. In all cases, expand
+all other vertices and all other unit paths by the usual rooted
+rules. The result away from $p$ is connected in every row.
+
+The four labels at $p$ fall into two groups according to their
+original end of its path. Give each selected label one copy.
+When a group is empty, double a uniformly chosen label of that
+group. Each label has mean $1/2+2(1/6)(1/2)=2/3$ and the
+added copies preserve all parities. On a split pair use the
+path once. Otherwise use it twice. This has the required mean
+and makes all degrees even. Both ends attach to the rest, so
+any single link on this path can be deleted. The binary rule
+gave balanced uses on all other unit paths.
+\end{proof}
+
+The path relaxation for distinct terminals $s,t$ has degrees one
+at those terminals, two elsewhere, and cut bounds one for cuts
+separating $s,t$ and two otherwise. Let $P$ denote the minimum
+Hamilton path cost for these ends, and $L_{st}$ the relaxation
+minimum. For any feasible $g$ on at least three vertices, adding
+a unit $st$ gives a subtour point $x$, so $g_{st}=0$ by the
+pair bound. If $2g$ is integral and $x$ satisfies
+\cref{thm:halfmark}, delete that unit. With probability $2/3$
+the remaining connected graph has odd vertices $s,t$, otherwise
+it is even. Shortcut the corresponding Euler trail keeping the
+first $s$ and last $t$, or shortcut an Euler circuit. Thus
+\[
+                        2P+C\le4cg .
+\]
+This is the marked construction of Wang \cite{Wang}. It gives
+$2P+C\le4L_{st}$ when some path optimum has the stated properties.
+In particular the path support bound is one smaller than the
+closed support bound obtained using only rooted pieces. The center
+tables by themselves do not require connectivity after deletion.

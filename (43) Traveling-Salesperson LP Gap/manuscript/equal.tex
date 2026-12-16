@@ -1,0 +1,131 @@
+\section{Balanced steps when the old path can have a gap}
+
+A nonnegative two-by-two matrix with both row and column sums
+$1/2$ is a convex combination of the two half-valued matchings.
+Choose a matching at each step with these marginals and relabel the
+two vertices of each column so the chosen links run on two
+continuous tracks. We prove the budgets conditional on the choices.
+Averaging gives the desired bound on the individual original links.
+No independence of the terminal data is required.
+
+\begin{proof}[Proof of \cref{thm:gaps}]
+Write $p,t,g$ for the reduced probabilities of a single path,
+intact double path and double path with a gap, respectively.
+There cannot be two gaps because internal vertices between them
+would be isolated. In the broken case the exterior joins the two
+terminals, and the retained path pieces hang from them. Moving
+the gap uniformly therefore preserves connectivity, all exterior
+incidences and the parities. The mean step load is
+\[
+     p+2t+2(1-1/h)g=1+t+(1-2/h)g\le4/3
+\]
+by averaging the original loads. If $h=2$ and $g>2/3$, fill enough
+gaps by doubles to set $g=2/3$. Now $t=1/3-p\le1/3$ and the
+inequality holds again. In particular $q=g/h\le1/3$ for every
+$h\ge2$.
+
+\paragraph{Single path.}
+At either terminal exactly one track has odd exterior degree.
+Encode it by its bit. At each step choose one rail, recording
+its track bit. The rung between two consecutive bits (including
+the terminal bits) is single if they differ and double otherwise.
+This makes each degree even. XOR the entire bit string, of length
+$h+2$, with $0101\ldots$. In the transformed bits the rung is
+doubled precisely at a change.
+
+Put $\alpha=1/3-q$ and $\beta=p/2-\alpha$. Both are nonnegative
+since $q\le1/3$ and $p+2t+2g-2q\le4/3$. Split each single-path
+row proportionally into the following choices of total masses
+$2\alpha$ and $2\beta$, omitting zero-mass cases.
+\begin{itemize}
+\item For mass $2\alpha$ use the same fair transformed bit for
+all steps. Each terminal rung gets extra load $\alpha$ and interior
+rungs none.
+\item For mass $2\beta$ keep each transformed terminal bit through
+the adjacent step. If the two differ, switch once at a uniform
+interior column. This costs at most $2\beta/(h-1)$ extra at each
+interior rung and nothing at the ends.
+\end{itemize}
+At every step each rail gets at most $\alpha+2\beta$ from these rows.
+
+\paragraph{Double paths.}
+The actual step bit now denotes one copy on both rails for bit one,
+or two copies on a fair rail for bit zero. At a gap put bit zero
+and use no rail. A terminal bit is one for two odd exterior
+degrees and zero for two even ones. Again a rung is single at
+different neighboring bits and double at equal ones.
+Each rail has conditional mean one at a nongap step.
+For an intact double path, alternate bits between the two terminal
+bits with at most one failure of alternation placed at a uniform
+interior column. This gives at most $t/(h-1)$ extra at an interior
+rung.
+
+For a gap, fix the entire exterior. On either side the segment
+runs from the terminal bit to bit zero at the gap. Among its
+possible numbers $1,\ldots,h$ of columns it needs one failure of
+alternation in exactly one parity of the lengths. On the left put
+the failure for the $j$-th shortest such segment at the $j$-th
+column from the left. Use the analogous rule counting from the right.
+The placement fits since the $j$-th length is at least $j$.
+The two lists together reserve at most $2\lceil h/2\rceil\le h+1$
+distinct positions and are disjoint. Each column is therefore
+charged at most once over all $h$ gap choices. This costs at most
+$q$ per rung. For $h=2$ neither side ever charges the middle column.
+
+\paragraph{Budgets.}
+Every rung is present with base load one. Extra terminal load is
+at most $\alpha+q=1/3$. For $h=2$ extra middle load is at most
+$2\beta+t=1/3$. For $h\ge3$ the extra interior load is at most
+\[
+          \frac{2\beta+t}{h-1}+q
+             =\frac{1/3+q}{h-1}\le1/3.
+\]
+Each rail has mean at most
+$\alpha+2\beta+t+g-q=2/3$.
+The rungs join each column internally and every positive step
+links its neighbors. In the gap case the exterior joins the two
+pieces as required. Copy positive rung multiplicities along
+subdivisions.
+\end{proof}
+
+\begin{proof}[Proof of the remaining part of \cref{thm:two}]
+Write $p,t,g$ for the probabilities of one, two and zero copies
+of the central link after reduction. Set $D=g+p/2$. The budget
+$p+2t\le4/3$ gives $D\ge1/3$.
+For an old row with zero, one or two copies put $u=1,1/2,0$
+respectively. We give two options with the following conditional
+upper bounds per edge.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+ & Rung & Rail\\\midrule
+First & $1+u$ & $1-u$\\
+Second & $1$ & $1$\\\bottomrule
+\end{tabular}
+\end{center}
+
+In the first option at zero use no rail and the ordinary even
+rule for each rung, one copy for both incident exterior parities
+odd and two otherwise. The exterior already connects the two columns.
+At two copies in either option, and at zero in the second option,
+use the following rule. If both terminal bits are one double a
+fair rail and use both rungs singly. Otherwise use both rails
+singly and a single rung precisely at each bit-zero end. At least
+one rung is present, so the four vertices are connected.
+
+At one copy in the first option use a fair single rail. Use two
+rung copies where its track matches the external odd track and one
+at the other ends. For the second option, if the external odd tracks
+agree, take the opposite rail and both rungs singly. If they differ,
+mix the first option equally with the following variation. Choose a
+fair single rail, double the other rail, omit the rung where the
+single rail matches, and use the opposite rung once. The omitted
+rung previously had multiplicity two, so this retains parity.
+The two rails and one rung connect all four vertices.
+The variation has conditional means $1/2$ per rung and $3/2$
+per rail. Averaging with the first option proves the table.
+
+Choose the first option with probability $1/(3D)$ independently
+of the boundary data. Since $\E u=D$, the resulting budgets are
+$4/3$ per rung and $2/3$ per rail as required.
+\end{proof}

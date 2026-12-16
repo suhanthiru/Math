@@ -1,0 +1,13 @@
+vars 6156 eq 5619 ineq 37
+E:\Projects\Math\Hoffmann–Ostenhof’s\tmp\extent.py:72: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  u=so.linprog(zeros,A_ub=Z,b_ub=H,A_eq=E,b_eq=f,method='highs',options={'time_limit':80,'threads':1})
+47 20 20 status 0 time 2.94 nit 2412
+{0: np.float64(-0.0), 1: np.float64(10.936), 2: np.float64(9.064), 3: np.float64(-0.0), 4: np.float64(29.064), 5: np.float64(7.936), 6: np.float64(37.0)}
+49 20 20 status 2 time 2.85 nit 2742
+66 20 20 status 2 time 2.53 nit 2771
+67 20 20 status 0 time 3.77 nit 2651
+{0: np.float64(0.0), 1: np.float64(7.25), 2: np.float64(12.75), 3: np.float64(-0.0), 4: np.float64(32.75), 5: np.float64(24.25), 6: np.float64(57.0)}
+68 20 20 status 0 time 3.47 nit 2435
+{0: np.float64(-0.0), 1: np.float64(8.309), 2: np.float64(11.691), 3: np.float64(-0.0), 4: np.float64(31.691), 5: np.float64(26.309), 6: np.float64(58.0)}
+69 20 20 status 0 time 3.51 nit 2188
+{0: np.float64(-0.0), 1: np.float64(6.745), 2: np.float64(13.255), 3: np.float64(-0.0), 4: np.float64(33.255), 5: np.float64(25.745), 6: np.float64(59.0)}

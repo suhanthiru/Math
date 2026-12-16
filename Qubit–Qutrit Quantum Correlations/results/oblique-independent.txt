@@ -1,0 +1,5 @@
+Bob far=true leaves=67 depth=10
+Bob far=false leaves=301126 depth=26
+chord case=0 leaves=8780 max depth=18
+chord case=1 leaves=463212 max depth=29
+INDEPENDENT OBLIQUE CHECK PASSED

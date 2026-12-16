@@ -1,0 +1,44 @@
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+AuditTarget b0c0ea6611b31f603745d41af8372c471a79abbe62c9c1e26df1390101f93f39
+AuditDomain 50d0898f61a7f47e25975ccbedbd03575323c7169e5fb92f3d85f27f5c8655e2
+AuditEquiv 65820262d6f99b3998669e56f627daab1b4f7ea8dd637e6fefc1bf8ba4895146
+AuditRate 7e5787cfa8e22ec4f5c73af05bea809b5e86f4ed03fbe00e188333be29433b5a
+AuditSource 9ef8d3c890d98cc5d910337bed7b7f2ee73a2af10d47b9a91038c6ee3a655de9
+JetAlgebra f35471535fe857c71e4d9829054532ab93e832bf155d221977f7ad46d80c1810
+ScalarFlow fb2c439d2826afb14810ebfd91443f9d0e377da51da67eeeee0473bba82fd0d9
+Eliminate 4da59a5d9d2acbbd71324c0642580ac5d1fc7ee6b9c8a5cc71cba7428d2f3387
+Flow 536cf64b817d164f92737a5b2ff5f8fa747a793d3969b65d8864f9123e6bb10e
+CompactChoice 782cc0a1ace9ecbf5aa6c34afdc18230c8226126a4f566600c68d84fccad29de
+Ledger ead20b57cc4ab5251d280123ebe88e19b8193b89d96971bbbd9321f4d8b8ebb3
+FiniteEstimate 33b137158270c2c74f40445caa348f5b0a144d257e894e50f426a91af582a259
+DirectedTests f2e11b4fdb4a15ec964299dbafc9db439b67a5d1874940dd80502e6543fd7110
+Dyadic 8f62aad16a654db00a70393abf46bbc4dadd75636c23ba6a5018a5ed9f8b7d3e
+Sample ca3e048dd5db30b3c56076aacfd497199675ae045af383fd1a6ad36975d63d22
+DirectUpper 35d49af9540675b12e0149614085533be6c39f6e41fce49c7e8295721240e928
+AuditRadial dd5186f8cdff9c074f6495bba5c0a79710c889dc51b4e21fcc3289640cc4e2a1
+AuditRays 4a36ff654f4e917e51e17d55bba0acafaf681ef40ac0a14fcb313dcd79047e67
+Independent 5c0e660a8226abedc7fe6f83b1e7bf75b64afd4310dab2c4f72ba148b2f783a1
+'CheckGD.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckGD.Direction.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckGD.all_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.Radial.exhibits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckGD.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckGD.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Validated inputs for 19 modules in isolation.
+target 91896972 1f8f1d5342075b07c2454b392c44cc2294b56fcf8179671617accb025ec688ba
+independent 153334001 a93b3b44954d833eab270025bc78fa997064f034791e733ae2430813fba9fa56
+The archived target is the exact prefix of the combined stream.
+Matched 91896972 bytes of the frozen statement.
+977 additional names only in export group metadata
+CheckGD.all_runs checked references in 27476 terms or declarations, 122 CheckGD and 0 Radial.
+Referee.Radial.attains checked references in 18311 terms or declarations, 0 CheckGD and 30 Radial.
+CheckGD.prescribed checked references in 27524 terms or declarations, 123 CheckGD and 31 Radial.
+CheckGD.attained checked references in 27536 terms or declarations, 123 CheckGD and 30 Radial.
+Expected closed types {'CheckGD.all_runs': 'Referee.Source.Claim', 'CheckGD.attained': 'Referee.Source.Tight'}
+Stream 153334001 a93b3b44954d833eab270025bc78fa997064f034791e733ae2430813fba9fa56
+No declaration in the submission namespace. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Checked 27568 declarations with no errors
+Rejected proposition_as_proof.ndjson at the proof-type equality check.
+Rejected incorrect_theorem.ndjson at the proof-type equality check.
+External verification complete for 72 named roots.
+Build check complete.

@@ -1,0 +1,255 @@
+\section{Scalar certificates for oblique measurements}\label{sec:oblcheck}
+This appendix proves the two interval claims used for
+Theorem~\ref{thm:oblique}. All inputs are constants in the proof.
+The two independent verifiers use different integration and
+subdivision grids.
+
+\subsection{Bob's two scalar signs}
+In \eqref{eq:obldual} fix $a=\sqrt{(1-d^2)/8}$. We can take
+$0\le d\le1$, $-1\le r\le1$, since the transformation
+$(d,r)\mapsto(-d,-r)$ leaves $g$ invariant.
+Here $g$ is used for $m>0$. We certify polynomial inequalities
+after clearing denominators. Put $N=m(m+\ell^2)$.
+For $d\ge3/8$, use $C\ge1/3$. Minimizing in $h$, it suffices that
+\[
+ 200(ar-d)^2>43(3\ell^2+d^2N).
+\]
+Indeed $\ell r-md=ar-d$.
+For $d\le3/8$ put $C_0=\sum_{i=0}^9(d^2+tr^2)^i/(2i+3)$
+with $t=1-d^2$. It suffices to use $C_0$ in place of $C$.
+If $5|r|\ge14d$ and $275C_0r^2\ge196$, the second square of $g$
+suffices, using
+$|r-dh|\ge |r|(1-|h|/h_*)$ for $|h|\le h_*$.
+Otherwise, for $j=\pm14$ take $h$ on the segment from $0$ to $j/5$.
+Check
+\[
+ 275m>(m+\ell^2)(196-275 C_0 r^2)
+\]
+and, with $u=5r-jd$, $v=5m-j\ell$, at least one of
+\[
+ mv+C_0N ru\ge0,\qquad
+ C_0\big(275(ar-d)^2-Nu^2\big)>v^2 .
+\]
+In fact the difference $Ng-N(h_*-|h|)^2/11$, using $C_0$,
+is a homogeneous quadratic in the two barycentric coordinates.
+The first check makes its value at zero bias parameter $h=0$
+positive, and at the other endpoint it is a sum of squares.
+The alternatives respectively give a nonnegative mixed coefficient
+and a positive determinant by expansion.
+
+The script \path{src/check_oblique_bob.py} uses units of $2^{-46}$,
+integer square roots and outward products. It bisects $d$ if its
+width times three is at least that of $r$, and $r$ otherwise.
+It needs 116 and 19,631 terminal boxes, respectively, with depths
+14 and 19. In \path{src/oblique_integer.rs}, the same two
+conclusions follow with 67 and 301,126 boxes at depths 10 and 26.
+That check uses 14 terms, subdivides $h$ itself in the second
+test and evaluates the two squares directly.
+
+\subsection{Normalizing a qubit chord}
+Here we prove \eqref{eq:oblchord}. Put $p=p_1$, $q=1-p$,
+so $5/16\le p\le11/16$. Assume $V>0$. Relabel the endpoints and
+the $X$ signs to make $x_1=X\ge|x_2|$. These changes preserve
+$B_J$ since the signs in $k,D_1$ change together for a flip
+of $X$, and $k,D_0$ change sign for an exchange of endpoints.
+For $m_1\ge m_2$, the series of $k_0$ gives $E_*\ge0$.
+Indeed replace the means by $(p X+q|x_2|,p m_1+q m_2)$.
+Jensen on the ordered segment follows from nonnegativity of the
+second partial derivatives, including the mixed partial.
+For $xz\ne0$ the inequality is strict since either $x_2<0$
+and the absolute mean increases strictly, or the first coordinate
+changes along a segment with positive second coordinate in the
+interior. If $x\le0$ with $m_1<m_2$, use $|x|\le q|x_2|$ and
+$|\bar z|\le m_2$ to bound $k_0(x,|\bar z|)$ by $q^2 k_0(x_2,m_2)$.
+This too gives strictness when $xz\ne0$.
+
+Thus suppose $x>0$ and $m_1<m_2=Z_0$. Define
+\begin{align*}
+ L&=1-x_2/X,\quad R=1-m_1/Z_0,\quad
+ \tau=\max(L,R),\quad a=L/\tau,\quad b=R/\tau,\\
+ r&=1-R,\qquad S=X^2,\qquad
+ M=a+b(1-L)=b+a r,\qquad \gamma=1-qL .
+\end{align*}
+Here $S$ is a scalar. The parameters $a,b,r$ are local to this
+calculation. Then $\max(a,b)=1$, $0<L\le2$, $0<R\le1$,
+$1/2\le M\le2$ and $x=X\gamma$. For the lower bound on $M$,
+if $b=1$ it is immediate, while for $a=1$ use $bL\le1$.
+Write $\theta$ for the angle between $z_1,z_2$ as real two-vectors.
+Use zero angle at a zero vector. Put
+\[
+ u=\frac{2r(1-\cos\theta)}{\tau^2},\qquad
+ 0\le u\le\frac{4r}{\tau^2}.
+\]
+Our task is to bound $-a^2 E_* /(Z_0^2 V)$ above by
+$9a^2 B_* /(5Z_0^2)$.
+
+\subsection{Curvature along the segment}
+For $0\le w\le1$ the chord between $(x_2,m_2)$ and $(X,m_1)$
+has coordinates $(X\xi,Z_0(1-Rw))$, where
+$\xi=1-L(1-w)$. Write $y=S\xi^2$, $\sigma=y+Z_0^2(1-Rw)^2$,
+and $j=b\xi/M$. We have $-1\le j\le1$. For $\xi<0$ use
+$b(L-1)\le M$, from $L\le2$ and $bL=aR\le a$.
+The negative second derivative of $k_0$ along this chord, divided
+by $X^2 Z_0^2\tau^2 M^2$, is at most
+\begin{equation}\label{eq:hessobl}
+ C_*(\sigma)-\frac{4}{(2-\sigma)(1-\sigma)}
+     \left(\frac{1-\sigma+y}{2-\sigma}-j\right)^2,\qquad
+ C_*(s)=\frac{2/(2-s)-T(s)}s .
+\end{equation}
+Use $C_*(0)=1/6$.
+To see this, at $(v_1,v_2)$ set $w_i=1-v_i^2$,
+$D=\diag(1/w_1,1/w_2)$ and $e=(v_2,v_1)^T$.
+The rank-one inversion in the proof of Lemma~\ref{lem:chord}
+can be kept as an identity. For a direction $d$ one gets
+\[
+ -k_0''[d,d]
+ =C_*(\sigma)(v_2d_1-v_1 d_2)^2-
+ \frac{(e^T D d)^2}{2-e^T D e}.
+\]
+Indeed $(D^{-1}-ee^T/2)^{-1}$ matches the radial eigenvalue
+and has tangential eigenvalue $2/(2-\sigma)$.
+Here $d=(XL,-Z_0 R)$ and $v_2d_1-v_1d_2=X Z_0\tau M$.
+The second term after normalization is the square in
+\eqref{eq:hessobl} times $(2-\sigma)/(w_1w_2(1-\sigma))$.
+Use $4w_1w_2\le(2-\sigma)^2$.
+
+Let $H(w)$ denote any upper bound on \eqref{eq:hessobl}
+valid for $y\le\sigma<1$. Two integrations give
+\begin{align}
+ -\frac{a^2 E_*}{Z_0^2 V}
+ &\le N-Fu,\label{eq:oblint}\\
+ N&=M^2\int_0^1 2v\,[p H(pv)+q H(1-qv)]\,dv,\qquad
+ F=\gamma^2\sum_{i=0}^7\frac{(S\gamma^2)^i}{2i+3}.\notag
+\end{align}
+In fact the normalized triangular density on the segment with
+vertex at $p$ is $2w/p$ up to the vertex and $2(1-w)/q$ beyond.
+The angular correction uses
+$(p m_1+q m_2)^2-|\bar z|^2=pq Z_0^2 \tau^2 u$.
+The derivative of $k_0(x,s)$ in $s^2$ is
+$[T(x^2+s^2)-T(s^2)]/2\ge[T(x^2)-1]/2$.
+Use $V=pq X^2L^2$ and truncate the series to obtain \eqref{eq:oblint}.
+
+\subsection{Bounds for the odd tests}
+For each interval $J$, let $e_i=3\int_J u^{2+2i}du$ for
+$i=0,\ldots,4$, with a dummy integration variable. Set
+\[
+ C=e_1/e_0,\quad Y=S(1-L)^2,\quad
+ A=1-CY,\quad B=1-CS,\quad U=Sa(2-L),\quad v=1-L/2 .
+\]
+Then $A_1=e_0 A$, $A_2=e_0 B$. For the norm, with $m=S+Y$
+and $h=SY$, use
+\[
+ n=e_0-2me_1+(m^2+2h)e_2-2mhe_3+h^2e_4 .
+\]
+An upper bound is given by evaluating at the lower endpoints
+of $S,Y$, since the integrand is decreasing in both.
+Use $g_1=1-Sv$, $g_2=1-Sv(1-L)$,
+$P_0^2=S L^2/4$, $P_0 k=S L[p-q(1-L)]/2$, and define
+\begin{align*}
+ T_0&=U\big[(1-C)^2-C^2(1-S)(1-Y)\big],\\
+ Z&=(1-S)A^2 b(2-R)+T_0=(1-Y)B^2 b(2-R)+r^2 T_0,\\
+ D&=C U-b A=r C U-b B,\qquad
+ J_0=g_1 D-S a v B=g_2 D-S a v r A,\\
+ D_*&=J_0^2+P_0^2D^2-2P_0 k J_0 D,\\
+ F_*&=AB\big(g_1g_2+P_0^2-P_0 k(g_1+g_2)\big).
+\end{align*}
+These are divided differences without a small denominator.
+Indeed $Y=S-\tau U$, $rA-B=\tau D$,
+$g_1r A-g_2B=\tau J_0$ and
+$(1-Y)B^2-(1-S)r^2 A^2=\tau Z$.
+Substitution in $B_J$ gives
+\begin{equation}\label{eq:oblrat}
+ \frac{9a^2 B_J}{5 Z_0^2}
+   =\frac{9a^2 e_0^2 Z^2}{20n(D_*+F_* u)} .
+\end{equation}
+The denominator is positive here. To have both $D_0,D_1$
+vanish would require $z'_1=z'_2\ne0$ and $x_0=0$,
+which forces $A=B$ and $m_1=m_2$.
+
+\subsection{Execution of the finite cover}
+We specify the enclosure rules to make the small-margin cases
+reproducible. The two initial boxes have $0\le S\le1$,
+$5/16\le p\le11/16$ and either
+\[
+  a=1,\quad 0\le b\le1,\quad 0\le\tau\le2,\qquad\text{or}\qquad
+  b=1,\quad 0\le a\le1,\quad 0\le\tau\le1 .
+\]
+Discard $R>1$ and $\gamma<0$. Each retained box uses only
+bounds of the following kinds.
+
+\paragraph{Curvature table.}
+By Lemma~\ref{lem:scalar}, $C_*\le11/60$. From degree two on,
+the coefficients $2^{-i-1}-(2i+3)^{-1}$ are negative. The
+derivative through degree three is already negative at $1/2$,
+hence $C_*$ decreases thereafter. Use the first 96 coefficients
+to bound it above at any left endpoint greater than or equal
+to $1/2$. For a box in $w$, round the lower endpoint of $y$
+down to a multiple of $1/512$, denoted by $y_0$, at most
+$511/512$. Round the upper endpoint of $j$ up on the same grid.
+Intersect $[y_0,1]$ with the 128 equal subintervals of $[0,1]$.
+For each resulting $[l,h]$, the fraction in \eqref{eq:hessobl}
+is at least $(1-h+y_0)/(2-h)$, so use the positive part of
+this lower bound less the upper endpoint of $j$ in the square.
+Use the coefficient $4/((2-l)(1-l))$ and the upper bound for
+$C_*(l)$ described above. Take the maximum over these intervals.
+This table can be built once. In addition the fraction is
+at most $1/(2-y)$, by $\sigma\ge y$. Use the positive part of
+the lower endpoint of $j$ less this upper bound, with both
+coefficients evaluated at $y_0$. Take the better upper bound.
+Integrate these constant upper bounds on each of
+$4,16,64$ or $256$ equal bins in $v$ in \eqref{eq:oblint},
+using the exact mass of $2v$. A first quick test uses
+$N\le11M^2/60$ without binning.
+
+\paragraph{Angle.}
+Use interval arithmetic in \eqref{eq:oblrat}, intersecting the
+two expressions for each of $Z,D,J_0$. Keep a lower numerator
+and upper denominator to get a sum of terms $m_i/(d_i+f_i u)$
+with $m_i,f_i\ge0$, $d_i>0$. Negative upper bounds for $F_*$
+can be replaced by zero and arbitrarily small upper bounds for
+$D_*$ can be raised to $10^{-20}$. Omit a term if needed.
+Take upper $N$ and lower $F$. Check strictly that
+\[
+                 N < F u+\sum_i \frac{m_i}{d_i+f_i u}
+\]
+on $0\le u\le4r/\tau^2$. A negative $N$ suffices. Otherwise
+one can restrict the interval to $N/F$ if $F>0$, since $F u$
+alone suffices beyond. The program chooses a point $u_0$ by
+approximate minimization, then certifies via the lower tangents
+\[
+ \frac{2m_i}{d_i+f_i u_0}
+    -\frac{m_i(d_i+f_i u)}{(d_i+f_i u_0)^2}.
+\]
+The sign test for the affine sum uses just the endpoints and
+is independent of how $u_0$ was chosen.
+
+\paragraph{Counts and independent check.}
+The program \path{src/check_oblique.rs} uses IEEE binary64
+with bounds rounded outward to the adjoining representable numbers.
+It bisects the widest of $S,\tau$, the free coordinate $a$ or $b$,
+and $p$, after multiplying widths by $1,1,0.85,0.45$, respectively.
+It covers the first box with 10,027 leaves to depth 18, and the
+second with 656,374 leaves to depth 31. The certificate includes
+the limits $\tau\downarrow0$ and $X\downarrow0$.
+
+An independent calculation in \path{src/oblique_integer.rs}
+uses signed integers in units of $2^{-36}$ with overflow checking,
+including for the angle test. It subdivides the angle itself
+using monotonicity of the individual terms. It uses 384 steps per
+unit in $j$, 128 terms of $T(s)-1$ for the curvature table, and
+up to 172 bins for the chord. For the odd tests it takes the
+endpoints
+\[
+ 0,7,12,16,19,22,25,27,29,31,32\qquad\text{divided by }32 .
+\]
+It expands the weight in $1-u^2$ for the normalization and keeps
+eleven terms for $F$. It covers the same two boxes in 8,780 and
+463,212 leaves at depths 18 and 29. Thus it gives an independent
+proof of Theorem~\ref{thm:oblique}, with its own choice of odd
+tests in Lemma~\ref{lem:oblchord}. With the option
+\texttt{--equal}, the integer verifier also checks
+\eqref{eq:oblchord} for the original ten equal intervals
+in 8,822 and 535,320 leaves.
+Both calculations use only strict terminal inequalities in the
+normalized chord test. This finishes the proof of
+Lemma~\ref{lem:oblchord}.

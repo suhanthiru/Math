@@ -1,0 +1,9 @@
+rejected: incomplete tree
+rejected: degree failure
+rejected: curvature failure
+rejected: invalid anchor proof
+rejected: maximal template missing
+{ n: 1, total: 2, admissible: 1, maximal: 1 }
+{ n: 2, total: 16, admissible: 3, maximal: 2 }
+{ n: 3, total: 1024, admissible: 45, maximal: 11 }
+{ n: 4, total: 1048576, admissible: 5689, maximal: 224 }

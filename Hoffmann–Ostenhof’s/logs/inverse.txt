@@ -1,0 +1,7 @@
+targeted examples {'inverted-translate': 4, 'central-translate': 4, 'reflection-chord': 12, 'rotation-small': 4, 'reflection-bipartite': 2}
+through degree 4 35
+through degree 5 85
+through degree 6 385
+through degree 7 2002
+2002 pairs, largest group 110880
+{'central-translate': 4, 'cyclic': 14, 'inverted-translate': 22, 'normal': 152, 'reflection-bipartite': 12, 'reflection-chord': 80, 'rotation-small': 1718}

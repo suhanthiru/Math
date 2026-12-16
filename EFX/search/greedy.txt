@@ -1,0 +1,4 @@
+A 51840 orders, 82 distinct forms, all covered and targets attained
+B 50400 orders, 94 distinct forms, all covered and targets attained
+C 151200 orders, 1835 distinct forms, all covered and targets attained
+D 120960 orders, 2182 distinct forms, all covered and targets attained

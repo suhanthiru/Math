@@ -1,0 +1,6 @@
+name = "packing_selection"
+version = "1.0.0"
+defaultTargets = ["Selection"]
+
+[[lean_lib]]
+name = "Selection"

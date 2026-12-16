@@ -1,0 +1,6 @@
+1 Q???C@?GCoOoDO[?CcAO_?k?J?? [14, 21] order=0 g=1 contacts=[1, 0, 0] samples=[Some("+-+++--+++---++-"), None, None]
+1 Q???C@?GCoOoDO[?CcAO_?k?J?? [16, 19] order=0 g=1 contacts=[1, 0, 0] samples=[Some("+++-+++--+++--+-"), None, None]
+# (0, 1, 0, 0) Totals { marked: 27, simple: 27, positive: 0, clean: 0, maps: 0, nodes: 68358 }
+# (0, 1, 0, 1) Totals { marked: 27, simple: 27, positive: 0, clean: 0, maps: 0, nodes: 30896 }
+# (0, 2, 0, 0) Totals { marked: 297, simple: 297, positive: 0, clean: 0, maps: 0, nodes: 564326 }
+# (0, 2, 0, 1) Totals { marked: 297, simple: 297, positive: 2, clean: 2, maps: 2, nodes: 286750 }

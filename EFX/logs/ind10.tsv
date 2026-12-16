@@ -1,0 +1,10 @@
+file	m	leaves	conditions	depth	sha256_decompressed	seconds
+certs10\cert_n4_4_3_3.json.gz	(4, 3, 3)	861	19386	42	c92fbbadcd7b548144f36cbf05f27ba3605276d455e3fd4994cf729346af65d8	0.027
+certs10\cert_n4_4_4_2.json.gz	(4, 4, 2)	1151	25392	23	b5e0452344d5335beec2c02d01bf7843c8b3d05aa0fbcbabd1d389aab5aec42c	0.027
+certs10\cert_n4_5_3_2.json.gz	(5, 3, 2)	2484	50031	36	54cefa3511f56026bc66e440b3de2ad3bb3ca48bf65f8b9fc41758ab806df6ac	0.048
+certs10\cert_n4_5_4_1.json.gz	(5, 4, 1)	976	19707	21	9655037a0675fa6c080794225540274cc41765193168de4c2aa46a9644234a74	0.026
+certs10\cert_n4_6_2_2.json.gz	(6, 2, 2)	472	10275	15	a4cb5dc43a532df14619e1deec0c072bccb8c940a374e8092d1d4a44d5740d77	0.016
+certs10\cert_n4_6_3_1.json.gz	(6, 3, 1)	485	10497	34	d6d148bcb35e13dd144614f7af8358b7cc1808e32bb6089f0b7efb03ebaf6afe	0.014
+certs10\cert_n4_7_2_1.json.gz	(7, 2, 1)	3056	54636	30	b2c88984f3fba37949b62637fc57b65a93051d4cb73e6908277f50de659b2076	0.044
+certs10\cert_n4_8_1_1.json.gz	(8, 1, 1)	3403	53652	20	1cfc9a50e06d668f072ce6622ba8d5af6a3b0eab2cc838b1988958c4081d282e	0.036
+PASS 8 certificates, 12888 leaves, 243576 type-removal conditions, all positive partitions of 10

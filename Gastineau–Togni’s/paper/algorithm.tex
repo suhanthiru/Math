@@ -1,0 +1,158 @@
+\section{Constructing a packing}\label{sec:algorithm}
+
+Finding a minimum partial coloring is a separate optimization problem.
+The existence proof also gives the following conversion, which does
+not require finding such a coloring.
+
+\begin{theorem}\label{thm:algorithm}
+There is an $O(n^2)$-time algorithm which, given an $n$-vertex graph
+$G$ as in Theorem~\ref{thm:main} and any proper partial three-edge-coloring of
+$G$ with $k$ defects, produces a \pk-packing edge-coloring with at most
+$k$ special edges, all with both endpoints of degree three.
+\end{theorem}
+
+In particular we may start with every edge uncolored. If we have a
+minimum partial coloring, the conversion attains the minimum.
+We do not require it to keep prescribed colors.
+
+\begin{proof}
+Pad by leaves and color their edges. Keep those leaves during reductions.
+They are precisely the extra incidences needed at the vertices of the
+current subcubic graph. Apply the triangle reduction of
+Lemma~\ref{lem:triangle} whenever possible. Its projection argument
+works for the supplied coloring and gives a partial coloring of the
+smaller graph with no more defects.
+Recurse and lift. If the smaller graph is $T$, the projection shows
+that the input budget is at least two, so use the expansion table.
+The case $P$ would make the input $T$.
+
+Any blank leaf edge after projection can be filled immediately.
+When there is no such triangle, run the following local improvement
+loop. We give the details to ensure that none of the appeals to
+minimality requires a global search.
+
+\subhead{Regularity test}
+Call a coloring \emph{regular} when the defects are a matching,
+each has one missing color at each end with these colors different,
+and the paths of Lemma~\ref{lem:rotation} exist and give disjoint
+cycles with all spokes of the specified types. The following test
+either extracts this structure or reduces the number of defects.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Fill any immediately colorable defect. Two incident defects
+allow a decrease by the first path interchange of
+Lemma~\ref{lem:rotation}. Otherwise trace the two-color path at each
+defect. If it misses the other endpoint, swap on it and fill the defect.
+\item On each resulting cycle check for a different defect incident
+to a path vertex. Move the cycle's defect along the path up to this
+vertex. This gives two incident defects, so apply step (1).
+\item If two cycles intersect, slide to first contact with the second
+as in Lemma~\ref{lem:rotation}. The second alternating path has kept
+its colors and now has a foreign defect at the contact. Apply step (2).
+\end{enumerate}
+After checking for incident defects, process the paths one at a time,
+performing steps (2) and (3) on each new path before tracing another.
+The endpoints are never leaves once immediately
+colorable defects are filled. Internal path vertices have both
+alternating colors, so after step (2) their third edges all have the
+right color. Regularity suffices for independent rotations. The
+triangle argument now gives length at least five.
+
+\subhead{Testing the local rules}
+Whenever we make a type change, first check regularity of the result.
+A failure gives a decrease, as above. Otherwise the description of
+changed types and surviving positions in Section~\ref{sec:switches}
+applies verbatim. In particular we can recognize the new cycle by the
+prepared edge that is still a defect. No untouched defect has changed
+type.
+
+Test Lemma~\ref{lem:adj} by scanning consecutive pairs. Each violation
+gives the simultaneous changes and filling in its proof. For a
+violation of Lemma~\ref{lem:two}, make its first switch and retest
+regularity and Lemma~\ref{lem:adj}. In the linked case these tests
+must find a decrease, since otherwise the new center contradicts
+the adjacency rule. In the marked case use the final interchange
+and filling in that proof if the tests pass. For a violation of
+Lemma~\ref{lem:transfer}, make the indicated center switch and test
+regularity and both spacing rules. If none failed, the new link
+would violate Lemma~\ref{lem:two}. These calls have bounded nesting
+depth, and the tests on the intermediate states do not require any
+ordering of the types.
+
+A violation of Lemma~\ref{lem:rank} permits a promotion at a link
+or mark, or the five-edge interchange in its proof. If the resulting
+coloring is regular, the promoted types increase the rank sum.
+For the five-edge operation the original higher defect retains its
+two missing colors since neither endpoint was on the interchanged
+path. Regularity makes the missing colors sufficient to read off
+every new type.
+
+\subhead{Termination and assembly}
+Restart on a decrease or a successful promotion. Each successful
+promotion increases the sum of type ranks, where $X,Y,Z$ have ranks
+$2,1,0$, respectively. This sum is bounded for a fixed defect count.
+
+Once the tests pass, apply the explicit choices of
+Proposition~\ref{prop:selection}, using a bipartition for the arrow
+assignment. For each dense pair seek separated edges. If necessary
+look up a constant-size certificate by trying the stated symmetries.
+An ordinary row may decrease the defect count directly. If a two-port
+reduction is needed, use just one such pair and the current partial
+coloring, before any local replacements. Removing the pair and
+dropping one of the two equal boundary colors decreases the budget by
+one. Add one colored leaf at the replacement vertex, recurse and lift by
+Lemma~\ref{lem:twoport}. Otherwise all choices assemble as in
+Theorem~\ref{thm:main}. Each recursive call has fewer original
+vertices and there is at most one child per call.
+At the end remove the padding.
+
+\subhead{Bounding the number of restarts}
+We count work along the entire chain of reductions. Write $S_f(x)$
+for the set of ordinary colors at $x$. Use the score
+\[
+  s(f)=\sum_{uv\text{ a defect}}\enspace
+       \sum_{a\in S_f(u)\cap S_f(v)}\operatorname{rank}(a).
+\]
+This agrees with the sum of type ranks on regular colorings and lies
+between zero and $3k$ even on intermediate colorings with at most
+$k$ defects. Thus a successful promotion increases it by at least one.
+
+A step decreasing the number of defects can lower this score by only
+$O(1)$. Indeed only a bounded number of defects are moved, filled or
+created, and only a bounded number of vertices change their sets
+$S_f(x)$. Each vertex occurs in at most three summands of the outer
+sum, each worth at most three. For a two-color component interchange the internal vertices
+keep both colors. In a rotation all positions except the ends of the
+old and new defects keep their sets. For a slide to first contact the
+middle of the traversed segment still alternates, with changes of sets
+possible only at the ends of the old and new defects. The other
+interchanges have bounded length. The nested tests before a decrease
+use a bounded number of these operations. Count successive greedy
+fillings individually.
+
+Each projection also alters the score by at most a constant. A triangle
+or a two-port row has bounded order, the one possible long interchange
+in the triangle projection preserves internal color sets, and distant
+leaf colors are retained. The number of projections is $O(n)$ and
+there are at most $k=O(n)$ decreases. The total possible drop is
+therefore $O(n)$, so the number of successful promotions is $O(n)$ too.
+
+\subhead{Cost of a scan}
+Use adjacency lists and arrays indexed by vertices and edges, with
+constant time for operations on indices of $O(\log n)$ bits. A
+regularity test takes $O(n)$ time. Stop at the first failure, so the
+paths already accepted are disjoint and at most one further path need
+be traced. Store the cycle, predecessor, successor and spoke of each
+position. Each rule is tested by a linear scan with constantly many
+possibilities per position. Only the first violation calls for a
+change, with a bounded number of additional scans and path operations.
+
+Selection takes linear time by traversing the cycles and the union of
+the two matchings, marking used centers and forbidden edges in arrays.
+Recognizing $P,T$ takes constant time once the order is known, since
+we need only try bijections at orders 10 and 12.
+For a dense pair with longer length at least 13, fix one edge on the
+shorter cycle and scan the other. Each distance test inspects bounded
+neighborhoods. All smaller pairs take constant time each. Projection
+and lifting take at most linear time per call. Thus there are $O(n)$
+scans, projections and lifts in total, each costing $O(n)$.
+\end{proof}

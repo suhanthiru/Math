@@ -1,0 +1,123 @@
+\section{Which information crosses a four-cut?}\label{sec:rules}
+
+At an unexpanded vertex the four incident labels have multiplicities
+already chosen upstream. Write $A$ for the subset of odd labels.
+Only this mask is needed for parity. A distribution on even masks is
+\emph{symmetric} if $A$ and its complement have equal probabilities.
+There are four complement classes. Write $m_i$ for the mass of the
+two masks defined by pairing $i$ of the four ports, $i=0,1,2$, and
+$d$ for the mass of the empty and full masks. Write $S(h,t)$ for
+the symmetric law
+\[
+       d=t,\qquad m_h=1/3+t,\qquad m_i=1/3-t\quad(i\ne h).
+\]
+Denote $S(h,0)$ by $U$, the uniform law on two-element masks.
+For a prescribed pairing $Q$ we use the convex hull
+\[
+  \mathcal A_Q=\operatorname{conv}
+        \bigl(\{U\}\cup\{S(h,1/6): h\ne Q\}\bigr).
+\]
+Equivalently $0\le d\le1/6$ and the quantities
+$y_i=(m_i+d-1/3)/2$ are nonnegative with $y_Q=0$.
+Indeed $\sum y_i=d$ and the weight of $S(i,1/6)$ is $6y_i$.
+The probability of different bits on the two ports of a pair of
+pairing $i$ is $1-d-m_i$. Thus these three probabilities must be
+at most $2/3$, with equality for $Q$. The restriction on $d$ is
+additional. Some rules below also accept $S(h,1/3)$.
+
+\paragraph{Rooted rule.}
+A piece with a vertex $p$ facing the parent must assign the edges
+other than the four at $p$. After deleting $p$ its assigned graph
+must be connected in every row. With the four given port parities
+included every degree must be even. Each internal edge has expected
+multiplicity at most $2/3$. Each other vertex $v$ can request
+a pairing $Q_v$ to be avoided as the heavy pairing. Its output
+law must be in $\mathcal A_{Q_v}$. We allow the rooted piece to
+specify \emph{one} forbidden input pairing $Q_p$ after the requests
+at its children are known. It must then accept every law in
+$\mathcal A_{Q_p}$. The stronger tables in \cref{sec:quartic}
+accept all three input biases, for all choices of $p$.
+A center has no $p$, requires connectivity on the full piece and
+serves all the requests simultaneously.
+
+\begin{lemma}[Composition]\label{lem:compose}
+A tree admitting these rules, with binary splits for the unit paths
+as below, gives a cover. A piece admitting a rooted rule at any
+one designated $p$ also works at the center.
+\end{lemma}
+\begin{proof}
+Compute requests from the leaves to the center, pulling pairings
+back by the given port bijections. A leaf can request any pairing.
+Sample from the center outward. A local table includes a prescription
+of the input parity mask with the desired marginal. Condition the
+table on the mask actually received and use only the internal edges
+of the sampled row. When a convex combination is needed, condition
+the entire mixture on that mask. Each used mask has positive marginal.
+Previously chosen multiplicities, including any doubles with even
+parity, are retained unchanged. Therefore all unconditional budgets
+and output laws hold by total probability.
+
+Replacing a vertex by a connected set with the same exterior
+incidences preserves connectivity, and agreement of parities suffices
+for even degrees. Each edge is charged where first assigned, never
+again. The binary rule uses at least one of the pair representing
+each unit in every row. Summing the two bounds gives $4/3$ there.
+For the last assertion take a uniform pair at $p$, with one copy of
+each of its labels and no others, and use the rooted rule for $U$.
+The two copies attach $p$ to a connected graph, satisfy any request
+at $p$, and cost $1/2$ per port in expectation.
+\end{proof}
+
+\begin{lemma}[Binary rule]\label{lem:binary}
+At a doubled triangle let $Q$ group the two ports going to the left
+child and the two going to the right. For either crossing pairing
+$h\ne Q$ the rule accepts $S(h,t)$ for $0\le t\le1/3$.
+At $t=1/3$ it outputs $U$ at both children.
+\end{lemma}
+\begin{proof}
+There are two internal links. At each child choose a preferred
+pairing that crosses between exterior and internal links and differs
+from that child's forbidden pairing. Set $t'=1/6-t/2$.
+With probability $2/3$ the input has a selected port on each side.
+Use one internal single. Each side requests one of the two links
+to realize its preferred pairing. The unconditional probability
+$c$ that the requests disagree is $1/3+t$ or $1/3-t$ according
+to their bijections. On disagreement choose fairly. On agreement
+reject both requests with unconditional mass
+\[
+                 1/3-t'-c/2 .
+\]
+This is zero or $t$, within the available $2/3-c$. Conditional
+choices depend only on agreement and are complement symmetric.
+Each child gets its preferred class with mass $1/3+t'$ and the
+other crossing class with mass $1/3-t'$.
+
+On empty input use both internal links singly. On full input double
+one uniformly chosen link. If both selected ports are on the same
+side, choose fairly between both singles and a uniform double.
+At either child these even-side cases give empty/full mass
+$(1/3-t)/2=t'$ and remaining pairing mass $1/3-t'$. Thus both
+children receive the desired $S(\cdot,t')$. The total internal
+multiplicity is one with probability $2/3$ and two otherwise. The
+links are exchangeable in marginal by the complementary bit choices.
+Each therefore has mean $2/3$, and the two children are always
+connected. The rule respects all parities.
+\end{proof}
+
+At $t=1/9$ this gives the fixed bias $t'=t$ associated with the
+cycle-cut construction of \cite{JKW}. Here it is useful to vary
+the bias, especially to reset $1/3$ to zero.
+
+\paragraph{Effective composition.}
+At fixed table sizes no exponentially long lists of rows are needed.
+For each mask match parent and child masses by successively exhausting
+the smaller of the first remaining masses on the two lists. The number
+of nonzero matches is at most the sum of the list lengths.
+To keep unconditional laws at later vertices, take a separate copy
+of the local law, with its stated input marginal, for each expansion.
+Thus a complete distribution can be assembled with additive support
+size. Rational masses have polynomial bit size since a common
+denominator can be the product of the local denominators.
+The same method works for polynomial-size tables constructed at run
+time. Only the marginal of the mask is required, even when neighboring
+masks are correlated.

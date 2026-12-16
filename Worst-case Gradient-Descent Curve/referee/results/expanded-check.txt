@@ -1,0 +1,2 @@
+Checked 28305 declarations with no errors
+Displayed 14 declarations, including the bodies of the goal definitions.

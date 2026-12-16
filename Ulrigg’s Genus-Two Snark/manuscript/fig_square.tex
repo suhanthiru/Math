@@ -1,0 +1,53 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[graph]
+\begin{scope}
+\draw[forte] (-.73,0)--node[below]{$e$}(.73,0);
+\draw (-1.36,.98)--node[left]{$p$}(-.73,0)--(-1.36,-.98);
+\draw (1.36,.98)--node[right]{$q$}(.73,0)--(1.36,-.98);
+\node[vtx] at (-.73,0){};
+\node[vtx] at (.73,0){};
+\node[above] at (-.68,.03){$u$};
+\node[above] at (.68,.03){$v$};
+\node[panel] at (0,-1.63){Parent};
+\end{scope}
+\draw[-{Stealth[length=2mm]},stone] (1.56,0)--(2.32,0);
+\begin{scope}[xshift=4cm]
+\fill[mist] (-.76,-.60) rectangle (.76,.60);
+\draw (-1.36,.98)--(-.76,.60)--(-.76,-.60)--(-1.36,-.98)
+       (1.36,.98)--(.76,.60)--(.76,-.60)--(1.36,-.98);
+\draw[forte] (-.76,-.60)--node[below]{$e$}(.76,-.60);
+\draw[cut] (-.76,.60)--node[above]{$r$}(.76,.60);
+\foreach \x/\y/\t/\p in {-.76/.60/u'/above,.76/.60/v'/above,-.76/-.60/u/below,.76/-.60/v/below}{
+ \node[vtx] at (\x,\y){};
+ \node[\p] at (\x,\y){$\t$};
+}
+\node at (0,0){$Z$};
+\node[panel] at (0,-1.63){Child};
+\end{scope}
+\begin{scope}[xshift=8.15cm]
+\foreach \x in {0,3.35}{
+ \begin{scope}[xshift=\x cm]
+ \fill[mist] (-1.05,0)--(0,1.02)--(1.05,0)--(0,-1.02)--cycle;
+ \draw (-1.05,0)--(0,1.02)--(1.05,0)--(0,-1.02)--cycle;
+ \foreach \t/\a in {a/180,b/90,c/0,d/270}{
+   \node[vtx] at (\a:1.03){};
+   \node at (\a:1.27){$\t$};
+ }
+ \end{scope}}
+\draw (-1.05,0)--(1.05,0);
+\draw[cut] (0,0)--(0,1.02);
+\draw[forte] (0,0)--(0,-1.02);
+\node[vtx] at (0,0){};
+\node[below right] at (0,0){$Z$};
+\draw[forte] (3.35,1.02)--(3.35,-1.02);
+\node[right] at (3.35,0){$e$};
+\draw[stone,-{Stealth[length=2mm]}] (1.50,0)--(1.87,0);
+\node[panel] at (1.67,-1.63){Reverse operation in the dual};
+\end{scope}
+\end{tikzpicture}
+\caption{Inserting the square and undoing the insertion. Deletion of
+$r$ followed by suppression leaves $e$ dual to $bd$. This diagonal
+can duplicate an edge elsewhere on the torus.}
+\label{fig:square}
+\end{figure}

@@ -1,0 +1,266 @@
+{
+ "0": {
+  "points": 12729,
+  "edges": 70259,
+  "outputs": 4506,
+  "bits": 129
+ },
+ "1": {
+  "points": 12243,
+  "edges": 66937,
+  "outputs": 3881,
+  "bits": 129
+ },
+ "2": {
+  "points": 133958,
+  "edges": 938635,
+  "outputs": 67711,
+  "bits": 166
+ },
+ "3": {
+  "points": 26587,
+  "edges": 159757,
+  "outputs": 6978,
+  "bits": 138
+ },
+ "4": {
+  "points": 35383,
+  "edges": 214566,
+  "outputs": 22871,
+  "bits": 245
+ },
+ "5": {
+  "points": 17169,
+  "edges": 98066,
+  "outputs": 4790,
+  "bits": 122
+ },
+ "6": {
+  "points": 17745,
+  "edges": 100850,
+  "outputs": 4871,
+  "bits": 130
+ },
+ "7": {
+  "points": 29605,
+  "edges": 180042,
+  "outputs": 7910,
+  "bits": 146
+ },
+ "8": {
+  "points": 29605,
+  "edges": 180042,
+  "outputs": 9900,
+  "bits": 146
+ },
+ "9": {
+  "points": 29605,
+  "edges": 180042,
+  "outputs": 8231,
+  "bits": 154
+ },
+ "10": {
+  "points": 11661,
+  "edges": 64090,
+  "outputs": 4785,
+  "bits": 121
+ },
+ "11": {
+  "points": 29605,
+  "edges": 180042,
+  "outputs": 8834,
+  "bits": 152
+ },
+ "12": {
+  "points": 29605,
+  "edges": 180042,
+  "outputs": 7857,
+  "bits": 152
+ },
+ "13": {
+  "points": 22094,
+  "edges": 130163,
+  "outputs": 7374,
+  "bits": 159
+ },
+ "14": {
+  "points": 21135,
+  "edges": 123393,
+  "outputs": 7072,
+  "bits": 159
+ },
+ "15": {
+  "points": 30181,
+  "edges": 182826,
+  "outputs": 8475,
+  "bits": 160
+ },
+ "16": {
+  "points": 29605,
+  "edges": 180042,
+  "outputs": 8015,
+  "bits": 168
+ },
+ "18": {
+  "points": 133156,
+  "edges": 915722,
+  "outputs": 47026,
+  "bits": 109
+ },
+ "19": {
+  "points": 39152,
+  "edges": 241648,
+  "outputs": 13837,
+  "bits": 92
+ },
+ "25": {
+  "points": 26587,
+  "edges": 159757,
+  "outputs": 8899,
+  "bits": 86
+ },
+ "26": {
+  "points": 31637,
+  "edges": 194846,
+  "outputs": 7369,
+  "bits": 65
+ },
+ "34": {
+  "points": 17169,
+  "edges": 98066,
+  "outputs": 4557,
+  "bits": 61
+ },
+ "41": {
+  "points": 45948,
+  "edges": 293408,
+  "outputs": 10398,
+  "bits": 84
+ },
+ "51": {
+  "points": 20870,
+  "edges": 125749,
+  "outputs": 5212,
+  "bits": 52
+ },
+ "58": {
+  "points": 29605,
+  "edges": 180042,
+  "outputs": 8698,
+  "bits": 92
+ },
+ "59": {
+  "points": 31637,
+  "edges": 194846,
+  "outputs": 8902,
+  "bits": 90
+ },
+ "61": {
+  "points": 21654,
+  "edges": 129645,
+  "outputs": 4326,
+  "bits": 53
+ },
+ "260": {
+  "points": 74550,
+  "edges": 483266,
+  "outputs": 8338,
+  "bits": 58
+ },
+ "266": {
+  "points": 29605,
+  "edges": 180042,
+  "outputs": 4797,
+  "bits": 44
+ },
+ "267": {
+  "points": 34679,
+  "edges": 210966,
+  "outputs": 7161,
+  "bits": 64
+ },
+ "270": {
+  "points": 9864,
+  "edges": 54210,
+  "outputs": 4710,
+  "bits": 69
+ },
+ "7993": {
+  "points": 33075,
+  "edges": 206010,
+  "outputs": 4816,
+  "bits": 40
+ },
+ "57520": {
+  "points": 40286,
+  "edges": 250255,
+  "outputs": 17203,
+  "bits": 115
+ },
+ "57532": {
+  "points": 47656,
+  "edges": 305916,
+  "outputs": 7223,
+  "bits": 54
+ },
+ "57609": {
+  "points": 48625,
+  "edges": 320366,
+  "outputs": 5036,
+  "bits": 47
+ },
+ "57822": {
+  "points": 18960,
+  "edges": 114460,
+  "outputs": 3838,
+  "bits": 47
+ },
+ "57965": {
+  "points": 49122,
+  "edges": 317069,
+  "outputs": 8139,
+  "bits": 56
+ },
+ "81304": {
+  "points": 17169,
+  "edges": 98066,
+  "outputs": 5728,
+  "bits": 74
+ },
+ "81310": {
+  "points": 29605,
+  "edges": 180042,
+  "outputs": 7283,
+  "bits": 128
+ },
+ "81316": {
+  "points": 26004,
+  "edges": 154352,
+  "outputs": 9110,
+  "bits": 79
+ },
+ "81318": {
+  "points": 43631,
+  "edges": 266418,
+  "outputs": 9733,
+  "bits": 69
+ },
+ "81319": {
+  "points": 15795,
+  "edges": 91085,
+  "outputs": 4076,
+  "bits": 54
+ },
+ "81473": {
+  "points": 33075,
+  "edges": 206010,
+  "outputs": 4772,
+  "bits": 42
+ },
+ "81576": {
+  "points": 12402,
+  "edges": 69069,
+  "outputs": 4451,
+  "bits": 58
+ }
+}

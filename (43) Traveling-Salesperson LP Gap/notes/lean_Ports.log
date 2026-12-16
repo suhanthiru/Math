@@ -1,0 +1,4 @@
+'Ports.marked' does not depend on any axioms
+'Ports.splitImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ports.halfWeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ports.junction' does not depend on any axioms

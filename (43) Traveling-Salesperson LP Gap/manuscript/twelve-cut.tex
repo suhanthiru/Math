@@ -1,0 +1,217 @@
+\subsection{Paying for components at cyclic connectivity twelve}
+\label{sec:cut12}
+
+\begin{theorem}\label{thm:cut12}
+A simple quartic center of girth at least 10 with every cyclic cut
+of size at least 12 serves arbitrary requests.
+\end{theorem}
+\begin{proof}
+The girth bound implies order at least 14, for example by taking
+a vertex, its four neighbors and twelve second neighbors.
+Use \cref{lem:balanced}. As in \cref{prop:cyclic}, test a partition
+into connected blocks, and call those containing a cycle terminals.
+Contract only the terminals, ignoring their internal edges. Every
+terminal-separating cut has size at least 12. All other vertices
+are called ordinary vertices. They still have four ports each,
+including any edges within a tree block.
+
+Count in units of $1/12$. The mean allowance at a terminal of
+boundary size $b$ is $b/2$. That at a tree block of size $s$
+is $s+1$, since $b=2s+2$. Reserve one unit of mean at the
+\emph{block} for paying 12 when none of its boundary edges are
+selected. In this event no selected edge touches the block, by
+even degrees and acyclicity. Its probability is at most $1/12$
+by the law at any of its vertices. The rest of the allowance is
+exactly one per ordinary vertex.
+
+\paragraph{Partial smoothing.}
+A pairing is legal if smoothing according to it preserves the
+terminal cut bound. One may use just one pair of a legal pairing,
+leaving the vertex of degree two. In fact using one pair is
+legal exactly when using both is legal, since suppressing the
+remaining nonterminal of degree two preserves minimum terminal
+cut sizes. At any ordinary vertex, either of the two pairings
+other than $Q_v$ has difference probability $1/2$. Call them
+cheap. At least one cheap pairing is legal by \cref{lem:smooth}.
+Make all decisions before sampling, in the current graph at each
+operation.
+
+Let $c$ at a vertex denote its \emph{original} number of edges to
+terminals. We create new links between terminals by smoothing
+paths of two or three edges. Keep the sequence of original edge
+labels on each such link. Each pair used at a vertex is called
+a transition.
+\begin{enumerate}
+\item At $c=4$ use both pairs of a legal cheap pairing. At $c=3$
+use just the pair of terminal edges in such a pairing.
+\item At $c=2$ try to pair the two terminal edges. If legal,
+use just that pair, whether cheap or not. Otherwise call the
+vertex critical.
+\item At each $c=1$ vertex, if a legal cheap pairing joins its
+terminal edge to an edge to a critical neighbor, use just this
+pair. Call the edge to that neighbor designated.
+\item Also designate all edges between critical vertices.
+Process the critical vertices in any order. At each take a legal
+cheap pairing, using just the pairs involving designated edges.
+An edge already processed at its far end arrives as a link to
+a terminal. Keep it distinct from the two original terminal
+incidences.
+\end{enumerate}
+For the last step, the pair of original terminal edges at a
+critical vertex stays illegal until one of them is used. Indeed
+the intervening operations use edge labels disjoint from this pair,
+even if another incident edge changes its far end. The partial
+operation on the two terminal edges commutes with all these
+operations, leaving all vertices present, possibly isolated.
+If done first it gives a terminal cut below 12. Splitting off
+any pair cannot increase the size of this fixed cut, so the
+operation cannot have become legal. Thus a legal cheap pairing at
+a critical vertex necessarily pairs each designated edge with an
+original terminal edge. No loops occur at a vertex where the
+four-port lemma is used. After all operations the only new links
+are between terminals.
+
+\paragraph{Basic charges.}
+Write $d$ for the selected boundary count of a terminal. Give
+it $b-d$, of mean $b/2$. Charge an ordinary vertex one for each
+transition whose two original bits differ, called a switch. Also
+charge one there for each remaining selected edge to a terminal.
+Here and throughout, a switch belongs to the component containing
+the selected one of its two original edges, in the graph of
+blocks joined by selected edges.
+
+If all terminals belong to one component, omit it. Otherwise let
+$S$ be the terminal set of any component meeting a terminal. It is
+a proper nonempty set of terminals. In the modified graph the cut
+of $S$ has size at most the sum of the basic charges in this
+component. Indeed an unselected incidence at $S$ is covered by
+$b-d$. A link leaving $S$ that starts with a selected edge must
+have a first switch, or else the other terminal would be connected.
+This switch belongs to the component in question. Direct selected
+edges between terminals stay in $S$. A surviving selected edge
+from $S$ to an ordinary vertex is charged at that vertex. Thus
+the component receives at least 12.
+
+\paragraph{Components without terminals.}
+An isolated tree block has already been paid for. Any other
+component without terminals contains a selected edge. The full
+selected subgraph in it has even degrees, including selected edges
+internal to blocks, and hence contains a cycle of the original
+graph. Call each vertex incident to a selected edge in such a
+component active. We show how
+to pay for any one nonempty connected component of the selected
+edges on these vertices.
+Set $a=6/5$. On active vertices set the following targets.
+\begin{itemize}
+\item Pay $1/10$ at a vertex of selected degree four.
+\item Pay $a$ at a vertex of selected degree two. Only at $c=0$
+vertices with no critical neighbor, deduct $1/5$ per neighbor of
+selected degree four joined by a selected edge.
+\end{itemize}
+
+Consider a connected component of the selected edges with $u$
+vertices of degree two and $w$ of degree four. For $w=0$ it
+is a cycle of length at least ten. Otherwise the sum of the
+targets is at least $4u/5+w/10$, which suffices if $u\ge15$ or
+$w\ge120$. When $w=1$ there are two edge-disjoint cycles meeting
+only at that vertex, so $u\ge18$. For the remaining range
+$u\le14,\ 2\le w\le119$, put $N=u+w$ and let $r=1+2w/N$ be
+the average degree minus one. The irregular Moore bound
+\cite{AHL} implies
+\[
+            N\ \ge\ 2(1+r+r^2+r^3+r^4).
+\]
+This is impossible. In the following ranges use $r\ge 1+4/N$
+for the first column and $r\ge3-28/N$ for the others.
+In each column the right side at the indicated lower bound
+exceeds the greatest possible $N$.
+\[
+\begin{array}{c|ccccc}
+ N&\le16&17\text{--}19&20\text{--}30&31\text{--}60&61\text{--}133\\
+ \hline
+ r\text{ at least}&5/4&23/17&8/5&65/31&155/61
+\end{array}
+\]
+Thus the targets pay at least 12. Use switches already charged
+to an active vertex towards its target.
+
+At an active critical vertex both nonterminal edges are selected
+and neither terminal edge is. Each of its $j$ designated edges
+gives a switch. Charge the remaining $(a-j)_+$ in equal shares
+at the far ends of its undesignated nonterminal edges, and nothing
+further at the critical vertex. For $j=2$ no shares are needed.
+Every share goes to an active noncritical neighbor and is at most
+$a/2$. At other active vertices charge the part of the target still
+needed after switches, plus all incoming shares.
+
+\paragraph{The unit budget at an ordinary vertex.}
+Each specified two-edge mask has probability $1/12$ if defined
+by $Q_v$, and $1/6$ otherwise. In particular for an edge to a
+critical neighbor, the probability of activity at that neighbor
+is at most $1/6$. The mean charges are as follows.
+\begin{enumerate}
+\item For $c=4$ there are two cheap transitions. For $c=3$ there
+is one cheap transition and one remaining terminal edge. Neither
+type can be active. At a critical vertex every transition replaces
+one original terminal incidence with the same mean charge $1/2$.
+These vertices receive no shares.
+\item At $c=2$ with the terminal pair used, activity requires
+exactly the other two edges selected. Even with two incoming shares
+the total mean is at most
+\[
+             \max\{2/3+2a/12,\ 1/2+2a/6\}<1 .
+\]
+\item At $c=0$ with no critical neighbor use the degree targets
+even off activity, assigning zero at selected degree zero.
+By the joint assertion of \cref{lem:balanced} at each neighbor,
+a deduction applies with probability at least $1/96$, using the
+event that the vertex has selected degree two and the neighbor
+has selected degree four. Indeed their common edge is selected.
+The mean is at most
+\[
+               (5/6)a+1/120-4/(5\cdot96)=1 .
+\]
+\item At $c=0$ with $h\ge1$ critical neighbors, let $z$ count selected
+edges to them on activity and put $z=0$ off activity. Then
+$\E z\le h/6$. The shares are at most $az/2$.
+If $h=1,2$, bound degree-four targets, without shares, by
+$1/120$ in mean. At degree two, $z=0$ on activity requires
+a mask avoiding all critical edges, an event of probability
+at most $5/12$ for $h=1$ and $1/6$ for $h=2$. On $z>0$
+bound the degree-two target by $az$. Including all shares gives
+a bound of $1/120+2a/3$ in either case. For $h=3$ the target
+is at most $az$ on activity, giving mean with shares at most
+$3a/4$. For $h=4$ it is at most $az/2$, giving at most $2a/3$.
+\item At $c=1$ the basic mean is $1/2$. On activity exactly
+two of the three nonterminal edges are selected. Let $h$ count
+critical neighbors. If there is a designated edge, let $p_1,p_0$
+be the probabilities of activity with it selected and unselected.
+Both are at most $1/6$, by the neighbor and by the specified pair
+respectively. When selected, this edge supplies a switch and
+no share. For $h\le2$ the extra mean is therefore at most
+\[
+                (a-1+a/2)p_1+(a+a/2)p_0 < 1/2 .
+\]
+For $h=3$ use $p_1+2p_0\le2/6$, counting selected edges to the
+two other critical neighbors on activity. The extra mean is at
+most $(a-1+a/2)p_1+2ap_0\le a/3$.
+If no edge was designated, for $h=0$ the activity probability is at most $1/2-1/12$,
+and for $h=1$ activity with or without the critical edge
+selected has probability at most $1/6$ each. The extra means
+are at most $5a/12=1/2$ in both cases. For $h\ge2$ there can be
+only two critical neighbors, one paired with the terminal edge
+by $Q_v$, since at least one cheap pairing is legal. Denote
+these critical edges by $i,j$ with $i$ paired to the terminal
+edge by $Q_v$, and the third edge by $k$. Write $x,y,z$ for
+the probabilities of activity with selected pair $ij,ik,jk$
+respectively. Then $x+y,x+z\le1/6$ by the neighbors and
+$z\le1/12$ by $Q_v$. The extra mean is at most
+\[
+       a\big(2x+3(y+z)/2\big)
+        =a\big(3(x+y)/2+(x+z)/2+z\big)\le5a/12=1/2 .
+\]
+\end{enumerate}
+This pays for every component except at most one and proves the
+expected component criterion. Doubling its connectors gives the
+rule.
+\end{proof}

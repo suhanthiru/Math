@@ -1,0 +1,448 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.02in,top=1.03in,bottom=1in,headheight=14pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{242B44}
+\definecolor{teal}{HTML}{005E74}
+\definecolor{warm}{HTML}{873B19}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+ pdftitle={The final gradient bound by a prefix recurrence},
+ pdfsubject={Second Lean proof for the closed epigraph formulation of THG Conjecture 3}]{hyperref}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}Second proof\enspace/\enspace Final gradient norm}
+\fancyhead[R]{\sffamily\small\color{teal}THG Conjecture 3}
+\fancyfoot[L]{\footnotesize\color{ink}Audit supplement\enspace\textbar\enspace 15 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\G}{\Gamma_N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\code}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\pg}[1]{\clearpage\section{#1}}
+\newcommand{\paper}[2]{\href{https://optimization-online.org/wp-content/uploads/2015/03/4814.pdf\#page=#1}{#2}}
+\newcommand{\arx}[3]{\href{https://arxiv.org/pdf/#1\#page=#2}{#3}}
+\newcommand{\jj}[1]{\href{https://github.com/JD-Jones-ASES/thg-gradient-curve/tree/134788107eb28be0459555383a482a350bc953a4}{#1}}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\parindent}{1em}
+\setcounter{secnumdepth}{0}
+\linespread{1.045}
+\renewcommand{\arraystretch}{1.09}
+\raggedbottom
+\newcommand{\B}{\mathcal B}
+\newcommand{\RHS}{\mathrm{rhs}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\src}[1]{\par\medskip\noindent{\footnotesize\color{teal}Lean files\quad \texttt{#1}}\par}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[1]{Claim and scope}{overview}
+\noindent{\small\bfseries\sffamily\color{teal}SECOND FORMAL PROOF\hfill 15 DECEMBER 2026}\par
+\vspace{.55em}\hrule height .8pt\vspace{1em}
+\noindent{\LARGE\bfseries\color{ink}The final gradient bound by a prefix recurrence\par}
+\bigskip
+\noindent
+This note checks \paper{22}{Taylor, Hendrickx and Glineur (THG), Conjecture~3} by a second Lean derivation. A single vector and two scalars summarize the comparisons with earlier samples. We first prove the upper bound from finite interpolation data. A separate construction attains the bound even when both the initial point and the minimizer are prescribed.
+
+\head{Theorem}
+Take $0\le\mu<L<\infty$, $0\le h\le2$, $R\ge0$ and an integer $N\ge0$. On $\R^d$ let $f$ have a nonempty closed convex epigraph and values in $\R\cup\{+\infty\}$. As in \paper{5}{THG Definition~1}, assume
+\[
+ \nn{u-v}/L\le\nn{x-y}\quad(u\in\partial f(x),\ v\in\partial f(y)),\qquad
+ f-\tfrac{\mu}{2}\nn{\cdot}^2\text{ is convex}.
+\]
+Let $s$ minimize $f$. Then $f$ is finite and differentiable everywhere. For
+\[
+ \nn{X_0-s}\le R,\qquad X_{i+1}=X_i-(h/L)\nabla f(X_i)\quad(0\le i<N)
+\]
+put $\kappa=\mu/L$, $p=1-\kappa h$, $r=h-1$, $G_N=\sum_{i=0}^{N-1}p^i$. We have
+\begin{equation}
+ \boxed{\ \nn{\nabla f(X_N)}\le LR\Gamma_N,\qquad
+ \Gamma_N=\max\left\{\frac{p^N}{p^N+hG_N},\,|r|^N\right\}. \ }
+ \label{top}
+\end{equation}
+This upper bound is attained in each $d\ge1$. More precisely, with \emph{any} fixed pair $s,X_0$, the maximum over the objectives minimized at $s$ equals $L\nn{X_0-s}\Gamma_N$, including $X_0=s$. The latter statement includes $d=0$.
+
+\head{Matching the displayed conjecture}
+Write $D=p^N+hG_N=1+(p+r)G_N$. Pairing consecutive terms gives $G_N\ge0$ on $[-1,1]$, so $D\ge1$. Since $\kappa D=1-(1-\kappa)p^N$, the first term of \eqref{top} is exactly $\kappa/(\kappa-1+p^{-N})$ for $\kappa>0$, $p\ne0$. At $\kappa=0$ it is $1/(1+Nh)$, as in THG. At $p=0$ it is zero for $N>0$. These are the continuous values. For $N=0$ use $p^0=1$ throughout. The bound concerns the ordinary Euclidean norm at the last point, with the \paper{3}{radius} and \paper{17}{step convention} of THG.
+
+\head{Independence}
+The first audit used the submitted theorem to prove a separately stated target. Here we retain those statement files and replace the proof. No submitted Lean file is imported. The recurrence adapts the balanced weights in the submitted proof, which itself builds on \arx{2609.13765v2}{7}{Chikhi's convex certificate}. The two formal proofs share mathematical ideas and were developed within the same AI-assisted collaboration.
+
+\head{A test of the assumptions}
+For abstract interpolation data, the direction of a comparison matters. Page~\pageref{stress} gives a one-dimensional obstruction to dropping the final comparison with the minimizer. The appendix on pages~\pageref{reverse}--\pageref{lastsquares} treats the reverse direction. It proves that this comparison can be dropped for $N\ge2$ and gives the precise one-step exception. The appendix is independent of the Lean proof.
+
+\pg{From the epigraph to the two quadratic models}\label{models}
+\head{Why the function is finite}
+Let $D_f$ be the domain, $c=3L$ and $P x$ minimize $f(y)+c\nn{y-x}^2/2$. In the epigraph the points with $t+c\nn{y-x}^2/2$ no larger than the value at $(s,f(s))$ form a nonempty compact set. Indeed, $t\ge f(s)$ bounds the distance and $t$ is bounded above. Minimality and convexity, tested on the chord from $P x$ to any $y\in D_f$, give
+\[
+ c(x-P x)\in\partial f(P x).
+\]
+To see this, take a fraction $\eta>0$ along the chord, use the secant bound on $f$, divide the resulting inequality by $\eta$, and let $\eta\downarrow0$.
+
+For a prescribed point $a$, set $T x=a+x-P x$. Applying the subgradient bound to these supports gives $3\nn{T x-T y}\le\nn{P x-P y}\le\nn{x-y}+\nn{T x-T y}$. The contraction has a fixed point, hence $a=P x$ and a support exists at $a$. Uniqueness follows at once from the same subgradient bound. The two supporting inequalities imply
+\[
+ 0\le f(x)-f(y)-\ip{u_y}{x-y}
+ \le\ip{u_x-u_y}{x-y}\le L\nn{x-y}^2 .
+\]
+This identifies $u_y$ with the Fréchet gradient. The proof uses the supplied minimizer. No interior-domain assumption was made.
+
+\head{A dyadic proof of both models}
+Let $D(x,y)=2(f(x)-f(y)-\ip{\nabla f(y)}{x-y})$ on this page. For every integer $j\ge0$,
+\begin{equation}
+ (1-2^{-j})\mu\nn{x-y}^2\ \le D(x,y)\le\
+ (1+2^{-j})L\nn{x-y}^2 .
+ \label{dyadic}
+\end{equation}
+The case $j=0$ follows above. Put $z=(x+y)/2$. Strong convexity at the midpoint gives
+\[
+ D(x,y)\ge2D(z,y)+\tfrac12\mu\nn{x-y}^2 .
+\]
+For the other direction expand the differences to get
+\begin{align*}
+ D(x,y)&=D(x,z)+D(z,y)+2\ip{\nabla f(z)-\nabla f(y)}{x-z}\\
+       &\le D(x,z)+D(z,y)+\tfrac12 L\nn{x-y}^2.
+\end{align*}
+Apply the inductive hypothesis at the half distances. Both inequalities improve the error factor from $2^{-j}$ to $2^{-j-1}$. Letting $j$ tend to infinity proves the two quadratic models with their exact moduli. The argument uses no second derivatives.
+
+\head{Where the proof changes}
+The epigraph equivalence is the same as in the first audit. The simultaneous midpoint induction starts the new upper proof. Neither a line integral nor an additional regularity assumption is needed.
+\src{AuditTarget, AuditDomain, AuditEquiv, AuditSource, Dyadic}
+
+\pg{The finite data needed by the proof}\label{jets}
+\head{A completed square}
+Keep $D(x,y)$ from \eqref{dyadic}, write $b_0=L-\mu>0$, $u=\nabla f(x)-\nabla f(y)-\mu(x-y)$. For any $z$ the identity
+\begin{align*}
+ &b_0\big(D(x,y)-\mu\nn{x-y}^2\big)-\nn u^2+\nn{u+b_0(z-x)}^2\\
+ &\quad=b_0\big[D(z,y)-\mu\nn{z-y}^2+L\nn{z-x}^2-D(z,x)\big]
+\end{align*}
+follows by expansion. The right side is nonnegative. With $z=x-u/b_0$ this proves the needed direction of \paper{9}{THG Theorem~4}.
+
+\head{Scaling}
+For now $h>0$. Use $\gamma=h/L$, $x_i=X_i-s$, $g_i=\gamma\nabla f(X_i)$, $F_i=\gamma(f(X_i)-f(s))$. Thus $x_{i+1}=x_i-g_i$. The extra index $*$ carries three zero entries. Write $b=p+r$, $H=1+r$, so initially $b=\gamma b_0$ and $H=h$. For any ordered pair use
+\begin{align}
+ U_{ij}&=g_i-g_j-(1-p)(x_i-x_j),&
+ V_{ij}&=H(x_i-x_j)-(g_i-g_j),\notag\\
+ I_{ij}&=b\big[2(F_i-F_j-\ip{g_j}{x_i-x_j})-(1-p)\nn{x_i-x_j}^2\big]
+              -\nn{U_{ij}}^2.\label{slack}
+\end{align}
+For the true parameters this is $\gamma^2$ times the first two terms on the left of the square identity, hence $I_{ij}\ge0$. From here we use only finite data. We will change $p$ or $r$ in \eqref{slack} while holding all the data fixed.
+
+\head{Identities}
+With any parameters, expansion yields
+\begin{equation}
+ I_{ik}=I_{ij}+I_{jk}+2\ip{V_{ij}}{U_{jk}},
+ \qquad I_{ij}+I_{ji}=2\ip{V_{ij}}{U_{ij}}.
+ \label{join}
+\end{equation}
+Both $U$ and $V$ add along paths. For $j=i+1$ abbreviate $U=U_{ij}$, $V=V_{ij}$, $g=g_i$, $g'=g_j$. Then
+\begin{equation}
+ U=pg-g',\qquad V=rg+g'.
+ \label{uv}
+\end{equation}
+For $b>0$ we can increase either parameter while preserving every test. In fact
+\begin{align}
+ b I_{ij}^{p,t}-(p+t)I_{ij}^{p,r}&=(t-r)\nn{U_{ij}}^2,\label{raise}\\
+ b I_{ij}^{q,r}-(q+r)I_{ij}^{p,r}&=(q-p)\nn{V_{ij}}^2.\label{relax}
+\end{align}
+No inference about a new objective is required, even if $q>1$. This is one reason to work directly with the inequalities.
+\src{Sample, JetAlgebra}
+
+\pg{Scalar estimates at balance}\label{scalars}
+For positive $p$ define
+\[
+ w_j(p)=p^{-j},\qquad S_j(p)=\sum_{\ell=1}^j w_\ell(p),\qquad
+ A_j(p,r)=1+(1+r)S_j(p).
+\]
+Suppress arguments when they are fixed. We shall use
+\begin{equation}
+ p S_{j+1}=1+S_j,\quad w_j=1+(1-p)S_j,\quad
+ p A_{j+1}=A_j+b,\quad p^j S_j=G_j .
+ \label{scalarid}
+\end{equation}
+Each follows by shifting the powers. In this and the next two sections assume
+\begin{equation}
+ 0<r<1,\quad r<p,\qquad A_N(p,r)=r^{-N}.
+ \label{balance}
+\end{equation}
+Write $T_i=r^{-i}$ and $\theta_i=(A_i-T_i)/(A_i+T_i)$. In particular $\theta_0=\theta_N=0$.
+
+\head{Lemma 1}
+For $0\le i\le N$, $0\le\theta_i\le1$. Moreover, with $a=A_i$, $t=T_i$, $c=A_{i+1}$ and $d=T_{i+1}$,
+\begin{align}
+ \theta_i(1+t)&\le1+d,& \theta_i(a-1)&\le c-1,\label{add}\\
+ \theta_i(c-1)&\le a-1,& \theta_i(d-1)&\le t-1.\label{save}
+\end{align}
+
+\head{Proof}
+Put $D_i=A_i-T_i$. By \eqref{scalarid} we have
+\[
+ pD_{i+1}=D_i+b-(p-r)T_{i+1}.
+\]
+The last two terms together strictly decrease with $i$. Were some $D_i$ negative, then at the first such occurrence the contribution $b-(p-r)T_i$ must already be negative. All subsequent $D_j$ would be negative, contradicting $D_N=0$. Thus $0\le\theta_i\le1$. Both $A_i$ and $T_i$ increase, giving \eqref{add}.
+
+For \eqref{save} set $w=p^{-(i+1)}\le d$ and
+\[
+ E=t-1-(1-r)S_i=(1-r)\sum_{\ell=1}^i(r^{-\ell}-p^{-\ell})\ge0 .
+\]
+Use $c=a+Hw$ and $t=rd$. After multiplying the two differences in \eqref{save} by the positive $a+t$ one gets
+\begin{align*}
+ (a-1)(a+t)-(c-1)(a-t)&=H\big[2r S_i(d-w)+wE\big],\\
+ (t-1)(a+t)-(d-1)(a-t)&=HdE .
+\end{align*}
+This also proves the two inequalities at $i=0$. The formulas evaluate $A_{N+1},T_{N+1}$ when needed but impose no balance at that index. Neither an upper bound of one on $p$ nor any strict interior margin on $\theta_i$ is needed.
+\src{ScalarFlow}
+
+\pg{Two inequalities for future samples}\label{state}
+\head{The recurrence}
+Assume \eqref{balance}, the updates and $I_{ij}\ge0$ for $0\le i,j\le N$. At index $i$ keep two scalars $\ell,m$ and a vector $v$, all initialized to zero. Use $a,t,c,d$ from Lemma 1. We maintain the following bounds for every $k\in\{0,\ldots,N\}$.
+\begin{align}
+ 0&\le\ell+\theta_i(1+t)I_{ik}+2\ip v{U_{ik}},\label{plus}\\
+ 0&\le m+\theta_i(a-1)I_{ki}+2\ip{v-(a-t)g_i}{V_{ik}}.\label{minus}
+\end{align}
+For $i=0$ this is immediate since $a=t=1$ and $\theta_0=0$. To advance to $j=i+1$ let $U,V,g,g'$ be as in \eqref{uv}. First compute
+\begin{align}
+ \ell_0&=\ell+(1+d)I_{ij}+2\ip{v}{U},\notag\\
+ m_0&=m+(c-1)I_{ji}+2\ip{v-(a-t)g}{V},\notag\\
+ v_0&=v+(1+d)V . \label{intermediate}
+\end{align}
+Then take
+\begin{equation}
+ (\ell',m',v')=\theta_j(\ell_0,m_0,v_0).
+ \label{transition}
+\end{equation}
+By \eqref{add}, the multipliers of $I_{ik}$ and $I_{ki}$ in \eqref{plus}--\eqref{minus} can be enlarged to $1+d$ and $c-1$ respectively. Taking $k=j$ shows $\ell_0,m_0\ge0$.
+
+\head{Preserving the bounds}
+With those enlarged multipliers keep $k$ arbitrary. Expand $I_{ik}$ via $j$ by \eqref{join}, and split $U_{ik}=U+U_{jk}$. The first inequality becomes
+\[
+ 0\le\ell_0+(1+d)I_{jk}+2\ip{v_0}{U_{jk}} .
+\]
+For the second use $I_{ki}=I_{kj}+I_{ji}+2\ip U{V_{jk}}$ and split $V_{ik}=V+V_{jk}$. The new vector has the expression
+\begin{equation}
+ v-(a-t)g+(c-1)U=v_0-(c+d)g',
+ \label{vector}
+\end{equation}
+since $p(c-1)-r(1+d)=a-t$ by \eqref{scalarid}. Thus
+\[
+ 0\le m_0+(c-1)I_{kj}+2\ip{v_0-(c+d)g'}{V_{jk}} .
+\]
+Multiply both new bounds by $\theta_j\ge0$, and use $\theta_j(c+d)=c-d$. This proves \eqref{plus}--\eqref{minus} at $j$. At any index with $A_i=T_i$ the state is zero.
+
+\head{Why nonconsecutive comparisons matter}
+Only adjacent data occur in \eqref{intermediate}. However, the multiplier enlargements require both orientations for arbitrary future $k$. The small state does not justify dropping those tests.
+\src{Eliminate, Flow}
+
+\pg{An induction for the weighted inequality}\label{history}
+Define two scalar quantities, now suppressing $(p,r)$.
+\begin{align*}
+ C_i&=\sum_{k=0}^{i-1}w_{k+1}\big(2bF_k-r\nn{g_k}^2\big),\\
+ \B_i&=2H C_i-4b(A_i-1)F_i+2(A_i-T_i^2)\nn{g_i}^2 .
+\end{align*}
+\head{Lemma 2}
+The hypotheses on page~\pageref{state} imply
+\begin{equation}
+ \HH_N(p,r):=C_N-2bS_NF_N-S_N A_N\nn{g_N}^2\ \ge0.
+ \label{historygoal}
+\end{equation}
+\head{Proof}
+We prove alongside \eqref{plus}--\eqref{minus}, with the same saved state, that
+\begin{equation}
+ \B_i\ge 2(a+t)\ip v g+(c-1)\ell+(d-1)m.
+ \label{budget}
+\end{equation}
+This holds at $i=0$ with equality. For $j=i+1$ we have
+\begin{align}
+ \B_j-\B_i
+ &=4b(c-1)(F_i-F_j)+2(c-d^2)\nn{g'}^2
+                -2\big[r(c-a)+a-t^2\big]\nn g^2\notag\\
+ &=2(c-d)\ip{v_0}{g'}-2(a+t)\ip v g
+        +(c-1)(\ell_0-\ell)+(d-1)(m_0-m).
+ \label{eliminate}
+\end{align}
+The first line uses $H w_j=c-a$. For the second, the terms with $v$ cancel since
+$(c-1)U+(d-1)V=(a+t)g-(c-d)g'$. The two slack terms reduce by \eqref{join} to
+$2(c-1)I_{ij}+2(d-1)(c-1)\ip{V}{U}$. Substitute \eqref{uv} and
+\[
+ I_{ij}=b\big[2(F_i-F_j-\ip{g'}g)-(1-p)\nn g^2\big]-\nn U^2.
+\]
+Collecting the coefficients with $a=pc-b$, $t=rd$ gives zero on $\ip g{g'}$ and the two squared-norm coefficients in the first line. This is an identity for unrestricted vectors.
+
+Combining \eqref{eliminate} with \eqref{budget} gives
+\[
+ \B_j\ge2(c-d)\ip{v_0}{g'}+(c-1)\ell_0+(d-1)m_0.
+\]
+Because $\ell_0,m_0\ge0$, \eqref{save} at $j$ and \eqref{transition} give exactly \eqref{budget} at $j$. At $N$ the state vanishes, so $\B_N\ge0$. Since $A_N=T_N$, one has $\B_N=2H\HH_N(p,r)$. This proves \eqref{historygoal}.
+
+\head{Comparison}
+The submitted certificate uses products of differences of four sequences and a double sum. Here $\theta_j$ is the one-step change in scale. The proof uses no expansion of the complete sum and never divides by $\theta_j$, which is zero at both ends.
+\src{Eliminate, Flow}
+
+\pg{Selecting the auxiliary parameters}\label{choose}
+Return to the true $p,r$, assuming $N\ge1$, $0<h<2$, $0\le\mu<L$. Thus $b=p+r>0$, $p\le1$, $r<1$. For every $u>0$,
+\begin{equation}
+ u^N A_N(u,u)=1+2u^{N+1}S_N(u)>1 .
+ \label{above}
+\end{equation}
+
+\head{First possibility}
+If $r\le0$ then $p>0$. Also allow $0<r<p$ and $r^N A_N(p,r)\le1$. The continuous function $t\mapsto t^N A_N(p,t)$ takes a value at most one at $\max(0,r)$ and a value greater than one at $p$. Thus for some $t\ge r$, the pair $(p,t)$ satisfies \eqref{balance}. The ordered tests remain valid by \eqref{raise}, so Lemma~2 gives $\HH_N(p,t)\ge0$.
+
+To recover the desired parameters define
+\[
+ J_N(p)=\sum_{i<N} w_i(p)\nn{g_i}^2-S_N(p)w_N(p)\nn{g_N}^2 .
+\]
+By \eqref{join} and \eqref{uv}, the original tests for consecutive $i,j=i+1$ yield
+\[
+ b\big(p^2\nn{g_i}^2-\nn{g_j}^2\big)
+ =p(I_{ij}+I_{ji})+(p-r)\nn{U_{ij}}^2\ge0.
+\]
+Since $p^2S_{i+1}w_{i+1}=(1+S_i)w_i$, this gives $J_{i+1}\ge J_i$, hence $J_N\ge0$. The definition \eqref{historygoal} and \eqref{scalarid} give the identity
+\begin{equation}
+ (p+t)\HH_N(p,r)=(p+r)\HH_N(p,t)+(t-r)J_N(p).
+ \label{move}
+\end{equation}
+Indeed the function values cancel, the coefficients on the earlier squared gradients reduce to $(t-r)w_i$, and $(p+t)A_N(p,r)-(p+r)A_N(p,t)=(t-r)w_N$. Thus $\HH_N(p,r)\ge0$. This case includes negative $r$.
+
+\head{Second possibility}
+Otherwise $r>0$. Put $v=\max(r,p)>0$. We have $r^N A_N(v,r)\ge1$ by \eqref{above} or the case split. On $[0,1/v]$ the polynomial
+\[
+ z\longmapsto r^N\left(1+(1+r)\sum_{\ell=1}^N z^\ell\right)
+\]
+increases from $r^N<1$ to this endpoint value. Choose $z>0$ at level one and set $q=1/z$. Then $q\ge v$, and $q=r$ is impossible by \eqref{above}. Thus $(q,r)$ satisfies \eqref{balance}. By \eqref{relax} and Lemma~2, $\HH_N(q,r)\ge0$. The construction never uses $1/p$ when $p\le0$. In the first possibility set $q=p$. Both cases have now given the same conclusion with $q\ge p$, $q>0$ and all tests valid at $(q,r)$.
+\src{CompactChoice, Ledger}
+
+\pg{Recovering the norm}\label{finish}
+\head{Summing the minimizer inequalities}
+Write $S=S_N(q)$, $A=A_N(q,r)$, $w_i=w_i(q)$ with $q$ from page~\pageref{choose}. Direct substitution gives
+\[
+ h\big(q\nn{x_i}^2-\nn{x_{i+1}}^2\big)
+ = I_{*i}^{q,r}+ 2(q+r)F_i-r\nn{g_i}^2.
+\]
+Multiply by $w_{i+1}$ and sum over $i<N$. Since $q w_{i+1}=w_i$ and $I_{*i}^{q,r}\ge0$, the bound $\HH_N(q,r)\ge0$ gives
+\begin{equation}
+ h\nn{x_0}^2\ge h w_N\nn{x_N}^2+2(q+r)S F_N+SA\nn{g_N}^2 .
+ \label{joint}
+\end{equation}
+
+\head{Two true terminal tests}
+At the original $p,r$ let $D_*=\nn{h x_N-g_N}^2$. Expansion of \eqref{slack} at the two terminal edges gives
+\begin{align*}
+ b\big(h^2\nn{x_N}^2-\nn{g_N}^2\big)
+    &=h(I_{*N}+I_{N*})+(b+2(1-p))D_*,\\
+ b\big(2h F_N-\nn{g_N}^2\big)
+    &=hI_{N*}+(1-p)D_* .
+\end{align*}
+The right sides are nonnegative because $p\le1$. This is the step where using $q$ instead of $p$ could invalidate the proof. Multiply \eqref{joint} by $h$ and use these two inequalities. Since $w_N+(q+r)S+hSA=A^2$ by \eqref{scalarid},
+\[
+ A\nn{g_N}\le h\nn{x_0}.
+\]
+When $q=p$ in the first case, $1/A=p^N/(p^N+hG_N)$ by \eqref{scalarid}. For the second case $1/A=r^N$. Both are bounded above by $\Gamma_N$. Cancelling $h/L$ from the scaled gradient gives \eqref{top}. No conclusion about which branch wins was required.
+
+\head{Remaining endpoints}
+The case $h=0$ leaves the point fixed. For $h=0$ or $N=0$ we have $\Gamma_N=1$ and the Lipschitz bound against $s$ suffices. At $h=2$, $\Gamma_N=1$ as well. The directed cycle on the following page proves the result at this step. These proofs allow $R=0$ and $d=0$.
+
+\head{Which comparisons entered?}
+For $0<h<2$, the array argument uses the ordered comparisons among iterates, the tests $I_{*i}$ for $0\le i\le N$ and just one test in the other direction, $I_{N*}$. In particular the tests $I_{i*}$ for $i<N$ can all be removed. It is important to state the orientation. The term $F_i-F_j$ in \eqref{slack} corresponds to $I_{ij}$.
+
+\head{Scope}
+The array argument imposed no rank condition. It used no converse interpolation theorem and applies to abstract finite data in a real inner product space.
+\src{Ledger, FiniteEstimate, DirectUpper}
+
+\pg{Which directed inequalities can be deleted?}\label{stress}
+\head{A cycle suffices at the endpoint}
+Let $0<h\le2$. Use just $I_{*0}$, $I_{i,i+1}$ for $i<N$, and $I_{N*}$. With $H=h=1+r$, expansion gives
+\begin{align*}
+ I_{*0}+\nn{h x_0-g_0}^2&=b(h\nn{x_0}^2-2F_0),\\
+ I_{i,i+1}+\nn{V_{i,i+1}}^2+b(1-r)\nn{g_i}^2&=2b(F_i-F_{i+1}),\\
+ h I_{N*}+(1-p)\nn{h x_N-g_N}^2&=b(2h F_N-\nn{g_N}^2).
+\end{align*}
+Nonnegativity implies $\nn{g_N}\le h\nn{x_0}$, which is sharp at $h=2$.
+
+\head{The count is minimal for any finite bound}
+Fewer than $N+2$ directed comparisons among the $N+2$ vertices leave some vertex without an outgoing edge. We show that even with $x_0=0$ the final norm can be arbitrarily large. Choose $\nu\in(1-p,h)$ with $\nu\ne1$ and work in one dimension.
+
+If the vertex is an iterate $j$, use the quadratic $F(x)=\nu x^2/2$ at all other vertices and choose $g_j$ freely. The updates give $x_j=0$. For $j<N$ we have $g_N=-\nu(1-\nu)^{N-j-1}g_j$, and for $j=N$ there is nothing to prove. Since $I_{ij}$ has coefficient $-2b$ on $F_j$ for $i\ne j$, taking $F_j$ sufficiently negative enforces every incoming test. If the vertex is $*$ instead, run $F(x)=\nu(x-M)^2/2+C$ at the iterates. Then $g_N=-\nu(1-\nu)^N M$. Take $|M|$ arbitrarily large and then $C$ sufficiently large for all tests entering $*$. Thus the cycle uses the fewest possible directed tests for boundedness. This counting argument is analytic.
+
+\head{The missing terminal direction}
+Suppose $p>0$ and $\Gamma_N=1/A_N(p,r)$, including a positive switch. Let $\eta=h/2$ and prescribe
+\[
+ x_i=A_{N-i}-\eta p^i,\quad g_i=(1-p)x_i+b,\quad
+ F_i=(1-p)x_i^2/2+b(x_i-1/2).
+\]
+Use the zero triple at $*$. By \eqref{scalarid} the updates hold. Direct substitution gives
+\[
+ I_{ij}=0\quad(i,j\le N),\qquad I_{*i}=0,\qquad I_{i*}=2b^2(x_i-1).
+\]
+The last expression is positive for $i<N$, since $A_{N-i}\ge1+h$, and negative at $N$. Yet $x_0=A_N-\eta\ge0$ and
+\[
+ A_N g_N-h x_0=\eta b p^N>0,
+\]
+using $p^N A_N=p^N+hG_N$. Thus deleting only $I_{N*}$ invalidates the sharp estimate in dimension one. These data are inadmissible for the original problem.
+\src{FiniteEstimate, DirectedTests}
+
+\pg{Attainment with both points prescribed}\label{lower}
+Fix $s,X_0$ and set $z=X_0-s$, $R_0=\nn z$. For $\tau\ge0$ let $P_\tau$ be projection to the closed ball of radius $\tau$ about zero. For $u=x-s$ define
+\begin{align*}
+ B_\tau(u)&=\ip{P_\tau u}{u}-\tfrac12\nn{P_\tau u}^2,\\
+ f(x)&=\tfrac{\mu}{2}\nn u^2+(L-\mu)B_\tau(u).
+\end{align*}
+The projection is $u$ inside the ball and $\tau u/\nn u$ outside. Hence in one dimension this is exactly the piecewise quadratic proposed by THG.
+
+\head{Admissibility}
+For $\nn v\le\tau$, $\ip{u-P_\tau u}{v-P_\tau u}\le0$ follows from Cauchy--Schwarz outside the ball and is immediate inside. Two such inequalities give $\nn{P_\tau u-P_\tau w}^2\le\ip{P_\tau u-P_\tau w}{u-w}$, hence nonexpansion. Maximizing $\ip vu-\nn v^2/2$ on the ball gives $B_\tau(u)$, so $P_\tau u$ supports it. Thus
+\[
+ E(x)=\mu u+(L-\mu)P_\tau u
+\]
+satisfies the lower quadratic model for $f$ and is $L$-Lipschitz. Applying the support inequalities both ways as on page~\pageref{models} gives $\nabla f=E$ everywhere. In particular the joining sphere causes no problem. The shifted function is convex by the lower model, $s$ is a minimizer, and continuity gives closedness.
+
+\head{The oscillating term}
+Take $\tau=R_0$. All positions $X_i=s+(1-h)^i z$ stay in the ball, so $\nabla f(X_i)=L(1-h)^i z$. These are the prescribed updates with final norm $LR_0|1-h|^N$.
+
+\head{The first term}
+If $p\le0$, then $|p|\le|1-h|$ and $D\ge1$, so the preceding example already attains the maximum. Suppose $p>0$. Put $c=p^N/D$ and $\tau=cR_0$. Let
+\[
+ b_i=\frac{D-hG_i}{D},\qquad X_i=s+b_i z,\qquad 0\le i\le N .
+\]
+Then $1=b_0\ge b_i\ge c$ and $b_N=c$. Projection sends $b_i z$ to $cz$, also if $z=0$. By $(1-p)G_i=1-p^i$,
+\[
+ \mu b_i+(L-\mu)c=\frac{Lp^i}{D},\qquad
+ b_{i+1}=b_i-\frac{hp^i}{D}\quad(i<N).
+\]
+These identities verify the run and its terminal norm $LR_0 c$. Pick the winning example. For any $d>0$, a vector of length $R$ exists, giving attainment in \eqref{top}. This construction does not use the upper proof.
+\src{AuditRadial, AuditRays, Independent}
+
+\pg{What was checked}\label{formal}
+\head{Two implementations}
+The reference submission is the archive with SHA-256 beginning \texttt{e334a5a89778}. Its formal proof passes through the theorem \code{THG.textbook}. The separate referee package checks its implications for two formulations of the source. In this supplement, five files defining those targets and basic equivalences are shared byte for byte with the referee package. The remaining fourteen Lean files implement a second derivation. The upper and lower proofs live in separate modules and first meet in \code{Independent.lean}.
+
+\medskip\noindent
+\begin{tabular}{@{}p{.405\linewidth}p{.557\linewidth}@{}}
+\toprule
+Lean declaration & Mathematical assertion\\
+\midrule
+\code{CheckGD.balanced_history} & Lemma 2 for abstract data and a balanced pair.\\
+\code{CheckGD.finite_bound} & Upper estimate under the updates, the ordered tests and the minimizer tests listed on page~\pageref{finish}.\\
+\code{CheckGD.cycle} & Bound from the directed cycle alone.\\
+\code{CheckGD.Direction.deletion} & Strict failure after dropping just $I_{N*}$ when the first term is active.\\
+\code{CheckGD.physical} & The norm bound in original units for real smooth objectives on a Hilbert space.\\
+\code{CheckGD.all_runs} & The precise type \code{Referee.Source.Claim}, including the extended-valued class of Definition 1.\\
+\code{Referee.Radial.exhibits} & A radial objective with the desired run for any prescribed pair of points.\\
+\code{CheckGD.prescribed} & Exact maximum when both points are prescribed.\\
+\code{CheckGD.attained} & The precise type \code{Referee.Source.Tight}, the maximum under an initial radius bound.\\
+\bottomrule
+\end{tabular}
+
+\head{Proof-term verification}
+The accompanying driver uses Lean 4.24.0, the pinned mathlib checkout, \href{https://github.com/leanprover/lean4export/tree/v4.24.0}{lean4export} and \href{https://github.com/ammkrn/nanoda_lib/tree/7aa17cf6d5aca6a298db935f5a317076db2d1e25}{Nanoda}. The separately exported target is identical to the first 91,896,972 bytes of the combined proof export and to the target from the first audit. The external check covers 72 named theorems and 27,568 declarations, allowing only \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The checker rejects two deliberately altered terms. A traversal of all references found no declaration in the submitted namespace. The proof of the upper theorem uses no radial lemma. The radial witness uses no lemma from the upper proof.
+
+\head{Reproduction}
+The included \code{README.md} gives exact commands for a clean build, replay from the frozen proof, and checking the sources and manifest. Read \code{AuditSource.lean} alongside \paper{5}{Definition 1} and \paper{22}{Conjecture 3} before examining the compiled types. The file \code{results/types.txt} gives the types printed by the second checker.
+
+\head{Limit}
+Agreement of formal proofs cannot by itself settle whether the shared statement correctly translates the paper. This is a separate implementation by the same collaboration, sharing the ideas described on page 1. It makes no independent priority claim and concerns the main theorem, with no claim to formalize the other conclusions of the submission.
+\input{terminal.tex}
+\end{document}

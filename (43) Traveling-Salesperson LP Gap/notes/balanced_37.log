@@ -1,0 +1,15 @@
+MARKED n=6 k=3 all=1 nonempty=1 marks=3 one=1 individual=0 missed=0 rows=1 terms=3 pivots=4 slow=0 seconds=0.00
+MARKED n=7 k=4 all=2 nonempty=2 marks=6 one=2 individual=0 missed=0 rows=2 terms=9 pivots=14 slow=0 seconds=0.00
+MARKED n=8 k=4 all=13 nonempty=13 marks=52 one=12 individual=3 missed=0 rows=15 terms=51 pivots=102 slow=0 seconds=0.01
+MARKED n=8 k=5 all=4 nonempty=4 marks=13 one=4 individual=0 missed=0 rows=4 terms=20 pivots=24 slow=0 seconds=0.00
+MARKED n=9 k=5 all=19 nonempty=19 marks=76 one=17 individual=7 missed=0 rows=24 terms=132 pivots=215 slow=1 seconds=0.01
+MARKED n=10 k=5 all=93 nonempty=93 marks=430 one=45 individual=188 missed=0 rows=233 terms=1311 pivots=4093 slow=165 seconds=0.06
+MARKED n=9 k=6 all=21 nonempty=21 marks=76 one=21 individual=0 missed=0 rows=21 terms=112 pivots=202 slow=0 seconds=0.00
+MARKED n=10 k=6 all=146 nonempty=146 marks=625 one=100 individual=181 missed=0 rows=281 terms=1889 pivots=3563 slow=5 seconds=0.08
+MARKED n=11 k=6 all=391 nonempty=391 marks=1896 one=207 individual=778 missed=0 rows=985 terms=6626 pivots=14232 slow=120 seconds=0.12
+MARKED n=12 k=6 all=629 nonempty=629 marks=3483 one=294 individual=1510 missed=0 rows=1804 terms=11477 pivots=30893 slow=600 seconds=0.23
+MARKED n=10 k=7 all=167 nonempty=167 marks=689 one=163 individual=20 missed=0 rows=183 terms=1265 pivots=2885 slow=11 seconds=0.05
+MARKED n=11 k=7 all=1454 nonempty=1454 marks=6655 one=998 individual=2018 missed=0 rows=3016 terms=23371 pivots=52091 slow=205 seconds=1.34
+MARKED n=12 k=7 all=5586 nonempty=5586 marks=28437 one=2335 individual=15032 missed=0 rows=17367 terms=138763 pivots=308378 slow=1513 seconds=5.35
+MARKED n=13 k=7 all=9479 nonempty=9479 marks=53125 one=2955 individual=31544 missed=0 rows=34499 terms=268115 pivots=648535 slow=5967 seconds=10.45
+MARKED n=14 k=7 all=7850 nonempty=7850 marks=48585 one=2551 individual=26742 missed=0 rows=29293 terms=221623 pivots=630747 slow=11760 seconds=9.31

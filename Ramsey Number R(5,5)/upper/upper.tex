@@ -1,0 +1,159 @@
+\section{A restriction at minimum edge codegree}
+
+The following calculation uses the published $(4,5,24)$ census.
+It rules out whole classes of two-vertex configurations at orders
+$43$ through $45$. It leaves the other codegrees open.
+
+\paragraph{Reduction.}
+Write $n=43+t$ with $0\le t\le2$.
+By $R(4,5)=25$ every degree in either colour lies in $[18+t,24]$.
+Fix an edge $uv$ and call its colour red, which is harmless by colour
+exchange. Partition the remaining vertices by their colours to $(u,v)$,
+using $K,A,B,L$ for $RR,RB,BR,BB$, respectively. Neither $A$ nor $B$
+can contain a monochromatic four, since an endpoint would complete a
+monochromatic five. Thus $|A|,|B|\le17$ by $R(4,4)=18$, and
+\[
+ |K|=d_R(u)-1-|A|\ge t.
+\]
+Suppose equality holds. Both red endpoint degrees must equal $18+t$,
+$|A|=|B|=17$, and $|L|=7$. Each vertex in either private set has
+eight neighbours of each colour there, by $R(3,4)=9$.
+Write $e_A,e_B$ for the blue edge counts on $A\cup L,B\cup L$.
+These are the blue neighbourhoods of $v,u$ and both blue graphs
+belong to the $(4,5,24)$ census.
+
+\paragraph{A cut identity.}
+Put $q=e_R(K)$, $k=e_R(K,L)$ and
+$M=16t-e_R(K,A\cup B)$, where two arguments count crossing edges.
+For $w\in K$, its red neighbours in $A$ contain no red triangle
+(by adding $w,u$) and no blue four. There are at most eight, and the
+same holds for $B$. Thus $M\ge0$. Define the nonnegative integers
+\[
+ D_L=\sum_{z\in L}(24-d_R(z)),\qquad
+ D_K=\sum_{w\in K}(d_R(w)-18-t).
+\]
+Counting blue degrees on $L$, the links contribute $e_A+e_B-136$
+after removing the $68$ blue edges in each private set.
+The endpoints contribute $14$ and $K$ contributes $7t-k$.
+Since $24-d_R(z)=d_B(z)-18-t$, this gives $D_L=e_A+e_B-248-k$.
+Summing red degrees on $K$ gives $D_K=2q-M+k-t^2$. Hence
+\[
+ \boxed{e_A+e_B=248+t^2-2q+D_L+D_K+M.}
+\]
+
+\paragraph{Catalogue check.}
+We use the completeness result of Angeltveit and McKay,
+\emph{$R(5,5)\le48$}, arXiv:1703.08768, Theorem~2.1,
+and McKay's \texttt{r45\_24.g6}. For every record with $e\ge124$
+blue edges, select each $17$-subset free of monochromatic fours.
+The omitted seven vertices give a red graph type up to isomorphism.
+The last column counts distinct types across all records with
+\emph{at least} $e$ blue edges. The other columns are for exactly $e$.
+
+\begin{center}
+\begin{tabular}{r|rrr|r}
+$e$ & Records & With a subset & Subsets & Types at $\ge e$\\ \hline
+124 & 67\,209 & 33\,149 & 50\,578 & 23\\
+125 & 31\,996 & 15\,009 & 25\,606 & 22\\
+126 & 11\,485 & 4\,165 & 8\,176 & 16\\
+127 & 3\,401 & 763 & 1\,745 & 12\\
+128 & 843 & 83 & 221 & 3\\
+129 & 147 & 6 & 20 & 1\\
+130 & 32 & 0 & 0 & 0\\
+131 & 3 & 0 & 0 & 0\\
+132 & 2 & 0 & 0 & 0
+\end{tabular}
+\end{center}
+
+In particular $e_A,e_B\le129$. The cut identity forces
+$\max(e_A,e_B)\ge124,125,125$ at $n=43,44,45$, respectively.
+The first filter therefore gives lists of at most $23,22,22$ types
+for the red graph on $L$. We can cut all three lists to the same
+twelve types by testing both links together.
+
+\paragraph{Matching the two links.}
+For $z\in L$ let $b_z$ be its blue degree in $L$ and put
+$f_A(z)=8-d_B(z,A)$, with $f_B$ defined analogously.
+A blue triangle in the blue neighbours of $z$ in $A$ would form
+a blue four in the link. There is no red four in $A$, so
+$R(3,4)=9$ gives $f_A(z)\ge0$. Counting the blue contacts of $z$
+to the endpoints, $K$, $L$ and the two private sets gives
+\[
+ f_A(z)+f_B(z)\le b_z,
+\]
+since $d_B(z)\ge18+t$ and at most $t$ contacts lie in $K$.
+For a pair $zy$ in $L$ write $c_U(z,y)$ for its number of common
+neighbours in $U$ of the pair's own colour. Its common neighbours
+in that colour contain no triangle of the same colour and no five
+of the other colour. By $R(3,5)=14$,
+\[
+ c_A(z,y)+c_B(z,y)+c_L(z,y)+2\,\mathbf{1}_{zy\ \mathrm{blue}}\le13.
+\]
+Both inequalities drop terms from $K$, so they apply at all three orders.
+
+For each of the $23$ types we pair all marked catalogue records of
+that type, allowing repetition. This includes $106\,235$ partner
+subsets below $124$ edges in addition to the $86\,346$ at or above
+the threshold. We seek an identification of the two seven-sets
+preserving colours and satisfying the two inequalities. In the row
+numbering of \texttt{upper/shapes.csv}, starting at one after its header,
+only
+\[
+ 6,\ 9,\ 10,\ 11,\ 12,\ 13,\ 14,\ 15,\ 17,\ 19,\ 22,\ 23
+\]
+survive. Each is witnessed in \texttt{upper/join.json}.
+These witnesses concern only the two inequalities and the marked
+links. No extension to a clean host is implied.
+\paragraph{Consequences at order 45.}
+For codegree two, $q\in\{0,1\}$ and $D_K+D_L\le6+2q$.
+Among the nine vertices of $K\cup L$, at least $3-2q$ must therefore
+have red degree $20$ in $K$ or $24$ in $L$, with degrees measured
+in the host. Together with $u,v$ this excludes codegree two
+in any clean host having at most two vertices of extreme degree.
+More finely, let $j$ count the red degree-$24$ vertices in $L$.
+Then $D_L\ge7-j$, so
+\[
+ e_A+e_B\ge259-2q-j.
+\]
+If $j\le2$, at least one link has $128$ or more blue edges,
+leaving just types $12$ and $19$ after matching. If $j=0$, necessarily $q=1$ and
+one link has $129$ edges. The red graph on $L$ must be a triangle
+with two disjoint paths of length two attached at different triangle
+vertices. The other link has at least $128$ edges. These conclusions
+use no assumption about edges between vertices of degree $24$.
+
+\paragraph{Reproducibility and coverage.}
+Run \texttt{node upper/scan.js} and
+\texttt{node upper/verify.js}. Each selected subset has a unique
+least label. The first program fixes this vertex, chooses eight
+neighbours in each colour in label order, and prunes only if a red
+four appears. Blue fours are absent in every input graph.
+The second program uses the greatest label and a different traversal.
+In a selected subset let $R,B$ be its eight red and eight blue neighbours
+at the pivot. Red degrees within $R$ are at most three since four
+red neighbours there would have to form a blue four. Blue degrees
+within $B$ obey the same bound. Hence all vertices of $R$ need at
+least four red neighbours across the cut, and all vertices of $B$
+need at least four blue neighbours across it. The $64$ crossing pairs
+force equality. This justifies the second program's degree filters.
+It tests both colours on four-subsets, compares every selected mask,
+and checks all $7!$ permutations of each reported seven-vertex type.
+Run \texttt{node upper/join.js} and \texttt{node upper/check-join.js}
+to replay the matching step. The first program groups by the multiset
+of deficits $f$ in each blue degree class. If matching is possible,
+matching the largest deficit from one side to the smallest on the
+other works within the class for the first inequality alone. Indeed,
+exchanging the partners of the largest deficit and the smallest
+available partner preserves feasibility. After this necessary check
+the program tries all colour-preserving identifications subject to
+both inequalities, stopping at the first witness per type. The
+second program fixes one isomorphism from each marked copy to the
+canonical type. All other choices differ by an automorphism.
+It generates these from all $7!$ permutations, indexes the seven
+deficits in a prefix tree, and checks every compatible placement
+for the eleven excluded types. It separately validates the witnesses.
+The census supplies one representative per graph, and every subset
+is considered within that representative, so no marked type is lost.
+These are exhaustive local checks conditional on the published
+census. Neither traversal constructs a complete case split for
+$R(5,5)\le45$.

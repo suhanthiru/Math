@@ -1,0 +1,156 @@
+\section{A symmetry forced at girth six}\label{sec:geometry}
+
+The next results concern every admissible pair, irrespective of order.
+We use the convention that the degree of a rim vertex counts both rim
+edges.
+
+\begin{lemma}[Even caps]\label{lem:even}
+If adding a diagonal or coning the quadrilateral to a new center makes
+all degrees even, the patch has a word of type $\B$ or $\C$.
+\end{lemma}
+\begin{proof}
+Here is the even-cap argument of \cite[{\ttfamily SQUARE-PARITY.md}]{notes}.
+On the universal cover label the vertices of a triangle with three
+different labels and propagate across edges. Local propagation around
+an even-degree vertex is consistent, so the labels are well defined
+by simple connectivity. The deck transformations act on the three
+labels by commuting permutations.
+
+If all these permutations are even, the signs of the oriented labeled
+triangles descend and give a bipartition of the cubic dual. Start with
+edge weights $1/3$ on that dual. Around the dual face at one rim corner
+add and subtract $1/6$ alternately. This is an even cycle with distinct
+vertices since each triangle has distinct corners. The new weights
+sum to one at each vertex and distinguish a rim edge from its opposite.
+In a bipartite graph such weights are a convex combination of perfect
+matchings. Indeed Hall's condition holds on their positive support by
+summing weights. Subtract the least weight of a chosen perfect matching
+on its edges, then rescale and repeat if the remainder is nonzero.
+Some matching distinguishes the two edges. Give it one color and
+alternate the other two on the remaining even cycles.
+
+If a transposition occurs, its fixed label is fixed by the whole group.
+The corresponding vertices form a set $J$ meeting every triangle once.
+Color edges missing $J$ red. At each member of $J$ alternate blue and
+green independently on the incident edges. If a diagonal endpoint
+belongs to $J$, the two red rim edges are adjacent. Otherwise for the
+diagonal cap, or for a cone with center outside $J$, two opposite
+corners are in $J$. Their initial choices can distinguish a pair of
+opposite rim edges. Finally, if the center belongs to $J$, fix any rim
+corner $b$. At each neighbor of $b$ in $J$ choose blue on the edge
+to $b$, possible since the cone cap is simple. Around $b$ the colors
+now alternate red and blue. Swap them on all edges at $b$ to change
+exactly two adjacent rim edges.
+\end{proof}
+
+We will use the following condition on a square patch $X$.
+\begin{equation}\label{eq:lowerdegrees}
+           d_X(v)\ge5\quad(v\in\partial X),\qquad
+           d_X(v)\ge6\quad(v\notin\partial X).
+\end{equation}
+It holds for an admissible pair of girth at least six. Every face
+through the site gains one in length on traversing the restored
+marked edge, since it turns between adjacent slots of the alternating
+order. It becomes a simple cycle. The other faces are unchanged.
+
+\begin{lemma}\label{lem:defects}
+If a patch of support $\AD$ satisfies \eqref{eq:lowerdegrees}, all
+four rim degrees are five, exactly two interior degrees are seven,
+and every remaining degree is six.
+\end{lemma}
+
+\begin{proof}
+For a torus map with one quadrilateral and all other faces triangular,
+$E=3V-1$. Consequently
+\[
+ \sum_{\mathrm{rim}}(d-5)+\sum_{\mathrm{interior}}(d-6)=2 .
+\]
+An excess of two concentrated at one vertex permits an even cone cap.
+If two opposite rim vertices contribute one each, use the diagonal
+between the remaining two. Both are impossible by Lemma~\ref{lem:even}.
+For two adjacent contributions on the rim, adding a diagonal makes
+precisely one five and one seven among degrees six. For one contribution
+on the rim and one in the interior, use the diagonal between two
+opposite fives for the same conclusion.
+
+For precision, the five-seven impossibility holds even with a
+duplicated diagonal. Recall the residue argument of \cite{cone}.
+Give every triangle the unit equilateral metric. The oriented flat
+coordinates away from vertices, chosen with one edge direction
+horizontal, differ by translations and sixth roots of unity. Their
+sixth differentials $(d\zeta)^6$ give a meromorphic differential
+$\Omega$ of order six on the resulting complex torus. In a coordinate
+$w$ at a degree-$d$ vertex the developing coordinate is locally a
+constant times $w^{d/6}$ up to translation. Thus $\Omega$ has order
+$d-6$ there. In a uniformization $\mathbb C/\Lambda$ write
+$\Omega=f(z)(dz)^6$. A single five and a single seven would give
+$f(z)\,dz$ exactly one simple pole, impossible by the residue theorem.
+This leaves only the stated distribution.
+\end{proof}
+
+\begin{theorem}\label{thm:involution}
+Under the hypotheses of Lemma~\ref{lem:defects}, cone the rim to a
+center $v$. The resulting triangulation has a half-turn fixing $v$
+and interchanging the two vertices of degree seven. Of its other
+three fixed points, either two or three are edge midpoints. The
+induced involution of $Y$ fixes exactly the endpoints of $m$ among
+its vertices. These two cases require respectively
+$|V(Y)|\equiv2$ and $0\pmod4$.
+\end{theorem}
+
+\begin{proof}
+In the cone cap the exceptional degrees are $4,7,7$. Use the same
+construction of $f$, placing $v$ at the origin. The function $f$
+has just one double pole and two simple zeros. Its $z^{-1}$ term
+vanishes by residues. Thus $f(z)-f(-z)$ is holomorphic and odd,
+hence zero on the compact torus. The involution $\tau(z)=-z$
+preserves $\Omega$ and the equilateral metric $|f(z)|^{1/6}|dz|$.
+It interchanges the two simple zeros since an even function about a
+fixed point cannot have a simple zero there.
+
+At $v$ this involution rotates the cone of angle $4\pi/3$ by $2\pi/3$,
+two triangle sectors. Equivalently the developing coordinate there
+is a power $2/3$ of a local parameter on which the half-turn has
+derivative $-1$. The four incident edges are therefore permuted.
+The isometry takes incident triangles to triangles, and then does so
+across each edge by uniqueness of the adjacent unit equilateral
+triangle in the flat chart. Thus it is simplicial. A nonidentity
+orientation-preserving involution cannot stabilize a triangle, as
+it would fix all three corners and then every face. Its four fixed
+points are the classes of $\tfrac12\Lambda/\Lambda$. Apart from $v$
+they are ordinary vertices or edge midpoints. They are outside the
+closed cone star since opposite rim elements are interchanged.
+
+The quotient of the punctured torus by $\tau$ is a disk. Indeed the
+closed quotient is orientable with Euler characteristic two by the
+double covering branched at four points, and the star descends to
+a disk. Take the quotient of the dual fragment. The four rim ends
+reduce to two ends $a,b$, coming from the two opposite pairs. An
+invariant interior dual edge has its ends interchanged and gives one
+more dangling end. There are $f_0$ such ends, one per fixed edge
+midpoint. The remaining vertices come in pairs and have cubic
+quotient vertices. The interior graph is connected, since collapsing
+a fixed edge onto a half-edge does not disconnect the quotient. The
+involution of the original fragment extends over the two new vertices
+of the split by fixing both of them.
+
+If $f_0=0$, join $a,b$ in the exterior of the quotient disk. If
+$f_0=1$, join all three ends to a new vertex. The latter graph is
+apex, as deletion of the new vertex leaves a planar graph. Both
+completions are bridgeless. A new edge belongs to a cycle by
+connectivity. A remaining bridge would cut off a portion without any
+of the ends, whose two-sheeted preimage has only two outgoing edges,
+contradicting the boundary bound in Lemma~\ref{lem:reduced}. A loop
+would force a bridge. Thus a Tait coloring exists in the first case by
+planar four-coloring and in the second by \cite{apex}.
+
+Lift the colors to the patch. At an invariant edge use its half-edge
+color. Take the colors of $a,b$, adding any second color when they
+are equal. In the three-end case the third end has the omitted color.
+Hence in the quotient fragment there is a two-color path from $a$
+to $b$. Its lifts each pair adjacent rim ends. Switching one gives
+a forbidden word, since the starting word was monochromatic or
+alternating. It follows that $f_0=2$ or $3$. The quotient fragment
+has $(|V(Y)|-2)/2$ vertices and $2+f_0$ ends, so their parities
+agree by counting incidence. This gives the congruences.
+\end{proof}

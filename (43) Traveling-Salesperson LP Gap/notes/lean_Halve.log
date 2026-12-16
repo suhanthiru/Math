@@ -1,0 +1,4 @@
+'Halve.steps' does not depend on any axioms
+'Halve.closing' does not depend on any axioms
+'Halve.strictCrossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halve.persists' depends on axioms: [propext, Classical.choice, Quot.sound]

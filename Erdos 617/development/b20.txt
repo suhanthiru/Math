@@ -1,0 +1,36 @@
+Testing 20 3 60 22 630 20 1 14
+Testing 20 4 80 22 880 20 2 10
+Testing 20 4 80 23 880 20 2 10
+Testing 20 5 101 22 1079 19 3 6
+    lambda 0 cap 37
+      D 0
+      D 1
+      D 2
+      D 3
+    lambda 1 cap 19
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+Testing 20 5 100 21 1101 18 2 6
+    lambda 9 cap 31
+      D 0
+      D 1
+      D 2
+      D 3
+      D 4
+      D 5
+      D 6
+      D 7
+      D 8
+[(0, 0, 0, 0), (0, 0, 0, 0), (1, 1, 0, 12), (5, 0, 3, 34), (7, 0, 2, 18)] 6200 64
+Traceback (most recent call last):
+  File "E:\Projects\Math\Erdos 617\development\b20.py", line 917, in <module>
+    try:print(verify(r),flush=True)
+              ^^^^^^^^^
+  File "E:\Projects\Math\Erdos 617\development\b20.py", line 628, in verify
+    exclude(k,k*r,value-1)
+  File "E:\Projects\Math\Erdos 617\development\b20.py", line 611, in exclude
+    raise ValueError((r,tests[-1],result))
+ValueError: (20, (5, 100, 21, 1101, 18, 2, 6), ((0, 0, 0, 3, 5), (0, 0, 0, 6, 3), 1, 9, 64))

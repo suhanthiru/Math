@@ -1,0 +1,317 @@
+\subsection{Large girth at cyclic connectivity five}\label{sec:girth5}
+
+We prove the remaining assertions of Theorems~\ref{thm:six} and
+\ref{thm:sun}. The idea is to realize the same boundary conditions
+as in Lemma~\ref{lem:sixpole} with distant terminals. We adapt the
+three-Petersen construction of Karab\'a\v s, M\'a\v cajov\'a, Nedela
+and \v Skoviera \cite[proof of Theorem~5.1]{KMNS}, based on Kochol
+\cite{Kochol}. The extra requirements here concern all single
+deletions. We first build a five-port piece that allows us to work
+with ordinary vertices of degree five when checking these deletions.
+
+Fix an integer $g\ge6$. For a piece with ports, count ports in the
+boundary $\partial S$ whenever their incident vertex lies in $S$.
+We will repeatedly use the bound
+\begin{equation}\label{eq:girth5}
+                 |S|\ge3\ \Longrightarrow\ |\partial S|\ge5.
+\end{equation}
+We call a state \emph{balanced} if its sum in $K$ is zero.
+A state with no zero is called full.
+
+\begin{lemma}\label{lem:fivefull}
+There is a connected simple nonbipartite cubic five-port piece $Z$
+of girth at least $g$ satisfying \eqref{eq:girth5}, with terminals
+pairwise at distance at least $g$, such that
+\begin{enumerate}
+\item every full balanced state extends, even after any one
+internal edge is deleted, and
+\item every balanced state with a single zero on the ports extends
+with just that port deleted.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\textit{The initial bipartite graph.}
+Take the graph with points and lines indexed separately by
+$\mathbb Z/7\mathbb Z$, incident for point minus line in $\{0,1,3\}$.
+This is the Heawood graph. It is simple, connected and cubic,
+and has no four-circuit since the six ordered differences are
+distinct. Translations and exchanging points with lines while
+negating the indices give vertex transitivity.
+
+Obtain a connected bipartite cubic cover $D$ of girth at least
+$g+4$ as follows. From a current graph on $m$ edges take the cover
+with vertices $(v,x)$, $x\in\mathbb F_2^m$, lifting edge $i=uv$
+to all edges $(u,x)(v,x+\mathbf e_i)$ with $\mathbf e_i$ the
+corresponding unit vector. Keep a connected component. A circuit
+projects to a closed walk with no immediate reversal, even at the
+join. A projected walk of length at most the previous girth would
+itself be a shortest circuit, since any repetition would give a
+shorter circuit. Its distinct unit vectors cannot sum to zero.
+Thus the girth strictly increases. A base automorphism permutes
+edge coordinates and translations of the second coordinate are
+automorphisms. Their compositions act transitively, and any such
+map taking a vertex to another in its component preserves that
+component.
+
+In $D$ every cut with at least three vertices on both sides has size
+at least five. Otherwise let $A$ be a smallest shore minimizing the
+cut size among such cuts, with minimum $k\le4$. Then $|A|\ge5$ by
+the girth and the forest boundary formula. Two distinct intersecting
+translates $U,V$ are impossible. If the intersection has at least
+three vertices, so does the exterior of their union, since
+$2|A|\le |V(D)|$. The sum of the two corresponding boundaries is
+at most $2k$ by counting edges, contradicting minimality of $|A|$.
+If the intersection has size one or two, the same argument applies
+to $U\setminus V$ and $V\setminus U$. Thus the translates are
+disjoint or equal. Transitivity now implies that every vertex of
+$A$ has the same positive number of neighbors outside, giving
+$|A|\le k$, again impossible. In particular there is no two-edge
+cut. All edges of $D$ are white by Lemma~\ref{lem:bip} below.
+For a Tait coloring use the three differences on the base
+graph and lift them.
+
+\smallskip\noindent\textit{Five ports with a distinguished position.}
+Delete the three vertices of a lift of the path
+$u,v,w$ given by point $0$, line $0$, point $1$.
+Write $M$ for the resulting piece. Distinguish the port formerly
+meeting $v$ and group the others in pairs according as they
+formerly met $u$ or $w$. The girth bound gives pairwise
+terminal distances at least $g$, and \eqref{eq:girth5} follows
+from the cut bound on $D$. In particular $M$ is connected.
+Indeed, each component has at least three vertices since terminals
+are distinct and the minimum internal degree is two.
+
+Every full balanced five-letter word has multiplicities $3,1,1$.
+The following six patterns up to permutations of names extend on
+$M$. The distinguished color is the tripled color, and its other
+two positions are arbitrary. If they are one in each pair, use a
+perfect matching of the base graph containing those two edges and
+the distinguished edge, and alternate the other colors off it.
+For verification list incidences in increasing order of point
+then line, indexing from zero. The four required matchings are
+\[
+\begin{array}{ll}
+ 1,4,7,9,13,17,20 & 1,5,6,9,13,15,20\\
+ 2,4,7,9,13,16,19 & 2,5,6,9,14,15,18 .
+\end{array}
+\]
+Lift these colorings. If both positions are at $u$, use a flow
+on $D-uv$. At $u$ the two surviving values agree and at $v$ they
+agree. The two common values are equal, by counting incidences of
+each color on both sides of the bipartition, since all other
+vertices see each color once. This gives the prescribed pattern.
+Use $D-vw$ for the other pair.
+
+After any internal deletion at least one of the six patterns is
+still possible. Take a flow on $D$ with just that zero, observing
+that $u,v,w$ remain proper. After a port deletion take a flow
+on $D$ with that edge zero. The four other ports have two colors
+with multiplicities $2,2$. Indeed if the
+distinguished port is lost, the two arms at $v$ have the same
+color and each pair has the two other colors. If a port at $u$
+is lost, the remaining one has the color of $uv$. This color and
+the distinguished color are distinct and both occur also at $w$.
+The case at $w$ follows by reversal.
+
+\smallskip\noindent\textit{Two levels of substitution.}
+Arrange five copies of $M$ at the vertices $0,\ldots,4$ of $K_5$,
+one link per edge and one external port per vertex. Use the
+distinguished port of copy $i$ on the link to $i+1$ modulo five.
+Call the result $U$. Repeat the $K_5$ construction with five copies
+of $U$ in any port order to give $Z$.
+
+Here is the entire finite extension test. A pattern is an equality
+pattern, subject to any indicated zero. With five nonzero positions
+there are ten balanced patterns, and with one specified zero there
+are four, including the constant pattern on the other four.
+On the first level require the six patterns above at every unaffected
+vertex. For an internal deletion in one $M$ prescribe any one of
+the six patterns there. For a zero on a link or external port
+prescribe at each affected end any of the three patterns with
+multiplicities $2,2$ on the other positions. The checks give
+the following counts of requests, all successful.
+\[
+\begin{array}{lrr}
+\toprule
+ & U & Z\\
+\midrule
+\text{No deletion}&10&10\\
+\text{Deletion within a copy}&6&10\cdot10\\
+\text{Link deletion}&2\cdot3^2&10\\
+\text{External port deletion}&3\cdot4&4\\
+\bottomrule
+\end{array}
+\]
+For $U$, test every external pattern without deletion and with
+external deletion. For the two internal cases it suffices to
+obtain \emph{some} full external state. The two types of links
+are $01$ and $02$ up to cyclic shifts. For $Z$, an unaffected
+copy now allows all ten patterns. A copy with an external zero
+allows all four corresponding patterns. For a deletion inside one
+copy of $U$ prescribe any of the ten full patterns there, since
+at least one is attainable. Test every permitted external pattern
+in every case, using symmetry of $K_5$.
+
+To reproduce each entry, prescribe the target word, if any, by
+naming colors in order of first appearance. Enumerate values on
+the ten links from $\{1,2,3\}$, putting zero on a deleted link.
+At each vertex the external value is the sum of the four link
+values. Require the correct zero set, all local pattern conditions
+and the target word if given. Any solution passes because the color
+names in each piece can be permuted independently. The supplement
+records one assignment on all fifteen positions per request.
+
+\smallskip\noindent\textit{Geometry.}
+Both substitutions preserve simplicity, connectivity, the girth
+bound and terminal separation. A crossing circuit uses a path between
+distinct terminals of a copy. In $U$ the triangle $0,1,2$ of the
+underlying $K_5$ lifts to an odd circuit. The internal paths in
+copies $0,1$ have odd length, since exactly one of their two ports
+is distinguished. The internal path in copy $2$ has even length.
+There are three links.
+
+For the cut check, in a split five-port copy let $b$ count crossing
+internal edges. If both parts have at least three vertices, then
+$2b+5\ge10$ by \eqref{eq:girth5}, hence $b\ge3$. Otherwise a part
+of size one or two shows $b\ge2$, with equality only for a single
+terminal on one side, by terminal separation. To round a cut of
+size at most four, move such a terminal to the opposite side when
+$b=2$. For $b\ge3$, put the whole copy on a side containing at
+least three of its five exterior neighbors, counting free ports
+as neighbors outside the tested subset. Each move strictly decreases
+the cut. Any nonempty collection of $t$ whole copies has boundary
+$t(5-t)+t\ge5$. Thus the tested side is empty after rounding.
+If two copies were split, each had $b=2$, so the original side had
+at most two vertices. If only one was split apply \eqref{eq:girth5}
+inside it. This proves the bound at both levels.
+\end{proof}
+
+\begin{lemma}\label{lem:bigpole}
+There is a connected simple nonbipartite cubic six-port piece of
+girth at least $g$ with terminal distances at least $g$, satisfying
+\eqref{eq:girth5} and items 1--3 of Lemma~\ref{lem:sixpole}.
+Every internal cut between nonempty parts has at least three edges
+unless it isolates a single terminal.
+\end{lemma}
+\begin{proof}
+Work first with vertices of degrees three and five, requiring
+zero sum at each. Replace each degree-five vertex at the end by
+$Z$. Lemma~\ref{lem:fivefull} allows all the full local states
+and also those with one zero. A deletion inside $Z$ can use the
+original full state. Conversely, summing over $Z$ always gives the
+equation at its vertex.
+
+\smallskip\noindent\textit{The three Petersen graphs.}
+Represent Petersen vertices by two-subsets $ij$ of $\{1,\ldots,5\}$,
+with adjacency by disjointness. In each outer copy delete $12$,
+keeping the ports in order of surviving neighbors $34,35,45$.
+In the middle copy delete the edges $12$--$34$ and $13$--$24$.
+Identify $13,14$ of the left copy with $12,34$ of the middle
+copy respectively, and $13,14$ of the right copy with $13,24$
+of the middle copy respectively. This is the construction in
+\cite[Section~5]{KMNS} before replacing its four vertices of degree
+five.
+
+In any full flow the two triple sums are equal and nonzero.
+Indeed if they are zero, restore the deleted vertex of each outer
+copy. At either pair of identified vertices, the sums received
+from the middle copy are equal by conservation on the corresponding
+outer copy. If this common value is zero the outer Petersen graph
+has a Tait coloring. If both common values are nonzero they restore
+the two missing middle edges, coloring the middle Petersen graph.
+Both conclusions are impossible. For an elementary check, the
+Petersen graph has six perfect matchings, each leaving two
+five-circuits, by the pairing recursion of Lemma~\ref{lem:sixpole}.
+
+To verify the required positive statements it suffices here to
+put $1$ on all six ports. This extends without deletion and with
+any one of the $37$ internal edges deleted. With one port deleted,
+put $2,3$ on the other positions of that triple in order and $1$
+throughout the opposite triple. These six tests also succeed.
+The same recursion on free incidences as for Lemma~\ref{lem:sixpole}
+works at degree five. Relabel to obtain any nonzero transmission
+value.
+
+\smallskip\noindent\textit{Separating the ports.}
+At each end attach a copy of $K_4$ on $0,1,2,3$ with an extra
+edge $23$. Its incoming ports are at $0,0,2$ and its outgoing
+ports at $1,1,3$. Attach incoming ports in order to the three
+old ports. In this four-vertex piece every pair of triples of
+equal nonzero sum extends, for full states, for one port zero,
+or for one internal deletion with full state. To check this,
+try the three colors on each of seven internal edges, with zero
+on any specified deletion, testing sums at all four vertices.
+The successful requests number $147$, $252$ and $7\cdot147$,
+respectively.
+
+The resulting six-port piece therefore admits every full state
+of common nonzero sum $s$. Give the old triples the constant
+value $s$. This also works with any external deletion with sums
+$s$, with any deletion internal to a four-vertex piece, and with
+any deletion internal to the three-Petersen assembly. For a
+deletion on their interface use the preceding port test at that
+end of the assembly. The nonzero-sum restriction in the absence
+of deletions follows by projection to the assembly. Parallel edges
+and repeated port vertices here all separate when the twelve
+degree-five vertices are replaced by $Z$.
+
+\smallskip\noindent\textit{Cut verification.}
+Before substitution there are $32$ vertices and $57$ internal
+edges. The twenty degree-three vertices induce three trees of
+orders $7,6,7$, with no repeated edge to any degree-five vertex.
+Two small checks suffice. There are three edge-disjoint
+paths from one fixed vertex to each other vertex, using no ports,
+and five edge-disjoint paths from each degree-five vertex to an
+outside vertex joined at all ports. For the first check use vertex
+$15$ in the left copy. Run the unit-capacity augmentations of
+Lemma~\ref{lem:sixpole} on each of these $31+12$ pairs, retaining
+parallel edge identities. The supplement lists the $153$ paths.
+Consequently each internal cut has size at least three. A set of
+boundary at most four counting ports has no degree-five vertex
+and hence has size at most two by the forest formula.
+
+Substitute $Z$. The result is connected, simple and nonbipartite.
+Any circuit outside the copies would lie in the three trees.
+A circuit visiting a copy uses distant terminals, or is internal
+to it. Likewise a path between two external terminals is either
+inside one copy or traverses the copy of its first terminal.
+This proves the girth and distance statements.
+
+For a boundary of size at most four, round split copies as in
+Lemma~\ref{lem:fivefull}. If any were split, the new set has
+boundary at most three, so it is empty or one old cubic vertex.
+Two splits force both $b=2$ and an empty rounded set. One split
+with $b=2$ adds back at most one terminal. For one split with
+$b\ge3$, if the rounded set is empty apply \eqref{eq:girth5}
+inside the split copy. Otherwise the single cubic vertex sends
+at most one edge to the portion $R$ of the split copy in the
+original set. Its presence adds at least one to $|\partial R|$,
+so $|\partial R|\le3$ and $|R|\le1$. This proves \eqref{eq:girth5}.
+Finally an internal cut of size at most two could split only
+one copy with $b=2$, since otherwise the original internal cut
+bound applies. Moving the isolated terminal strictly decreases
+the cut, so leaves one side empty. That single vertex must be a
+terminal of the entire piece.
+\end{proof}
+
+\begin{proof}[Completion of Theorems~\ref{thm:six} and \ref{thm:sun}]
+Use the same $H,F,J$ and junctions as in Lemma~\ref{lem:lift},
+substituting the piece of Lemma~\ref{lem:bigpole} for $Y$.
+The status proof applies verbatim. Every circuit not contained
+in $F$ has length at least $g$, since it visits a piece. The only
+possible circuit in $F$ is the specified one for
+Theorem~\ref{thm:sun}.
+
+Round any cut of size at most four using the six-port rule in
+Lemma~\ref{lem:lift}. All pieces end on the same side, leaving
+at most two old vertices on the other. With only splits of
+internal size two, at most two terminals are restored. Otherwise
+one piece was split, with internal cost at least three. Each of
+the at most two old vertices has at most one edge to that piece.
+Their boundary is at least twice the number of such edges, so
+the original portion of that piece on their side has boundary
+at most four. By \eqref{eq:girth5} it has size at most two.
+In all cases a side of order at most four is acyclic by girth.
+Each copy of $Z$ supplies a cyclic five-edge cut, since there
+is another such copy outside it. This proves both assertions.
+\end{proof}

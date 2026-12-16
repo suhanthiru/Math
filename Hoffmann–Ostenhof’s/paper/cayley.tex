@@ -1,0 +1,198 @@
+\section{Opposite intersections and Cayley graphs}\label{sec:cayley}
+
+This section is independent of the finite weight tables.
+
+\subsection{Faces and a change of matching}
+Fix a
+Tait coloring $A,B,C$, using the same letters for its color classes.
+Call the components of the three two-color factors \emph{faces} for
+brevity. No embedding is required. Faces of different types are
+incident if they meet. Each common vertex lies on a common edge,
+since the two color pairs have one color in common.
+
+A single shared edge suffices for a chord after one switch. Indeed
+if an $AB$ and an $AC$ face share just one edge, interchange $A,C$
+on the latter. The former now has exactly one $C$-edge. Its remaining
+path joins the ends of that edge in the new $AB$ factor.
+
+\begin{lemma}\label{lem:twoturn}
+Let $F=B\cup C$ and let $W$ be a circuit alternating between $A$ and
+$F$. Mark an $A$-edge of $W$ if its two neighbors along $W$ have
+different colors. Put
+\[
+ A'=A\triangle E(W),\qquad F'=E(G)\setminus A'.
+\]
+For each component $L$ of $F'$, its length and the number of marked
+edges in it have the same parity. In particular, if there are two
+marks in total and they are on the same component of $F'$, then $F'$
+is even. In that case, if a component of $F$ shares exactly one edge
+with $W$, that edge is a chord of a circuit of the even factor $F'$.
+\end{lemma}
+\begin{proof}
+The alternating condition makes $A'$ a perfect matching.
+At a vertex $v$ on $W$, exactly one edge of $F$ is removed. Label the
+incidence of the inserted $A$-edge at $v$ by the color of that removed
+edge. Label both incidences of a retained $F$-edge by its original
+color. The two labels at every vertex are different. Along an edge
+the labels change exactly on the marked edges. On returning to the
+starting incidence of $L$ the total number of changes is even.
+This proves the parity statement. A component of $F$ losing just one
+edge retains a path joining the ends of that edge in $F'$.
+\end{proof}
+
+\begin{theorem}\label{thm:opposite}
+Suppose a Tait coloring has the following property. Every two incident
+faces of different types share exactly two edges, and these edges are
+opposite on both faces. For any two prescribed color classes of this
+coloring, some edge of their union is a chord of a bicolored circuit
+in a possibly different Tait coloring.
+\end{theorem}
+\begin{proof}
+Prescribe $B,C$. Work in a connected component and suppose no edge
+of $B\cup C$ can be such a chord. Each edge of a parallel pair or
+of a triangle is a chord, using the other edge of the pair or the
+other two sides of the triangle as a path. Either configuration has
+an edge in $B\cup C$. Thus the graph is simple and triangle-free.
+
+\smallskip\noindent\textit{A common half-turn.}
+Opposite edges in a shared pair have the same color, so the length of
+each face is a multiple of four. At a vertex $u$ consider the three
+vertices opposite $u$ on its three faces. Two of these vertices
+coincide or are joined by the edge opposite the shared edge at $u$.
+If exactly two coincide, two distinct colors join the same pair of
+vertices. If all are distinct they form a triangle. Both are impossible.
+Write $\bar u$ for the common opposite vertex. This defines a free
+involution on vertices. It sends every edge to the opposite edge of
+the same color in both faces containing it.
+
+\smallskip\noindent\textit{Lengths.}
+For this paragraph only, rename the colors on an arbitrary face
+$P$ so that they are $A,B$ and the temporarily named $A$ is one of
+the two prescribed classes. Let $P$ have $4k$ vertices. Index them with
+$A$-edges $(2i,2i+1)$. Swap $A,B$ on $P$. In the new $AC$ factor one
+can go from $2i$ along the old $B$-edge to $2i-1$, then along the
+part of the old $AC$ face outside $P$ to $2i-2+2k$. Indeed removing
+its two antipodal $A$-edges leaves paths joining each endpoint to
+the antipode of its former mate. The step on even indices divided by
+two is $k-1$ modulo $2k$. For even $k$ this is a generator, so a
+single new $AC$ circuit contains all vertices of $P$ and the former
+$A$-edges of $P$ are chords. We conclude that $k$ is odd, for each
+face of each type.
+
+\smallskip\noindent\textit{A change of matching.}
+Revert to the original names. Take any incident $AB$ and $AC$ faces
+$P,Q$. Write their shared
+$A$-edges as $uv$ and $\bar u\bar v$. In $P$ use the path from $v$
+to $\bar u$ avoiding both shared edges, and in $Q$ the corresponding
+path from $\bar v$ to $u$. Together with the two shared edges they
+form a simple $A$-alternating circuit $W$, since the faces meet only
+on those edges and their ends. Exactly the shared edges are marked in
+Lemma~\ref{lem:twoturn}.
+
+\markfigure
+
+The $BC$ face through $u$ also contains $\bar u$. It meets $P$ in a
+pair of antipodal $B$-edges and $Q$ in a pair of antipodal $C$-edges.
+Precisely one edge of each pair is on $W$, the $B$-edge at $\bar u$
+and the $C$-edge at $u$. The other arc from $u$ to $\bar u$, starting
+with $B$ and ending with $C$, remains in $F'$. Here the antipodal
+distance is even. This path joins the two marked edges in $F'$, so
+all its circuits are even.
+
+Every $BC$ face incident with $P$ contributes exactly one $B$-edge
+to $W$, since the $B$-edges in the chosen path comprise one from each
+antipodal pair in $P$. Likewise each $BC$ face incident with $Q$
+contributes exactly one $C$-edge. If the sets of incident $BC$ faces
+were different, Lemma~\ref{lem:twoturn} would give a chord from
+$B\cup C$. Thus the sets coincide.
+
+\smallskip\noindent\textit{Counting.}
+The incidence graph on the $AB$ and $AC$ faces is connected. Indeed
+each vertex of the original graph gives an incidence, and stepping
+along any edge keeps at least one of the two faces fixed. Hence
+every $AB$ and every $AC$ face meets every $BC$ face. A face of
+length $4k$ meets $k$ faces of each other type, with two common edges
+apiece. Counting from any $BC$ face shows that the numbers of $AB$
+and $AC$ faces are odd. Counting from any $AB$ face shows that the
+number of $BC$ faces is odd as well.
+
+Label vertices by bits, choosing opposite bits at $u,\bar u$ for
+each pair. Call an edge pair $\{uv,\bar u\bar v\}$ counted if the
+bits at $u,v$ differ. On a face, a path halfway around takes exactly
+one edge from each pair and ends at the opposite bit. Thus each face
+contains an odd number of counted pairs. But every counted pair is
+on exactly two faces. Summing gives an even total over an odd number
+of odd summands, a contradiction.
+\end{proof}
+
+\input{facebound}
+
+\subsection{Three involutions}
+
+\begin{theorem}\label{thm:cayley}
+Let $\Gamma=\langle a,b,c\rangle$ be a finite group, where $a,b,c$
+are distinct elements of order two. For at least two generators, every edge of that generator
+is a chord of a bicolored circuit in some Tait coloring of the
+cubic Cayley graph. The colorings may differ. In particular the graph
+satisfies the Black and White Cycle Conjecture.
+\end{theorem}
+\begin{proof}
+The edge between $g$ and $gs$ is colored by the generator
+$s\in\{a,b,c\}$. Left translations act transitively on each color
+class. It suffices to find one edge of $B\cup C$ which can be a
+bicolored chord, for arbitrary naming of the generators. Two whole
+classes of white edges provide white circuits, and the remaining
+matching contains no circuit.
+
+An $AB$ face is a left coset of the dihedral group
+$D_{ab}=\langle a,b\rangle$ of order $2m$, where
+$m=\operatorname{ord}(ab)$. The subgroup of rotations $\langle ab\rangle$
+has index two. Indeed $a$ inverts $ab$, and $a$ cannot belong to the
+cyclic subgroup since this subgroup would then contain two distinct
+involutions. All elements in the other coset are involutions.
+
+Suppose no edge of $B\cup C$ can be a bicolored chord. By
+Lemma~\ref{lem:bip} applied to a $BC$ circuit the graph is
+nonbipartite. Consider the intersection $D_{ab}\cap D_{bc}$.
+It contains $b$, a reflection in both groups, so its intersection
+with each rotation group is a cyclic subgroup of the same order $h$,
+half the order of the intersection. This is also the number of common
+$B$-edges. The single-edge switch excludes $h=1$.
+
+If $h>2$, the two cyclic subgroups coincide. All elements outside
+either rotation group are involutions, so a generator of one subgroup
+belongs to the other. Each of $a,b,c$ acts on this common subgroup by
+inversion. Every word of odd length therefore acts by nontrivial
+inversion and cannot be the identity. This gives a bipartition by
+word parity, a contradiction. This argument excluding $h>2$ works
+for all three pairs of types.
+
+Thus $h=2$ at $B$ and similarly at $C$. For a shared $B$-edge, the
+other shared edge is opposite to it on both faces, since each
+rotation group has a unique involution acting as the half-turn.
+Let $z,z_b,z_c$ denote the half-turns in $D_{bc},D_{ab},D_{ac}$,
+respectively. Comparing the opposite edges to $\{1,b\}$ and
+$\{1,c\}$ gives
+\[
+ z_b\in\{z,bz\},\qquad z_c\in\{z,cz\}.
+\]
+Each of $z_b,z_c$ commutes with $a$, and $z$ commutes with $b,c$.
+
+If $z_b=z_c=z$, the intersection at $A$ contains $1,a,z,az$
+and hence has precisely four elements. Its two common edges are
+opposite. Left translation now gives the hypotheses of
+Theorem~\ref{thm:opposite}, a contradiction.
+
+Otherwise $a$ still commutes with $z$. This is immediate if one
+half-turn equals $z$. In the remaining case $a$ commutes with
+$z_bz_c=bc$, hence with its power $z$. If, say, $z_b=bz$, this
+implies $a$ commutes with $b$. Thus $z_b=ab$ and $a=z$. The case
+$z_c=cz$ gives the same conclusion. Consequently $\Gamma=D_{bc}$
+and the $BC$ circuit goes through all vertices, with $a$ joining
+opposite vertices. Delete two opposite $B$-edges from this circuit
+and insert the two $a$-edges joining their corresponding endpoints.
+The result is one Hamiltonian circuit, since the two remaining
+paths are joined at both ends. The deleted $B$-edges are now chords,
+the final contradiction.
+\end{proof}
+

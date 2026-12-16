@@ -1,0 +1,62 @@
+\section{A maximum-entropy reduction}\label{sec:gibbs}
+We give a second equivalent test. This one leaves only four
+independent parameters of interaction in the Hamiltonian. It also
+motivates the proof in Section~\ref{sec:plane}.
+
+\begin{proposition}\label{prop:gibbs}
+It is enough to check CQC for states proportional to
+\begin{equation}\label{eq:family}
+ \exp\big(A\otimes I+I\otimes B+Z\otimes D+X\otimes F\big)
+\end{equation}
+where $A,B$ are arbitrary traceless Hermitian matrices on the two
+parties and $D,F$ are traceless Hermitian matrices diagonal in $Q,R$,
+respectively. There are $3+8+2+2=15$ real parameters. Any strict
+violation would have a strict violation within \eqref{eq:family}.
+\end{proposition}
+\begin{proof}
+It suffices to consider positive definite states, by adding a small
+amount of the completely mixed state. Fix a state's two marginals
+and its two measured tables. At fixed marginals the two binary-row
+tables require only the expectations of $Z\otimes D$ and
+$X\otimes F$ above. Maximizing the entropy over this compact affine
+slice minimizes the gap. A maximizing state is positive definite.
+Otherwise, moving towards the original positive definite state would
+increase entropy, since the zero eigenvalues acquire positive terms
+of order $t$, giving a gain of order $-t\log t$, whereas the other
+terms change by $O(t)$. The first assertion follows, for example,
+from the minimum eigenvalue bound on the positive summand and the
+operator norm bound on the perturbation, by the min--max principle.
+At an interior maximizer the gradient $-I-\log\rho$ is orthogonal to
+the common kernel of the linear constraints. This gives
+\eqref{eq:family}. Conversely each such Gibbs state maximizes
+entropy for its own constraints by nonnegativity of relative entropy.
+The independent observables listed have the asserted dimensions by
+Hilbert--Schmidt orthogonality of the four spaces.
+\end{proof}
+
+\paragraph{A derivative test.}
+Let $\rho$ be such a Gibbs state, $\sigma=\rho_A\otimes\rho_B$,
+$p_M$ its two measured tables and $q_M$ the tables of $\sigma$.
+A sufficient condition for the full problem is
+\begin{equation}\label{eq:gibbsrate}
+ \Tr(\rho-\sigma)(Z\otimes D+X\otimes F)
+ \ \ge\ \sum_{M=Q,R}\sum_{ij}(p_M-q_M)_{ij}
+                     \log\frac{(p_M)_{ij}}{(q_M)_{ij}}
+\end{equation}
+at every state \eqref{eq:family}. Indeed, interpolate both tables
+linearly from the product to their final values at fixed marginals.
+There is a positive feasible state at every point, by the same
+interpolation of states. Maximize entropy anew at each point. For
+a justification of differentiability, the vector of expectations of
+independent traceless constraints is the gradient of the log
+partition function. Its Jacobian in any nonzero test direction $H$
+has quadratic form $\Tr K\Omega_\rho(K)>0$ with
+$K=H-I\Tr\rho H$, by differentiating the exponential as in
+Section~\ref{sec:dual}. The inverse function theorem applies, and
+the maximizing state is unique by relative entropy. Differentiating
+the gap along this curve and multiplying by the interpolation
+parameter gives the difference of the two sides of
+\eqref{eq:gibbsrate}. The derivative of the quantum term is obtained
+by pairing the derivative of the maximizing state with its log, which
+annihilates the local terms. The starting gap is zero.
+The criterion is sufficient and is left open in general.

@@ -1,0 +1,127 @@
+\section{Search boundary and verification}\label{sec:numerics}
+The calculations here test the arguments and look for violations.
+The exact covariance identity, the interval proof on planes and
+the finite scalar checks are separated from the searches.
+
+\paragraph{State search.}
+With the fixed bases of Section~\ref{sec:intro}, we used
+$\rho=WW^\dagger/\operatorname{Tr}WW^\dagger$ with $W$ a complex
+$6\times k$ matrix, $k=2,3,4,5,6$. For each $k$ there were 32
+starts in each of six modes, 960 local optimizations in all. The
+modes included the raw gap and five objectives encouraging nonzero
+correlation, nonzero signals in both tables or two biased Alice
+outcomes. The penalties were soft. The iteration limit was 700 for
+L-BFGS-B, and 843 runs reported solver success. We retained all
+terminal points. This sampling does not bound a global minimum.
+
+The lowest raw output was about $-1.34\,10^{-14}$. Among the 195
+negative floating-point gaps, 191 had quantum mutual information
+below $10^{-9}$ and the remaining four had only one appreciable
+readout. Exactly replaying the seeds reproduced the stored density
+matrices in binary64. We took the printed decimal factors as exact
+rationals, normalized their Gram matrices, and evaluated all 960
+with interval arithmetic at 192 bits. All intervals were positive.
+The smallest lay between $9.41\,10^{-20}$ and $9.42\,10^{-20}$,
+with quantum mutual information about $1.08\,10^{-18}$.
+The exact-decimal convention matters for such a small number.
+
+To distinguish small signals from genuine near-saturation, the
+following are minima among the saved points passing three post hoc
+screens. The first three columns require lower bounds on quantum
+information, each measured information and each absolute Alice
+bias, respectively. The last column is rounded from interval
+recomputation.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$I(A:B)$ & $\min(I_Q,I_R)$ & $\min(|x|,|z|)$ & Count & Seed & $G$\\
+\midrule
+.003 & .001 & .04 & 371 & 263856826 & $1.90532\,10^{-6}$\\
+.050 & .004 & .10 & 288 & 263855319 & $4.58480\,10^{-4}$\\
+.200 & .015 & .25 & 160 & 263855828 & $7.85090\,10^{-3}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All three have $k=4$. Their qutrit marginals have a third
+eigenvalue below $3\,10^{-14}$ in magnitude in double precision.
+Both tables contain two nearly proportional columns, consistent
+with the plane compression in Proposition~\ref{prop:plane}.
+
+\paragraph{Structured tests.}
+A further 336 optimizations of two product rays used seven priors
+from $10^{-6}$ to $1/2$, 12 starts each, fixing or releasing Alice's
+rays and imposing or releasing orthogonality on Bob. For fixed
+$|0\rangle,|+\rangle$ and orthogonal Bob, the smallest observed gap
+at $p=1/2$ was about $0.14177$ and at $p=10^{-6}$ about
+$6.93\,10^{-7}$. Optimizing the single angle in
+\eqref{eq:thetaopt} improves the latter to about $4.52\,10^{-7}$
+at $\theta\approx0.03355$. This illustrates how a general local
+search can miss relevant configurations at very small weights.
+The endpoint theorem does not specify a numerical cutoff for
+optimality, so at this finite prior we use the angle only as
+a feasible comparison.
+When both pairs were free, coincident rays led to product-state
+roundoff. Theorem~\ref{thm:line} settles the entire tested family.
+We also tested its entropy comparison by quadrature on 600 instances,
+and searched the product variational test with 48 starts each for
+the logarithmic mean and the upper bound in \eqref{eq:simpson}.
+
+We separately optimized sums of three through six pure product
+terms with variable weights. There were 24 starts for each of four
+objectives at each term count, with an iteration limit of 650.
+All 384 terminal states had positive interval gaps for the saved
+decimal inputs. The smallest binary64 values were again within
+roundoff of independence. With the strongest two-signal penalty
+the smallest raw gaps were about $0.00636$ at three terms and
+$0.00258$ at four through six terms.
+
+For \eqref{eq:family} we used 140 starts each on the gap and the
+derivative test, including nearly two-dimensional qutrit marginals.
+We also challenged \eqref{eq:rare} with 180 starts each on the
+state, the corresponding Gibbs dual and a penalized dual. None
+gave a reliable violation. These are local searches. A larger
+overlap used for diagnostic runs changes the problem.
+
+For \eqref{eq:traceexp} we ran 96 local searches on the log trace
+and 96 on its derivative when replacing $U,V$ by
+$I+t(U-I),I+t(V-I)$ and evaluating at $t=1$.
+We obtained no positive value above $2\,10^{-14}$ in the target
+dimension. A positive log trace would give a violation at the
+normalized Gibbs state by Proposition~\ref{prop:dual}.
+A positive derivative alone has no such implication. In a
+$2\times4$ control the latter objective reached about $0.0226$
+at a state with positive gap. The separate log-trace search in
+that dimension reached about $0.01619$ with negative gap.
+The smooth parametrization and the saved coordinates are in
+\path{src/dual_rate.py} and \path{results/dual-rate.jsonl}.
+
+\paragraph{Pinching remainders.}
+We minimized a smooth approximation to the larger of the two
+corrected bounds from Theorem~\ref{thm:rectangles}, using
+36 starts for each of the two logarithmic corrections.
+Neither search gave a value below $-10^{-14}$ in dimension
+$2\times3$. In the two-qubit model with Bob's signed axis
+overlap $-1/3$ we obtained the same outcome in 18 starts for each.
+Changing that overlap to $-0.48$ yielded values below
+$-10^{-6}$ for both tests, and the $2\times4$ Fourier controls
+gave negative values near $-0.01619$. A negative lower bound
+alone says nothing about the sign of $G$.
+
+\paragraph{Controls.}
+Product states have $G=0$ and a pure entangled state has
+$I(A:B)=2S(\alpha)$, with each measured information at most
+$S(\alpha)$ by the direct-sum formula and data processing. As a
+negative control take the three equally weighted qutrit pairs
+$(v,v),(v,u),(u,v)$ with $v=(1,-1,0)/\sqrt2$ and $u=(0,0,1)$
+from~\cite[Eq.~(38)]{zq}. The standard basis reads the two labels
+exactly. The Fourier table gives
+\[
+ G=-\tfrac29\log(9/8)-\tfrac79\log(63/64)
+      \ \in\ (-0.013926,-0.013925).
+\]
+For $2\times4$, assign equal weights to $|0\rangle,|+\rangle$
+paired with $(1,0,1,0)/\sqrt2$ and $(0,1,0,-1)/\sqrt2$
+respectively. Both Bob bases distinguish the labels, yielding
+$G=h(1/\sqrt2)-2h(1/2)+\log2\in(-0.015028,-0.015027)$.
+Appendix~\ref{sec:control} gives a distinct certified check at
+$2\times5$.

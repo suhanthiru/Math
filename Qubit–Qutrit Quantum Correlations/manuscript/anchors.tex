@@ -1,0 +1,193 @@
+\section{All product anchors and a finite neighborhood}\label{sec:anchors}
+Let $\sigma=\alpha\otimes\beta$ be a product state, $p^M$ its
+measurement table in setting $M\in\{Q,R\}$, and let $T$ be Hermitian,
+supported on $\operatorname{supp}\sigma$, with both partial traces
+zero. Write $T^M$ for the diagonal of $T$ in the corresponding
+product basis, arranged as a table. On the support let
+\[
+ \Omega_\sigma(H)=\int_0^1\sigma^u H\sigma^{1-u}\,du,\qquad
+ \mathcal K_\sigma(T)=\operatorname{Tr}T\Omega_\sigma^{-1}(T),
+ \qquad
+ \mathcal P_\sigma(T)=\sum_{M=Q,R}\sum_{ij:p^M_{ij}>0}
+            \frac{(T^M_{ij})^2}{p^M_{ij}} .
+\]
+These expressions are the quantum and measured second derivatives at
+zero along $\sigma+tT$. Indeed the reference marginals stay fixed.
+In an eigenbasis, $\Omega_\sigma$ multiplies entry $ij$ by the logarithmic
+mean of $\lambda_i,\lambda_j$. The derivative of the matrix logarithm
+multiplies by its reciprocal, as follows by differentiating
+$\log A=\int_0^\infty[(1+t)^{-1}I-(A+tI)^{-1}]\,dt$.
+Differentiation of $u\log u$ gives the classical formula. A zero
+probability remains zero along the supported line.
+
+\begin{theorem}[Product curvature]\label{thm:acc}
+For every qubit--qutrit product anchor with the stated measurements,
+$\mathcal P_\sigma(T)\le\mathcal K_\sigma(T)$.
+If both qubit measurements are biased and $T\ne0$, the inequality is
+strict. In particular this proves the condition
+$\mathrm{ACC}_{2\times3}$ posed in the earlier version~\cite{qian}.
+\end{theorem}
+
+\subsection{A four-dimensional test}
+Let $(x,y,z)$ be the Bloch vector of $\alpha$. Pure marginal states
+allow no nonzero supported $T$ as above, so assume $\alpha$ has full
+rank. Take $D,F$ as in Section~\ref{sec:covariance}, and put
+\begin{align}
+ H&=(Z-zI)\otimes D+(X-xI)\otimes F,\label{eq:H}\\
+ W&=(1-z^2)V_D+(1-x^2)V_F.\label{eq:W}
+\end{align}
+Then
+\begin{equation}\label{eq:duality}
+ \mathcal P_\sigma(T)=\sup_{W>0}\frac{(\operatorname{Tr}TH)^2}{W}.
+\end{equation}
+For a single setting the score $T^M_{ij}/p^M_{ij}$ has zero row and
+column means in the respective product laws. With two rows, every
+such function is the centered sign of the row times a centered
+function of the column. The two direct-sum spaces of scores therefore
+have exactly the parametrization in \eqref{eq:H}, with squared norm
+$W$. The identity is the dual formula for a squared norm. Zero-weight
+outcomes are omitted and an empty supremum is taken as zero here.
+
+Consequently it suffices to bound
+\begin{equation}\label{eq:mu}
+ \mu(\alpha,\beta)=
+ \sup_{W>0}\frac{\operatorname{Tr}H\Omega_\sigma(H)}{W}
+ \ \le\ 1,
+\end{equation}
+by Cauchy--Schwarz for the positive form $\Omega_\sigma$.
+We compress $H$ to the support when necessary. In fact $\mu$ is the
+optimal coefficient in $\mathcal P_\sigma\le\mu\mathcal K_\sigma$:
+$\Omega_\sigma(H)$ has zero partial traces, by factorization of the
+integrand and centering. This realizes the dual norm in the allowed
+space. The maximum is attained after discarding zero-variance
+directions. Its matrix has size at most four since each centered
+column function has dimension at most two.
+
+\subsection{Bounding the logarithmic mean}
+For $u,v\ge0$ their logarithmic mean satisfies
+\[
+ L(u,v)\le (u+v+4\sqrt{uv})/6 .
+\]
+For $u,v>0$ divide by $\sqrt{uv}$ and put $t=\frac12\log(u/v)$.
+This reduces to $\sinh(t)/t\le(\cosh(t)+2)/3$, immediate by comparing
+series coefficients. Continuity handles zeros. Applying this
+entrywise in an eigenbasis gives
+\begin{equation}\label{eq:simpson}
+ \operatorname{Tr}H\Omega_\sigma(H)
+ \le \tfrac13\operatorname{Tr}\sigma H^2
+        +\tfrac23\operatorname{Tr}\sqrt\sigma H\sqrt\sigma H .
+\end{equation}
+Here the right side may use the ambient $H$, as summands joining
+the support to the kernel have nonnegative weights.
+
+Put $a=\sqrt{1-x^2-y^2-z^2}$ and $s=1-a^2$. Subtract the right
+side of \eqref{eq:simpson} from $W$ and multiply by $3(1+a)/2$.
+The result is
+\begin{align}
+ \mathcal D={}&(x^2+y^2)(V_D+aL_D)+(z^2+y^2)(V_F+aL_F)
+       +a^2(1+a)(L_D+L_F) \notag\\
+ &+xz\bigl[(1+a)C+2aK\bigr]+(1+a)yM .\label{eq:cost}
+\end{align}
+For clarity, the centered qubit covariance of $Z,X$ is $-xz+iy$.
+For the square-root product the centered $Z,X$ entry is
+$-a xz/(1+a)$ and the centered diagonal entry for $Z$ is
+$1-z^2-(x^2+y^2)/(1+a)$, with $x,z$ interchanged for $X$.
+These follow from $\sqrt\alpha=(\alpha+aI/2)/\sqrt{1+a}$
+and give \eqref{eq:cost} by multiplication.
+
+\begin{proof}[Proof of Theorem~\ref{thm:acc}]
+We show $\mathcal D\ge0$. The elementary bounds
+$|C+iM|\le\sqrt{V_D V_F}$ and $|K|\le\sqrt{V_D V_F}$ are
+Cauchy--Schwarz, the latter using
+$\operatorname{Tr}SDSD=V_D-L_D\le V_D$.
+
+\emph{Case $0\le a\le1/3$.}
+Write $t=|xz|$ and $w=\sqrt{t^2+y^2}$. The absolute value of the last
+line of \eqref{eq:cost} is at most
+$\sqrt{V_D V_F}[(1+a)w+2at]$. The first line is at least
+$2\sqrt{V_D V_F}\sqrt{t^2+s y^2}$ by AM--GM. Concavity of the
+square root gives
+\[
+ 2\sqrt{t^2+s y^2}\ \ge\ 2s(w-t)+2t
+ \ \ge\ (1+a)w+2at
+\]
+since $2s\ge1+a$ and $2\ge 1+3a$.
+
+\emph{Case $1/3\le a\le1$.}
+Set $\lambda=3a-1$. We claim
+\begin{equation}\label{eq:real}
+ |xz[(1+a)C+2aK]|
+ \le x^2(V_D+\lambda L_D)+z^2(V_F+\lambda L_F).
+\end{equation}
+At $a=1/3$ it follows from the elementary bounds and AM--GM.
+At $a=1$ use Theorem~\ref{thm:cov} and AM--GM.
+For fixed $x,z$ both signs give affine inequalities in $a$, hence
+interpolation proves \eqref{eq:real}.
+
+After \eqref{eq:real}, it suffices to show
+\begin{equation}\label{eq:imag}
+ y^2(V_D+V_F)+p_D L_D+p_F L_F\ \ge\ (1+a)|yM|,
+\end{equation}
+where
+$p_D=a^2(1+a)+(a-\lambda)x^2+a y^2$ and $p_F$ interchanges $x,z$.
+The commutator identity
+$2iM=\operatorname{Tr}[\beta,D]F$ and
+$[\beta,D]=S[S,D]+[S,D]S$ give
+$|M|\le\sqrt{2L_D V_F}$ by Hilbert--Schmidt Cauchy--Schwarz,
+and likewise $|M|\le\sqrt{2L_F V_D}$.
+Two applications of AM--GM now prove \eqref{eq:imag} provided that
+$p_D,p_F\ge0$ and $\sqrt{2p_D}+\sqrt{2p_F}\ge1+a$.
+
+For fixed $a$, the two coefficients are affine in $(x^2,y^2,z^2)$
+on the simplex of sum $1-a^2$. Check their signs at the vertices,
+then minimize the concave sum of square roots there. The $y$ vertex
+dominates either other vertex componentwise. At the $x$ vertex the
+coefficients are $(1+a)(a-\lambda(1-a))$ and $(1+a)a^2$. Now
+\[
+ 16(a-\lambda(1-a))-9(1-a)^2=39a^2-30a+7>0.
+\]
+Thus the required sum at this vertex is at least
+$\sqrt{2(1+a)}[a+3(1-a)/4]\ge1+a$, the last inequality being
+$(3+a)/4\ge\sqrt{(1+a)/2}$. The $z$ vertex follows by interchange.
+
+For strictness assume $xz\ne0$ and $W>0$. If one variance is zero,
+the cross terms vanish and \eqref{eq:cost} is strictly positive.
+If both are positive and some skew information is nonzero, the first
+case discards a strictly positive term since $\alpha$ is faithful.
+In the second case both $p_D,p_F$ are strictly positive and the
+square-root sum is strictly larger than $1+a$. This gives strictness
+also when $yM=0$, directly from the left side of \eqref{eq:imag}.
+If both skew informations vanish, the observables commute with $S$,
+so $M=0$, $K=C$ and $2|C|\le\sqrt{V_D V_F}$ by
+Theorem~\ref{thm:cov}. Now $(1+3a)/2<2$ proves strictness.
+Compactness of the normalized score space gives $\mu<1$.
+Equations~\eqref{eq:duality}--\eqref{eq:simpson} finish the proof.
+\end{proof}
+
+\begin{corollary}[Finite radius]\label{cor:radius}
+For any state $\rho$ let $\sigma=\rho_A\otimes\rho_B$, $T=\rho-\sigma$.
+Take inverses on the support and put
+$\varepsilon=\|\sigma^{-1/2}T\sigma^{-1/2}\|_{\mathrm{op}}$.
+If $\varepsilon<1$ then
+\begin{equation}\label{eq:radius}
+ G\ \ge\ \frac{\mathcal K_\sigma(T)}2
+ \left(\frac1{1+\varepsilon}-\frac{\mu(\rho_A,\rho_B)}{1-\varepsilon}\right).
+\end{equation}
+In particular $\varepsilon<(1-\mu)/(1+\mu)$ suffices for a positive
+gap at every nonproduct state in this neighborhood. Any upper bound
+on $\mu$ may be substituted.
+\end{corollary}
+\begin{proof}
+Every state is supported on the tensor product of the marginal
+supports, by positivity. Along $\sigma+tT$, $0\le t\le1$, the state
+is between $(1-\varepsilon)\sigma$ and $(1+\varepsilon)\sigma$.
+Thus the measured second derivative is at most
+$\mathcal P_\sigma(T)/(1-\varepsilon)$. The quantum one is at least
+$\mathcal K_\sigma(T)/(1+\varepsilon)$ by the integral formula for
+the derivative of the logarithm. In detail, for $R\ge R_0\ge0$,
+$\operatorname{Tr}TRTR\ge\operatorname{Tr}TR_0TR_0$ by expanding
+in $R-R_0$, as $\operatorname{Tr}TPTQ\ge0$ for $P,Q\ge0$.
+Apply this to the two resolvents and scale the integration variable.
+Integrate twice using $G(0)=G'(0)=0$ and
+$\mathcal P_\sigma(T)\le\mu\mathcal K_\sigma(T)$.
+\end{proof}

@@ -1,0 +1,9 @@
+Q=4 sides=3036 internal=690 init=1387909
+orbits=30103
+ordered=16524 cases=8
+built choices round 1 in 26.086
+MARKS step=1 all=3621497 common=9217296 selected=135509352 changed=5595799 evaluations=3672566 start=1ffff seconds=34.622
+built choices round 2 in 70.999
+MARKS step=2 all=3621497 common=9134064 selected=135509352 changed=83232 evaluations=3598915 start=1ffff seconds=85.248
+built choices round 3 in 121.987
+MARKS step=3 all=3621497 common=9134064 selected=135509352 changed=0 evaluations=3576507 start=1ffff seconds=134.535

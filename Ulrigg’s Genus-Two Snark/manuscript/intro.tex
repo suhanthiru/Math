@@ -1,0 +1,97 @@
+\section{A local question in genus two}\label{sec:intro}
+
+A simple triangulation asks for three edge colors, all different on
+each triangular face. Its dual asks for a proper three-edge-coloring
+of a cubic graph in a polyhedral embedding. Indeed simple triangles
+give distinct face corners in the dual and each primal edge is unique.
+Conversely facial cycles and the intersection condition of a polyhedral
+cubic map give a triangulation with simple one-skeleton. On a surface
+of positive genus, two triangles cannot have the same three corners
+in a simple triangulation, as the two triangles would use both sides
+of each edge and exhaust a sphere.
+
+The sphere follows from the Four Color Theorem \cite{FCT}. The torus
+was settled by Inoue et al.\ \cite{IKMMS}. Ulrigg \cite{U} gives
+counterexamples in every orientable genus at least three. The question
+here is the final conjecture of his \S5.
+
+\begin{quote}
+Can the construction of \cite[Lemma~2]{U}, with \emph{all} starting
+graphs snarks, ever give a polyhedral embedding in genus two?
+\end{quote}
+
+Ulrigg conjectures a negative answer. This quantifies over an
+operation, its input graphs and the embeddings at the required
+sites. A positive example would also disprove the genus-two case
+of Gr\"unbaum coloring. A proof of the construction conjecture would
+still leave open the possibility of an uncolorable surface in which
+every cycle separating the handles has length at least six.
+A recently exhibited even triangulation with 18 triangles and
+parallel edges \cite{even} is outside both questions.
+
+\subsection{Earlier reductions and new results}
+
+We build on the public research notes \cite{notes}. These give the
+two-site argument on the sphere, a toroidal test using four boundary
+edges, a reduction to cyclically four-edge-connected snarks and a
+pentagon reduction. They also give restrictions for even
+triangulations. We include the arguments needed here and identify
+the imported parts. The earlier committed finite exclusion is through
+order 32 for the central input. A separate order-34 calculation was
+reported as exploratory \cite{handoff}.
+
+After contracting the marked edge $m$ of a central snark $Y$, call
+the pair admissible if $Y/m$ is simple and has a cellular torus map
+with facial cycles and at most one common edge per face pair.
+The missing object in the construction is exactly one such pair.
+In the simple dual, deleting the square corresponding to the site
+leaves a once-punctured torus. Its colorings have to pair the
+opposite rim edges in color in \emph{every} coloring. This condition
+will permit local replacements, even when their exteriors have no
+planar embeddings.
+
+Our principal conclusions are as follows.
+\begin{enumerate}
+\item For a dot product of two snarks the mark must be in the factor
+where two edges were cut. The deleted edge in the other factor must
+itself have been admissible. This rules out whole families of products
+and, using the toroidal classification, all central snarks of orientable
+genus at most one (Theorem~\ref{thm:pass} and
+Corollary~\ref{cor:genus}).
+\item In a smallest example, each cyclic four-cut isolates a square.
+There is at most one such square, which meets no pentagon. Every
+cyclic five-cut has a side on at most seven vertices. This uses a
+bound for torus triangulations with a prescribed pattern of repeated
+edges (Theorem~\ref{thm:seam}), as well as small computations on disks
+and two copies of $K_5$.
+\item Every simple even triangulation of genus two with a cycle of
+length at most five separating its handles has a Gr\"unbaum coloring
+(Theorem~\ref{thm:evenshort}). The proof changes integer heights
+on an annulus and on a double cover of a punctured torus.
+In fact a smallest $\AD$ patch must have an odd degree in its
+interior (Theorem~\ref{thm:odd}).
+\item Without any minimality assumption, girth at least six forces
+cyclic six-edge-connectivity and an involution fixing both ends of
+the mark. The resulting plane problem has an exhaustive check through
+$|V(Y)|=\Girthbound$ without recourse to snark lists
+(Sections~\ref{sec:geometry}, \ref{sec:five} and \ref{sec:sphere}).
+More strongly, Theorem~\ref{thm:collar} excludes girth at least
+six at every order. It even suffices to assume rim degrees at
+least five and interior degrees at least six in the square patch.
+Its proof uses just the stars of the root in
+the plane problem and a switching calculation on at most twelve
+letters, checked by two different programs.
+\item The general computation leads to Theorem~\ref{thm:orders}.
+It searches marked edges, independently filters and checks rotations,
+and treats square insertions separately. The two pentagon bounds on
+the opposite side are sharp (Proposition~\ref{prop:R}).
+\end{enumerate}
+
+The distinction between the two sides matters throughout. A
+restriction needed on the arm of the construction can remove legal
+tests if imposed on the center. Sections~\ref{sec:search} and
+\ref{sec:arms} include controls exhibiting this distinction.
+Appendix~\ref{sec:reproduce} gives verification procedures, including
+the scope of the Lean checks. The unbounded structural arguments
+use the Four Color Theorem, the toroidal classification, and the
+apex theorem \cite{apex} as external theorems.

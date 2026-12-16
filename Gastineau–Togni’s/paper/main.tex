@@ -1,0 +1,106 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,top=1.04in,bottom=1.05in,left=1.08in,right=1.08in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage{enumitem,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{153455}
+\definecolor{teal}{HTML}{00695F}
+\definecolor{rust}{HTML}{A23F1D}
+\definecolor{grayblue}{HTML}{526473}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=teal,urlcolor=teal,
+  pdftitle={A minimum fourth color class in packing edge-colorings of subcubic graphs},
+  pdfsubject={The packing edge-coloring conjecture of Gastineau and Togni}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{grayblue}Packing edge-colorings of subcubic graphs}
+\fancyhead[R]{\small\color{grayblue}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\enspace #1}{}}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1pt}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.65em}
+\setlength{\emergencystretch}{1.4em}
+\widowpenalty=8000
+\clubpenalty=8000
+\newtheoremstyle{mainthm}{7pt}{7pt}{\itshape}{}{\bfseries\color{ink}}{.}{.45em}{}
+\theoremstyle{mainthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\pk}{\ensuremath{(1,1,1,3)}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\res}{\operatorname{r}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\xx}{\ensuremath{X}}
+\newcommand{\yy}{\ensuremath{Y}}
+\newcommand{\zz}{\ensuremath{Z}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+\newcommand{\preprint}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\subhead}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\tikzset{v/.style={circle,inner sep=0pt,minimum size=4.5pt,fill=ink},
+         M/.style={draw=ink,line width=.85pt},
+         S/.style={draw=teal,line width=1.4pt},
+         H/.style={draw=rust,line width=1.35pt,densely dashed},
+         L/.style={font=\small,inner sep=2pt}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\scshape\color{teal}Graph theory \enspace / \enspace Research manuscript\par}
+\vspace{9pt}
+{\LARGE\bfseries\color{ink}A minimum fourth color class in packing\\[3pt]edge-colorings of subcubic graphs\par}
+\vspace{8pt}
+{\large The packing edge-coloring conjecture of Gastineau and Togni\par}
+\vspace{7pt}
+{\small 15 December 2026}
+\end{center}
+\begin{abstract}
+We prove that a connected simple graph of maximum degree at most three
+admits a \pk-packing edge-coloring unless it is the Petersen graph or
+the Tietze graph. The fourth class can have minimum possible size among
+all deletions making the graph three-edge-colorable, and both ends of
+every edge in this class can be required to have degree three.
+We use switches on a minimum partial coloring to control interactions
+between its alternating odd cycles. A choice of representatives in
+three stages leaves only pairs of densely linked cycles. These have a
+finite reduction with 16 cases up to symmetry. We give the enumeration
+rule and all local certificates. Lean~4 verifies the full existence
+theorem, its optimality assertion and both exceptions. We also give
+a quadratic-time conversion from any partial three-edge-coloring
+to a packing with at most as many special edges as initial defects.
+If deleting a set of edges leaves resistance unchanged, an optimal
+packing can preserve their colors from any minimum coloring and
+keep special endpoints away from one specified closed neighborhood
+per remaining component centered at a vertex of degree at most two
+there. In particular we can preserve all bridge colors while
+protecting both ends of one bridge and one end of every other
+bridge.
+An infinite family of bridgeless graphs forces line-graph distance
+exactly four on a linear number of pairs.
+A separate census certifies optimal packings of all $1\,590\,900$
+connected simple cubic graphs on 24 vertices with a bridge, up to
+isomorphism. A sharp bound on resistance in terms of cycle rank
+explains why exactly seven need four special edges.
+\end{abstract}
+\input{intro}
+\input{switching}
+\input{selection}
+\input{dense}
+\input{algorithm}
+\input{boundary}
+\input{root}
+\input{sharpness}
+\input{cyclerank}
+\input{fourrank}
+\input{verification}
+\input{refs}
+\end{document}

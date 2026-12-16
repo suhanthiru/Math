@@ -1,0 +1,11 @@
+QUARTIC n 5 connected 1 prime 1 seconds 0.00 labelled connected 1 OK
+QUARTIC n 6 connected 1 prime 1 seconds 0.00 labelled connected 15 OK
+QUARTIC n 7 connected 2 prime 2 seconds 0.00 labelled connected 465 OK
+QUARTIC n 8 connected 6 prime 5 seconds 0.00 labelled connected 19355 OK
+QUARTIC n 9 connected 16 prime 14 seconds 0.00 labelled connected 1024380 OK
+QUARTIC n 10 connected 59 prime 49 seconds 0.00 labelled connected 66462480 OK
+QUARTIC n 11 connected 265 prime 227 seconds 0.02 labelled connected 5188446900 OK
+QUARTIC n 12 connected 1544 prime 1354 seconds 0.03 labelled connected 480413448900 OK
+QUARTIC n 13 connected 10778 prime 9722 seconds 0.51 labelled connected 52113339432000 OK
+QUARTIC n 14 connected 88168 prime 81305 seconds 5.35 labelled connected 6551243302804200 OK
+QUARTIC n 15 connected 805491 prime 755643 seconds 75.01 labelled connected 945313572845842200 OK

@@ -1,0 +1,11 @@
+checked subsets 524287 minimum internal cut 2
+pole extension table 495 labeled witnesses tree audit {'possible': 9, 'impossible': 10}
+leaves 3 n 60 black 9 white 81
+leaves 4 n 80 black 14 white 106
+leaves 5 n 102 black 19 white 134
+leaves 6 n 122 black 24 white 159
+leaves 6 n 122 black 24 white 159
+leaves 7 n 144 black 29 white 187
+leaves 7 n 144 black 29 white 187
+trees through order 12 7
+leaves 48 n 1004 black 234 white 1272

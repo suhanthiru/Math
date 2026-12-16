@@ -1,0 +1,6 @@
+Targeted reductions, exceptions and five vertex deletions passed.
+Subcubic atlas [((0, 'graphs'), 106), ((0, 'patterns'), 1969), ((1, 'graphs'), 7), ((1, 'patterns'), 24)]
+Connected deletions from order 10 [((0, 'graphs'), 124), ((0, 'patterns'), 1488), ((1, 'graphs'), 117), ((1, 'patterns'), 1878)]
+Connected deletions from order 12 [((0, 'graphs'), 391), ((0, 'patterns'), 4692), ((1, 'graphs'), 435), ((1, 'patterns'), 8088)]
+Connected deletions from order 14 [((0, 'graphs'), 3421), ((0, 'patterns'), 41052), ((1, 'graphs'), 4129), ((1, 'patterns'), 88530), ((2, 'graphs'), 16), ((2, 'patterns'), 312)]
+Moves [('active choice', 0), ('fixed center', 0), ('isolated triangle', 5687), ('lower marks', 5147), ('marked choice', 2146), ('promote link', 1), ('table 0-142', 1), ('table 02513', 1), ('triangle center', 1), ('triangle link', 1), ('two ports', 2)]

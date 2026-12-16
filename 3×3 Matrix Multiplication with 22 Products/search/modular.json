@@ -1,0 +1,406 @@
+[
+ {
+  "prime": 3,
+  "omitted": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   20
+  ],
+  "dictionary": 198,
+  "points": 192,
+  "zero": 0,
+  "rich_lines_by_candidate_count": {
+   "4": 126,
+   "3": 161,
+   "6": 6,
+   "5": 12
+  },
+  "seeds": 0,
+  "lifts": [],
+  "punctured_control": {
+   "power": 5,
+   "lift_errors": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reconstruction": true,
+   "exact_errors": 0
+  }
+ },
+ {
+  "prime": 3,
+  "omitted": [
+   1,
+   11,
+   12,
+   13,
+   15,
+   22
+  ],
+  "dictionary": 198,
+  "points": 192,
+  "zero": 0,
+  "rich_lines_by_candidate_count": {
+   "6": 6,
+   "4": 126,
+   "5": 12,
+   "3": 161
+  },
+  "seeds": 0,
+  "lifts": [],
+  "punctured_control": {
+   "power": 5,
+   "lift_errors": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reconstruction": true,
+   "exact_errors": 0
+  }
+ },
+ {
+  "prime": 3,
+  "omitted": [
+   3,
+   10,
+   16,
+   17,
+   18,
+   21
+  ],
+  "dictionary": 198,
+  "points": 192,
+  "zero": 0,
+  "rich_lines_by_candidate_count": {
+   "6": 6,
+   "4": 126,
+   "5": 12,
+   "3": 161
+  },
+  "seeds": 0,
+  "lifts": [],
+  "punctured_control": {
+   "power": 5,
+   "lift_errors": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reconstruction": true,
+   "exact_errors": 0
+  }
+ },
+ {
+  "prime": 3,
+  "omitted": [
+   7,
+   8,
+   9,
+   10,
+   11,
+   23
+  ],
+  "dictionary": 198,
+  "points": 192,
+  "zero": 0,
+  "rich_lines_by_candidate_count": {
+   "4": 126,
+   "3": 161,
+   "6": 6,
+   "5": 12
+  },
+  "seeds": 0,
+  "lifts": [],
+  "punctured_control": {
+   "power": 5,
+   "lift_errors": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reconstruction": true,
+   "exact_errors": 0
+  }
+ },
+ {
+  "prime": 5,
+  "omitted": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   20
+  ],
+  "dictionary": 486,
+  "points": 480,
+  "zero": 0,
+  "rich_lines_by_candidate_count": {
+   "6": 156,
+   "3": 811,
+   "4": 102,
+   "8": 6,
+   "7": 12
+  },
+  "seeds": 0,
+  "lifts": [],
+  "punctured_control": {
+   "power": 5,
+   "lift_errors": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reconstruction": true,
+   "exact_errors": 0
+  }
+ },
+ {
+  "prime": 5,
+  "omitted": [
+   1,
+   11,
+   12,
+   13,
+   15,
+   22
+  ],
+  "dictionary": 486,
+  "points": 480,
+  "zero": 0,
+  "rich_lines_by_candidate_count": {
+   "8": 6,
+   "4": 102,
+   "7": 12,
+   "6": 156,
+   "3": 811
+  },
+  "seeds": 0,
+  "lifts": [],
+  "punctured_control": {
+   "power": 5,
+   "lift_errors": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reconstruction": true,
+   "exact_errors": 0
+  }
+ },
+ {
+  "prime": 5,
+  "omitted": [
+   3,
+   10,
+   16,
+   17,
+   18,
+   21
+  ],
+  "dictionary": 486,
+  "points": 480,
+  "zero": 0,
+  "rich_lines_by_candidate_count": {
+   "8": 6,
+   "4": 102,
+   "7": 12,
+   "6": 156,
+   "3": 811
+  },
+  "seeds": 0,
+  "lifts": [],
+  "punctured_control": {
+   "power": 5,
+   "lift_errors": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reconstruction": true,
+   "exact_errors": 0
+  }
+ },
+ {
+  "prime": 5,
+  "omitted": [
+   7,
+   8,
+   9,
+   10,
+   11,
+   23
+  ],
+  "dictionary": 486,
+  "points": 480,
+  "zero": 0,
+  "rich_lines_by_candidate_count": {
+   "6": 156,
+   "3": 811,
+   "4": 102,
+   "8": 6,
+   "7": 12
+  },
+  "seeds": 0,
+  "lifts": [],
+  "punctured_control": {
+   "power": 5,
+   "lift_errors": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reconstruction": true,
+   "exact_errors": 0
+  }
+ },
+ {
+  "prime": 7,
+  "omitted": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   20
+  ],
+  "dictionary": 894,
+  "points": 888,
+  "zero": 0,
+  "rich_lines_by_candidate_count": {
+   "8": 216,
+   "3": 2405,
+   "4": 222,
+   "10": 6,
+   "9": 12
+  },
+  "seeds": 0,
+  "lifts": [],
+  "punctured_control": {
+   "power": 5,
+   "lift_errors": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reconstruction": true,
+   "exact_errors": 0
+  }
+ },
+ {
+  "prime": 7,
+  "omitted": [
+   1,
+   11,
+   12,
+   13,
+   15,
+   22
+  ],
+  "dictionary": 894,
+  "points": 888,
+  "zero": 0,
+  "rich_lines_by_candidate_count": {
+   "10": 6,
+   "4": 222,
+   "9": 12,
+   "8": 216,
+   "3": 2405
+  },
+  "seeds": 0,
+  "lifts": [],
+  "punctured_control": {
+   "power": 5,
+   "lift_errors": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reconstruction": true,
+   "exact_errors": 0
+  }
+ },
+ {
+  "prime": 7,
+  "omitted": [
+   3,
+   10,
+   16,
+   17,
+   18,
+   21
+  ],
+  "dictionary": 894,
+  "points": 888,
+  "zero": 0,
+  "rich_lines_by_candidate_count": {
+   "10": 6,
+   "4": 222,
+   "9": 12,
+   "8": 216,
+   "3": 2405
+  },
+  "seeds": 0,
+  "lifts": [],
+  "punctured_control": {
+   "power": 5,
+   "lift_errors": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reconstruction": true,
+   "exact_errors": 0
+  }
+ },
+ {
+  "prime": 7,
+  "omitted": [
+   7,
+   8,
+   9,
+   10,
+   11,
+   23
+  ],
+  "dictionary": 894,
+  "points": 888,
+  "zero": 0,
+  "rich_lines_by_candidate_count": {
+   "8": 216,
+   "3": 2405,
+   "4": 222,
+   "10": 6,
+   "9": 12
+  },
+  "seeds": 0,
+  "lifts": [],
+  "punctured_control": {
+   "power": 5,
+   "lift_errors": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reconstruction": true,
+   "exact_errors": 0
+  }
+ }
+]

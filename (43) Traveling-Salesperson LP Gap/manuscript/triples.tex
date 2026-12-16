@@ -1,0 +1,216 @@
+\section{Repeated branching with triples of walks}\label{sec:triples}
+
+We now allow arbitrarily many branches on the same path. Root $D$
+at any triangle. At each nonroot branch form the matrix $A$ of
+\cref{sec:branch}. Write $\bar a=1-a$ for a bit complement,
+$s_z=\sum_{a\xor b\ne z}A_{ab}$ and
+$m_z=\min_{a\xor b=z}A_{ab}$. Consider the two tests
+\begin{align}
+ & A_{ab}>1/2\ \Longrightarrow\ A_{\bar a\bar b}=0
+                     &&\text{for all }a,b, \tag{P}\label{eq:P}\\
+ & s_z\ge1/4\ \text{or}\ m_z\le1/4
+                     &&\text{for both }z=0,1. \tag{B}\label{eq:B}
+\end{align}
+Both are invariant under relabeling the rows and columns.
+
+\begin{theorem}\label{thm:triple}
+Suppose there is no pair of nonroot branch vertices $u,v$, with
+$u$ a strict ancestor of $v$, for which $u$ fails \eqref{eq:P}
+and $v$ fails \eqref{eq:B}. Then the conclusion of
+\cref{thm:binary} holds with mean exactly $4x/3$.
+In particular either test can hold throughout. For $4x$ integral
+the excluded pattern is a matrix supported on a matching with
+weights $3/4,1/4$ followed lower down by one supported on a
+matching with weights $1/2,1/2$.
+If \eqref{eq:P} holds throughout and $qx$ is integral, one can
+take exactly $3q$ equally likely walks.
+\end{theorem}
+
+The tests apply to the newly assigned bundle at a branch and the
+two partitions just below it. No test uses the exchange sizes at
+the other ends of these child triangles. For example, \eqref{eq:P}
+holds whenever every cell has weight at most $1/2$.
+
+\subsection{Colors and requests}
+
+Maintain a mixture of blocks of three equally likely rows.
+Modulo two, the three multiplicities of any link must sum to zero,
+so they form an element of
+\[
+ {\cal H}=\{000,011,101,110\}
+\]
+under bitwise XOR. Call this its color. On each pending cut both
+incoming bundles have the same \emph{nonzero} total color $T$ in
+each block, where the total means the XOR over the bundle.
+The color can vary with the block and cut.
+These conditions imply both \eqref{eq:basic} and \eqref{eq:strong},
+since a nonzero color is odd in exactly two rows and all subset
+totals are colors. They also allow the chain rule of
+\cref{sec:branch} to be applied within blocks. Preselect a common
+representative per group throughout the block. The new colors are
+binary linear functions of the old colors, both new totals are $T$,
+and filling a blank by a double changes no color.
+
+At a branch, let $I,J$ be the colors of exterior group 1 on the
+left and right. The other two colors are $T\xor I,T\xor J$.
+If a group on the left has color $T$, let the block request its
+row in $A$. Otherwise make no row request. Use the analogous rule
+for a column on the right. A block can request at most one row and
+at most one column. With $R_a,C_b$ the respective events, the
+individual load bounds give
+\begin{equation}\label{eq:demand}
+ \PP(R_a)\le2\sum_b A_{ab},\qquad
+ \PP(C_b)\le2\sum_a A_{ab}.
+\end{equation}
+Indeed a requested group uses at least two copies over the three
+rows of that block.
+
+\begin{lemma}[Two choices]\label{lem:two-cells}
+Choose two cells of $A$ per block, with repetition allowed,
+refining block probabilities if necessary. They can meet every
+request, with expected cell counts $2A$, if and only if
+\eqref{eq:demand} holds and
+\begin{equation}\label{eq:union}
+ \PP(R_a\cup C_b)\le2(1-A_{\bar a\bar b})\qquad (a,b=0,1).
+\end{equation}
+In particular \eqref{eq:P} and \eqref{eq:demand} suffice.
+\end{lemma}
+\begin{proof}
+Necessity follows by counting cells in the row, column or union.
+If the opposite entry is at most $1/2$, the union bound in
+\eqref{eq:union} is automatic. If it is larger, \eqref{eq:P}
+makes $A_{ab}=0$ and we may add the two marginal bounds.
+
+For sufficiency relabel so index 1 is the smaller marginal on
+each side. Write $a,b,c,d$ for the entries of $2A$ in row-major
+order, $X=c+d\le1$, $Y=b+d\le1$. Put $r=\PP(R_1)$, $s=\PP(C_1)$,
+$f=\PP(R_1\cap C_1)$. Choose
+\[
+ t=\max(d,X+Y-1,f)\le \min(X,Y,X+Y-r-s+f).
+\]
+The inequality follows from $r\le X$, $s\le Y$,
+$r+s-f\le1$ and $r+s-f\le X+Y-d$.
+Use the following pairs of cells.
+\[
+\begin{array}{c|ccccc}
+ \text{pair}&11,00&10,01&10,00&01,00&00,00\\\hline
+ \text{mass}&d&t-d&X-t&Y-t&1-X-Y+t
+\end{array}
+\]
+Their expected counts are the required $2A$. Every pair serves
+both zero indices. The mass able to serve both one indices is $t$.
+Use this first for the $f$ joint requests. For the requests of
+only one index 1, first use the corresponding single-index
+supplies $X-t,Y-t$. The remaining joint supply suffices because
+\[
+       (r-f-X+t)_+ +(s-f-Y+t)_+\le t-f.
+\]
+This follows by considering zero, one or two positive summands.
+Fill the remaining blocks arbitrarily. At integral scaling this
+construction preserves integrality.
+\end{proof}
+
+\subsection{Using the two cells}
+
+If one chosen cell meets all requests, give it color $T$ and
+give the other color zero. In the two rows indexed by the ones
+of $T$ use one copy of the first cell. In the third row double
+the other. If no single chosen cell meets all requests, both a row
+and a column were requested, and the cells serve these separately.
+Give them the two different nonzero colors other than $T$.
+Use a single copy wherever the corresponding bit is one.
+The bundle then has color $T$, with counts one, one and two in
+the appropriate order. In either case each chosen cell has cost
+two copies per occurrence summed over the block. Within a cell
+select a link proportionally to its weight and use the same link
+for that occurrence throughout the block. Thus the expected load
+on the new bundle is exactly $4x/3$.
+
+To check a child's two totals, write $F$ for the sum of the colors
+in row 1 of $A$. At the left child both totals equal
+$T\xor I\xor F$ by the opposite labeling of exterior groups.
+In the first construction $F$ is zero or $T$. If $I$ is also
+zero or $T$ the requested row gives $F=I$. Otherwise the total
+cannot vanish. In the second construction $I$ is zero or $T$
+and $F$ is one of the other nonzero colors, since the two
+serving cells lie in different rows. Thus the total is again
+nonzero. The same argument applies on the right. This proves
+propagation whenever \eqref{eq:union} holds.
+
+\subsection{Initialization and transition to basic input}
+
+Use the circulation decomposition from \cref{sec:branch}.
+In each normalized cycle there are two labels on every bundle,
+each of weight $1/2$. Use two blocks of three rows each and the
+same $T=110$ for all three bundles. On one bundle give its two
+labels colors $101,011$. On each of the other two bundles
+choose one label of color $T$, doubling the other in the last
+row. Reverse the two choices in the second block. At the corner
+between the latter two bundles, if there is an exchange, choose
+the two labels in the first block to have the same mark status.
+Both blocks then have nonzero group totals at this corner.
+At each remaining corner an exchanged pair has one of
+$101,011$ and one of $000,110$, so XOR with $T$ cannot vanish.
+A corner without exchange already has total $T$ on each bundle.
+Each label uses four copies across the six rows. Identifying
+coincident labels and averaging over cycles proves initialization.
+
+Continue with blocks as long as \eqref{eq:P} holds. At a first
+failure the input is strong, and \cref{lem:four} applies.
+Below it only basic input is guaranteed. By the hypothesis of
+\cref{thm:triple}, all those branches satisfy \eqref{eq:B}.
+Here is the additional four-vertex fact used for them.
+For the states of \cref{lem:four} replace \eqref{eq:branch2} by
+\begin{equation}\label{eq:weaker}
+ 3\PP(i\xor j\xor zT=1)\le2+4s_z\qquad(z=0,1).
+\end{equation}
+Then the same conclusion holds. This follows by the integer
+calculation in \cref{sec:binarychecks} below. To verify the
+hypothesis, if $s_z\ge1/4$ use probability at most one. Otherwise
+pick $a\xor b=z$ realizing $m_z$. The indicated event is a
+disagreement between left bit $a$ and right bit $b$.
+Their odd probabilities sum to at most
+$4(s_z+2m_z)/3$ by the exterior upper bounds, proving
+\eqref{eq:weaker}. To ensure exact means even if the basic
+odd probability exceeds $2/3$, one may always add pairs on positive
+support links after completing the walk law. Such additions
+preserve both parity and connectivity.
+
+For polynomial size process the region using blocks first.
+At a branch the cell allocation uses just nine request types
+and five unordered pairs of cells. Match its probability intervals
+to actual blocks and refine by the link choices. A block may be
+regarded as a single object with coefficients equal to its mean
+edge loads. Compress by a basic feasible mixture preserving these
+loads. Every block separately still satisfies the pending color
+conditions, so compression preserves \eqref{eq:demand} in the
+mixture. The block coefficients are bounded integers divided
+by three. At the frontier of this region pass to ordinary rows,
+apply the strong-input rule at each first failure, then use the
+basic rules on the remaining tree. To retain all unprocessed
+strong-input conditions, apply each frontier rule by interval
+splitting while keeping the old rows, which adds only a bounded
+number of rows per cell assignment before physical link choices.
+Afterwards the basic compression of \cref{sec:branch} applies.
+These operations have polynomial bit complexity by the determinant
+bound and the fixed size of the conditional tables.
+
+\paragraph{Equal probabilities.}
+Suppose \eqref{eq:P} holds throughout. For a vertex with just one
+continuing child, use a single column of the matrix for the other
+side. This is equivalent to a fictitious partition that keeps the
+two old bundles at a leaf separate. Use a single cell if neither
+child continues. Both matrices satisfy \eqref{eq:P}.
+Replace each link by $qx_e$ labels. The central circulation splits
+into simple cycles on individual arcs. A length-six cycle gives two
+blocks as above. A length-three cycle gives one block with the single
+label in each bundle used once in two rows and twice in the third.
+These give $q$ blocks total. At each later step use the integral
+form of \cref{lem:two-cells}, scaling by $q$. Cell $ab$ then
+receives $2qA_{ab}$ occurrences. Use each of its $qA_{ab}$ labels
+in exactly two occurrences. Each occurrence receives two copies
+over its block. Two occurrences of the same label in one block
+cause no difficulty, since a double on one and singles on the
+other use disjoint rows. The total is four per label, including
+at the center. This gives the claimed $3q$ rows and proves
+\cref{thm:triple}.

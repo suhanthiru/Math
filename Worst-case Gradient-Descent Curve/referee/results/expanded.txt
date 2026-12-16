@@ -1,0 +1,190 @@
+def Referee.Space (n : Nat) : Type 0 := EuclideanSpace Real (Fin n)
+
+def Referee.Source.epi.{u_1} :
+  forall {E : Type u_1}, (E → WithTop Real) → Set (Prod E Real) :=
+  fun {E : Type u_1} (F : E → WithTop Real) =>
+  setOf (fun (z : Prod E Real) => LE.le (F (Prod.fst z)) (WithTop.some (Prod.snd z)))
+
+def Referee.Source.subgradient.{u_1} :
+  forall {E : Type u_1} [inst._@.AuditSource.2478104222._hygCtx._hyg.3 : NormedAddCommGroup E]
+    [inst._@.AuditSource.2478104222._hygCtx._hyg.6 : InnerProductSpace Real E],
+  (E → WithTop Real) → E → E → Sort 0 :=
+  fun {E : Type u_1} [inst._@.AuditSource.2478104222._hygCtx._hyg.3 : NormedAddCommGroup E]
+    [inst._@.AuditSource.2478104222._hygCtx._hyg.6 : InnerProductSpace Real E] (F : E → WithTop Real)
+    (x u : E) =>
+  And (Ne (F x) Top.top)
+    (forall (y : E), LE.le (HAdd.hAdd (F x) (WithTop.some (Inner.inner Real u (HSub.hSub y x)))) (F y))
+
+def Referee.Source.Smooth.{u_1} :
+  forall {E : Type u_1} [inst._@.AuditSource.3063524130._hygCtx._hyg.3 : NormedAddCommGroup E]
+    [inst._@.AuditSource.3063524130._hygCtx._hyg.6 : InnerProductSpace Real E],
+  (E → WithTop Real) → Real → Real → Sort 0 :=
+  fun {E : Type u_1} [inst._@.AuditSource.3063524130._hygCtx._hyg.3 : NormedAddCommGroup E]
+    [inst._@.AuditSource.3063524130._hygCtx._hyg.6 : InnerProductSpace Real E] (F : E → WithTop Real)
+    (μ L : Real) =>
+  And (Exists (fun (x : E) => Ne (F x) Top.top))
+    (And (IsClosed (Referee.Source.epi F))
+      (And (Convex Real (Referee.Source.epi F))
+        (And
+          (forall (x y u v : E),
+          Referee.Source.subgradient F x u → Referee.Source.subgradient F y v → LE.le
+            (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) L) (Norm.norm (HSub.hSub u v)))
+            (Norm.norm (HSub.hSub x y)))
+          (Convex Real
+            (Referee.Source.epi
+              (fun (x : E) =>
+              HAdd.hAdd (F x)
+                (WithTop.some
+                  (Neg.neg
+                    (HMul.hMul (HDiv.hDiv μ (OfNat.ofNat 2))
+                      (HPow.hPow (Norm.norm x) (OfNat.ofNat 2)))))))))))
+
+def Referee.Source.rhs (μ L h : Real) : Real → Nat → Real :=
+  fun (R : Real) (N : Nat) =>
+  let κ : Real := HDiv.hDiv μ L;
+  HMul.hMul (HMul.hMul L R)
+    (Max.max
+      (ite (Eq κ (OfNat.ofNat 0))
+        (HDiv.hDiv (OfNat.ofNat 1) (HAdd.hAdd (HMul.hMul (Nat.cast N) h) (OfNat.ofNat 1)))
+        (ite
+          (And (Eq (HSub.hSub (OfNat.ofNat 1) (HMul.hMul κ h)) (OfNat.ofNat 0)) (LT.lt (OfNat.ofNat 0) N))
+          (OfNat.ofNat 0)
+          (HDiv.hDiv κ
+            (HAdd.hAdd (HSub.hSub κ (OfNat.ofNat 1))
+              (HPow.hPow (HSub.hSub (OfNat.ofNat 1) (HMul.hMul κ h)) (Neg.neg (Nat.cast N)))))))
+      (HPow.hPow (abs (HSub.hSub (OfNat.ofNat 1) h)) N))
+
+def Referee.Source.Claim :
+  Sort 0 :=
+  forall (d N : Nat) (μ L h R : Real),
+  LE.le (OfNat.ofNat 0) μ → LT.lt μ L → LE.le (OfNat.ofNat 0) R → LE.le (OfNat.ofNat 0) h → LE.le
+      h (OfNat.ofNat 2) →
+  (forall (F : Referee.Space d → WithTop Real) (s : Referee.Space d),
+  Referee.Source.Smooth F μ L → (forall (y : Referee.Space d), LE.le (F s) (F y)) → Exists
+    (fun (f : Referee.Space d → Real) =>
+    And (forall (x : Referee.Space d), Eq (F x) (WithTop.some (f x)))
+      (And (Differentiable Real f)
+        (forall (X : Nat → Referee.Space d),
+        LE.le (Norm.norm (HSub.hSub (X (OfNat.ofNat 0)) s)) R → (forall (i : Nat),
+          LT.lt i N → Eq (X (HAdd.hAdd i (OfNat.ofNat 1)))
+            (HSub.hSub (X i) (HSMul.hSMul (HDiv.hDiv h L) (gradient f (X i))))) →
+        LE.le (Norm.norm (gradient f (X N))) (Referee.Source.rhs μ L h R N)))))
+
+def Referee.Source.Outcomes (d N : Nat) (μ L h b : Real) : Set Real :=
+  setOf
+    (fun (v : Real) =>
+    Exists
+      (fun (F : Referee.Space d → WithTop Real) =>
+      Exists
+        (fun (s : Referee.Space d) =>
+        Exists
+          (fun (f : Referee.Space d → Real) =>
+          Exists
+            (fun (X : Nat → Referee.Space d) =>
+            And (Referee.Source.Smooth F μ L)
+              (And (forall (y : Referee.Space d), LE.le (F s) (F y))
+                (And (forall (x : Referee.Space d), Eq (F x) (WithTop.some (f x)))
+                  (And (Differentiable Real f)
+                    (And (LE.le (Norm.norm (HSub.hSub (X (OfNat.ofNat 0)) s)) b)
+                      (And
+                        (forall (i : Nat),
+                        LT.lt i N → Eq (X (HAdd.hAdd i (OfNat.ofNat 1)))
+                          (HSub.hSub (X i) (HSMul.hSMul (HDiv.hDiv h L) (gradient f (X i)))))
+                        (Eq (Norm.norm (gradient f (X N))) v)))))))))))
+
+def Referee.Source.Tight :
+  Sort 0 :=
+  forall (d N : Nat),
+  LT.lt (OfNat.ofNat 0) d → (forall (μ L h R : Real),
+  LE.le (OfNat.ofNat 0) μ → LT.lt μ L → LE.le (OfNat.ofNat 0) R → LE.le (OfNat.ofNat 0) h → LE.le
+      h (OfNat.ofNat 2) →
+  IsGreatest (Referee.Source.Outcomes d N μ L h R) (Referee.Source.rhs μ L h R N))
+
+theorem Referee.Source.claim_checked : Referee.Source.Claim := _
+
+theorem Referee.Source.tight_checked : Referee.Source.Tight := _
+
+theorem Referee.Source.finite.{u_1} :
+  forall {E : Type u_1} [inst._@.AuditSource.1088375812._hygCtx._hyg.3 : NormedAddCommGroup E]
+    [inst._@.AuditSource.1088375812._hygCtx._hyg.6 : InnerProductSpace Real E] {F : E → WithTop Real}
+    {s : E} {μ L : Real} [inst._@.AuditSource.1088375812._hygCtx._hyg.36 : FiniteDimensional Real E],
+  LT.lt (OfNat.ofNat 0) L → Referee.Source.Smooth F μ L → (forall (y : E), LE.le (F s) (F y)) → And
+    (forall (x : E), Eq (F x) (WithTop.some (Referee.Source.value F x)))
+    (Differentiable Real (Referee.Source.value F)) :=
+  _
+
+theorem Referee.Source.same_outcomes :
+  forall {μ L h R : Real} {N d : Nat},
+  LE.le (OfNat.ofNat 0) μ → LT.lt (OfNat.ofNat 0) L → Eq (Referee.Source.Outcomes d N μ L h R)
+    (Referee.Values (Referee.Space d) μ L h R N) :=
+  _
+
+theorem Referee.printed :
+  forall {d N : Nat},
+  LT.lt (OfNat.ofNat 0) N → (forall {μ L h R : Real},
+  LT.lt (OfNat.ofNat 0) μ → LT.lt μ L → LE.le (OfNat.ofNat 0) h → LE.le h (OfNat.ofNat 2) → LE.le
+      (OfNat.ofNat 0) R →
+  Ne (HSub.hSub (OfNat.ofNat 1) (HMul.hMul (HDiv.hDiv μ L) h)) (OfNat.ofNat 0) → (forall {D :
+      Set (Referee.Space d)} {f : Referee.Space d → Real} {s : Referee.Space d}
+    {X : Nat → Referee.Space d},
+  Referee.Class D f μ L → Referee.Start D f s (X (OfNat.ofNat 0)) R → (forall (i : Nat),
+    LT.lt i N → Eq (X (HAdd.hAdd i (OfNat.ofNat 1)))
+      (HSub.hSub (X i) (HSMul.hSMul (HDiv.hDiv h L) (gradient f (X i))))) →
+  LE.le (Norm.norm (gradient f (X N)))
+    (HMul.hMul (HMul.hMul L R)
+      (Max.max
+        (HDiv.hDiv (HDiv.hDiv μ L)
+          (HAdd.hAdd (HSub.hSub (HDiv.hDiv μ L) (OfNat.ofNat 1))
+            (HPow.hPow (HSub.hSub (OfNat.ofNat 1) (HMul.hMul (HDiv.hDiv μ L) h)) (Neg.neg (Nat.cast N)))))
+        (HPow.hPow (abs (HSub.hSub (OfNat.ofNat 1) h)) N))))) :=
+  _
+
+theorem THG.textbook.{u_2} (H : Type u_2) :
+  forall [inst._@.THG.Textbook.1878035310._hygCtx._hyg.16 : NormedAddCommGroup H]
+    [inst._@.THG.Textbook.1878035310._hygCtx._hyg.19 : InnerProductSpace Real H]
+    [inst._@.THG.Textbook.1878035310._hygCtx._hyg.25 : CompleteSpace H]
+    [inst._@.THG.Textbook.1878035310._hygCtx._hyg.28 : Nontrivial H] {μ L h R : Real},
+  LE.le (OfNat.ofNat 0) μ → LE.le μ L → LT.lt (OfNat.ofNat 0) L → LE.le (OfNat.ofNat 0) h → LE.le
+      h (OfNat.ofNat 2) →
+  LE.le (OfNat.ofNat 0) R → (forall {n : Nat},
+  LT.lt (OfNat.ofNat 0) n → (let κ : Real := HDiv.hDiv μ L;
+  let P : Real :=
+    ite (Eq κ (OfNat.ofNat 0))
+      (HDiv.hDiv (OfNat.ofNat 1) (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (Nat.cast n) h)))
+      (ite (Eq (HSub.hSub (OfNat.ofNat 1) (HMul.hMul κ h)) (OfNat.ofNat 0)) (OfNat.ofNat 0)
+        (HDiv.hDiv κ
+          (HAdd.hAdd (HSub.hSub κ (OfNat.ofNat 1))
+            (HPow.hPow (Inv.inv (HSub.hSub (OfNat.ofNat 1) (HMul.hMul κ h))) n))));
+  IsGreatest
+    (setOf
+      (fun (v : Real) =>
+      Exists
+        (fun (f : H → Real) =>
+        Exists
+          (fun (s : H) =>
+          Exists
+            (fun (x : H) =>
+            And (Differentiable Real f)
+              (And (StrongConvexOn Set.univ μ f)
+                (And
+                  (forall (y z : H),
+                  LE.le (Norm.norm (HSub.hSub (gradient f y) (gradient f z)))
+                    (HMul.hMul L (Norm.norm (HSub.hSub y z))))
+                  (And (forall (y : H), LE.le (f s) (f y))
+                    (And (LE.le (Norm.norm (HSub.hSub x s)) R)
+                      (Eq
+                        (Norm.norm
+                          (gradient f
+                            (Nat.iterate
+                              (fun (y : H) => HSub.hSub y (HSMul.hSMul (HDiv.hDiv h L) (gradient f y))) n
+                              x))) v))))))))))
+    (HMul.hMul (HMul.hMul L R) (Max.max P (HPow.hPow (abs (HSub.hSub (OfNat.ofNat 1) h)) n))))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+

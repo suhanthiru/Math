@@ -1,0 +1,4 @@
+'TwoCell.allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCell.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCell.propagationTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCell.four' depends on axioms: [propext, Classical.choice, Quot.sound]

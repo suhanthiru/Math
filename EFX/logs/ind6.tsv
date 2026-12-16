@@ -1,0 +1,5 @@
+file	m	leaves	conditions	depth	sha256_decompressed	seconds
+certs6\cert_n4_2_2_2.json.gz	(2, 2, 2)	83	1494	7	813c21b7a3c5fd284017c6549687e8b94ad01af69a219fd8390a1a495896fef4	0.01
+certs6\cert_n4_3_2_1.json.gz	(3, 2, 1)	91	1425	13	2fb8c1778516aeeafd9704e4ce2306a56e71d41eb6cdcd7d3e7cf64bd687903d	0.009
+certs6\cert_n4_4_1_1.json.gz	(4, 1, 1)	22	300	6	84a33267d49986d45cbc877e4ca18764c11d6f4ee522287a55dbba6528344157	0.009
+PASS 3 certificates, 196 leaves, 3219 type-removal conditions, all positive partitions of 6

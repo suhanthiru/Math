@@ -1,0 +1,325 @@
+\section{An obstruction from alternating signs}\label{sec:directed}
+
+Let $F$ be an even 2-factor, $M$ its complementary matching. Give
+the vertices signs $+,-$ alternating around each circuit of $F$,
+choosing the two possibilities independently. Write $k$ for the number
+of edges in $M$ whose ends have the same sign. There are equally many
+vertices of either sign, so exactly $k/2$ such edges have each sign.
+
+\begin{theorem}\label{thm:sign}
+If some even 2-factor admits alternating signs with $k\le 18$, the
+graph has a removable edge. Thus in a counterexample \emph{every}
+choice of an even 2-factor and its alternating signs has $k\ge20$.
+\end{theorem}
+
+The condition concerns a cut containing a specified spanning collection
+of even circuits. An arbitrary cut missing at most eighteen edges need
+not come equipped with such a collection.
+
+\subsection{Directed paths and two intersecting circuits}
+
+Orient $F$ from $+$ to $-$ and contract $M$, retaining arc identities,
+to obtain a digraph $D$. A mixed matching edge becomes a vertex with
+two incoming and two outgoing arcs. The other vertices are sources
+of outdegree four or sinks of indegree four. Call an arc a
+\emph{shortcut} if its tail can reach its head after the arc is
+deleted. For a loop allow a path of length zero.
+
+\begin{lemma}\label{lem:shortcuts}
+Each shortcut of $D$ gives a removable edge in $G$. Also, if two
+directed circuits in $D$ have exactly one vertex in common, the
+matching edge at this vertex is removable.
+\end{lemma}
+\begin{proof}
+Give the oriented edges of $F$ value $1$ in $\mathbb Z/4\mathbb Z$
+and the edges of $M$ value $2$ in either orientation. This is a flow,
+since the two edges of $F$ at a vertex point the same way relative to
+that vertex. For a shortcut, lift a simple alternative path to the
+original graph, joining incidences along matching edges as needed,
+including at the two ends. The lifted path runs from the tail to the
+head of the original edge. Each matching edge is used at most once.
+Subtract one on the shortcut and add a unit along this path. The
+values on its factor edges become $2$, and a traversed matching edge
+changes to $1$ or $3$. Thus the only zero is the shortcut.
+
+A directed circuit lifts to an alternating circuit, since an incoming
+arc at a mixed node ends on the negative vertex and an outgoing arc
+starts on the positive vertex. Two such lifts as in the statement
+meet precisely in a matching edge $e$ and its ends. Exchange the
+matching along the first lift. All the exchanged edges are mixed, so
+the same vertex signs alternate on the new complementary factor.
+The symmetric difference of the two lifts is a single circuit
+alternating with the new matching. It contains both ends of $e$ and
+avoids $e$. Contracting the new matching orients this circuit
+consistently, since all its matching edges are mixed. Hence $e$, now
+a factor edge, has an alternative directed path. Apply the preceding
+argument.
+\end{proof}
+
+\begin{lemma}[Bipartite case]\label{lem:bip}
+In a bipartite cubic graph with a Tait coloring, an edge is a chord
+of a bicolored circuit in some Tait coloring if and only if it belongs
+to no two-edge cut. These are exactly the white edges. Each circuit
+contains at least two white edges, and every connected component
+contains an entirely white circuit.
+\end{lemma}
+
+The criterion by two-edge cuts is H\"aggkvist's theorem \cite{Hagg}
+in the present terminology. We give a proof which also works with
+parallel edges and derive the two circuit conclusions.
+
+\begin{proof}
+Work in a connected component and let $e$ be any edge. Choose $F$
+to be the union of two colors including the color of $e$, and use
+the bipartition for the signs. Then $D$ is connected and balanced,
+hence strongly connected. Indeed a source strong component cannot
+have outgoing arcs by summing its degrees. If $e$ is no shortcut,
+the set reachable from its tail without using $e$ has just one
+outgoing arc in $D$, namely $e$, and therefore just one incoming
+arc. Expanding the matching gives a two-edge cut containing $e$.
+Otherwise $e$ is white by Lemma~\ref{lem:shortcuts}, hence a chord
+of a bicolored circuit by Lemma~\ref{lem:factor} since all circuits
+are even. The two-port rule excludes every cut edge of a two-edge cut.
+
+In any connected bridgeless cubic graph every circuit has at least
+two edges that belong to no two-edge cut. To see this, use induction
+on the order and cap both sides of a two-edge cut if there is one.
+The caps are bridgeless, since any path outside a shore can be
+replaced by the cap edge, and that edge lies on a circuit. An
+internal edge in a two-edge cut of the original graph remains in a
+two-edge cut of its cap. Indeed if the other shore is not split by
+this cut, its restriction is immediate. If both shores are split,
+there is one crossing edge in each shore and neither attachment
+crosses. The new cap edge must cross, since the cap has no bridge.
+This proves the transfer. A circuit avoiding the original cut is
+handled in one cap. A circuit crossing it gives a circuit in each
+cap, so at least one qualifying internal edge survives on each side.
+
+Finally, choose a smallest shore of any two-edge cut. Its cap has
+no two-edge cut, since one avoiding the cap edge lifts on the side
+away from its ends, and one using that edge lifts by using one
+attachment. Either would give a smaller shore. Thus all internal
+edges of this shore avoid two-edge cuts of the original graph,
+and the shore contains a circuit. If there is no cut to start with,
+any circuit works. This proves both conclusions.
+\end{proof}
+
+In particular the Black and White Cycle Conjecture holds for bipartite
+cubic graphs with the initial flow. The combinatorial part of the
+argument also applies whenever the only black edges are the edges
+of two-edge cuts.
+
+\begin{proposition}\label{prop:ham}
+A Hamiltonian cubic graph satisfies both cycle assertions. Moreover
+each prescribed edge can be avoided by an entirely white circuit.
+\end{proposition}
+\begin{proof}
+We recall Smith's parity theorem using the path argument of Thomason
+\cite{Thomason}. The triple edge is immediate, so assume at least
+four vertices. Fix an oriented first edge out of $u$. Count spanning
+paths beginning with this edge, each equipped with a choice of an
+unused edge at the terminal vertex. The count is even since each
+path has two choices. When the chosen edge returns to an internal
+vertex, it closes a circuit at the end of the path. Traversing that
+circuit in the other direction and designating its new last edge as
+the unused one is a fixed-point-free involution. This also works
+for a parallel pair. The unpaired choices are precisely the Hamiltonian
+circuits through the fixed edge, counted once each. Their number
+is therefore even.
+
+In particular there are two distinct Hamiltonian circuits. Every
+edge omitted by either is white, since it is a chord of an even
+spanning circuit. The symmetric difference contains a white circuit,
+and the intersection is acyclic and contains all the black edges.
+For the avoidance claim, if some Hamiltonian circuit uses the
+prescribed edge, choose two through that edge by parity. Otherwise
+use any two.
+\end{proof}
+
+\input{transversals}
+\input{thirtytwo}
+\input{labels}
+\input{permutation}
+
+\subsection{Bounding the size of a strong component}
+
+The next bound is related to the degree-two bound for minimal
+bipartite matching covered graphs \cite[Corollary 3.5]{MDK}. We give
+a direct directed proof of the precise version needed here.
+Degrees in this lemma are taken inside the digraph in question.
+
+\begin{lemma}\label{lem:directed}
+Let $S$ be strongly connected with $s\ge2$ vertices, $r$ arcs and
+indegrees and outdegrees at most two. Suppose there are no shortcuts
+and no two directed circuits meeting in just one vertex. Then
+\[
+ s\le 2(2s-r)-2 .
+\]
+\end{lemma}
+\begin{proof}
+At $v$ count $4-d^+(v)-d^-(v)$ missing incidences.
+We first show that an ear on any strongly connected subgraph $H$
+has at least two missing incidences among its internal vertices,
+measured in $S$. An ear is a directed path
+\[
+ P=(x,v_1,\ldots,v_t,y)
+\]
+with ends in $H$, possibly $x=y$, and distinct internal vertices
+outside $H$. We only need $t\ge1$. A single vertex is allowed as $H$.
+
+Use induction on $t$. Consider directed paths with both ends in
+$H\cup P$, otherwise disjoint from it, and using arcs outside it.
+If such a path goes forward from $v_i$ to $v_j$ with $1\le i<j\le t$,
+insert it in place of the segment from $v_i$ to $v_j$. The same
+operation works from $H$ to $v_j$ by replacing the prefix, or from
+$v_i$ to $H$ by replacing the suffix. In the latter two cases the
+endpoint in $H$ may change. The new ear together with $H$ is strongly
+connected. The bypassed segment is either a shortcut if it is a single
+arc, or a shorter ear on this enlarged subgraph. In the second case
+induction proves the assertion for $P$.
+
+We may therefore assume no such forward path exists. An additional
+path from $v_i$ back to itself, internally outside $H\cup P$, would
+form a circuit meeting the circuit consisting of $P$ and a simple
+return path in $H$ only at $v_i$. This too is impossible.
+If $v_i$ has an extra outgoing arc, extend it to a path ending on the
+first return to $H\cup P$, using strong connectivity and taking a
+shortest continuation. It must end at $v_j$ with $j<i$. Similarly
+an extra incoming arc extends backwards to a path from $v_h$ with
+$h>i$. If both exist and the two added paths meet internally, their
+parts give a circuit from $v_i$ to itself with interior outside
+$H\cup P$. If they do not meet internally, closing each by its
+segment of $P$ gives two directed circuits meeting only at $v_i$.
+Both alternatives are excluded. Thus each $v_i$ has at least one
+missing incidence, and when $t=1$ neither extra arc is possible.
+This proves the induction.
+
+Start with a directed circuit $C$ and successively add ears until
+all vertices are present. Such ears exist by strong connectivity.
+An unused arc between vertices already joined by a strongly connected
+subgraph would be a shortcut, so there are no such arcs at any stage.
+The number of added ears is $r-s$, by counting arcs minus vertices.
+Taking each vertex of $C$ in turn as the single-vertex subgraph $H$
+shows that $C$ has at least three missing incidences altogether. Each
+added ear contributes at least two more. Since $4s-2r$ is even,
+\[
+ 4s-2r\ge4+2(r-s).
+\]
+Rearrangement gives the claimed inequality.
+\end{proof}
+
+\subsection{A forbidden interval for a cut}
+
+We use a discrete version of the irregular Moore bound \cite{AHL}.
+The interpolation matters for the size of the interval.
+Define the increasing piecewise linear function $L$ by
+$L(j)=2^j$ at nonnegative integers, with linear interpolation in
+between, and put
+\[
+  B(z)=\sum_{j=0}^6 L(jz).
+\]
+
+\begin{lemma}\label{lem:moore}
+A simple subcubic graph of average degree $d\ge2$ and girth at least
+$14$ has at least $2B(3(d-2)/d)$ vertices.
+\end{lemma}
+\begin{proof}
+Delete vertices of degree at most one as long as possible. The average
+degree cannot decrease and a circuit survives. Write $d'$ for the new
+average. Start with a uniformly random oriented edge in the remaining
+graph and extend a walk at each step uniformly among edges other than
+the one just used. Each successive oriented edge is again uniform,
+since each oriented edge out of a vertex $v$ has $d(v)-1$ possible
+predecessors, each giving it probability $1/(d(v)-1)$.
+The probability of a choice at a degree-three vertex is therefore
+$3(d'-2)/d'$, by counting oriented edge ends.
+
+If $J$ of the next $j$ choices are at vertices of degree three, the
+conditional probability of that particular extension given the initial
+edge is $2^{-J}$. Thus the expected number of possible extensions of
+length $j$ is $\mathbb E 2^J$. By convexity of $L$ and integrality of
+$J$, this is at least $L(3j(d'-2)/d')$. From each starting edge, the
+extensions of lengths zero to six in both directions all have distinct
+endpoints. A collision would give a circuit of length at most thirteen.
+Take expectations and use $d'\ge d$.
+\end{proof}
+
+For later use we record the exact arithmetic. A set of $2p$ vertices
+with $2k$ edges leaving it induces average degree $3-k/p$, so for $p\ge k$
+it must satisfy
+\begin{equation}\label{eq:interval}
+  p\ \ge\ B\left(\frac{3(p-k)}{3p-k}\right).
+\end{equation}
+The following two ranges violate this inequality.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Upper bound on $k$ & Integer range of $p$ & Minimum of right side minus $p$\\
+\midrule
+$18$ & $39$--$65$ & $\frac{2}{11}$\\
+$12$ & $26$--$32$ & $\frac{145}{11}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+To check the entries, use the stated upper bound for $k$ by
+monotonicity. For each $p$ put $u=3(p-k)$, $v=3p-k$ and sum
+$2^{h_j}((1-h_j)v+ju)$ for $0\le j\le6$ with
+$h_j=\lfloor ju/v\rfloor$. Subtract $pv$ and divide by $v$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sign}]
+Suppose all edges are nonremovable. We can work in a connected
+component using the restrictions of $F$ and of the signs.
+By Corollary~\ref{cor:girth} the graph is simple of girth at least
+$14$ and has at least $254$ vertices. Lemma~\ref{lem:bip} deals
+with $k=0$, so assume $2\le k\le18$.
+
+Order the strong components of $D$ topologically with the $k/2$
+sources first and the $k/2$ sinks last. The other components consist
+of balanced vertices. A union of components closed under predecessors
+will be called an ideal. Every ideal containing all sources and no
+sinks has exactly $2k$ outgoing arcs and no incoming arcs by summing
+outdegree minus indegree. Expanding its $p$ matching edges therefore
+gives $2p$ vertices with $2k$ boundary edges. In particular no such
+ideal can have size $39$ through $65$, counting vertices of $D$.
+
+Consider a nonsingleton strong component $S$ of size $s$, with
+$b$ incoming arcs. Let $U$ consist of all strict predecessors of $S$
+together with all sources, where a predecessor is a component from
+which $S$ can be reached. Each incoming arc has its tail in $U$.
+Count at the level of components. From any one
+predecessor component at most one arc goes to $S$, since two
+would give an alternative path for either using the other. A
+component sending one cannot have an arc to a different component
+of $U$, since that component reaches $S$ without returning to
+the first. Thus the $b$ immediate predecessor components are distinct
+and all of their external outgoing arcs leave $U$.
+
+Each of the $b$ components sends at least two arcs out of $U$.
+Indeed a mixed singleton sends two, a source four, and a nonsingleton
+of size $s'$ sends as many as it receives, at least $(s'+2)/2$
+by Lemmas~\ref{lem:shortcuts} and \ref{lem:directed}. In the latter
+case this number is at least four, because a directed circuit lifts
+to a circuit of twice its length and hence $s'\ge7$. If $h$ of the
+$b$ components are mixed singletons, we have
+\[
+ 2k\ge 2h+4(b-h),\qquad
+ b\le k,\qquad h\ge2b-k .
+\]
+Inside $S$ there are $2s-b$ arcs, so the same directed lemma gives
+$s\le2b-2\le34$.
+
+Now take the first prefix reaching size $39$. There are at least
+$127-k/2$ vertices before the sinks. This prefix has size at least
+$66$, so its last component $S$ has $s\ge28$. It follows that
+$b\ge15$ and $h\ge12$. Its corresponding ideal $U$ lies inside the
+previous prefix, so $p=|U|\le38$. But $U\cup S$ is an ideal of size
+at least $12+28=40$, again with all sources and no sinks. Hence
+$p+s\ge66$ and $p\ge32$.
+
+In the expanded graph on $U$, the positive vertex of each of those
+$h$ mixed singleton matching edges has degree one, since both its
+outgoing arcs leave $U$. Remove twelve of these leaves. The remaining
+$2(p-6)$ vertices have boundary $2(k-6)$, each removed leaf reducing
+the boundary by one. Now $26\le p-6\le32$ and $k-6\le12$, contrary
+to the second forbidden interval. This proves the theorem.
+\end{proof}

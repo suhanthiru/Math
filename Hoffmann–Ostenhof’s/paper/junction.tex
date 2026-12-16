@@ -1,0 +1,35 @@
+\newcommand{\sixfigure}{%
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}\small
+\begin{picture}(403,119)%
+ \linethickness{.8pt}
+ {\color{ink}
+ \put(6,40){\framebox(32,54){$Y_1$}}
+ \put(144,40){\framebox(32,54){$Y_2$}}
+ \put(209,27){\framebox(32,54){$Y_1$}}
+ \put(355,27){\framebox(32,54){$Y_2$}}
+ \put(270,94){\framebox(56,20){$Y_3$}}}
+ {\color{leaf}\linethickness{1.25pt}
+ \put(38,85){\line(1,0){106}}
+ \qbezier(38,49)(91,2)(144,49)
+ \put(241,36){\line(1,0){114}}
+ \put(241,72){\line(2,1){44}}
+ \put(355,72){\line(-2,1){44}}}
+ {\color{rail}\linethickness{1.15pt}
+ \put(38,67){\line(1,0){106}}
+ \put(91,67){\line(0,-1){22}}
+ \put(241,54){\line(1,0){114}}
+ \put(298,54){\line(0,1){40}}}
+ \vertexdot{91}{67}\vertexdot{298}{54}
+ \put(100,60){\makebox(0,0){$v$}}
+ \put(307,47){\makebox(0,0){$v$}}
+ \put(96,46){\makebox(0,0)[l]{retained}}
+ \put(91,7){\makebox(0,0){$\deg_J(v)=2$}}
+ \put(298,7){\makebox(0,0){$\deg_J(v)=3$}}
+\end{picture}
+\caption{The two junctions at an old vertex $v$. Each box shows
+one end of a different copy of $Y$. The main connections meet at
+$v$. The auxiliary links, in teal, bypass $v$.}
+\label{fig:six}
+\end{figure}}

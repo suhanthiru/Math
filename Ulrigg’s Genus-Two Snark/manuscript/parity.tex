@@ -1,0 +1,407 @@
+\section{The side with even interior degrees}\label{sec:parity}
+
+We next give an order-independent restriction. In this section the
+\emph{width} of a square patch is the least length of a noncontractible
+cycle of its one-skeleton on the torus capped by $Q$. No edge is added
+in the cap.
+
+\begin{theorem}\label{thm:parity}
+If every interior degree of a square patch of support $\AD$ is even,
+then \emph{every} rim degree is even. If the patch is also smallest
+among all patches of support $\AD$, its width is at most four.
+\end{theorem}
+
+\begin{corollary}\label{cor:even}
+Every simple even triangulation of the orientable surface of genus
+two with a square separating the two handles has a Gr\"unbaum coloring.
+\end{corollary}
+
+\begin{proof}
+In a counterexample the sides have supports $\AD$ and $\BC$ by
+Proposition~\ref{prop:boundary}. Degrees at the same rim vertex have
+the same parity on both sides, since two edges are common. By
+Theorem~\ref{thm:parity} all degrees on the $\BC$ side would be even.
+Here is the contradiction from \cite[{\ttfamily SQUARE-PARITY.md}]{notes}.
+On the interior dual graph, length parity defines a functional $w$
+on the first mod-two homology of the capped torus. Indeed the graph
+thickens to the patch with small disks also removed at the interior
+primal vertices. Restoring these disks adds only even relations. The
+last boundary circle is already zero in homology.
+
+In a two-color rim word of the $\BC$ side the paths of these two
+colors pair opposite positions by switching. Close the arcs across
+the cap. They intersect once, so their classes are a basis. Their
+end colors differ, so each path visits an odd number of triangles
+and has an even number of interior dual edges. Closing it by following
+the rim instead adds $d-2$ edges at each of two intervening corners
+of degree $d$. Thus $w$ vanishes on the basis. The interior dual
+is bipartite and the four terminal triangles are in one class since
+all corners are even. Counting slots at the two classes now gives a
+difference of four between multiples of three.
+\end{proof}
+
+The earlier square-parity theorem \cite{notes} required width at least
+five in the corollary. We reuse its matching argument, including the
+double cover, giving the details for both applications here. The new
+step is to work with the short cycle produced when the matching
+argument stops, and change a set of heights on the resulting annulus.
+
+\subsection{Two prescribed matchings}
+
+Assume all interior degrees of an $\AD$ patch are even. Use $w$ as
+above, now on this side. The number of odd corners is even and
+Lemma~\ref{lem:even} excludes four odd corners and two opposite ones.
+Let $a,b,c,d$ be the successive rim vertices. Each has degree at
+least four by the monochromatic coloring and the degree-three switch
+in Section~\ref{sec:five}. We consider two cases.
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item $a,b$ are odd and $c,d$ even. No size or width assumption
+is made.
+\item All corners are even, the patch is globally smallest with
+support $\AD$, and its width is at least five.
+\end{enumerate}
+In both cases $w\ne0$. In a coloring with monochromatic rim take
+the rim color and any other color. The path joining $bc$ to $da$
+visits an even number of triangles. Closing its interior path via
+$c,d$ adds an even number of edges to an odd number.
+
+We prescribe a partial matching in the dual, allowing matched rim
+ends. In case (i) match the ends at $bc,cd$ and remove their triangles.
+Denote the third corners by $p,q$ respectively. They are interior
+since one triangle cannot use two rim edges, and distinct since
+otherwise $c$ has degree three. The remaining patch has rim
+$a,b,p,c,q,d$. Its odd corners are $a,d$.
+
+In case (ii) every interior degree is at least six. A degree four
+would give a $K_5$ by Lemma~\ref{lem:K5}, with a nonfacial triangle.
+All triangles must be facial by the width, reduction, and the exclusion
+of a triangular disk enclosing $Q$. Thus there is a corner of degree
+four by $E=3V-1$, say $a$. Write its link as $b,u,v,d$. There is no
+diagonal of the rim, since it would force two triangles closing $Q$
+to a sphere. Thus $u,v$ are interior. Across $bu,uv,vd$ from $a$
+let the third corners be $p,q,r$ respectively. Match these three
+edges in the dual, removing all six incident triangles. The new rim is
+\[
+                         b,p,u,q,v,r,d,c .
+\]
+Here are details of distinctness. An edge $bv$ or $du$ would give a
+nonfacial triangle at $a$, while $cu$ or $cv$ would force degree three
+at $b$ or $d$. This and the missing diagonals exclude rim vertices
+and the other link vertices as third corners. If $p=q$ or $q=r$,
+the link at $u$ or $v$ would close at degree four. If $p=r$, the
+triangle $puv$ forces $p=q$. The six deleted triangles therefore
+enlarge the disk of $Q$ to a disk with the stated rim. Only $u,v$
+are odd on this new rim, since they lose three edges each, $b,d$
+lose two each and $a$ disappears.
+
+Let $K$ be the interior dual of the remaining patch, with no
+dangling ends. It is connected and retains $w$ since the removed
+region is a disk. Its rim length is $2k$, where $k=3,4$ respectively.
+Its order is even. In counting the boundary of a set of triangles
+include its exposed rim edges.
+
+\begin{lemma}\label{lem:prescribe}
+$K$ has a perfect matching.
+\end{lemma}
+\begin{proof}
+If not, by Tutte's theorem \cite{Tutte} there is a set $Z$ for which
+$K-Z$ has at least $|Z|+2$ odd components. Each such component has
+odd boundary at least three and their boundary sum is at most
+$3|Z|+2k$. A three-edge boundary bounds a disk on the component
+side, by the argument in Lemma~\ref{lem:reduced} even before disk
+replacement. This disk has bipartite interior dual, since its
+interior vertices have even degrees. Its three exposed ends are
+all in one part by counting degrees modulo three.
+
+For $k=3$ equality holds, so every slot of $Z$ leads to these disks
+and there are no other components by connectivity. Putting $Z$ in
+one part and the exposed ends of every disk in the other makes $K$
+bipartite, impossible since $w\ne0$.
+
+For $k=4$ there can be one boundary of length five instead. This too
+bounds a disk on its component side. Indeed the boundary is a
+null-homologous simple pentagon, since it is an even edge set of
+size five in a simple graph. The opposite disk would contain $Q$
+and at least six triangles. This was excluded in the five-cut proof
+of Section~\ref{sec:five}. Explicitly, a chord on the disk side,
+or one cutting a disk off the torus side, would give a shorter
+separator. Thus the cut would be independent and both sides cyclic,
+and the fan replacement gives the bound of five triangles.
+The pentagonal disk on the component side has bipartite dual as well.
+
+Choosing the larger part of every odd component and a part of at
+least half size in each even component gives an independent set of
+size at least $|V(K)|/2+1$. In fact there is no even component, since
+its boundary would require at least three further slots. For an
+independent set $I$ of exactly this size put $S=V(K)\setminus I$.
+If $\ell$ counts edges internal to $S$ and $h$ counts rim edges at
+$S$, the degree count gives $2(\ell+h)=8-6=2$. Mark the corresponding
+$\ell+h$ primal edges. Their odd vertices are precisely $u,v$.
+Indeed around a vertex read the types $I,S$ of successive triangles,
+putting a fictitious $S$ on both ends at a rim vertex. The number
+of changes is even, the number of pairs is the degree and the equal
+pairs are exactly the marks. This would mark the single edge $uv$,
+which is absent from the remaining patch.
+\end{proof}
+
+\subsection{How homology can finish the coloring}\label{sec:paritymatch}
+
+Complete the prescribed matching using any perfect matching of $K$.
+The unmatched edges in the original fragment give cycles and paths.
+In (i) close the one path across the cap between $ab,ad$.
+In (ii) the three triangles at $a$ themselves give a path from
+$ab$ to $ad$. Close both paths by disjoint arcs near $a,c$ in the cap.
+Let $z$ be the total homology class of these closed curves over
+$\mathbb F_2$. We claim that
+\[
+                         z\ne0 \quad\Longrightarrow\quad
+                      \text{a word in }\BC\text{ is possible}.
+\]
+In both cases $w(z)=0$. Each cycle contributes its length. A path
+on $t$ triangles closed at a corner of degree $d$ contributes
+$t-1+d-2$. The correction to $t$ is even in (i) and odd twice in
+(ii), and the total triangle count is even. The closed components
+are disjoint. On a torus all their nonzero classes therefore agree.
+If $z\ne0$ every component has $w$ zero, so cycles are even and
+path orders are even in (i), odd in (ii). Color all matching edges
+with one color and alternate the other two on cycles and paths.
+In (i) the two free ends receive equal colors. In (ii) the ends
+of each path receive distinct colors and one can interchange them
+on one path to obtain a word in $\BC$. This proves the claim.
+
+Take a largest independent set $I$ in $K$ subject to $|N(I)|=|I|$,
+possibly empty. Set $S=N(I)$, $U=K-(I\cup S)$. Every perfect matching
+pairs $I$ with $S$ and restricts to a perfect matching of $U$.
+Each nonempty independent set in $U$ has strictly more neighbors
+in $U$ than its size, since equality would enlarge $I$. In particular
+each component of $U$ is nonbipartite. Counting the three slots at
+$I,S$ and retaining the notation $\ell,h$ gives for the total
+boundary size of $U$
+\[
+                              2k-2(\ell+h).
+\]
+
+Suppose $H$ is a component of $U$. Thicken $H$ in the torus using
+its triangles, separating disjoint sectors at vertices and filling
+in small disks at fully surrounded primal vertices. The boundary
+circles trace walks of total length at most $2k$. If the thickening
+is planar, some boundary has nonzero value under $w$, since the
+boundaries generate its homology and $H$ has an odd cycle. At least
+two boundaries are essential since their sum is zero. In (ii) their
+total length is at least ten, impossible. In (i) both have length
+three. Every edge of either triangle is crossed by the unmatched
+curves, because $H$ is matched internally and neither prescribed rim
+end is on its boundary. Thus $z$ has odd intersection with that
+triangle. This already gives a coloring.
+
+Otherwise $H$ is cellular in the torus. In fact a connected thickening
+of genus one has one complementary disk per boundary circle by Euler
+characteristic, and the small filled disks also give disk faces.
+We recall why two matchings in $H$ then differ by a nonzero
+homology class \cite[{\ttfamily SQUARE-PARITY.md}]{notes}. Lift $H$
+to the double cover defined by $w$. The lift is connected by the
+odd cycle, and is bipartite by length parity. Sheet exchange swaps
+its parts. Each part identifies with $V(H)$. Each nonempty proper
+subset $A$ of either part has strictly more neighbors than its size.
+Indeed $B=A\setminus N_H(A)$ is independent and its neighbors are in
+$N_H(A)\setminus A$. If $B\ne\varnothing$ apply strict expansion.
+Otherwise equality contradicts connectivity.
+
+Hall's theorem after removing the ends of an edge shows that every
+edge occurs in a perfect matching of the lift. Average such matchings
+and their sheet exchanges to get invariant weights $F$ strictly
+between zero and one, using also the absence of degree-one vertices.
+Let $M$ be the lift of a perfect matching of $H$. Direct edges from
+one part to the other. The circulation $F-M$ is negated by sheet
+exchange. This exchange acts trivially on real homology, being a
+translation on a covering torus. Thus $F-M$ is the boundary of a
+real face chain. Subtract the exchanged chain and halve to obtain
+antisymmetric coefficients.
+
+Replace positive coefficients by one and negative ones by zero,
+assigning opposite bits at paired zero faces. Faces are exchanged
+in pairs since base faces are disks. Adjacent coefficients were
+distinct as $F-M$ was nowhere zero. The new boundary has each
+coefficient zero or a unit of the original sign. Adding it to $M$
+gives another perfect matching, descending since both the bit
+differences and the edge orientations reverse. The difference
+downstairs is homologically nonzero. A dual path from a face to
+its mate crosses changed edges an odd number of times and projects
+to a closed test curve. Extend both matchings identically off $H$.
+Their two classes $z$ differ, so one gives a coloring.
+
+\subsection{The short cycle left by the matching}\label{sec:parityannulus}
+
+It remains to treat $U=\varnothing$. Mark the $\ell+h=k$ primal
+edges for the equal pairs $SS$ as in Lemma~\ref{lem:prescribe}.
+Their odd ends are precisely the two odd corners of the new rim.
+In (i) they form a path $P$ of length three from $a$ to $d$. In (ii)
+they form a path of length four from $v$ to $u$, since a cycle would
+leave at most one edge for the missing $vu$. In (i) put $e=ad$ and
+in (ii) $e=vu$. Then $W=P+e$ is a simple essential cycle. On interior
+dual loops of $K$ its intersection parity counts equal pairs, hence
+equals $w$, which is nonzero. No edge marked $SS$ is in the matching
+of $K$.
+
+Cut the \emph{capped} torus along $W$, keeping two copies of every
+vertex and edge of $W$. The result is an annulus. In (i) regard the
+enlarged disk of $Q$ as a single polygon. In (ii) $e$ divides this
+disk into two polygons. Keep these polygons in the annulus, so the
+description is valid even if $P$ touches or runs along the new rim.
+Write the two copies of $P$, in its specified order, as
+$A_0,\ldots,A_k$ and $B_0,\ldots,B_k$. Choose the first copy on the
+side of the shorter route in the following table. Route letters on
+a polygon refer to the copies incident with that polygon.
+\[
+\begin{array}{c|c|l|l}
+ &P\text{ endpoints}& A_0\text{ to }A_k & B_k\text{ to }B_0\\\hline
+ {\rm (i)} & a,d & a\,d & d\,q\,c\,p\,b\,a\\
+ {\rm (ii)}& v,u & v\,q\,u & u\,p\,b\,c\,d\,r\,v
+\end{array}
+\]
+The routes have lengths $k-2$ and $k+2$. They are the detours for
+the two copies of $e$, the first in (i) using that edge itself.
+Orient the annulus with its first boundary running along $A_0$ to
+$A_k$ and its second along $B_k$ to $B_0$, keeping the surface on
+the left.
+
+Give the triangular faces the following signed increments read with
+the triangle on the left. At $S$ use $+1$ on unmatched sides and
+$-2$ on the matching side. At $I$ reverse the signs. On interior
+edges between triangles these rules agree as a differential, since
+all $SS$ edges were cut. Around the remaining polygons use $+1$
+with the polygon on the left on every side except $e$. This agrees
+across every uncut side since an incident $S$ there would have made
+a mark. Set the remaining increment on the polygon to make the
+sum zero. Thus both copies of $P$ and the two routes in the table
+run with unit positive increments in the indicated directions.
+The period on the first boundary is $k-(k-2)=2$, and that on the
+second is $k-(k+2)=-2$.
+
+Integrate on the universal cover of the annulus to get an integer
+height $h$. Its parity is defined downstairs. Use only the edges
+of the triangles and routes and the two copies of $P$ for the
+directed graph below, omitting the artificial polygon sides $e$.
+Direct edges by positive increment, calling that increment the cost,
+one or two. This graph is acyclic. A simple directed cycle would
+have strictly positive period, hence cost two, since a simple core
+goes around the annulus once. Its projection would be an essential
+walk of length at most two in the simple torus graph.
+
+If a set $J$ is closed under predecessors in this directed graph,
+we can add three to $h$ at all lifts of $J$. Indeed a positive step
+of one or two stays unchanged or becomes $-2$ or $-1$, respectively.
+Triangle sums still vanish. The period is unchanged. Read heights
+modulo four in Gray order
+\[
+               0,1,2,3\ \longmapsto\ 0,1,3,2
+                       \quad\text{in }\mathbb F_2^2
+\]
+and color edges by endpoint differences, as in
+\cite[{\ttfamily HEIGHTS.md}]{notes}. The period two adds a constant
+in the Klein group, so colors descend. On each triangle they are
+nonzero and sum to zero. On the copies of $P$, if increments in
+the common indexing order are negatives and the parities at
+$A_0,B_0$ differ, the differences agree along the entire cut.
+Indeed $h\mapsto t-h$ for odd $t$ acts by adding a constant in
+the Klein group. We need no agreement on the artificial sides.
+
+\input{fig_parity}
+
+\subsection{Choosing which heights to change}\label{sec:paritypaths}
+
+Suppose first that the parities at $A_0,B_0$ differ. Choose the
+additive constant so $h(A_0)=0$ on one lift. The colors of the two
+routes in the table follow by reading successive unit steps. In (i)
+the edge $ad$ has color 1, and in the order $a,b,p,c,q,d$ the
+colors are $1,2,1,2,1$. Complete the two removed triangles by
+putting color 3 on $bc,cd$. This gives $1331$. In (ii) the colors
+on $vq,qu$ are $1,2$, and those in order $v,r,d,c,b,p,u$ are
+$1,2,1,2,1,2$. Give $bu,uv,vd$ color 3 and $au,av$ colors $1,2$.
+This gives $2211$. Thus either case finishes. The same calculation
+works after a change that is constant on the two indicated routes
+and copies of $P$, separately on each side.
+
+Suppose then the parities agree. If there is no directed path from
+$A_0$ to $B_0$, take as $J$ the predecessors of $B_0$, including
+itself. They contain the entire $B$ copy and its route, and miss
+the entire $A$ copy and its route. The preceding calculation now
+applies. Similarly use the predecessors of $A_k$ if there is no
+directed path to it from $B_k$. Thus assume both paths exist,
+\[
+                    \alpha:A_0\longrightarrow B_0,\qquad
+                    \beta:B_k\longrightarrow A_k.
+\]
+
+For \emph{any} such pair the costs sum to at most $2k+2$. To see
+this, a directed path from $A_0$ to $A_k$ costs at most $k$, and
+one from $B_k$ to $B_0$ at most $k+2$. Each is simple by acyclicity
+and homotopic relative to its ends to one of the two boundary arcs.
+One can push its interior slightly off the boundary and use the disk
+cut off by the arc in an annulus. The cost is its integral, given by
+the corresponding boundary integral. If $\alpha,\beta$ meet, exchange
+their tails at a meeting to obtain just these two paths. If disjoint,
+push their interiors off the boundary while keeping them disjoint.
+The two crosscuts bound a disk together with one arc on each boundary.
+Integrating around it gives the same upper bound, since the crosscuts
+go in opposite directions between boundary circles.
+
+On the other hand, each of $\alpha,\beta$ projects to an essential
+closed walk in the capped torus, since it joins the two copies of
+the same cut point. In the cyclic cover obtained by stacking annuli
+it runs from one seam to the next. Its cost is at least its length
+and is even by the assumed parities. Thus in (ii) each costs at
+least six, impossible since $2k+2=10$. In (i) each costs at least
+four by simplicity. Consequently \emph{every} directed path in
+either indicated direction costs exactly four.
+
+For (i) there is one more change available. We give the details
+because vertices of the long route can coincide with cut vertices.
+Write $\leadsto$ for directed reachability, allowing a path of length
+zero. We seek a predecessor-closed set with the indicated inclusions
+and exclusions.
+\[
+\begin{array}{c|c|c}
+ j &\text{include}&\text{exclude}\\\hline
+ 2&A_1,\ B_2,\ c&A_2,\ B_1,\ b\\
+ 1&A_0,\ B_1,\ c&A_1,\ B_0,\ b
+\end{array}
+\]
+Such a set exists if no excluded vertex reaches any included vertex.
+Take all predecessors of the included ones. On the two copies of $P$
+this selects $A_i$ for $i<j$ and $B_i$ for $i\ge j$.
+
+First try $j=2$. The vertices on each displayed directed line are
+ordered by reachability as follows.
+\[
+ A_0\to A_1\to A_2\to A_3,\qquad
+ B_3\to B_2\to B_1\to B_0,\qquad
+ B_3\to q\to c\to p\to b\to B_0 .
+\]
+No directed line can be traversed backwards. A path
+$A_2\leadsto B_2$ or $B_1\leadsto A_1$ would already cost at least
+four between these two copies, since their parities agree. Extending
+at both ends contradicts the cost four of the corresponding crosscut.
+If $A_2\leadsto c$, extension to $A_0,B_0$ costs at least $2+3$.
+If $b\leadsto A_1$, extension to $B_3,A_3$ costs at least $4+2$.
+If $b\leadsto B_2$, extension to $B_3,B_0$ costs at least $4+2$,
+exceeding the bound five on this side. Finally $B_1\leadsto c$
+gives cost at least $2+3$ from $B_3$ to $B_0$, so is possible only
+when $B_1=c$.
+
+In precisely this last event use $j=1$. Now $B_1=c$ is already
+included and $b,B_0$ cannot reach it. Nor can either reach $A_0$,
+since extending to $B_3,A_3$ costs at least $4+3$. A path
+$A_1\leadsto B_1$ must again cost at least four and its extension
+at least six, impossible. This checks all the exclusions.
+
+Add three to the heights on $J$. Across the two copies of $P$
+the common index step at $j$ changes from $+1,-1$ to $-2,+2$
+and all others are unchanged. The parities at $A_0,B_0$ now differ.
+The edge $ad$ changes from a unit step to a step of size two.
+Along $a,b,p,c,q,d$ the changes give a step $+2$ on exactly one of
+$bp,pc$ and steps $-1$ elsewhere. Normalize the new $h(A_0)$ to
+zero. Then $ad$ has color 3, $ab$ has color 1, $bp,pc$ use colors
+2 and 3, and $cq,qd$ use 1 and 2. Restoring $bc,cd$ gives the word
+$1133$. This contradicts the support in (i) and completes the proof
+of Theorem~\ref{thm:parity}.\qed

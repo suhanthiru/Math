@@ -1,0 +1,16 @@
+(50, 64) 187 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+11 20 50 Optimization terminated successfully. (HiGHS Status 7: Optimal) 15.0
+(119, 188) 606 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+12 47 119 Optimization terminated successfully. (HiGHS Status 7: Optimal) 33.65
+(166, 333) 1358 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+13 62 166 Optimization terminated successfully. (HiGHS Status 7: Optimal) 51.99999999999999
+(359, 959) 4427 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+14 0.0 [('12121212121212', np.float64(0.00145)), ('12121212121313', np.float64(0.00764)), ('12121212121323', np.float64(0.00764)), ('12121212123123', np.float64(0.00622)), ('12121212123213', np.float64(0.00622)), ('12121212131213', np.float64(0.00311))] 132 132
+(567, 2169) 12472 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+15 0.0 [('121212121212313', np.float64(0.00564)), ('121212121213123', np.float64(0.00934)), ('121212121231213', np.float64(0.0023)), ('121212121231313', np.float64(0.00556)), ('121212121231323', np.float64(0.00278)), ('121212121232313', np.float64(0.00278))] 204 204
+(1159, 6271) 40343 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+16 0.0 [('1212121212121212', np.float64(0.00042)), ('1212121212121313', np.float64(0.00137)), ('1212121212121323', np.float64(0.00137)), ('1212121212123123', np.float64(0.00149)), ('1212121212123213', np.float64(0.00149)), ('1212121212131213', np.float64(0.0013))] 411 411
+(1968, 16504) 128662 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+17 0.0 [('12121212121212313', np.float64(0.00228)), ('12121212121213123', np.float64(0.00257)), ('12121212121231213', np.float64(0.00098)), ('12121212121231313', np.float64(0.00167)), ('12121212121231323', np.float64(0.00084)), ('12121212121232313', np.float64(0.00084))] 684 684
+(3911, 49223) 425527 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+18 0.0 [('121212121212121212', np.float64(0.00038)), ('121212121212121313', np.float64(0.00018)), ('121212121212121323', np.float64(0.00018)), ('121212121212123123', np.float64(0.00037)), ('121212121212123213', np.float64(0.00037)), ('121212121212131213', np.float64(0.00064))] 1352 1353

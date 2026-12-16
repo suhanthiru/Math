@@ -1,0 +1,21 @@
+Planted six-cycle attempt order 17 cost 0
+Planted double switch attempt order 25 cost 1
+Planted restricted 1 order 27 cost 2
+Planted flank repair order 63 cost 4
+Planted root filling order 28 cost 0
+Planted two ports order 14 cost 1
+Planted gaps 560 including 60 requiring a local improvement.
+Atlas, blank and minimum inputs per root [(0, 406), (1, 8)]
+Order 10 connected deletions, blank and minimum inputs per root [(0, 496), (1, 338)]
+Order 12 connected deletions, blank and minimum inputs per root [(0, 1564), (1, 1360)]
+Order 14 connected deletions, blank and minimum inputs per root [(0, 13684), (1, 13504), (2, 44)]
+Sides 5 blank and minimum inputs per occurrence [(1, 6)]
+Sides 7 blank and minimum inputs per occurrence [(1, 24)]
+Sides 9 blank and minimum inputs per occurrence [(1, 90)]
+Sides 11 blank and minimum inputs per occurrence [(1, 398), (2, 1)]
+Sides 13 blank and minimum inputs per occurrence [(1, 2014), (2, 5)]
+Sides 15 blank and minimum inputs per occurrence [(1, 13065), (2, 42)]
+Sides 17 blank and minimum inputs per occurrence [(1, 112236), (2, 327), (3, 3)]
+Sides 19 blank and minimum inputs per occurrence [(1, 1238197), (2, 2581), (3, 22)]
+Larger rooted tests 153
+Root tests passed. Moves [('active choice', 21), ('adjacent defects', 344777), ('boundary alternatives', 105), ('double switch attempt', 1), ('fixed center', 0), ('flank repair', 1), ('forbidden edge', 29), ('foreign defect', 226561), ('gap table --02-', 10), ('gap table --02-314-', 20), ('gap table --02-413-', 20), ('gap table --0241-', 10), ('incompatible offers', 1078), ('intersecting cycles', 11745), ('joint gap', 480), ('linked square', 212), ('marked choice', 305212), ('pendant root', 3176), ('postponed gap', 20), ('promote link', 3), ('promote mark', 203304), ('restricted 0', 7855), ('restricted 1', 5895), ('root filling', 1272), ('root mark tie', 356898), ('root marked', 1811077), ('root outside', 591873), ('root path tie', 2), ('root promotion', 664), ('separate alternating paths', 1616990), ('six-cycle attempt', 894), ('special gap', 560), ('table 0-142', 8), ('triangle', 4724415), ('triangle at root', 377535), ('two ports', 8), ('two-step mark', 78), ('whole run', 25)]

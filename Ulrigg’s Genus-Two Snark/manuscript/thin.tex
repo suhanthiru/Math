@@ -1,0 +1,541 @@
+\section{Width before contraction}\label{sec:thin}
+
+The bound just obtained might seem to leave unrestricted the width
+before contracting the two paths. We show that the original width
+is bounded too. The argument here is qualitative. The numerical
+search in Section~\ref{sec:sphere} and the general bound on the
+order are independent of this section.
+
+\begin{theorem}\label{thm:thin}
+There is an absolute constant $W$ such that for any admissible
+pair of girth at least six, the cone cap $T$ has $w(T)\le W$.
+\end{theorem}
+
+We argue by contradiction along a sequence with $w(T)\to\infty$.
+All statements about this sequence allow passage to subsequences.
+Use the notation of Section~\ref{sec:width}. We first explain how
+to deal with a single short homology direction on $C$. We will then
+see why such a direction occurs, and construct the necessary path.
+
+\subsection{Allowing one short direction}
+
+The parity argument on the sphere and the formulas for $j,\lambda,b$
+in Section~\ref{sec:width} still apply. Here we allow an invariant
+edge joining the two sevens of $T$. Its image can give a loop at $p$
+in $C$. Label propagation is on the universal cover, where the
+triangles have distinct corners. We record the details about short
+cycles. Every loop or digon in $C$ contains $p$. A loop can arise
+only over a fold with base $p$. It is essential, being the preimage
+of an arc between two branch points. Such a preimage is a circle
+with connected complement, since the other two branch points still
+exchange sheets. To get two parallel edges over one ordinary edge
+both endpoints must be branch vertices, necessarily $p,q$. Two
+different projected edges with the same ends must be the sides of
+a fold by simplicity of $G$. A trip from one side to the other
+around its midpoint changes sheets, so to have coinciding pairs of
+ends at least one of the endpoints must be branched, necessarily
+$p$. There is at most one folded edge at a given base. These
+observations prove the assertions, including distinct corners in
+the universal cover.
+
+Consider a simple edge path on $S$ from $p$ to one end of the root
+followed by the root, avoiding $s_1,s_2,s_3$. Let $F$ be its tree
+preimage in $C$ and $\Gamma=C/F$. Prescribe integers $H_0$ on a
+lift of $F$ through the chosen copy of $p$, negated by $j$ and
+congruent to $\lambda$. The permitted integers are $0,\pm2$ up to
+the first end of the root, with $\pm1$ at its other end. On edges
+of the tree require differences of absolute value one or two.
+On any oriented edge of $C$ let $c$ be the member of $\{1,2\}$
+congruent to the label difference, head minus tail. It is independent
+of lift. A walk in $\Gamma$ has a cost. Sum $c$ on its edges, adding
+at each passage through the contracted vertex the value on the
+departing end minus that on the arriving end. In particular a cycle
+through the vertex, viewed as a path from $x$ to $y$ of $F$,
+has cost
+\[
+                 \sum c - (H_0(y)-H_0(x)).
+\]
+The correction always uses the \emph{same} initial lift. For a
+closed walk of class $z$ the cost is $b(z)$ modulo three, by closing
+along the tree. Cost may equivalently be assigned to the edges by
+adding $H_0$ at tails on the tree and subtracting it at heads there.
+
+\begin{lemma}\label{lem:direction}
+Suppose the following hold along the sequence.
+\begin{enumerate}
+\item There is a primitive class $\alpha$ with a representative of
+bounded length in $\Gamma$. The minimum length of a closed walk in
+$\Gamma$ of class outside $\mathbb Z\alpha$ tends to infinity.
+\item Every simple directed cycle of $\Gamma$ of length at most four
+has nonnegative cost.
+\end{enumerate}
+Then for all sufficiently late terms the prescribed data extend to
+an integer function $H$ on the universal cover of $C$ with differences
+of absolute value one or two on edges, translation by even periods,
+and $H\circ j=-H$.
+\end{lemma}
+
+\begin{proof}
+Take a basis $\alpha,\beta$ and fix $h(\alpha)\in\{0,2,-2\}$
+congruent to $b(\alpha)$. Each simple cycle in $\Gamma$ has cost
+at least its length minus four. Temporarily subtract $1/2$ per edge
+having both ends at distance greater than six from the contracted
+vertex. All simple cycles still have nonnegative cost. Indeed one
+through the vertex that suffers a subtraction has length at least
+fourteen. A cycle avoiding the vertex costs at least half its length.
+
+For simple cycles of class $\pm\alpha$ the discounted cost is at
+least the assigned period of the class. Without a subtraction this
+follows from nonnegativity and congruence. With a subtraction it
+suffices to have cost at least two. The only remaining possibilities
+have length at most three and miss the contracted vertex. A loop
+or digon must meet it. At length three an original cost congruent
+to two is at least five. Also, a simple cycle with class outside
+$\mathbb Z\alpha$ has discounted cost at least two eventually.
+Consequently \emph{any} closed walk of class $\pm\alpha$ has
+discounted cost at least its assigned period. Split into simple
+cycles. If one class is outside $\mathbb Z\alpha$, it pays at least
+two, and otherwise add the individual bounds, since nonzero simple
+classes on a torus are primitive.
+
+Consider any integral collection of directed cycles whose total class
+is $a\alpha$. Its discounted cost is at least $a h(\alpha)$.
+For zero total class use nonnegativity. Otherwise draw parallel
+strands along each used edge and reconnect incoming to outgoing
+strands without crossings at each vertex. There are equally many of
+each, so repeatedly connect adjacent opposite types in the remaining
+cyclic list. This changes neither the total homology nor the additive
+cost. The resulting disjoint simple closed curves have nonzero
+classes all parallel, hence $\pm\alpha$ when nonzero. Following their
+edge walks proves the bound.
+
+It follows that $h(\beta)$ can be chosen real so the period of
+every simple directed cycle is at most its discounted cost. Indeed
+each cycle gives either an upper bound, a lower bound or a condition
+independent of $h(\beta)$. Two conflicting opposite bounds, after
+clearing denominators, would contradict the preceding paragraph.
+
+We can round $h(\beta)$ to the prescribed even residue modulo six
+with error at most three. To see this, the absolute coefficient of
+$\beta$ on a simple cycle is bounded by the length of a bounded
+simple representative of $\alpha$. Such a representative is obtained
+by splitting a bounded walk, using the first hypothesis. Compute
+the intersection number after separating strands on common edges,
+with at most one crossing per common vertex. Further, the minimum
+number of discounted edges on a simple cycle with nonzero $\beta$
+coefficient tends to infinity. Otherwise either the whole cycle has
+bounded length or it stays a bounded distance from the contracted
+vertex. In the latter case its class is a sum of classes of bounded
+walks, by joining each vertex to the contracted point by a shortest
+path. Both are impossible. Thus after rounding we still have the
+required cost bound for the original costs, with strict inequality
+for these cycles.
+
+Translate the prescriptions by $h$. For any directed path between
+prescribed vertices the sum of $c$ is at least the prescribed
+difference. Indeed split at tree visits. For a part off the tree
+apply the cycle inequalities in $\Gamma$, splitting a closed walk
+into simple cycles as necessary. For tree edges the bound holds by
+prescription and congruence. Extend to each vertex by the minimum
+of an initial prescribed value plus the cost $\sum c$ of a directed
+path from it. This integer minimum exists, since a fixed path back
+to a prescribed vertex gives a lower bound. Translation, congruence
+and the inequalities $H(y)-H(x)\le c(xy)$ hold. Applying the reverse
+inequality gives exactly the desired differences.
+
+It remains to impose the reflection law. Average this function
+with its negative composed with $j$, which satisfies the same
+inequalities since $c(jy,jx)=c(x,y)$. Round the average to a nearest
+integer in the prescribed label class. A tie requires a change of
+$\pm3/2$. Only tight inequalities between two ties need attention.
+For a single tie there is slack at least $3/2$, and for two ties
+every positive slack is at least three.
+
+On the tied vertices of $C$ direct an arc from $x$ to $y$ for each
+tight inequality in that direction. There is no directed cycle.
+Such a simple cycle would miss $F$, where all data are integral,
+and have cost equal to its period. This is impossible for zero
+class by positivity and outside $\mathbb Z\alpha$ by strictness.
+For $\pm\alpha$ it would have length at most two, impossible off
+$F$. The involution reverses the arcs and fixes no tie, since at
+a fixed vertex the average equals half an even period, in the
+correct residue as in Section~\ref{sec:width}. Round a source up
+and its paired sink down and remove both. Repeat until done.
+No tight inequality rounds the tail down and the head up. The
+result has all the claimed properties.
+\end{proof}
+
+\subsection{Where short walks can lie}
+
+Choose shortest paths as at the end of Section~\ref{sec:width} and
+write $I$ for the associated tree in $C$. We use pointed limits in
+the elementary sense of agreement on every fixed graph ball, keeping
+all cyclic orders. Such subsequences exist by a diagonal argument,
+since the degrees are bounded. We also keep any marked paths and
+maps of bounded displacement at the base point.
+
+Here are details about the possible limits of $T$. A simple closed
+walk of bounded length bounds a disk for all sufficiently late terms,
+since $w(T)\to\infty$. Its disk has bounded size in terms of its
+perimeter alone. Indeed in any such disk the sum of the interior
+curvatures $6-\deg$ is at most two. If there is a chord split at it
+and use induction on the perimeter. Otherwise a perimeter $k$ with
+some interior vertices satisfies
+\[
+   \sum_{\partial}(4-\deg_{\rm disk})\ge4,\qquad
+   \sum_{\partial}(\deg_{\rm disk}-3)\le k-4 .
+\]
+The first inequality is Euler's formula, and the last sum counts
+the edges on the inner frontier with multiplicity. At each boundary
+vertex the interior neighbors form a path of that length. These
+paths together bound what remains upon deleting the boundary.
+Equivalently, the remaining graph is connected, since the paths at
+successive vertices meet in the third vertex on their shared edge
+and every component touches a path. All its bounded faces are
+triangles. Its outer walk has the indicated length, counting a
+bridge twice. Splitting at repeated vertices gives smaller disks
+and single edges, or the remainder is one vertex. This proves the
+claim by induction. Hence every pointed limit is simply connected.
+It is infinite, since a finite limit would exhaust the original
+connected surfaces. In particular a limit with only degrees six
+is the ordinary triangular lattice, by development, or by propagating
+the equilateral triangles across edges. The equilateral metrics here
+are proper and complete. Between vertices graph distance is at most
+twice metric distance, by moving each chord of a unit triangle onto
+its boundary.
+
+\begin{lemma}\label{lem:near}
+The distance between the two sevens is bounded and their distances
+to $v$ tend to infinity. For any fixed $L$, every nonzero simple
+cycle in $C/I$ of length at most $L$ passes through the contracted
+vertex, and its uncontracted part lies within bounded distance of $p$.
+\end{lemma}
+\begin{proof}
+Use \eqref{eq:width}, which identifies the entire contracted graphs.
+A bounded nonzero simple cycle has to visit the contracted point,
+since otherwise it also occurs in $T$. Its uncontracted part in $T$
+is a walk of length $l\le L$ between points of the collapsed set.
+It cannot return to the same arm, since the arm segment between
+its ends would have length at most $l$. Nor can it touch the rim,
+by connecting via $v$. Thus the endpoints lie on opposite arms,
+at levels $i\le k$ measured from $v$, with $k-i\le l$. Both levels
+must tend to infinity as the walk closed via $v$ is nonzero.
+
+Suppose along a subsequence the first endpoint $x$ is arbitrarily
+far from both sevens. Pass to the lattice limit at $x$. The
+involution has displacement at most $2L$ there, by using the walk
+and part of an arm. It limits to a half-turn, since it is an
+orientation-preserving involution and cannot become the identity
+on any triangle. Use lattice coordinates and the norm whose unit
+ball is the hexagon of edge vectors. This norm on lattice points
+is graph distance, by writing a displacement as a nonnegative
+integer combination of two consecutive unit directions. For fixed
+$r>L$ look on the first arm at the forward displacement $a$ during
+the $r$ steps before level $i$ and $b$ during the $r$ steps after
+level $k$. They lie on one face of the radius-$r$ hexagon, since
+the intervening segment with both included is geodesic. In
+particular $\|a-b\|\le r$. The second arm has displacement $-b$
+on the latter interval. Thus points at levels $i-r$ and $k+r$
+on the respective arms can be joined in at most $r+L$ steps.
+This contradicts the level difference. The indicated arm segments
+exist since the assumption puts $x$ far from both ends.
+
+It follows that $x$ stays a bounded distance from a seven. The
+remaining number $d-i$ of steps on the first arm is bounded by that
+distance, since both sevens have level $d$. The analogous assertion
+holds on the second arm. This proves the locality statement also
+in $C$, by the common complement description and the remaining
+arm segments. Theorem~\ref{thm:width} supplies such cycles with
+$L=9$, proving the first assertion.
+\end{proof}
+
+\subsection{The geometry near the sevens}
+
+Take the limit about $p_1$. We describe its geometry rather
+explicitly to control paths after the change of branch point. It is
+a simply connected Euclidean cone surface with the two sevens, each
+of angle $7\pi/3$, and no other singularities. Write $k$ for their
+metric distance. In particular $k\ge1$, by the embedded open stars
+up to the first edges opposite their centers, or directly by
+developing a shortest segment between the two vertices into the
+triangular lattice. Join them by the shortest geodesic. The limit
+consists of two Euclidean half-strips of width $k$ on this segment,
+and a sector of angle $4\pi/3$ beyond each endpoint, filling the
+remaining angle.
+
+For justification, shortest segments exist by properness. There
+are no geodesic bigons. Two distinct local geodesics bounding a disk
+would require positive total interior curvature by summing the
+angles at the two corners, whereas all interior curvature is
+nonpositive. The same argument excludes a monogon. One can apply
+this to a first simple region between two arcs, trimming common
+parts. The angle assertion follows directly by triangulating the
+disk and summing angles. Thus the shortest segment is unique.
+Shoot perpendiculars on both sides of its interior and fill the
+remaining sectors by rays from the endpoints. They extend
+indefinitely without meeting a singularity, which would give a
+bigon or monogon. This defines a local isometry from the stated
+complete glued surface, by ordinary flat development on the strips
+and sectors. It is a covering, since finite paths lift by continuing
+in local charts and using completeness at an endpoint, and small
+disks lift by their radial segments. Simple connectivity proves the
+description.
+
+The limit of $\tau$ exchanges the endpoints, interchanging strips
+and sectors. Its sole fixed point $s$ is the midpoint of the joining
+segment. Thus $S$ near $p$ limits to the quotient plane with the
+segment folded about $s$. Only this one of the $s_i$ stays at
+bounded distance. In the cover branched at $p,s$ we get an
+annulus. In its universal cover the joining segments form an
+infinite line with successive vertices $p_i$, each representing
+$p$, spaced by $k$. On each side of this line lie half-strips on
+its segments, with a sector of angle $4\pi/3$ between successive
+strips, based at $p_i$. Indeed translation by one segment has
+annulus quotient, and taking also the half-turn $j$ about $p_0$
+gives back the folded plane with the two indicated branch points.
+The angle on each side at $p_i$ is $7\pi/3$.
+
+\input{fig_sector}
+
+Each fixed finite part of this model occurs in the indicated
+covers for all sufficiently late terms. More precisely, a large
+fixed disk about $p$ of the quotient plane containing $s$ occurs
+on $S$ by local agreement on the original balls, keeping the
+involution. One may take a union of faces, enlarging a metric
+neighborhood. Its preimage in $C$ is an annulus, whose core
+represents a primitive class $\alpha$. Indeed the other two
+branch points are in the complementary disk, whose preimage is
+also an annulus. Hence its lift to the universal cover really is
+the strip and sector model on the chosen region. It has a core
+walk of bounded edge length. Lemma~\ref{lem:near} now implies that
+the minimum length of a walk of class outside $\mathbb Z\alpha$
+in $C/I$ tends to infinity. To check this, split a bounded walk
+into simple cycles. On closing the nonzero ones along the two
+short terminal segments of $I$ to $p$, they lie in a fixed annulus.
+
+On each side let $t$ be height in a strip and radial distance in a
+sector. At $t=R>0$, modulo the annulus translation the level has
+length
+\[
+                         k+4\pi R/3 .
+\]
+The two sides are exchanged by $j$. The function $t$ measures
+distance to the line. In a sector call the middle angle $\pi/3$
+central. Its directions make angles at least $\pi$ with both
+directions of the line at that vertex. A point in this angle at
+$p_i$ and one in a central angle at $p_{i'}$, $i\ne i'$, are at
+distance
+\begin{equation}\label{eq:axis}
+                       t_1+|i-i'|k+t_2 .
+\end{equation}
+The path via the line is locally geodesic by these angle bounds
+and globally shortest by absence of bigons in the simply connected
+model. This also applies if either point lies at a line vertex.
+
+\subsection{Choosing the new path}
+
+We give the path construction in detail. It is important to avoid a
+short return between different translates of the chosen path, even
+when the two sevens are adjacent. In what follows all distances used
+for separation can be taken in the edge graph unless a metric
+distance is specified.
+
+Start in the central angle on one side at $p_0$. Take adjacent
+unit lattice directions $e,f$ such that both $e$ and $e+f$ point
+into this closed central angle. Such a choice is possible since
+the angle is $\pi/3$. Take steps $e,f,e,f,\ldots$. All partial sums
+are in the central angle. On this zigzag the labels alternate
+between zero and one particular nonzero label. This follows from
+the triangular lattice labeling, where steps in adjacent directions
+have opposite increments. In particular it avoids the point $s$.
+The reflected zigzag gives the other arm.
+
+The original shortest path in the sphere, followed from $p$ towards
+the root, limits to an infinite graph geodesic ray, passing to a
+subsequence. Indeed any shorter path in the quotient lifts from
+one of the two sevens and ends on the original arm or its mate, a
+contradiction by continuing to $v$. We will join the zigzag to
+this ray far out in the model. For this construction fix a large
+$R$ equal to the radius of an even step of the zigzag. Take the
+last contact of the ray with $t=R$. It exists since the ray eventually
+leaves each compact set. Join the end of the initial zigzag to that
+contact along a shorter of the two level arcs in the quotient.
+Replace the joining arc by an edge walk within distance two, ending
+at the next vertex of the ray, by following the triangles met. Use
+the original ray thereafter. All this changes just a finite initial
+part, so the same choice can be made for all sufficiently late
+finite terms. For precision, only a bounded initial portion can
+ever meet the modified part in the finite terms, by the original
+shortest path property. Erase loops to get a simple path and
+include the root edge. Write $I'$ for its preimage tree in $C$.
+
+We justify two separation properties of this choice.
+\begin{enumerate}
+\item In $C/I'$ the minimum length outside $\mathbb Z\alpha$ still
+tends to infinity.
+\item In the universal cover, a walk of length at most twelve between
+different translates of a lift of $I'$ can occur only between
+points of the initial zigzags within $t\le12$. There the two
+translates differ by a nonzero multiple of $\alpha$.
+\end{enumerate}
+
+For the first property, a walk of bounded length completed along
+$I'$ can be changed to one completed along $I$ using a bounded
+number of extra edges in the fixed annulus. For instance split at
+visits to the contracted vertex. For each resulting path replace
+its closing tree arc by the corresponding old arc on the unchanged
+tails, joining ends in the modified region to $p$ by bounded walks.
+The difference in homology is carried by the fixed annulus. The
+same argument deals with walks avoiding the tree.
+
+For the second property consider first the limiting model. Only
+points close in height can be close in the metric. For the zigzags
+alone the claim follows from \eqref{eq:axis}. At levels near or
+beyond $R$, a short walk cannot reach the opposite side of the
+line. On one side, lengths projected to level $R$ along strip
+verticals and sector radii increase by at most the factor
+$R/(R-D)$ on $t\ge R-D$, for any fixed $D<R$. A nonzero translation
+on that level has length at least $k+4\pi R/3$.
+
+Here are explicit margins for comparing the three parts at the join.
+On the lifted level the arc travels at most $(k+4\pi R/3)/2$.
+All points of the zigzag within bounded distance in height of $R$
+project within bounded length of its joining point, since every
+second step is on the same radial line. The edge approximation to
+the arc adds only a bounded error to its range of projected
+coordinates. Indeed each successive triangle used meets the
+original arc in the same lift. A point of the remaining tail within
+bounded distance in height of $R$ is at most $R+O(1)$ steps along
+the tail from the contact. Its distance in the edge graph from $p$
+is at most $2(R+k)+O(1)$ by going down to the line, and at least
+$R$ has already been traversed. That tail stays at height at least
+$R$ up to the one endpoint adjustment. Thus, for example within
+twenty units of level $R$, the three parts together project to an
+interval of length at most
+\[
+                   (2\pi/3+1)R+O(1).
+\]
+The constants may depend on the fixed limiting surface. The gap to
+a nontrivial translate tends to infinity. This proves separation at
+the join. More generally two tail points at distance at most twelve
+in projection are at most twelve steps apart along the ray. A loop
+of length at most twenty-four at those heights cannot go around
+the annulus, by the same length comparison. These arguments also
+show that loop erasure at the join removes only ordinary detours
+lifting without a change of translate or side, leaving the initial
+zigzags unchanged up to at least $t=R-20$ for large $R$.
+
+Fix such an $R$. For the finite terms any exception to the second
+property with an endpoint in the modified region is detected in
+the pointed limit. Indeed the other endpoint is then at bounded
+distance from $p$, so that the whole comparison, including its tree
+closure, is in a fixed ball, using shortestness on the old tails.
+If both endpoints lie on the unchanged tails, first close by $I$.
+Whenever that closure has nonzero class the locality argument of
+Lemma~\ref{lem:near} applies. To see this also for walks meeting
+$I$ internally, split at tree visits and then at repetitions.
+A nonzero part requires bounded distance to $p$, and the entire
+connecting walk has bounded length. If the old closure is zero and
+the endpoints are on the same arm, the new closure is identical
+in homology. For opposite arms one must also rule out a short
+connection with \emph{zero} old closure that changes class upon
+replacement. We give that check next.
+
+In fact there is no bounded walk in $C$ between the two old arms
+at unbounded distance from $p$. Projecting to $S$, the arms agree,
+so the walk closed by the short intervening portion of the original
+path exchanges sheets. The intervening portion has bounded length
+by shortestness, including a bounded allowance at the root. We
+explain why such a sheet change cannot occur.
+
+In $T$, at points going far from $p_1,p_2$ the only possible pointed
+limits are the ordinary triangular plane and the plane with the
+single degree-four vertex $v$. The latter is the equilateral cone
+of angle $4\pi/3$, by the same ray development as above. At points
+also far from $v$, if the displacement by $\tau$ stays bounded,
+the local half-turn argument of Lemma~\ref{lem:near} gives the
+same contradiction along the shortest arms. Thus on such an arm
+the quotient is locally just the triangular plane on every fixed
+ball, and the cover $C$ there is two separate sheets. At bounded
+distance from $v$ the quotient of the limiting cone by its half-turn
+is a cone of angle $2\pi/3$. After removing the central disk and
+closing up the root it is still a plane topologically, carrying no
+branch point of $C$. Again the two sheets are separate on every
+fixed neighborhood. In both cases the two lifts of the same short
+segment of the old path cannot be joined by a bounded walk. This
+proves the required check and the two properties.
+
+\subsection{Completing the prescription}
+
+Choose the path of zeros and selected nonzeros as in
+Lemma~\ref{lem:zero}, with the following initial condition. Keep
+the first one hundred steps of the alternating zigzag exactly,
+ending at $z=50(e+f)$. On this part prescribe zero and the
+congruent member of $\{2,-2\}$ alternately. On the rest of the
+arc use the auxiliary graph starting at $z$. Include just the
+successive zeros $a(e+f)$ for $50\le a\le60$ for the next twenty
+steps, then include all zeros at distance at most one from the
+remaining arc as before. This graph still connects to the target,
+using the indicated straight chain and then the clique argument.
+
+All the stars needed for this application are ordinary, and zero
+versus nonzero is well defined there. Indeed a different lift within
+distance three, or another branch point that close, would contradict
+the second separation property exactly as in Section~\ref{sec:width}.
+The first step of the auxiliary path has to be along the straight
+chain. Its two choices, $z+e,z+f$, are both nonadjacent to the
+previously selected vertex $z-f$. No later choice can conflict with
+the fixed initial part. To check this, the successive zeros on the
+straight part have metric separation $\sqrt{3}$, and only
+consecutive ones can have a common neighbor. From the second step
+on, a common neighbor of two consecutive zeros is already at
+distance greater than one from the fixed nonzeros. The unrestricted
+part beyond $60(e+f)$ stays at radius at least $60\sqrt{3}-O(1)$
+in this initial neighborhood. More explicitly along the straight
+continuation the radii never decrease, and at the join they are
+at least $R-20$. In the finite terms a return within bounded
+distance to the initial part would already occur in the limit.
+This proves that the choice procedure works with the prescribed
+start.
+
+The resulting path is simple. In the auxiliary part no chosen
+vertex can occur at two steps by shortestness, and the root is
+reached only at the end by the root rules. Its lift and the lift
+of its reflection, joined at $p$, with the two root edges, give
+the required tree $F$. Give its zeros value zero, its selected
+vertices values in $\{2,-2\}$ and its other root ends values in
+$\{1,-1\}$ as dictated by $\lambda$. These prescriptions have the
+required differences on the tree. In the universal cover the chosen
+lift of $F$ stays within distance two of the chosen lift of $I'$.
+Indeed the zero vertices are within one and the intervening choices
+within two. The lifts are consistent on each such edge by separation
+of translates. At the start we use exactly the initial zigzags.
+
+A simple cycle of length $l$ through the contracted point of $C/F$
+can therefore be closed via $I'$ at cost at most $l+4$ in length,
+with unchanged homology. A cycle avoiding that point can simply
+be projected. Also $\alpha$ has a bounded representative from the
+fixed annulus. This proves the first hypothesis of
+Lemma~\ref{lem:direction}. For the second, on a contractible cycle
+cost is a multiple of three and is at least $l-4$. Negative cost
+would require a single edge between opposite selected values,
+excluded by independence, including on the central zigzags.
+
+For a nonzero simple cycle of length at most four going through
+the contracted point, the second separation property puts both ends
+of the corresponding walk on central zigzags at distinct line
+vertices. A nonzero prescribed value there has $t\ge1$.
+If the prescribed difference is two, \eqref{eq:axis} gives length
+at least two. For difference four it gives at least three. Equality
+at three would be a shortest path via the line, passing through
+a lift of $p$ internally. This is impossible for a simple cycle
+after contraction. Thus the cost is nonnegative in all cases.
+
+Lemma~\ref{lem:direction} now supplies $H$. On each lifted triangle
+the differences of absolute value one or two force three consecutive
+integers, so parity gives the required invariant binary coloring,
+including on triangles at a fold. The constructed path of binary
+zeros reaches one end of the root, whose other end has binary
+color one. The return argument of Section~\ref{sec:width} gives a
+forbidden word. This contradiction proves Theorem~\ref{thm:thin}.
+\hfill$\square$
