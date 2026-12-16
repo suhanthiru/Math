@@ -82,7 +82,8 @@ def verify(file,hosts):
             masks=struct.unpack_from('<%di'%n,spot.data,offset);offset+=4*n
             for h in masks:
                 v=struct.unpack_from('<%di'%r,spot.data,offset);offset+=4*r
-                dx=struct.unpack_from('<%di'%r,raw,at);at+=4*r
+                width=data.get('width',4)
+                dx=struct.unpack_from('<%d%s'%(r,{4:'i',8:'q'}[width]),raw,at);at+=width*r
                 row=tuple(1000*x+y for x,y in zip(v,dx))
                 for f in {encode(decode(h),tuple(range(k))+p) for p in permutations(range(k,(7+k)//2))}:
                     scale,old=spot.lookup[k][f]

@@ -11,14 +11,15 @@ def emit(name,factors,w,info):
         off+=4*n*d
         assert V.shape==base.shape
         delta=np.rint(V*5.e10).astype('i8')-base
-        assert abs(delta).max()<2**31,abs(delta).max()
-        stream.extend(delta.astype('<i4').tobytes())
+        assert abs(delta).max()<2**55
+        stream.extend(delta.astype('<i8').tobytes())
     assert off==len(b)
     z=zlib.compress(stream,5)
     print("Packed factor adjustment",len(z))
     Path(name+'.z').write_bytes(z)
     record=dict(info)
     record['shift']=[0,0,0]
+    record['width']=8
     record['factors_sha256']=hashlib.sha256(z).hexdigest()
     record['delta']={str(int(k)):round(float(f)*1.e11) for k,f in zip(values,w,strict=True)}
     Path(name+'.json').write_text(json.dumps(record,separators=(',',':')))

@@ -1,0 +1,138 @@
+\section{Rigidity with only split extensions}\label{sec:rigid}
+
+Here we classify an unbounded family of equality cases. It will be useful
+to distinguish the law $y$ defining the reference from the actual
+conditional law of $x$ on the reference. They need not agree, even at
+equality.
+
+\begin{theorem}\label{th:rigid}
+Under the hypotheses of Theorem~\ref{th:sync}, suppose every pure
+colour belongs to $T$. Then the template with law $x$ is an ordered
+sequence of balanced cyclic layers, with alternating signs. Each layer
+has the same mass in each of the three classes. Between different classes
+the earlier layer dictates the orientation, within a layer its own sign
+does so, and there are no arrows within classes. A triple is accepted
+precisely when it contains neither an isolated vertex nor an out-fork.
+Consecutive layers of equal sign can be combined.
+\end{theorem}
+
+\paragraph{Pair completion sets.}
+Write $A,B,C$ for the three base classes starting at $T_i$, and
+$A_{\le a},A_{>a}$ and so on for the sets from Theorem~\ref{th:sync}.
+For $v,w$ split put $N(v,w)=\{j\in T:A(v,w,j)=1\}$. A pair in
+$S_i$, with parameters $a\le b$, has precisely the following alternatives.
+\begin{align}
+ P(a,b)&=A_{\le b}\cup B_{>a},\nonumber\\
+ Q(a,b)&=C\cup (B_{>a}\cap B_{\le b}).\label{eq:PQ}
+\end{align}
+For $v\in S_i,w\in S_{i+1}$ with respective parameters $a,b$ the only
+possibility is
+\begin{equation}\label{eq:crossN}
+ N(v,w)=A\cup B_{>\max(a,b)}\cup C_{\le b}.
+\end{equation}
+Indeed the same-choice argument in Theorem~\ref{th:reference} forces
+$P$ if $N$ misses $C$, and $Q$ otherwise. For different choices,
+$N$ cannot miss $A$ or $C$. Missing $A$ requires $N_C=C$ and
+$N_B=B\setminus(R_v\cap R_w)$. The latter contains both $B_{>a}$
+and $B_{\le b}$, whereas it must be contained in one of them.
+If either contains the other, their nonempty intersection is forbidden
+by $N_C=C$. Missing $C$ requires $N_A=A$, forcing $N_B\subseteq B_{>a}$,
+too small since $a>\max(0,a-b)$. In the remaining case, avoiding
+$A_{\le a}$ gives a strict inequality in the last estimate of that proof,
+since $0<a,b<1$. Equality now forces \eqref{eq:crossN}.
+
+\paragraph{A loss within each split class.}
+For a triple of split colours to be an edge the three $N$ sets of its
+pairs must have empty intersection. This follows by adjoining a member
+of the intersection. In particular, two slots from $S_i$ and one from
+$S_{i+1}$ never form an edge. In case $P$ all three sets meet in
+$A_{\le b}$, and in case $Q$ they meet in an initial segment of $C$.
+Two slots in $S_i$ and one from $S_{i-1}$ cannot form an edge if their
+within-class choice is $Q$, since then all three sets contain $C$.
+
+Let $\lambda$ be the total split mass. The case $\lambda=0$ is immediate,
+so assume $0<\lambda<1$. Write $s,z$ for the conditional laws on
+the split and pure colours, so $x=\lambda s+(1-\lambda)z$. By
+Theorem~\ref{th:sync} these laws each have class totals $1/3$, and
+the three conditional parameter distributions on $S_i$ coincide.
+Write $\mathbb E_i$ for expectation over independent draws in $S_i$
+from $s$ conditioned there. Let $q(v,w)$ be the indicator of choice
+$Q$ in \eqref{eq:PQ}, including on the diagonal, and put
+\[
+ d(v)=\mathbb E_{w\mid i}\left[q(v,w)
+ \left(\mathbf1_{a_w<a_v}+\tfrac12\mathbf1_{a_w=a_v}\right)\right].
+\]
+Write $D(u,v,w)=5/9-A(u,v,w)$ for probability laws, extending by
+trilinearity. Counting the loss relative to the reverse cyclic rule on
+the $S_i$ gives
+\begin{align}
+ 27D(s,s,s)
+ &\ge\sum_i\left(3\mathbb E_i q(v,w)
+                   -\mathbb E_i A(v,w,u)\right)
+ \ \ge\ 3\sum_i\mathbb E_i d(v)^2.\label{eq:star}
+\end{align}
+The second inequality is strict if any $Q$ occurs. Here are details.
+On a triple in $S_i$ let $k$ count the $Q$ pairs. When $k=0$ a
+common initial segment of $A$ forbids the edge. The loss
+$k-A(v,w,u)$ is therefore nonnegative, and at least one when $k\ge2$.
+Order the three draws by parameter, breaking ties by independent
+continuous random numbers. The indicator that the largest draw has
+both incident pairs of type $Q$ is bounded by this loss. Its mean is
+three times the mean square of the conditional probability of a $Q$
+pair to a smaller draw, conditional on the colour and its tie-breaker.
+Averaging out the tie-breaker and applying Jensen gives the last bound
+in \eqref{eq:star}.
+
+A $Q$ loop gives strictness on three copies of that colour. Otherwise
+choose a $Q$ pair $v,w$ with parameters $a\le b$, and take the triple
+$v,v,w$ with $v$ of parameter $a$. For $a<b$ the set
+$B_{>a}\cap B_{\le b}$ lies in the three completion sets, so the loss
+is two. For $a=b$ the loss is at least one and the indicator has
+conditional mean $1/3$. These events have positive probability.
+
+\paragraph{The mixed terms.}
+Write $Z_i(a)=3z(T_i^{\le a})$ and $d_i^*(a)=Z_i(a)-Z_{i+1}(a)$.
+Using the maximum-link description with the new masses gives
+\begin{equation}\label{eq:oneS}
+ 27D(s,z,z)=\sum_i\mathbb E_i d_i^*(a_v)^2 .
+\end{equation}
+In fact the two variable nonloop masses in that description become
+$Z_i(a_v)$ and $1-Z_{i+1}(a_v)$. For the other mixed term,
+\begin{equation}\label{eq:twoS}
+ 27D(s,s,z)=2\sum_i\mathbb E_i d(v)d_i^*(a_v).
+\end{equation}
+To see this, temporarily use $P$ on every within-class pair. For
+independent parameters $a,b$ with their common distribution, put
+$m=\min(a,b)$ and $M=\max(a,b)$. The within-class contribution to
+$27A(s,s,z)$ from $S_i$ is
+$\mathbb E[1+Z_i(M)-Z_{i+1}(m)]$. The two ordered cross contributions
+from $S_i,S_{i+1}$ give $2\mathbb E[2-Z_{i+1}(M)+Z_{i+2}(b)]$.
+Summing gives $15$, by $Z_i(m)+Z_i(M)=Z_i(a)+Z_i(b)$.
+Replacing a $P$ by a $Q$ lowers the corresponding summand by
+$d_i^*(M)$. Symmetry, with half weight on ties, proves \eqref{eq:twoS}.
+
+Since $D(z,z,z)=0$, expanding the cubic gives the sum of squares
+\begin{equation}\label{eq:rigiditySOS}
+ 27D(x,x,x)\ \ge\
+ 3\lambda\sum_i\mathbb E_i
+ \left((1-\lambda)d_i^*(a_v)+\lambda d(v)\right)^2 .
+\end{equation}
+The inequality is strict if any $Q$ occurs. At equality all choices
+are $P$, and all $Z_i(a)$ coincide at each split parameter $a$. Equality
+in the first inequality in \eqref{eq:star} then forces every possible
+reverse cyclic triple on the split colours, while all same-class triples
+are forbidden by their common initial segment. This includes repeated
+slots.
+
+\paragraph{Recovering the layers.}
+Use the original three classes on $T$ and place $S_i$ in class $i+2$.
+Cut $T$ at all distinct split parameters. Insert the split colours
+at $a$ immediately after the base interval ending at $a$. Give the
+base intervals the forward sign and the inserted sets the reverse
+sign. Their class masses are equal by the equalities of $Z_i$ and
+Theorem~\ref{th:sync}. Within the two sorts of layers the rule is already
+proved. For one split slot the rule agrees with Lemma~\ref{lem:links}.
+For two split slots from $S_i$ the completion set in $T$ is $P$.
+For slots from $S_i,S_{i+1}$ it is \eqref{eq:crossN}, as follows
+by testing the third class and the two possible repeated classes.
+This proves the theorem. \hfill$\square$

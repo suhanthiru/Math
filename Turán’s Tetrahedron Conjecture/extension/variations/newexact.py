@@ -14,7 +14,9 @@ def extra(file):
     assert digest(packet)==data['factors_sha256']
     print('Factor deltas',digest(packet))
     adjustments=zlib.decompress(packet.read_bytes())
-    rows=subprocess.Popen([here/('rows'+ext),src/'cert.bin',src/'hosts.txt',here/'rows.bin'],stdin=subprocess.PIPE,cwd=here)
+    width=data.get('width',4)
+    assert width in (4,8)
+    rows=subprocess.Popen([here/('rows'+ext),src/'cert.bin',src/'hosts.txt',here/'rows.bin',str(width)],stdin=subprocess.PIPE,cwd=here)
     rows.stdin.write(adjustments);rows.stdin.close()
     return rows
 def verify(file):

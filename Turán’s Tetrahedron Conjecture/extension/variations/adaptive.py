@@ -16,7 +16,7 @@ class Grow:
         z=self.state
         assert all(q>=self.primary for q in extra)
         extra=[int(h) for h in extra if h not in self.extra]
-        if not extra and self.cache is not None:return
+        if not extra and self.cache is not None and hasattr(self,'n'):return
         self.extra+=extra
         sel=np.r_[np.arange(self.primary),np.array(self.extra,int)]
         self.n=k=len(sel)

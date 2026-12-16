@@ -22,8 +22,11 @@ def solve(piv,y):
         if j not in piv:return None
         a,b=piv[j];y^=a;z^=b
     return z
+@lru_cache(None)
+def table_rows():
+    return list(tab())
 def check(recs):
-    rows=list(tab())
+    rows=table_rows()
     for i,s in sorted(recs.items()):
         i=int(i);_,lb,b=rows[i];u=set(span(b))
         assert len(s)>=lb
@@ -35,7 +38,7 @@ def check(recs):
             assert goal in u,(i,y,z,goal)
 def linear(i):
     """Span the dual slice space by at most six rank-one 3x3 matrices."""
-    s=list(tab())[i][2];b=perp(s)
+    s=table_rows()[i][2];b=perp(s)
     p=[x for x in range(1,512) if rank(x)==1]
     from_vec={v:next((x,y)for x in range(1,8)for y in range(1,8) if v==sum(y<<(3*j)for j in bits(x)))for v in p}
     for t in range(7-len(b)):
@@ -80,5 +83,6 @@ if __name__=='__main__':
     if '--build'in sys.argv:build()
     s={int(p.stem):json.loads(p.read_text())for p in DATA.glob('*.json')}
     check(s);print({i:len(t)for i,t in sorted(s.items())})
+
 
 

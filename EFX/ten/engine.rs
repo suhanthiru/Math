@@ -124,6 +124,20 @@ impl Engine {
                 eng.priority(c);
             }
             eng.old_facts(c);
+            if flags & 8192 != 0 {
+                // Also make the LP separation honor graph and priority clauses.
+                // Boolean priority clauses are discharged before choosing the
+                // comparison that witnesses each remaining disjunction.
+                let graph = eng
+                    .clauses
+                    .split(|&t| t == 0)
+                    .filter(|cl| !cl.is_empty() && !cl.contains(&1))
+                    .map(|cl| cl.to_vec())
+                    .collect::<HashSet<_>>();
+                let mut graph = graph.into_iter().collect::<Vec<_>>();
+                graph.sort();
+                eng.failures.extend(graph);
+            }
         }
         if flags & 1 != 0 {
             for i in 0..4 {
@@ -251,6 +265,9 @@ impl Engine {
         }
     }
     fn block(&mut self, a: B) {
+        self.block_as(a, None)
+    }
+    fn block_as(&mut self, a: B, given: Option<usize>) {
         assert!(self.used.insert(a));
         let mut terms = Vec::with_capacity(16);
         let mut compare = a;
@@ -258,7 +275,14 @@ impl Engine {
         if let Some(c) = self.core {
             for i in 0..4 {
                 let mut insist = c.rule != 7 && c.score(a).is_some_and(|j| c.require(i, j, a));
-                if self.flags & 4096 != 0 && a[i] != c.base[i] {
+                if let Some(p) = given {
+                    if p & (1 << i) != 0 {
+                        assert_ne!(a[i], c.base[i]);
+                        insist = true;
+                        floors |= 1 << i;
+                        compare[i] = c.base[i];
+                    }
+                } else if self.flags & 4096 != 0 && a[i] != c.base[i] {
                     let value = |b: usize| {
                         bits(b)
                             .map(|x| self.model[i][x.trailing_zeros() as usize])
@@ -293,7 +317,7 @@ impl Engine {
                         .unwrap()
                 }
                 for g in bits(low) {
-                    if !r.dominates(a[i], b - g) {
+                    if !r.dominates(compare[i], b - g) {
                         raw.push(b - g)
                     }
                 }
@@ -596,7 +620,12 @@ pub unsafe extern "C" fn initiate(e: *mut Engine, menu: *const c_char, n: usize)
             }
         }
         if !e.used.contains(&a) {
-            e.block(a)
+            let mask = if line.len() == 11 {
+                Some(usize::from_str_radix(&line[10..], 16).unwrap())
+            } else {
+                Some(0)
+            };
+            e.block_as(a, mask)
         }
     }
     if n > 0 && e.core.is_none() {
@@ -604,6 +633,38 @@ pub unsafe extern "C" fn initiate(e: *mut Engine, menu: *const c_char, n: usize)
     } else {
         e.theory();
     }
+}
+#[no_mangle]
+pub unsafe extern "C" fn seedcuts(e: *mut Engine, data: *const i64, n: usize) {
+    let e = &mut *e;
+    let mut values = std::slice::from_raw_parts(data, n).iter().copied();
+    while let Some(row) = values.next() {
+        let i = row as usize;
+        let size = values.next().unwrap();
+        let mut cl = Vec::new();
+        let mut proof = Vec::new();
+        for _ in 0..size {
+            let w = values.next().unwrap();
+            let a = values.next().unwrap() as usize;
+            let b = values.next().unwrap() as usize;
+            assert!(w > 0 && i < 4 && a < 1024 && b < 1024 && a != b);
+            let id = e.lit(i, a, b);
+            cl.push(-id);
+            proof.push((
+                w,
+                Rel {
+                    plus: a,
+                    minus: b,
+                    key: id,
+                },
+            ));
+        }
+        if !cl.contains(&1) {
+            e.add(&cl);
+            e.conflicts.push((i, proof));
+        }
+    }
+    e.theory();
 }
 #[no_mangle]
 pub unsafe extern "C" fn refine(e: *mut Engine, truth: *const i32, n: usize, cap: usize) -> i32 {

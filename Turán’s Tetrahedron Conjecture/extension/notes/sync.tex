@@ -1,0 +1,79 @@
+\section{Synchronizing the equality links}\label{sec:sync}
+
+Keep the notation of Theorem~\ref{th:reference}. Restrict to the
+positive support of $x$, assumed to contain $T$ and be contained in $S$.
+Assume $x$ stationary there and $p(x)=5/9$. Write the classes of $T$ as
+$T_i$, with all class indices taken modulo three in forward order. We
+call $v$ \emph{pure} when $R_v$ is a whole class, and \emph{split}
+otherwise. The characterization in Lemma~\ref{lem:links} makes this
+dichotomy exhaustive. For split $v$ write $i(v)=i$, $a_v=a\in(0,1)$
+when $(A,B,C)=(T_i,T_{i+1},T_{i+2})$ there. These two parameters are
+determined by $R_v$. Write $S_i$ for the split colours with $i(v)=i$.
+
+\begin{theorem}\label{th:sync}
+Each class $T_i$ can be ordered and represented as consecutive intervals
+in $(0,1]$ of lengths $3y_u$ so that, writing $T_i^{\le a}$ and
+$T_i^{>a}$ for the initial and final sets of lengths $a,1-a$,
+\[
+ R_v=T_i^{>a_v}\cup T_{i+1}^{\le a_v}
+ \qquad(v\in S_i).
+\]
+All the displayed cuts are at interval boundaries. For each $0<a<1$,
+$\sum_{v\in S_i,\ a_v=a}x_v$ is independent of $i$. The $x$-mass
+of pure colours with $R_v=T_i$ is also independent of $i$.
+Consequently $y$ is a convex combination of uniform laws on cyclic
+cores stationary on the entire support of $x$.
+\end{theorem}
+
+\begin{proof}
+There was no slack in either step of Theorem~\ref{th:reference}.
+Every pair $v,w$ has equality in \eqref{eq:two-links}, including $v=w$,
+and each $u\in T$ satisfies
+\begin{equation}\label{eq:balanceR}
+ \sum_{v:u\in R_v}x_v=1/3.
+\end{equation}
+For $v\in S_i$ put $E_v=T_i\setminus R_v$, $F_v=T_{i+1}\cap R_v$.
+Both have $\mu$-mass $a_v$, with $\mu=3y$.
+The sets $E_v$ for a fixed $i$ are nested. Indeed in the same-choice
+case of the proof of \eqref{eq:two-links}, both alternatives used
+$|A\cap R_v\cap R_w|\le\min(1-a_v,1-a_w)$, which must be tight.
+
+On the probability space $T_i$ with measure $\mu$ define
+\[
+  U_i=\sum_{v\in S_i}x_v\mathbf1_{E_v},\qquad
+  V_i=\sum_{v\in S_{i-1}}x_v\mathbf1_{F_v}.
+\]
+By \eqref{eq:balanceR}, $U_i-V_i$ is constant. Nested sets maximize
+the variance of a positively weighted sum of indicators of prescribed
+masses. Indeed each intersection has measure at most the smaller
+mass, and equality in the total forces equality for each pair.
+Thus
+\[
+  \operatorname{Var} U_i=\operatorname{Var} V_i
+  \le\operatorname{Var} U_{i-1}.
+\]
+All these inequalities around the cycle are equalities. So the $F_v$
+within each class are nested as well. Since all sets used have
+mass strictly below one, both $U_i$ and $V_i$ have minimum zero, even
+for empty sums. Hence $U_i=V_i$. Sort $T_i$ by this common value in
+decreasing order. Every set in either sum is initial, because
+membership in a nested family with positive coefficients is unchanged
+within a level set of its sum.
+
+In these interval representations $V_i$ has the same profile as
+$U_{i-1}$, both being sums of initial intervals with the same lengths
+and coefficients. The downward jumps of the common profile give the
+claimed equalities by split size. The assertion on pure masses follows
+from \eqref{eq:balanceR} and $U_i=V_i$. Finally choose one common
+uniform coordinate in $(0,1]$ and use the colour containing that
+coordinate in each class. The three form a cyclic core. Each split
+link has one loop and exactly two cross pairs on this transversal,
+as does every pure link. Thus the uniform law on the core has degree
+$5/9$ at every colour. Averaging these core laws gives $y$.
+\end{proof}
+
+For instance a split colour forces at least three split colours and at
+least two base colours in every class. Hence at least nine colours
+are required in this case. The proof uses the equality hypotheses.
+In general one cannot infer the existence of a stationary cyclic core
+from the existence of a cyclic subtemplate.

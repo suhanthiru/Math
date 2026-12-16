@@ -1,0 +1,10 @@
+[
+ "result 210 1062402 profiles 85630 raw 22425 leaves 8bc16ea4719a4681 pairnodes 12024225 3adcf4b9dd95cf77 open 0 models 0 exhaustive true",
+ "Stat { spaces: 5408, visits: 29704067, full: 16574500, ok: 1424379, pairs: 2318861, open: 0, sat: 0, digest: 17000664422294782677 }",
+ "result 240 521613 profiles 10824 raw 391 leaves f6a1416bfe74992d pairnodes 242374 ca31429cff7754d1 open 0 models 0 exhaustive true",
+ "Stat { spaces: 5408, visits: 27296986, full: 13625688, ok: 1133960, pairs: 1999409, open: 0, sat: 0, digest: 9992423501912768893 }",
+ "result 241 205045 profiles 2352 raw 761 leaves 4c8863977af060df pairnodes 96856 bd87663a3942db16 open 0 models 0 exhaustive true",
+ "result 363 5036740 profiles 46658 raw 15554 leaves 47d4ddd38caa2699 pairnodes 69933 0c944333a90fe7a4 open 0 models 0 exhaustive true",
+ "result 400 67764 profiles 2294 raw 400 leaves 4daefc23edd3fc72 pairnodes 1833 be2e6150a1e581ef open 0 models 0 exhaustive true",
+ "result 409 8644 profiles 1330 raw 68 leaves edc75b8198a73715 pairnodes 525908 ca3fe62a006f82f4 open 0 models 0 exhaustive true"
+]

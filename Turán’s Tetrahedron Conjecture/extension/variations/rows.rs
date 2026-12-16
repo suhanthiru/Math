@@ -9,6 +9,11 @@ const S:I=50_000_000;
 fn next(a:&mut &[u8])->i32{
     let b=i32::from_le_bytes(a[..4].try_into().unwrap());*a=&a[4..];b
 }
+fn adjustment(a:&mut &[u8],width:usize)->I{
+    if width==4 {return next(a) as I;}
+    assert_eq!(width,8);
+    let b=i64::from_le_bytes(a[..8].try_into().unwrap());*a=&a[8..];b as I
+}
 fn choose(n:usize,k:usize)->usize{
     (1..=k).fold(1,|a,i|a*(n+1).saturating_sub(i)/i)
 }
@@ -65,7 +70,7 @@ fn plans(k:usize)->Vec<(Pattern,Pattern)>{
     p
 }
 impl Table{
-    fn build(k:usize,blocks:usize,base:&mut &[u8],delta:&mut &[u8])->Self{
+    fn build(k:usize,blocks:usize,base:&mut &[u8],delta:&mut &[u8],width:usize)->Self{
         let m=(7+k)/2;
         let p=plans(k);
         let den=p.len() as I*S*S;
@@ -84,7 +89,7 @@ impl Table{
             let n=next(base) as usize;
             let d=next(base) as usize;
             let labels:Vec<_>=(0..n).map(|_|next(base) as u64).collect();
-            let v:Vec<_>=(0..n*d).map(|_|next(base) as I*1000+next(delta) as I).collect();
+            let v:Vec<_>=(0..n*d).map(|_|next(base) as I*1000+adjustment(delta,width)).collect();
             assert!(labels.iter().all(|&h| (h as usize)<nflags&&h as usize&mask==sigma));
             let start=entries.len();
             let mut aut=vec![];
@@ -147,9 +152,10 @@ fn main(){
     let mut changes=Vec::new();
     std::io::stdin().read_to_end(&mut changes).unwrap();
     let mut d=changes.as_slice();let mut b=&base[40960..];
-    let tables=[Table::build(1,1,&mut b,&mut d),
-                Table::build(3,2,&mut b,&mut d),
-                Table::build(5,23,&mut b,&mut d)];
+    let w=args.get(4).map(|v|v.parse::<usize>().unwrap()).unwrap_or(4);
+    let tables=[Table::build(1,1,&mut b,&mut d,w),
+                Table::build(3,2,&mut b,&mut d,w),
+                Table::build(5,23,&mut b,&mut d,w)];
     assert!(b.is_empty() && d.is_empty());
     assert_eq!(tables.each_ref().map(|g|g.plans.len()),[70,105,21]);
     let mut out=BufWriter::new(File::create(&args[3]).unwrap());

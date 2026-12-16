@@ -17,6 +17,15 @@ def demand(b,why):
     if not b: raise ArithmeticError(str(why))
 def qstr(n):
     return n.to_bytes(16,'little',signed=True)
+def aligned(buf):
+    """Allocate a 16-byte-aligned i128 input or output buffer for Rust."""
+    n=buf if isinstance(buf,int) else len(buf)
+    mem=c.create_string_buffer(n+15)
+    offset=(-c.addressof(mem))%16
+    arr=(c.c_char*n).from_buffer(mem,offset)
+    demand(c.addressof(arr)%16==0,'alignment')
+    if not isinstance(buf,int):c.memmove(arr,buf,n)
+    return arr
 def tofixed(x,scale):
     p,q=float(x).as_integer_ratio()
     demand(scale%q==0,("not exact dyadic",x,scale))
@@ -106,8 +115,8 @@ def check_mul(lib):
     pairs=list(it.product(vals,repeat=2))+[(r.randrange(1-2*ONE,2*ONE),r.randrange(1-2*ONE,2*ONE)) for _ in range(8192)]
     x=b''.join(qstr(a) for a,b in pairs);y=b''.join(qstr(b) for a,b in pairs)
     target=b''.join(qstr((1 if a*b>=0 else -1)*(abs(a*b)//ONE)) for a,b in pairs)
-    res=c.create_string_buffer(len(target))
-    lib.checkmul(len(pairs),x,y,res)
+    res=aligned(len(target))
+    lib.checkmul(len(pairs),aligned(x),aligned(y),res)
     demand(target==res.raw,'qmul test')
 def unions(s):
     """Use bitmasks for each subset pair J,K with J union K full."""
@@ -178,6 +187,7 @@ class Table:
         self.products=np.array(self.dag,np.uint32)
         self.po=np.array(po,np.int32)
         self.raw=b''.join(terms)
+        self.terms=aligned(self.raw)
         self.eo=np.cumsum([0]+list(map(len,cells)),dtype=np.int32)
         self.cells=np.array(sum(cells,[]),np.int32)
         self.groups=[unions(s) for s in range(1,5)]
@@ -186,11 +196,11 @@ class Table:
     def chunk(self,s,packed):
         demand(len(packed)%112==0,'bytes')
         p=len(packed)//112
-        z=c.create_string_buffer(16*self.nc)
+        z=aligned(16*self.nc)
         g=self.groups[s-1]
         ok=self.lib.moment(p,self.nc,self.d2//2,len(g),len(self.po)-1,len(self.dag),
-                           packed,g.ctypes.data,self.products.ctypes.data,self.po.ctypes.data,
-                           self.raw,self.eo.ctypes.data,self.cells.ctypes.data,z)
+                           aligned(packed),g.ctypes.data,self.products.ctypes.data,self.po.ctypes.data,
+                           self.terms,self.eo.ctypes.data,self.cells.ctypes.data,z)
         demand(ok==0,('native',ok))
         data=z.raw
         return [int.from_bytes(data[i:i+16],'little',signed=True) for i in range(0,len(data),16)]

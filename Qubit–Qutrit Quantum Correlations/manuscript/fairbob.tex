@@ -1,0 +1,353 @@
+\section{One uniform qutrit distribution}\label{sec:fairbob}
+We now give a counterpart on Bob's side to the sufficient
+condition of Zhang and Qian on Alice. This result only requires
+knowing one marginal measurement distribution.
+
+\begin{theorem}\label{thm:fairbob}
+If either qutrit measurement has a uniform law then $G\ge0$.
+For nonproducts with $xz\ne0$ one has $G>0$.
+More precisely, suppose $Q$ has a uniform law $p$ and let
+$b_*=\max_i q_i$ for the law $q$ of $R$. Then
+\begin{equation}\label{eq:fairg}
+ G\ \ge\
+ \begin{cases}
+  \dfrac{79}{58800}\,V_{XQ},&b_*\le11/16,\\[4pt]
+  \dfrac{13}{3600}\,V_{ZR},&b_*\ge11/16.
+ \end{cases}
+\end{equation}
+At the common endpoint both bounds hold. Either ordering
+of the settings is allowed.
+\end{theorem}
+
+The proof changes the direction of an asymmetric Fisher
+information estimate. The first estimate is sharp at
+the uniform pair of laws.
+\begin{theorem}\label{thm:fairslope}
+For any qutrit marginal $\beta$ with the $Q$ law uniform and
+any traceless Hermitian tangent $Y$ supported on $\beta$,
+\begin{align}
+ \mathcal K_\beta(Y)&\ge V_R(Y)+\frac{2}{3+9b_*} V_Q(Y),
+                            \label{eq:fairslope}\\
+ \mathcal K_\beta(Y)&\ge V_Q(Y)+\tfrac29 V_R(Y)
+               \qquad (b_*\ge11/16). \label{eq:revslope}
+\end{align}
+At $b_*=1/3$ the coefficient $1/3$ of $V_Q$ in
+\eqref{eq:fairslope} is optimal, even restricting to
+faithful states.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fairbob} assuming Theorem~\ref{thm:fairslope}]
+For $b_*\le11/16$ the coefficient of $V_Q$ is at least $32/147$.
+Apply \eqref{eq:fairslope} to $Y=K_X$ and conclude as in the
+proof of Theorem~\ref{thm:qrmarginal}. For $b_*\ge11/16$
+use \eqref{eq:revslope} on $Y=K_Z$ and reverse the argument.
+The constants in \eqref{eq:fairg} are half the excesses of
+$32/147$ and $2/9$ over $43/200$, respectively. As before, for
+zero selected variance use the strictness argument in
+Theorem~\ref{thm:shape}.
+\end{proof}
+
+\subsection{A bound retaining the three eigenvalues}
+
+Use centered $D,F$ as in Section~\ref{sec:covariance}. We first
+work without the uniformity assumption.
+Write $\bar D=\Tr D/3$ for its ordinary average.
+Suppose $F=\nu I+\lambda\diag(f)$ in the $R$ basis, where
+$f=(-1,t,1)$ with $0\le t\le1$. This is always possible by
+permutation and allowing either sign of $\lambda$, including
+$\lambda=0$. Use cyclic indices $(i,j,k)$ in $(0,1,2)$ and set
+\begin{align*}
+ T_0&=3+t^2,\quad
+ h=(3-2t-t^2,4t,-3-2t+t^2)^t/T_0,\quad s_i=h_j-h_k,\\
+ L_i&=2+2s_i+s_i^2,\quad
+ \tau=(1+3t^2)/T_0,\quad F_*=\nu+4\lambda t/T_0 .
+\end{align*}
+The three numbers $L_i$ are weights and are unrelated to
+the skew information $L_D$. With $S=\sqrt\beta$ we claim
+\begin{equation}\label{eq:fairext}
+\begin{split}
+ 2C-\tfrac13\|[S,D+F]\|_2^2
+  \ \le\ \mathcal B(D,F)
+  :={}&\tau(V_D+\bar D^2)-2\bar D F_*\\
+       &+\frac{\Tr(D-\bar D I)^2}{6}
+                  \left(\sum_i q_i L_i-2\tau\right).
+\end{split}
+\end{equation}
+This gives a test even without uniformity. Use the scores in the proof of
+Theorem~\ref{thm:shape}, with all Bob outcomes present.
+It suffices for CQC that
+$\mathcal B(D,F)\le(157/43)V_D$. This uses the table for $X,R$,
+the crossed table for $X,Q$ and their marginals. Indeed
+\eqref{eq:fairext} then gives \eqref{eq:shapegram} for those
+scores, which suffices in that proof.
+
+Here are the implications for the uniform case.
+The weights satisfy
+\[
+ \sum L_i=12,\qquad L_i=1+(1+s_i)^2\ge1 .
+\]
+If $p$ is uniform then $\bar D=0$ and
+$V_D=\Tr D^2/3$. We have
+$\sum q_i L_i=1+\sum q_i(L_i-1)\le1+9b_*$. Thus
+\eqref{eq:fairext} and \eqref{eq:simpson} give
+\begin{align*}
+ \Tr(D+F)\Omega_\beta(D+F)
+ &\le V_D+V_F+2C-\tfrac13\|[S,D+F]\|_2^2\\
+ &\le \tfrac12(3+9b_*)V_D+V_F .
+\end{align*}
+The score test as in \eqref{eq:wyfisher} proves
+\eqref{eq:fairslope}, also on a proper support.
+
+\paragraph{Sharpness at two uniform laws.}
+For any $c>0$, the bound $\mathcal K_\beta\ge V_R+cV_Q$
+as quadratic forms implies the dual bound
+$\Tr(D+F)\Omega_\beta(D+F)\le V_F+V_D/c$. Indeed maximize
+$2\Tr Y(D+F)-\mathcal K_\beta(Y)$ over traceless $Y$ and
+complete squares in each of the two measured diagonals separately.
+Use the $R$ basis. Put $\beta=I/3+\epsilon M$, where $M$ is real
+symmetric with zero diagonal and $(M_{12},M_{20},M_{01})=(2,0,-2)$.
+Both laws are uniform and $\beta>0$ for small $\epsilon>0$.
+Let $D$ have zero diagonal and all off-diagonal entries equal to
+one. Set $F=\diag(-1,0,1)/\epsilon$. These are centered, with
+$V_D=2$ and $C=4$. For $J=D+F$,
+\[
+ \Tr\beta J^2-\Tr J\Omega_\beta(J)
+   \ \longrightarrow\ \tfrac14\|[M,\diag(-1,0,1)]\|_2^2=4 .
+\]
+Indeed the arithmetic minus logarithmic mean divided by the
+squared difference of the arguments tends to $1/4$ as both
+approach $1/3$. Thus the dual bound requires $2+8-4\le2/c$,
+or $c\le1/3$.
+
+\subsection{A sum of squares for \eqref{eq:fairext}}
+We include all data of this certificate as formulas.
+Remain in the $R$ basis, where $D'=D-\bar D I$ is a traceless
+circulant. Use
+\[
+ D'_{jk}=d,\qquad S_{ii}=a_i,\quad S_{jk}=c_i,\qquad b_i=\beta_{jk}
+       =(a_j+a_k)c_i+\bar c_j\bar c_k,\quad b=\sum b_i .
+\]
+Thus $\Tr(D')^2/6=|d|^2$,
+$\bar D=-2\Re(\bar d b)$ and
+$V_D+\bar D^2=2|d|^2+2\Re(d^2 b)$.
+The covariance is
+\[
+ C=\lambda\Re\left[\bar d\left(
+    (t-2\sum q_i f_i)b-\sum f_i b_i\right)\right] .
+\]
+
+Let $A,B$ be the three by three real matrices defined by
+$(Ay)_i=y_j-y_k$ and $(By)_i=y_j+y_k$. Set
+\begin{align*}
+ \delta&=Af,\qquad P=\diag(h)B,\qquad
+ \ell_i=\frac{6\delta_i-\delta_i^2}{3T_0}-\frac{t h_i}{3},\\
+ R_{ij}&=-h_k+\ell_k\delta_j,\quad
+ R_{ji}=-h_k-\ell_k\delta_i,\quad R_{ii}=0,\\
+ u&=d a,\qquad v=\bar d\,\bar c,\qquad e=d\,\bar c,\qquad
+ w=\lambda\diag(\delta)c,\qquad y=Pu+Rv .
+\end{align*}
+Here $R$ in the matrix operations denotes the displayed real
+matrix. Denote $L=\diag(L_i)$. The difference of the right and
+left sides of \eqref{eq:fairext} is exactly
+\begin{equation}\label{eq:fairsquare}
+\begin{split}
+ &u^\dagger L u+v^\dagger(12I-L)v
+ +\tfrac23\|A(u-v)-w\|^2+2\Re(w^\dagger y)\\
+ &\quad +2\tau\Re(u^\dagger Bv)+\tau\Re(e^t B e)
+                        +\tfrac43\|A\Im e\|^2 .
+\end{split}
+\end{equation}
+To check the commutator part, its cyclic entries are
+$A(u-v)-w$ and its diagonal is $2iA\Im e$. The first two
+terms use $q_i=a_i^2+|c_j|^2+|c_k|^2$.
+The identities
+\[
+ h_i\delta_i=f_i-t+8t/T_0,\qquad
+ \delta_i R_{ij}+\delta_j R_{ji}=h_k\delta_k
+\]
+give
+$2\Re(w^\dagger y)=2\lambda\Re(\bar d\sum h_i\delta_i b_i)$.
+Finally the two terms with $\tau$ give $2\tau\Re(d^2 b)$.
+This verifies \eqref{eq:fairsquare}, since $\nu=-\lambda\sum q_i f_i$.
+
+
+Complete a square in $w$. After removing the nonnegative term
+$\tfrac23\|A(u-v)-w-\tfrac32 y\|^2$, define
+\begin{align*}
+ G_0&=L+A^tP+P^t A-\tfrac32P^t P,\\
+ N&=A^tR-P^tA-\tfrac32 P^tR+\tau B,\\
+ H&=12I-L-A^t R-R^t A-\tfrac32 R^tR,\\
+ H_+&=H+\tau B,\qquad
+ H_-=H-\tau B+\tfrac43 A^t A .
+\end{align*}
+What remains is
+\[
+ u^\dagger G_0u+2\Re(u^\dagger Nv)
+   +(\Re e)^tH_+\Re e+(\Im e)^tH_-\Im e .
+\]
+For $d=0$ this vanishes. Otherwise multiply $u,v$ by $d/\bar d$
+so that $v$ becomes $e$, preserving the first two terms.
+It suffices to prove positive semidefiniteness on $0\le t\le1$ of
+\[
+ J_\pm=6T_0^2
+ \begin{pmatrix}G_0&N\\N^t&H_\pm\end{pmatrix}.
+\]
+
+\paragraph{Small polynomial signs.}
+Here are reproducible finite arithmetic details.
+The entries of $J_\pm$ are integer polynomials of degree at most
+eight, and $(1,1,1,0,0,0)^t$ is a null vector. For the coefficient
+of $z^{6-j}$ in $\det(zI+J_\pm)$ one obtains a polynomial
+$P_j(t^2)$. For $1\le j\le5$ its degree $n_j$ and the number
+of strictly positive coefficients of
+$(1+x)^{n_j}P_j(x/(1+x))$ are as follows. All the other
+coefficients are zero.
+\[
+\begin{array}{c|rrrrr}
+j&1&2&3&4&5\\\hline
+n_j&4&7&9&11&13\\
+J_+&5&8&10&12&13\\
+J_-&5&8&10&12&14
+\end{array}
+\]
+For example a direct verification algorithm for either sign
+is to sum the principal minors of order $j$. Use the usual
+signed sum of products over permutations in each determinant.
+Write the coefficients of $t^{2i}$ as $p_i$. Test
+$\sum_{i=0}^k \binom{n_j-i}{k-i}p_i$ for $0\le k\le n_j$.
+This gives nonnegative coefficients on substituting
+$x=t^2/(1-t^2)$. Continuity includes $t=1$, so neither matrix
+has a negative eigenvalue. The program
+\path{src/check_uniform_q_poly.py} uses symbolic characteristic
+polynomials and checks the square identity independently in
+the variables of $S,d,\lambda$. It checks the coefficients
+at nine integer $t$'s after multiplying by $6T_0^2$, which
+suffices by the degree bound of eight.
+
+An independent integer test in \path{src/check_uniform_q.py}
+deletes row and column zero using the null vector, then checks
+the leading principal minors of orders $1$ through $5$.
+For order $j$ substitute $t=x/(1+x)$ and clear the denominator
+by multiplying by $[3(1+x)^8]^j$. Interpolate on $0,\ldots,8j$ by
+forward differences. In increasing order of $j$, the resulting
+degrees are $8,16,23,31,39$ for $J_+$ and
+$8,16,24,32,40$ for $J_-$. Every coefficient up to the
+indicated degree is strictly positive in each case. This proves
+the same signs by Sylvester's criterion for $0\le t<1$ and
+continuity. This completes the proof of \eqref{eq:fairext}.
+
+\subsection{The reverse estimate for a large outcome}
+It remains to prove \eqref{eq:revslope}. Use the $R$ basis
+with the three probabilities in decreasing order. Write
+$D$ for a traceless circulant, so $\Tr\beta D=0$ by
+uniformity of $Q$. Let $F=\diag(f_0,f_1,f_2)$ be arbitrary.
+We will prove
+\begin{equation}\label{eq:fairreverse}
+ \|[S,D+F]\|_2^2+\tfrac{21}{2}\Tr\beta F^2-6\Re\Tr\beta DF
+                       \ \ge\ 0
+\end{equation}
+if $q_0\ge11/16$. For centered $F$ this gives
+$\Tr(D+F)\Omega_\beta(D+F)\le V_D+\frac92 V_F$
+by \eqref{eq:simpson}. Testing against the two measured scores
+with weights $1,2/9$ proves \eqref{eq:revslope}.
+
+Here is a finite proof of \eqref{eq:fairreverse}, using the
+notation $a,c,d,b$ above. Define
+\[
+ \xi=(d a,\bar d\bar c,c\otimes f),\qquad
+ \eta=(\Re(d\bar c),a\otimes f),\qquad
+ \zeta=\Im(d\bar c).
+\]
+Concatenate vectors, with first index outermost in products.
+Use two cases, allowing either one at equality.
+\begin{itemize}
+ \item In case I, $q_2\le q_1\le 3q_2$. Delete
+ $a_0f_1,a_0f_2$ from $\eta$. Use the pairs of nonnegative
+ linear forms and vectors
+ \[
+  (16q_0-11\sum q_i,(f_0)),\qquad(q_1-q_2,f),\qquad(3q_2-q_1,f).
+ \]
+ \item In case II, $q_1\ge3q_2$. Make the same deletions,
+ also deleting $a_1 f_2$ from $\eta$ and $c_2 f_2$ from $\xi$.
+ Use the pairs
+ \[
+   (16q_0-11\sum q_i,(f_0)),\qquad(q_1-3q_2,(f_0,f_1)).
+ \]
+\end{itemize}
+
+In \path{inputs/uniform-reverse.json} take the two records in
+this order. The multiplier $h_0$ (field \texttt{h}) is
+$23{,}760{,}000$ and $5{,}280{,}000$ respectively.
+Write $A_1,A_2,A_3$ for the first three matrices in
+\texttt{blocks}. For each pair $(l_j,y_j)$ above take two
+more matrices, a scalar $(s_j)$ and a matrix $B_j$ in order.
+Write $(g,g_0,g_1,g_2)$ for \texttt{mult}, and $g'=(g_0,g_1,g_2)^t$.
+With $\beta=S^2$, the polynomial identity checked is that
+$h_0$ times the left side of \eqref{eq:fairreverse} equals
+\begin{align*}
+ &\xi^\dagger A_1\xi+\eta^t A_2\eta+\zeta^t A_3\zeta
+ +\sum_j l_j(s_j|d|^2+y_j^t B_j y_j)\\
+ &\hspace{6em}+g\Re(d^2 b)+((g')^t f)\Re(\bar d b).
+\end{align*}
+All matrices are positive definite. The last two terms vanish
+since $b=\sum_i\beta_{i,i+1}=0$ by the uniform $Q$ law.
+
+For a symbolic check, \path{src/check_uniform_reverse_poly.py}
+expands the two identities in the three real $a_i$, real and
+imaginary parts of $c_i,d$, and the three real $f_i$. It
+checks the characteristic coefficients as before.
+For a separate all-integer check, \path{src/check_uniform_reverse.py}
+uses the nine real coordinates of $S$ and the five of $(D,F)$.
+In each group use the vectors $e_i+e_j$ with $i\le j$.
+Equality on these $45\cdot15=675$ pairs of vectors per case
+suffices by homogeneity of degree two in each group and polarization.
+It checks all pivots by fraction-free elimination. No accuracy
+claim for the optimization that produced these data is needed.
+This proves \eqref{eq:fairreverse} and completes the proof
+of Theorem~\ref{thm:fairslope}.
+
+\begin{corollary}\label{cor:allfouruniform}
+There is an $\epsilon>0$ such that any violation must have
+all four marginal laws at Euclidean distance at least $\epsilon$
+from uniform.
+\end{corollary}
+\begin{proof}
+By the basis reduction use fixed measurements. A sequence of
+violations with some law tending to uniform has a convergent
+subsequence with nonpositive gap. Theorem~\ref{thm:strip} and
+Corollary~\ref{cor:uniformproduct} ensure both qubit readouts
+remain biased and the limit is a nonproduct. Thus one of the
+qutrit laws is uniform at the limit, contradicting strictness in
+Theorem~\ref{thm:fairbob}.
+\end{proof}
+
+\begin{example}\label{ex:fairbob}
+The two qutrit laws can be quite different. Use
+$D=\diag(-2,1,1)$ and $F=U\diag(-3,1,2)U^\dagger$ with the
+Fourier matrix $U$. Let $J$ have all entries one. Put
+\[
+\begin{split}
+ \beta&=(I+J)/6+
+ \frac1{24}\begin{pmatrix}0&-1&1\\-1&0&0\\1&0&0\end{pmatrix},\\
+ 2\rho&=(I+(X+Z)/4)\otimes\beta
+    + Z\otimes(D/24-F/96)\\
+ &\qquad + X\otimes(F/24-D/96)+Y\otimes i[D,F]/48 .
+\end{split}
+\]
+Then $p$ is uniform, $q=(4,1,1)/6$ and $b_*=2/3$.
+This marginal does not satisfy \eqref{eq:qrmarginal}.
+The two matched lists of biases are $(0,3/8,3/8)$
+and $(1/16,1/2,3/4)$, so neither meets \eqref{eq:shape}
+and the second has three distinct values. The state has
+trace one. The leading minors for $2304\rho$ are
+\[
+\begin{gathered}
+384,\quad163536,\quad39852864,\quad4369178880,\\
+763766267904,\quad17626132168704 .
+\end{gathered}
+\]
+After partial transpose the determinant is $-144150181134336$.
+The integers are computed in \path{src/check_uniform_example.py}.
+Thus the theorem applies to a full rank state with negative
+partial transpose.
+\end{example}

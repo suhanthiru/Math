@@ -7,7 +7,7 @@ from condition import transform_matrix
 import scipy.linalg as la
 from atoms import BASE
 
-def cholesky(A,block=512):
+def cholesky(A,block=512,subtract=None):
     n=len(A)
     assert A.shape==(n,n) and A.flags.f_contiguous and A.dtype==np.float64
     handle=cp.cuda.device.get_cublas_handle()
@@ -28,8 +28,11 @@ def cholesky(A,block=512):
                     blas.CUBLAS_OP_T,blas.CUBLAS_DIAG_NON_UNIT,n-j,j-i,one.ctypes.data,
                     D.data.ptr,n,B.data.ptr,n)
         C=A[j:,j:]
-        blas.dsyrk(handle,blas.CUBLAS_FILL_MODE_LOWER,blas.CUBLAS_OP_N,n-j,j-i,
-                   neg.ctypes.data,B.data.ptr,n,one.ctypes.data,C.data.ptr,n)
+        if subtract is None:
+            blas.dsyrk(handle,blas.CUBLAS_FILL_MODE_LOWER,blas.CUBLAS_OP_N,n-j,j-i,
+                       neg.ctypes.data,B.data.ptr,n,one.ctypes.data,C.data.ptr,n)
+        else:
+            subtract(B,C)
     return float(pivmin)
 
 class GPURows:
@@ -132,8 +135,11 @@ class DeviceSystem(Equations):
         t=time.monotonic()
         H=A.form(D)
         sync();t1=time.monotonic()
-        for b,B,C,v,W in sc.frames:
-            H[b.sl,b.sl]+=cp.asarray(transform_matrix(b,W))
+        if hasattr(A,'addscale'):
+            A.addscale(sc,H)
+        else:
+            for b,B,C,v,W in sc.frames:
+                H[b.sl,b.sl]+=cp.asarray(transform_matrix(b,W))
         diag=H.ravel(order='F')[::A.n+1]
         diag[sc.cone.tail]+=cp.asarray(sc.tv)
         scale=1/cp.sqrt(diag)
@@ -142,7 +148,7 @@ class DeviceSystem(Equations):
         diag+=reg
         self.asc=scale.get()
         t2=time.monotonic()
-        self.dr=cholesky(H,A.block)
+        self.dr=cholesky(H,A.block,getattr(A,'subtract_gram',None))
         self.L=H
         self.vec=cp.empty((A.n,1),'d')
         sync()

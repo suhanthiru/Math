@@ -56,6 +56,26 @@ Hence only the unordered size patterns (2,2,2,3), (1,2,2,4), (1,2,3,3) remain. C
 
 The script circuits.py enumerates 142 such patterns. If all but at most one labelled arrow admit the singleton substitution, the cycle is impossible. This removes 55 patterns. In particular an all-source state of sizes (2,2,2,3) is impossible. If the triple is on the cycle and gives up two items its leftover suffices for the outgoing arrow. If it gives up one, the incoming arrow admits the substitution at its pair predecessor. At most one trouble spot remains. The other 87 patterns require further argument.
 
+## A further exchange for two directly claiming sources
+
+Here is an independent reduction. We keep its cases in the computer check as a cross-check. Suppose i and j each claim the other's source, and put
+
+* Pᵢ = Rᵢ ∪ {f}, the safe parcel preferred by j, and
+* Dᵢ = Qᵢ ∪ Rⱼ, the mixed parcel preferred by i.
+
+Use the symmetric definitions at j. In i's row, Rⱼ is worth more than Rᵢ because Pⱼ beats Xᵢ and Qᵢ beats f. Also Qⱼ is worth less than f since i prefers Pⱼ to the unenvied Xⱼ. Thus i prefers Dᵢ to Xᵢ and values Dⱼ below Xᵢ. The same reasoning applies to j.
+
+If either mixed parcel has size two, use it with the other agent's claim. Otherwise each has at least three goods. The two agents outside the cycle hold at least three goods together, so both mixed parcels are triples and the outsiders are a singleton holder s and a pair holder p. A triple Dᵢ has a universally safe pair for each of its three deletions. If no outsider prefers any such pair, give i its own favorite inclusion-minimal preferred subset of Dᵢ (minimize cardinality among subsets that improve i), giving Pᵢ to j. This works since j values all of Dᵢ below its old floor. Therefore some outsider prefers a pair of Dᵢ, and likewise for Dⱼ. The same outsider cannot do both since Dᵢ and Dⱼ repartition Xᵢ and Xⱼ, each worth less than that outsider's floor. Each outsider consequently blocks exactly one triple.
+
+In fact each of i and j values its own best pair of its mixed triple above **both goods of the outside pair individually**. Suppose g in Xₚ beats i's best such pair. Then {g,h} improves i for any h in Dᵢ, since its value exceeds even Dᵢ. Choose the blocking pair in Dᵢ and let h be its complementary good. All new pairs below are safe.
+
+* If p blocks Dᵢ, give p that blocking pair, give i {g,h} and give j Pᵢ. Keep s unchanged.
+* If s blocks Dᵢ, give s that pair. Its old singleton has an incoming envy edge. If i envies s, give i that singleton, j the parcel Pᵢ and keep p unchanged. If p envies s, give p the singleton, i the pair {g,h} and j the parcel Pᵢ. If j envies s, give j the singleton, i the pair {g,h} and p its blocking pair from Dⱼ.
+
+Each line gives strictly improved changed rows and uses each physical good at most once. This proves the assertion about g. Now let i be the later of the two sources in priority. If its best pair from Dᵢ covers every deletion of Pᵢ, give that pair to i and Pᵢ to j, leaving s and p alone. Only i could lose and all its deletion tests hold, contradicting lexicographic maximality. In particular this escape always works when |Rᵢ| = 1. The best pair covers both Rᵢ and f, since it is at least as valuable as each of Rⱼ and Qᵢ, both of size at most two.
+
+Thus a surviving two-cycle must have a later source with |Rᵢ| = 2, whose own best pair in Dᵢ is worth **less** than f plus its favorite element of Rᵢ. This rules out the entire mutual single-item claim pattern, without assumptions on how the agents rank their favorite goods.
+
 ## Certificate semantics
 
 The base masks denote four nonempty old bundles. A 4 in a competitor string denotes an unallocated good. At a tagged target the claimed r goods are first in its predecessor's order on the old bundle. A smaller subset with the free good is not preferred by any agent. At other bundles an arbitrary single row orders the items, which is possible by relabeling separately in each bundle. For any old reachable tree from j, some agent outside the tree prefers a deletion of Xⱼ with f added. Otherwise a minimum preferred subset would allow a one-label improvement along a path in the tree, including the case of the full offered set. A safe pair {h,f} with h in a nonsingleton Xⱼ cannot be preferred by an agent reachable from j, by the same path argument.

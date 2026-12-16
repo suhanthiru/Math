@@ -13,6 +13,7 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parent
 ZONALS='4f51a18c0d7f731861eb80443ba5e2d93a2cfb1d3692f173f4d2476111b7b824'
 HASHES={'1420':'12937d1a9c4c15e01f002dc113ef9c61ad8066d0ad347fef489e4a8c6f40edef'}
+HASHES['1422']='0726dc1e15c76a4d9ba35e7627708ec7b92b2351ec2f4f38136ee0c884aa074c'
 def require(p,what):
     if not p:raise ValueError(what)
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -147,6 +148,11 @@ def check(name,check_matrices):
         localizer_test(bernstein(pack,6))
         mixture(pack,N,7,[(F(1,500),'D5',(8,10,12,14,20,36))],'43.349')
         mixture(pack,N,9,[(F(6358553,10**9),'Q5',(0,3,6,9,12)),(F(33207691,10**9),'Q5',(0,3,6,9,12,15))],'43.0035')
+    if name=='1422':
+        require(N==F(6060968400220743,140737488355328) and N>F('43.06577'),'N')
+        require(F('1.05704')<a<F('1.05705') and b>0,'score')
+        signs=localizer_test(bernstein(pack,7))
+        print('PASS all degree-nine weights, smallest homogeneous-basis pivot',float(min(signs)))
     if check_matrices:matrices(name,raw)
     else:print('Separate matrix check required. Use --matrices or exact.py.')
 if __name__=='__main__':

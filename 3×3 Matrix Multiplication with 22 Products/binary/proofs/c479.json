@@ -1,0 +1,18 @@
+{
+ "input": "d09f5246b9614d5428bbc61fb0bc6d32db9ce5fc28b1ae4526a7eb28ed8abd07",
+ "proof": [
+  "profile 0 nodes 185 leaves 36 unordered 18 grouped 6",
+  "profile 1 nodes 331 leaves 36 unordered 18 grouped 6",
+  "profile 2 nodes 179 leaves 36 unordered 18 grouped 6",
+  "profile 3 nodes 623 leaves 216 unordered 54 grouped 6",
+  "profile 4 nodes 223 leaves 36 unordered 18 grouped 6",
+  "profile 5 nodes 179 leaves 36 unordered 18 grouped 6",
+  "profile 6 nodes 185 leaves 36 unordered 18 grouped 6",
+  "profile 7 nodes 185 leaves 36 unordered 18 grouped 6",
+  "profile 8 nodes 195 leaves 36 unordered 18 grouped 6",
+  "profile 9 nodes 185 leaves 36 unordered 18 grouped 6",
+  "overall [2470, 540, 216, 60]"
+ ],
+ "projected_sha256": "fb23f567bf4abe2ee717a8217afff70958be392ec7acd6709da8f41996e439f2",
+ "expanded_sha256": "335cbd864f289135e6a57e447b86366d0aa3302151d420e473af7aa5a3ca8bd9"
+}

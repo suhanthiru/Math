@@ -19,6 +19,7 @@ def meanAtoms (u : Law U K) (f : U → List (V × K)) : List (V × K) :=
 section
 omit [IsLinearOrder K] [LawfulOrderLT K] [OrderedRing K]
 
+omit [LE K] [LT K] in
 theorem total_append (f : V → K) (s t : List V) :
     total f (s ++ t) = total f s + total f t := by
   induction s with
@@ -38,6 +39,7 @@ theorem mean_run (u : Law U K) (f : U → List (V × K)) (g : V → K) :
         (fun q => u.weight a * (q.2 * g q.1)) := by funext; grind
     rw [eq, total_mul]
 
+omit [LE K] [LT K] in
 theorem run_one (z : List (V × K)) :
     (atoms z).run (fun _ => 1) = mass z := by
   unfold atoms mass

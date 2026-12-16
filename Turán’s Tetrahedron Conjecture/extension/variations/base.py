@@ -17,7 +17,7 @@ def prepare(file):
     np.savez(file+'-base.npz',n=num,d=den,h=h)
 def read(name,atlas):
     info=json.loads(Path(name+'.json').read_text())
-    vec=np.frombuffer(zlib.decompress(Path(name+'.z').read_bytes()),'<i4')
+    vec=np.frombuffer(zlib.decompress(Path(name+'.z').read_bytes()),'<i'+str(info.get('width',4)))
     V=[]
     off=0
     for a in atlas.blocks:

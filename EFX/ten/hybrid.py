@@ -37,6 +37,7 @@ def solve(code,args,dll):
     prefix=code if code.startswith('T') else ','.join(rows(code))
     name=out/(code+'.json')
     seq=[]
+    cuts=array('q')
     if args.menu:
         for folder in args.menu.split(';'):
             if folder=='paired':
@@ -52,6 +53,11 @@ def solve(code,args,dll):
                     d=json.loads(file.read_text())
                     if not code.startswith('T') and d['prefix']!=[list(map(int,s)) for s in prefix.split(',')]:raise ValueError(file)
                     seq.extend(d['menu'])
+                    if args.resume_cuts:
+                        for i,terms in d.get('cuts',[]):
+                            cuts.extend([i,len(terms)])
+                            for xyz in terms:
+                                cuts.extend(xyz)
     start=time.perf_counter()
     def dt():return time.perf_counter()-start
     e=dll.start(prefix.encode(),args.policy,args.mode,args.batch)
@@ -59,6 +65,10 @@ def solve(code,args,dll):
     try:
         with Solver(name=args.solver) as s:
             dll.initiate(e,' '.join(seq).encode(),args.init if args.batch else 0)
+            if cuts:
+                dll.seedcuts.argtypes=[C.c_void_p,C.c_void_p,C.c_size_t]
+                dll.seedcuts.restype=None
+                dll.seedcuts(e,*cuts.buffer_info())
             info=push(dll,e,s)
             ts=0
             for epoch in range(args.epochs):
@@ -106,6 +116,7 @@ def main():
     p.add_argument("--solver",default='cd19')
     p.add_argument("--mode",type=int,default=3)
     p.add_argument("--menu")
+    p.add_argument("--resume-cuts",action='store_true',help="Load the arithmetic cuts from the menu files too.")
     p.add_argument("-v","--verbose",type=int,default=0)
     args=p.parse_args()
     dll=lib(args.lib)

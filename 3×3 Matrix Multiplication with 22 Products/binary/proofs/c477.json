@@ -1,0 +1,21 @@
+{
+ "batches": [
+  [
+   "0 0 36245 1133 0 1133 8104397 41235651253 94133 27503406 25ece2e92d79eb1f",
+   606629,
+   0,
+   0,
+   "fc9a9d858f978a31b84036baeb8de0f7c667d8e9939885aacf98391c8b59a72f"
+  ]
+ ],
+ "totals": {
+  "profiles": 94133,
+  "orbit": 27503406,
+  "nodes": 606629,
+  "deferred": 0,
+  "positive": 0
+ },
+ "deferred": [],
+ "positive": [],
+ "work_sha256": "fc9a9d858f978a31b84036baeb8de0f7c667d8e9939885aacf98391c8b59a72f"
+}
