@@ -1,6 +1,6 @@
 # How far a W solution must move from a given paired span
 
-Everything here is over $\mathbb F_2$. The only tensor rank theorem needed for the first two tests is $R(T)=23$. The two-exception test also uses the [five-occurrence exclusion](README.md). No assumption that a rational algorithm comes from one of the catalogue records is made.
+Everything here is over $\mathbb F_2$. The only tensor rank theorem needed for the first two tests is $R(T)=23$. The two-exception test also uses the [five-occurrence exclusion](README.md). The three-exception test adds the [row bound](rows.md) and the line and point constraints in [the main proof](README.md). No assumption that a rational algorithm comes from one of the catalogue records is made.
 
 For a length-23 decomposition $(A_i,B_i,C_i)$ in trace order put
 $$
@@ -14,15 +14,15 @@ $$
 $$
 Both $x,a$ are nonzero and independent. The matrices in this display are paired matrices, so their ranks are unrelated to the ordinary $3\times3$ ranks of $b,c,y,z$. Write $w_i$ for the paired matrix of ordinary product $i$.
 
-**Result.** For every tested $S$, at least three of the twenty $w_i$ must be outside $S$. The tests use every one of the 64,159 records, in all three cyclic orientations. This gives 192,477 tests with possible repetitions of the underlying subspace. All twenty products may change, both in the first factor and in the paired factors. The result passes to any common symmetry preserving $T$ applied to the reference and its paired span. It constrains a candidate solution relative to the catalogue, with no assertion that this catalogue covers all solutions.
+**Result.** For every tested $S$, at least four of the twenty $w_i$ must be outside $S$. The tests use every one of the 64,159 records, in all three cyclic orientations. This gives 192,477 tests with possible repetitions of the underlying subspace. All twenty products may change, both in the first factor and in the paired factors. The result passes to any common symmetry preserving $T$ applied to the reference and its paired span. It constrains a candidate solution relative to the catalogue, with no assertion that this catalogue covers all solutions.
 
 ## Reproduction
 
 Start with [schemes.bin](schemes.bin). The input uses 69 little-endian unsigned 16-bit integers per algorithm, in output order, hence the transpose on its third factor before rotation. Its SHA-256 is recorded in [spanproof.py](spanproof.py). The parent [catalogue script](../catalogue.py) explains its derivation. Each search verifies all 729 coefficients of the input before using the decomposition.
 
 ~~~
-python -B spanproof.py pairspan span19 span18
-python -B spanproof.py --replay pairspan span19 span18
+python -B spanproof.py pairspan span19 span18 star17 plane17
+python -B spanproof.py --replay pairspan span19 span18 star17 plane17
 python -B spancheck.py
 ~~~
 
@@ -98,7 +98,7 @@ A further simple in $H$ with a $d$ component would let us use eighteen products,
 
 ## Three ordinary pairs outside S
 
-Here are the searches for the next case. They use the exclusions above, the row bound of five and the [plane lift](planes.md). Let $w_1,w_2,w_3$ be the three exceptions, with first factors $u_1,u_2,u_3$. Begin with the span $F$ of the remaining seventeen ordinary pairs. If $q\in S$, adjoin $q$ to $F$. This makes its dimension eighteen in that case, seventeen otherwise, since all 23 paired products are independent.
+Use the exclusions above, the row bound of five and the [plane lift equations](planes.md). Only the internal transverse term is needed here since $x$ lies in the three-space by construction. Let $w_1,w_2,w_3$ be the three exceptions, with first factors $u_1,u_2,u_3$. Begin with the span $F$ of the remaining seventeen ordinary pairs. If $q\in S$, adjoin $q$ to $F$. This makes its dimension eighteen in that case, seventeen otherwise, since all 23 paired products are independent.
 
 Write $\bar u$ for reduction modulo $a$ and $\tilde w$ for reduction modulo $S$. Form a list of columns $\bar u_i$, adding $\bar x$ if $q\notin S$. Denote the span of this list by $U$ and its dimension by $g$. All columns are nonzero. If $g=1$ there would be five occurrences on one line already from $a,a,u_1,u_2,u_3$. The sum of the columns tensored with the corresponding residues is zero. The residues are nonzero, so $g$ is strictly less than the number of columns. Thus $g=2$ if $q\in S$, and $g=2$ or $3$ if $q\notin S$.
 
@@ -125,4 +125,15 @@ With $q\notin S$ and $g=3$, the unique dependence again uses every column. All t
 For $q\notin S$ and $g=2$, the space $Y$ spanned by $a,x,u_1,u_2,u_3$ has dimension three and contains six occurrences. Row and column spaces are already excluded. Every other three-space has quotient rank at least 17, so the seventeen ordinary pairs spanning $F$ all come from exterior products. The inverse image of $F$ under the slice map is $Y^\perp$. Indeed contractions in $Y^\perp$ land in $F$, and $D/(D\cap F)$ has dimension three. Thus $H$ determines $Y$. Any simple basis of $F$ supplies a projected list. Changing basis only changes free coordinates in $F$ in the three lift equations. [plane17.rs](plane17.rs) uses [plane_core.rs](plane_core.rs) to try all lifts, for every possible center in $Y$.
 
 To enumerate the necessary $H$ without enumerating every codimension-three subspace, note that $S$ contains at most thirty simple points. At most thirteen are outside $H$. Among the seven nonzero cosets of $H$ in $S$ at least one contains zero or one simple point. Adding it produces a space $K$ of codimension two containing $D$, with simple span of dimension seventeen or eighteen. The earlier enumeration finds every such $K$. If it adds no simple, the simple span of $K$ plus $D$ recovers $H$. If it adds one simple, that simple is independent of $D$ and the other simple points of $K$ together. Find all these points by taking relations modulo $D$ and discarding every point used in any basis relation. Remove each possible point in turn and add $D$ to the span of what is left. This recovers every required $H$. Duplicates are removed using the full simple list, and the program rechecks the dimensions and membership in the reconstructed $H$.
+
+
+### Counts for the three-exception test
+
+| $\dim F$ | $\dim H$ | Spaces entering the lift search | Outcome |
+|---:|---:|---:|---|
+| 18 | 21 | 11,729,279 | no compatible tangent class |
+| 17 | 21 | 66,469,844 | no compatible common reducer and tangent |
+| 17 | 20 | 1,624,638 | no compatible internal transverse term |
+
+The [two codimension-two cases](proofs/star17.json) include 14,328,591 tangent trials. In the [codimension-three case](proofs/plane17.json), the plane computation makes 1,361,571,384 checks of the last equation. Neither calculation imposes the hypothesis that the other two modes use the same reference algorithm. Cyclically rotate the test or transpose the three factors while exchanging two modes to cover each choice of the ordered pair.
 

@@ -1,8 +1,9 @@
-"""Check physical moves and all deletion bounds for Propositions 9 and 9a.
+"""Check physical moves and all deletion bounds for Proposition 9.
 
 Independent of the 275 proof files. Row bounds are exactly the inequalities
 specified in the note. This checks containment, disjointness and the earliest
 changed agent. The derivations of the bounds themselves are on paper.
+The separate four-choice rule is checked in Four.lean and exchange_tests.py.
 """
 from itertools import combinations,permutations
 from collections import Counter
@@ -70,10 +71,7 @@ def run(na,nb,np,k):
     require(fits(qa,ep) and fits(rb,ep),'best pair cannot be used')
     at=[*ep,F,r]
     at_g=[*at,*drops(xp)]
-    pt=[*ep,*bits(xp),r,F]
     def earlier(order):return min(order.index(S),order.index(B))<order.index(A)
-    def either(order):return order[0] in (S,B)
-    def b_first(order):return order.index(B)<min(order.index(A),order.index(P))
     def all_orders(order):return True
     for best in ep:
         audit('G not above best E pair',x,(pa,best,Z,xp),(s,at_g,b,old),{S,B},earlier)
@@ -82,19 +80,11 @@ def run(na,nb,np,k):
     for g in drops(xp):
         for c in ep:
             audit('p gains a pair',x,(pa,g,Z,c),(s,at_g,b,old),{S,B,P},earlier)
-            audit('C covers the others',x,(pa,g,Z,c),(s,at_g,b,pt),{S,B},either)
         for y in pieces(d):
             audit('p gains from D',x,(pa,g,Z,y),(s,at_g,b+list(drops(d)),old),{S,B,P},earlier)
-    for w in bits(xp):
-        for best in ep:
-            audit('W covers the others',x,(pa,best,Z,w),(s,at,b,pt),{S,B},either)
     for h in pieces(d):
         if not (h&qa and h&rb):continue
         audit('z beats G for a',x,(pa,Z,h,xp),(s,at_g,b,old+list(ep)),{S,B},earlier)
-        for g in drops(xp):
-            audit('z beats t for p',x,(pa,g,h,Z),(s,at_g,b,pt),{S,B},either)
-            for t in bits(pa):
-                audit('b gains with s unchanged',x,(Z,g,h,t),(s,at_g,b,pt),{B},b_first)
 
 def main():
     rows=[]

@@ -1,0 +1,23 @@
+{
+ "key": "plane17",
+ "input": "6bfdf6d82590d4aac323191ba737c881dd3335f6f6a854341024ed213efea2ed",
+ "blocks": 251,
+ "sha256": "dd207ba3c02549e59203c02771691985cccb8cf7b9fa0e1b14ae6f38f08eed41",
+ "totals": {
+  "oriented": 192477,
+  "forms": 101225472,
+  "spaces": 691255038,
+  "hull17_21": 66469844,
+  "hull18_21": 11729279,
+  "hull17_20": 1624638,
+  "calls": 188118335,
+  "trials": 9649901419,
+  "solutions": 33479896,
+  "nonempty": 1585836,
+  "balanced": 12621649,
+  "mixed": 18867194,
+  "tests": 1361571384,
+  "checks": 0
+ },
+ "hist": []
+}

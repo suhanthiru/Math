@@ -1,0 +1,249 @@
+\section{A commutator for three scores}\label{sec:triangle}
+
+Here is a direct construction that works for the full tables,
+including qutrit scores with repeated eigenvalues. It gives
+a particularly simple answer when one ray has probability $1/3$.
+We use the arithmetic minus logarithmic mean bound from
+Lemma~\ref{lem:qrmargmetric}.
+
+Take a traceless Hermitian $D$ diagonal in $Q$ with
+$\Tr D^2=2/3$, and a Hermitian $F$ diagonal in $R$. In $R$
+coordinates sort the eigenvalues of $F$ increasingly, writing
+them as $a+b(0,t,1)$ with $b\ge0$ and $0\le t\le1$.
+For constant $F$ the parameter is free. Put
+\[
+ m=1-t+t^2,\qquad \nu=a+\frac{bt(1+t)}{2m},\qquad
+ d=\Tr\beta D,\quad f=\Tr\beta F,\quad V_D=\Tr\beta D^2-d^2.
+\]
+By the qutrit basis reduction, after rephasing, the diagonal
+of $D$ is zero and its three forward cyclic entries are
+$w/3$ for a common $|w|=1$. In this section use indices
+$1,2,3$. Define a real skew-symmetric $J$, a skew-Hermitian
+$U$ and a Hermitian $M_D$ by
+\begin{align}
+ 6m(J_{12},J_{23},J_{13})&=(t(2-t),t^2-1,2t-1),\nonumber\\
+ U_{ij}&=3D_{ij}J_{ij},\qquad
+ M_D=12U^\dagger U-2[D,U]. \label{eq:triangle}
+\end{align}
+
+\begin{lemma}\label{lem:triangle}
+Let $H$ be any traceless Hermitian tangent supported on
+$\beta$. Suppose $F$ equals its $R$ score up to addition of a
+scalar on all positive-probability columns. For every real $u$,
+\begin{equation}\label{eq:triangledrop}
+ \mathcal K_\beta(H)-V_R(H)
+ \ \ge\ 2u\big(\Tr HD-d(\nu-f)\big)-u^2(V_D+\Tr\beta M_D).
+\end{equation}
+If $D=P_q-I/3$ for $q\in Q$, then $M_D=P_*+P_q/3$ for a
+ray with $|\langle q,*\rangle|^2=1/3$. For general $D$ and
+any real $\kappa$,
+\begin{equation}\label{eq:trianglepurity}
+ \Tr\beta(M_D-\kappa D^2)\le
+ \frac{4-2\kappa}{9}
+ +\sqrt{\frac{2((\kappa-1)^2+9)}{27}
+                       \left(\Tr\beta^2-\frac13\right)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Direct substitution for each pair gives
+$(F_{ii}-F_{jj})J_{ij}=(F_{ii}+F_{jj}-2\nu)/6$.
+There is no division by an eigenvalue difference. In particular
+\[
+ [F,U]=\tfrac12\{D,F-\nu I\},\qquad
+ \Re\Tr\beta DF-df=\Tr\beta[F,U]+d(\nu-f).
+\]
+Let $\mathcal I(A)=\Tr\beta A^2-\Tr A\Omega_\beta(A)$
+for Hermitian $A$. In the eigenbasis of $\beta$, with
+eigenvalues $\lambda_i$, the scalar bound gives
+\[
+ \mathcal I(A)\ge\frac16\sum_{ij}
+    \frac{(\lambda_i-\lambda_j)^2}{\lambda_i+\lambda_j}|A_{ij}|^2.
+\]
+Omit zero denominators. Expand $\Tr\beta[A,U]$ and apply
+$2xy\le x^2+y^2$ term by term. Since
+$\sum_{ij}(\lambda_i+\lambda_j)|U_{ji}|^2=2\Tr\beta U^\dagger U$,
+\[
+            2u\Tr\beta[A,U]\le\mathcal I(A)+12u^2\Tr\beta U^\dagger U.
+\]
+Set $A=F+uD$. Thus
+$2u(\Re\Tr\beta DF-df)-\mathcal I(A)
+\le u^2\Tr\beta M_D+2ud(\nu-f)$.
+Test the variational formula for $\mathcal K_\beta(H)$
+on $A-(f+ud)I$. Use $\Tr HF=\Tr\beta(F-fI)^2=V_R(H)$
+and invariance of $\mathcal I$ under scalar shifts to obtain
+\eqref{eq:triangledrop}.
+
+First let $w=1$. Write $q=(1,1,1)^t/\sqrt3$, $v=Jq$.
+The cyclic sum of entries of $J$ vanishes and
+$\Tr J^\dagger J=1/9$, whence $J=vq^t-qv^t$ and
+$\|v\|^2=1/18$. We have $U=J$ and
+\[
+ M_D=r r^t+qq^t/3,\qquad r=q/\sqrt3+2\sqrt3\,v .
+\]
+This follows by multiplying $[P_q,J]=-qv^t-vq^t$.
+Thus $r$ is the claimed unit vector.
+
+For general $w$, both $M_D$ and $D^2$ are obtained from
+their values at $w=1$ by leaving the diagonal unchanged
+and multiplying the forward cyclic entries by $w^{-2}$,
+with the reverse entries determined by Hermiticity. Indeed
+every off-diagonal entry in the products has a single
+intermediate index. This operation preserves Hilbert--Schmidt
+inner products. At $w=1$ we have $D^2=I/9+P_q/3$, so
+\[
+ \Tr M_D=\tfrac43,\quad \Tr M_D^2=\tfrac43,\quad
+ \Tr M_D D^2=\tfrac{10}{27},\quad \Tr D^4=\tfrac29 .
+\]
+Subtract the ordinary scalar part of $M_D-\kappa D^2$ and
+pair with $\beta-I/3$. Cauchy--Schwarz gives
+\eqref{eq:trianglepurity}. All polynomial identities are also
+checked in \path{src/check_triangle.py}.
+\end{proof}
+
+\begin{corollary}\label{cor:onefair}
+If $p=\Tr\beta P_q=1/3$ and $R$ is flat to $q$, then with
+$b_*=\max_{r\in R}\langle r|\beta|r\rangle$,
+\begin{equation}\label{eq:onefairfisher}
+ \mathcal K_\beta(H)-V_R(H)
+        \ \ge\ \frac{2}{3+9b_*} V_{P_q}(H)
+        \ \ge\ \frac16 V_{P_q}(H).
+\end{equation}
+CQC holds with Bob measuring $\{P_q,I-P_q\}$ in the first
+setting and the full basis $R$ in the second. In particular
+it holds for both full tables if the other two columns of
+$Q$ have the same conditional $Z$ bias. Alternatively, for
+the two full tables it suffices that $p=1/3$ and
+\begin{equation}\label{eq:onefairpart}
+        V_{P_q}(K_X)\ge\frac{43}{400}
+              (3+9b_*) V_Q(K_X).
+\end{equation}
+\end{corollary}
+\begin{proof}
+Take $D=P_q-I/3$. Then $d=0$ and
+$V_D+\Tr\beta M_D=2/9+1/9+\Tr\beta P_*$. Optimizing
+\eqref{eq:triangledrop} in $u$ gives the first inequality
+with $\lambda_{\max}(\beta)$ in place of $b_*$, already
+sufficient for the last inequality and Theorem~\ref{thm:flat}.
+
+For the stronger version use \eqref{eq:fairext}.
+Every real multiple $D'$ of $D$ is centered with
+$\Tr D'=0$ and $V_{D'}=\Tr(D')^2/3$, although the $Q$ law
+need not be uniform. Thus the proof of \eqref{eq:fairslope}
+gives
+\[
+ \Tr(D'+F)\Omega_\beta(D'+F)\le V_F+\tfrac12(3+9b_*)V_{D'}
+\]
+for every centered $R$-diagonal $F$. Test with the measured
+$R$ score and the measured binary score scaled by
+$2/(3+9b_*)$. This proves \eqref{eq:onefairfisher}.
+
+As in Theorem~\ref{thm:shape}, for the first measurement
+$\mathcal M$ and its gap $G_{\mathcal M}$,
+\[
+ 2G_{\mathcal M}\ge
+ \mathcal K_\beta(K_X)-V_R(K_X)-(43/200)V_{\mathcal M}(K_X)
+ \qquad (xz\ne0).
+\]
+This holds for the coarse measurement too. Use data
+processing of $D(\rho\Vert\Delta_X\rho)$ under the channel
+recording $\mathcal M$ on Bob, then \eqref{eq:capE} on its
+conditional ensemble and \eqref{eq:loss2} for $X,R$.
+The same proof without the penalty applies when $xz=0$
+by $k_0(x,z)=0$ and nonnegativity at the conditional pairs.
+For $b_*\le11/16$ the coefficient in \eqref{eq:onefairfisher}
+is at least $32/147>43/200$. For $b_*\ge11/16$ use
+Theorem~\ref{thm:peak} on the full tables and data processing.
+For equal conditional biases merging loses no information.
+The alternative \eqref{eq:onefairpart} follows by using
+$\mathcal M=Q$ directly.
+\end{proof}
+
+\begin{theorem}\label{thm:triangle}
+Let $H=K_X$ and take $F$ to be the measured $X$ bias given $R$.
+Suppose $V_Q(H)>0$. Write the crossed observable with
+diagonal $\mathbb E[X\mid Q]-x$ in the form $s(D-dI)$
+with $s>0$, $D$ normalized as above. The assignments to null
+columns can be chosen arbitrarily. Either condition
+\[
+ \begin{array}{ll}
+ d=0, & \Tr\beta^2\le4/9,\\[2pt]
+ d(\nu-f)\le0, & \Tr\beta^2\le3/8
+ \end{array}
+\]
+implies $G\ge0$ for both full tables, also with the settings
+exchanged. The first asks that the unweighted mean of the
+three crossed biases equal their probability-weighted mean.
+If $xz\ne0$ then $2G\ge(11/51-43/200)V_Q(H)>0$.
+\end{theorem}
+\begin{proof}
+For $\kappa=40/11$ both conditions give
+$\Tr\beta M_D\le\kappa V_D$. Indeed, with
+$y=\Tr\beta^2-1/3$ we have $d^2\le2y/3$. In
+\eqref{eq:trianglepurity}, for the first row use $d=0$,
+and for the second row add $2\kappa y/3$ to the upper bound.
+In each case the result is negative. At the largest allowed
+$y$, the squares of the negative terms after combination
+exceed the radicands by $28/29403$ and $43/2178$ respectively.
+Since $\Tr HD=sV_D$ and $V_Q(H)=s^2 V_D$,
+use $u=s/(1+\kappa)$ in \eqref{eq:triangledrop} to bound
+the loss below by $11V_Q(H)/51$. Conclude as above.
+\end{proof}
+If $V_Q(K_X)=0$ the crossed estimate already gives CQC.
+In applications one can also use \eqref{eq:triangledrop}
+with the actual $M_D$ and optimize in $u$, without either
+purity restriction.
+
+\begin{example}\label{ex:triangle}
+For two illustrations use $D_0=\diag(-2,1,1)$ and the
+Fourier conjugate $F_0$ of $\diag(-3,1,2)$. Set
+\begin{equation}\label{eq:threeexamples}
+\begin{split}
+  2\rho={}&(I+(X+Z)/4)\otimes\beta
+       + Z\otimes(D_1/a-F_0/g)\\
+       &+X\otimes(F_0/c-D_1/e)+Y\otimes i[D_0,F_0]/h .
+\end{split}
+\end{equation}
+Take $(a,c,e,g,h)=(12,24,96,96,64)$ throughout this example.
+For $j=0,1$ use
+\[
+ 24\beta=\begin{pmatrix}8+j&2&2\\2&5&-1\\2&-1&11-j\end{pmatrix},
+ \quad
+ 8D_1=
+ \begin{cases}
+ \diag(-16,5,11), & j=0,\\
+ \diag(-18,2,16), & j=1.
+ \end{cases}
+\]
+Both have $x=z=1/4$. In $R$ the probabilities are
+$(10,7,7)/24$ and the $X$ biases are
+$(-1/20,11/28,15/28)$. For $j=0$, $p_0=1/3$,
+$\lambda_{\max}(\beta)=1/2$ and the $Z$ biases on $Q$ are
+$(-1/4,1/2,1/2)$, so Corollary~\ref{cor:onefair} applies.
+For $j=1$ all three $Z$ biases $(-1/4,7/20,13/20)$ are
+different. The crossed $X$ biases are $(5/16,19/80,1/5)$,
+with ordinary mean $1/4$, and $\Tr\beta^2=7/18$. Thus
+Theorem~\ref{thm:triangle} applies. Neither example satisfies
+the spacing test of Theorem~\ref{thm:shape} in either basis.
+Both have nonzero commutators of both measured observables
+with $\beta$, and $0<m_Q,m_R<xz$.
+
+The two states have trace one. In order, the leading minors
+and the determinant after partial transpose are as follows,
+computed for the indicated multiples of the states.
+\[
+\begin{array}{r|rr}
+ &4608\rho\quad(j=0)&2304\rho\quad(j=1)\\\hline
+ 1&576&324\\
+ 2&338496&85920\\
+ 3&464361984&59693760\\
+ 4&197023297536&15060957264\\
+ 5&37623910910976&1942709586408\\
+ 6&15344816025394944&221235156096048\\\hline
+ \text{PT}&-36467550367490304&-420146731693008
+\end{array}
+\]
+The arithmetic in \path{src/check_triangle_examples.py}
+uses $\mathbb Z[\sqrt{-3}]$ and permutation expansion.
+In particular the states have full rank and negative
+partial transpose.
+\end{example}

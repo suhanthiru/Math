@@ -1,0 +1,46 @@
+\subsection{Checking the reverse inequality with one variable}
+Retain the notation $A,M,B,g,b,J$ in the proof of
+Theorem~\ref{thm:flat}. There is a different one-variable
+test in the reverse order. For $0<c<1$ put
+\[
+        N_c=(1/c-1)M+B.
+\]
+\begin{proposition}\label{prop:reverseflat}
+For a faithful qutrit $\beta$ and fixed ray $q$, the bound
+\[
+       \mathcal K_\beta(H)\ge V_{P_q}(H)+cV_R(H)
+ \qquad\text{for all $H$ and every $R$ flat to $q$}
+\]
+holds precisely when
+\begin{equation}\label{eq:reverseflat}
+ A-b\ \ge\ \inf_{t:\,N_c+tJ\succ0}
+                  g^T(N_c+tJ)^{-1}g .
+\end{equation}
+Here the interval is formed using $N_c$ in place of $M$.
+If this test or \eqref{eq:flatsec} holds with $c=43/200$,
+then every state with this marginal satisfies CQC for the
+binary partition of $q$ against any such $R$.
+\end{proposition}
+\begin{proof}
+The variational argument in Theorem~\ref{thm:flat} now asks
+for
+\[
+       (A-b)d^2-2d\,g(F)+N_c(F)\ge0\qquad(J(F)=0).
+\]
+Since $N_c$ is positive definite, the optimal quotient of
+$g^2/N_c$ on $J=0$ is exactly the right side of
+\eqref{eq:reverseflat} by the same homogeneous S-lemma.
+The application uses the two orders of the crossed estimate
+as in Corollary~\ref{cor:onefair}. For the reverse order
+Lemma~\ref{lem:metric} on the binary outcome follows by
+replacing each measured diagonal entry in \eqref{eq:scalarI}
+by the trace on the corresponding block.
+\end{proof}
+
+If $b=A$, $\beta$ commutes with $P_q$ and
+\eqref{eq:reverseflat} requires $g=0$. Theorem~\ref{thm:onescore}
+still applies regardless of this extra condition. The formulas
+\eqref{eq:flatsec} and \eqref{eq:reverseflat} are sharp tests
+of two separate Fisher comparisons. They give sufficient
+conditions for the entropy inequality. The code \path{src/flat_reverse.py}
+evaluates the second test numerically.
