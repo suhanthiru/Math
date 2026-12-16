@@ -16,8 +16,16 @@ def problem(d1,d2,xs,w,cut,whiten='base',shift=0.,extra=None,edge=-1,hybrid=None
     if extra is None:extra=cuts(xs)[:,None]/cut if cut else np.empty((len(w),0))
     storage=None
     if hybrid is not None:
-        from gpuip import SplitRows
-        storage=SplitRows((len(w),K.n+extra.shape[1]),chunk=hybrid.chunk,max_gb=hybrid.vram,block=hybrid.panel)
+        if getattr(hybrid,'packed',False):
+            from packed import PackedRows
+            storage=PackedRows((len(w),K.n+extra.shape[1]),chunk=hybrid.chunk,max_gb=hybrid.vram,block=hybrid.panel,
+                               digits=hybrid.tensor or 7,slim=hybrid.slim)
+        elif getattr(hybrid,'tensor',0):
+            from tensorrows import TensorRows
+            storage=TensorRows((len(w),K.n+extra.shape[1]),chunk=hybrid.chunk,max_gb=hybrid.vram,block=hybrid.panel,digits=hybrid.tensor)
+        else:
+            from gpuip import SplitRows
+            storage=SplitRows((len(w),K.n+extra.shape[1]),chunk=hybrid.chunk,max_gb=hybrid.vram,block=hybrid.panel)
     A,e=make_sdp(K,xs,w,L,float,extra,storage=storage)
     cone=Cone(K.blocks+blocks,len(e))
     c=np.zeros(len(w));c[0]=1
@@ -29,12 +37,20 @@ def run(opt,extra=None,method=Equations):
     scratch=BASE/'scratch'
     xs,w=load(scratch/(opt.data+'.npz'))
     print('fit',opt,flush=True)
+    if opt.buckets:
+        from grid import columns
+        if opt.edge>=0 or opt.cut:raise ValueError('bucket mode uses --edge -1 --cut 0')
+        extra,_=columns(xs,w)
     K,L,M,e,cone,c=problem(opt.d1,opt.d2,xs,w,opt.cut,opt.whiten,opt.shift,extra,opt.edge,opt if opt.hybrid else None)
     print('built',(len(w),len(e)),'cone dim',cone.dim,'time',time.monotonic()-t)
     A=M if opt.hybrid else Rows(M)
     if opt.hybrid:
-        from gpuip import DeviceSystem
-        method=DeviceSystem
+        if opt.packed:
+            from packed import PackedSystem
+            method=PackedSystem
+        else:
+            from gpuip import DeviceSystem
+            method=DeviceSystem
     elif opt.gpu:
         from device import CuRows
         A=CuRows(M,chunk=opt.chunk)
@@ -72,6 +88,10 @@ def parser():
     for k,d in dict(data='small',edge=-1,cut=100.,whiten='base',shift=1e-6,mu=.0001,pshift=.1,reg=2e-14,refine=1,steps=100,frac=.98,tol=1e-6,correction=1.,scale=1.,target=1e3,resume='',chunk=6144).items():p.add_argument('--'+k,type=type(d),default=d)
     p.add_argument('--gpu',action='store_true')
     p.add_argument('--hybrid',action='store_true')
+    p.add_argument('--tensor',type=int,default=0)
+    p.add_argument('--buckets',action='store_true')
+    p.add_argument('--packed',action='store_true')
+    p.add_argument('--slim',type=int,default=0)
     p.add_argument('--vram',type=float,default=5.25)
     p.add_argument('--panel',type=int,default=512)
     return p
