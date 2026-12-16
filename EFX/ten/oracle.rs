@@ -1,7 +1,9 @@
-//! A fast, untrusted ten-good oracle. All returned allocations are rechecked in Python.
-//! Order complete allocations by the apparent ease of the comparisons left open
-//! by weak rank prefixes. Scan in that order, so discovery favors robust menus.
-use std::io::{self, BufRead, Write};
+// A fast, untrusted ten-good oracle. Certificates must be independently rechecked.
+// Order complete allocations by the apparent ease of the comparisons left open
+// by weak rank prefixes. Scan in that order, so discovery favors robust menus.
+#[cfg(not(engine))]
+use std::io::BufRead;
+use std::io::{self, Write};
 const M: usize = 1024;
 type B = [usize; 4];
 fn bits(mut s: usize) -> impl Iterator<Item = usize> {
@@ -51,6 +53,7 @@ struct Rank {
     rank: [usize; 10],
     above: [usize; 10],
     prefix: usize,
+    weakest: [usize; M],
 }
 impl Rank {
     fn new(s: &str) -> Self {
@@ -58,6 +61,7 @@ impl Rank {
             rank: [10; 10],
             above: [0; 10],
             prefix: 0,
+            weakest: [0; M],
         };
         for (i, b) in s.bytes().enumerate() {
             let t = (b - b'0') as usize;
@@ -70,7 +74,22 @@ impl Rank {
                 v.above[g] = v.prefix;
             }
         }
+        v.setup(0);
         v
+    }
+    fn setup(&mut self, ordered: usize) {
+        let mut prior = self.prefix;
+        for bit in bits(ordered) {
+            self.above[bit.trailing_zeros() as usize] = prior;
+            prior |= bit;
+        }
+        // The upper sets of singleton goods are nested by inclusion.
+        // Match the weakest eligible donor first.
+        for s in 1..M {
+            self.weakest[s] = bits(s)
+                .max_by_key(|x| self.above[x.trailing_zeros() as usize].count_ones())
+                .unwrap();
+        }
     }
     fn dominates(&self, mut a: usize, b: usize) -> bool {
         let mut m = b;
@@ -80,7 +99,7 @@ impl Rank {
             if bs == 0 {
                 return false;
             }
-            a -= bs & bs.wrapping_neg();
+            a -= self.weakest[bs];
             m &= m - 1;
         }
         true
@@ -182,6 +201,7 @@ fn prepare(rank: &[Rank; 4], policy: usize) -> Vec<Alloc> {
     assert_eq!(list.len(), 818520);
     list
 }
+#[cfg(not(engine))]
 fn main() {
     let args: Vec<_> = std::env::args().skip(1).collect();
     let rank: [Rank; 4] = std::array::from_fn(|i| Rank::new(&args[i]));

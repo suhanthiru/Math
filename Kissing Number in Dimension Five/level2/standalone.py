@@ -1,0 +1,157 @@
+"""Standard-library checks for the edge localizers and the archived dyadic table.
+
+This program checks domains and edge inequalities. Run with --matrices to
+also run Nyam-Osor's independent exact-integer level-2 checker (may take hours).
+The faster enclosed-arithmetic matrix check is in exact.py.
+"""
+import argparse,sys,gzip,json,itertools,hashlib,subprocess,tarfile
+from pathlib import Path
+from collections import defaultdict
+from fractions import Fraction as F
+from math import comb,prod
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parent
+ZONALS='4f51a18c0d7f731861eb80443ba5e2d93a2cfb1d3692f173f4d2476111b7b824'
+HASHES={'1420':'12937d1a9c4c15e01f002dc113ef9c61ad8066d0ad347fef489e4a8c6f40edef'}
+def require(p,what):
+    if not p:raise ValueError(what)
+def sha(b):return hashlib.sha256(b).hexdigest()
+def determinant(G):
+    if not G:return 1
+    return sum((-1)**i*v*determinant([r[:i]+r[i+1:] for r in G[1:]]) for i,v in enumerate(G[0]) if v)
+def load(name):
+    raw=gzip.decompress((HERE/'certificates'/(name+'.json.gz')).read_bytes())
+    require(sha(raw)==HASHES[name],'wrong table')
+    W=json.loads(raw)
+    expected=tuple(map(int,(name[:2],name[2:4])))
+    require((W['d1'],W['d2'])==expected,'kernel degrees')
+    require(type(W['Nnum']) is int and W['Nnum']>0,'singleton weight')
+    return W,raw
+def tally(W):
+    counts=[0]*5
+    num=defaultdict(int)
+    D=1<<W['Q']
+    for k,x,z in W['atoms']:
+        require(k in (2,3,4) and type(z) is int and z>=0,'atom type')
+        require(len(x)==comb(k,2) and all(type(t) is int and -D<=t and 2*t<=D for t in x),'angles')
+        G=[[D]*k for _ in range(k)]
+        edges=list(itertools.combinations(range(k),2))
+        for (i,j),t in zip(edges,x):G[i][j]=G[j][i]=t
+        counts[k]+=1
+        for r in range(3,k+1):
+            for s in itertools.combinations(range(k),r):
+                require(determinant([[G[i][j] for j in s] for i in s])>=0,'Gram minor')
+        # The signed coefficient of the square, via inclusion-exclusion
+        # on sets rather than the pairwise product formula.
+        for S in [tuple(range(k))]+(list(itertools.combinations(range(4),3)) if k==4 else []):
+            factor=z if len(S)==k else -z
+            r={i:sum(G[i][j] for j in S) for i in S}
+            for i,j in itertools.combinations(S,2):
+                num[G[i][j]]+=factor*(r[i]-r[j])**2
+    print('domains passed. 1 singleton and',*counts[2:],'rows of sizes 2, 3, 4')
+    return num,D,(1<<W['ZQ'])*D**2
+def hscore(pack,kind):
+    num,D,Z=pack
+    # Weight h=(1-2t)f(t)^2, with f cubic in t.
+    a=0
+    for u,v in num.items():
+        f=u*u*(3*D+4*u) if kind==0 else u*(2*D*D+8*D*u+7*u*u)
+        a+=v*(D-2*u)*f**2
+    return F(a,Z*D**7)
+def bernstein(pack,d):
+    # J_j=L((1+t)^j (1-2t)^(d-j)). Unnormalized Bernstein basis.
+    num,D,Z=pack
+    J=[0]*(d+1)
+    for u,v in num.items():
+        a,b=D+u,D-2*u
+        p=v
+        for i in range(d+1):
+            J[i]+=p*b**(d-i)
+            p*=a
+    return [F(j,Z*D**d) for j in J]
+def localizer_test(J):
+    d=len(J)-1
+    n=d//2+1
+    # Products of the basis (1+t)^i (1-2t)^(r-i) for degrees r and
+    # r (odd), or r and r-1 (even), with the appropriate prefactors.
+    signs=[]
+    for shift,size in [(0,n),(1,n-(1-d%2))]:
+        A=[[J[i+j+shift] for j in range(size)] for i in range(size)]
+        # Exact rational Schur complements, no floating point tests.
+        for k in range(size):
+            pivot=A[k][k]
+            require(pivot>0,('localizer failed',d,shift,k))
+            signs.append(pivot)
+            for i in range(k+1,size):
+                r=A[i][k]/pivot
+                for j in range(k+1,size):A[i][j]-=r*A[k][j]
+    return signs
+
+def code(label,removed):
+    c=json.loads((ROOT/'controls'/(label+'.json')).read_text())
+    norm=c['norm2']
+    rows=[r for j,r in enumerate(c['rows']) if j not in removed]
+    require(norm==200 and len(c['rows'])==40 and len(rows)+len(removed)==40,'code size')
+    require(all(len(r)==5 and all(type(v) is int for v in r) for r in rows),'five dimensions')
+    def inner(u,v):return sum(x*y for x,y in zip(u,v))
+    require(all(inner(r,r)==norm for r in rows),'sphere')
+    total=list(map(sum,zip(*rows)))
+    num=defaultdict(int)
+    for u,v in itertools.combinations(rows,2):
+        t=inner(u,v)
+        require(2*t<=norm,'code angle')
+        num[t]+=(inner(u,total)-inner(v,total))**2
+    return len(rows),(num,norm,norm**2)
+
+def mixture(pack,N,d,cases,lower):
+    rest=1-sum(w for w,name,I in cases)
+    require(rest>=0,'negative input proportion')
+    B=[rest*j for j in bernstein(pack,d)]
+    value=N*rest
+    for w,name,I in cases:
+        require(w>=0,'negative mixing')
+        n,p=code(name,I)
+        value+=w*n
+        B=[b+w*j for b,j in zip(B,bernstein(p,d))]
+    pivots=localizer_test(B)
+    require(value>F(lower),'objective floor')
+    print('all h up to degree',d, 'pivots',len(pivots),'positive. N =',value,'>',lower)
+
+def matrices(name,raw):
+    scratch=HERE/'scratch'; scratch.mkdir(exist_ok=True)
+    pol=scratch/'pol'; pol.mkdir(exist_ok=True)
+    archive=ROOT/'universal'/'zonal_5.tgz'
+    require(sha(archive.read_bytes())==ZONALS,'zonal data')
+    with tarfile.open(archive) as z:
+        for member in z:
+            if member.isfile():
+                fn=member.name.split('/')[-1]
+                require(fn.startswith('pol-5-2-') and '\\' not in fn and fn.endswith('.txt'),'zonal file name')
+                data=z.extractfile(member).read()
+                if not (pol/fn).exists() or (pol/fn).read_bytes()!=data:(pol/fn).write_bytes(data)
+    fname=scratch/(name+'-verified.json')
+    fname.write_bytes(raw)
+    script=HERE/'data'/'lb2_check.py'
+    require(sha(script.read_bytes())=='08ab0a76362b5a0b44d9fa8b15b8290b3b616a551fa58f7b7c23d8111c7f9304','published checker hash')
+    subprocess.run([sys.executable,'-I','-B','-u',str(script),str(fname),str(pol)],check=True,cwd=ROOT)
+def check(name,check_matrices):
+    W,raw=load(name)
+    N=F(W['Nnum'],1<<W['ZQ'])
+    print(name,sha(raw),'objective',N)
+    pack=tally(W)
+    a,b=hscore(pack,0),hscore(pack,1)
+    print('h0',float(a),'h1',float(b))
+    if name=='1420':
+        require(N>F('43.36782649'),'N')
+        require(F('.38413')<a<F('.38414') and F('-.48495')<b<F('-.48494'),'score')
+        localizer_test(bernstein(pack,6))
+        mixture(pack,N,7,[(F(1,500),'D5',(8,10,12,14,20,36))],'43.349')
+        mixture(pack,N,9,[(F(6358553,10**9),'Q5',(0,3,6,9,12)),(F(33207691,10**9),'Q5',(0,3,6,9,12,15))],'43.0035')
+    if check_matrices:matrices(name,raw)
+    else:print('Separate matrix check required. Use --matrices or exact.py.')
+if __name__=='__main__':
+    ap=argparse.ArgumentParser()
+    ap.add_argument('name',choices=HASHES,nargs='?',default='1420')
+    ap.add_argument('--matrices',action='store_true')
+    opt=ap.parse_args()
+    check(opt.name,opt.matrices)

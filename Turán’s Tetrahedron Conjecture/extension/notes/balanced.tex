@@ -1,0 +1,168 @@
+\section{A balanced cyclic reference law}\label{sec:reference}
+
+Here the number of colours is arbitrary. All assertions about links include
+diagonal pairs. As before, ruling out a tetrahedron on a multiset means
+ruling it out on four distinct slots that may have equal colours.
+
+\begin{theorem}\label{th:reference}
+Suppose that a subset $T$ of an admissible template induces a cyclic
+refinement with a positive probability law $y$ on $T$ giving weight $1/3$
+to each of its three classes. Write
+\[
+ S=\{v:A(v,y,y)=5/9\},\qquad R_v=\{i\in T:A(v,i,i)=1\}.
+\]
+Every colour $v$ satisfies $A(v,y,y)\le5/9$. For $v,w\in S$,
+\begin{equation}\label{eq:two-links}
+ A(y,v,w)+y(R_v\cap R_w)\le 2/3,\qquad y(R_v)=1/3.
+\end{equation}
+In particular every probability law $x$ on $S$ satisfies
+\[
+ A(y,x,x)\le \frac59-\sum_{i\in T}y_i\left(\sum_{v:i\in R_v}x_v-\frac13\right)^2.
+\]
+If $x$ gives positive weight to every member of $T$ and is stationary on
+its support, then $p(x)\le5/9$.
+\end{theorem}
+
+The support qualification is important. The last assertion uses
+$p(x)=A(y,x,x)$, which need not hold for a law missing some of $T$.
+The first two assertions include external colours, and require no
+stationarity of $x$. In matrix language, on $S$ the matrix with entries
+$5/9-A(y,v,w)$ is the sum of an entrywise nonnegative matrix and a positive
+semidefinite matrix. The latter is the Gram matrix of
+$\mathbf1_{R_v}-1/3$ in $L^2(y)$.
+
+\begin{lemma}[All links of maximum weight]\label{lem:links}
+Normalize the mass of each of the three cyclic classes to one by putting
+$\mu=3y$. Let $L$ be a symmetric zero-one matrix on $T$, with loops
+allowed, such that no accepted triple in the base has all three of its
+pairs in $L$. Then $\mu^{\mathsf T}L\mu\le5$. Equality holds precisely
+for the following matrices, up to a cyclic choice of the names $A,B,C$
+of the classes in forward order. Choose $H_A\subseteq A$ and
+$H_B\subseteq B$ of respective masses $a$ and $1-a$, and put $H_C=C$.
+Within each class $D$, take all pairs except $H_D^2$. Between classes take
+exactly
+\[
+ H_A\times(B\setminus H_B),\qquad H_B\times C,\qquad C\times A
+\]
+and their reverses.
+\end{lemma}
+
+\begin{proof}
+For fixed class sizes maximize the left hand side jointly over $L$ and
+the three mass distributions. A maximum exists, and vertices of zero
+mass may be discarded. The displayed patterns are feasible and give
+five, including the cases $a=0,1$. It suffices to describe any maximum
+of value at least five. After the upper bound this will apply to every
+equality case.
+
+Call a neighbour in the next class a successor. Every vertex without a
+successor must have a loop, since adding that loop is feasible and improves
+the objective. Conversely, a loop excludes all successors. On the vector
+space of redistributions having zero sum in each class, $L$ is negative
+semidefinite and $v^{\mathsf T}L\mu=0$. In particular, if
+$v^{\mathsf T}Lv=0$ there, then $Lv$ is constant on each class. This follows
+by testing both signs in $v+\epsilon u$ for any redistribution $u$.
+
+Apply the test to the difference of two unit vectors in one class.
+An absent pair forces both loops absent, and two loops force the pair
+present. In each case the direction has zero quadratic form. Its image
+under $L$ vanishes on its own class. The other two constants sum to
+zero and lie in $\{-1,0,1\}$. If the constant on the next class is
+nonzero, one of the vertices has every successor and the other has none,
+contradicting the equality of their loop statuses. Thus such rows coincide.
+Merge them, retaining total mass. This operation is reversible by duplicating
+an identical row and column. It preserves maximality, since an improved
+solution on the smaller set could be duplicated. We can now assume all
+distinct pairs within each class are present, with at most one loop.
+
+Each vertex has at most one neighbour in the preceding class, or two
+such neighbours and the vertex would violate the defining condition.
+Suppose $u,w$ in one class both lack loops. Choose successors $b,c$,
+necessarily distinct. For $v=e_u-e_w+e_b-e_c$ the quadratic form is
+$L_{bb}+L_{cc}$, so both successors lack loops. Thus if one class has
+$h\ge2$ vertices without loops, the next has at least $h$. Going around
+the cycle shows equality in all counts. The three successor maps are
+bijections on the nonlooped vertices, and these matchings account for
+all cross pairs.
+
+For the same $v$, the vector $Lv$ is constant on the third class and
+has sum zero on its nonlooped vertices. Consequently the successor of
+$b$ must be the predecessor of $w$, and the successor of $c$ the
+predecessor of $u$. With $u$ fixed this is impossible for two choices
+of $w$, so $h=2$ and the composition of the three bijections interchanges
+the two vertices. Label them in each class so the last matching is the
+one that interchanges the indices. Write the two masses in class $i$ as
+$(s_i\pm t_i)/2$. The gain $G$ over the value three from complete
+within-class pairs satisfies
+\[
+ 2G=2\sum_i s_i s_{i+1}-\sum_i s_i^2-(t_0-t_1+t_2)^2
+ \le\sum_i s_i^2\le3.
+\]
+This contradicts the assumed total of at least five.
+
+There is therefore at most one vertex without a loop per class, of
+mass $h_i$ (zero when absent). If all three exist, some consecutive two
+are nonadjacent, as a transversal triangle is forbidden. If one is
+absent, choose a consecutive pair including the absent one. Number this
+pair $0,1$. All cross pairs originate at nonlooped vertices in the
+earlier class, so
+\[
+ \mu^{\mathsf T}L\mu
+ \le 3+\sum_i(2h_i-h_i^2)-2h_0h_1
+ =5-(h_0+h_1-1)^2-(h_2-1)^2 .
+\]
+Equality specifies the two mass equations and every cross pair of positive
+mass. Undoing the mergers gives exactly the stated description.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:reference}]
+Apply Lemma~\ref{lem:links} to $L_v(i,j)=A(v,i,j)$. The triangle condition
+follows by adjoining $v$ to the three base slots. In an equality link,
+$R_v$ is its loop set and has $\mu$-mass one. For $v,w\in S$ let
+$N=\{i\in T:A(v,w,i)=1\}$. This is independent in $L_v\cap L_w$,
+including loops. Indeed, an offending pair $i,j$ gives a tetrahedron
+on $v,w,i,j$. We prove
+\[
+ \mu(N)+\mu(R_v\cap R_w)\le2.
+\]
+For this proof write $|D|=\mu(D)$ and $N_D=N\cap D$.
+
+First suppose the cyclic choices for the two links coincide, and use
+primes for the second link. Within class $D$, independence requires
+$N_D\subseteq H_D$ or $N_D\subseteq H'_D$. Otherwise a vertex outside
+each of the two sets, possibly the same vertex, gives a common edge.
+If $N_C$ is empty, then $|N|\le1+|a-a'|$ and
+$|R_v\cap R_w|\le1-|a-a'|$. If $N_C$ is nonempty, then $N_A$ is empty
+and $N_B$ avoids $H_B\cap H'_B$. Hence
+\[
+ |N_B|\le|H_B\cup H'_B|-\min(|H_B|,|H'_B|).
+\]
+The common loops have mass at most $\min(|H_B|,|H'_B|)$ in $A$
+and $1-|H_B\cup H'_B|$ in $B$, proving the assertion.
+
+For different cyclic choices, interchange the links if needed to take
+$A,B,C$ for the first and $B,C,A$ for the second. Set
+$|H_A|=a,\ |H_B|=1-a,\ |H'_B|=c,\ |H'_C|=1-c$.
+The common loops lie in $B$ and have mass $h=|B\setminus(H_B\cup H'_B)|$.
+If $N_A$ or $N_C$ is empty the claim follows because $|N_B|\le1-h$.
+Otherwise the $CA$ pairs force $N_C\subseteq C\setminus H'_C$, so
+$|N_C|\le c$. The $BC$ pairs then force $N_B$ to avoid
+$H_B\cap H'_B$. If $N_A$ meets $H_A$, the $AB$ pairs give
+$N_B\subseteq H_B\setminus H'_B$, of mass $1-c-h$. If it does not,
+$|N_A|\le1-a$ and $N_B$ lies in one of the two set differences, so
+$|N_B|\le\max(1-c,a)-h$. Both alternatives give the claim.
+
+Division by three proves \eqref{eq:two-links}. Average it over independent
+$v,w$ of law $x$. The average intersection mass is the second moment
+of $\sum_{v:i\in R_v}x_v$ under $i\sim y$, whose mean is $1/3$.
+The variance identity and stationarity on $T$ finish the proof.
+\end{proof}
+
+The independent check \texttt{templates/linkcheck.py} partitions each
+class into atoms of membership in the two link descriptions. The
+constraints are the three part sums and two split sums. A linear
+functional in the atom masses attains its maximum at a solution with
+linearly independent positive columns, hence at most five such columns.
+The script checks every such solution and every independent set of
+its atoms in rational arithmetic. It also checks the quadratic identity
+in the proof of Lemma~\ref{lem:links} by polarization.

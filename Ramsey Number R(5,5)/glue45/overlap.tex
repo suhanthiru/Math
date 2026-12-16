@@ -1,0 +1,247 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{navy}{RGB}{23,46,67}
+\definecolor{teal}{RGB}{0,99,96}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Overlap of two 24-vertex neighbourhoods in Ramsey (5,5) colourings}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2ex plus -.5ex}{1ex}{\large\sffamily\bfseries\color{navy}}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1ex plus .3ex}{-.8em}{\normalfont\bfseries\color{teal}}}
+\def\ps@research{\def\@oddhead{\small\sffamily\color{teal}COMPUTATIONAL COMBINATORICS\hfill RAMSEY NUMBERS\quad / \quad DECEMBER 2026}
+\def\@oddfoot{\small\sffamily\color{navy}Certified neighbourhood exclusions for $R(5,5)$\hfill\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\newcommand{\RR}{\mathcal{R}}
+\newcommand{\red}{\mathrm R}
+\newcommand{\blue}{\mathrm B}
+\begin{document}
+{\color{navy}\sffamily\bfseries\LARGE Overlap of two 24-vertex neighbourhoods\\[3pt] in Ramsey $(5,5)$ colourings\par}
+{\color{teal}\rule{\linewidth}{1.1pt}}
+Call a red--blue colouring of a complete graph \emph{clean} if it has no
+monochromatic five-set. For an edge $uv$, let $c(uv)$ count common
+neighbours joined to both ends in the edge's own colour. We use
+$R(3,4)=9$, $R(3,5)=14$, $R(4,4)=18$, $R(4,5)=25$ and the
+Angeltveit--McKay census theorem [1]. All other exclusions below have
+replayable computational proofs.
+
+\paragraph{Theorem.}
+Suppose $uv$ is red in a clean colouring and both $u,v$ have blue
+degree $24$. They have at least \textbf{nine} common blue neighbours.
+The statement also holds with the colours exchanged.
+
+\paragraph{Consequences.}
+In every clean colouring of order $n\ge43$,
+\[
+ c(uv)\ \ge\ n-42,\qquad
+ c(uv)\ \ge\ n-41\quad\text{if both ends have degree }n-25
+ \text{ in the edge colour.}
+\]
+In particular, every edge at order $43$ belongs to a monochromatic triangle.
+At order $45$ the bounds are three for every edge and four for edges
+between two vertices of degree $20$ in that colour. These conditions
+leave open the existence of a clean colouring of order $45$.
+
+\section{The two configurations}
+Exchange the colours if necessary to make $uv$ red. Write $K,A,B,L$ for
+the four classes of other vertices according to their colours
+$RR,RB,BR,BB$ to $(u,v)$, respectively. Each of $A$ and $B$ has no
+monochromatic four, as one endpoint would complete it. Each has size
+at most $17$. Also every degree in either colour lies in $[n-25,24]$.
+Thus $c(uv)=d_{\red}(u)-1-|A|\ge n-43$. Equality forces
+both red degrees to be $n-25$ and $|A|=|B|=17$.
+
+In the hypotheses of the theorem let $h=|L|$. Then
+\[
+ |A|=|B|=24-h,\qquad c(uv)=n-50+h.
+\]
+In particular $h\ge7$. Excluding $h=7$ proves the first inequality
+above, and excluding $h=8$ as well proves the second. Equivalently, an
+edge with at most $n-43$ common neighbours of its own colour would
+survive on $43$ vertices after deleting all those neighbours and enough
+other vertices. This would contradict the order-$43$ assertion.
+
+It suffices to examine the induced graph after deleting \emph{all} of
+$K$. The two blue neighbourhoods remain intact, and the resulting
+order is $50-h$. This observation allows the same certificates to
+apply independently of the original size of $K$.
+\newpage
+
+\section{Exhausting the two neighbourhoods}
+For the rest of the proof, blue is the edge colour of the catalogue.
+The graphs on $A\cup L$ and $B\cup L$ belong to $\RR(4,5,24)$, the
+set of isomorphism classes with no blue four or red five. Theorem 2.1
+of [1] gives exactly $352\,366$ such classes. The checkers verify this
+many distinct valid graphs in [2]. A hash only selects candidate
+isomorphisms. Every identification is checked by searching for a
+bijection preserving the entire adjacency relation.
+
+A mark is a catalogue record and a choice of $24-h$ private vertices
+free of monochromatic fours. Keep every mark even if others in that
+record are equivalent. Two records may be equal. Group marks by the
+isomorphism type of their remaining $h$ vertices and try every
+colour-preserving identification. In a given labelling of this type,
+we may fix the labels on one side and apply all automorphisms on the
+other. Indeed two identifications differ by an automorphism. Exchanging
+$u,v$ exchanges the sides and inverts the map, so keeping one ordering
+of the two marks, including ties, preserves coverage. Counts below are
+of these marked alignments, including possible repetitions of
+isomorphic partial graphs.
+
+\paragraph{Seven common vertices.}
+The private sets are $8$-regular in both colours by $R(3,4)=9$.
+Fix a pivot in a private set. Its eight blue neighbours have blue
+degrees at most three among themselves, since their blue
+neighbourhoods are red cliques. The red group obeys the dual bound.
+Consequently each of the eight vertices in each group needs at least
+four contacts of its own colour across the cut. The $64$ crossing
+pairs force equality. This justifies the pivot and degree tests used
+by the verifier. Each subset occurs when its first pivot is chosen.
+After eight distinct omitted pivots no $17$-set remains.
+
+Write $e_A,e_B$ for the blue edge counts in the two neighbourhoods.
+In the induced graph of order $43$, sum the blue degrees on $L$.
+Internal edges of $L$ count twice and the endpoints supply $14$.
+The resulting inequality is
+\[
+ 7\cdot18\le e_A+e_B-2\cdot68+14,\qquad e_A+e_B\ge248.
+\]
+At least one mark is therefore in a record with $124$ or more blue
+edges. Of the $192\,585$ marks, $86\,346$ meet this threshold.
+The $23$ types they give also include $106\,235$ marks below it.
+
+\paragraph{Eight common vertices.}
+Here both private sets have order $16$. Their minimum degree in
+each colour is at least seven by $R(3,4)=9$. The verifier branches
+on including or excluding a vertex. It discards vertices with fewer
+than seven remaining blue neighbours and forces the neighbours of any
+retained vertex with exactly seven. It rejects a retained red four,
+and checks every final set. The generator instead builds the two
+colour classes around a pivot. The verifier obtains $3\,656\,803$
+marks in $511$ types. It applies no density cutoff.
+\newpage
+
+\section{Local bounds and the twelve surviving types}
+Only edges between $A$ and $B$ remain unspecified. We use the
+following tests on $L$ in the graph after deleting $K$.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item Every vertex has red degree at most $24$.
+\item Every pair has at most $13$ common neighbours of its own
+colour. These neighbours contain no triangle in that colour and no
+five in the other, so $R(3,5)=14$ applies. A blue pair gets two
+such neighbours from $u,v$.
+\item A red triangle has at most four common red neighbours.
+Any red edge among them would complete a red five, so they form a
+blue clique.
+\end{enumerate}
+Each test adds contributions from the two private sets to a fixed
+quantity. The verifier intersects bit sets of admissible partner
+records for these inequalities. It checks every remaining alignment.
+
+\paragraph{The seven-vertex case.}
+Types are numbered as in \texttt{upper/shapes.csv}. Sort by
+nondecreasing red degree within each type, take the least row-major
+red adjacency word among such orders, then sort the $23$ words.
+The two centre columns are for the full $43$-vertex reduction.
+The right-hand columns restrict to $e_A+e_B\ge250$, as required at
+order $45$ for $c(uv)=2$. The second column of each pair counts
+the alignments left after the triangle test.
+\begin{center}\small
+\begin{tabular}{r|rr|rr}
+&\multicolumn{2}{c|}{$e_A+e_B\ge248$}&\multicolumn{2}{c}{$e_A+e_B\ge250$}\\
+Type & Tests 1--2 & Tests 1--3 & Tests 1--2 & Tests 1--3\\ \hline
+6  & 5\,166 &2\,567 &3\,564 &1\,994\\
+9  & 9\,357 &8\,335 &8\,969 &8\,331\\
+10 & 327 &56 &327 &56\\
+11 & 457 &457 &454 &454\\
+12 & 557\,205 &948 &540\,506 &948\\
+13 & 102 &102 &78 &78\\
+14 & 20 &20 &20 &20\\
+15 & 6\,143 &6\,143 &5\,173 &5\,173\\
+17 & 10 &10 &10 &10\\
+19 & 13\,723\,456 &6\,471\,633 &13\,294\,850 &6\,278\,821\\
+22 & 39\,562 &39\,562 &27\,816 &27\,816\\
+23 & 4 &0 &4 &0\\ \hline
+Total & 14\,341\,809 &6\,529\,833 &13\,881\,771 &6\,323\,701
+\end{tabular}
+\end{center}
+For the order-$45$ threshold, each of the two vertices of $K$ has
+at most eight red contacts in $A$ and eight in $B$, by $R(3,4)=9$.
+Together with $u,v$ and the other vertex of $K$ this allows only
+$19$ red contacts outside $L$. Both need at least one more in $L$.
+Counting blue degrees there now gives
+$7\cdot20\le e_A+e_B-136+14+14-2$, as claimed.
+
+\paragraph{The eight-vertex case.}
+Starting with $464\,706\,080\,886$ alignments, tests 1--3 retain
+$212\,134\,563$ in $193$ types. The minimum observed $e_A+e_B$ is
+$243$. The remaining step refutes every retained alignment in both cases.
+\newpage
+
+\section{A third neighbourhood certifies the gluing obstruction}
+For each remaining alignment take a vertex $z\in L$. Its red
+neighbourhood in the retained graph is the disjoint union
+\[
+ D=N_{\red}(z)\cap L,\quad X=N_{\red}(z)\cap A,\quad
+ Y=N_{\red}(z)\cap B .
+\]
+The graphs on $D\cup X$ and $D\cup Y$ are fixed. Give every pair
+in $X\times Y$ an independent Boolean variable with red true.
+The completed neighbourhood must have no red four, since $z$ would
+complete a red five. It also has no blue five.
+
+For every four-set meeting both private sides whose fixed pairs are
+all red, forbid all its variables from being red. For every five-set
+meeting both sides whose fixed pairs are all blue, forbid all its
+variables from being blue. The variables in one constraint are the
+full rectangle between the selected private vertices. A set confined
+to one side cannot violate these conditions, by the catalogue checks
+and the edge colour to $z$.
+
+This is a subformula of the full gluing. The red constraints come
+from five-sets containing $z$, the blue constraints directly from
+five-sets in its neighbourhood. Every completion of the whole host
+would satisfy it for \emph{every} $z$. The certificate may consequently
+use a different $z$ for each alignment and only needs one refutation
+per alignment. A local satisfying assignment at one vertex never
+counts as an exclusion.
+
+\begin{center}\small
+\begin{tabular}{r|rrrr}
+$h$ & Alignments checked & Proof trees & Tree nodes & Largest tree\\\hline
+7 & 6\,529\,833 & 25\,401 & 1\,446\,763 & 3\,127\\
+8 & 212\,134\,563 & 528\,229 & 17\,336\,483 & 5\,653
+\end{tabular}
+\end{center}
+Each internal node tests a crossing variable in both colours. At a
+leaf, repeated unit propagation from the path alone must give a
+contradiction. This is a finite unsatisfiability certificate.
+A proof may be reused only after matching the two fixed graphs by
+isomorphisms inducing the \emph{same} bijection on $D$. The checker
+registers simultaneous permutations of $D$ and then requires
+pointwise agreement there. Swapping sides transposes the rectangle.
+
+The independent Rust checker reconstructs every constraint directly
+from four- and five-sets. The C++ generator instead enumerates compatible
+cliques on the two sides. For $h=8$, eight alignments missed by a first
+pass restricted to larger neighbourhoods closed on graphs of order
+$20$ with $|D|=4$. Two additional trees of $53$ nodes each cover them.
+All other details and negative tests are in the replay guide.
+
+\paragraph{Scope.}
+The Lean development checks the logical restriction, unit and split
+rules. The enumerations, file parsing and isomorphism tests are
+executable checks. The published census theorem is an input. No
+bound stronger than the published $R(5,5)\le46$ [3] follows here.
+
+{\footnotesize
+[1] V. Angeltveit and B. D. McKay, \href{https://arxiv.org/abs/1703.08768}{$R(5,5)\le48$}, Theorem 2.1.\par
+[2] B. D. McKay, \href{https://users.cecs.anu.edu.au/~bdm/data/ramsey.html}{Ramsey graphs}, file \texttt{r45\_24.g6}.\par
+[3] V. Angeltveit and B. D. McKay, \href{https://arxiv.org/abs/2409.15709}{$R(5,5)\le46$}, especially Sections 2, 6 and 7.\par}
+\end{document}

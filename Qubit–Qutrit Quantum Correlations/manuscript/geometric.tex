@@ -1,0 +1,143 @@
+\subsection{A geometric mean lower bound for the remainder}
+\label{sec:geom}
+There is a separate estimate that keeps the full complex phases
+and uses only square roots of Alice's two diagonal blocks.
+In the notation of Lemma~\ref{lem:odd} let
+$S_+=\sqrt P,\ S_-=\sqrt{T_-},\ D=\diag(T(x_i^2)z_i)$.
+For faithful states set
+\[
+ D_0=\diag\big(p_i/T(x_i^2)\big),\qquad
+ M=\diag\big(p_i\sqrt{1-x_i^2}\big)-2S_+\odot\overline{S_-},
+ \qquad v=(p_i z_i)_i,
+\]
+where $\odot$ is entrywise multiplication.
+
+\begin{proposition}\label{prop:geometric}
+In all finite Bob dimensions, $M\succeq0$,
+$D_0-(2/\pi)M\succ0$, and
+\begin{align}
+ \mathcal R
+ &\ge v^\dagger\big[(D_0-(2/\pi)M)^{-1}-D_0^{-1}\big]v
+ \notag\\
+ &\ge\frac{2}{\pi}\left[
+ \sum_i p_i\sqrt{1-x_i^2}|D_{ii}|^2
+     -2\Tr D^\dagger S_+ D S_-\right].\label{eq:geometric}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+On matrices with the Hilbert--Schmidt inner product use the
+commuting positive operators $A=\mathcal L_P$ and
+$B=\mathcal R_{T_-}$. Let $J$ be the isometry sending a
+vector to the diagonal matrix with that diagonal. For positive
+scalars $a,b$ the geometric means have the integral
+\[
+ a^\theta b^{1-\theta}=
+ \frac{\sin\pi\theta}{\pi}\int_0^\infty
+         \frac{ab}{a+tb}\,t^{\theta-1}\,dt,\qquad 0<\theta<1 .
+\]
+This is Euler's beta integral by rescaling.
+For $h_t(a,b)=ab/(a+tb)$, compression satisfies
+\[
+ J^\dagger h_t(A,B)J\preceq h_t(J^\dagger AJ,J^\dagger BJ).
+\]
+Indeed its quadratic form at $y$ on the left is the minimum
+over $c$ of
+$\|B^{1/2}(Jy-c)\|^2+\|A^{1/2}c\|^2/t$.
+Restrict to diagonal $c$. The resulting minimum is the right
+side. The compressed arguments are again commuting.
+
+
+The logarithmic mean is the integral of the geometric means
+over $0<\theta<1$. Its density on the kernels $h_t$, relative
+to that for $\sqrt{ab}$, is
+\[
+ \int_0^1\sin(\pi\theta)t^{\theta-1/2}\,d\theta\ge 2/\pi .
+\]
+This follows by averaging the integrand with its reflection
+in $\theta=1/2$. Both the square root mean and the difference
+of the logarithmic mean and $2/\pi$ times the square root mean
+therefore satisfy the compression inequality. The two compressed
+scalar means with a factor of two are
+$\diag(p_i\sqrt{1-x_i^2})$ and $D_0$, respectively for
+the square root and logarithmic mean. Since
+$J^\dagger\sqrt{AB}\,J=S_+\odot\overline{S_-}$, this proves
+\[
+ M\succeq0,\qquad
+ 0\prec\Gamma=2J^\dagger L(A,B)J\preceq D_0-(2/\pi)M.
+\]
+By quadratic minimization subject only to $2J^\dagger C=v$,
+\[
+ 2\mathcal E(C)=2\langle C,L(A,B)^{-1} C\rangle
+              \ge v^\dagger\Gamma^{-1}v .
+\]
+Indeed the minimizer for this constraint is
+$L(A,B)J\Gamma^{-1}v$. Subtract $v^\dagger D_0^{-1}v$
+and use the inverse order. Testing the variational expression
+for the inverse at $D_0^{-1}v$ proves the second inequality.
+\end{proof}
+
+One can retain any subset of unordered pairs in the last
+bound. Put $g_i=\sqrt{(1-x_i)/(1+x_i)}$ and $d_i=D_{ii}$.
+In the square brackets the diagonal terms are
+$|d_i|^2(\sqrt{g_i}(S_+)_{ii}-(S_-)_{ii}/\sqrt{g_i})^2$.
+A pair $i<j$ contributes, for $s=(S_+)_{ij},u=(S_-)_{ij}$,
+\[
+ (g_i|d_i|^2+g_j|d_j|^2)|s|^2+
+ (|d_i|^2/g_i+|d_j|^2/g_j)|u|^2
+ -4\Re(\bar d_i d_j s\bar u)\ge0.
+\]
+This follows by expansion using $S_+^2=P,S_-^2=T_-$ and the
+arithmetic--geometric mean inequality.
+
+\subsection{An obstruction to replacing the entropy loss by a distance}
+\label{sec:hell}
+To use just the two square roots $S_\pm$ in the crossed
+bound one might also try to bound $L_X$ via
+\[
+             M_R=2\|\sqrt{D_-}\,S_+-\sqrt{D_+}\,S_-\|_2^2,
+\]
+with $D_\pm$ defined in \eqref{eq:lossx}. For qutrits,
+$2L_X\ge M_R/3$ by that equation since the row operator
+$(\sqrt{D_-},-\sqrt{D_+})$ is contractive. The factor one
+in place of $1/3$ is false, even for qubits. The same
+obstruction occurs in \eqref{eq:petz}.
+
+Let $\rho,\sigma$ be faithful qubit states, $\mathcal D$ the
+diagonal projection, and define
+\[
+ \Delta(\rho,\sigma)=D(\rho\Vert\sigma)-
+       D(\mathcal D\rho\Vert\mathcal D\sigma),\qquad
+ N(\rho,\sigma)=\|\sqrt\rho-
+   \sqrt{\mathcal D\rho}(\mathcal D\sigma)^{-1/2}\sqrt\sigma\|_2^2 .
+\]
+Use $P=t\rho,\ T_-=(1-t)\sigma$, measuring $R$ in this
+diagonal basis. As $t\downarrow0$, $L_X/t\to\Delta$ by
+differentiability of entropy at $\sigma,\mathcal D\sigma$,
+and $M_R/(2t)\to N$ by direct substitution.
+For $0<r,s<1$ let
+\[
+ \rho=\tfrac12\begin{pmatrix}1&r\\ r&1\end{pmatrix},
+ \qquad \sigma=\frac1{1+\varepsilon^2}
+ \begin{pmatrix}\varepsilon^2&-s\varepsilon\\-s\varepsilon&1\end{pmatrix}.
+\]
+As $\varepsilon\downarrow0$ the smaller eigenvalue of $\sigma$
+is $(1-s^2)\varepsilon^2+O(\varepsilon^4)$ with spectral
+projection $P_0+O(\varepsilon)$ on the first coordinate.
+Also $(\mathcal D\sigma)^{-1/2}\sqrt\sigma$ tends to the
+upper triangular matrix with diagonal $(\sqrt{1-s^2},1)$ and
+upper right entry $-s$, by the two-dimensional square root
+formula. Hence with $a_\pm=(\sqrt{1+r}\pm\sqrt{1-r})/2$,
+\[
+ \Delta\to f(r)-\tfrac12\log(1-s^2),\qquad
+ N\to 2-(1+\sqrt{1-s^2})a_++s a_-.
+\]
+Taking $s=ur$ and then $r\downarrow0$ gives a limiting ratio
+$\Delta/N=2(1+u^2)/(1+2u+2u^2)$, equal to $3-\sqrt5$
+for $u=(1+\sqrt5)/2$. This is an upper bound on the possible
+universal multiplier of either distance. For a finite example,
+take $r=1/4,\ s=1/3,\ \varepsilon=1/100,\ t=10^{-6}$.
+Direct interval calculation gives
+$0.864<\Delta/N<0.865$ and $0.867<2L_X/M_R<0.868$
+(\path{src/check_hellinger.py}). These are tests of the proposed
+remainder, with no implication of a negative CQC gap.

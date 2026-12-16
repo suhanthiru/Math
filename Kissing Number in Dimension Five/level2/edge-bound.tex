@@ -1,0 +1,448 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{154E73}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=link]{hyperref}
+\newenvironment{proof}{\par\noindent\textit{Proof.} }{\hfill$\square$\par}
+\newcommand{\toprule}{\hline}
+\newcommand{\midrule}{\hline}
+\newcommand{\bottomrule}{\hline}
+\renewcommand{\arraystretch}{1.14}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathsf T}
+\newcommand{\I}{\mathcal I}
+\newcommand{\pw}{\operatorname{pw}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\B}{\mathcal B}
+\setlength{\emergencystretch}{2em}
+\definecolor{navy}{RGB}{22,51,84}
+\pagestyle{myheadings}
+\markright{\small\color{navy}KISSING IN FIVE DIMENSIONS\hfill EDGE INEQUALITIES\hspace{1.8em}}
+\begin{document}
+\thispagestyle{plain}
+{\noindent\color{link}\sffamily\bfseries COMPUTATIONAL GEOMETRY \quad / \quad DECEMBER 2026\par}
+\vspace{9pt}
+{\noindent\LARGE\bfseries\color{navy} Edge inequalities in the four-point bound\\for five-dimensional kissing codes\par}
+\vspace{8pt}
+\noindent\textbf{Abstract.}
+We test the four-point kissing bound with additional nonnegative squares
+rooted at a distinguished pair. For the kernel degrees $(14,20)$ used in
+Tomar's bound, the original degree-nine inequality still permits a
+pointwise relaxation value of at least $43.36782649$. Allowing all
+nonnegative weights of the inner product in the same edge-square family,
+through total degree eleven, still gives a value above $43.0035$.
+We give finite witnesses and exact arithmetic checks. These are
+obstructions to a proof by this method. The known integer interval for
+the kissing number remains $40\le\tau_5\le43$ \cite{cr,tomar}.
+
+
+\section{The augmented four-point problem}
+Let $C\subset S^4$ be finite, with $t_{xy}=x^\T y\le 1/2$ at distinct points.
+For an unordered pair $e=\{x,y\}$ write $t_e=t_{xy}$,
+$d_{e,z}=t_{xz}-t_{yz}$, fixing either order of $x,y$.
+Given any $h\ge 0$ on $\I=[-1,1/2]$, put
+\begin{equation}\label{square}
+ B_h(C)=\sum_{e\in\binom C2} h(t_e)
+    \left(\sum_{z\in C\setminus e}d_{e,z}\right)^2\ge 0 .
+\end{equation}
+The two omitted terms cancel, so the inner sum equals
+$(x-y)^\T\sum_{z\in C}z$. On a nonempty subset $A$ define
+\[
+ b_h(A)=\sum_{e\in\binom A2} h(t_e)
+ \begin{cases}
+  d_{e,z}^2& A\setminus e=\{z\},\\
+  2d_{e,z}d_{e,w}&A\setminus e=\{z,w\},\\
+  0 &\text{otherwise}.
+ \end{cases}
+\]
+Expanding \eqref{square} gives $\sum_{A\subseteq C,\,1\le |A|\le4}b_h(A)=B_h(C)$.
+The factor two in the four-point term uses unordered complementary pairs.
+The proof in \texttt{Edge.lean} checks the expansion and nonnegativity for
+nonnegative integer legs and weights. Rational inputs admit a common scaling
+and an equal shift of the two legs. The displayed algebra applies over $\R$.
+
+We use the level-two kernel of de Laat, Leijenhorst and de Muinck Keizer
+\cite{llm} with the conventions of Tomar \cite{tomar}. For a positive
+semidefinite kernel $K$ on subsets of size at most two, set
+\[
+ R_A(K)=\sum_{\substack{|J|,|J'|\le2\\ J\cup J'=A}} K(J,J').
+\]
+Here $(J,J')$ is \emph{ordered}, and either set may be empty.
+For a finite collection of allowed functions $h$, the optimization is
+\begin{align}
+ \text{minimize}\quad &K(\varnothing,\varnothing) \notag\\
+ \text{subject to}\quad &
+ R_A(K)+{\bf1}_{|A|=1}+\sum_h\eta_h b_h(A)\le 0,\quad
+ \eta_h\ge0 . \label{dual}
+\end{align}
+The inequality holds on the whole admissible Gram domain at each size $1$ through $4$.
+In dimension five that domain is given by $G\succeq0$, diagonal $1$ and off-diagonal
+entries in $\I$, since its size is at most four. Summing \eqref{dual} over the
+nonempty subsets of a code, the full kernel sum including the empty union is
+nonnegative by positive semidefiniteness. Thus
+$|C|+\sum_h\eta_h B_h(C)\le K(\varnothing,\varnothing)$.
+In a polynomial identity with sum-of-squares slack, one common scalar PSD
+block supplies the extra coefficients at sizes three and four. In particular a
+multiplier can be set to zero.
+
+\subsection{How to obstruct a proposed upper bound}
+Write the level-two representation as $R_A(K)=\sum_\lambda
+\langle F_\lambda,A_\lambda(A)\rangle$ with $F_\lambda\succeq0$ and the trace
+inner product. The only nonzero block of $E$ is the first diagonal unit of the
+trivial representation, so $\langle E,F\rangle=K(\varnothing,\varnothing)$.
+The data on the opposite side of \eqref{dual} are a finite list of admissible
+Gram matrices $A$ with nonnegative weights $w_A$, one singleton of mass $N$, and
+\begin{equation}\label{witness}
+ W_\lambda=E_\lambda+\sum_A w_A A_\lambda(A)\succeq0,\qquad
+ L(h)=\sum_A w_A b_h(A)\ge0 .
+\end{equation}
+Repeated rows may be merged. The matrices for different rows need not come
+from one code. Weak duality gives
+\[
+ 0\le\sum_\lambda\langle F_\lambda,W_\lambda\rangle
+ \le K(\varnothing,\varnothing)-N-\sum_h \eta_h L(h).
+\]
+Consequently $N$ is a lower bound on the best possible certificate objective
+for this kernel family. A value above 43 prevents \eqref{dual} from proving
+$\tau_5\le42$, even with unrestricted sum-of-squares degree on the slack.
+It does not exhibit $N$ points or give a lower bound on $\tau_5$.
+
+\subsection{Two degree-nine choices and the full family}
+The two weights studied here are
+\[
+ h_0(t)=(1-2t)\big(t^2(3+4t)\big)^2,\qquad
+ h_1(t)=(1-2t)\big(t(2+8t+7t^2)\big)^2 .
+\]
+Their contributions $b_h$ have total degree nine.
+Write $m_j=L(t^j)$. The Markov--Luk\'acs representation for polynomials
+nonnegative on an interval gives the following tests.
+For degree at most $2r+1$ impose
+\begin{equation}\label{odd}
+ [m_{i+j}+m_{i+j+1}]_{i,j=0}^r\succeq0,\qquad
+ [m_{i+j}-2m_{i+j+1}]_{i,j=0}^r\succeq0 .
+\end{equation}
+For degree at most $2r$ impose
+\begin{equation}\label{even}
+ [m_{i+j}]_{i,j=0}^r\succeq0,\qquad
+ [m_{i+j}-m_{i+j+1}-2m_{i+j+2}]_{i,j=0}^{r-1}\succeq0 .
+\end{equation}
+Indeed the weights of the squares are $1+t,1-2t$ in the odd case and
+$1,(1+t)(1-2t)$ in the even case. For completeness, with $a=-1$, $b=1/2$,
+substitute $t=(a+b u^2)/(1+u^2)$ into a nonnegative polynomial of degree at most $d$ and clear
+$(1+u^2)^d$. The result is nonnegative on the line. Real roots have even
+multiplicities, so factoring over $\mathbb C$ and taking real and imaginary
+parts writes it as a sum of two squares of polynomials of degrees at most $d$.
+Average at $u$ and $-u$ to split each square into even and odd parts.
+Substituting $u^2=(t-a)/(b-t)$ back gives exactly the stated factors up to
+positive constants, with endpoint identities by continuity. Thus two
+$4\times4$ PSD blocks suffice to include every such cut of total degree at most nine.
+\section{The kernel (14,20)}\label{sec:main}
+Let $\pw_\mathcal H(d_1,d_2)$ denote the infimum in \eqref{dual}, allowing
+the indicated family of additional edge weights. We do not impose
+identities for one prescribed code size.
+\begin{theorem}\label{thm:main}
+For the dimension-five, maximum-inner-product-$1/2$ problem,
+\begin{align*}
+ \pw_{\{h_0\}}(14,20)&\ge
+ \frac{762934872105609}{17592186044416}>43.36782649,\\
+ \pw_{\deg h\le7}(14,20)&>43.349,\\
+ \pw_{\deg h\le9}(14,20)&>43.0035 .
+\end{align*}
+In the last two lines the family contains all polynomials of the specified degree
+bound nonnegative on $\I$. The total degrees of the contributions to the
+identities are at most nine and eleven, respectively.
+\end{theorem}
+\begin{proof}
+Our base witness is \texttt{certificates/1420.json.gz}. In the uncompressed
+table the common denominator of the Gram entries is $2^{70}$, and the
+common denominator of the weights is $2^{65}$. Its SHA-256 is split
+here only for typesetting.
+\begin{center}\ttfamily
+12937d1a9c4c15e01f002dc113ef9c61\\
+ad8066d0ad347fef489e4a8c6f40edef
+\end{center}
+There are $1,175,4307,28287$ rows of sizes $1,2,3,4$, respectively.
+All 60 blocks of \eqref{witness} are positive definite, as verified by
+the procedure of Section~\ref{sec:kernel}. Write $N_*$ for the rational
+singleton mass in the first line of the theorem. Two evaluations give
+\[
+ 0.38413<L(h_0)<0.38414,\qquad
+ -0.48495<L(h_1)<-0.48494 .
+\]
+In particular $h_1$ removes this witness. The next step addresses
+the possibility of a simultaneous obstruction for both cuts and all
+other nonnegative edge weights of similar degrees.
+
+For a genuine code $D$ let $w(D)$ give weight one to each nonempty
+subset of size at most four. This is feasible for the kernel matrices.
+Indeed $W_\lambda$ is the Gram matrix of the summed features for block
+$\lambda$. This also follows by summing the PSD kernel for every
+rank-one coefficient matrix. The empty term $E$ is accounted for once.
+Consequently replacing a proportion $\alpha$ of the base data by $w(D)$
+changes the objective to $(1-\alpha)N_*+\alpha|D|$ and preserves all kernel
+constraints. The edge functional is changed by the same convex combination.
+
+For the second line use $\alpha=1/500$ with $D$ the 34-point set obtained
+by deleting indices $8,10,12,14,20,36$ from the file \texttt{controls/D5.json}.
+Indices here and below start at zero. Both matrices in \eqref{odd} with
+$r=3$ are positive definite for this mixture. Its singleton mass is
+\[
+ (499N_*+34)/500 =
+ \frac{76260527101241807}{1759218604441600}>43.349 .
+\]
+For the last line use two subsets of \texttt{controls/Q5.json}. Delete
+$0,3,6,9,12$ to obtain a 35-point code, and delete index $15$ as well
+to obtain a 34-point code. With proportions $6358553/10^9$ and
+$33207691/10^9$, respectively, and the remaining mass on the base data,
+both matrices in \eqref{odd} with $r=4$ are positive definite. The new
+objective is
+\[
+  \frac{189131548578757185501647}{4398046511104000000000}>43.0035 .
+\]
+The test in \texttt{standalone.py} uses principal minors for the support
+domains, inclusion-exclusion on whole-set scores for \eqref{square},
+and rational Schur complements for the edge localizers. It uses the
+homogeneous basis $(1+t)^i(1-2t)^{r-i}$, $0\le i\le r$,
+which spans the polynomials of degree at most $r$.
+\end{proof}
+Every smaller kernel with $d_1\le14,\ d_2\le20$ embeds by zero padding its
+coefficient matrices. The theorem applies to these kernels as well. It
+allows the slack inequalities to be enforced exactly on the Gram
+domain. Thus increasing only the degree of a sum-of-squares proof of
+these inequalities cannot yield a certificate below 43.
+\section{Exact separation and repairs at smaller degrees}\label{sec:other}
+Nyam-Osor's November tables and December update \cite{nyam} supply
+useful controls for \eqref{witness}. Each stored binary64 number in the
+December test is interpreted as its exact dyadic value. The weights in this
+test are the binary64 quotients \texttt{z\_best/rnc}. We report the
+\emph{unnormalized} values of $L$.
+\begin{center}
+\begin{tabular}{crr}
+\toprule
+Kernel & $L(h_0)$ & $L(h_1)$\\
+\midrule
+$(8,8)$   & $-385.464322$ & $-581.874086$\\
+$(10,10)$ & $-0.895902$ & $-17.317327$\\
+$(14,14)$ & $-0.880377$ & $-2.954332$\\
+$(16,16)$ & $-0.105401$ & $-0.907168$\\
+$(14,18)$ & $+0.892159$ & $-0.483666$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last row the two matrices in \eqref{even} at $r=3$ are positive
+definite. Thus the minimum degree of a separating edge polynomial for
+this list is seven. For example $-484/1000<L(h_1)<-483/1000$.
+The script \texttt{edge.py} computes signs and pivots rationally. It is
+important that separation of a list leaves open the possibility of other
+feasible lists with comparable objectives.
+
+The December data at $(14,18)$ have singleton mass
+$N_0=3065156738817435/70368744177664$.
+As $L(h_0)>0$, they immediately obstruct a bound below $43$ using the
+original extra scalar. To treat all degree-nine cuts, take the $Q_5$
+configuration of Cohn and Rajagopal \cite{cr} in its scaled integer model
+and remove the four points $-10(e_1+e_j)$, $2\le j\le5$, before normalization.
+The remaining 36-point code has moment functional $D$. Directly evaluating
+\eqref{square} gives
+\[
+  40000 D(h)=1440000h(-1)+3844800h(-4/5)+19320000h(-1/2)
+  +11217600h(-3/10)
+\]
+\[
+  \hspace{2.5cm}{}+22280000h(0)+2457600h(1/5)+14640000h(1/2).
+\]
+This genuine code contributes PSD data, including $E$, by the kernel
+theorem. The mixture with edge functional $(160L+D)/161$ passes both
+$4\times4$ tests in \eqref{odd}. Hence
+\[
+ \pw_{\deg h\le7}(14,18)\ \ge\ (160N_0+36)/161
+ =\frac{15404948531287047}{354042744143872}>43.5115 .
+\]
+All these computations use rational numbers in \texttt{mix.py}.
+
+There is also a repair through total degree thirteen.
+After symmetry reduction and subsampling, multiply the size-$k$ weights
+by $(0.9915)^k$ in binary64. The resulting dyadic data give
+$3039102906537487/70368744177664>43.1882$ and pass \eqref{odd} at $r=5$.
+This operation only suggested a candidate. We recomputed all sixty kernel
+blocks and the edge localizers for the resulting file.
+
+\section{Independence even with exact size identities}\label{sec:fixed5}
+The following example isolates an algebraic effect of the extra cuts.
+It concerns a fixed size of \emph{five} and does not address existence at size 43.
+\begin{proposition}
+For the level-two moment constraints with all PSD kernels on sets of
+size at most two, all nonnegative edge weights of degree at most six,
+and the marginal identities for size five, neither of $L(h_0)\ge0$ and
+$L(h_1)\ge0$ implies the other.
+\end{proposition}
+\begin{proof}
+Use eight unit vectors given by the following rows divided by $\sqrt 2$,
+in the displayed order indexed $0,\ldots,7$.
+\[
+\begin{pmatrix}
+1&1&0&0&0\\-1&0&1&0&0\\
+0&1&0&1&0\\0&1&0&0&1\\
+0&0&1&1&0\\0&0&1&0&1\\
+0&1&1&0&0\\0&0&0&1&1
+\end{pmatrix}
+\]
+The distinguished edge $01$ has inner product $-1/2$. All remaining
+inner products at distinct sites are $0$ or $1/2$. For each five-set
+$C$ assign a signed coefficient $z_C$. Take $100$ when $C$ does not
+contain both $0,1$. If it contains both, take $0$ when it contains $7$,
+$-2$ for the two sets $01236,01456$, and $1$ otherwise.
+For $|I|\le4$ put $m_I=\sum_{C\supseteq I} z_C$.
+These $m_I$ are all nonnegative, $m_\varnothing=3604$, and
+$\sum_{j\notin I}m_{I\cup\{j\}}=(5-|I|)m_I$ for $|I|<4$.
+The $28\times28$ matrix $[m_{I\cup J}]_{|I|=|J|=2}$ is positive definite by
+exact leading minors. This suffices for all rows of sizes at most two.
+On a five-set the indicator of a singleton equals a quarter of the sum
+of indicators of its incident edges, and the constant is a tenth of the
+sum over all edges. Hence adjoining these rows gives a PSD congruence.
+Pairing this enlarged matrix with \emph{any} PSD kernel gives a
+nonnegative trace. This proves the required positivity before and after
+averaging over isometries.
+
+The edge functional of the unnormalized data is
+\[
+  -3h(-1/2)+2701h(0)+7515h(1/2).
+\]
+Add $a h(-3/4)+b h(-3/8)$ to it. Each summand can be supplied by
+a positive multiple of a genuine five-point code. Use four base points
+at mutual dot product $1/2$ and an apex at common dot product $t$ with the
+base. The Gram matrix is positive definite since $4t^2<5/2$.
+Its contribution is $4(3t-3/2)^2 h(t)$. Divide all resulting data
+by the new empty-set mass, preserving every sign and the size identities.
+
+At $a=b=4$ both degree-six localizers are positive definite.
+For the first, interpolate any cubic at $-1/2$ from the four nodes
+$-3/4,-3/8,0,1/2$. If $\ell_i$ are the interpolation coefficients and
+$w_i$ the four positive masses, then $3\sum_i\ell_i^2/w_i<1$.
+Cauchy--Schwarz gives positivity. The second is a $3\times3$
+matrix with strictly positive leading minors. Both conclusions persist
+when either $a$ or $b$ increases. The unnormalized signs are as follows.
+\begin{center}
+\begin{tabular}{crr}
+\toprule
+$(a,b)$ & $L(h_0)$ & $L(h_1)$\\
+\midrule
+$(4,4)$ &$-1041/16384$&$-18753/262144$\\
+$(4,5)$ &$939/65536$&$-74949/1048576$\\
+$(20,4)$&$-1041/16384$&$4287/262144$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script \texttt{fixed5.py} checks every finite claim, including
+the nonnegative marginals and exact minors.
+\end{proof}
+\section{Kernel convention and certified arithmetic}\label{sec:kernel}
+Write $\lambda=(a,b)$, $0\le b\le a$, $a+b\le d_1$,
+and omit the partitions with $a=b$ odd. For a pair of unit vectors
+use the frame formed by their sum and difference. Put
+$q_1=\|x+y\|/2$, $q_2=\|x-y\|/2$. The pair rows in this block
+are indexed by $(i,j)$ with
+\[
+ 0\le i\le a-b,\qquad b+i\equiv0\pmod 2,\qquad
+ 0\le j\le \left\lfloor(d_2-a-b)/2\right\rfloor .
+\]
+Use a singleton row at $b=0$ with $i=j=0$ and $x=y$.
+Only $\lambda=(0,0)$ has an empty row. For frames $X,Y$ with
+orthonormal columns, a pair-pair entry at $(i,j),(i',j')$ is
+\[
+ t^j {t'}^{j'}q_1^{a-i}q_2^{b+i}
+ {q'_1}^{a-i'}{q'_2}^{b+i'}P_{ii'}(X^\T Y).
+\]
+The polynomials $P$ are from Tomar's dimension-five zonal archive.
+Half lengths instead of full lengths scale this entire block by
+$4^{-(a+b)}$, leaving the constant block unchanged. All length deficits
+are even and nonnegative, so the formula is polynomial even for
+degenerate frames. Radial Chebyshev polynomials in $(4t+1)/3$ used in
+the search give an invertible basis change. The exact checks revert to powers.
+
+For kernel positivity the relevant assertion is simultaneous matrix-valued
+positive definiteness for every finite family of frames. One verification
+uses the leading tensor Gram kernel
+\[
+  (X_1\wedge X_2)^{\otimes b}\otimes
+  \sym(X_1^{\otimes(a-b-i)}\otimes X_2^{\otimes i}).
+\]
+Up to one positive factor per partition, its Gram entries give the
+highest degree terms. The lower-degree remainder and orthogonality to
+all lower-degree monomials identify the supplied polynomials with the Gram
+kernel obtained after orthogonally projecting the feature functions off
+lower-degree frame polynomials. The reduction from monomials in two
+frames to the $2\times 2$ corner follows by averaging over the $O(3)$
+stabilizer. The earlier project's \texttt{universal/audit.tex} gives details,
+and \texttt{zones.py} and \texttt{rezones.py} perform exact coefficient
+and Haar-moment tests. Pair-row scalings and duplication preserve the
+property. For the obstruction \eqref{witness} itself only the coefficient
+convention, the pointwise inequalities and $F_\lambda\succeq0$ are required.
+
+\paragraph{Fixed-point enclosure.}
+Each saved Gram entry and weight is an exact dyadic. Integer elimination
+with zero-pivot checks proves admissibility. Integer sums check the edge
+inequalities before any rounding of matrix entries. For each block divide
+all zonal coefficients by a common positive integer at least the largest
+sum of absolute coefficients of a single entry. The factor is one in
+the trivial block. Put $U=2^{119}$ and scale weights by $2^{-16}$,
+including the constant $E$ contribution. The eight base quantities are
+the four inner products between halved sums and differences and their
+four squared lengths. These are represented exactly in units $1/U$
+and have absolute value at most one. The monomial degree in these
+quantities is $a+b$.
+
+The implementation in \texttt{exact.rs} rounds products towards zero.
+Induction on a multiplication tree with inputs of magnitude at most one
+bounds the error of a monomial by $(a+b)/U$. Coefficient truncation and
+multiplication add at most $2l/U$ in an entry with at most $l$ terms,
+using the absolute coefficient sum bound for the propagated error.
+Radial powers and the remaining products add at most $(d_2+3)/U$.
+Write $M=\sum w_A$ and $m$ for the number of rows. An entry has at most
+six unordered subset pairs, with up to two orientations. The final
+weight product costs at most one unit per term. An entrywise error bound
+in units $1/U$ is therefore
+\[
+ \epsilon=\left\lceil 12\left(2^{-16}M(a+b+2l+d_2+3)+m\right)\right\rceil .
+\]
+The checker requires $M<2^{20}$ and each weight below $2^{16}$.
+Thus even the crude absolute accumulator bound
+$12\cdot 2^4+2^{-16}<256$ in scaled real units fits the signed
+128-bit accumulator. Products of factors of magnitude at most two are
+formed by splitting their unsigned magnitudes into two 64-bit limbs.
+The Rust build checks overflow. For a block of size $s$ we subtract
+$s\epsilon I$ from the integer approximation. Positivity of all leading
+minors by fraction-free elimination proves the enclosed block positive
+definite, since the error has spectral norm at most $s\epsilon$.
+
+\paragraph{Discovery versus verification.}
+We solved finite moment problems using a primal-dual interior-point
+iteration with Nesterov--Todd scaling. Each feasible finite moment vector
+can certify a lower bound on the best upper-bound method. A feasible
+dual at the same finite rows only controls those rows. Even very small
+floating-point residuals do not certify a universal upper bound.
+All assertions about strict inequalities in this note use separate
+arithmetic checks.
+\begin{thebibliography}{9}
+\bibitem{cr}
+H.\ Cohn and I.\ Rajagopal,
+\href{https://arxiv.org/abs/2412.00937}{\emph{Variations on five-dimensional sphere packings}}.
+\bibitem{llm}
+D.\ de Laat, N.\ M.\ Leijenhorst and W.\ H.\ H.\ de Muinck Keizer,
+\href{https://arxiv.org/abs/2404.18794}{\emph{Optimality and uniqueness of the $D_4$ root system}}.
+\bibitem{tomar}
+T.\ S.\ Tomar,
+\href{https://doi.org/10.5281/zenodo.24093811}{\emph{The kissing numbers in dimensions five, six and seven are at most 43, 76 and 132}},
+v3, 2026. \href{https://github.com/tejasvi/kissing-numbers-lasserre/tree/v3}{Code and supplementary data}.
+\bibitem{nyam}
+U.\ Nyam-Osor,
+\href{https://zenodo.org/records/25132574}{\emph{Exact lower bounds on the level-2 Lasserre bound for the kissing number in dimension five at small kernels}},
+December 2026 data and addenda.
+\end{thebibliography}
+\end{document}

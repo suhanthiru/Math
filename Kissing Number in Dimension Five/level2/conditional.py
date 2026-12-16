@@ -1,0 +1,170 @@
+"""Numerical fixed-cardinality four-site problem with a common set of size-four weights.
+Rows include every lower face with its exact cardinality multiplier.
+A positive margin only becomes a proof after separate exact validation.
+"""
+import argparse, copy
+from fixed import *
+from ipm import Point,Equations
+from model import Block,ThreadPoolExecutor,combinations_with_replacement
+from localize import legs,weight
+from multiplier import types
+
+def restricted(K):
+    R=copy.copy(K)
+    blocks,ix=reducer(K)
+    R.blocks=blocks
+    R.n=len(ix)
+    R.ent=K.ent[K.eo[8]:].copy()
+    assert np.all(R.ent['0']==ix)
+    R.ent['0']=np.arange(len(ix),dtype=np.int32)
+    R.eo=np.array([0]*9+[R.n],np.int32)
+    R.grp={k:G[(G[:,4]==2)&(G[:,5]==2)].copy() for k,G in K.grp.items()}
+    assert list(map(len,R.grp.values()))==[0,1,3,3]
+    return R
+
+def wrangle(k,X):
+    # Remap lower-dimensional edge pairs to the packed 4x4 indices.
+    sites=list(combinations(range(4),k))
+    lines=[]
+    for subset in sites:
+        for u,v in combinations_with_replacement(list(combinations(subset,2)),2):
+            if len(set(u+v))==k:lines.append((*u,*v,2,2))
+    return np.array(lines,dtype=np.int32)
+
+def reduced_groups(R,N):
+    # Three copies of the same pair-pair kernel table multiplied by
+    # the respective marginal coefficients at sizes 2,3,4.
+    mats=[]
+    groups=[]
+    for k in [2,3,4]:
+        dat=R.ent.copy()
+        dat['f']/=math.comb(N-k,4-k)
+        mats.append(dat)
+        g=wrangle(k,None)
+        # Kernel Rust backend uses the length field for the segment ID
+        # and tests the two fields for equality for diagonal segments.
+        # Use only nonempty IDs. Segment 4 for diagonal pairs, 5 for
+        # pairs with one common element and 8 for disjoint pairs.
+        g[:,4:]=[(1,1),(1,2),(2,2)][k-2]
+        groups.append(g)
+    T=copy.copy(R)
+    T.grp={4:np.vstack(groups)}
+    T.ent=np.concatenate(mats)
+    ends=np.zeros(9,np.int32);ends[[4,5,8]]=R.n
+    T.eo=np.array([0]+list(np.cumsum(ends)),np.int32)
+    return T
+
+def induced_edges(X,N,d,start,v):
+    """All edge-square multipliers via integration over the six marked edges."""
+    extras=[];bl=[];meta=[]
+    if d<0:return np.empty((len(X),0)),bl,meta
+    xs=[None]*3+[X]
+    for kind,k in types(d):
+        if k<0:continue
+        b=Block(('edge',kind),list(range(k+1)),start)
+        H=np.zeros((len(X),b.size));D=H.copy()
+        for t,U,_ in legs(xs,4):
+            y,z=(u-w for u,w in U)
+            P=chebvander((4*t+1)/3,k)
+            B=P[:,b.i]*P[:,b.j]*b.scale
+            B*=np.broadcast_to(weight(t,kind),len(t))[:,None]
+            D+=B*((y*y+z*z)/(N-3))[:,None]
+            H+=B*(2*y*z)[:,None]
+        x=np.r_[np.zeros(start),v@D]
+        L=np.linalg.inv(np.linalg.cholesky(b.mat(x)+1.e-7*np.eye(k+1)))
+        extras.append((H+D)@transform_matrix(b,L).T)
+        meta.append((kind,L))
+        bl.append(b)
+        start=b.end
+    return np.column_stack(extras),bl,meta
+
+def assemble(opt):
+    xs,w=load(BASE/'scratch'/(opt.data+'.npz'))
+    N=opt.N;tot=math.comb(N,4)
+    K=Kernel(opt.d1,opt.d2)
+    X=xs[3]
+    if opt.cap and opt.cap<len(X):
+        z=w[-len(X):];id=np.argsort(-z)[:opt.cap]
+        X=X[id];v=z[id]
+    else:v=w[-len(X):]
+    v=v*(tot/v.sum())
+    L=pairbasis(K,equilibrate(K,xs,w,N=N))
+    R=restricted(K)
+    U=reduced_groups(R,N)
+    if opt.root>=0:
+        from rootblocks import root_blocks
+        extra,B,meta=root_blocks(X,N,opt.root,R.n,v)
+    else:
+        extra,B,meta=induced_edges(X,N,opt.edge,R.n,v)
+    cone=Cone(R.blocks+B,R.n+extra.shape[1]+1)
+    # max t + bias * sum(x)/tot  subject to
+    #    eI - tI + R'x >= 0, sum(x)/tot <=1.
+    e=opt.offset*cone.ones
+    e[-1]=1.
+    r=-cone.ones.copy()
+    r[-1]=0.
+    c=np.r_[1.,np.full(len(X),opt.bias/tot)]
+    start=np.r_[opt.offset,v*.98]
+    n=len(r)
+    if opt.gpu:
+        from gpuip import SplitRows
+        out=SplitRows((len(X)+1,n),chunk=opt.chunk,max_gb=opt.vram,block=512)
+    else:out=np.empty((len(X)+1,n))
+    def put(sl,A):
+        if opt.gpu:out.put(sl,A)
+        else:out[sl]=A
+    put(slice(0,1),r[None,:])
+    TT=[transform_matrix(b,l).T.copy() for b,l in zip(R.blocks,L)]
+    count=0
+    for k,sl,Y in U.panels([[],[],[],X],threads=opt.threads,chunk=opt.batch):
+        data=np.empty((len(Y),n))
+        for b,t in zip(R.blocks,TT):data[:,b.sl]=Y[:,b.sl]@t
+        data[:,R.n:-1]=extra[sl]
+        data[:,-1]=-1./tot
+        put(slice(sl.start+1,sl.stop+1),data)
+        count+=len(Y)
+        if count%5000<len(Y):print('rows',count,flush=True)
+    A=out if opt.gpu else Rows(out)
+    return X,A,cone,e,c,start,R,L,meta
+
+def run(opt):
+    t=time.monotonic()
+    print(opt,flush=True)
+    X,A,cone,e,c,x0,K,L,meta=assemble(opt)
+    print('built',A.m,A.n,cone.dim,'elapsed',time.monotonic()-t)
+    method=Equations
+    if opt.gpu:
+        from gpuip import DeviceSystem
+        method=DeviceSystem
+    tmp=BASE/'scratch'
+    tot=math.comb(opt.N,4)
+    init=None;start=0;best=0.
+    if opt.resume:
+        with np.load(tmp/(opt.resume+'-state.npz')) as u:
+            start=int(u['k']);best=float(u['best'])
+            init=Point(u['x'],u['p'],u['s'],u['y'])
+    def cb(k,z,v):
+        nonlocal best
+        if opt.gpu and A.stats:
+            print('  timings',*[round(x,2) for x in A.stats[-1]],flush=True)
+        m=z.x[1:].sum()/tot
+        d=v+(z.x[0]-opt.offset)*cone.ones;d[-1]=1e3
+        merit=cone.min(d)/m
+        print('  mass',m,'normalized min eig',merit,'objective gap to test',c@z.x-(opt.offset+opt.bias))
+        if merit>best:
+            best=merit
+            np.savez(tmp/(opt.name+'-best.npz'),x4=X,w=z.x[1:]/m,k=k,N=opt.N)
+        np.savez(tmp/(opt.name+'-state.npz'),k=k,best=best,x=z.x,p=z.p,s=z.s,y=z.y)
+        return best>opt.target or (tmp/(opt.name+'.stop')).exists()
+    return solve(A,cone,e,c,x0,mu0=opt.mu,pshift=opt.regp,reg=opt.reg,refine=opt.refine,
+                 steps=opt.steps,tol=opt.tol,frac=opt.frac,callback=cb,method=method,start=start,initial=init)
+def parser():
+    p=argparse.ArgumentParser()
+    for k,t in [('d1',int),('d2',int),('name',str)]:p.add_argument(k,type=t)
+    for k,d in dict(N=43,data='k1420-best',edge=7,root=-1,mu=1.e-6,regp=.005,reg=5.e-14,refine=2,steps=80,
+                    offset=.01,bias=.02,target=3.e-6,chunk=3072,vram=5.,batch=250,threads=3,
+                    tol=1e-10,frac=.98,cap=0,resume='').items():p.add_argument('--'+k,type=type(d),default=d)
+    p.add_argument('--gpu',action='store_true')
+    return p
+
+if __name__=='__main__':run(parser().parse_args())

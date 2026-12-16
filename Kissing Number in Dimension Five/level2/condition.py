@@ -67,15 +67,17 @@ def select(xs,w,sizes):
         out.append(X[idx]);wt.append(v[idx]*(v.sum()/v[idx].sum()))
     return out,np.concatenate(wt)
 
-def make_sdp(K,xs,w,L,dtype,extra,threads=4):
+def make_sdp(K,xs,w,L,dtype,extra,threads=4,storage=None):
     """Rows svec of congruent moment entries plus extra scalar columns."""
     m=sum(map(len,xs))
     n=K.n+extra.shape[1]
-    A=np.empty((m,n),dtype=dtype)
+    A=np.empty((m,n),dtype=dtype) if storage is None else storage
     T=[transform_matrix(b,l).T.copy() for b,l in zip(K.blocks,L)]
     for k,sl,Z in K.panels(xs,threads):
-        for b,t in zip(K.blocks,T):A[sl,b.sl]=Z[:,b.sl]@t
-    A[:,K.n:]=extra
+        target=A[sl] if storage is None else np.empty((len(Z),n),dtype=dtype)
+        for b,t in zip(K.blocks,T):target[:,b.sl]=Z[:,b.sl]@t
+        target[:,K.n:]=extra[sl]
+        if storage is not None:storage.put(sl,target)
     e=np.zeros(n)
     e[0]=1
     e=scaled_u(K,L,e)

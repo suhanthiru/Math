@@ -1,9 +1,12 @@
 #include "tree.hpp"
+// The default covers the strongest statement, at order 43.
 int main(int argc,char**argv){
-    string prefix=argc>1?argv[1]:"probe";
-    int lim=argc>2?atoi(argv[2]):511;
-    int bound=argc>3?atoi(argv[3]):250;
+    string prefix=argc>1?argv[1]:"min";
+    int lim=argc>2?atoi(argv[2]):8191;
+    int bound=argc>3?atoi(argv[3]):248;
     ofstream proof(prefix+".trees"),opened(prefix+".open"),missing(prefix+".other");
+    assert(proof && opened && missing && bound>=248 && lim>0);
+    int unresolved=0;
     load();cerr<<seconds()<<" loaded\n";
     Pool pool;
     map<pair<int,int>,int> decided;
@@ -56,6 +59,10 @@ int main(int argc,char**argv){
             }
             if(++empty<1000000)opened<<c<<"\n";
         },bound);
+        assert(pairs>=tri && tri==closed+empty);unresolved+=empty;
         cout<<t<<" pairs "<<pairs<<" tri "<<tri<<" closed "<<closed<<" open "<<empty<<" visited "<<visited<<" results "<<wins<<" "<<accepted<<" "<<limit<<" largest "<<largest<<" tree nodes "<<totalNodes<<" time "<<seconds()<<endl;
     }
+    proof.close();opened.close();missing.close();
+    if(!proof || !opened || !missing || unresolved) return 1;
+    return 0;
 }

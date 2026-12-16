@@ -1,0 +1,4 @@
+'CQC.Marginal.prod_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CQC.Marginal.small_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CQC.Marginal.small_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CQC.Marginal.choose' depends on axioms: [propext, Classical.choice, Quot.sound]

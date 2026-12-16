@@ -1,12 +1,30 @@
 name = "cqc"
 version = "0.1.0"
-defaultTargets = ["Curvature", "Discrimination"]
+defaultTargets = ["Curvature", "Discrimination", "Strip", "Selected", "ConditionalBias", "Planes", "Table", "Marginal"]
 
 [[lean_lib]]
 name = "Curvature"
 
 [[lean_lib]]
 name = "Discrimination"
+
+[[lean_lib]]
+name = "Strip"
+
+[[lean_lib]]
+name = "Selected"
+
+[[lean_lib]]
+name = "ConditionalBias"
+
+[[lean_lib]]
+name = "Planes"
+
+[[lean_lib]]
+name = "Table"
+
+[[lean_lib]]
+name = "Marginal"
 
 [[require]]
 name = "mathlib"

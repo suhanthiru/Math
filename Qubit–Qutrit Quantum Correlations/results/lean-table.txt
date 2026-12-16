@@ -1,0 +1,6 @@
+'CQC.Table.weight_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CQC.Table.weighted_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CQC.Table.weighted_primal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CQC.Table.spacing_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CQC.Table.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CQC.Table.spacing_conclude' depends on axioms: [propext, Classical.choice, Quot.sound]

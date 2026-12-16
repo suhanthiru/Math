@@ -1,0 +1,3 @@
+inputs/shape.json 732cfca04fcab46ddf41f6313fc7f47a23c9e732abb54736834c14857e2953eb
+exact positive definite rank 99
+VERIFIED three homogeneous identities; 400 mixed target monomials

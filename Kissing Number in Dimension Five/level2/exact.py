@@ -121,9 +121,10 @@ def unions(s):
         gr.append(pad(a)+pad(b)+(a.bit_count(),b.bit_count()))
     return np.asarray(gr,np.int32)
 class Table:
-    def __init__(self,d1,d2):
+    def __init__(self,d1,d2,pair_only=False):
         demand(0<=d1<=18 and d1<=d2<=48,'degrees')
         self.d1=d1; self.d2=d2
+        self.pair_only=pair_only
         P=read_data(d1)
         self.dag=[]
         def unit(i):
@@ -164,8 +165,8 @@ class Table:
                     terms.append(qstr(coeff)+qstr(slot(e)))
                 po.append(len(terms))
             basis=[]
-            if a==0:basis.append((0,0,0))
-            if b==0:basis.append((1,0,0))
+            if not pair_only and a==0:basis.append((0,0,0))
+            if not pair_only and b==0:basis.append((1,0,0))
             for i in I:
                 for j in range(1+(d2-a-b)//2):basis.append((2,i,j))
             n=len(basis)
@@ -194,6 +195,7 @@ class Table:
         data=z.raw
         return [int.from_bytes(data[i:i+16],'little',signed=True) for i in range(0,len(data),16)]
     def evaluate(self,xs,packed,threads=4):
+        demand(not self.pair_only,'use fixed-cardinality evaluation for pair-only tables')
         cols=[0]*self.nc
         cols[0]=1<<(B-SHIFT)
         start=0
@@ -207,7 +209,7 @@ class Table:
                     if i%threads==threads-1 or i+1==len(jobs):print("k",s,"chunks",i+1,"of",len(jobs),"time",round(time.monotonic()-t0,1),flush=True)
                 start+=len(X)
         return cols
-    def test(self,cols,m,mass):
+    def test(self,cols,m,mass,orientations=12):
         margins=[]
         for lam,basis,off,den,nmon in self.blocks:
             d=sum(lam)
@@ -215,7 +217,7 @@ class Table:
             # last multiply <2*nmon, radial powers and products <= d2+2.
             f=d+2*nmon+self.d2+3
             # <= six unordered subset pairs, two orientations each.
-            err=math.ceil(12*(mass*f/(1<<SHIFT)+m))
+            err=math.ceil(orientations*(mass*f/(1<<SHIFT)+m))
             n=len(basis)
             A=[[0]*n for _ in basis]
             for k,(i,j) in enumerate(it.combinations_with_replacement(range(n),2)):
@@ -227,6 +229,26 @@ class Table:
 def load(src):
     if src=='1418':return published()
     if src.startswith('old'):return read_old(int(src[3:]))
+    if src.endswith('.json.gz'):
+        # Canonical portable tables. Check exact binary64 recovery, including
+        # numerators that are longer than the binary64 mantissa.
+        import json,gzip
+        W=json.loads(gzip.decompress(Path(src).read_bytes()))
+        def dec(n,p):
+            demand(type(n) is int and type(p) is int and 0<=p<=110,'bad dyadic')
+            x=math.ldexp(float(n),-p)
+            demand(tofixed(x,1<<p)==n,'dyadic not exactly representable')
+            return x
+        xs=[np.empty((1,0))];v=[dec(W['Nnum'],W['ZQ'])]
+        for k in [2,3,4]:
+            rows=[]
+            for s,t,z in W['atoms']:
+                if s==k:
+                    rows.append([dec(u,W['Q']) for u in t])
+                    v.append(dec(z,W['ZQ']))
+            xs.append(np.array(rows,dtype='d').reshape(-1,math.comb(k,2)))
+        demand(len(v)==len(W['atoms'])+1,'bad record type')
+        return xs,np.array(v)
     with np.load(src,allow_pickle=False) as f:
         return [np.zeros((1,0)),f['x2'],f['x3'],f['x4']],f['w']
 def main():

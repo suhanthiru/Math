@@ -1,0 +1,245 @@
+{
+  "T1224s0012": {
+    "path": "probeP\\T1224s0012.json",
+    "shape": "1224",
+    "base": [
+      1,
+      6,
+      24,
+      480
+    ],
+    "tags": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "rule": 7,
+    "digest": "52b0ed9f027a572bbeab341a5ee3832a73962e7cf3490443abd7301e8521834b",
+    "backend": "m22",
+    "menu": 2396,
+    "cuts": 7927,
+    "variables": 10526,
+    "clauses": 270701,
+    "answer": "unsat",
+    "build": 8.068,
+    "total": 11.2962,
+    "conflicts": 2966
+  },
+  "T1224s0013": {
+    "path": "circF\\T1224s0013.json",
+    "shape": "1224",
+    "base": [
+      1,
+      6,
+      24,
+      480
+    ],
+    "tags": [
+      0,
+      0,
+      1,
+      3
+    ],
+    "rule": 2,
+    "digest": "654acc65e26468359dc18adf61bdea7899cce8666f7ba6702960e223c6309a07",
+    "backend": "m22",
+    "menu": 728,
+    "cuts": 1097,
+    "variables": 7148,
+    "clauses": 138013,
+    "answer": "unsat",
+    "build": 2.0593,
+    "total": 2.0655,
+    "conflicts": 6
+  },
+  "T1233s0011": {
+    "path": "circF\\T1233s0011.json",
+    "shape": "1233",
+    "base": [
+      1,
+      6,
+      56,
+      448
+    ],
+    "tags": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "rule": 2,
+    "digest": "5bcec032b18ff8105416902825ab8112f39ace7c564cb316b91b44cc5b7f8701",
+    "backend": "m22",
+    "menu": 2444,
+    "cuts": 11760,
+    "variables": 12711,
+    "clauses": 296345,
+    "answer": "unsat",
+    "build": 8.5093,
+    "total": 10.8067,
+    "conflicts": 4475
+  },
+  "T1242s0011": {
+    "path": "circF\\T1242s0011.json",
+    "shape": "1242",
+    "base": [
+      1,
+      6,
+      120,
+      384
+    ],
+    "tags": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "rule": 2,
+    "digest": "06f1c010133ccc6673c28375878c4294a5eceb3ac453452c4f639cd0a9cbf9f9",
+    "backend": "m22",
+    "menu": 2496,
+    "cuts": 11181,
+    "variables": 12894,
+    "clauses": 293579,
+    "answer": "unsat",
+    "build": 8.8281,
+    "total": 14.1538,
+    "conflicts": 3343
+  },
+  "T2223s0101": {
+    "path": "tuneF\\4099_g42_4_20_0\\T2223s0101.json",
+    "shape": "2223",
+    "base": [
+      3,
+      12,
+      48,
+      448
+    ],
+    "tags": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "rule": 2,
+    "digest": "60931950064f3ffd7b72dcb8a1191a9ae40e622dc08d7f8f3ba5137e5c41909f",
+    "backend": "m22",
+    "menu": 1336,
+    "cuts": 5158,
+    "variables": 8863,
+    "clauses": 190399,
+    "answer": "unsat",
+    "build": 2.943,
+    "total": 3.3121,
+    "conflicts": 409
+  },
+  "T2232s0111": {
+    "path": "probeC\\T2232s0111.json",
+    "shape": "2232",
+    "base": [
+      3,
+      12,
+      112,
+      384
+    ],
+    "tags": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "rule": 2,
+    "digest": "c6fc5a294e789f4b5b9c42f4f6b8c387c3c05073502ffc89b83643f16ae871be",
+    "backend": "m22",
+    "menu": 792,
+    "cuts": 3604,
+    "variables": 7807,
+    "clauses": 151446,
+    "answer": "unsat",
+    "build": 5.3183,
+    "total": 5.8267,
+    "conflicts": 768
+  },
+  "T2331s121x": {
+    "path": "probeC\\T2331s121x.json",
+    "shape": "2331",
+    "base": [
+      3,
+      28,
+      224,
+      256
+    ],
+    "tags": [
+      1,
+      2,
+      1,
+      -1
+    ],
+    "rule": 2,
+    "digest": "2f6310ce0c2941e0a0f0594a43e67670ad9d323f18c126bb2e18765dd846fad8",
+    "backend": "m22",
+    "menu": 1064,
+    "cuts": 4857,
+    "variables": 11173,
+    "clauses": 249871,
+    "answer": "unsat",
+    "build": 5.5512,
+    "total": 8.3625,
+    "conflicts": 2762
+  },
+  "T2412s12xx": {
+    "path": "tuneF\\4099_g42_4_20_0\\T2412s12xx.json",
+    "shape": "2412",
+    "base": [
+      3,
+      60,
+      64,
+      384
+    ],
+    "tags": [
+      1,
+      2,
+      -1,
+      -1
+    ],
+    "rule": 2,
+    "digest": "60b9e9dd454d43778835b779e49da82173e2c11ed41a61fb29534e56518d68ac",
+    "backend": "m22",
+    "menu": 3040,
+    "cuts": 10208,
+    "variables": 12994,
+    "clauses": 309641,
+    "answer": "unsat",
+    "build": 8.2556,
+    "total": 14.1803,
+    "conflicts": 3308
+  },
+  "T3312s11xx": {
+    "path": "probeP\\T3312s11xx.json",
+    "shape": "3312",
+    "base": [
+      7,
+      56,
+      64,
+      384
+    ],
+    "tags": [
+      1,
+      1,
+      -1,
+      -1
+    ],
+    "rule": 7,
+    "digest": "d8ee5e1f0b078973ee7dcd37ea5f042c1df3fd9170279db21401b4aef7770939",
+    "backend": "m22",
+    "menu": 928,
+    "cuts": 594,
+    "variables": 4573,
+    "clauses": 103463,
+    "answer": "unsat",
+    "build": 2.4419,
+    "total": 2.6093,
+    "conflicts": 639
+  }
+}

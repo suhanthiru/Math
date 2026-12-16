@@ -1,0 +1,3 @@
+sharp scalar test (np.float64(0.7320508075688771), np.float64(0.7320508075688783), np.float64(0.2545693135981356))
+trials 8000 largest smaller/larger ratio [0.72973109 1.96115321] least selected basic coefficient 0.2551894196845459
+failed one-sided shortcut (np.float64(2.1428571428571442e-05), np.float64(1.6200145801312213), np.float64(0.9999142930605949))

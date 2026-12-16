@@ -1,0 +1,170 @@
+\section{A spacing test on just one table}\label{sec:shape}
+For either measured table, condition on Bob's outcome and list
+the three probabilities that Alice sees her first outcome.
+Here we give a sufficient condition using just their relative
+spacings. It complements the result on binary partitions.
+
+\begin{theorem}\label{thm:shape}
+For a qubit and a qutrit with the prescribed bases, suppose that
+in either one of the two tables all three Bob outcomes occur.
+Write $c_1\le c_2\le c_3$ for the sorted conditional probabilities
+just defined. If
+\begin{equation}\label{eq:shape}
+ \min\{c_2-c_1,c_3-c_2\}\ \ge\
+           \tfrac7{10}\max\{c_2-c_1,c_3-c_2\},
+\end{equation}
+then $G\ge0$. If both qubit readouts are biased and the state
+is a nonproduct, $G>0$.
+\end{theorem}
+Thus a violation must have unequal adjacent spacings in
+\emph{both} tables, with the smaller spacing strictly less than
+seven tenths of the larger in each. By
+Corollary~\ref{cor:degenerate} at least one of the smaller spacings
+must also be positive. Missing Bob outcomes have been covered
+by Theorem~\ref{thm:support}.
+
+\subsection{A restricted Fisher information inequality}
+In the notation of Section~\ref{sec:covariance}, write
+\[
+ \mathcal U_\beta(D,F)= (2C+K)/3 .
+\]
+This is the cross term of the quadratic form
+$V_D-\tfrac23 L_D$ by polarization, with observables centered
+in $\beta$. Recall $k=43/200$. Say an observable satisfies
+\eqref{eq:shape} if the test holds on its three sorted eigenvalues.
+The test is invariant under any nonzero affine rescaling.
+
+\begin{lemma}\label{lem:shape}
+For Hermitian $D,F$ diagonal in the complementary qutrit bases,
+if $F$ satisfies \eqref{eq:shape}, then
+\begin{equation}\label{eq:shapegram}
+   (1/k-1)V_D+\tfrac23 L_D +\tfrac23 L_F
+                  -2\mathcal U_\beta(D,F)\ \ge\ 0 .
+\end{equation}
+The inequality is strict if $V_D>0$.
+\end{lemma}
+
+\begin{proof}
+We start with the following finite algebraic claim just for
+$F_*=U\diag(-17,3,17)U^\dagger$, where $U$ is the order-three
+Fourier matrix. It holds for all Hermitian $S$, with
+$\beta=S^2/\Tr S^2$ when $S\ne0$:
+\begin{equation}\label{eq:shapeend}
+  (157/43)V_D+\tfrac23 L_D +\tfrac{560}{867} L_{F_*}
+                    -2\mathcal U_\beta(D,F_*)\ \ge\ 0 .
+\end{equation}
+Here $L$ and the square-root term in $\mathcal U$ are computed
+with $S/\sqrt{\Tr S^2}$. Multiplying by $(\Tr S^2)^2$ gives a
+polynomial, defined also at $S=0$.
+
+For the proof of the claim, use the $60$-vector $u=\phi(S,d)$
+of Theorem~\ref{thm:cov}. Use the same nine real coordinates
+$t$ for $U^\dagger S U$ and take the $39$-vector $v$ of
+$t_i t_j$ in lexicographic order over $0\le i\le j\le8$,
+$j\ge3$. The file \path{inputs/shape.json} contains the
+integer matrix $J$ of order 99 in blocks $A,B,B^T,C_0$
+of these sizes, and $h=144{,}948{,}528$.
+For $\Tr S^2=1$ the identities are
+\begin{align*}
+ u^T A u/h&=(157/43)V_D+(2/3)L_D,\\
+ u^T B v/h&=-\mathcal U_\beta(D,F_*),&
+ v^T C_0 v/h&=(560/867)L_{F_*}.
+\end{align*}
+They hold with the homogeneous convention above for general
+$S$. Moreover $J$ is positive definite. This proves the claim
+with strictness for $V_D>0$, since then $u\ne0$.
+
+Here are two verification procedures. In \path{src/check_shape.py},
+expand the three identities over the integers with $\sqrt{-3}$
+adjoined, as in Section~\ref{sec:covariance}, and verify that
+all coefficients of $\det(tI+J)$ are positive. In
+\path{src/check_shape_grid.py}, test at the $495$ nonnegative
+integer vectors of coordinate sum four for $S$. Take
+$(d_0,d_1)=(1,0),(0,1),(1,1)$ with $d_2=0$ for the first
+identity, the first two choices for the second identity and
+just one evaluation for the last one. This gives $2{,}970$
+integer tests. Homogeneity and interpolation as in
+Appendix~\ref{sec:repro} suffice, since the degrees in $d$
+are two, one and zero. The second procedure also uses
+fraction-free symmetric elimination as in Lemma~\ref{lem:splitwy}.
+All 99 pivots are strictly positive.
+
+Now take sorted eigenvalues $-1,t,1$ after scaling and shifting,
+with $|t|\le a=3/17$, equivalently \eqref{eq:shape}.
+Any permutation of either basis is allowed by the original
+basis reduction. At both endpoints $\pm a$,
+\eqref{eq:shapeend} and simultaneous rescaling of the observables
+give \eqref{eq:shapegram} with $L_F$ replaced by
+$(1-a^2)L_F$. Indeed reflection of the list and reversal of
+the sign switch the endpoints. Take the convex combination
+with mean $t$. The mixed term is affine in $t$.
+In the $R$ basis, $L_F$ is a nonnegative weighted sum over
+pairs of squared eigenvalue differences. For each such square
+the value at the mean dominates $1-a^2$ times its affine
+interpolant. This is immediate for the constant difference,
+and for an adjacent pair the difference to check is
+\[
+ (1\pm t)^2-(1-a^2)(1\pm2t+a^2)=(t\pm a^2)^2.
+\]
+This proves \eqref{eq:shapegram}. A scalar $F$ gives it directly.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:shape}]
+Take the given table to be $X,R$, let $K_X$ denote the centered
+Bob tangent in Section~\ref{sec:small}, and put
+\[
+ F=\sum_{r\in R}(\mathbb E[X\mid r]-x)P_r,\quad
+ D=k\sum_{q\in Q}(\mathbb E[X\mid q]-x)P_q,\qquad
+ V=\operatorname{Var}(\mathbb E[X\mid Q]).
+\]
+Omit null columns. Both observables are centered and
+$\Tr K_X(D+F)=kV+V_F$. By \eqref{eq:simpson} and
+Lemma~\ref{lem:shape},
+\[
+ \Tr(D+F)\Omega_\beta(D+F)
+     \le V_D/k+V_F=kV+V_F .
+\]
+Thus $\mathcal K_\beta(K_X)\ge kV+V_F$ by the variational
+bound using $D+F$, strictly for $V>0$. The argument works on
+the support of $\beta$ using the ambient upper bound as before.
+Consequently $2L_X\ge kV$ by \eqref{eq:loss2}.
+For $xz\ne0$ the unmeasured part of the crossed inequality
+is at least $-kV/2$ by \eqref{eq:capE}, using
+Proposition~\ref{prop:four} before bounding $I(X:B)$.
+This proves the sign, strictly if $V>0$. If $V=0$ and the
+$Z,Q$ table carries information, use strict convexity of
+$k_0(x,\cdot)$ for $x\ne0$. If it carries none, use data
+processing and Lemma~\ref{lem:saturation}.
+The fair cases follow from~\cite{zq}.
+\end{proof}
+
+\begin{example}\label{ex:shape}
+Use $D=\diag(1,0,-1)$, $F=U D U^\dagger$,
+$\beta=\diag(3,2,3)/8$ and
+\[
+\begin{split}
+ 2\rho={}&(I+(X+Z)/4)\otimes\beta
+       +Z\otimes(9D/64-F/24)\\
+       &+X\otimes(-3D/64+F/8)+Y\otimes i[D,F]/8 .
+\end{split}
+\]
+For $2304\rho$ the leading principal minors in order are
+\[
+\begin{gathered}
+702,\quad251952,\quad94422240,\quad13249920384,\\
+2085230905344,\quad375775521988608.
+\end{gathered}
+\]
+The determinant after transposing Alice's factors is
+$-1065440566517760$. These integers are obtained by permutation
+expansion in $\mathbb Z[\sqrt{-3}]$ in
+\path{src/check_shape_example.py}. The state has trace one,
+full rank and a negative partial transpose.
+In both tables the three conditional biases are
+$5/8,1/4,-1/8$, so \eqref{eq:shape} holds and no pair can be
+merged without loss. The two crossed lists of biases are
+$1/8,1/4,3/8$. This gives two different lines in the
+four-table test, with $x=z=1/4$ and
+$m_Q=7/256,\ m_R=1/32$. Both products lie inside the
+necessary range of Theorem~\ref{thm:moment}.
+\end{example}

@@ -1,0 +1,173 @@
+\section{An analytic condition on the qutrit marginal}\label{sec:marginal}
+Write $\Delta_Q,\Delta_R$ for the two qutrit pinchings.
+Here we test only the marginal on Bob. No assumption on
+the correlation terms of the state is required.
+
+\begin{theorem}\label{thm:qrmarginal}
+Suppose
+\begin{equation}\label{eq:qrmarginal}
+        \beta=\Delta_Q\beta+\Delta_R\beta-I/3 .
+\end{equation}
+Then CQC holds. More precisely, with
+$V_{XQ}=\operatorname{Var}(\mathbb E[X\mid Q])$ and
+$V_{ZR}=\operatorname{Var}(\mathbb E[Z\mid R])$, we have in nats
+\[
+     G\ge\tfrac12\left(\frac1{4\sqrt3-3}-\frac{43}{200}\right)\min\{V_{XQ},V_{ZR}\}.
+\]
+For nonproducts with $xz\ne0$, $G>0$.
+\end{theorem}
+This includes any qutrit marginal diagonal in either basis
+and any convex mixture of two such marginals. Condition
+\eqref{eq:qrmarginal} merely requires the displayed affine
+combination to equal the actual marginal, so testing it on a
+general state requires more than the two outcome laws.
+
+\begin{lemma}\label{lem:qrmargmetric}
+Let $\beta$ be a qutrit state satisfying \eqref{eq:qrmarginal}.
+For at least one ordering of the bases, the following holds for
+all traceless Hermitian tangents $H$ supported on $\beta$
+\[
+ \mathcal K_\beta(H)
+       \ \ge\ V_R(H)+\tfrac1{4\sqrt3-3} V_Q(H)
+\]
+in the notation of \eqref{eq:wyfisher}.
+\end{lemma}
+\begin{proof}
+First take $\beta>0$. Let $D,F$ be diagonal in $Q,R$,
+respectively, and subtract scalar matrices to make their
+ordinary traces zero. Set
+\[
+ P=\Delta_Q\beta-I/3,\quad B=\Delta_R\beta-I/3,\quad
+ a=\Tr P^2,\quad b=\Tr B^2,\quad
+ d=\Tr\beta D,\quad f=\Tr\beta F.
+\]
+Write $V_D=\Tr\beta D^2-d^2$ and similarly for $F$. From
+$\beta=I/3+P+B$ and unbiasedness, $\Tr\beta DF=0$.
+In the $Q$ basis the traceless circulants $B,F$ have zero
+diagonal, and their off-diagonal entries have respective
+squared moduli $b/6$ and $\Tr F^2/6$. Furthermore
+$\Re(\overline{B_{ij}}F_{ij})=f/6$ for every $i\ne j$.
+The differences of entries in two traceless real triples
+$u,v$ satisfy $\sum_{ij}(u_i-u_j)(v_i-v_j)=6\sum_i u_i v_i$.
+It follows that
+\[
+ \|[\beta,D+F]\|_2^2=\|[B,D]+[P,F]\|_2^2
+             =b\Tr D^2+a\Tr F^2-2df .
+\]
+
+For distinct eigenvalue indices of $\beta$, with eigenvalues
+$\lambda,\mu$, we have
+\[
+  \frac{\lambda+\mu}{2}-L(\lambda,\mu)
+      \ge \frac{(\lambda-\mu)^2}{6(\lambda+\mu)}
+      \ge \frac{(\lambda-\mu)^2}{6}.
+\]
+The first inequality is $\delta(s)\ge1/3$ from
+Section~\ref{sec:qubit}, with $s=((\lambda-\mu)/
+(\lambda+\mu))^2$. It also follows by comparing $T(s)$ to
+$1/(1-s/3)$ in their series. The second uses trace one.
+Thus for $J=D+F-(d+f)I$,
+\begin{align*}
+  \Tr J\Omega_\beta(J)
+ &\le V_D+V_F-\tfrac16(b\Tr D^2+a\Tr F^2)-\tfrac53 df\\
+ &\le V_D+V_F+4b d^2/a
+          \qquad(a>0).
+\end{align*}
+Indeed $d^2\le a\Tr D^2$, $f^2\le b\Tr F^2$ and one can
+complete the square in $f$ when $b>0$. If $a$ or $b$
+vanishes the first line suffices.
+
+Let $p,q$ be the $Q,R$ probabilities and assume $a,b>0$.
+By Cauchy--Schwarz
+\[
+ d^2\le V_D\sum_i (p_i-1/3)^2/p_i .
+\]
+Indeed subtract $d$ from each eigenvalue of $D$ when pairing
+with $p_i-1/3$.
+Write $W(p)=\sum_i (p_i-1/3)^2/p_i$, and analogously for $q$.
+It suffices to show that
+\begin{equation}\label{eq:pairsimple}
+ \min\{bW(p)/a,aW(q)/b\}\le c,\qquad c=\sqrt3-1.
+\end{equation}
+In the ordering selected by this minimum we then have
+$\Tr J\Omega_\beta(J)\le (1+4c)V_D+V_F$.
+Use the two diagonal scores of $H$ with weights $1/(1+4c)$
+and one as in \eqref{eq:wyfisher}. At lower ranks use
+$\beta_\epsilon=(1-\epsilon)\beta+\epsilon I/3$ for fixed
+supported $H$, taking a subsequence with the same ordering.
+
+To prove \eqref{eq:pairsimple}, put $P_0=27p_1p_2p_3$,
+$Q_0=27q_1q_2q_3$. The key constraint is
+\begin{equation}\label{eq:margdet}
+   P_0+Q_0=1+27\det\beta\ge1 .
+\end{equation}
+Indeed the mixed terms in $\Tr(P+B)^2$ and $\Tr(P+B)^3$
+vanish by unbiasedness. Apply
+$\det(I/3+A)=1/27-\Tr(A^2)/6+\Tr(A^3)/3$ for traceless $A$.
+Also $1+W(p)=(1-3a/2)/P_0$. If both quantities in
+\eqref{eq:pairsimple} exceed $c$, then
+\begin{align*}
+ 1&\le P_0+Q_0<
+ \frac{b(1-3a/2)}{b+ca}+\frac{a(1-3b/2)}{a+cb}\\
+ &=1+\frac{ab(1+c)(1-c-3(a+b)/2)}{(b+ca)(a+cb)} .
+\end{align*}
+Hence $3(a+b)/2<1-c=c^2/2$. Relabel so that $a\ge b$.
+With $v=\sqrt{3b/2}<c/2$,
+\[
+    Q_0\ge (1-2v)(1+v)^2,\qquad
+    W(q)\le\frac{2v^2}{(1-2v)(1+v)} .
+\]
+For the first inequality the three numbers $3q_i-1$ have sum
+zero and sum of squares $6v^2$. Their product is at least
+$-2v^3$, as follows by writing them as
+$2v\cos(\theta+2j\pi/3)$ for $j=0,1,2$. The second follows
+by substitution. Consequently
+\[
+ \frac{aW(q)}b \le \frac{3a}{1-v-2v^2}
+    <\frac{c^2-2v^2}{1-v-2v^2}\le c .
+\]
+Indeed $c(1-v-2v^2)-c^2+2v^2$ decreases to zero on
+$[0,c/2]$. This contradiction proves \eqref{eq:pairsimple}.
+\end{proof}
+
+The constant in \eqref{eq:pairsimple} is sharp. For any
+$q_*\in Q,r_*\in R$ take
+$\beta=(1+c)I/3-(c/2)(P_{q_*}+P_{r_*})$.
+Its minimum eigenvalue is zero. Both triples have the form
+$(1-c,1+c/2,1+c/2)/3$, and both ratios equal $c$.
+We make no claim of sharpness for the metric.
+
+\begin{proof}[Proof of Theorem~\ref{thm:qrmarginal}]
+Choose the ordering of Lemma~\ref{lem:qrmargmetric}, exchanging
+$X$ and $Z$ if necessary. With $H=K_X$,
+\eqref{eq:loss2} gives $2L_X\ge V_{XQ}/(4\sqrt3-3)$.
+The qubit bound \eqref{eq:capE} and crossed pinching give
+$2G\ge 2L_X-(43/200)V_{XQ}$, including vanishing biases
+by continuity. If the selected variance vanishes, use the
+same strictness argument as in Theorem~\ref{thm:shape}.
+\end{proof}
+
+\begin{example}\label{ex:qrmarginal}
+With $D,F$ as in Example~\ref{ex:shape}, take
+$\beta=(I+(D+F)/4)/3$ and
+\[
+\begin{split}
+ 2\rho={}&(I+(X+Z)/4)\otimes\beta+Z\otimes(D/8-F/24)\\
+          &+X\otimes(F/8-D/24)+Y\otimes i[D,F]/8 .
+\end{split}
+\]
+Both Bob laws are $(5,4,3)/12$, both matched conditional bias
+lists are $(11/20,1/4,-1/4)$ and the spacing ratio is $3/5$.
+Thus neither table meets \eqref{eq:shape}. The marginal meets
+\eqref{eq:qrmarginal}. The trace is one and for $4608\rho$
+the leading minors, checked in \path{src/check_marginal_example.py},
+are
+\[
+\begin{gathered}
+1488,\quad1421568,\quad597196800,\quad218904920064,\\
+94716410462208,\quad18374978193850368 .
+\end{gathered}
+\]
+After partial transpose the determinant is
+$-102658162280103936$. This gives a full rank entangled example.
+\end{example}

@@ -1,0 +1,674 @@
+{
+  "01021345": {
+    "path": "top\\01021345.json",
+    "prefix": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "digest": "44d7489a91e2b5730648d86b9565a871c1edc34b7c0ee6fc4ef230d2cd6c560b",
+    "backend": "g42",
+    "full": false,
+    "menu": 1220,
+    "cuts": 7442,
+    "variables": 7505,
+    "clauses": 173279,
+    "answer": "unsat",
+    "build": 1.6505,
+    "total": 19.0638,
+    "conflicts": 64647
+  },
+  "01023145": {
+    "path": "hybrid1\\01023145.json",
+    "prefix": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "digest": "91c7ef8df34dc2705f582fc4ee164316129bd3ca2cf372dc5e8e2dea4982067e",
+    "backend": "m22",
+    "full": false,
+    "menu": 1191,
+    "cuts": 2388,
+    "variables": 7676,
+    "clauses": 173740,
+    "answer": "unsat",
+    "build": 1.0719,
+    "total": 8.7248,
+    "conflicts": 34294
+  },
+  "01023456": {
+    "path": "sanity\\paired.json",
+    "prefix": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        8,
+        4
+      ]
+    ],
+    "digest": "fe15995de41a42ac885a0dad23b94930065b59571c4a36ea3a8f460f278a05de",
+    "backend": "m22",
+    "full": false,
+    "menu": 170,
+    "cuts": 178,
+    "variables": 3660,
+    "clauses": 108065,
+    "answer": "unsat",
+    "build": 1.0396,
+    "total": 2.2526,
+    "conflicts": 5829
+  },
+  "01023045": {
+    "path": "pivot\\01023045.json",
+    "prefix": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "digest": "c2e89d50e1a3b70e3312725fea9c1dfa4c6d854280ff63d96289aa1b13733e3a",
+    "backend": "m22",
+    "full": false,
+    "menu": 1177,
+    "cuts": 3040,
+    "variables": 8237,
+    "clauses": 187036,
+    "answer": "unsat",
+    "build": 1.1975,
+    "total": 24.8009,
+    "conflicts": 56196
+  },
+  "01023445": {
+    "path": "top\\01023445.json",
+    "prefix": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "digest": "c6fa2fc04b706978353f2eaaa831cb8dba6246b5d9d7c4243cd43184fc5cedef",
+    "backend": "g42",
+    "full": false,
+    "menu": 1200,
+    "cuts": 3968,
+    "variables": 7906,
+    "clauses": 179920,
+    "answer": "unsat",
+    "build": 1.3273,
+    "total": 34.4313,
+    "conflicts": 117656
+  },
+  "01012345": {
+    "path": "top\\01012345.json",
+    "prefix": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "digest": "2fdc2c79cb28de6eec3b9e72855eaffec60659869f16f22622b9778cde2533c6",
+    "backend": "g42",
+    "full": false,
+    "menu": 736,
+    "cuts": 395,
+    "variables": 5932,
+    "clauses": 123530,
+    "answer": "unsat",
+    "build": 0.8295,
+    "total": 2.3098,
+    "conflicts": 9148
+  },
+  "01023454": {
+    "path": "top\\01023454.json",
+    "prefix": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        5,
+        4
+      ]
+    ],
+    "digest": "7aec5651a0ea67c8840b3dbdf6b51e92b4e73bd414b1cb674482a76a5cb3eefb",
+    "backend": "g42",
+    "full": false,
+    "menu": 848,
+    "cuts": 1703,
+    "variables": 6731,
+    "clauses": 146848,
+    "answer": "unsat",
+    "build": 1.1135,
+    "total": 14.7317,
+    "conflicts": 64619
+  },
+  "01021034": {
+    "path": "pivot\\01021034.json",
+    "prefix": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "digest": "b29fd956a1ae1154fbe483c95df2945e5b9d0478f9c44ba065ba900533349c9d",
+    "backend": "m22",
+    "full": false,
+    "menu": 2245,
+    "cuts": 8529,
+    "variables": 9330,
+    "clauses": 225733,
+    "answer": "unsat",
+    "build": 1.9662,
+    "total": 126.9384,
+    "conflicts": 212596
+  },
+  "01021234": {
+    "path": "pivot\\01021234.json",
+    "prefix": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "digest": "f336d11b65348d85975857542d7f1d05ccea9feace0287591a0cb3241b0563a8",
+    "backend": "m22",
+    "full": false,
+    "menu": 1477,
+    "cuts": 4101,
+    "variables": 8597,
+    "clauses": 194897,
+    "answer": "unsat",
+    "build": 1.3499,
+    "total": 51.82,
+    "conflicts": 78465
+  },
+  "01021334": {
+    "path": "p3\\01021334.json",
+    "prefix": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "digest": "42cc65f0b99100076309dd83dcaeed5d70472114f12f502bc7c962f96226edbf",
+    "backend": "m22",
+    "full": false,
+    "menu": 1291,
+    "cuts": 5334,
+    "variables": 7699,
+    "clauses": 171125,
+    "answer": "unsat",
+    "build": 0.9916,
+    "total": 65.4432,
+    "conflicts": 75901
+  },
+  "01021340": {
+    "path": "pivot\\01021340.json",
+    "prefix": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "digest": "82eb8b2fa4c4c64b48059ee3b381f095ea1a238b338d734584019562b1815a1c",
+    "backend": "m22",
+    "full": false,
+    "menu": 1681,
+    "cuts": 6601,
+    "variables": 8849,
+    "clauses": 205871,
+    "answer": "unsat",
+    "build": 3.1489,
+    "total": 93.4865,
+    "conflicts": 136209
+  },
+  "01021341": {
+    "path": "p3\\01021341.json",
+    "prefix": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "digest": "adf994d84b9f6ec4091bc8f099cdfdb0cd6c4be82dfac93b51d3a1d3161fa5f6",
+    "backend": "m22",
+    "full": false,
+    "menu": 1339,
+    "cuts": 4430,
+    "variables": 8014,
+    "clauses": 179718,
+    "answer": "unsat",
+    "build": 3.4919,
+    "total": 141.2751,
+    "conflicts": 108922
+  },
+  "01021342": {
+    "path": "p3\\01021342.json",
+    "prefix": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        4,
+        2
+      ]
+    ],
+    "digest": "de95ac39dcd04b6ad135924a2de306392107a133c188b1ecd233068ee729ab12",
+    "backend": "m22",
+    "full": false,
+    "menu": 1513,
+    "cuts": 7729,
+    "variables": 8308,
+    "clauses": 189416,
+    "answer": "unsat",
+    "build": 3.85,
+    "total": 59.9243,
+    "conflicts": 76486
+  },
+  "01021343": {
+    "path": "p3\\01021343.json",
+    "prefix": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "digest": "992a4398a4c13b1941b0fe75a3680a0dd8a7762346a4835fc476821ec9662770",
+    "backend": "m22",
+    "full": false,
+    "menu": 1111,
+    "cuts": 2323,
+    "variables": 7337,
+    "clauses": 157580,
+    "answer": "unsat",
+    "build": 2.6438,
+    "total": 33.5908,
+    "conflicts": 63880
+  },
+  "01023041": {
+    "path": "p3\\01023041.json",
+    "prefix": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "digest": "f628369387076fabb5c4877fb43230698d8278e4e1fdfb09214166b9d6cb5a52",
+    "backend": "m22",
+    "full": false,
+    "menu": 1228,
+    "cuts": 3197,
+    "variables": 8077,
+    "clauses": 182590,
+    "answer": "unsat",
+    "build": 3.4761,
+    "total": 119.333,
+    "conflicts": 97150
+  },
+  "01023143": {
+    "path": "p3\\01023143.json",
+    "prefix": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "digest": "8c6943099e5ca5bc70d8b477cf39282b50e5d1c0877b883fc29228f44436f141",
+    "backend": "m22",
+    "full": false,
+    "menu": 868,
+    "cuts": 1863,
+    "variables": 6422,
+    "clauses": 135855,
+    "answer": "unsat",
+    "build": 2.2501,
+    "total": 30.5279,
+    "conflicts": 50262
+  },
+  "01012034": {
+    "path": "p3\\01012034.json",
+    "prefix": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "digest": "5402247ec664bbc9a47b9d20e5217aafd0afa0c9f8b72bf0d7828eb0938e1941",
+    "backend": "m22",
+    "full": false,
+    "menu": 820,
+    "cuts": 1232,
+    "variables": 6533,
+    "clauses": 140620,
+    "answer": "unsat",
+    "build": 2.761,
+    "total": 12.6565,
+    "conflicts": 17560
+  },
+  "01012134": {
+    "path": "top\\01012134.json",
+    "prefix": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "digest": "8d116b1ce6571d2670eabcde799ca0086fb3e437bed7f7957320850ba4b72f96",
+    "backend": "g42",
+    "full": false,
+    "menu": 2160,
+    "cuts": 9678,
+    "variables": 9959,
+    "clauses": 249008,
+    "answer": "unsat",
+    "build": 2.9865,
+    "total": 92.1023,
+    "conflicts": 193286
+  },
+  "01012334": {
+    "path": "pivot\\01012334.json",
+    "prefix": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "digest": "e2661ae5d4a49e8d1cea81f854bcaa6979052f04955ca5a7a76159b7982cd4d5",
+    "backend": "m22",
+    "full": false,
+    "menu": 706,
+    "cuts": 630,
+    "variables": 5599,
+    "clauses": 112748,
+    "answer": "unsat",
+    "build": 1.4893,
+    "total": 3.5571,
+    "conflicts": 9146
+  },
+  "01012343": {
+    "path": "top\\01012343.json",
+    "prefix": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "digest": "2ded5e8ff46bce3ed8103543740d0e82f7f00022b1565e900896cea901de38b3",
+    "backend": "m22",
+    "full": false,
+    "menu": 976,
+    "cuts": 1847,
+    "variables": 7252,
+    "clauses": 162447,
+    "answer": "unsat",
+    "build": 2.2651,
+    "total": 104.5754,
+    "conflicts": 112546
+  },
+  "01023443": {
+    "path": "pivot\\01023443.json",
+    "prefix": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "digest": "13f4255902484d42f8b8e28f55f2faa85e27c133d7a3151d8ae01b5931c7fd91",
+    "backend": "m22",
+    "full": false,
+    "menu": 1375,
+    "cuts": 8726,
+    "variables": 8346,
+    "clauses": 191007,
+    "answer": "unsat",
+    "build": 2.1664,
+    "total": 116.6509,
+    "conflicts": 224038
+  }
+}

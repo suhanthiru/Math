@@ -23,7 +23,7 @@ def residual(P,Q,R,x,z,mode):
         tau=transfer(x*x)
         d=tau*z
         W=np.diag(p*g)-2*S*M.conj()
-        q=2/np.pi if mode.startswith('geoamp') or mode=='geo' else float(mode[3:])
+        q=2/np.pi if mode.startswith(('geoamp','geosbt','geogeo','geoavg')) or mode=='geo' else float(mode[3:])
         y=W@d
         ds=-2*q*d[:,None]*M*d.conj()
         dt=-2*q*d.conj()[:,None]*S*d
@@ -107,7 +107,17 @@ def loss_test(v,n,R,mode,detail=False,weight=1.,floor=0.):
     amp=np.sqrt(np.maximum(0.,1.-x*x)/ww)
     z=amp*W
     x0=x@p;z0=z@p
-    if mode.startswith('geoamp'):
+    if mode.startswith(('geosbt','geogeo','geoavg')):
+        from field_root import root_loss
+        from geometric import rootder,sqmat
+        a,U=eig(P);b,V=eig(Q)
+        Lmat=adj(R)@np.stack([sqmat(a,U),sqmat(b,V)])@R
+        L0,G=root_loss(Lmat,mode[3:6])
+        k=float(mode[6:])
+        D=2*k*R@G@adj(R)
+        L0*=2*k
+        G1=rootder(a,U,D[0]);G2=rootder(b,V,D[1])
+    elif mode.startswith('geoamp'):
         from amplitude import amplitude
         k=float(mode[6:])
         L0,G1,G2=[k*v for v in amplitude(P,Q,R)]
@@ -153,7 +163,7 @@ def check_test(modes):
             err=abs((f(x+h*d)[0]-f(x-h*d)[0])/(2*h)-f(x)[1]@d)
             if err>5.e-7:raise ArithmeticError(('derivatives',mode,err))
             m=loss_test(x,n,R,mode,True);j=obj(x,n,R,'metric',False,True)
-            if not mode.startswith('geoamp') and m['estimate']>j['score']+1.e-10:raise ArithmeticError((mode,m,j))
+            if not mode.startswith(('geoamp','geosbt','geogeo','geoavg')) and m['estimate']>j['score']+1.e-10:raise ArithmeticError((mode,m,j))
     print('derivative and comparison checks passed',flush=True)
 
 def run(job):
@@ -168,7 +178,7 @@ def run(job):
         if np.isfinite(o.fun):x=o.x
         g=loss_test(x,n,R,mode,True)
         upper=obj(x,n,R,'metric',False,True)
-        if not mode.startswith('geoamp') and g['estimate']>upper['score']+1.e-8:
+        if not mode.startswith(('geoamp','geosbt','geogeo','geoavg')) and g['estimate']>upper['score']+1.e-8:
             raise ArithmeticError(('projection',mode,g,upper))
         rec.append(dict(k=k,n=n,c=c,mode=mode,floor=floor,weight=w,objective=o.fun,
                base=upper['score'],direct=upper['direct'],x=upper['x'],z=upper['z'],im=upper['im'],

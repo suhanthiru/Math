@@ -26,6 +26,6 @@ def check(bits):
     e=diag([(q[i,i]/(p[i,i]+q[i,i])).sqrt() for i in range(2)])
     m=(dd(p,p+q)+dd(q,p+q))/square(e*root(p)-d*root(q))
     print(bits,'relative entropy ratio',r,'binary ratio',m)
-    if not (0<r<arb(87)/100 and 0<m<arb(87)/100):raise ArithmeticError('ratio')
+    if not (864<1000*r<865 and 867<1000*m<868):raise ArithmeticError('ratio')
 if __name__=='__main__':
     check(160);check(256)

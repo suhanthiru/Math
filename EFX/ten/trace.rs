@@ -1,0 +1,235 @@
+//! Extract a small explicitly hinted reverse-unit-propagation refutation.
+//! Untrusted producer. The shipping checker needs no SAT solver or Rust.
+use std::io::{self, BufRead, Write};
+const NONE: usize = usize::MAX;
+fn idx(x: i32) -> usize {
+    2 * x.unsigned_abs() as usize + (x < 0) as usize
+}
+struct DB {
+    cl: Vec<Vec<i32>>,
+    watch: Vec<Vec<usize>>,
+    val: Vec<i8>,
+    trail: Vec<i32>,
+    prop: usize,
+    why: Vec<usize>,
+    pos: Vec<usize>,
+    seen: Vec<usize>,
+    clock: usize,
+    reasons: Vec<Vec<usize>>,
+    orig: usize,
+}
+impl DB {
+    fn new(n: usize) -> Self {
+        Self {
+            cl: Vec::new(),
+            watch: vec![vec![]; 2 * n + 2],
+            val: vec![0; 2 * n + 2],
+            trail: Vec::new(),
+            prop: 0,
+            why: vec![NONE; n + 1],
+            pos: vec![NONE; n + 1],
+            seen: vec![0; n + 1],
+            clock: 0,
+            reasons: Vec::new(),
+            orig: 0,
+        }
+    }
+    fn set(&mut self, x: i32, reason: usize) {
+        let q = idx(x);
+        assert_eq!(self.val[q], 0);
+        self.val[q] = 1;
+        self.val[q ^ 1] = -1;
+        self.pos[q / 2] = self.trail.len();
+        self.why[q / 2] = reason;
+        self.trail.push(x);
+    }
+    fn revert(&mut self, count: usize) {
+        while self.trail.len() > count {
+            let x = idx(self.trail.pop().unwrap());
+            self.val[x] = 0;
+            self.val[x ^ 1] = 0;
+            self.why[x / 2] = NONE;
+        }
+        self.prop = count;
+    }
+    fn push(&mut self, mut c: Vec<i32>) -> Option<usize> {
+        let id = self.cl.len();
+        // Move up to two currently nonfalse literals to the front.
+        let mut n = 0;
+        for k in 0..c.len() {
+            if self.val[idx(c[k])] >= 0 {
+                c.swap(k, n);
+                n += 1;
+                if n == 2 {
+                    break;
+                }
+            }
+        }
+        if c.len() >= 2 {
+            self.watch[idx(c[0])].push(id);
+            self.watch[idx(c[1])].push(id);
+        }
+        if n == 1 && self.val[idx(c[0])] == 0 {
+            self.set(c[0], id)
+        }
+        self.cl.push(c);
+        (n == 0).then_some(id)
+    }
+    fn propagate(&mut self) -> Option<usize> {
+        while self.prop < self.trail.len() {
+            let x = -self.trail[self.prop];
+            self.prop += 1;
+            let w = idx(x);
+            let mut j = 0;
+            while j < self.watch[w].len() {
+                let id = self.watch[w][j];
+                let c = &mut self.cl[id];
+                if c[0] == x {
+                    c.swap(0, 1)
+                }
+                assert_eq!(c[1], x);
+                if self.val[idx(c[0])] == 1 {
+                    j += 1;
+                    continue;
+                }
+                if let Some(t) = (2..c.len()).find(|&t| self.val[idx(c[t])] >= 0) {
+                    c.swap(1, t);
+                    self.watch[w].swap_remove(j);
+                    self.watch[idx(c[1])].push(id);
+                    continue;
+                }
+                let y = c[0];
+                if self.val[idx(y)] < 0 {
+                    return Some(id);
+                }
+                self.set(y, id);
+                j += 1;
+            }
+        }
+        None
+    }
+    fn hint(&mut self, conflict: usize) -> Vec<usize> {
+        self.clock += 1;
+        let mut pending = vec![conflict];
+        let mut chain = Vec::new();
+        while let Some(id) = pending.pop() {
+            for &x in &self.cl[id] {
+                let j = idx(x) / 2;
+                if self.val[idx(x)] < 0 && self.why[j] != NONE && self.seen[j] != self.clock {
+                    self.seen[j] = self.clock;
+                    pending.push(self.why[j]);
+                    chain.push((self.pos[j], self.why[j]));
+                }
+            }
+        }
+        chain.sort_unstable();
+        let mut h: Vec<_> = chain.into_iter().map(|p| p.1).collect();
+        h.push(conflict);
+        h
+    }
+    fn derive(&mut self, cl: Vec<i32>) -> bool {
+        let root = self.trail.len();
+        for &x in &cl {
+            if self.val[idx(x)] == 1 {
+                // Satisfied at root, or tautological. Do not need this line.
+                self.revert(root);
+                return true;
+            }
+            if self.val[idx(x)] == 0 {
+                self.set(-x, NONE)
+            }
+        }
+        let Some(conf) = self.propagate() else {
+            self.revert(root);
+            return false;
+        };
+        let hint = self.hint(conf);
+        self.revert(root);
+        self.reasons.push(hint);
+        let r = self.push(cl);
+        if let Some(id) = r.or_else(|| self.propagate()) {
+            self.finish(id);
+        }
+        true
+    }
+    fn finish(&mut self, conflict: usize) -> ! {
+        let hints = self.hint(conflict);
+        let total = self.cl.len();
+        self.reasons.push(hints);
+        self.cl.push(Vec::new());
+        let mut used = vec![false; total + 1];
+        used[total] = true;
+        for k in (self.orig..=total).rev() {
+            if !used[k] {
+                continue;
+            }
+            for &id in &self.reasons[k - self.orig] {
+                assert!(id < k);
+                used[id] = true;
+            }
+        }
+        let mut out = io::BufWriter::new(io::stdout().lock());
+        for (i, &yes) in used.iter().enumerate() {
+            if !yes {
+                continue;
+            }
+            write!(out, "{}", i + 1).unwrap();
+            if i >= self.orig {
+                for x in &self.cl[i] {
+                    write!(out, " {}", x).unwrap()
+                }
+                write!(out, " 0").unwrap();
+                for &id in &self.reasons[i - self.orig] {
+                    write!(out, " {}", id + 1).unwrap()
+                }
+            }
+            writeln!(out).unwrap();
+        }
+        out.flush().unwrap();
+        std::process::exit(0)
+    }
+}
+fn main() {
+    // Header: number of atoms and number of input clauses. One zero-terminated
+    // clause per line, first inputs, then the DRUP additions.
+    let mut it = io::stdin().lock().lines();
+    let head: Vec<usize> = it
+        .next()
+        .unwrap()
+        .unwrap()
+        .split_whitespace()
+        .map(|s| s.parse().unwrap())
+        .collect();
+    let mut db = DB::new(head[0]);
+    db.orig = head[1];
+    let mut failed = None;
+    for i in 0..db.orig {
+        let line = it.next().unwrap().unwrap();
+        let mut clause: Vec<i32> = line
+            .split_whitespace()
+            .map(|s| s.parse().unwrap())
+            .collect();
+        assert_eq!(clause.pop(), Some(0));
+        if let Some(id) = db.push(clause) {
+            failed = Some(id)
+        }
+        assert_eq!(i + 1, db.cl.len());
+    }
+    if let Some(conf) = failed.or_else(|| db.propagate()) {
+        db.finish(conf)
+    }
+    for (i, line) in it.enumerate() {
+        let s = line.unwrap();
+        if s.starts_with('d') || s.starts_with('c') || s.trim().is_empty() {
+            continue;
+        }
+        let mut cl: Vec<i32> = s.split_whitespace().map(|q| q.parse().unwrap()).collect();
+        assert_eq!(cl.pop(), Some(0));
+        cl.sort_unstable();
+        cl.dedup();
+        if !db.derive(cl) {
+            panic!("not RUP at proof line {}", i + 1)
+        }
+    }
+    panic!("empty clause missing")
+}

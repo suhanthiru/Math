@@ -1,7 +1,7 @@
 // Fixed-point witness verifier. Sign-magnitude product rounded toward zero.
 // Inputs are exact multiples of 2^-119. All intermediary factors have magnitude
 // < 2, except raw additions at q construction and final accumulation.
-// For safety compile with overflow checks or test hot path as described.
+// Compile with overflow checks. All proof runs also test the multiplication routine.
 use std::slice;
 use std::ffi::c_int;
 const B:u32=119;

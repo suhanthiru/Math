@@ -1,0 +1,14 @@
+h sum OK
+h norm OK
+w OK
+shape mean OK
+shape norm OK
+persistence OK
+variance OK
+mixed OK
+uniform expectation OK
+uniform variance OK
+commutator covariance OK
+norm OK
+resolvent expansion OK
+scalar endpoints OK
