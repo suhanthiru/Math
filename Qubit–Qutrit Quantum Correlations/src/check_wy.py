@@ -19,6 +19,15 @@ def verify_wy(path):
         cp=(-J).charpoly()
         need(all(z>=0 for z in cp.coeffs()),'nonnegative characteristic coefficients')
         print('exact Gram rank',J.rank(),'of 120, no negative eigenvalue',flush=True)
+    # Quantitative off-diagonal remainder for the first matrix.
+    J=16*block(V,W,6,3,2)
+    for i,op in enumerate((6,2)):
+        for group,factor in [([27,37,45],1),([32,42,50],6),([51,56,59],9)]:
+            for j in group:
+                u=60*i+j
+                J[u,u]-=op*factor*7*h
+    need(all(z>=0 for z in (-J).charpoly().coeffs()),'remainder characteristic coefficients')
+    print('strengthened Gram rank',J.rank(),'of 120, no negative eigenvalue',flush=True)
     R=fmpz_mpoly_ctx.get([f's{k}' for k in range(9)]+['d0','d1','f0','f1'])
     var=list(R.gens())
     s=var[:9];d=var[9:11]+[0];f=var[11:]+[0]

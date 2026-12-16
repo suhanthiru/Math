@@ -1,0 +1,83 @@
+\subsection{Two exclusions for each conditional observable}
+Let $D_Q,F_R$ be as in Theorem~\ref{thm:onescore}.
+For a nonscalar measured observable on the outcomes of positive
+probability, subtract its mean and compute $s$ using
+\eqref{eq:skewfraction}. This requires only $\beta$ and the
+corresponding table. The value is unchanged by nonzero affine
+rescaling of the original observable.
+
+\begin{corollary}\label{cor:skewcut}
+For a qubit and a qutrit a violation requires \emph{each} of the
+two measured observables to have a defined fraction satisfying
+\begin{equation}\label{eq:skewcut}
+ 0<s<\frac{k}{(\sqrt3-\sqrt{2k})^2+k}
+ =0.1565416200\ldots,\qquad k=43/200 .
+\end{equation}
+In fact there is a uniform positive separation from both
+endpoints.
+\end{corollary}
+\begin{proof}
+A constant observable gives zero measured information, so
+data processing suffices. With $H=K_Z$ from
+Lemma~\ref{lem:metric}, the centered $D_Q$ is precisely the
+$D$ of Theorem~\ref{thm:skewcurve}. The reverse ordering of the
+crossed estimate in Lemma~\ref{lem:odd} gives
+\[
+ 2G\ge\mathcal K_\beta(H)-V_Q(H)-k V_R(H)
+             \ge (B(s)-k)V_R(H).
+\]
+The right endpoint in \eqref{eq:skewcut} solves $B(s)=k$.
+At or above it $G>0$, by strictness in the first branch,
+and by $V_Q(H)\le(1-s)\mathcal K_\beta(H)$ if $V_R(H)=0$.
+At $s=0$ the equality case of the logarithmic versus arithmetic
+mean gives $[\beta,D_Q]=0$, and Theorem~\ref{thm:onescore} applies.
+The proof for $F_R$ uses the settings in the opposite order.
+
+For uniform separation use a convergent sequence as in
+Corollary~\ref{cor:bothloss}. The limiting $\beta$ is faithful,
+the limiting state is a nonproduct with both Alice biases
+nonzero and its gap is nonpositive. Both limiting commutators
+are nonzero, so both fractions are defined, continuous and
+positive there. Strictness at the upper endpoint rules it
+out as a limit as well.
+\end{proof}
+
+A rational sufficient test is available without evaluating
+any logarithms. For the centered $D$ in either setting,
+\[
+ s\ \ge\ \frac{\|[\beta,D]\|_2^2}{6V}
+\]
+by the scalar mean estimate in the proof of
+Lemma~\ref{lem:qrmargmetric}. The sharpness statement in
+Theorem~\ref{thm:skewcurve} concerns the Fisher inequality.
+It does not assert optimality of the exclusion for CQC.
+
+\begin{example}\label{ex:skewcut}
+With unnormalized columns $b=(1,2i,1+i)^t$ and
+$w=2|0,1\rangle-|1,2\rangle$, take
+\[
+ 58\rho=I_6+
+ 2\begin{pmatrix}2&1\\1&1\end{pmatrix}\otimes bb^\dagger
+       +2ww^\dagger .
+\]
+The leading minors on the right are $5,61,133,275,843,1517$.
+Partial transpose gives determinant $-4851$, proving entanglement.
+The qubit biases are $x=14/29,\ z=10/29$.
+In the first basis Bob's law is $(8,34,16)/58$ and the
+three conditional $Z$ biases are $(34,64,17)/136$.
+In the Fourier basis the conditional $X$ biases, in increasing
+order, belong to $(.441,.442),(.468,.469),(.534,.535)$.
+Both tables thus have three distinct scores and fail the
+spacing condition of Theorem~\ref{thm:shape}.
+Neither observable commutes with $\beta$.
+For the first score, the rational lower bound on $s$ equals
+\[
+             \frac{10925}{61812}>\frac4{25}.
+\]
+Indeed $58\beta=6bb^\dagger+\diag(2,10,4)$.
+Use the pairwise difference formula for variance with the
+three displayed probabilities, and the same sum with each
+weight $p_i p_j$ replaced by $|\beta_{ij}|^2/3$ for the
+numerator. This verifies the hypothesis without logarithms.
+See \path{src/check_skew_curve.py} for the arithmetic.
+\end{example}

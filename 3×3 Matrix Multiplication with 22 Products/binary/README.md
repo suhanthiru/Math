@@ -6,12 +6,15 @@
 
 In any proposed solution, expand $W$ as three products. Count factors in the resulting 23-term list with multiplicity. A line means the three nonzero points of a two-dimensional linear subspace of $3\times3$ matrices. The following conclusions apply separately in each of the three modes.
 
-- **Every line contains at most four factors in any length-23 decomposition.** The only case that needed a five-product test was slot 478. In a collision, a line containing four must have at least two rank-one points, hence be of type 478 or 480. The three critical four-product tests use slots 481, 482 and 483.
+- **Every line contains at most four factors in any length-23 decomposition.** The only case that needed a five-product test was slot 478. In a collision, a line containing four must have at least two rank-one points, hence be of type 478 or 480. The three critical four-product tests use slots 481, 482 and 483. At any line through the center containing exactly three occurrences and fewer than two rank-one points, the [exterior pairs](relations.md) in both projections must be independent.
 - **Every row or column space contains at most five factors in a collision.** Six is attainable in an ordinary length-23 decomposition. The [row proof](rows.md) gives respective bounds of three, five and four after projection by the center when its matrix rank modulo that row or column is zero, one or two.
 - **The 98 lines of class 484 contain at most two factors**, even in a general length-23 decomposition. This follows from an exact quotient rank of 21. In particular none is a possible direction line of $W$.
 - **On class 479, three factors force at most twelve low cosets outside the line** for a collision solution. A low coset contains at least one matrix of rank one. This assertion uses the published list of successful profiles with at least thirteen low cosets. With three factors and at least thirteen low cosets, every length-23 lift repeats the rank-one point and has either sixteen or seventeen low cosets outside, counted with multiplicity.
-- **At an invertible center, the 21 projected factors are distinct and at least 17 are low.** Here low refers to cosets modulo the center. A nonzero coset has just two representatives. The proof first reduces to 97 sets of high cosets up to symmetry and then rules out all sets of size at least five by exact completion. Among the low cosets no five rank-one representatives can share a fixed left or right factor.
+- **At an invertible center, the 21 projected factors are distinct and at least 18 are low.** Here low refers to cosets modulo the center. A nonzero coset has just two representatives. The proof first reduces to 97 sets of high cosets up to symmetry and then rules out all sets of size at least four by exact completion. Among the low cosets no five rank-one representatives can share a fixed left or right factor.
 
+- **At a rank-one center there are at least three high factors.** The [missing-point inequality](missing.md) holds over arbitrary fields. At equality the [incidence lemma](incidence.md) rules out at least 148 of 1,469 screened triples in the binary problem. In particular class 479 cannot occur at equality.
+- **The ordinary pairs cannot all come from a tested paired span.** The [paired-span calculations](spans.md) allow every term to change. So far they exclude all but two ordinary pairs lying in a single paired span of a catalogue record, including the cases with zero or one exception. This result has a catalogue hypothesis.
+  
 "Center" means one of $a,b,c$ in the displayed definition below. An invertible center is a matrix of rank three, independently of the tensor rank. All obstructions above allow arbitrary other binary factors. The computation at an invertible center does not address a solution with all three centers singular.
 
 ### Reproduction
@@ -25,9 +28,17 @@ python -B replay.py --replay --workers 2
 python -B cert484.py --replay --workers 2
 python -B rowcert.py --ungrouped
 python -B sixcert.py --replay
+python -B upper488.py
+python -B relcert.py --both
+python -B h3verify.py
+python -B incert.py
+python -B pointcert.py rowfourb
+python -B pointcert.py foura
+python -B spanproof.py --replay pairspan span19 span18
+python -B spancheck.py
 ~~~
 
-The first two commands only audit recorded inputs, block coverage, counts and hashes. The last four recompile from source and recompute the searches. For a shorter independent run use `python -B replay.py --replay c479`. Individual runs use the class names shown by `replay.py`. A partial run assumes any lower bounds on which it depends. Digests detect altered results. They do not on their own prove a negative assertion. The computer proofs here are native exhaustive searches, not Lean-certified derivations.
+The first two commands only audit recorded inputs, block coverage, counts and hashes. The replay commands recompile from source and recompute the searches. The other checks verify upper witnesses, incidence restrictions and independent samples as described in the linked notes. For a shorter independent run use `python -B replay.py --replay c479`. Individual runs use the class names shown by `replay.py`. A partial run assumes any lower bounds on which it depends. Digests detect altered results. They do not on their own prove a negative assertion. The computer proofs here are native exhaustive searches, not Lean-certified derivations.
 
 [Preceding project](../README.md) · [Rank-21 proof for class 484](class484.md) · [Run records](proofs) · [Small upper bounds](quotient_uppers) · [Point-lift test](tangent.py)
 
@@ -59,10 +70,10 @@ Indeed, all products counted on the left are killed on quotienting further. Ever
 | 409 | 17 | 19 | inclusion to 18, then exhaustive completion at 18 |
 | 210, 240, 241, 363 | 17 | 18 | [small records](proofs/small.json), [triple.rs](triple.rs) |
 | 400 | 18 | 19 | exhaustive completion at 18 |
-| 467, 477 | 19 | 20 | [467](proofs/c467.json), [477](proofs/c477.json) |
+| 467, 468, 477 | 19 | 20 | [467](proofs/c467.json), [468](proofs/c468.json), [477](proofs/c477.json) |
 | 484 | 20 | 21 | [separate certificate](certificate484) |
 
-For 210, 240, 241, 399, 403, 405 and 484 the corresponding upper certificates show equality. [uppers.py](uppers.py) applies each list in [quotient_uppers](quotient_uppers) to all 81 ordered pairs of matrix units in the last two modes and tests equality modulo the specified subspace. The other entries in that folder give additional positive controls. No equality above is inferred solely from a failed search.
+For 210, 240, 241, 399, 403, 405, 468 and 484 the corresponding upper certificates show equality. [uppers.py](uppers.py) applies each list in [quotient_uppers](quotient_uppers) to all 81 ordered pairs of matrix units in the last two modes and tests equality modulo the specified subspace. The other entries in that folder give additional positive controls. No equality above is inferred solely from a failed search.
 
 For five inclusion witnesses the image of the smaller dual basis lies in the larger dual slice space under invertible left and right multiplication and optional transpose. For 375 the sum of all positive point capacities at cost 17 is just 14. [without3.rs](without3.rs) runs a depth-first enumeration with the resulting six improvements at the smaller quotients. It explicitly delegates one profile for each of 210 and 240.
 
@@ -86,7 +97,7 @@ For each profile, [solve.rs](solve.rs) and [complete.rs](complete.rs) implement 
 * With one unit of slack, require the column condition or the row condition.
 * With two or more units of slack, removing one product cannot yet violate this inequality.
 
-These are exact rank-one update rules. Representatives of $(v,w)$ under the common change of basis $(vG,G^{-1}w)$ of the ordinary $3\times3$ matrices suffice for the first assignment. Subsequent choices use the residual stabilizer. A null residual on every slice at the last step is the full identity. Positive leaves are rechecked. Search cutoffs produce explicit deferred lists. For the three profiles in class 467 requiring a second pass the full node counts are 10,994, 12,238 and 11,467, all negative.
+These are exact rank-one update rules. Representatives of $(v,w)$ under the common change of basis $(vG,G^{-1}w)$ of the ordinary $3\times3$ matrices suffice for the first assignment. Subsequent choices use the residual stabilizer. A null residual on every slice at the last step is the full identity. Positive leaves are rechecked. Search cutoffs produce explicit deferred lists. The 107,209,235 profiles in the class-468 search had 1,083 deferrals. They closed negatively after another 7,890,028 nonroot search nodes. [An explicit upper witness](quotient_uppers/468.json) verifies equality at 20. For the three profiles in class 467 requiring a second pass the full node counts are 10,994, 12,238 and 11,467, all negative.
 
 ## Five missing products on a line
 
@@ -152,8 +163,9 @@ The distribution gives necessary conditions. It does not assert that every set e
 | 7 | 3,477 | 0 |
 | 6 | 87,269 | 0 |
 | 5 | 2,924,635 | 0 |
+| 4 | 76,184,739 | 0 |
 
-The three corresponding replay keys are [sixplus](proofs/sixplus.json), [fiveA](proofs/fiveA.json) and [fiveB](proofs/fiveB.json). There are no deferred profiles in these runs. The [positive controls](points.py) come from actual length-23 decompositions with a repeated factor of each matrix rank. Run the compiled [wtest.rs](wtest.rs) with a single argument 1, 17 or 273. Other arguments perform sampling only.
+For high counts five through eight the replay keys are [sixplus](proofs/sixplus.json), [fiveA](proofs/fiveA.json) and [fiveB](proofs/fiveB.json). At count four the two records are [rowfourb](proofs/rowfourb.json) for seeds 48 through 64 and [foura](proofs/foura.json) for 65 through 77. The former uses the row restrictions too. There are no deferred profiles in these runs. The [positive controls](points.py) come from actual length-23 decompositions with a repeated factor of each matrix rank. Run the compiled [wtest.rs](wtest.rs) with a single argument 1, 17 or 273. Other arguments perform sampling only.
 
 ### Exact test of the final direction
 

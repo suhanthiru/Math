@@ -1,0 +1,245 @@
+\section{The exact region for one label}\label{sec:region}
+Let $\theta=\arccos(1/\sqrt3)$. With the conventions of
+Section~\ref{sec:wy}, form a pair $(u,v)$ of fractions by dividing
+the two entries in the middle column by the entry on the right.
+Always take finite nonzero denominators. In the two tangent
+problems $H$ is traceless Hermitian and supported on $\beta$.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Comparison & Measured pair & Denominator\\
+\midrule
+Classical label & $J_Q,J_R$ & $\chi$\\
+Relative entropy & $D(P_Q\Vert T_Q),D(P_R\Vert T_R)$ & $D(P\Vert T)$\\
+Squared Hellinger distance & $h^2(P_Q,T_Q),h^2(P_R,T_R)$ & $h_{\rm q}^2(P,T)$\\
+Logarithmic mean metric & $V_Q(H),V_R(H)$ & $\mathcal K_\beta(H)$\\
+Wigner--Yanase metric & $V_Q(H),V_R(H)$ & $4\|\partial_H\sqrt\beta\|_2^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}[Attainable pairs]\label{thm:region}
+In each of these five problems the exact set of pairs is
+\begin{equation}\label{eq:region}
+ \boxed{\quad 0\le u,v\le1,\qquad
+              \arccos\sqrt u+\arccos\sqrt v>\theta .\quad}
+\end{equation}
+For the first problem, two orthogonal pure signals suffice to
+attain \emph{every} point in this set. For the other four problems
+the relevant matrices can be chosen commuting and supported
+on a common two-dimensional space.
+\end{theorem}
+
+For example, when $1/3\le u\le1$ one has
+\[
+ v<\frac{(\sqrt u+\sqrt{2(1-u)})^2}{3},
+\]
+and every smaller nonnegative value occurs. Thus the strictness
+of the curved boundary includes its endpoints. The two straight
+pieces where one fraction is one and the other is less than
+$1/3$ are attainable.
+
+\subsection{A quantitative term in the covariance inequality}
+For $\Tr S^2=1$ and $D$ with entries $d_i$ in its measurement basis,
+put
+\[
+ E_D=\sum_{i<j}|S_{ij}|^4(d_i-d_j)^2 .
+\]
+Use the other measurement basis to define $E_F$.
+The same integer matrices as in Lemma~\ref{lem:splitwy} give
+\begin{equation}\label{eq:splitstrong}
+ |C+K|\ \le\
+ \frac{2}{\sqrt3}\sqrt{(V_D-7E_D/16)(V_F-7E_F/16)}
+                            +\sqrt{L_D L_F}.
+\end{equation}
+Both factors inside the square root are nonnegative.
+
+Here are the extra checks. In the 60 coordinates of
+\eqref{eq:wymatrices}, numbered from zero, let $P_0$ be diagonal,
+with entries
+\[
+ \begin{array}{c|ccc}
+ \text{indices}&27,37,45&32,42,50&51,56,59\\\hline
+ \text{entry}&1&6&9
+ \end{array}
+\]
+and zeros elsewhere. Its quadratic form is $E_D$ since
+$(a^2+3b^2)^2=a^4+6a^2b^2+9b^4$. In the first matrix of
+\eqref{eq:wymatrices} replace $V$ by $V-(7h/16)P_0$ in
+both diagonal blocks, keeping the respective factors $6,2$.
+This integer matrix is positive semidefinite, again of rank
+102. The characteristic coefficient test in
+\path{src/check_wy.py} and the independent integer elimination
+in \path{src/check_wy_grid.py} both include this check.
+Repeat the bilinear form argument of Lemma~\ref{lem:splitwy}.
+
+\begin{lemma}\label{lem:wystrict}
+For $a,b>0$ and $H\ne0$, the first inequality
+in \eqref{eq:wyfisher} is strict.
+If $V_Q(H)=\Tr Y^2>0$ there, then
+$V_R(H)<(\Tr Y^2)/3$.
+\end{lemma}
+\begin{proof}
+For equality with positive weights both measured variances
+would be positive as $\lambda>\max(a,b)$.
+In the proof of \eqref{eq:wyfisher}, equality in the covariance
+estimate now requires $E_D=E_F=0$. Thus $S$ commutes with
+both $D$ and $F$.
+
+If either observable has three distinct eigenvalues,
+$S$ is diagonal in that basis. The other nonscalar observable
+is circulant in that basis with both cyclic off-diagonals
+nonzero. Hence $S$ is scalar and $C=K=0$, which is strict.
+Otherwise both observables are affine functions of rank-one
+projections $P_q,P_r$, one from each basis. Their rays are
+neither equal nor orthogonal. The Hermitian $S$ must act by the
+same scalar on both and hence on their plane. Write $t$ for
+the eigenvalue of $\beta=S^2$ on the plane, so $0<t\le1/2$.
+The two variances for the projections are $t(1-t)$, both skew
+terms vanish, and their covariance is $t/3-t^2$. Consequently
+\[
+ |C|/\sqrt{V_DV_F}=|1/3-t|/(1-t)\le1/3<1/\sqrt3 .
+\]
+This too is strict.
+
+For the endpoint, let $D$ have diagonal $\langle i|H|i\rangle/
+\langle i|\beta|i\rangle$ in $Q$, taking zero for absent outcomes.
+We have $V_Q(H)=\Tr Y(S\circ D)$,
+$\|S\circ D\|_2^2=V_Q(H)-L_D/2$.
+Thus equality with $\Tr Y^2$ forces $[S,D]=0$,
+$Y=SD$, $H=\beta D$. Simple spectrum gives $V_R(H)=0$.
+In the remaining case write
+$\beta=tP_q+(1-t)\sigma$ where $\sigma$ is a state on
+$q^\perp$ and $0<t<1$. The tangent is proportional to
+$P_q-\sigma$ by centering. In the $R$ basis let $c_j$ be
+the law of $\sigma$. Each $c_j$ is at most $2/3$ by projecting
+the corresponding ray onto $q^\perp$. Therefore
+\[
+ \frac{V_R(H)}{V_Q(H)}
+   =t(1-t)\sum_j\frac{(1/3-c_j)^2}{t/3+(1-t)c_j}
+   \le\frac{2(1-t)}{3(2-t)}<\frac13.
+\]
+The sum is convex in the law by quadratic over linear
+convexity. Its maximum is bounded by its values on
+permutations of $(0,1/3,2/3)$, the vertices of the allowed
+polytope.
+\end{proof}
+
+\begin{proof}[Necessity in Theorem~\ref{thm:region}]
+All five pairs obey $au+bv<\lambda(a,b)$ for $a,b>0$
+and $u,v\le1$. For the two metrics this is
+Lemma~\ref{lem:wystrict}. For the squared Hellinger distances
+the pair is bounded coordinatewise by the Wigner--Yanase
+pair at the square-root midpoint in the proof of
+Proposition~\ref{prop:hellmet}, with the same denominator.
+The endpoint implication holds in these three problems as well.
+
+Relative entropy is an integral of the logarithmic mean metric
+on $\beta(t)=T+t(P-T)$ with tangent $P-T$ and weight $1-t$.
+This is Taylor's integral formula, first up to $t<1$ on the
+support of $T$, then by continuity of the entropy and monotone
+convergence of the integrals. Similarly for the two measured
+relative entropies. The label comparison is obtained by taking
+each signal for $P$ and the average for $T$, and summing with
+prior weights. Thus the endpoint implication also holds for
+these two comparisons. Indeed saturation at one in the average
+requires saturation almost everywhere in the contributing
+metric comparisons.
+
+For $1/3<u<1$ put $\varphi=\arccos\sqrt u$. Take
+$a=\sin(2\theta-2\varphi)$ and $b=\sin(2\varphi)$.
+These weights give
+\[
+ \lambda=a\cos^2\varphi+b\cos^2(\theta-\varphi).
+\]
+To see this, the unit vector at angle $\varphi$ from $q$
+toward $r$ in their real plane is an eigenvector of
+$aP_q+bP_r$ by cancellation of the transverse components.
+It has positive coefficients in the basis $q,q'$ with
+$r=\cos\theta\,q+\sin\theta\,q'$, hence belongs to the
+larger eigenvalue by the positive off-diagonal.
+The strict weighted comparison implies
+$v<\cos^2(\theta-\varphi)$. At $u=1$ or $v=1$ use the endpoint
+implication. All other cases follow immediately.
+\end{proof}
+
+\subsection{Realization by two rays}
+
+\begin{proof}[Sufficiency in Theorem~\ref{thm:region}]
+Choose a standard and a Fourier ray $q,r$ and adjust phases
+as in the preceding proof. Take $w$ orthogonal to their plane.
+For $0\le\varphi\le\theta$ use
+\[
+ y=\cos\varphi\, q+\sin\varphi\, q',\qquad
+ B_s=sP_y+(1-s)P_w,\qquad 0\le s\le1.
+\]
+In the two measurements the law of $P_w$ is $(0,1/2,1/2)$,
+and that of $P_y$ is $(c,(1-c)/2,(1-c)/2)$ with
+$c=\cos^2\varphi,\cos^2(\theta-\varphi)$, respectively.
+Indeed in either basis the component of the other ray
+orthogonal to its distinguished ray has equal moduli on
+the two remaining coordinates. There is no information in
+splitting those coordinates.
+
+Use a parameter $0<s<1$. For each comparison define $F_s(c)$
+to be the resulting fraction in the corresponding basis.
+Write $b_0(p)=-p\log p-(1-p)\log(1-p)$.
+\begin{itemize}
+\item Give $P_y,P_w$ probabilities $s,1-s$. Then
+\[
+ F_s(c)=\frac{b_0(sc)-s b_0(c)}{b_0(s)} .
+\]
+\item For the metrics use $B_s$ and $H=P_y-P_w$. They give
+$F_s(c)=c(1-s)/(1-cs)$.
+\item For relative entropy and squared Hellinger distance
+take $P=B_s,T=B_{s^2}$. The fractions are the respective
+binary divergences between the parameters $sc,s^2c$
+divided by those between $s,s^2$.
+\end{itemize}
+
+In each case $F_s$ is a continuous strictly increasing
+bijection of $[0,1]$ onto itself, continuous also in $s$.
+For the label this follows by differentiation on the open
+interval, and for the metrics it is immediate. For relative
+entropy use the integral formula just proved. The fraction
+is a positively weighted average of the metric fractions
+at probabilities between $s^2$ and $s$, with weights
+independent of $c$. For Hellinger distance the numerator
+is $2-2\cos(\arcsin\sqrt{sc}-\arcsin\sqrt{s^2c})$, strictly
+increasing by differentiating the angle difference.
+
+For each fixed $0<c<1$ all four formulas have the limits
+\[
+ \lim_{s\downarrow0}F_s(c)=c,\qquad
+ \lim_{s\uparrow1}F_s(c)=0.
+\]
+Use $b_0(s)=s\log(1/s)+O(s)$ at zero and the smoothness
+at $c$ for the first formula. For relative entropy bound by
+the two endpoint metric fractions. For squared Hellinger
+distance, the angle difference at zero is
+$\sqrt{sc}+O(s)$, while at one it is $O(1-s)$ for $c<1$
+and of order $\sqrt{1-s}$ for $c=1$.
+
+Fix $u,v>0$ obeying \eqref{eq:region}. By strict monotonicity
+and compactness, $F_s^{-1}(u)$ is continuous in $s$,
+tends to $u$ at zero and to one at one. This holds also for
+$u=1$, and likewise for $v$. Consequently
+\[
+ \arccos\sqrt{F_s^{-1}(u)}+\arccos\sqrt{F_s^{-1}(v)}
+\]
+crosses $\theta$ at an interior $s$. Take $\varphi$ to be
+the first angle there. This realizes the pair.
+
+Finally, for $v=0$, start with signals $q_0,q_1$ in $Q$.
+Apply to both the same unitary diagonal in $R$, with entries
+$1,e^{it},e^{it}$, $0\le t\le2\pi/3$. Their $R$ laws stay
+identical. The $Q$ laws start disjoint and end both uniform:
+the diagonal and off-diagonal moduli of the unitary in $Q$
+at the endpoint are $|1+2e^{2\pi i/3}|/3$ and
+$|1-e^{2\pi i/3}|/3$. With these orthogonal signals use the
+same constructions with $s=1/2$. The first fraction is
+continuous and runs from one to zero. At a common zero cell,
+bounded likelihood ratios or the same bounded tangent scores
+give continuity. Exchange the bases for the other axis.
+\end{proof}

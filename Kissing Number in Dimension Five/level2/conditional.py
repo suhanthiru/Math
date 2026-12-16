@@ -81,7 +81,7 @@ def induced_edges(X,N,d,start,v):
 def assemble(opt):
     xs,w=load(BASE/'scratch'/(opt.data+'.npz'))
     N=opt.N;tot=math.comb(N,4)
-    K=Kernel(opt.d1,opt.d2)
+    K=Kernel(opt.d1,opt.d2,getattr(opt,'radials',0))
     X=xs[3]
     if opt.cap and opt.cap<len(X):
         z=w[-len(X):];id=np.argsort(-z)[:opt.cap]
@@ -138,9 +138,10 @@ def assemble(opt):
         extra=np.column_stack([extra,counts])
     if getattr(opt,'lens',''):
         from lens import columns
-        pairs=columns(X,v,N,opt.lens,tot)
-        extra=np.column_stack([extra,pairs])
-        del pairs
+        for path in opt.lens.split(','):
+            pairs=columns(X,v,N,path,tot)
+            extra=np.column_stack([extra,pairs])
+            del pairs
     pad=0
     if getattr(opt,'profiles',''):
         from profiles import prep,LEVELS
@@ -256,6 +257,7 @@ def parser():
     p.add_argument('--lens',default='')
     p.add_argument('--tensor',type=int,default=0)
     p.add_argument('--buckets',action='store_true')
+    p.add_argument('--radials',type=int,default=0)
     p.add_argument('--slices',type=int,default=0)
     p.add_argument('--profiles',default='')
     p.add_argument('--caps',type=int,default=0)

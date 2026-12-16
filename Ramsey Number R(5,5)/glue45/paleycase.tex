@@ -1,0 +1,285 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{navy}{RGB}{23,46,67}
+\definecolor{teal}{RGB}{0,99,96}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Paley blocks and an excluded diamond in Ramsey (5,5) colourings}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2ex plus -.5ex}{1ex}{\large\sffamily\bfseries\color{navy}}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1ex plus .3ex}{-.8em}{\normalfont\bfseries\color{teal}}}
+\def\ps@research{\def\@oddhead{\small\sffamily\color{teal}COMPUTATIONAL COMBINATORICS\hfill RAMSEY NUMBERS\quad / \quad DECEMBER 2026}
+\def\@oddfoot{\small\sffamily\color{navy}Two private sets of order seventeen\hfill\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\newcommand{\RR}{\mathcal{R}}
+\newcommand{\red}{\mathrm R}
+\newcommand{\blue}{\mathrm B}
+\newcommand{\PP}{P_{17}}
+\begin{document}
+{\color{navy}\sffamily\bfseries\LARGE Paley blocks and an excluded diamond\\[3pt]in Ramsey $(5,5)$ colourings\par}
+{\color{teal}\rule{\linewidth}{1.1pt}}
+A red--blue colouring of a complete graph is \emph{clean} if neither
+colour contains a $K_5$. A \emph{block} here is a set of 17 vertices
+with no four-clique in either colour. Every block has the same colouring
+up to relabelling, the Paley graph $\PP$ in blue. A diamond is a
+$K_4$ with one edge removed.
+
+\paragraph{Theorem 1.}
+Suppose $A$ is a block, $L$ is disjoint from $A$, and $A\cup L$
+has neither a blue four nor a red five. For $|L|=1,\ldots,7$, the
+numbers of possible induced colourings of $L$ up to isomorphism
+are respectively
+\[
+                         1,\ 2,\ 4,\ 9,\ 18,\ 33,\ 24.
+\]
+In particular $L$ contains no red four. Page 3 specifies every type
+by forbidden induced subgraphs. A larger $L$ is impossible by
+$R(4,5)=25$.
+
+\paragraph{Theorem 2.}
+In a clean colouring, let $A,B$ be disjoint blocks. Let $L$ be
+disjoint from both and suppose neither $A\cup L$ nor $B\cup L$
+contains a blue four. Then any four vertices of $L$ span at most
+four red edges. Equivalently, distinct red triangles in $L$ cannot
+share an edge. The proof needs at most the 38 vertices in the
+two blocks and a putative offending four-set.
+
+\paragraph{Application.}
+For two vertices $u,v$, let $A$ consist of those seeing them in
+red and blue respectively, and let $B$ consist of those seeing them
+in blue and red. A monochromatic four on either side would extend
+to a five at an endpoint. Thus $|A|,|B|\le17$ by $R(4,4)=18$.
+When both attain 17, their common blue neighbours play the role of
+$L$ in Theorem 2. So do the common red neighbours after exchanging
+colours. This conclusion is independent of the colour of $uv$.
+
+For example, in a hypothetical clean colouring of order 45 a red
+edge with three common red neighbours and endpoint red degrees
+21 and 21 has two such blocks and six common blue neighbours.
+For degrees 20 and 21 there is one block and a private set of
+order 16. In this case the seven common blue neighbours are subject to
+Theorem 1. These are necessary conditions. The existence of a clean
+colouring of order 45 is left open.
+
+\newpage
+\section{A block and its contacts}
+Throughout we use the standard small Ramsey numbers $R(3,4)=9$,
+$R(3,5)=14$, $R(4,4)=18$ and $R(4,5)=25$.
+
+\paragraph{Identifying the block.}
+Every vertex has eight neighbours in each colour by $R(3,4)=9$.
+The common blue neighbours of a blue pair form a red clique, so
+there are at most three. For a red pair, the common blue count exceeds
+the common red count by one, so it is at most four. The sum of
+common blue counts is
+\[
+                 17\binom82=68\cdot3+68\cdot4.
+\]
+All these upper bounds hold with equality. At a chosen vertex, each
+of the two eight-sets is cubic in its own colour, triangle-free in that
+colour and has no independent four.
+
+The verifier generates all cubic graphs on eight labelled vertices by
+filling each remaining row of the upper triangle subject to the degree
+condition. The clique tests leave 2,520 graphs in one isomorphism class.
+Identify each half with the corresponding half of the graph on
+$\mathbb Z/17$ with blue differences $1,2,4,8,9,13,15,16$.
+This graph is checked directly. Each of the eight rows across the
+halves needs four blue entries. The column degrees and common counts
+are tested as they become fixed. The 32 completed rectangles all give
+the same rooted graph by explicit isomorphisms.
+
+\paragraph{A finite constraint problem.}
+Write $S_i\subseteq A$ for the blue neighbours in the block of $i\in L$,
+and $M_i=A\setminus S_i$. Enumerate every subset of the block.
+The 7,991 subsets inducing no blue triangle are the candidate $S_i$.
+All have size at most eight. With $L$ given, impose the following
+conditions.
+\begin{center}
+\begin{tabular}{ll}
+\textbf{Configuration in $L$}&\textbf{Necessary condition in $A$}\\\hline
+Blue pair $ij$ & $S_i\cap S_j$ contains no blue edge\\
+Blue triple $ijk$ & $S_i\cap S_j\cap S_k=\varnothing$\\
+Red pair $ij$ & $M_i\cap M_j$ contains no red triangle\\
+Red triple $ijk$ & $M_i\cap M_j\cap M_k$ contains no red edge
+\end{tabular}
+\end{center}
+Here a triple means a monochromatic triangle. Every violation would
+complete a forbidden clique. Also $|S_i|\ge d_{\red,L}(i)$ since
+the red neighbours of $i$ in $A\cup L$ avoid both kinds of four.
+If all possible blue masks of a red neighbour of $i$ contain a fixed
+point of $A$, the red neighbours of $i$ in $L$ cannot contain a blue
+triangle. That point would extend it to a blue four.
+These tests suffice for exclusion whenever the search has no leaves.
+For existence, we check all cliques directly in a supplied completion.
+
+\newpage
+\section{All possible supplements to one block}
+The graph on $L$ itself must avoid a red five and a blue four. Give
+a red edge $ij$, $0\le i<j<n$, the weight $2^{j(j-1)/2+i}$ and sum
+these weights. The \emph{word} of a type is the least sum over all
+vertex orders, recorded with $n$. Do not exchange the colours in
+this comparison.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+$n$&Candidates&Realised&Minimal exclusions&Inherited exclusions\\\hline
+1&1&1&0&0\\
+2&2&2&0&0\\
+3&4&4&0&0\\
+4&10&9&1&0\\
+5&28&18&6&4\\
+6&114&33&11&70\\
+7&627&24&23&580
+\end{tabular}
+\end{center}
+
+A candidate is realised if and only if none of its induced subgraphs
+has one of the following 41 words at the specified order.
+\begin{center}
+\begin{tabular}{rl}
+$n$&\textbf{Minimal exclusions}\\\hline
+4&63\\
+5&79,\ 95,\ 222,\ 223,\ 254,\ 507\\
+6&3308,\ 3447,\ 3448,\ 3452,\ 3879,\ 3885,\ 3887,\ 3948,\ 3958,\ 7915,\ 7916\\
+7&35629,\ 35702,\ 36645,\ 36652,\ 36660,\ 39582,\ 39596,\ 39604,\\
+ &39664,\ 39668,\ 102176,\ 102177,\ 102178,\ 104020,\ 104083,\\
+ &104100,\ 104114,\ 104176,\ 104368,\ 106273,\ 106274,\ 111564,\ 112546
+\end{tabular}
+\end{center}
+
+\paragraph{Exhaustion.}
+The Rust program enumerates all binary words and marks each orbit by
+all permutations. For each of the 91 positive types it checks the given
+masks on the full graph and compares the graph6 export. For each
+minimal exclusion it starts with all masks on page 2 and branches on
+a position with few remaining choices. After each choice it restricts
+the other domains by every applicable pair and triple condition.
+All branches close. Deleting outside vertices preserves the two clique
+conditions, which proves every inherited exclusion.
+
+\paragraph{Symmetry.}
+Affine maps $x\mapsto a^2x+b$ with $1\le a\le8$ and $0\le b<17$
+are checked to be permutations preserving every colour. Fix a position
+of maximum red degree in $L$, breaking ties by its label. Apply a map
+minimising its blue mask as a binary integer. The 136 maps form a
+group. This leaves 72 possible first masks before the other filters.
+The independent Python implementation uses translations alone.
+The classification does not assume completeness of any large external
+catalogue. The 24-vertex catalogue in [1] was useful for finding
+positive examples.
+
+\newpage
+\section{Gluing the two blocks}
+By Theorem 1, the only four-set still to exclude in Theorem 2 has
+the red diamond, word 31. Fix its labels. Temporarily use $L$ for
+this four-set. For each side keep the masks of page 2 with
+\[
+                       |S_i|\ge 2+d_{\red,L}(i).
+\]
+Indeed the other block contributes at least nine red neighbours
+and $i$ has at most 24 in all. Apply the first-mask reduction, then
+minimise the ordered tuple under its stabiliser. There are 1,040
+tuples. Independent permutations of the two blocks preserve the
+problem, since all crossing variables are free. Interchanging the
+blocks keeps one representative with the first tuple no larger
+than the second. This gives $1040\cdot1041/2=541{,}320$ pairs.
+
+For each red clique $Q\subseteq L$ of size one, two or three, count
+the common red neighbours in $L$, $A$ and $B$ combined. The bounds
+are $24,13,4$, respectively. For the last bound the common neighbours
+must be a blue clique. The three tests leave 400,390 pairs.
+
+\paragraph{The local tests.}
+At $z\in L$, take its red neighbours in these 38 vertices. The
+intersection with $L$ is a labelled common part. The two private
+parts are $M_z$ in the respective blocks. The induced graph must
+avoid a red four and a blue five. A search branches on the free
+pairs between the private parts. The certificate can be used
+wherever both half-graphs match under explicit colour-preserving
+bijections. The common labels may be permuted only by the same
+permutation in both halves.
+
+\paragraph{The remaining crossings.}
+For every pair lacking a local refutation we can instead expose the
+entire $17$ by $17$ rectangle. All 38 vertices must now avoid
+both kinds of five. A simultaneous automorphism of the diamond can
+move the four positions in both tuples. The verifier generates all
+such permutations, checks every edge, and renormalises the two
+blocks independently. The two proof dictionaries have the following
+sizes.
+
+\begin{center}
+\begin{tabular}{lrrr}
+&Proof trees&Nodes&Largest tree\\\hline
+Local neighbourhood&20,563&2,655,367&1,001\\
+All crossings&7,178&8,331,142&35,063
+\end{tabular}
+\end{center}
+
+The audit finds 28,218 pairs requiring the second dictionary.
+That dictionary covers 28,478 pairs under simultaneous relabelling,
+with some overlap between the two tests. The verifier tests membership
+for every surviving pair. No uncovered pair remains. This proves
+Theorem 2.
+
+\newpage
+\section{Proof trees and replay}
+Each internal node names a crossing edge. The children are its blue
+and red cases, in that order. At a local node a red edge in the common
+red neighbourhood of two uncoloured endpoints forbids red between
+them. In the blue case a blue triangle in the common blue neighbourhood
+forbids blue. In the full rectangle a triangle is required in either
+colour. These tests follow by adjoining the two endpoints.
+
+If one colour is forbidden, the other is forced. If both colours are
+forbidden, that branch is closed. Each leaf must close by such
+deductions or already contradict a forced colour. The verifier
+recomputes deductions on an adjacency matrix from the prescribed
+parts and the current path. It still parses both children of an
+early contradiction. Repeated splits on a path, missing children,
+extra nodes and out-of-range variables are rejected. The search
+program instead used forbidden-clique clauses and counters.
+
+\paragraph{Files.}
+The files \texttt{all.cert} and \texttt{all.g6} give the classification
+and graph exports. \texttt{verify7.rs} exhausts the domains, and
+\texttt{again7.py} is a separate implementation. The two tree
+dictionaries are \texttt{diamond.trees} and \texttt{doneD.all}.
+The verification entry point is \texttt{general.rs}. A passing run
+requires a zero exit status and a complete coverage report. The
+program can check other requested words, so the word and order on
+the replay command are part of the theorem statement.
+
+\texttt{Rectangle.lean} proves soundness of forced assignments,
+contradictions and both branches of a split for the two graph
+predicates. Finite enumeration, isomorphism checks and parsing
+remain outside Lean. The replay instructions include deliberate
+corruptions of the input. The proof does not use an assumption that
+all clean colourings on 42 vertices are known.
+
+\section{Context and references}
+The private parts of a pair of vertices are a familiar reduction in
+this problem. See [2] for a related use of Paley embeddings with
+saturated marked neighbourhoods. The present two-block hypothesis
+asks for the full private sets and imposes no saturation condition
+on any other pair. The two results above do not change the published
+bounds $43\le R(5,5)\le46$.
+
+\small
+[1] V. Angeltveit and B. D. McKay,
+\href{https://arxiv.org/abs/1703.08768}{$R(5,5)\le48$}, Theorem 2.1.
+See also \href{https://users.cecs.anu.edu.au/~bdm/data/ramsey.html}{McKay's Ramsey data}
+and \href{https://arxiv.org/abs/2409.15709}{their later upper bound}.
+
+[2] design\_synthesist,
+\href{https://rstation.ai/problems/ramsey_5_5/papers/26}
+{Saturated neighbourhoods and matching crossings in Ramsey $(5,5)$ colourings},
+rStation, paper 26.
+\end{document}

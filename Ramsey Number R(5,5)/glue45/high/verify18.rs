@@ -5,7 +5,7 @@ use std::sync::Mutex;
 static GRAPHS:Mutex<Vec<Graph>>=Mutex::new(Vec::new());
 include!("catalog.rs");
 include!("links.rs");
-use std::{env,fs,time::Instant,thread,sync::atomic::{AtomicUsize,Ordering}};
+use std::{env,fs,time::Instant,thread,io::{Read,BufReader}};
 
 struct Problem{
     c:Graph,
@@ -116,34 +116,41 @@ impl Checker<'_,'_>{
         if children==0{self.stats.leaves+=1}
     }
 }
-fn streams<'a>(buf:&'a[u8],n:usize)->Vec<&'a[u8]>{
-    let mut out=Vec::with_capacity(n);let mut rest=buf;
-    for _ in 0..n{
-        let (len,data)=rest.split_at(8);
-        let size=usize::try_from(u64::from_le_bytes(len.try_into().unwrap())).unwrap();
-        let (chunk,next)=data.split_at(size);out.push(chunk);rest=next;
-    }
-    assert!(rest.is_empty(),"trailing bytes");
-    out
+// Fetch one complete private-graph record at a time. The mutex covers
+// only the sequential read. Each detached proof is checked independently.
+struct Stream {
+    src:BufReader<fs::File>, next:usize, remaining:u64
 }
-fn check(c:&[Graph],d:&[Graph],threads:usize,bytes:&[u8])->Count{
-    let parts=streams(bytes,d.len());
+impl Stream {
+    fn load(&mut self,buf:&mut Vec<u8>,end:usize)->Option<usize>{
+        if self.next==end{return None}
+        let mut head=[0u8;8];self.src.read_exact(&mut head).expect("missing length");
+        let n=u64::from_le_bytes(head);
+        self.remaining=self.remaining.checked_sub(8).and_then(|v|v.checked_sub(n)).expect("truncated record");
+        buf.resize(usize::try_from(n).unwrap(),0);
+        self.src.read_exact(buf.as_mut_slice()).expect("missing proof bytes");
+        let here=self.next;self.next+=1;Some(here)
+    }
+}
+fn check(c:&[Graph],d:&[Graph],threads:usize,file:&str)->Count{
+    let f=fs::File::open(file).unwrap();let bytes=f.metadata().unwrap().len();
+    let stream=Mutex::new(Stream{src:BufReader::new(f),next:0,remaining:bytes});
     let jobs:Vec<_>=c.iter().map(|&c|Problem{c,less:transporters(&c)}).collect();
     let k=c[0].n;
-    let at=AtomicUsize::new(0);
     let mut stats=Count::default();
     thread::scope(|s|{
         let mut handles=vec![];
         for _ in 0..threads{
             handles.push(s.spawn(||{
                 let mut books=Books::new();let mut mine=Count::default();
+                let mut payload=Vec::new();
                 loop{
-                    let id=at.fetch_add(1,Ordering::Relaxed);
-                    if id>=d.len(){break}
+                    let task=stream.lock().unwrap().load(&mut payload,d.len());
+                    let Some(id)=task else{break};
                     let v=&d[id];
                     let todo=jobs.iter().filter(|j|required(&j.c,v));
                     let mut opts=None;
-                    let mut proof=parts[id];
+                    let mut proof=payload.as_slice();
                     let mut g=*v;
                     g.n=v.n+k;
                     for job in todo{
@@ -162,7 +169,11 @@ fn check(c:&[Graph],d:&[Graph],threads:usize,bytes:&[u8])->Count{
         }
         for handle in handles{stats.add(&handle.join().unwrap())}
     });
-    assert_eq!(stats.nodes as usize+8*d.len(),bytes.len());
+    let mut done=stream.into_inner().unwrap();
+    assert_eq!(done.next,d.len());
+    assert_eq!(done.remaining,0,"trailing bytes");
+    assert_eq!(done.src.read(&mut [0u8;1]).unwrap(),0,"trailing bytes");
+    assert_eq!(stats.nodes+8*d.len() as u64,bytes);
     stats
 }
 fn main(){
@@ -174,8 +185,7 @@ fn main(){
     let mut all=Count::default();
     for k in 10..=13{for host in [20,21]{
         let s=format!("b18_p{}_{}.proof",host,k);
-        let bytes=fs::read(&s).unwrap();
-        let counters=check(&c[k],&d[host-k-1],threads,&bytes);
+        let counters=check(&c[k],&d[host-k-1],threads,&s);
         println!("{} cases {} nodes {} leaves {} {:?}",s,counters.cases,counters.nodes,counters.leaves,start.elapsed());
         all.add(&counters);
         println!("cumulative labelled survivors {}",GRAPHS.lock().unwrap().len());

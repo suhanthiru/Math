@@ -20,13 +20,17 @@ def positive(H):
             for k in range(i+1,len(H)):H[j][k]-=c*row[k]
     return piv
 def bound(a):
-    # Except label 127, the numbers are absolute heights times 256.
-    # Positive caps use Nyam-Osor's CT1 bound and nearind.py. The rest use
+    # Except labels 127,122,117 the numbers are absolute heights times 256.
+    # Positive caps use aux15, aux16, aux17 and interpol.py. The rest use
     # the elementary sum-of-vectors or strictly obtuse set argument.
     if a in (127,128):
-        r=Q(31249,62500)
-        failif((Q(1,2)-r*r)/(1-r*r)>Q(1,3)+Q(1,70000),'near-contact projection')
+        r=Q(999,2000)
+        failif((Q(1,2)-r*r)/(1-r*r)>Q(1669,5000),'near-contact projection')
         return 14
+    if a in (122,117):
+        r,s,M={122:(Q(12,25),Q(351,1000),15),117:(Q(23,50),Q(183,500),16)}[a]
+        failif(r<=Q(1,4) or (Q(1,2)-r*r)/(1-r*r)>s,'positive cap projection')
+        return M
     failif(a not in (182,199,203,210,224),'unknown cap')
     if a==182:
         failif(2*a*a<=256**2,'projection not strictly obtuse')
@@ -44,7 +48,11 @@ def assemble(X,w,N,d,a):
     D,t=dyadic(X);Z,b=dyadic(w)
     failif(min(b)<0 or sum(b)<=0 or X.shape!=(len(w),6),'input weights')
     if a==127:
-        def cap(u):return int(62500*u>=31249*D)
+        def cap(u):return int(2000*u>=999*D)
+    elif a==122:
+        def cap(u):return int(25*u>=12*D)
+    elif a==117:
+        def cap(u):return int(50*u>=23*D)
     elif a==128:
         def cap(u):return int(256*u>=a*D)
     else:
@@ -91,6 +99,10 @@ def check(path,d,levels,expect='pass'):
     failif(N!=43 or type(N) is not int,'cardinality')
     for a in levels:
         R=assemble(f['x4'],f['w'],N,d,a)
+        if expect=='near':
+            failif(a!=127 or R[1][0][0]>=0,'projected near-contact control')
+            print('PASS projected near-contact rejection',R[1][0][0],flush=True)
+            return
         if expect=='reject':
             failif(a!=199 or d<1,'negative control')
             failif(not Q('-13.89844')<R[0][1][1]<Q('-13.89843'),'scalar control')

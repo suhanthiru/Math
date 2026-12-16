@@ -8,7 +8,7 @@ The argument uses R(4,5) = 25 and the respective edge maxima 114 and 122 in (4,5
 
 ## Replay
 
-A 64-bit build is required for the large streams. Use a system with room for the 3.5 GB of local proof data, several GB of free memory and a Rust compiler. The verifier reads one stream at a time. The largest is 2,126,557,321 bytes. The principal check needs only the Rust standard library and the files supplied. The optional tests use Python and Lean without extra packages. The research runs used Rust 1.97, Python 3.12 and Lean 4.8.
+A 64-bit build is required for the large streams. Use a system with room for the 3.5 GB of local proof data, several GB of free memory and a Rust compiler. The verifier reads one private-graph record per worker and reuses its buffer. This avoids loading the largest stream of 2,126,557,321 bytes into one allocation. The principal check needs only the Rust standard library and the files supplied. The optional tests use Python and Lean without extra packages. The research runs used Rust 1.97, Python 3.12 and Lean 4.8.
 
 Check the archive digest against the sidecar file, extract, and check every member with `sha256sum -c SHA256SUMS` at the extracted root, or an equivalent SHA-256 tool. From `glue45/high`, in PowerShell 7 run
 

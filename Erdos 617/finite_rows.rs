@@ -1,5 +1,6 @@
 //! Finite integer verification after the order and deletion tests.
 //! See finite-counts.md and run via verify_finite.py.
+use std::cell::RefCell;
 use std::cmp::{max, min};
 use std::collections::HashMap;
 use std::io::{self, BufRead};
@@ -453,6 +454,30 @@ fn marked_limit(c: Case, l: I) -> I {
         INF
     }
 }
+
+// Residual allowance for degree deficiencies in any of the other colors.
+// Applicable for complete colorings and k >= 4.
+impl Case {
+    fn envelope(self) -> I {
+        let n = self.n();
+        let k = self.k;
+        n * (n - 1)
+            - self.w() * ((3 * k - 2) * n - (2 * k - 1) * k * self.r)
+            - n * (self.w() + self.a)
+    }
+    fn shift(self) -> I {
+        self.k - 1 + self.x - self.a
+    }
+    fn allowed(self, s: I, v: I) -> I {
+        if self.k < 4 {
+            return self.budget();
+        }
+        min(
+            self.budget(),
+            self.envelope() - self.k * s * max(0, v - self.shift()),
+        )
+    }
+}
 fn row(s: &Front, i: usize, trips: &mut Trips, book: &mut Book) -> Vec<Vec<Offer>> {
     let c = s.c;
     let d = s.d[i];
@@ -463,7 +488,13 @@ fn row(s: &Front, i: usize, trips: &mut Trips, book: &mut Book) -> Vec<Vec<Offer
     let n = other.len();
     let y = other[n - 2];
     let z = other[n - 1];
-    let vmax = min(s.lam, min(s.fuel, s.m - 1 - d - c.a));
+    let mut vmax = min(s.lam, min(s.fuel, s.m - 1 - d - c.a));
+    if c.k >= 4 {
+        vmax = min(
+            vmax,
+            c.shift() + (c.envelope() - c.budget() + s.fuel - s.lam).div_euclid(c.k * (w - d)),
+        );
+    }
     if vmax < 0 {
         return vec![];
     }
@@ -976,7 +1007,7 @@ fn required(c: Case, h: I, z: I) -> I {
         if d < 2 * gap {
             continue;
         }
-        // D=d/2 in the unnormalized half-cost and cubic bounds.
+
         if r >= 24 && 1000 * d <= 128 * r * r {
             continue;
         }
@@ -984,14 +1015,12 @@ fn required(c: Case, h: I, z: I) -> I {
         if q <= 0 || 100 * d > 33 * q * q {
             return a;
         }
-        let q2 = i64::from(q * q);
-        let t = i64::from(d);
-        if 420 * t * q2 * q2 + 1650 * t * t * q2 + 11000 * t * t * t
-            < 8000 * q2 * q2 * i64::from(gap)
+        let q2 = (q * q) as i64;
+        let t = d as i64;
+        if 420 * t * q2 * q2 + 1650 * t * t * q2 + 11000 * t * t * t >= 8000 * q2 * q2 * gap as i64
         {
-            continue;
+            return a;
         }
-        return a;
     }
     max(w * z, base)
 }
@@ -1037,7 +1066,7 @@ fn load_cap(c: Case, d: I, f: I, h: I, tag: I) -> I {
     }
     cap
 }
-use std::cell::RefCell;
+
 thread_local! {
  static LOADS:RefCell<HashMap<(I,I,I,I,I,I),I>>=RefCell::new(HashMap::new());
 }
@@ -1213,6 +1242,124 @@ fn one_row(s: &Front, t: &[Offer], e: usize) -> bool {
     false
 }
 
+// For near-full partners, retain the information that a large
+// single-label star can only be centered at a double of that type.
+fn center_test(s: &Front, t: &[Offer], e: usize) -> bool {
+    let c = s.c;
+    let k = c.k as usize;
+    let ell = s.ell as usize;
+    let w = c.w();
+    let d = s.d[e];
+    let a = t[e];
+    let keep = max(0, a.c - a.z - a.h);
+    let offset = keep + a.z - d - 1;
+    if offset < 0 || d == 0 || w < 23 || c.w0 < 5 || t[..ell].iter().any(|v| v.c > 0) {
+        return false;
+    }
+    let mut th = [-1; L];
+    let mut cap = [0; L];
+    let mut idx = [L; L];
+    let mut off = 0;
+    let mut stars = 0;
+    for i in 0..k {
+        if i == e {
+            continue;
+        }
+        let g = min(
+            s.f[i] - t[i].c,
+            min(2 * c.a + s.v[i] + s.v[e] - c.g, d + s.d[i]),
+        );
+        cap[i] = min(g, if i < ell { a.z } else { keep });
+        if cap[i] == 0 {
+            continue;
+        }
+        if i < ell {
+            stars += 1;
+            continue;
+        }
+        let n = t[i].c;
+        let u = s.d[i] + 1 - n;
+        if !(0..=1).contains(&u) {
+            return false;
+        }
+        th[i] = (w - 1 - t[i].p - b(n) + tur(n + 2 + 2 * u, c.k)).div_euclid(u + 1) - s.d[i] - 3;
+        if th[i] < 1 {
+            return false;
+        }
+        if u == 1 {
+            idx[off] = i;
+            off += 1;
+        }
+    }
+    if off as I > offset {
+        return false;
+    }
+    for pat in 0..(1usize << off) {
+        let mut limits = cap;
+        let removed = pat.count_ones() as I;
+        if removed > keep {
+            continue;
+        }
+        let size = c.r + offset - removed;
+        let mut other = 0;
+        let mut lower = max(c.w0, w * (size - c.r));
+        for j in 0..off {
+            let i = idx[j];
+            if pat & (1 << j) != 0 {
+                limits[i] -= 1;
+                let p = min(1 + sq(1 + d * s.d[i]), min(w - d - 1, w - s.d[i] - 1));
+                lower = max(lower, w * (size + 1 - c.r) - size + (w - d - p));
+            } else {
+                other += max(3, limits[i]);
+            }
+        }
+        let ordinary = keep - removed;
+        if limits[ell..k].iter().sum::<I>() < ordinary {
+            continue;
+        }
+        let mut scarce = 0;
+        for i in ell..k {
+            if limits[i] == 0 {
+                continue;
+            }
+            if th[i] == 1 {
+                scarce += limits[i];
+            }
+            let mut partners = 0;
+            for j in ell..i {
+                if (th[i] + 1) * (th[j] + 1) <= w + s.d[i] * s.d[j] {
+                    partners += limits[j];
+                }
+            }
+            other += (0..=min(limits[i], ordinary))
+                .map(|x| x * min(partners, ordinary - x))
+                .max()
+                .unwrap();
+        }
+        scarce = min(scarce, ordinary);
+        let mut wide = 0;
+        if scarce > 0 {
+            for &g in &limits[..ell] {
+                if g > 0 {
+                    wide += max(g, scarce);
+                }
+            }
+        }
+        let m = other + wide;
+        let extra = if c.w0 >= 10 {
+            stars
+        } else if c.w0 >= 8 {
+            2 * stars
+        } else {
+            b(stars) + stars * ((c.w0 + m) / (c.w0 - 4))
+        };
+        if m + extra >= lower {
+            return false;
+        }
+    }
+    true
+}
+
 fn quote(c: Case, d: I, v: I, z: I, u: I, t: I) -> [I; 3] {
     let w = c.w();
     let mut res = [INF; 3];
@@ -1255,7 +1402,8 @@ fn prices(s: &Front, t: &[Offer], budget: I) -> bool {
             reserve[i] = max(0, w - s.d[i] + c.g - 2 * c.a - s.v[i] - t[i].rank);
         }
     }
-
+    let mut sums = [INF; 4];
+    let mut counts = [0; 4];
     for i in 0..k {
         let g = t[i];
         let d = s.d[i];
@@ -1347,6 +1495,8 @@ fn prices(s: &Front, t: &[Offer], budget: I) -> bool {
             if result[a] > 100 * budget {
                 return false;
             }
+            sums[a] = min(sums[a], own[a]);
+            counts[a] += 1;
         }
     }
     true
@@ -1398,6 +1548,9 @@ impl Trace<'_> {
             }
         }
         self.hist[1] += 1;
+        if !can_distribute(s, t) {
+            return false;
+        }
         for e in (ell..k).rev() {
             if one_row(s, t, e) {
                 return false;
@@ -1408,10 +1561,26 @@ impl Trace<'_> {
             return false;
         }
         self.hist[3] += 1;
-        if !exact_test(s, t, self.budget) {
+        let mut updated = self.t;
+        if !detailed_groups(s, &mut updated) {
             return false;
         }
+        for e in (ell..k).rev() {
+            if one_row(s, &updated, e) {
+                return false;
+            }
+        }
         self.hist[4] += 1;
+        if !exact_test(s, &updated, self.budget) {
+            return false;
+        }
+        self.hist[5] += 1;
+        for e in (ell..k).rev() {
+            if center_test(s, &updated, e) {
+                return false;
+            }
+        }
+        self.hist[6] += 1;
         true
     }
     fn visit(&mut self, i: usize, n: I, h: I, z: I, a: I, b: I) -> bool {
@@ -1504,9 +1673,6 @@ fn traces(
     let ok = tr.visit(0, s.m, s.h, 0, budget, budget);
     for i in 0..8 {
         batch.stats[i] += tr.hist[i];
-    }
-    if ok {
-        eprintln!("Unresolved assignment {:?}", &tr.t[..k]);
     }
     ok
 }
@@ -1607,7 +1773,7 @@ fn transfer_quote(s: &Front, j: usize, slot: I, src: usize, p: I, hold: I) -> I 
     }
     best
 }
-fn exact_prefix(c: Case, d: I, v: I, keep: I, prices: &[Vec<I>], ceil_sum: I) -> I {
+fn actual_prefix(c: Case, d: I, v: I, keep: I, prices: &[Vec<I>], ceil_sum: I) -> I {
     let t = prices.len() as I;
     let w = c.w();
     let size = w - d;
@@ -1765,12 +1931,357 @@ fn exact_test(s: &Front, t: &[Offer], budget: I) -> bool {
     }
     true
 }
+
+thread_local! {
+ static CACHED_FEES:RefCell<HashMap<Vec<I>,I>>=RefCell::new(HashMap::new());
+}
+fn exact_prefix(c: Case, d: I, v: I, keep: I, prices: &[Vec<I>], ceil_sum: I) -> I {
+    let mut key = vec![d, v, keep, ceil_sum];
+    let mut sum = 0;
+    for row in prices {
+        key.push(row.len() as I);
+        key.extend_from_slice(row);
+        sum += row.len() as I - 1;
+    }
+    key[3] = min(ceil_sum, sum);
+    CACHED_FEES.with(|cell| {
+        let mut tab = cell.borrow_mut();
+        if tab.len() > 100000 {
+            tab.clear();
+        }
+        *tab.entry(key)
+            .or_insert_with(|| actual_prefix(c, d, v, keep, prices, ceil_sum))
+    })
+}
+thread_local! {
+ static BASE_CASES:RefCell<HashMap<(I,I,I),Vec<(I,I)>>>=RefCell::new(HashMap::new());
+ static SUBCUTS:RefCell<HashMap<[I;5],I>>=RefCell::new(HashMap::new());
+ static ORIENTED:RefCell<HashMap<[I;5],(I,I)>>=RefCell::new(HashMap::new());
+}
+// Fix a forward group of at most three and at least m in reverse.
+fn joined_cost(w: I, d: I, h: I, n: I, m: I) -> I {
+    let mut best = -1;
+    for g in 0..=w + d * h {
+        let cap = min(sq(g), min(w - d - 1, w - h - 1));
+        let mut p = vec![0; n as usize];
+        loop {
+            let q: Vec<I> = p
+                .iter()
+                .map(|&x| min(w - h - 1, min(w - x, if x > 0 { g / x } else { w })))
+                .collect();
+            let a = p.iter().sum::<I>();
+            let lack = g + n * w - a - q.iter().sum::<I>();
+            let mut rev = INF;
+            for z in 0..w - d {
+                let y = min(z, min(w - h - 1, min(w - z, if z > 0 { g / z } else { w })));
+                let cost = w - y - z - p.iter().filter(|&&x| x + z < w - d).count() as I;
+                rev = min(rev, cost);
+            }
+            let matched = max(2 * rev, w + d + 1 - 2 * cap - 2 * n);
+            let extra = (0..=m / 2)
+                .map(|u| (m - 2 * u) * rev + u * matched - u * (m - u))
+                .min()
+                .unwrap();
+            let mut c = vec![0];
+            for i in 0..n as usize {
+                for j in 0..i {
+                    c.push(max(0, q[i] + q[j] - w + h + 1));
+                }
+            }
+            c.sort_unstable();
+            for j in 0..=n * n / 4 {
+                if lack + extra + c[j as usize] <= w + d * h + j {
+                    best = max(best, a + j);
+                }
+            }
+            let mut at = p.len();
+            while at > 0 && p[at - 1] == cap {
+                at -= 1;
+            }
+            if at == 0 {
+                break;
+            }
+            let y = p[at - 1] + 1;
+            p[at - 1..].fill(y);
+        }
+    }
+    best
+}
+fn orient(w: I, d: I, h: I, n: I, m: I) -> (I, I) {
+    if n == 0 {
+        return (0, 0);
+    }
+    if n + m > d + h {
+        return (-INF, -INF);
+    }
+    ORIENTED.with(|cell| {
+        let mut cache = cell.borrow_mut();
+        *cache.entry([w, d, h, n, m]).or_insert_with(|| {
+            let (mut p, mut q) = BASE_CASES.with(|tbl| {
+                tbl.borrow_mut()
+                    .entry((w, d, h))
+                    .or_insert_with(|| single_group(w, d, h))[n as usize]
+            });
+            if p < 0 {
+                return (-INF, -INF);
+            }
+            q += b(n);
+            for a in 1..=min(n, 3) {
+                let cap = SUBCUTS.with(|tab| {
+                    *tab.borrow_mut()
+                        .entry([w, d, h, a, m])
+                        .or_insert_with(|| joined_cost(w, d, h, a, m))
+                });
+                if cap < 0 {
+                    return (-INF, -INF);
+                }
+                p = min(p, n * cap / a);
+                if n == 1 {
+                    q = min(q, cap);
+                } else {
+                    q = min(
+                        q,
+                        (n * (n - 1) * cap + a * (n - a) * (n * n / 4)) / (a * (n - 1)),
+                    );
+                }
+            }
+            (p, q - b(n))
+        })
+    })
+}
+
+fn limit_support(c: Case, d: I, rest: &[I], h: I) -> I {
+    if h >= 1 && h <= 2 {
+        return group_price(c, d, rest, h).len() as I - 1;
+    }
+    min(
+        c.w() - d - 1,
+        sq(b(h + 2) * (c.w() + rest[rest.len() - 1] * max(d, rest[rest.len() - 2]))),
+    )
+}
+// Improve every row using the actual remaining slots of each partner.
+
+fn can_distribute(s: &Front, t: &[Offer]) -> bool {
+    let c = s.c;
+    let k = c.k as usize;
+    let ell = s.ell as usize;
+    let mut incoming = [0; L];
+    let mut zero_cap = 0;
+    let mut zero_need = 0;
+    for i in 0..k {
+        let u = t[i];
+        if s.v[i] == 0 {
+            zero_need += s.f[i] - u.c;
+        }
+        if u.c == 0 {
+            continue;
+        }
+        let mut avail = 0;
+        let mut light = 0;
+        let mut zero = 0;
+        let mut dark = 0;
+        let mut high = 0;
+        for j in 0..k {
+            if i == j {
+                continue;
+            }
+            let common = 2 * c.a + s.v[i] + s.v[j] - c.g;
+            let mut cap = min(common, s.f[j] - t[j].c);
+            if cap <= 0 {
+                continue;
+            }
+            if j >= ell {
+                cap = min(cap, u.c - u.z);
+                dark += cap;
+            } else {
+                let wide = if c.w0 >= 6 && i < ell { u.h - u.c } else { u.h };
+                cap = min(cap, min(u.c, u.z + wide));
+                light += cap;
+            }
+            if s.v[j] == 0 {
+                zero += cap;
+            } else {
+                high += cap;
+            }
+            avail += cap;
+            incoming[j] += cap;
+        }
+        if c.g >= 2 * c.a {
+            let z = min(zero, u.c);
+            zero_cap += z;
+            if high + z < u.c + u.h {
+                return false;
+            }
+        }
+        if avail < u.c + u.h || light < u.z || dark < u.c - u.z - u.h {
+            return false;
+        }
+        if c.w0 >= 6 && i < ell && dark < max(0, 2 * u.c - u.h) * 2 {
+            return false;
+        }
+    }
+    if c.g >= 2 * c.a && zero_cap < zero_need {
+        return false;
+    }
+    for i in 0..k {
+        if incoming[i] < s.f[i] - t[i].c {
+            return false;
+        }
+    }
+    true
+}
+fn detailed_groups(s: &Front, t: &mut [Offer]) -> bool {
+    let c = s.c;
+    let k = c.k as usize;
+    let ell = s.ell as usize;
+    let w = c.w();
+    let mut spent = 0;
+    // If a triple has two light partners, both other missed lists have
+    // at least W_* points. Limit its misses with both deficits equal to 0.
+    let light_extra = if c.w0 >= 6 {
+        2 * s.h + t[..k].iter().map(|u| u.z).sum::<I>()
+            - s.f[..ell].iter().sum::<I>()
+            - t[..ell].iter().map(|u| max(0, 2 * u.c - u.h)).sum::<I>()
+    } else {
+        3 * s.h
+    };
+    if light_extra < 0 {
+        return false;
+    }
+
+    for i in ell..k {
+        let d = s.d[i];
+        let u = t[i];
+        if u.c == 0 {
+            continue;
+        }
+        let mut rest = s.d.clone();
+        rest.remove(i);
+        let ng = u.c - u.z;
+        let mut results = vec![(-INF, -INF); ng as usize + 1];
+        results[0] = (0, 0);
+        let mut forced = 0;
+        for j in ell..k {
+            if j == i {
+                continue;
+            }
+            let total = max(0, s.f[i] + s.f[j] - s.m - s.h);
+            let top = min(
+                min(s.f[j] - t[j].c, ng - I::from(u.h > 0)),
+                min(s.d[j] + d, 2 * c.a + s.v[i] + s.v[j] - c.g),
+            );
+            let back = min(s.f[i] - u.c, t[j].c - t[j].z - I::from(t[j].h > 0));
+            let lo = max(0, total - back);
+            if lo > top {
+                return false;
+            }
+            // Other assignments into j that could supply a reverse double.
+            let mut rem = 0;
+            for p in ell..k {
+                if p == j || p == i {
+                    continue;
+                }
+                rem += min(
+                    s.f[p] - t[p].c,
+                    min(s.d[p] + s.d[j], 2 * c.a + s.v[p] + s.v[j] - c.g),
+                );
+            }
+            let lower = max(0, t[j].c - t[j].h - t[j].z - rem);
+            if lower > back {
+                return false;
+            }
+            forced += lower;
+            let mut next = vec![(-INF, -INF); ng as usize + 1];
+            for n in lo..=top {
+                let (a, b) = orient(w, d, s.d[j], n, max(lower, total - n));
+                if a < 0 {
+                    continue;
+                }
+                for x in 0..=ng - n {
+                    let prev = results[x as usize];
+                    if prev.0 < 0 {
+                        continue;
+                    }
+                    let target = &mut next[(x + n) as usize];
+                    target.0 = max(target.0, prev.0 + a);
+                    target.1 = max(target.1, prev.1 + b);
+                }
+            }
+            results = next;
+        }
+        if forced > s.f[i] - u.c {
+            return false;
+        }
+        let mut ps = -INF;
+        let mut qs = -INF;
+        parts(u.h, ng, c.k - 2, &mut |arr| {
+            let g = arr.iter().take_while(|&&q| q == 0).count();
+            let pair = results[g];
+            if pair.0 < 0 {
+                return;
+            }
+
+            let mut extra = 0;
+            let mut singles = 0;
+            let mut free = light_extra;
+            for &h in &arr[g..] {
+                let p = limit_support(c, d, &rest, h);
+                if p < 0 {
+                    return;
+                }
+                extra += p;
+                if h == 1 {
+                    singles += 1;
+                } else if c.w0 >= 6 {
+                    free -= h - 1;
+                }
+            }
+            if free < 0 {
+                return;
+            }
+            if singles > free {
+                if ell < 2 {
+                    return;
+                }
+                let l = group_price(c, d, &[0, 0], 1).len() as I - 1;
+                if l < 0 {
+                    return;
+                }
+                extra -= (singles - free) * max(0, limit_support(c, d, &rest, 1) - l);
+            }
+            let loss = b(u.c) - b(u.z) + pair.1 + extra;
+            ps = max(ps, u.z + extra + pair.0);
+            qs = max(qs, loss);
+        });
+        if ps < 0 {
+            return false;
+        }
+        t[i].p = min(t[i].p, ps);
+        if u.c > d {
+            let need = max(c.w0, w * (u.c - d - 1));
+            if qs + min(marked_limit(c, s.ell), u.z + b(u.z)) < need {
+                return false;
+            }
+            spent += max(0, need - qs);
+            if c.w0 >= 8 && spent > marked_limit(c, s.ell) {
+                return false;
+            }
+        }
+    }
+    true
+}
 fn final_cut(s: &Front, batch: &mut Run) -> bool {
     let c = s.c;
     let k = c.k as usize;
     let ell = s.ell as usize;
-    let budget =
-        c.budget() - s.lam * c.w() + s.d.iter().zip(s.v.iter()).map(|(d, v)| d * v).sum::<I>();
+    let top = (0..k)
+        .map(|i| c.allowed(c.w() - s.d[i], s.v[i]))
+        .min()
+        .unwrap();
+    if top < c.budget() - s.fuel + s.lam {
+        return false;
+    }
+    let budget = top - s.lam * c.w() + s.d.iter().zip(s.v.iter()).map(|(d, v)| d * v).sum::<I>();
     let light = s.f[..ell].iter().sum::<I>();
     let zin = light - if c.w0 >= 6 { 2 * s.h } else { 3 * s.h };
     let zmin = max(0, zin);
@@ -1920,6 +2431,7 @@ fn main() {
         assert!((-1..=1).contains(&c.x) && q > 0 && a >= 0 && c.budget() >= 0);
         let mut batch = Run::default();
         MANY.with(|tbl| tbl.borrow_mut().clear());
+        CACHED_FEES.with(|tbl| tbl.borrow_mut().clear());
         let mut trips = HashMap::new();
         let mut book = Book {
             pairs: HashMap::new(),
@@ -1948,7 +2460,7 @@ fn main() {
             id,
             c,
             &batch.cnt[..6],
-            &batch.stats[..5]
+            &batch.stats[..7]
         );
         for i in 0..8 {
             total.cnt[i] += batch.cnt[i];
@@ -1960,6 +2472,6 @@ fn main() {
         "Total {} checks, pivot counts {:?}, trace counts {:?}",
         cases,
         &total.cnt[..6],
-        &total.stats[..5]
+        &total.stats[..7]
     );
 }

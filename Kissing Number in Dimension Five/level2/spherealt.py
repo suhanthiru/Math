@@ -113,12 +113,13 @@ def replay(N,S):
     t=time.monotonic()
     f=HERE/'certificates'/('aux'+str(N)+'.json')
     data=json.loads(f.read_bytes())
-    need((data['m'],data['N'],data['d'],F(data['s']))==(3,N,4,S),'parameters')
+    d=data['d']
+    need((data['m'],data['N'],F(data['s']))==(3,N,S) and 1<=d<=12,'parameters')
     A=data['F'];b=data['a']
-    need(len(A)==5 and len(b)<=8 and all(type(v)==int and v>=0 for v in b),'weights')
-    for k,r in enumerate(A):pos(r,5-k)
-    H,D=values(S,N,A,b,8)
-    n,d=check(8,H,D)
+    need(len(A)==d+1 and len(b)<=2*d and all(type(v)==int and v>=0 for v in b),'weights')
+    for k,r in enumerate(A):pos(r,d+1-k)
+    H,D=values(S,N,A,b,2*d)
+    n,d=check(2*d,H,D)
     print('PASS',N,S,'all permutations',n,'splits, depth',d,'seconds',round(time.monotonic()-t,1),flush=True)
 if __name__=='__main__':
     replay(7,F(1,5));replay(8,F(251,1000))

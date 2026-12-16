@@ -1,0 +1,229 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=.94in,bottom=.98in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,xcolor}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,allcolors=teal!60!black,
+ pdftitle={What two qutrit measurements retain about one label},
+ pdfsubject={Sharp weighted bounds and attainable pairs},
+ bookmarksnumbered=true,bookmarksopen=false]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dx}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{1.5pt}
+\setcounter{tocdepth}{1}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\QutritNote}{1}
+\title{\vspace{-2em}\textbf{What two complementary qutrit\\ measurements retain about one label}\\[4pt]
+ \large Sharp weighted bounds and the exact attainable region}
+\author{\small Research manuscript \enspace$\cdot$\enspace Draft for independent verification}
+\date{\small 16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an ensemble of qutrits let $u$ and $v$ be the fractions
+of the Holevo information retained by measuring in two mutually
+unbiased bases separately. We prove that a point of the unit
+square occurs exactly when
+$\arccos\sqrt u+\arccos\sqrt v>\arccos(1/\sqrt3)$.
+Two orthogonal pure signals already attain every such point.
+The same region describes relative entropies, squared Hellinger
+distances and two Fisher metrics. In particular $1+1/\sqrt3$
+is the optimal upper bound on $u+v$, approached only as a
+limit. We give a sharp tradeoff between Fisher information
+loss and quantum variance. The proof includes a finite
+certificate for a covariance inequality and two independent
+integer verifiers.
+\end{abstract}
+
+\section{One classical label, two measurements}
+An information exclusion relation bounds the correlations
+of a reference system with each of two incompatible readouts
+of another system~\cite{cp}. We consider a classical reference
+and ask what \emph{fraction} of the information in a qutrit
+survives each of two measurements. The comparison is of strong
+data processing type~\cite{pw}. It applies even as the input
+information tends to zero. This limit matters for sharpness.
+
+One motivation comes from complementary quantum correlations
+(CQC)~\cite{sbh,zq}. For a qubit paired with a qutrit, CQC
+compares quantum mutual information with the sum of two measured
+mutual informations, changing the measurements on \emph{both}
+sides. Here the label stays fixed. For example, the label could
+be the result of one measurement on the qubit. We do not decide
+the general CQC question for this pair of dimensions.
+
+For comparison, the candidate manuscript~\cite{ep} reports a
+sharp $8/3$ bound on the sum of triangular discriminations
+for two orthogonal qutrit rays. At equal weights this statistic
+amounts to four times the sum of the two fractions of Fisher
+information for a change of prior. Allowing the prior to vary
+changes the sharp bound on that sum from $4/3$ to $1+1/\sqrt3$.
+
+\paragraph{Conventions.}
+Use natural logarithms and $0\log0=0$.
+For a state $B$, $S(B)=-\Tr B\log B$, and for a probability
+law this is Shannon entropy. The mutual information of two
+classical variables is the sum of their entropies less the
+joint entropy. Write $P_e=|e\rangle\langle e|$ for a unit ray.
+A basis measurement on $B$ gives probabilities $\Tr P_eB$.
+
+The two bases $Q,R$ are mutually unbiased, meaning all squared
+overlaps equal $1/3$. We use $Q$ standard and $R$ the columns
+of $U=F_3=(e^{2\pi i jk/3}/\sqrt3)_{j,k=0}^2$.
+Indeed map $Q$ to the standard basis, then adjust row and
+column phases so the other basis has positive first row and
+column. In each other row the three unit phases sum to zero
+and include one, so the other two phases must be the nontrivial
+cube roots of unity. Orthogonality forces the opposite order
+in the last row. Basis permutations and the common unitary
+change of state and bases do not affect any of the comparisons.
+
+\subsection{Covariances and coordinates}\label{sec:covariance}
+Let $\beta$ be a qutrit state, $S=\sqrt\beta$, and let the Hermitian
+observables $D,F$ be diagonal in the two qutrit bases, respectively.
+We may subtract their expectations, so for now
+$\operatorname{Tr}\beta D=\operatorname{Tr}\beta F=0$. Write
+\begin{align*}
+ V_D&=\operatorname{Tr}\beta D^2,&
+ L_D&=V_D-\operatorname{Tr}SDSD
+       =\tfrac12\|[S,D]\|_2^2,\\
+ C+iM&=\operatorname{Tr}\beta DF,&
+ K&=\operatorname{Tr}SDSF .
+\end{align*}
+Here $\|\cdot\|_2$ is the Hilbert--Schmidt norm and $L_D$ is
+Wigner--Yanase skew information. The scalar $K$ is real. Define
+$V_F,L_F$ in the same way as on $D$.
+
+We also use homogeneous polynomials for the certificate.
+Homogenize by letting
+$S$ be any Hermitian matrix, $N=\operatorname{Tr}S^2$, and set
+\begin{align*}
+ v(D)&=N\operatorname{Tr}S^2D^2-(\operatorname{Tr}S^2D)^2,\\
+ l(D)&=N(\operatorname{Tr}S^2D^2-\operatorname{Tr}SDSD),\\
+ b(D,F)&=N\bigl(\Re\operatorname{Tr}S^2DF+\operatorname{Tr}SDSF\bigr)
+       -2(\operatorname{Tr}S^2D)(\operatorname{Tr}S^2F).
+\end{align*}
+They are invariant under adding scalar multiples of the identity to
+either observable.
+By the basis reduction use $U=F_3$, $D=\operatorname{diag}d$ and
+$F=U(\operatorname{diag}f)U^\dagger$ with $d_2=f_2=0$.
+Use nine real coordinates $s$ via
+\[
+ S_{ii}=s_i,\qquad S_{i+1,i+2}=s_{3+i}+\sqrt{-3}\,s_{6+i},
+ \qquad i=0,1,2,
+\]
+with matrix indices read modulo three and remaining entries given by
+Hermiticity. For each coordinate let $E_i$ be its set of matrix
+indices, so $E_0=\{0\}$, $E_3=E_6=\{1,2\}$, and so on.
+For $0\le i\le j\le8$ in lexicographic order take
+$m=\min(E_i\cup E_j)$ and append, in increasing order of $k$,
+\[
+ s_i s_j(d_k-d_m),\qquad k\in(E_i\cup E_j)\setminus\{m\}.
+\]
+This gives a 60-vector $\phi(S,d)$. 
+
+\subsection{Logarithmic mean metric}\label{sec:anchors}
+For states $P,T$ with $\operatorname{supp}P\subseteq
+\operatorname{supp}T$ write
+$D(P\Vert T)=\Tr P(\log P-\log T)$ with the usual support
+convention. For a traceless Hermitian tangent $H$ on the support
+of $\beta$, use
+\[
+ \Omega_\beta(J)=\int_0^1\beta^t J\beta^{1-t}\,dt,\qquad
+ \mathcal K_\beta(H)=\Tr H\Omega_\beta^{-1}(H).
+\]
+In an eigenbasis the multiplier in the first formula is the
+logarithmic mean $L(x,y)=(x-y)/(\log x-\log y)$ of the corresponding
+eigenvalues, with the continuous extension. Invert only on
+the support. The metric is the second derivative of $-S$ in
+direction $H$. Indeed differentiating the integral of
+$(1+t)^{-1}I-(\beta+tI)^{-1}$ over $0<t<\infty$ gives the
+derivative of $\log$ with multiplier $1/L(x,y)$ on the support.
+Thus the first derivative of $-S$ is $\Tr H(\log\beta+I)$
+and the second is as stated. The linear Taylor remainder
+for $-S$ based at $T$ and evaluated at $P$ is $D(P\Vert T)$.
+
+\input{wy}
+\input{region}
+\input{skewcurve}
+
+\appendix
+\section{Integer verification}\label{sec:repro}
+The two commands run from the root of the source distribution.
+\begin{verbatim}
+python src/check_wy.py
+python src/check_wy_grid.py
+\end{verbatim}
+The first uses python-flint. The second uses only the Python
+standard library. The only input data needed is
+\path{inputs/wy.json}. Its SHA-256 digest, split after
+32 characters, is
+\begin{verbatim}
+46d76a0f9dcc6a8f8bf70d6799a6272a
+f238317edceac9330ef7dd6a10b6bc5f
+\end{verbatim}
+The matrices in \eqref{eq:wymatrices} and the stronger first
+matrix used for \eqref{eq:splitstrong} have orders 120
+and ranks $102,93,102$ respectively. For the first test,
+if $J$ is the integer matrix in question, the polynomial
+$\det(tI+J)$ has all coefficients nonnegative and is monic.
+Thus $J$ has no negative eigenvalue. The polynomial comparisons
+use the ring of integers with $\sqrt{-3}$ adjoined.
+Only the final identities and integer signs matter.
+
+For the second test, the identities are homogeneous of degree
+four in nine variables and degree two in a pair of measurement
+variables or bilinear in the two pairs. Use as test arguments
+for the nine variables all sums of four coordinate vectors
+with repetition. For a quadratic in two variables test the
+two coordinate vectors and their sum. For a bilinear form use
+all four pairs of coordinate vectors. To justify the test grid,
+a homogeneous polynomial of degree $m$ vanishing on the
+nonnegative integer vectors of coordinate sum $m$ vanishes
+on the hyperplane of that sum. After eliminating the last
+coordinate, this follows by induction on the other coordinates
+in the basis $\prod_i\binom{x_i}{k_i}$ with $\sum_i k_i\le m$. Here evaluating at $x=k$ eliminates the remaining coefficient at
+each level. Homogeneity then gives the zero polynomial.
+The tests count $\binom{12}4(4\cdot3+4)=7920$ identities.
+The independent elimination uses exact integer pivots and
+rejects any division with nonzero remainder.
+
+\begin{thebibliography}{9}
+\bibitem{cp} P. J. Coles and M. Piani,
+Improved entropic uncertainty relations and information exclusion
+relations, \emph{Phys. Rev. A} \textbf{89}, 022112 (2014).
+\arx{1307.4265}.
+\bibitem{pw} Y. Polyanskiy and Y. Wu,
+Strong data-processing inequalities for channels and Bayesian
+networks. \arx{1508.06025}.
+\bibitem{sbh} J. Schneeloch, C. J. Broadbent and J. C. Howell,
+Uncertainty relation for mutual information,
+\emph{Phys. Rev. A} \textbf{90}, 062119 (2014).
+\arx{1404.6496}.
+\bibitem{zq} T. Zhang and L. Qian,
+The complementary quantum correlations conjecture:
+Counterexamples and sufficient conditions (2026).
+\arx{2608.14806v4}.
+\bibitem{ep} Anonymous, Sharp qutrit discrimination and unavoidable
+correlation overcounting for complementary measurements,
+Evidence Press, candidate manuscript (2026).
+\dx{10.5281/zenodo.23933731}.
+\bibitem{fr} I. Fr\'erot and T. Roscilde,
+Quantum variance: A measure of quantum coherence and quantum
+correlations for many-body systems,
+\emph{Phys. Rev. B} \textbf{94}, 075121 (2016). \arx{1509.06741}.
+\end{thebibliography}
+\end{document}

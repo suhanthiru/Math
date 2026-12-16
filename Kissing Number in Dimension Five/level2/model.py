@@ -38,7 +38,7 @@ class Block:
         return M[...,self.i,self.j]*self.scale
 
 class Kernel:
-    def __init__(self,d1=14,d2=20):
+    def __init__(self,d1=14,d2=20,radials=0):
         assert 0<=d1<=d2 and d2<=48 and d1<=18
         self.d1=d1; self.d2=d2
         polys=read_data(d1)
@@ -71,7 +71,11 @@ class Kernel:
             tup=[]
             if a==0:tup.append((0,0,0))
             if b==0:tup.append((1,0,0))
-            tup.extend((2,j,i) for j in range(1+(d2-a-b)//2) for i in ws)
+            # Optional truncation for finite-angle supports, where all
+            # powers above degree r-1 are redundant on the r angles.
+            count=1+(d2-a-b)//2
+            if radials:count=min(count,radials)
+            tup.extend((2,j,i) for j in range(count) for i in ws)
             block=Block((a,b),tup,self.n)
             self.blocks.append(block)
             self.n=block.end

@@ -1,0 +1,70 @@
+\section{A sharp bound in terms of quantum variance}\label{sec:skewcurve}
+
+Let $\beta$ be a qutrit state, $H$ a traceless Hermitian
+tangent supported on $\beta$, and $P_i$ the projections of $Q$.
+Form the measured observable
+\[
+ D=\sum_{i:\Tr\beta P_i>0}\frac{\Tr HP_i}{\Tr\beta P_i}P_i,
+ \qquad V=V_Q(H)=\Tr\beta D^2,\qquad \Tr\beta D=0 .
+\]
+For $V>0$ set
+\begin{equation}\label{eq:skewfraction}
+ s=\frac{V-\Tr D\Omega_\beta(D)}{V}.
+\end{equation}
+The numerator is the quantum variance of $D$ in $\beta$
+in the convention of Fr\'erot and Roscilde~\cite{fr}.
+It integrates the Wigner--Yanase--Dyson skew information
+over the exponent from zero to one. In particular, this is a
+different numerator from $L_D$, which uses exponent $1/2$.
+
+\begin{theorem}\label{thm:skewcurve}
+With $V>0$, we have $0\le s<1$ and
+\begin{equation}\label{eq:skewcurve}
+ \mathcal K_\beta(H)-V_Q(H)\ \ge\ B(s)V_R(H),\qquad
+ B(s)=\begin{cases}
+ \displaystyle\frac{3s}{(\sqrt{1-s}+\sqrt{2s})^2},&0\le s\le2/3,\\[6pt]
+ s,&2/3\le s<1 .
+ \end{cases}
+\end{equation}
+For $0<s\le 2/3$ the inequality is strict. At each $s$
+the coefficient is optimal, even with $[\beta,H]=0$ and only
+two distinct values in $D$.
+\end{theorem}
+
+\begin{proof}
+The logarithmic mean is bounded by the arithmetic mean,
+so $s\ge0$. With $K=\mathcal K_\beta(H)$, duality gives
+\[
+ V^2=(\Tr HD)^2\le K\Tr D\Omega_\beta(D)=K V(1-s).
+\]
+This holds on a proper support as well, since the logarithmic
+mean with a zero eigenvalue is zero. Thus $s<1$ and the first
+fraction $u=V/K$ is at most $1-s$. Write $v=V_R(H)/K$.
+
+If $v=0$ the result is immediate. Otherwise, for $u\ge1/3$,
+Theorem~\ref{thm:region} gives
+\[
+ \frac{1-u}{v}\ge B(1-u),
+\]
+strictly when $u<1$. For $u<1/3$ the same inequality follows
+from $v\le1$. Now $B$ is strictly increasing, as seen on the
+first interval by dividing the denominator by $s$ for $s>0$.
+This proves the stated inequality and strictness.
+
+For sharpness use the rays $y,w$ and the binary laws in
+Section~\ref{sec:region}, allowing any $c=|\langle q,y\rangle|^2$
+from $1/3$ to one. Take
+$\beta=tP_y+(1-t)P_w,\ H=P_y-P_w$, $0<t<1$.
+Restricted to this support, $D$ is diagonal in $y,w$ and
+has mean zero in $\beta$. Thus its compression is proportional
+to $\Omega_\beta^{-1}(H)$ and the duality inequality is exact.
+Consequently, with $d=(\sqrt c+\sqrt{2(1-c)})^2/3$,
+\[
+ s=\frac{1-c}{1-tc},\qquad
+ u=\frac{c(1-t)}{1-tc},\qquad v=\frac{d(1-t)}{1-td}.
+\]
+For $0\le s\le2/3$ take $c=(1-s)/(1-ts)$ and let $t\downarrow0$.
+This keeps $s$ fixed and $(1-u)/v\to B(s)$.
+For $2/3<s<1$ take $c=1/3$ and $t=3-2/s$.
+Then $y=r$, $v=1$, and equality holds.
+\end{proof}

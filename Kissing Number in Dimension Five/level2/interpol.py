@@ -74,7 +74,7 @@ def verify(file,maximum=30000):
     start=time.monotonic()
     data=json.loads(Path(file).read_bytes())
     S=F(data['s']);m=data['m'];N=data['N'];k=data['d'];A=data['F'];b=data['a']
-    need((m,N)==(4,15) and 1<=k<=12 and F(1,3)<S<F(1,2),'sphere')
+    need(m==4 and 15<=N<=30 and 1<=k<=12 and F(1,3)<S<F(1,2),'sphere')
     d=2*k;n=d+1
     need(len(A)==k+1 and len(b)<=d and all(type(x)==int and x>=0 for x in b),'scalars')
     for j,h in enumerate(A):pos(h,k-j+1)

@@ -25,7 +25,7 @@ def data(p):
         for e,v in zip(X,V):
             yield -4,[int(x*D) for x in e],v,D,N
 
-def evaluate(p,M=14,r=Q(31249,62500)):
+def evaluate(p,M=14,r=Q(999,2000)):
     print('source',p.name,sha256(p.read_bytes()).hexdigest())
     totals=[0]*4
     wt=0

@@ -63,5 +63,23 @@ def check_all(path):
         rows=[[a*x for x in u]+[c*y for y in v] for u,v in zip(L,Z)]
         rows+=[[c*x for x in u]+[f*y for y in v] for u,v in zip(zip(*Z),L)]
         psd(rows)
+        if a==6:
+            # Regenerate the locations using the off-diagonal monomials.
+            coeff=[0]*60
+            for j in range(3):
+                t=[0]*9
+                t[j+3]=t[j+6]=1
+                D=[0,1,2]
+                x=mon(t,D)
+                active=[i for i,u in enumerate(x) if u]
+                check(len(active)==3,'real and imaginary product coordinates')
+                for i,m in zip(active,[1,6,9]):
+                    check(coeff[i]==0,'overlapping coordinates')
+                    coeff[i]=m
+            for i,s in enumerate([a*v for v in coeff]+[f*v for v in coeff]):
+                rows[i][i]-=(7*d//16)*s
+            check(d%16==0,'integer correction')
+            print('off-diagonal remainder',flush=True)
+            psd(rows)
 if __name__=='__main__':
     check_all(sys.argv[1] if len(sys.argv)>1 else 'inputs/wy.json')

@@ -3,8 +3,8 @@
 This section concerns two measurements of the \emph{same} label.
 The weights may be unequal. The result also determines a relative
 entropy contraction coefficient. It differs from the sharp
-triangular discrimination comparison in Appendix~\ref{sec:tri},
-which concerns an equal mixture of two orthogonal vectors.
+triangular discrimination comparison of~\cite{ep}, which concerns
+an equal mixture of two orthogonal vectors.
 
 \begin{theorem}[Weighted qutrit information]\label{thm:wy}
 Let $C_0$ be a classical label of an arbitrary finite ensemble
@@ -72,7 +72,7 @@ $\sqrt{12}/3$ for $W$. Addition and $\Tr S^2=1$ give
 
 Here are the checks for the two assertions. The program
 \path{src/check_wy.py} expands the five polynomial differences
-in the same 13 variables as in Theorem~\ref{thm:cov}.
+in the 13 variables of Section~\ref{sec:covariance}.
 All vanish identically. For each of the two symmetric integer
 matrices $J$ in \eqref{eq:wymatrices}, it checks nonnegativity
 of every coefficient of $\det(tI+J)$. The ranks are 102 and 93.
@@ -243,6 +243,7 @@ ensemble with both weights positive has the same ratio for the
 pair averages, finishing the proof.
 \end{proof}
 
+\ifdefined\QutritNote\else
 \subsection{Consequences for the crossed tables}
 \begin{corollary}\label{cor:wyfour}
 For any qubit--qutrit violation both strict bounds
@@ -269,3 +270,4 @@ and Lemma~\ref{lem:weighted},
 \]
 Take $t=\sqrt{15/46}$ and simplify. This proves the claim.
 \end{proof}
+\fi

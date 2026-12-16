@@ -1,0 +1,237 @@
+\section{Localizing changes in equality cases}\label{sec:localize}
+
+Call a uniform law on a cyclic core \emph{stationary on the support}
+if each colour of the support has degree $p_*$ into it. Our first
+conclusion recovers these three-point laws from a reference on an
+arbitrary number of layers. In this section $x$ is positive and
+stationary with $p(x)=p_*$. The template on its support is
+tetrahedron-free.
+
+\begin{theorem}\label{th:decompose}
+Suppose $y$ is an ordered layer law on a subset $Y$ of the support,
+as in Theorem~\ref{th:layerlink}, and
+$A(v,y,y)=p_*$ for every colour $v$. Then $y$ is a convex combination
+of cyclic core laws stationary on the support. Each such core may
+be chosen entirely in one run of equal signs.
+\end{theorem}
+\begin{proof}
+Use the common refinement into three-point layers, and number the
+maximal consecutive runs of equal signs in increasing order, writing
+$r_i$ for the number of the run of layer $i$. For each $v$ let
+$t_i(v)$ be its tags in \eqref{eq:rankone}. We claim
+\[
+  r_i<r_j\quad\Longrightarrow\quad
+        (t_i(v),t_j(v))\ne(1,-1).
+\]
+Here are the complete finite tests. On two layers of opposite signs,
+the only pair of opposite tags that occurs is $(-1,1)$, with three
+choices of the blocks for each sign word. If $i,j$ have the same
+sign and $r_i<r_j$, include one intervening layer with the opposite
+sign. On a word of three alternating signs, among triples of tags
+containing both $1$ and $-1$, the only possibilities are
+\[
+          (-1,-1,1),\quad (-1,0,1),\quad (-1,1,0),
+\]
+with three choices each. The tests enumerate the diagonal blocks
+of sizes $5-t_i^2$ with $1+t_i$ loops and the rectangular blocks
+of sizes $5-t_i t_j$, rejecting any triangle on a base edge.
+They are implemented directly in \texttt{templates/inversions.py}
+and also obtained from the block lists of
+\texttt{templates/intersect.py}.
+
+By \eqref{eq:rankone}, $\sum_i w_i t_i(v)=0$. Thus the weighted
+sums of positive and negative tags have equal absolute values, and
+every positive tag belongs to a run at least as late as every negative
+tag. Hence
+\[
+           \sum_i w_i r_i t_i(v)\ge0,
+\]
+with equality only if the nonzero tags are all in one run or absent.
+On the other hand Corollary~\ref{cor:layersat} is tight. The variance
+there vanishes, giving $\sum_v x_v t_i(v)=0$ at each layer.
+Averaging proves equality for every $v$. In particular, each tag
+vector has weighted sum zero on \emph{each} run. By \eqref{eq:rankone}
+all colours have degree $p_*$ into the normalized reference on each
+individual run. This reference is a cyclic refinement. Apply
+Theorem~\ref{th:sync} on every run and project any duplicated colours
+back to their originals.
+\end{proof}
+
+\subsection{Assignment to cells}
+Take one stationary core in each of $k$ successive alternating layers.
+We only require that the induced template on these cores is the ordered
+layer rule, that each is stationary on the support, and that $x$ is
+as above. Denote the three colours of core $i$ by $c_{i,a}$, with
+$a\in\mathbb Z/3$, and the sign by $s_i=\pm1$. We can arrange
+$s_1=1$. Let $C$ be the set of these $3k$ colours.
+
+\begin{theorem}\label{th:local}
+Each colour $v$ has a unique assignment $c(v)=c_{j,z}\in C$ such that
+\[
+       A(v,u,w)=A(c(v),u,w)\qquad(u,w\in C).
+\]
+The total $x$-mass assigned to $c_{j,z}$ is independent of $z$ for
+each $j$. For a pair $v,w$, even with $v=w$, put
+\[
+ N_t(v,w)=\{a:A(v,w,c_{t,a})=1\},\qquad
+ N_t^0(v,w)=N_t(c(v),c(w)).
+\]
+If any $N_t$ differs from $N_t^0$, then $N_1$ differs, and the two
+assigned cells, written $(i,a),(j,b)$ with $i\le j$, must satisfy
+one of the following conditions.
+\begin{enumerate}
+\item They are the same cell.
+\item Both are in the last layer.
+\item $j=i+1$ and $a\ne b$.
+\end{enumerate}
+In the third case, if $b=a-s_i$, the sets differ just for $t\le i$.
+In every other case with a change they differ at all layers.
+\end{theorem}
+
+\begin{proof}
+Let $g_i(v)$ name the unique member of core $i$ sending an arrow
+to $v$. In the link of $v$ on that core there is a loop at $g_i(v)$,
+and all distinct pairs except $\{g_i(v),g_i(v)+s_i\}$ are present.
+This is the one-point-per-class case of Lemma~\ref{lem:links}.
+Theorem~\ref{th:reference} on core $i$ gives, by equality and positive
+masses,
+\begin{equation}\label{eq:cap}
+ |N_i(v,w)|=2-\mathbf1_{g_i(v)=g_i(w)},\qquad
+ x\{v:g_i(v)=a\}=1/3 .
+\end{equation}
+In particular $v$ sends one arrow to each core, say to $h_i(v)$,
+distinct from $g_i(v)$.
+
+Here are small enumerations giving the assignment. For each word
+of two or three layer signs choose one of the above three diagonal
+blocks per layer. Enumerate rectangular blocks of size five between
+layers. Reject unless every row and column has the sum prescribed
+by \eqref{eq:cap} for $v$ and the corresponding core colour. Reject
+triangles on any base edge. Choose one $h_i$ per layer, requiring
+that they be independent in the link, including its loops.
+For the three words $++,+-,+-+$ the numbers of possible predecessor
+words are $9,6,9$ respectively. Each has one link and two choices of
+the successor word. For example after setting the first predecessor
+to zero by rotation the possibilities are
+\[
+\begin{array}{c|l}
+ ++ &(0,0),(0,1),(0,2)\\
+ +- &(0,0),(0,2)\\
+ +-+ &(0,0,0),(0,2,0),(0,2,2).
+\end{array}
+\]
+Reversing every sign is equivalent to negating all labels.
+Consequently with $z=g_1(v)+1$, the predecessors are
+\[
+               g_t(v)=z-s_{\min(t,j)}
+\]
+for a unique $j$. Indeed the alternating sequence is followed until
+the first unchanged step, after which the triple test makes it constant.
+If no step is unchanged take $j=k$. These are just the predecessors
+of $c_{j,z}$. Uniqueness of each rectangular block proves the required
+link identity, also for pairs of nonconsecutive layers. For $k=1$
+the diagonal description suffices.
+
+Write $m_j(a)$ for the mass assigned to $c_{j,a}$. In the difference
+of the two balance equations in \eqref{eq:cap} at consecutive indices
+$i,i+1$, all layers through $i$ cancel. Thus
+$\sum_{j>i}m_j(a)$ is invariant under the nonzero shift $s_i-s_{i+1}$.
+The full sum is constant by the equation for the first core. Taking
+differences proves the mass assertion.
+
+For the remaining test put $u=c(v)$ and $u'=c(w)$. On every layer
+$t$, $N_t$ has its prescribed size and is independent in the intersection
+of the two links of $u,u'$ on $C$. More precisely the \emph{union} of
+the chosen sets across all layers is independent. This follows by
+adjoining $v,w$ to a common pair. Within a layer there are just two
+possibilities, one the base choice. Test compatibility between layers
+by rejecting two selected points $a,b$ with $A(u,a,b)A(u',a,b)=1$.
+
+Only projections on at most five layers are needed. Keep $i,j$,
+the layer $t$ being tested, and the following witnesses when applicable.
+For $i=j<k$ keep $i+1$. For $j\ge i+2$ keep $i+1$, and if the distance
+is odd also $j-1$. After deleting repetitions, the rule between all
+surviving colours is unchanged. Test whether change at $i$ is allowed
+by the three cases in the theorem, and whether change at $t$ is the
+same as at $i$, except for the indicated suffix where no change is
+allowed. In particular $t=1$ detects every change. The finite check
+tries the two possibilities per surviving layer and tests every pair
+of chosen points. To see why this is a bounded list, before inserting
+$t$ the kept word has length at most four and is alternating. The
+extra position may have either sign. In the case of odd distance at
+least three, if $t$ itself can replace $j-1$ as an intervening witness
+of the prescribed sign, one can do so.
+
+Two implementations are \texttt{templates/localize.py} and
+\texttt{templates/stationaudit.py}. The former checks the finite
+word conditions directly, using $3,18,36,33,24$ projections with
+labels at lengths one through five. The latter constructs the
+projections from alternating chains up to length eleven, retaining
+all labels. This suffices since between any two retained positions
+only their order, parity and required adjacency matter. A gap
+between retained positions can be reduced to one or two steps while
+preserving these data, with an initial position of either parity.
+The enumeration finds 68 projections before choosing the labels
+and checks $36,180,270,180,108$ admissible completion choices by
+length, including the unchanged choice. All pass.
+\end{proof}
+
+\subsection{A balance equation for changes}
+Use the first core, and label $v$ by $a=g_1(v)+1$. Its three label
+classes have equal mass. For two slots of label $a$, their completion
+set in this core is either $\{a+1\}$ or $\{a\}$. Write $D=1$ in the
+second case. For labels $a,a+1$ the choices are $\{a,a-1\}$ and
+$\{a,a+1\}$, and write $G=1$ in the second case. For $x$-independent
+draws conditioned on the indicated labels let $d_a$ and $f_a$ be
+the probabilities of $D=1$ and $G=1$, respectively.
+\begin{proposition}\label{prop:phases}
+The three numbers $d_a+2f_{a-1}$ are equal. If all $d_a=0$ the
+entire template with law $x$ is an ordered layer construction.
+In particular this holds if $C$ misses colours in at most two of
+the three label classes.
+\end{proposition}
+\begin{proof}
+For each $a$, a within-class change transfers the contribution of
+a pair to the degree vector on the core from $a+1$ to $a$. A change
+between $a-1,a$ does the same, in both orders. With all $D,G$ set
+to zero the degrees would all be $p_*$ by label balance. The three
+actual degrees equal $p_*$, giving the balance equation.
+
+For the last assertion assume, after rotation, that every vertex
+of label $0$ is in $C$. Compare the actual pairs with their
+\emph{assigned} pairs in $C$. At the first core the assigned pairs
+have $D=0$ and the three assigned $G$ averages are equal by cyclic
+symmetry and the mass assertion of Theorem~\ref{th:local}. Write $f^0$
+for this common value. In particular $f^0$ can be positive on a chain
+of several layers. Pairs touching $C$ agree with their assigned
+pairs on every core by the link identity. Thus $d_0=0$ and
+$f_0=f_2=f^0$. The balance equation gives $d_1=0$ and
+$d_2=2(f^0-f_1)$. For one layer $f^0=0$ suffices.
+
+For at least two layers, compare the degree at $c_{2,2}$ with that
+from assigned pairs. Both are $p_*$, since the assigned law on the
+cores has equal class masses within each layer. Each change counted
+by $d_2$ contributes a gain of one at this colour. Indeed the two
+assigned cells are identical by Theorem~\ref{th:local}, and their
+second-core set changes from a singleton different from $2$ to
+$\{2\}$. No pair of labels $1,2$ can lose at this colour. If both
+assigned cells are in layers $2$ or later, the two choices in the
+second core both contain $2$ by its reverse sign. If both are in
+the first layer there can be no change. Across the first and a later
+layer, the only possible changes are for adjacent layers. With label
+$2$ earlier, the second core is unchanged by the suffix clause. With
+label $1$ earlier the assigned set misses $2$ because of the out-fork
+from the earlier colour. This proves $d_2=0$.
+
+Suppose just that $D=0$ throughout. Leave within-class pairs
+unoriented and direct each pair of labels $a,a+1$ forward for $G=0$
+and backward for $G=1$. A triple with a common core completion is
+forbidden. Each monochromatic triple has such a completion. So does
+each triple with an out-fork. For two equal labels this follows from
+the two displayed choices of completion set, and for three distinct
+labels the sets meet exactly when the three $G$ values are not
+constant. Hence the template is a subgraph of the oriented rule.
+Theorem~\ref{th:oriented} and Corollary~\ref{cor:orientlayers}
+give the assertion. The last local implications are also checked
+in \texttt{templates/stationaudit.py}.
+\end{proof}

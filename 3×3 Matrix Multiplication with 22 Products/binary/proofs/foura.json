@@ -1,0 +1,251 @@
+{
+  "key": "foura",
+  "initial": {
+    "seeds": {
+      "65": [
+        [
+          65,
+          34428944448,
+          4,
+          45
+        ],
+        184794,
+        1925,
+        {
+          "profiles": 839274,
+          "orbit": 1678481,
+          "nodes": 1228430,
+          "deferred": 0,
+          "completions": 0
+        },
+        "154b87b5799e9f0bcad28588982907f602b640d8cc9dbcfff22590241e899867"
+      ],
+      "66": [
+        [
+          66,
+          34460401665,
+          4,
+          44
+        ],
+        129930,
+        1354,
+        {
+          "profiles": 836463,
+          "orbit": 836463,
+          "nodes": 1163476,
+          "deferred": 0,
+          "completions": 0
+        },
+        "0ac01f46aaad830dc7da35502f03250744931b2d8bd40168c85ef14534e8b6ec"
+      ],
+      "67": [
+        [
+          67,
+          34695282689,
+          4,
+          32
+        ],
+        46345,
+        483,
+        {
+          "profiles": 507,
+          "orbit": 1007,
+          "nodes": 537,
+          "deferred": 0,
+          "completions": 0
+        },
+        "9f53c08bebef9d9b11c39fe0badca98ca745451d60523e20418e8eba83546062"
+      ],
+      "68": [
+        [
+          68,
+          34728837120,
+          4,
+          46
+        ],
+        55868,
+        582,
+        {
+          "profiles": 1256296,
+          "orbit": 2512454,
+          "nodes": 1956516,
+          "deferred": 0,
+          "completions": 0
+        },
+        "2dda60267df4633422275cbb8efa42ffb671f48810cc1d538db4ef0e9619a67e"
+      ],
+      "69": [
+        [
+          69,
+          103079215200,
+          4,
+          46
+        ],
+        226473,
+        2360,
+        {
+          "profiles": 28093564,
+          "orbit": 56181528,
+          "nodes": 48821832,
+          "deferred": 0,
+          "completions": 0
+        },
+        "f6c4dd2f532e0801967babce36854db289bfc2f166d4f2f049d21e10d96ec22c"
+      ],
+      "70": [
+        [
+          70,
+          103079231520,
+          4,
+          44
+        ],
+        104947,
+        1094,
+        {
+          "profiles": 1210652,
+          "orbit": 1210652,
+          "nodes": 1775028,
+          "deferred": 0,
+          "completions": 0
+        },
+        "230e865cf953cdc7168892aa62ea1a3ed1ef5085987d627a01575e9305613ca1"
+      ],
+      "71": [
+        [
+          71,
+          103112769537,
+          4,
+          42
+        ],
+        41477,
+        433,
+        {
+          "profiles": 118532,
+          "orbit": 472462,
+          "nodes": 175694,
+          "deferred": 0,
+          "completions": 0
+        },
+        "cb212a05374e885c4119acb5d8112028de2d3403ac35b3aab9eb93ac96d918a3"
+      ],
+      "72": [
+        [
+          72,
+          103616086048,
+          4,
+          47
+        ],
+        183512,
+        1912,
+        {
+          "profiles": 8752751,
+          "orbit": 8752751,
+          "nodes": 12495396,
+          "deferred": 0,
+          "completions": 0
+        },
+        "bc320c08e570bf5d748bf42e1110d39387123dbb31690bfec1e430e625377152"
+      ],
+      "73": [
+        [
+          73,
+          111669149760,
+          4,
+          46
+        ],
+        160693,
+        1674,
+        {
+          "profiles": 3778009,
+          "orbit": 7555675,
+          "nodes": 5559614,
+          "deferred": 0,
+          "completions": 0
+        },
+        "b6bf63d2bbdac246663cea979135d983d808db431aaa1d39301bdb5ab96c8dc0"
+      ],
+      "74": [
+        [
+          74,
+          283467842624,
+          4,
+          37
+        ],
+        39535,
+        412,
+        {
+          "profiles": 3633,
+          "orbit": 7248,
+          "nodes": 4175,
+          "deferred": 0,
+          "completions": 0
+        },
+        "408db4aec7ec74c49ae6b68dae4ee4b702ba353ff34964dedbefcc1921447159"
+      ],
+      "75": [
+        [
+          75,
+          283484618816,
+          4,
+          37
+        ],
+        41132,
+        429,
+        {
+          "profiles": 10602,
+          "orbit": 21178,
+          "nodes": 12982,
+          "deferred": 0,
+          "completions": 0
+        },
+        "bf56e6937cd429cd991da3bb2bc7fbfb9f09e92557874c4ae038512e111b6f3a"
+      ],
+      "76": [
+        [
+          76,
+          17695265259552,
+          4,
+          45
+        ],
+        189524,
+        1975,
+        {
+          "profiles": 6546588,
+          "orbit": 13092803,
+          "nodes": 10380193,
+          "deferred": 0,
+          "completions": 0
+        },
+        "1eab85ccf1512d99e6ff2a903416181bbb9cb624d6e7f6898ea300ddedf12041"
+      ],
+      "77": [
+        [
+          77,
+          1125902255652864,
+          4,
+          46
+        ],
+        49794,
+        519,
+        {
+          "profiles": 601220,
+          "orbit": 2394302,
+          "nodes": 1085552,
+          "deferred": 0,
+          "completions": 0
+        },
+        "c9c65b2a60c3fd38b8a5a0cdcc03637ef57de314f07931f62a2cdc3091718e46"
+      ]
+    },
+    "totals": {
+      "profiles": 52048091,
+      "orbit": 94717004,
+      "nodes": 84659425,
+      "deferred": 0,
+      "completions": 0
+    },
+    "work": "b1b6e20a90c5402f2fd53db5ccd0bacff5b644402c4b743839daeae48ffede50",
+    "open": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sat": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

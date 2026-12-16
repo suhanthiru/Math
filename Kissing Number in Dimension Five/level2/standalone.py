@@ -15,6 +15,7 @@ ZONALS='4f51a18c0d7f731861eb80443ba5e2d93a2cfb1d3692f173f4d2476111b7b824'
 HASHES={'1420':'12937d1a9c4c15e01f002dc113ef9c61ad8066d0ad347fef489e4a8c6f40edef'}
 HASHES['1422']='0726dc1e15c76a4d9ba35e7627708ec7b92b2351ec2f4f38136ee0c884aa074c'
 HASHES['1424']='ef90c7aa33b2010fa2c13e71a84fb4b608032f1df895479cdf02cad8295ce10a'
+HASHES['1426']='ace1798d2fe594c89ebde32ad5faa654e2a73e53b5a8a851a9040bfa7f0349f5'
 def require(p,what):
     if not p:raise ValueError(what)
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -190,6 +191,12 @@ def check(name,check_matrices):
         mixture(pack,N,9,[(F(185623,250000000),'D5',(0,1,4,5,8)),
                           (F(868197,500000000),'Q5',(0,3,6,9))],'43.07837')
         mixture(pack,N,10,[(F(885289,100000000),'Q5',(0,3,6,9,12,15))],'43.01618')
+    if name=='1426':
+        require(N==F(6060323882994575,140737488355328) and N>F('43.06119'),'N')
+        require(F('.57261')<a<F('.57262') and F('.32526')<b<F('.32527'),'score')
+        for d in (7,8):
+            signs=localizer_test(bernstein(pack,d))
+            print('PASS multiplier degree',d,'smallest homogeneous-basis pivot',float(min(signs)))
     if check_matrices:matrices(name,raw)
     else:print('Separate matrix check required. Use --matrices or exact.py.')
 if __name__=='__main__':

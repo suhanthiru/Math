@@ -69,8 +69,9 @@ Total &142&55&87\\
 Each residual case has a finite refutation by explicit competing
 allocations, weighted sums of comparisons and Boolean unit propagation.
 The proof files can be checked without an optimization or satisfiability
-solver. Pages 10--16 give additional exchanges and a separate theorem
-about adjoining small goods. Pages 17--19 cover construction, an example and replay.
+solver. Page 10 gives a shorter proof with more files. Pages 11--17 add
+exchanges and a theorem about small goods. Pages 18--20 cover
+construction, an example and replay.
 
 \head{Relation to earlier work}
 Alkassar, Fouz and Mehlhorn~\cite{AFM} treat up to nine arbitrary goods
@@ -78,7 +79,7 @@ for four agents. Bratby~\cite{nine} gives additional nine-good proofs.
 Atashbar~\cite{TA} treats up to fifteen goods for four
 agents with at most three common types. Our argument starts from
 Bratby's partial-allocation method for four more goods than agents~\cite{four}. We give all exchange arguments
-needed here, including that work's two-nonsingleton exchange.
+needed here, including a stronger form of that work's two-nonsingleton exchange.
 The theorem leaves the question for an arbitrary number of goods open.
 
 \newpage
@@ -241,57 +242,54 @@ Any vertex outside it keeps its old bundle.
 \hfill$\square$
 
 \newpage
-\parthead{05 \quad PRIORITY}{At least three nonsingletons}
+\parthead{05 \quad PRIORITY}{An obstruction at the later source}
 
-\topic{Lemma 5 (two-nonsingleton exchange).}
-At least three of the four old bundles contain more than one good.
+\topic{Lemma 5 (two-source exchange).}
+Suppose there are exactly two sources, $j$ earlier than $i$ in priority.
+For each claim $P_i$ at $i$ there must be a nonsource $t$ and a good
+$g\in X_t$ with
+\[
+   v_i(X_t\lessg\{g\})>\max\{v_i(X_j),\,v_i(P_i)\}.
+\]
+Consequently at least three old bundles are nonsingletons.
 
 \emph{Proof.}
-We include the argument from \cite[Sections 4--5 and Appendix A]{four},
-which credits Mahara for the underlying exchange. Suppose only two
-bundles are nonsingletons. By Lemma 3 their owners $a,b$ are the two
-sources. Choose one ordinary incoming edge at every other vertex and
-one incoming claim at each source. A cycle must use both claims, since
-one label on its own is affordable. It has the form
-\[
-  a\ \longrightarrow\ \cdots\ \longrightarrow\ p_b
-  \ \free{f}\ b\ \longrightarrow\ \cdots\ \longrightarrow\ p_a
-  \ \free{f}\ a ,
-\]
-where $p_t$ claims $P_t$ at $t$. The ordinary paths may have length
-zero. Choose $i$ last in priority among the distinct vertices in
-$\{a,b,p_a,p_b\}$. We exhibit a partial \ef{} allocation in which
-only $i$ can lose and someone earlier strictly gains.
+We adapt the two-nonsingleton exchange from \cite[Sections 4--5
+and Appendix A]{four}, which credits Mahara for the underlying idea.
+We allow other nonsingletons and always take the later source as the
+one agent who might lose. Suppose the displayed obstruction is absent.
 
-\topic{A singleton holder is last.}
-Say $i=p_a$. If $i$ prefers $P_b$ to $X_a$, shift the path from $b$
-to $i$, giving each vertex before $i$ the next old bundle and giving
-$i$ the parcel $P_b$. Keep $X_a$ intact at $a$. In the opposite case
-rotate the whole cycle using the intact $X_a$ on $i\to a$ and $P_b$
-on $p_b\to b$. In both cases $b$ improves. The only nonsingletons
-are $X_a,P_b$, and $i$ gets its favorite of these. Thus its deletion
-tests hold, while everyone else has their old floor and sees only safe
-bundles.
+Let $p_i$ claim $P_i$ at $i$. Every vertex of the acyclic old graph is
+reachable from a source, and $i$ cannot reach $p_i$ by the path
+exchange. Thus $j$ reaches $p_i$ by a path avoiding $i$.
 
-\topic{A source is last.}
-Write $j$ for the other source. If $i$ prefers $X_j$ to $P_i$, shift
-the path from $j$ to $p_i$, give $P_i$ to $p_i$ and give $X_j$ to
-$i$. This works also for $p_i=j$. The same safety argument applies.
+\topic{If $i$ prefers $X_j$ to $P_i$.}
+Move each vertex before $p_i$ on this path to the next old bundle.
+Give $P_i$ to $p_i$ and $X_j$ to $i$. This works also for $p_i=j$.
+Only $i$ could lose, and everyone sees safe bundles at the old floors.
+Agent $i$ values its new bundle above $P_i$ and tolerates every
+deletion of every old nonsource bundle by hypothesis. The allocation
+is \ef{}, and $j$ improves before $i$ in priority.
 
-Suppose instead that $i$ prefers $P_i$ to $X_j$. Replace $X_i$ by
-$P_i$ alone. The new allocation is \ef{} since $i$ covers $X_j$
-and every other observer sees safe bundles. The value of $i$'s own
-bundle decreases. All old envy edges persist since $i$ had no incoming
-edge. Also $p_i$ now envies $i$, so $j$ reaches $i$ and hence every
-vertex, using the old reachability from the two sources.
+\topic{If $i$ prefers $P_i$ to $X_j$.}
+First replace $X_i$ by $P_i$ alone. This intermediate allocation
+satisfies (1). Agent $i$ covers $X_j$ and the relevant deletions of
+all other old bundles. The other agents see only safe bundles. The
+value of $i$'s own bundle decreases. All old envy edges persist since
+$i$ had no incoming edge. Also $p_i$ now envies $i$, so $j$ reaches
+$i$ and hence every vertex.
 
 Choose any released $h\in Q_i$. Relative to these \emph{new} utility
 floors, choose a minimum preferred subset of $X_j\cup\{h\}$.
-Such a subset exists because the full set improves $j$. Shift a
-simple path from $j$ to a preferring agent and give that agent the
-subset. The result is \ef{} and everyone on the path strictly improves
-from the intermediate allocation, including $j$. Only $i$ can have
-lost from $X$, a contradiction in all cases.
+The full set improves $j$. Shift a simple path from $j$ to a preferring
+agent and give that agent the subset. The result is \ef{} and everyone
+on the path strictly improves from the intermediate allocation,
+including $j$. Only $i$ could have lost from $X$. Again this contradicts
+maximality.
+
+There are at least two sources by Lemma 3 and each owns at least two
+goods. With exactly two sources the displayed strict inequality forces
+a third nonsingleton, as a singleton has only the empty deletion.
 \hfill$\square$
 
 \newpage
@@ -520,7 +518,63 @@ page 2 give the full assertion, including ties and zero values.
 \hfill$\square$
 
 \newpage
-\parthead{10 \quad ADDITIONAL EXCHANGE}{Two sources claiming from each other}
+\parthead{10 \quad SECOND CHECK}{A shorter proof with more files}
+
+This route uses the same 87 refutations with 188 small additions.
+It needs neither the source count nor the two-source exchange.
+
+\topic{First reduction.}
+Take a maximal partial allocation as on page 2. It has no empty bundle,
+since a free good could be assigned to that agent as a singleton.
+If it is incomplete, the sorted sizes form one of the 18 positive
+integer partitions into four parts with sum at most nine.
+For all but the three shapes on page 1, use the refutations in
+\code{preliminary/}. Rename agents by size and take consecutive blocks
+of goods in any order, leaving the spare goods at the end.
+The only allowed context consists of the old deletion inequalities
+and, for rule 7, the disjunction of the priority orders.
+For example, \code{T1125sxxxx} assumes no envy edges or claims.
+The 15 files contain 228,278 lines in total.
+
+\topic{Second reduction.}
+The three remaining shapes each leave one good $f$ free.
+At every envied bundle choose one incoming envy edge. At every
+unenvied bundle choose a minimum claim as on page 3. Only the
+construction of this claim and its safety are needed.
+The chosen predecessor map has no fixed point. Following predecessors
+therefore yields a simple cycle. Use the enumeration on page 6,
+\emph{omitting both filters on the tags}. This gives 260 patterns.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Incoming claims on the cycle & Patterns\\
+\midrule
+None & 27\\
+One & 91\\
+At least two, at most one failing (4) & 55\\
+At least two failing (4) & 87\\
+\midrule
+Total &260\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first 173 have 5,135 proof lines in \code{direct/}.
+For all 260, interpret the order and the context as on pages 7--8.
+The same contradiction applies. No assumption about how many
+claims can share the free good is needed in this argument.
+
+\topic{Reproduction.}
+In addition to the 87-case check on page 20, run
+\begin{quote}\small
+\verb|python -I -S earlier.py| \quad and \quad
+\verb|python -I -S pure.py --direct|.
+\end{quote}
+The second implementation accepts the same two groups using
+\code{lean\_replay.py} with \code{--early} and \code{--direct}, respectively.
+
+\newpage
+\parthead{11 \quad ADDITIONAL EXCHANGE}{Two sources claiming from each other}
 
 This argument is independent of the finite verification. We retained
 the cases it excludes in the files. It identifies the obstruction in a
@@ -579,7 +633,7 @@ and $f$ respectively. As $|R_i|\le2$ the assertion follows.
 \hfill$\square$
 
 \newpage
-\parthead{11 \quad ADDITIONAL EXCHANGE}{A restriction on a three-cycle}
+\parthead{12 \quad ADDITIONAL EXCHANGE}{A restriction on a three-cycle}
 
 \topic{Setup.}
 Let $X_s=\{z\}$, let $a,b$ be sources and let the remaining agent $p$
@@ -631,7 +685,7 @@ This would again improve the priority vector. So $g$ beats $z$ too,
 proving the favorite assertion.\hfill$\square$
 
 \newpage
-\parthead{12 \quad VARYING PRIORITY}{Three partitions with one leftover}
+\parthead{13 \quad VARYING PRIORITY}{Three partitions with one leftover}
 
 The next argument relates different lexicographic maxima. It independently
 excludes the simultaneous occurrence of several of the larger cases.
@@ -681,7 +735,7 @@ $(\binom73\binom43)^2=19{,}600$ choices. A triple gets conflicting
 bounds in 12,886 choices. Repartitioning six goods suffices for the rest.
 
 \newpage
-\parthead{13 \quad VARYING PRIORITY}{Three choices of the next agent}
+\parthead{14 \quad VARYING PRIORITY}{Three choices of the next agent}
 
 \topic{Proposition 11.}
 Fix any number of agents $n\ge3$ with positive generic additive values
@@ -734,7 +788,7 @@ Both orders of the last two are covered by the proposition. Indeed if each choic
 one such order per choice and apply the proposition.
 
 \newpage
-\parthead{14 \quad VARYING PRIORITY}{The case of unequal leftovers}
+\parthead{15 \quad VARYING PRIORITY}{The case of unequal leftovers}
 
 \topic{Lemma 12 (at most one large parcel).}
 Let $|L|\le7$ and let each of three rows give a partition
@@ -781,11 +835,27 @@ $W_i\lessg\{g\}$ and $\{e_j,x,g\}\subset W_j$ are low. But they
 partition $L\lessg\{e_k\}$, which has value greater than $2\theta_k$.
 This contradiction proves the lemma.\hfill$\square$
 
+\topic{A sharp example for the inequalities.}
+The following masks use goods $0,\ldots,6$ and the encoding on page 7.
+Take $D_i=L\lessg(T_i\cup U_i)$ in each row.
+\begin{center}\small
+\begin{tabular}{@{}rrcrrr@{}}
+\toprule
+$T_i$ & $U_i$ & Individual values in row $i$ & $\theta_i$ & $v_i(T_i)$ & $v_i(U_i)$\\
+\midrule
+112 & 7  & $(1,7,7,1,4,4,6)$  & 13 & 14 & 15\\
+27  & 68 & $(4,5,7,4,4,1,11)$ & 16 & 17 & 18\\
+45  & 66 & $(4,7,5,4,1,4,11)$ & 16 & 17 & 18\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every required low set meets its bound. The first row has $u_1=3$.
+
 \newpage
-\parthead{15 \quad VARYING PRIORITY}{Consequences for the ten-good cases}
+\parthead{16 \quad VARYING PRIORITY}{Consequences for the ten-good cases}
 
 \topic{Corollary 13.}
-Fix the first agent $p$. As on page 13, choose each other agent $a$
+Fix the first agent $p$. As on page 14, choose each other agent $a$
 in turn for second priority. In each order suppose the last three
 agents form a cycle
 \[
@@ -806,7 +876,7 @@ included. Thus $z$ is common to the three choices and $L=G\lessg
          T_a=X_a,\qquad U_a=P_b,\qquad D_a=Q_b,\qquad
          \theta_a=v_a(z).
 \]
-As on page 13 both sets are high for $a$, and $T_a$ is low for the
+As on page 14 both sets are high for $a$, and $T_a$ is low for the
 other two. Every subset of $X_b\cup\{f\}$ of size at most $|P_b|$
 is safe by minimality. None can improve $b$ or $s$ by the path
 $b\to s$, so it is low for both. Apply Lemma 12.\hfill$\square$
@@ -835,7 +905,7 @@ problem. \code{Wider.lean} checks the numerical implications of (7) and
 the final contradiction using the two low triples.
 
 \newpage
-\parthead{16 \quad INDEPENDENT EXTENSION}{Adjoining four small goods}
+\parthead{17 \quad INDEPENDENT EXTENSION}{Adjoining four small goods}
 
 \topic{Theorem 14 (computer-assisted).}
 Given any \ef{} allocation among four additive agents, adjoin at most
@@ -891,7 +961,7 @@ goods with a common bottom four directly. The first six admit \ef{}
 by the source count on page 3, since $4+(k+1)+k\ge7$ for $k\ge1$.
 
 \newpage
-\parthead{17 \quad CONSTRUCTION}{Obtaining an allocation from the proof}
+\parthead{18 \quad CONSTRUCTION}{Obtaining an allocation from the proof}
 
 \topic{Rational values.}
 The program \code{allocate.py} clears denominators separately in each
@@ -941,7 +1011,7 @@ exercises one exact example per selected name. Those tests are separate
 from the proof, and the counts have no probability interpretation.
 
 \newpage
-\parthead{18 \quad EXAMPLE}{From a repeated favorite to a cycle}
+\parthead{19 \quad EXAMPLE}{From a repeated favorite to a cycle}
 
 \topic{Removing distinct favorites.}
 Suppose the agents can be assigned distinct goods $h_i$ such that each
@@ -998,7 +1068,7 @@ no further safe path move. The proof file must cover all valuations
 of this pattern and may use a different successful allocation.
 
 \newpage
-\parthead{19 \quad REPRODUCTION}{What the verification establishes}
+\parthead{20 \quad REPRODUCTION}{What the verification establishes}
 
 \topic{Files and scope.}
 The directory \code{certified/} contains the compressed JSON refutations.
@@ -1024,7 +1094,7 @@ priority. This covers the context generator, signed encoding, projection
 masks, competitor clauses, arithmetic and propagation. The theorem
 \code{recorded\_exchange} in \code{Progress.lean} gives a successful
 move in the file itself. Further Lean results cover termination,
-integer tie-breaking and several subsidiary lemmas.
+integer tie-breaking, the minimum claim, and exchange of disjoint goods.
 
 The replayer executes the proved checker natively. The structural
 reduction to a labelled cycle, renaming, completeness of the inventory

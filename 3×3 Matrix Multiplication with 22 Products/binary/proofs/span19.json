@@ -1,0 +1,24 @@
+{
+ "key": "span19",
+ "input": "6bfdf6d82590d4aac323191ba737c881dd3335f6f6a854341024ed213efea2ed",
+ "blocks": 251,
+ "sha256": "087efb2c83314b8e33612b0d2b040558c06f0a60772a48f8a2a1f4971b9d3fef",
+ "totals": {
+  "oriented": 192477,
+  "forms": 11239452,
+  "spaces": 748263,
+  "flats": 748263,
+  "live": 158495,
+  "masks": 282143411,
+  "ranktwo": 59992890,
+  "classes": 4120566,
+  "tangent_possible": 4120566,
+  "drop_tests": 20664220
+ },
+ "hist": [
+  0,
+  24958,
+  404136,
+  319169
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "key": "span18",
+ "input": "6bfdf6d82590d4aac323191ba737c881dd3335f6f6a854341024ed213efea2ed",
+ "blocks": 251,
+ "sha256": "c5909ae1d5200622866cac0cda05f61bc432926b0bd80da192a3acd55c675556",
+ "totals": {
+  "oriented": 192477,
+  "forms": 35450136,
+  "spaces": 12477542,
+  "flats": 12477542,
+  "live": 192477,
+  "masks": 344729356,
+  "ranktwo": 74153738,
+  "codim4": 748263,
+  "codim5": 11729279,
+  "repeated": 84943104,
+  "shifted": 426141236,
+  "external": 834260327,
+  "translates": 33468894
+ },
+ "hist": []
+}

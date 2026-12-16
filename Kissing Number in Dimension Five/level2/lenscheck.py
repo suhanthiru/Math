@@ -1,8 +1,8 @@
 """Exact verifier for inequalities from two local neighbour counts.
 
 K<=3 uses a norm bound and K=4 uses strict obtuseness. The other two
-cases require the independent sphere certificates aux7, aux8. An upper
-bound of 14 near neighbours requires the separate near-contact proof.
+cases require the independent sphere certificates aux7, aux8, aux9.
+Positive threshold cap bounds require aux15, aux16, aux17 respectively.
 """
 from fractions import Fraction as F
 from pathlib import Path
@@ -15,22 +15,24 @@ import sys,json
 import numpy as np
 
 ROOT=Path(__file__).resolve().parent
-A=F(31249,62500)
+A=F(999,2000)
 def need(b,why):
     if not b:raise ValueError(why)
 
-def prove(lo,hi,u,k):
+def prove(lo,hi,u,k,A=A):
     need(-1<=lo<=hi<=F(1,2),'interval')
-    need(u in (13,14) and u>=14-int(lo>=A),'excluded neighbour')
+    M,s={F(999,2000):(14,F(1669,5000)),F(12,25):(15,F(351,1000)),F(23,50):(16,F(183,500))}[A]
+    need(A>F(1,4) and (F(1,2)-A*A)/(1-A*A)<=s,'cap bound')
+    need(u in (M-1,M) and u>=M-int(lo>=A),'excluded neighbour')
     if 0<=k<=3:
         h=k+1
         need(4*h*A*A>(h+1)*(1+hi),'intersection norm')
     elif k==4:need(4*A*A>1+hi,'strict obtuseness')
-    elif k in (6,7):
+    elif k in (6,7,8):
         # For t<4A^2-1 use the strict obtuse bound, for larger t the
         # projected cosine is <= (1+t-4A^2)/(1+2t), increasing.
         need(A>F(1,4) and 8*A*A>1 and hi>=4*A*A-1,'monotonicity or branch')
-        need((1+hi-4*A*A)/(1+2*hi)<={6:F(1,5),7:F(251,1000)}[k],'spherical bound')
+        need((1+hi-4*A*A)/(1+2*hi)<={6:F(1,5),7:F(251,1000),8:F(41,125)}[k],'spherical bound')
     else:raise ValueError(k)
 
 def test(h,i,j,r):
@@ -38,18 +40,21 @@ def test(h,i,j,r):
     return c+d*(i+j)+t*r+x*(i*(i-1)+j*(j-1))//2+y*i*j+z*(i+j)*r+w*r*(r-1)//2
 def parse(path):
     records=json.loads(Path(path).read_bytes())
+    threshold=A
+    if isinstance(records,dict):
+        threshold=F(records['cut']);records=records['tests']
     for b in records:
         l,r,u,k,h=b
         need(type(u)==int and type(k)==int and len(h)==7 and all(type(x)==int for x in h),'format')
         lo=F(l);hi=F(r)
-        prove(lo,hi,u,k)
+        prove(lo,hi,u,k,threshold)
         for j in range(k+1):
             for x,y in product(range(j,u+1),repeat=2):
                 need(test(h,x,y,j)>=0,'negative at '+str((x,y,j,h)))
         b[:2]=lo,hi
     print('valid inequalities',len(records),'limits',sorted({tuple(U[2:4]) for U in records}),flush=True)
-    return records
-def stats(path):
+    return threshold,records
+def stats(path,A=A):
     L=np.load(path,allow_pickle=False)
     X=L['x4'];w=L['w'];N=L['N'].item()
     need(N==43 and type(N)==int and X.shape==(len(w),6),'table')
@@ -82,8 +87,9 @@ def twice(bits,h,m):
     return 2*empty+m*(first-2*empty)+2*comb(m,2)*(both-first+empty)
 
 def check(path,tests,expect=False):
-    rec=parse(tests)
-    m,bins=stats(path)
+    cut,rec=parse(tests)
+    m,bins=stats(path,cut)
+    print('threshold',cut)
     print('table',sha256(Path(path).read_bytes()).hexdigest(),'angle values',len(bins))
     TT=sorted(bins);den=12*sum(map(sum,bins.values()))//6
     totals=[]

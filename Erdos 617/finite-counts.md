@@ -279,8 +279,19 @@ Indeed, each of the $p$ actual missed members needs payment at least $L-v_i-p-e_
 
 For each $b'$ take the maximum of this bound and the visitor's table entry. Add one visitor at a time, keeping the minimum sum for each total $m'$ of actual misses, subject to the overall miss ceiling. At fixed $m'$ raise that sum if necessary using the visitor-only bounds (5), (6) and the individual missing-pair bound. Then minimize over $m'$, add $b'$ exactly once, and minimize over $b'$. It suffices for a lower bound to cap the answer at $4w+1$ units of excess and try $0\le b'\le4w$, since larger $b'$ alone reaches this cap. Add the independent minimum table entries for visitors after the prefix. Use the maximum of the bounds from the different prefixes and from all the individual table minima together, then minimize over the support shapes at this row. Use hundredths for all these computations. The resulting costs of all rows must sum to at most $100E'$.
 
-## 6. Reproduction
+## 6. Further restrictions and reproduction
 
-From this directory run `python -B verify_finite.py 26` with Python 3.10 or newer and a recent stable Rust compiler supporting integer square root. The Python driver generates all the order and degree tests. It compiles the row test into a temporary directory with overflow checks enabled, and the Rust program reads the parameters from standard input. An unresolved case stops the verification. The induction is justified by the graph arguments, so reproducing a run checks only the stated integer calculation.
+The current program also uses the [degree bound on a clique](clique-degrees.md), [extra group and label tests](finite-extra.md), and the [opposite-direction bounds](oriented.md). These are additional necessary conditions. Apply the bound on the private cliques before choosing the pivot excesses and again after fixing them. In the recursion check the available partner incidences, run the single-row and transfer tests, and reduce the miss ceilings using both directions of assignment. With the new ceilings repeat the single-row test and use the prefix calculation of Section 5. In the last step try the deletion of centers by partner type.
 
-The six pivot counters count deficit lists reaching row construction, lists after the first price tests, full pivot assignments reached, assignments passing the first incidence checks, assignments entering the directed-count tests, and assignments reaching the second pass on the rows. The five trace counters count joint row choices reached, choices passing replacement and light-incidence checks, those passing the one-row tests, those passing the first transfer tests, and those passing the final test. These counts depend on which tests are enabled and the order in which they run.
+From this directory run `python -B verify_finite.py 25 26 27` with Python 3.10 or newer and a recent stable Rust compiler supporting integer square root. The Python driver generates all the order and degree tests. It compiles the row test into a temporary directory with overflow checks enabled, and the Rust program reads the parameters from standard input. An unresolved case stops the verification. The induction is justified by the graph arguments, so reproducing a run checks only the stated integer calculation.
+
+The six pivot counters count deficit lists reaching row construction, lists after the first price tests, full pivot assignments reached, assignments passing the first incidence checks, assignments entering the directed-count tests, and assignments reaching the second pass on the rows. The seven trace counters count joint row choices reached, choices passing replacement and light-incidence checks, those passing the incidence matrix and first one-row tests, those passing the first transfer tests, those passing the group tests and the second one-row check, those passing the more precise transfer calculation, and those passing the final test. These counts depend on which tests are enabled and the order in which they run.
+
+An earlier run for $r=26$ before the extra restrictions passed all 30 parameter sets. It used five trace counters, with the last one counting survivors after the prefix transfer test. Its counters were
+
+```
+Pivot counts   43368  2394  199380  199131  196671  169007
+Trace counts   2060366  439925  335065  129908  0
+```
+
+Thus the proposed exclusion at 26 colors follows subject to the reductions in the proof and the correctness of the implementation. The counters refer to parameter assignments.

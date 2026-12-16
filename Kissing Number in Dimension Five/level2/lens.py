@@ -1,6 +1,6 @@
 """Four-point constraints from the joint counts at two marked sites.
 
-The near-contact test uses t >= 31249 / 62500. Contact distances
+The near-contact test uses t >= 999 / 2000. Contact distances
 to a pair of roots give two integers A,B and their intersection J.
 Only symmetric moments up to order 2 are visible. The hull generation
 here is exploratory. lenscheck.py independently enumerates every allowed
@@ -14,20 +14,21 @@ from scipy.spatial import ConvexHull
 from functools import lru_cache
 from pathlib import Path
 import sys,json
-A=Q(31249,62500)
+A=Q(999,2000)
+BOUNDS={A:14,Q(12,25):15,Q(23,50):16}
 E=list(combinations(range(4),2))
-def parameters(t,mode=0):
+def parameters(t,mode=0,A=A):
     t=Q(float(t))
-    maximum=14-int(t>=A)
+    maximum=BOUNDS[A]-int(t>=A)
     if t<4*A*A-1:
         # Projection onto x+y and the squared norm of the sum.
         k=int((1+t)/(4*A*A-1-t))
         k=min(4,k)
     elif mode:
         s=(1+t-4*A*A)/(1+2*t)
-        if s>Q(251,1000):raise ValueError('angular range')
-        k=6 if s<=Q(1,5) else 7
-    else:k=14
+        if s>Q(41,125):raise ValueError('angular range')
+        k=6 if s<=Q(1,5) else (7 if s<=Q(251,1000) else 8)
+    else:k=maximum
     return maximum,min(maximum,k)
 def point(a,b,j):
     return (1,a+b,j,comb(a,2)+comb(b,2),a*b,(a+b)*j,comb(j,2))
@@ -80,17 +81,17 @@ def unroll(X,n,cap=float(A)):
                   2*mu+m*(m-1)*((p+q)*g+(u+v)*f),
                   m*(m-1)*f*g])
         yield t,H
-def moments(X,w,N=43):
+def moments(X,w,N=43,cut=A):
     T,I=np.unique(X.ravel(),return_inverse=True)
     V=np.zeros((len(T),7))
-    for t,H in unroll(X,N):
+    for t,H in unroll(X,N,float(cut)):
         idx=np.searchsorted(T,t)
         np.add.at(V,idx,w[:,None]*H)
     return T,V/(12*w.sum())
-def search(X,w,mode=0,N=43,out='',limit=24):
-    T,V=moments(X,w,N)
+def search(X,w,mode=0,N=43,out='',limit=24,cut=A):
+    T,V=moments(X,w,N,cut)
     denom=np.maximum(V[:,0],1.e-30)
-    par=[parameters(t,mode) for t in T]
+    par=[parameters(t,mode,cut) for t in T]
     words=[];forced=[]
     for P in sorted(set(par)):
         I=np.array([p==P for p in par])
@@ -154,25 +155,28 @@ def search(X,w,mode=0,N=43,out='',limit=24):
     print('selected',len(outlist),amount,flush=True)
     print('violating inequalities',len(keys),'worst',sorted(words)[:4],flush=True)
     if out:
-        Path(out).write_text(json.dumps(outlist,indent=1))
+        Path(out).write_text(json.dumps(outlist if cut==A else dict(cut=str(cut),tests=outlist),indent=1))
     return outlist
 
 
-def columns(X,w,N,path,tot):
+def columns(X,w,N,path,tot,return_metric=False):
     constraints=json.loads(Path(path).read_bytes())
+    cut=A
+    if isinstance(constraints,dict):
+        cut=Q(constraints['cut']);constraints=constraints['tests']
     n=len(constraints)
     # Compute only the matrix product needed for the current subset of rows.
     T=np.unique(X)
     M=np.zeros((len(T),7,n))
     div=np.empty(n)
     for i,(l,r,u,k,h) in enumerate(constraints):
-        if (u,k)!=parameters(l,1) or (u,k)!=parameters(r,1):raise ValueError('wrong interval')
+        if (u,k)!=parameters(l,1,cut) or (u,k)!=parameters(r,1,cut):raise ValueError('wrong interval')
         raw=vertices(u,k)@h
         if raw.min()<0 or not raw.max():raise ValueError('sign')
         M[(l<=T)&(T<=r),:,i]=h
         div[i]=float(raw.max())
     R=np.zeros((len(X),n))
-    for t,Y in unroll(X,N):
+    for t,Y in unroll(X,N,float(cut)):
         idx=np.searchsorted(T,t)
         J=idx.argsort();a=0
         for i,b in enumerate(np.cumsum(np.bincount(idx,minlength=len(T)))):
@@ -187,6 +191,8 @@ def columns(X,w,N,path,tot):
     base=w@R
     print('lens inequalities',len(base),'initial minimum',min(base),'negative',sum(base<0),flush=True)
     scale=np.maximum.reduce([abs(base)*2,.04*(w@abs(R)),np.full(len(base),1.e-5)])
+    if return_metric:
+        return R/scale,T,M[:,:,active]/(12*tot*div[active]*scale),float(cut)
     return R/scale
 if __name__=='__main__':
     f=sys.argv[1];mode=int(sys.argv[2])
@@ -195,4 +201,4 @@ if __name__=='__main__':
         sys.exit()
     a=np.load(f,allow_pickle=False)
     X=a['x4'];w=a['w'][-len(X):]
-    search(X,w,mode,out=sys.argv[3] if len(sys.argv)>3 else '')
+    search(X,w,mode,out=sys.argv[3] if len(sys.argv)>3 else '',cut=Q(sys.argv[4]) if len(sys.argv)>4 else A)

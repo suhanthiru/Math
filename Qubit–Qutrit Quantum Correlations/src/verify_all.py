@@ -59,6 +59,7 @@ check_uniform_example
 check_peak_example
 check_conjugation
 check_score_example
+check_skew_curve
 check_reflections
 check_markov
 check_trace_obstruction
