@@ -106,8 +106,8 @@ def main(orders):
         subprocess.run(["rustc", "--edition=2021", "-O", "-C", "overflow-checks=yes",
                         str(source), "-o", str(compiler_output)], check=True)
         for r in orders:
-            if not 25 <= r <= 28:
-                raise ValueError("This program is designed for orders 25 to 28")
+            if not 25 <= r <= 32:
+                raise ValueError("This program is designed for orders 25 to 32")
             tests = parameters(r)
             print("Checking order", r, "with", len(tests), "parameter sets", flush=True)
             stream = []

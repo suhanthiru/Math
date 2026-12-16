@@ -1,0 +1,155 @@
+{
+ "grouped": {
+  "414": {
+   "lists": 22428,
+   "components": 0,
+   "bases": 22428,
+   "multiple": 85968,
+   "crossed": 593568,
+   "hits": 0
+  },
+  "416": {
+   "lists": 87182,
+   "components": 0,
+   "bases": 87182,
+   "multiple": 318956,
+   "crossed": 2245884,
+   "hits": 0
+  },
+  "427": {
+   "lists": 18081,
+   "components": 0,
+   "bases": 18081,
+   "multiple": 98775,
+   "crossed": 296325,
+   "hits": 0
+  },
+  "428": {
+   "lists": 197,
+   "components": 0,
+   "bases": 197,
+   "multiple": 828,
+   "crossed": 9576,
+   "hits": 0
+  },
+  "432": {
+   "lists": 190308,
+   "components": 0,
+   "bases": 190308,
+   "multiple": 988959,
+   "crossed": 2966877,
+   "hits": 0
+  },
+  "410": {
+   "lists": 2,
+   "components": 0,
+   "bases": 2,
+   "multiple": 0,
+   "crossed": 0,
+   "hits": 0
+  },
+  "249": {
+   "lists": 117,
+   "components": 0,
+   "bases": 117,
+   "multiple": 333,
+   "crossed": 999,
+   "hits": 0
+  },
+  "481": {
+   "lists": 1053,
+   "components": 0,
+   "bases": 1053,
+   "multiple": 3780,
+   "crossed": 11340,
+   "hits": 0
+  },
+  "482": {
+   "lists": 162,
+   "components": 0,
+   "bases": 162,
+   "multiple": 648,
+   "crossed": 1944,
+   "hits": 0
+  },
+  "483": {
+   "lists": 316,
+   "components": 0,
+   "bases": 316,
+   "multiple": 612,
+   "crossed": 1836,
+   "hits": 0
+  },
+  "248": {
+   "lists": 1298515,
+   "components": 0,
+   "bases": 1298515,
+   "multiple": 4611006,
+   "crossed": 25664418,
+   "hits": 0
+  },
+  "411": {
+   "lists": 48761,
+   "components": 54131,
+   "bases": 15171180,
+   "multiple": 12295038,
+   "crossed": 39666978,
+   "hits": 0
+  },
+  "413": {
+   "lists": 55256,
+   "components": 63648,
+   "bases": 6576938,
+   "multiple": 2216913,
+   "crossed": 6650739,
+   "hits": 0
+  },
+  "87": {
+   "lists": 801,
+   "components": 0,
+   "bases": 801,
+   "multiple": 2511,
+   "crossed": 7533,
+   "hits": 0
+  }
+ },
+ "hyperplanes": {
+  "411": {
+   "spaces": 48761,
+   "points": 1264621,
+   "qualified": 46812,
+   "crosses": 1773940,
+   "planes": 11937060,
+   "possible": 205405,
+   "trials": 0,
+   "hits": 0,
+   "max": 38
+  },
+  "413": {
+   "spaces": 55256,
+   "points": 1339840,
+   "qualified": 27783,
+   "crosses": 623316,
+   "planes": 7084665,
+   "possible": 124920,
+   "trials": 0,
+   "hits": 0,
+   "max": 38
+  }
+ },
+ "sha256": {
+  "full414.bin": "f8902636a853a34b2b356db87f9f93bba6ce2699d7059f18a01b3f10d2c0b84d",
+  "full416.bin": "aeba6c930d9176b789a2fd6f30ffd41208e3a4bac8a875249edca941fe7f0b05",
+  "full427.bin": "1b5abba748bbf1d68f6d81fe2aeb6b35816cbbcfdd9e68112dd12275f1c0bb53",
+  "min428.bin": "3ec801444c9a0f5fa3c86f5b0382ae4ebebce62635e662e41f8a5bc6369e1b6b",
+  "full432.bin": "fed70582a6bb4641eb4dd04d6b7817800e95c9d67fd28dcfeadda061e7372272",
+  "leafall.bin": "e179abf7ca34f031f5d84313c428c69adf8dd45f8b4761a89ea05748771f5184",
+  "projected410.txt": "934c5ad3126b5711b38d104833576775380849128b83df64b6d56072d433c68e",
+  "projected249.txt": "4fa2ab55322910c47c93d9b6debc6c403b4d5d7e32f29e4ebf661e94b498bdb6",
+  "projected481.txt": "91e629e7d4284b960fcac10e8ba3d0a7f1ffccb7f01eb990a74aa918768fabd7",
+  "projected482.txt": "9c7b6916a43f157da30158e78d2824df346a67207f244a8576c5cb6470ec1ba9",
+  "projected483.txt": "27fab59ba041376006b2836f6d5e49880a3aaec37ac2fff942195356ce7615ab",
+  "projected248.txt": "978a748202bee6cbf6aa7a4a85f90de2de9f86b794b63be1623985b7d78914f5",
+  "projected87.txt": "225286e7248d2df7287dfc7c8732da4e617502987e0c4ee167cc319ebc641820"
+ }
+}

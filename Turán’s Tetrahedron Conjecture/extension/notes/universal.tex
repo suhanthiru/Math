@@ -1,0 +1,152 @@
+\section{Conditional second variations on seven slots}\label{sec:universal}
+\begin{theorem}[Integer certificate]\label{th:universal}
+For every admissible template and probability law,
+\[
+        p(x)\le B=\frac{\certnum}{\certden}<\certceil .
+\]
+In particular $\pi(K)\le B$.
+\end{theorem}
+We use the seven-slot flag format in Correia~\cite{C}. Two changes to
+the method are useful here. We keep the signed degree coefficient on
+each individual host when taking the final ratio. We also use a
+second variation along a direction obtained by conditional averaging.
+The latter gives tests with two, four and six roots on the same seven
+slots. All Gram factors and signed degree coefficients can be adjusted.
+Details of the integer representation follow so that the certificate
+can be checked without an optimization package.
+
+\subsection{Sampling}
+It suffices first to prove the result for a simple hypergraph. Maximize
+on its simplex and restrict to the positive support. Draw seven
+independent vertices according to the maximizing law $x$, with
+$p=p(x)$. The resulting $3$-graph $H$ on slots $0,\ldots,6$ is
+tetrahedron-free even with collisions. A repeated vertex in a triple
+kills that triple. The expected value of $e(H)/35$ is $p$.
+All scores below are symmetrized by averaging over the $7!$ orders
+of the slots. When a labelled $k$-root type $J$ is specified, take the
+score only on an exact match of the first $k$ slots to $J$ and multiply
+by $o(J)=k!/|\operatorname{Aut}J|$. All other orders contribute zero
+for that type. Root order matters.
+
+Number the bits of a mask from zero, assigning $i<j<l$ to bit
+$i+\binom j2+\binom l3$. In Correia's integer file take the first
+coordinate of each row in the first $1024$ rows of five signed
+$64$-bit integers. For a five-slot mask let $w$ be this integer plus
+the adjustment keyed by it in \texttt{delta}. Write $W_b,W$ for the
+sums over orders of $wH_{056},w$, respectively, divided by $48$,
+where $H_{ijk}$ is the edge indicator and $w$ uses slots $0$ through
+$4$. With $C=10^{11}$ the two contributions are $W_b/(105C)$ and
+$W/(105C)$. Conditioning on the first five draws gives
+$\E W_b=p\,\E W$ by stationarity. No sign constraint on $w$ is used.
+
+The remaining file consists of $26$ blocks of signed $32$-bit integers.
+Read $k,J,n,d$, then $n$ masks, then $n$ rows of length $d$.
+The row indexed by a mask is also used on permutations of the
+unlabelled slots, fixing the first $k$. If $v$ is a row, replace it by
+\[
+       v'=(1000v+\delta_v)/S,\qquad S=5\cdot10^{10}.
+\]
+The compressed file \texttt{\certname.z} contains all $\delta_v$ in
+row order, little endian, with byte width given in the JSON file.
+All original integers are little endian as well. For $k=1,3,5$ take
+the two flags on the first $k$ slots followed by one or the other of
+the two consecutive blocks of $(7-k)/2$ further slots. The score $L_k$
+is the sum over matching types of the symmetrized inner product of
+the two rows $v'$, with factor $o(J)$ as above. Given the roots these
+rows are independent with the same law. Thus $\E L_k\ge0$, since the
+conditional expected inner product is a squared norm.
+
+\subsection{The extra directions}
+An entry $(j,z,q)$ in the certificate gives one direction. Here
+$q$ is a nonnegative integer, $z$ is an integer vector, and the
+type $J$ has mask $j$ for $k=6$ or $2^j-1$ for $k=2,4$.
+On a match, condition on the first $k$ draws $R_0,\ldots,R_{k-1}$.
+Divide the next $6-k$ slots into two consecutive blocks $X,Y$ of
+length $(6-k)/2$, leaving a last slot $T$. In an expression with
+argument $X$ use the signed vector
+\[
+ u_X=\sum_{i<k} z_i e_{R_i}+
+       \begin{cases}
+        0 & k=6,\\
+        z_{k+f(X)}e_{X_0}& k=4,2 .
+       \end{cases}
+\]
+For four roots, $f(X)$ encodes the six triples $R_iR_jX_0$, $i<j$,
+in bits $i+\binom j2$. For two roots it is the four-bit mask on
+$R_0,R_1,X_0,X_1$ in that order. The draw $X_1$ influences the
+coefficient but does not appear as an atom. Define $u_Y$ identically
+using $Y$.
+
+For each $k=6,4,2$ let $Z_k,Y_k$ be the sums over the corresponding
+tests, including the matching convention and symmetrization, of
+\[
+ \frac{q}{10^{18}} A(u_X,u_Y,T),\qquad
+ \frac{q}{10^{18}} |u_X|\,|u_Y|,
+\]
+respectively. In the first expression equal root slots contribute
+zero. All other terms can be read from the sampled graph, even when
+different slots have coincident draws. Given the roots, put
+$u=\E[u_X\mid R]$. The conditional expectations before scaling are
+$A(u,u,x)$ and $|u|^2$. Lemma~\ref{lem:hessian} proves
+$\E Z_k\le p\,\E Y_k$. Pointwise signs of $Y_2,Y_4$ are immaterial.
+The distinction between two independent blocks and using the same
+block twice is essential to this identity.
+
+\subsection{Comparison and exact arithmetic}
+Define
+\begin{align*}
+ U(H)&=e(H)/35+\sum_{k=1,3,5}L_k+W_b/(105C)-\sum_{k=2,4,6}Z_k,\\
+ V(H)&=1+W/(105C)-\sum_{k=2,4,6}Y_k .
+\end{align*}
+We have proved $\E U-p\,\E V\ge0$. In particular it will suffice to
+check $V>0$ and $U\le BV$ separately on each host.
+
+The files \texttt{\certname.json} and \texttt{\certname.z}
+specify the entire change to~\cite{C}. They give $\certsix,\certfour,
+\certtwo$ tests for six, four and two roots. With $D=63\cdot10^{42}$,
+the integers $DU,DV$ are obtained by clearing denominators. Indeed
+$35$, $5040S^2$, $105C$ and $5040\cdot10^{18}$ all divide $D$.
+There are $1\,295\,600$ isomorphism classes. The integer comparison
+gives
+\begin{align*}
+ \min_H DV(H)&=\certmin>0,\\
+ \max_H U(H)/V(H)&=B .
+\end{align*}
+The maximum occurs only on the class with representative mask
+$\certpeak$ in the supplied census. A separate calculation on this
+class sums the raw expressions over all $5040$ orders and checks
+all eleven terms before combining them.
+
+Taking expectations in $U\le BV$ now yields $p\le B$. A uniform law
+is bounded by the maximum, so the ordinary density bound follows by
+letting the number of vertices tend to infinity. Applying the blow-up
+argument of Section~\ref{sec:start} gives the result for general
+templates. This last step avoids setting repeated-colour terms to zero
+in a template that might accept them.
+\hfill$\square$
+
+\subsection{Exhaustion and discovery}
+The first implementation generates representatives using the minimum
+mask among orders of nondecreasing degree. It works from the $964$
+six-vertex classes by adjoining a link, screening the triangles of
+that link against the old triples. A second check computes the labelled
+total directly. For each of the $2^{15}$ graphs on six vertices record
+the mask $t$ of its triangles. A subset sum transform counts graphs
+with $t\subseteq\overline h$ for each of the $2^{20}$ possible old
+masks $h$. Summing over the tetrahedron-free $h$ counts each labelled
+seven-slot graph once. The check also takes the minimum mask over
+all orders of every supplied representative, checks distinct minima,
+counts the automorphisms by returning orders and sums the orbit
+sizes. Equality with the labelled total proves completeness. In the
+second implementation coefficient evaluation uses the same exhaustive
+permutations, independent of the reductions by symmetry in the first.
+
+For discovery we used a working set of hosts with large ratios,
+prices from negative eigenvectors as in the cutting-plane approach
+of Lidick\'y and Volec~\cite{LV}, and simultaneous changes of the
+individual factor entries. We linearized the active scores, moved
+the factors, recomputed the quadratic terms and inserted newly
+violated hosts. Both the active set and the Hessian tests were
+refitted repeatedly. Rounding the factors themselves preserves
+positivity. Neither optimality of the search nor any floating-point
+estimate enters the bound.

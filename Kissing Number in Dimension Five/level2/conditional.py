@@ -156,6 +156,14 @@ def assemble(opt):
             extra.add(Z)
             B+=W;meta+=list(m1.items())
             del Z
+    if getattr(opt,'links',''):
+        import links
+        for spec in opt.links.split(','):
+            label,d=spec.split(':')
+            Z,W,m1=links.make(X,N,v,label,int(d),R.n+extra.shape[1])
+            extra.add(Z)
+            B+=W;meta+=m1
+            del Z
     if getattr(opt,'buckets',False):
         from grid import columns
         bucket,t=columns([np.empty((0,0)),np.empty((0,1)),np.empty((0,3)),X],v,N)
@@ -286,6 +294,7 @@ def parser():
     p.add_argument('--integer',default='')
     p.add_argument('--lens',default='')
     p.add_argument('--flags',default='')
+    p.add_argument('--links',default='')
     p.add_argument('--tensor',type=int,default=0)
     p.add_argument('--buckets',action='store_true')
     p.add_argument('--radials',type=int,default=0)

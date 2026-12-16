@@ -1,0 +1,178 @@
+\section{A finite bound in the presence of directed squares}\label{sec:finite}
+
+Write $T(N)$ for the number of distinct edges in the cyclic construction
+on three parts whose sizes differ by at most one. The following finite
+form applies even if the orientation has induced directed four-cycles
+and the omitted triples are chosen arbitrarily to meet them.
+
+\begin{theorem}\label{th:finite}
+Suppose the edges of a tetrahedron-free three-graph on $N$ vertices
+are all allowed by an oriented graph in the sense of
+Theorem~\ref{th:oriented}. Its edge count is at most $T(N)$ if
+either of the following holds.
+\begin{enumerate}
+\item The underlying graph of the orientation is complete multipartite,
+with any number of parts, and $N$ is arbitrary.
+\item The underlying graph is arbitrary and $N\ge1\,500\,001$.
+\end{enumerate}
+\end{theorem}
+
+The Goldbach Research project~\cite{gold} records a Lean proof of
+$2T(3n)=n^2(5n-3)$ as an upper bound on twice the number of triples
+of the full rule for orientations without induced directed squares.
+Its statement has no size threshold. We use our hitting estimate
+to allow directed squares with omissions. We retain the convenient
+integer cost $(n-b)(n-b-1)$ used also in the Goldbach development.
+
+\subsection{Integer out-degrees}
+Write $m=N/3$, $n=\lfloor m\rfloor$, $f=m-n$, $g=1-f$. Let $e$
+count actual edges, $M$ count omitted allowed triples of distinct
+vertices, and let $b_i$ be the integer out-degrees. Write
+$\Delta=N^2/3-\sum b_i$ and $G=\sum(n-b_i)(n+1-b_i)\ge0$.
+In the slot rule put back all allowed triples on repeated vertices.
+They cannot be part of an allowed tetrahedron, by the observation
+in Section~\ref{sec:oriented}. An arrow $i\to j$ gives the three
+orders of $iij$. Thus at uniform weights
+\[
+ N^3 p=6e+3\sum b_i,\qquad N^3 R=6M,\qquad
+ N^3 V=G-(1-2f)\Delta+Nfg.
+\]
+For $B_N=5N^3/9-N^2-3Nfg$, \eqref{eq:globaliso} becomes
+\begin{equation}\label{eq:finiteidentity}
+        6e-B_N=6g\Delta-N^3D_0-3G-6M .
+\end{equation}
+Direct counting in the balanced cyclic construction yields
+$6T(N)=B_N+c_k$ where $k=N-3n$ and
+$(c_0,c_1,c_2)=(0,10/9,8/9)$. It suffices throughout to obtain a
+strict upper bound of $c_k+6$ on the right of \eqref{eq:finiteidentity}.
+
+We need the following strengthening of Lemma~\ref{lem:squares} at
+integer degrees. In a bipartite tournament of order at least $2j+1$,
+where $j\ge1$ is an integer, let $r_i$ be its out-degrees and $M'$ the
+number of selected directed two-paths meeting all directed squares.
+Then
+\begin{equation}\label{eq:finitebip}
+ \sum_i(j-r_i)_+(j+1-r_i)_+ +2M'
+ \ \ge\ X_j:=\frac49(j+1/4)^3-\frac{2j^2+2j}{16}.
+\end{equation}
+While there are more than $2j+1$ vertices, delete any vertex receiving
+no arrow from a vertex of out-degree at most $j$, provided one exists.
+The left side cannot increase, and paths surviving deletion still hit
+every remaining square. At termination there are at most $2j^2+2j$
+vertices of out-degree at most $j$. This is clear if the order has
+dropped to $2j+1$. Otherwise, if their counts on the two sides are
+$u\ge v$, we have $uv\le j(u+v)$ by counting arrows between them,
+so $v\le 2j$. Moreover every vertex on the side with $u$ such vertices
+receives an arrow from the other $v$, so $u\le jv\le2j^2$.
+
+Now apply Lemma~\ref{lem:squares} with unit weights and $d=j+1/4$.
+For $r_i<j$, the integer cost pays at least $(j+1/4-r_i)^2$.
+For $r_i>j$ both positive-part costs are zero. Only vertices with
+$r_i=j$ need $1/16$ extra, proving \eqref{eq:finitebip}.
+
+\subsection{A complete multipartite orientation}
+Assume $N\ge5$, since smaller orders are immediate. Denote the part
+sizes by $s_i$ and the two largest by $a\ge b$, padding with zeros.
+Then
+\[
+ 2\Delta=\sum_i s_i^2-N^2/3,\qquad
+ N^3D_0=2N^3/9+\sum_i(s_i^3-Ns_i^2).
+\]
+If $a+b\le 2m$, the last expression is nonnegative by the proof of
+Theorem~\ref{th:multipart}, and $\Delta\le0$ for $a\le m$. Otherwise
+write $a=m+t$ in this case, so $b\le m-t$. The same proof gives
+$N^3 D_0\ge m(m+t)t$, while
+$2\Delta\le a^2+(N-a)b-N^2/3\le t(2t-m)$.
+This suffices because $3(2t-m)\le m(m+t)$ on $0\le t\le m$
+when $m\ge 5/3$.
+
+Suppose $a+b>2m$. Put $c=N-a-b$, $d=m-c=j+f$ with $j=n-c\ge0$,
+and $h=a-b$. Merging the remaining parts into a single part of size
+$c$ can only increase $\Delta$ and decrease $D_0$.
+In the resulting scalar expression we have
+\[
+   6g\Delta-N^3 D_0\ \le\
+       \tfrac94 g d^2+\tfrac34 d^3+\tfrac34(g-d)h^2 .
+\]
+For $j\ge1$, apply \eqref{eq:finitebip} between the two largest parts.
+Their combined size exceeds $2j$. At their vertices $b_i\le c+r_i$,
+so $G+2M\ge X_j$. Dropping the nonpositive $h^2$ coefficient leaves
+the following upper bounds on $6e-B_N$.
+\[
+\begin{array}{c|rrr|r}
+ k & j=1& j=2& j=3& j=4\\\hline
+ 0&55/48&33/16&-37/48&-521/48\\
+ 1&373/144&685/144&457/144&-815/144\\
+ 2&533/144&953/144&833/144&-331/144
+\end{array}
+\]
+Each row is the cubic $\frac94 g(j+f)^2+\frac34(j+f)^3-3X_j$.
+Its first three forward differences at $j=4$ are strictly negative
+in all rows, so it stays negative thereafter. The entries are
+strictly less than $c_k+6$.
+
+When $j=0$, we have $f>0$. For $f=2/3$ the coefficient of $h^2$
+is nonpositive and the constant is $5/9$. For $f=1/3$ the coefficient
+is $1/4$. If $b\ge c=n$, then $h\le1$. If $b<n$, the merging step
+decreased $N^3D_0$ by at least
+\[
+ (N-2c)\left(c^2-\sum_{i>2}s_i^2\right)
+ \ge(n+1)n(n-b)\ge(h^2-1)/4,
+\]
+using $c^3-\sum_{i>2}s_i^3\le 2c(c^2-\sum_{i>2}s_i^2)$ and
+$h=2n+1-2b$. In either case the bound is at most $4/9$.
+This completes the first part.
+
+\subsection{Arbitrary orientations at large orders}
+Choose a pair of an orientation and a tetrahedron-free allowed
+subgraph with the largest possible number of edges on $N$ vertices.
+This number is at least $T(N)$. The ordinary degrees differ by at
+most $N-2$. Indeed one may replace a vertex of minimum degree by a
+clone of one of maximum degree, omitting triples containing both.
+The resulting graph is still allowed and tetrahedron-free. At most
+$N-2$ triples of the maximum-degree vertex contain the replaced
+vertex. Hence
+\[
+ p_i\ge 6T(N)/N^3-2/N
+ \ge5/9-3/N-2/(3N^2)>5/9-2\cdot10^{-6}.
+\]
+Use the partition and local bounds proved in Section~\ref{sec:partition}.
+Write $a\ge b\ge c$ now for the three integer part sizes, with
+$d=m-c,\ j=n-c,\ h=a-b$. Let $D$ denote the probability of disagreement
+in Theorem~\ref{th:orientstable}. If it is zero the first part applies.
+
+For clarity we explain the integer version of the editing estimate.
+In \eqref{eq:editcycle} use counting measure, replace $d$ by $j$ in
+the left side, and use $3G+6M$ for the variance and omissions.
+In the completed bipartite tournament the cross out-degree is $r_i$.
+At a vertex of either large part with internal out-degree $h_i^+$,
+\[
+  (j-r_i)_+^2
+   \le (n-b_i)(n+1-b_i)+2 h_i^+(j-r_i)_+ .
+\]
+This follows from $b_i\le c+r_i+h_i^+$ and integrality.
+Apply Lemma~\ref{lem:squares} directly at $j$. The path charges are
+unchanged, since $j\le d$, and
+$(j-r_i)_++\min(b/2,r_i)\le\max(d,b/2)$, with the analogous inequality
+for the other side. Using three fifths of this estimate and exactly the
+same error coefficients as in Section~\ref{sec:pay} gives
+\[
+ N^3D_0+3G+6M\ge
+ -\tfrac34 d^3+\tfrac34d h^2+\tfrac45 j^3+.015N^3D .
+\]
+Also $2\Delta\le (3d^2+h^2)/2+N^2D$. Thus \eqref{eq:finiteidentity}
+has right hand side at most
+\[
+ -d^3/20+\tfrac{12}5d^2+\tfrac34(g-d)h^2
+              -(.015N-3)N^2D,
+\]
+by $j^3\ge d^3-3fd^2$. The first two terms together are at most
+$4096/5$, by subtracting them from this value to get
+$(d-32)^2(d+16)/20$. If $d<1$ we may use $h\le3d$ and the first
+three terms are less than ten. Finally $N^2D\ge2$, so the displayed
+quantity is negative. This proves the second part. \hfill$\square$
+
+The script \texttt{oriented/finite.py} checks the scalar calculations
+exactly, and also tests \eqref{eq:finitebip} by minimizing the hitting
+family on all bipartite tournaments with side sizes $(2,3),(3,3)$,
+$(3,4),(3,5),(4,4)$.

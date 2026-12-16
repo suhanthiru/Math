@@ -1,0 +1,137 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,graphicx,fancyhdr}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{22,56,83}
+\definecolor{accent}{RGB}{14,101,98}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdftitle={Conditional second variation and the Turan density of the tetrahedron}}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}TUR\'AN DENSITY OF THE TETRAHEDRON}
+\fancyhead[R]{\small\color{ink}RESEARCH NOTE}
+\fancyfoot[L]{\small\color{ink}December 2026 \quad / \quad Research draft}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\K}{K_4^{(3)}}
+\newcommand{\E}{\mathbb E}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\setcounter{tocdepth}{1}
+\input{extension/notes/certdata}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\bfseries\color{accent}EXTREMAL COMBINATORICS \hfill DECEMBER 2026}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{0.9pt}}
+\begin{flushleft}
+{\LARGE\bfseries\color{ink}Conditional second variation and the Tur\'an\\[4pt]
+density of the tetrahedron\par}
+\medskip
+{\large A seven-slot certificate and sharp results under structural hypotheses\par}
+\end{flushleft}
+\noindent\textbf{Abstract.}
+We obtain a computer-assisted upper bound of $\certceil$ for the
+ordinary Tur\'an density of the tetrahedron. The calculation uses
+rational Gram factors, degree stationarity and second variations
+along conditionally averaged directions. On at most seven colours we
+prove the conjectured sharp bound $5/9$ for all multiset rules and
+classify equality. For arbitrarily many colours we prove a quantitative
+bound when every accepted triple has neither an isolated vertex nor
+a source of out-degree two in an auxiliary oriented graph. Induced
+directed squares are permitted if edges are omitted to prevent
+tetrahedra. The equality cases have an ordered layer structure.
+We also give sharp results for several perturbations that allow
+internal triples. None of the structural hypotheses is assumed in
+the seven-slot certificate.
+
+\bigskip
+\noindent\textbf{Scope and dependencies.}
+The unresolved step is to obtain $5/9$ on unbounded supports with
+no auxiliary assumption. The orientation theorem is independent of
+the seven-slot computation. The lower bound and all normalization
+conventions are in Section~\ref{sec:start}. Section~\ref{sec:universal}
+contains the unrestricted upper bound, and Section~\ref{sec:seven}
+the bounded-colour classification. Sections~\ref{sec:squares}--\ref{sec:finite}
+treat directed pairs. Sections~\ref{sec:reference}--\ref{sec:corecover}
+study the equality structure and its links. The final group of
+sections treats perturbations by internal and backward triples.
+
+\medskip
+This research draft supplies integer checks for its computational
+claims. The arguments have not undergone independent peer review.
+Selected calculations have been formalized in Lean. The proofs combine
+ordinary mathematical arguments with separately specified finite
+checks. We make no priority claim.
+
+\medskip
+Jeong et al.~\cite{J,repo} give an exact seven-vertex certificate and
+a Lean development. Lidick\'y and Volec~\cite{LV} report a numerical
+cutting-plane solution. Correia~\cite{C} gives a further exact
+certificate and checker, used here as input. Our earlier replay
+note in the project directory documents the baseline computations.
+In the separate oriented problem we compare to
+Razborov~\cite{razFDF} and to the theorem recorded by Goldbach
+Research~\cite{gold}. We inspected the latter statement without
+locally rebuilding that Lean project.
+
+\clearpage
+\tableofcontents
+\clearpage
+\input{extension/notes/baseline}
+\input{extension/notes/universal}
+\input{extension/notes/seven}
+\input{extension/notes/apex}
+\input{extension/notes/cycles}
+\input{extension/notes/oriented}
+\input{extension/notes/partition}
+\input{extension/notes/orientfinish}
+\input{extension/notes/layers}
+\input{extension/notes/finite}
+\input{extension/notes/balanced}
+\input{extension/notes/sync}
+\input{extension/notes/rigidity}
+\input{extension/notes/layerlinks}
+\input{extension/notes/layerapex}
+\input{extension/notes/localize}
+\input{extension/notes/corecover}
+\input{extension/notes/palette}
+\input{extension/notes/cover}
+\input{extension/notes/cliques}
+\input{extension/notes/shadow}
+\input{extension/notes/unlimited}
+\input{extension/notes/receiver}
+\input{extension/notes/reserve}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{C} T. Correia, \emph{An Exact Seven-Vertex Upper Bound Below
+0.557305 for Tur\'an's Tetrahedron Problem}, Zenodo, version 1.0,
+16 December 2026. \url{https://doi.org/10.5281/zenodo.25262954}.
+\bibitem{J} G. Jeong, S. Park, S. Im, J. Lee and H. Yang,
+\emph{A New Upper Bound for the Tur\'an Density of the Tetrahedron},
+2 October 2026. \url{https://arxiv.org/abs/2609.27495v2}.
+\bibitem{repo} G. Jeong et al., \emph{tetrahedron-turan}, October
+certificate, source and Lean verification records.
+\href{https://github.com/taeyool/tetrahedron-turan/tree/28b83b6f215cb886d2abdc89b33fdae3f17a7e3f}{GitHub, revision \texttt{28b83b6}}.
+\bibitem{LV} B. Lidick\'y and J. Volec,
+\emph{Solving Large SDPs from Flag Algebra Problems}, 24 October 2026.
+\url{https://arxiv.org/abs/2610.33850v1}.
+Supplementary material at \url{https://lidicky.name/pub/lpsdp/}.
+\bibitem{S} M. Simonovits, \emph{Paul Tur\'an's influence in combinatorics},
+\url{https://www.renyi.hu/~miki/Sim_TuranInflu.pdf}.
+\bibitem{T} P. Tur\'an, \emph{On an extremal problem in graph theory}
+(in Hungarian), Mat. Fiz. Lapok \textbf{48} (1941), 436--452.
+\bibitem{razFDF} A. A. Razborov, \emph{On the Fon-der-Flaass
+interpretation of extremal examples for Tur\'an's $(3,4)$-problem}.
+\url{https://arxiv.org/abs/1008.4707}.
+\bibitem{gold} Goldbach Research, \emph{Target Fon-der-Flaass
+Conjecture}, Lean source, revision \texttt{22ca2c3}.
+\href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/22ca2c3bb80ef1401a2a11b2cb40a7f6d93642c7/lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture.lean}{Pinned theorem statement}.
+\end{thebibliography}
+\end{document}

@@ -283,7 +283,7 @@ For each $b'$ take the maximum of this bound and the visitor's table entry. Add 
 
 The current program also uses the [degree bound on a clique](clique-degrees.md), [extra group and label tests](finite-extra.md), and the [opposite-direction bounds](oriented.md). These are additional necessary conditions. Apply the bound on the private cliques before choosing the pivot excesses and again after fixing them. In the recursion check the available partner incidences, run the single-row and transfer tests, and reduce the miss ceilings using both directions of assignment. With the new ceilings repeat the single-row and matching tests, try the deletion of centers by partner type, then use the transfer and prefix calculations of Section 5. In the prefix calculation one can stop increasing $b'$ once none of the table entries uses the protected-payment bound to improve the charge. That bound is nonincreasing and $b'$ itself is added to the cost.
 
-From this directory run `python -B verify_finite.py 25 26 27` with Python 3.10 or newer and a recent stable Rust compiler supporting integer square root. The Python driver generates all the order and degree tests. It compiles the row test into a temporary directory with overflow checks enabled, and the Rust program reads the parameters from standard input. An unresolved case stops the verification. The induction is justified by the graph arguments, so reproducing a run checks only the stated integer calculation.
+From this directory run `python -B verify_finite.py 25 26 27 28` with Python 3.10 or newer and a recent stable Rust compiler supporting integer square root. The Python driver generates all the order and degree tests. It compiles the row test into a temporary directory with overflow checks enabled, and the Rust program reads the parameters from standard input. An unresolved case stops the verification. The induction is justified by the graph arguments, so reproducing a run checks only the stated integer calculation.
 
 The six pivot counters count deficit lists reaching row construction, lists after the first price tests, full pivot assignments reached, assignments passing the first incidence checks, assignments entering the directed-count tests, and assignments reaching the second pass on the rows. The current eight trace counters count joint row choices at successive stages.
 
@@ -294,7 +294,7 @@ The six pivot counters count deficit lists reaching row construction, lists afte
 5. Those passing the group tests and second one-row check.
 6. Those passing variable matching on the revised miss bounds.
 7. Those passing the test with one possible center per group.
-8. Those passing both the preliminary and the more precise transfer calculations.
+8. Those passing the transfer calculations. In the revision for order 29, the [shifted cover](shifted.md) is also required here and the updated version of [variable matching](variable-matching.md) is used in stage 6.
 
 The counts depend on which tests are enabled and the order in which they run.
 
@@ -319,3 +319,12 @@ The older implementation in this run used seven trace counters. Its last four st
 ```
 
 These totals come from the seven-counter revision. All three orders passed. At 27 colors the five choices left over after the more precise transfer test were excluded by the group and label argument in [the extra tests](finite-extra.md).
+
+## Recheck at 28 colors
+
+The eight-counter run at order 28 passed all 35 parameter sets. There was no Python general case. This run used variable matching and did not require the shifted cover or the later improvement to the threshold using the group test.
+
+```
+Pivot counts    84774  7949  880298  878132  869672  768709
+Trace counts    63041355 27766314 16286098 4638455 3657046 3213116 3213052 0
+```

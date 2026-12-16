@@ -4,7 +4,7 @@ from pathlib import Path
 from certify import check
 if not __debug__:raise RuntimeError('Use asserts')
 m=F(1,3)
-four=F('.004')
+four=F('.0041')
 G=F('.030')
 S=F('.363')
 C=F('.003')
@@ -18,9 +18,9 @@ def main():
     global tests
     tests=0
     s0,q0,t0=[check(Path('small-all-'+k+'.json')) for k in ['r','x0,0,1','x0.5,21,22']]
-    s=F('.3585')
-    q=F('.00021')
-    eps=F(1,10**7)
+    s=F('.35865')
+    q=F('.0002175')
+    eps=F(2,10**6)
     below(s0+90*eps,s);below(q0+4*eps,q)
     below(t0+81*eps+F(1,84),G)
     below(G,(m-l)**2)

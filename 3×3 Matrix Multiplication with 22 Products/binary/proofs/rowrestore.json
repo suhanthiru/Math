@@ -1,0 +1,29 @@
+{
+ "seeds": "b2c8e710551d4fa119c5eeaf23907a92b53955d9b90323a365f8b7bf74f46db7",
+ "classification": [
+  "0 tested [(17, 6003), (18, 888), (19, 228), (20, 39), (21, 3)] accepted [((17, 3), 87), ((17, 4), 9), ((18, 4), 69)]",
+  "1 tested [(17, 5491), (18, 541), (19, 97), (20, 13), (21, 1)] accepted [((17, 3), 50), ((17, 4), 3), ((18, 4), 23)]"
+ ],
+ "output": [
+  "0 17 Census { sets: 96, dirs: 300, projs: 300, consistent: 300, assignments: 41568, matchable: 12438, full: 63372, flips: 146868, hash: 16961817066324507463 }",
+  "0 18 Census { sets: 69, dirs: 1656, projs: 423936, consistent: 0, assignments: 0, matchable: 0, full: 0, flips: 0, hash: 0 }",
+  "1 17 Census { sets: 53, dirs: 124, projs: 124, consistent: 124, assignments: 55040, matchable: 6486, full: 22554, flips: 48898, hash: 6781240767440745511 }",
+  "1 18 Census { sets: 23, dirs: 552, projs: 141312, consistent: 0, assignments: 0, matchable: 0, full: 0, flips: 0, hash: 0 }",
+  "done full=true"
+ ],
+ "work": "a8a3e0e5e5ff3336b426c6ad907bb7b7ba31187b2d210d79dfe66bd51b6c40c3",
+ "cross": {
+  "projections": {
+   "sets": 92,
+   "dirs": 2208,
+   "projs": 565248,
+   "first obstruction at 0": 500584,
+   "first obstruction at 1": 56088,
+   "first obstruction at 2": 8576
+  },
+  "controls": [
+   "0 63372 146868 e973a6b9b904be05c1a6979072c1a44df2847c6be678dc07c725f7b1c77139f5",
+   "1 22554 48898 2d3a628742d21cdd00fe2781275f0cef4e6cd68499ea59dd951205bb11e697f7"
+  ]
+ }
+}

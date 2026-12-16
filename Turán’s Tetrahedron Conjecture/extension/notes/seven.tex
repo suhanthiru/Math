@@ -1,0 +1,252 @@
+\section{Seven colours with arbitrary repeated types}\label{sec:seven}
+\begin{theorem}[Computer-assisted]\label{th:seven}
+Every admissible template on at most seven colours satisfies
+$p(x)\le p_*$ for all probability laws. Up to deleting zero weights,
+merging twins and relabelling, equality holds precisely for
+\begin{enumerate}
+\item the uniform cyclic three-colour rule, or
+\item the six-colour rule with two layers of opposite signs and
+masses $t,1-t$, $0<t<1$, split equally among the three classes in each.
+\end{enumerate}
+Thus the maximum is $p_*$ exactly when the template contains a cyclic
+core, and every equality law is a mixture of uniform laws on such cores.
+\end{theorem}
+Here a \emph{cyclic core} consists of colours $0,1,2$ with the cyclic
+arrows and the rainbow triple. We also use its name for its uniform
+law. To give a literal specification of the second rule, write $ij$
+for an arrow and $ijk$ for a rainbow triple. One labelling has
+\[
+\begin{array}{rl}
+\text{arrows}&02,\ 03,\ 12,\ 14,\ 24,\ 25,\ 31,\ 35,\ 40,\ 43,\ 50,\ 51,\\
+\text{rainbow}&012,\ 013,\ 123,\ 014,\ 024,\ 134,\ 234,\\
+&025,\ 125,\ 035,\ 235,\ 045,\ 145,\ 345.
+\end{array}
+\]
+The two cores are $025$ and $134$. The full ordered-layer convention
+is given in Corollary~\ref{cor:orientlayers}. The two-layer segment
+is admissible by direct testing, with both mixed trilinear values on
+the two core laws equal to $15/27$. Its vertices are pairwise
+different as links. The six-colour construction has classical
+precedents in work of Brown and Kostochka, discussed by
+Simonovits~\cite[p.~41]{S}. The subject here is classification
+on a prescribed number of colours.
+
+\subsection{Common proof rules}
+Suppose a counterexample uses as few positive colours as possible.
+Enlarge the template on those colours to an inclusion-maximal
+admissible one, then maximize over all laws. The maximizing law $x$
+is positive by minimality. By Lemma~\ref{lem:hessian}, with
+$D_{ijk}=5-9A(i,j,k)$,
+\[
+ D(e_i,x,x)<0,\qquad D(v,v,x)>0 \quad (|v|=0,\ v\ne0).
+\]
+We use the same tests later at a positive equality point, with the
+first value zero and the second nonnegative. At equality maximality
+also holds once the upper bound has been proved.
+
+An \emph{anchor} is a core $W$ and a partition into three groups,
+one member of $W$ in each, such that
+\[
+ L_{ij}=\sum_{a\in W}A(a,i,j)\le 2-\mathbf1_{\{i,j\text{ in the same group}\}}
+\]
+including $i=j$. At any positive stationary law,
+$3p=\sum_{ij}x_ix_jL_{ij}\le 2-\sum_h s_h^2\le5/3$ where the $s_h$
+are the three group masses. At equality all pair bounds are tight
+and $s_h=1/3$. In particular $A(W,W,i)=p_*$ for every $i$.
+We call a core with this last property \emph{stationary on the
+support}. For every core and any colour $i$, even outside that core,
+$9A(W,W,i)\le5$. Indeed if $r$ vertices of $W$ send arrows to $i$,
+at most $\min(2,3-r)$ distinct pairs in $W$ complete $i$, by the
+tetrahedron and out-fork restrictions. This also follows directly
+when $i\in W$. Equality requires $r=1$.
+
+A second test covers the nonnegative orthant by a tree of cones.
+Start with unit rays. To split on distinct rays $a,b$ replace $a$
+by $a+b$ in one child and $b$ by $a+b$ in the other. Subtracting
+the smaller of their two coefficients proves coverage. On any one
+cone with generating rays $r_i$, either of the following suffices.
+\begin{enumerate}
+\item For a unit vector or a current ray $u$, all $D(u,r_i,r_j)$
+are nonnegative and all $D(u,r_i,r_i)$ positive. Then $D(u,x,x)>0$
+for nonzero $x$ in the cone.
+\item For some $v=e_i-e_j$ with $i\ne j$, $D(v,v,r_a)\le0$ for
+every ray. This contradicts strict second variation.
+\end{enumerate}
+Floating-point scores choose a subdivision only. A different choice
+is harmless if all leaves are certified.
+
+\subsection{The induction through six colours}
+For clarity we include the basis of the seven-colour calculation.
+The verifier \texttt{split/check.cjs} reads the cone trees in
+\texttt{split/cones.txt.gz}. It rebuilds the forms at the leaves
+and checks anchors. Independently it enumerates the rainbow masks,
+takes orbits of the tetrahedron-free ones, and enumerates maximal
+cliques in the compatibility graph on the possible arrows. Two
+arrows are incompatible precisely if they are opposite or would give
+a forbidden out-fork on an accepted rainbow triple. Check for every
+omitted rainbow triple that adding it is impossible. Taking all
+permutations from the supplied records to each rainbow representative
+gives exactly this same list of arrow masks. Ray lengths are at most
+$10^4$ by a checked guard, so the contractions are integers of
+absolute value at most $5\cdot10^{12}<2^{53}$, including partial sums.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Colours & Labelled maximal & Records & Anchors & Tree nodes\\
+\midrule
+1&1&1&0&1\\
+2&2&1&0&3\\
+3&11&3&1&4\\
+4&224&13&4&41\\
+5&27\,589&274&88&6\,400\\
+6&29\,099\,574&43\,752&11\,335&5\,529\,187\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This proves the bound through six colours. At equality, a curvature
+leaf gives a constant segment with two smaller endpoints, by
+Lemma~\ref{lem:hessian}. For an anchor with more than three colours
+take the line through $W$ and $x$. Both mixed coefficients are $p_*$
+by stationarity and tightness, so the line is constant. Extend from
+$W$ past $x$ to the boundary. At three colours equality already forces
+the uniform law on the core. Induction therefore expresses each
+equality law as a mixture of core laws covering its support.
+
+In fact we can take these cores pairwise compatible, meaning that
+both mixed coefficients for each pair equal $p_*$. On all records
+covered by cores, \texttt{split/classify.py} verifies the following
+integer tests, by comparing counts of ordered triples to $15$ out
+of $27$. For a tree record, if $U,V$ are compatible cores and $W$
+is any core, then $A(U,V,W)\le p_*$. For an anchor record with
+anchor $W$ the same holds for compatible $U,V$ with
+$A(W,W,U)=A(W,W,V)=p_*$. Apply induction to the segment endpoints.
+On a tree segment expand the two mixed coefficients using the
+endpoint mixtures. Every term is bounded by $p_*$ and their average
+is $p_*$. In particular the terms using a core twice show compatibility
+across the endpoints. On an anchor segment with other endpoint $y$,
+$A(W,W,y)=p_*$ first forces $A(W,W,U)=p_*$ for each used core of $y$.
+Expand $A(W,y,y)$ to obtain $A(W,U,U)=p_*$ by the second test.
+
+Thus $A(U,U,x)=p_*$ for every used core $U$. The individual upper
+bound at every colour and positivity of $x$ force each such core to
+be stationary. In orders one through six, the respective numbers of
+records covered by stationary cores are $0,0,1,1,2,5$. The checker
+identifies eight records as cyclic refinements by comparing every
+entry. In the remaining one it verifies the displayed six-colour
+rule, which has precisely the two indicated stationary cores. This
+also proves the asserted weight classification through six.
+
+\subsection{Exhaustion at seven}
+The program \texttt{templates/prove.cpp} enumerates the directed
+pairs first, permitting a nonarrow. It canonizes the $3^{15}$
+six-colour possibilities under $S_6$, giving $21\,480$ bases.
+For each, attach one colour in each orbit of its $3^6$ possible
+incidences under the base automorphisms. Among the seven possible
+deletions retain the least key consisting of the canonical base and
+the least attachment in those coordinates. Ties correspond exactly
+to the images of the distinguished colour under automorphisms.
+Multiplying their number by the attachment stabilizer gives the
+automorphism order. The $2\,142\,288$ retained arrow systems have
+total orbit size $3^{21}$.
+
+Start with every rainbow triple allowed by the arrows. Each missing
+arrow without its opposite must be blocked by a retained rainbow that
+would have an out-fork after the addition. In particular a unique
+possible witness is forced. At the first remaining tetrahedron branch
+on which of its unfixed triples is the first omitted one, keeping
+earlier ones fixed. At a leaf check all blocking requirements, and
+that every allowed but omitted rainbow would create a tetrahedron.
+This enumerates each maximal extension of these labelled arrows once.
+We obtain $81\,768\,143$ records, of which $13\,600\,110$ have an
+anchor. Weighting the extensions by the orbit size of the arrows
+gives $398\,344\,168\,371$ labelled maximal templates.
+
+The independent program \texttt{templates/rainbow.cpp} starts from
+the seven-slot census of Section~\ref{sec:universal}. For each host
+it selects an out-neighbour set at each colour, checking independence
+in its link, incompatibility of opposite arrows and maximality under
+each single addition. The $262\,966$ productive rainbow classes give
+$88\,330\,477$ extensions. Weighting instead by the orbit size of
+the rainbow host gives the same labelled total. These two record
+counts need not agree because the two searches quotient different
+parts of the data.
+
+\subsection{Closing the cones}
+The other $68\,168\,033$ records go to the cone search. Its integer
+updates store $D(r_i,r_j,e_a)$ and the pair curvature tests. The ray
+length limit of $10^4$ bounds quadratic entries by $5\cdot10^8$ and
+trilinear entries by $5\cdot10^{12}$, within the corresponding signed
+$32$- and $64$-bit ranges. Including partial searches the run visits
+$44\,991\,960\,889$ nodes. On exceeding a resource limit the entire
+record passes to \texttt{templates/finish.py}, which checks the
+per-base counts and resolves all $35$ deferred records from scratch.
+The extra tests are as follows.
+\begin{enumerate}
+\item In $23$ records a rational probability vector $y$ gives
+$\sum_a y_a A(i,a,a)=1/3$ for each $i$ and
+\[
+ A(i,j,y)+\sum_a y_a A(i,a,a)A(j,a,a)\le 2/3
+\]
+for all $i,j$, strictly for at least one pair. Average against $x_i x_j$
+and use the mean square bound on the second summand. For a positive
+stationary $x$ the result is $p(x)<p_*$. See also
+Theorem~\ref{th:reference}.
+\item In seven records $Q_{ij}=D(i,j,y)$ is positive semidefinite
+for a rational probability law $y$, by exact successive Schur
+complements with zero rows required at zero pivots. Then
+$5-9p=x^{\mathsf T}Qx\ge0$. Equality requires $Qx=0$. Enumerating
+independent columns of the linear system $Qx=0$, $|x|=1$, gives
+all nonnegative basic solutions. In each case some coordinate is
+absent from their union, excluding positive equality.
+\item Five records use another cone tree, allowing also $u=e_i-e_j$
+in the degree test since $D(u,x,x)=0$. When all coefficients are
+nonnegative, equality excludes each ray with positive diagonal
+coefficient. If the surviving rays cannot cover all coordinates,
+this suffices to exclude a positive solution.
+\end{enumerate}
+These checks complete the upper bound at seven.
+
+\subsection{All seven-colour equalities}
+At a curvature leaf giving equality, setting either of the two involved
+coordinates to zero by a transfer gives an equality law on six colours.
+Both smaller supports must therefore be covered by cores stationary
+there. There is no record surviving this necessary test for a closing
+pair, including in the five deferred tree records.
+
+There are $5215$ anchors tight on all pairs. For a positive equality
+law, extend the constant line from $W$ through $x$ as before. The
+boundary law $y$ drops a nonempty subset of $W$ and no other colours.
+It is still balanced in the anchor groups. Its remaining support is
+covered by cores stationary there, by the preceding classification.
+These tests and coverage of the full template by cores retain $60$
+records.
+
+We show that the full support must also be covered by cores stationary
+on \emph{all seven} colours. Each colour has exactly one predecessor
+in $W$, since $A(W,W,i)=p_*$. Colours with the same predecessor cannot
+use that predecessor to complete their pair because of the out-fork.
+They cannot use both other members either, since their pair in $W$
+is present in both links and would give a tetrahedron. Hence they
+are in the same anchor group by tightness. The three members of $W$
+show these groups coincide with the predecessor partition.
+
+If $y$ is a cyclic refinement, intersect its three classes with the
+anchor groups. The matrix of cell masses multiplied by three is doubly
+stochastic. Decompose into permutation matrices, then choose individual
+colours in the occupied cells. This expresses $y$ as a mixture of
+cores $U$ meeting each anchor group once. If $y$ has the exceptional
+six-colour form, two members of $W$ survive. Each sends one arrow to
+each of its two stationary cores, by the displayed table. Thus both
+cores meet all three predecessor groups. In either case for each
+used $U$ the tight pair formula gives $A(W,U,U)=p_*$. The individual
+core bound forces $A(a,U,U)=p_*$ at every $a\in W$, as already holds
+on the support of $y$. Together with $W$ this gives the asserted cover.
+
+Of the $60$ candidates, $53$ fail this test. The other seven are
+compared entry by entry after merging twins in
+\texttt{templates/finish.py}. Five reduce to the cyclic rule, two
+to the displayed six-colour rule. The weight classification follows
+by combining the weights of twins and using the lower-order result.
+This proves Theorem~\ref{th:seven}.
+\hfill$\square$

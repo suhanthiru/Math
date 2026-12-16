@@ -76,5 +76,6 @@ if __name__=='__main__':
     if which!='17':
         r=verify18(sys.argv[2]if len(sys.argv)>2 else Path(__file__).with_name('rowsets.txt'))
         assert (r['sets'],r['dirs'],r['projs'])==(92,2208,565248)
+        assert not r['unchecked']
     if which!='18':verify17()
 

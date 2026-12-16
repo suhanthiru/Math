@@ -1,0 +1,27 @@
+{
+ "id": 413,
+ "input": "e179abf7ca34f031f5d84313c428c69adf8dd45f8b4761a89ea05748771f5184",
+ "width": 64,
+ "limit": 23,
+ "probe_cutoff": 20,
+ "blocks": 864,
+ "sha256": "188721089faaac336b53565f5e6b77ab9e009e07c650ec3f2362503287cd5b9a",
+ "maxdim": 23,
+ "counts": {
+  "spaces": 55256,
+  "bases": 101851041,
+  "batches": 4889168,
+  "dimension": 111120151,
+  "calls": 67122104,
+  "raw": 7422037697,
+  "two": 13939312,
+  "roots": 2642524,
+  "mixed": 473757,
+  "balanced": 94743,
+  "slots": 1209577,
+  "tests": 15891871,
+  "exterior": 10964899,
+  "possible": 0,
+  "strict": 0
+ }
+}

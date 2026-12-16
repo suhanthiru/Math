@@ -44,6 +44,7 @@ check_cone_poly inputs/cone2.json
 check_cone inputs/cone3.json
 check_cone_poly inputs/cone3.json
 check_triangle
+check_purity
 check_uniform --independent --table
 check_threshold --arb --table
 check_field
@@ -68,6 +69,8 @@ check_conjugation
 check_score_example
 check_skew_curve
 check_triangle_examples
+check_purity_example
+purity_stress
 check_region
 flat_fisher
 check_reflections

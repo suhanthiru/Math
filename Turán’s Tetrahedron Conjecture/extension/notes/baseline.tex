@@ -1,0 +1,72 @@
+\section{A cubic on a probability simplex}\label{sec:start}
+Write $K=K_4^{(3)}$ and $p_*=5/9$. A template on a finite set $V$
+of colours is a symmetric array $A:V^3\to\{0,1\}$. It is
+\emph{admissible} if on any four slots, allowing repeated colours, at
+least one of the four triples has value zero. Thus $A(i,i,i)=0$.
+Write $i\to j$ if $A(i,i,j)=1$. Equivalently, besides the absence
+of monochromatic triples, admissibility requires
+\begin{enumerate}
+\item no two opposite arrows,
+\item $A(i,j,k)=0$ if $i\to j$ and $i\to k$ with $j\ne k$,
+\item no tetrahedron on four different colours.
+\end{enumerate}
+These are exactly the restrictions from multiplicities $2+2$,
+$2+1+1$, and $1+1+1+1$. We call a triple on three different colours
+a rainbow triple. With a coarser partition specified, rainbow refers
+instead to three different classes of that partition.
+
+Extend $A$ by trilinearity, identifying colours with basis vectors.
+For a probability law $x$ put $p(x)=A(x,x,x)$. A template gives
+a family of simple hypergraphs by substituting vertex classes for
+colours and testing triples of distinct vertices by $A$. Admissibility
+makes every member tetrahedron-free, and the limiting proportion of
+edges is $p(x)$ if class proportions tend to $x$. Conversely a simple
+tetrahedron-free hypergraph gives such a template, setting entries with
+repetitions to zero. Its uniform law has value $6e/N^3$ for $e$
+edges on $N$ vertices. The extremal proportion using $\binom N3$ as
+denominator is nonincreasing by averaging over vertex deletions.
+Consequently
+\[
+ \pi(K)=\sup_{A,x} p(x),
+\]
+and the supremum is unchanged on restricting to simple hypergraphs.
+
+The cyclic example~\cite{T} has three classes $A_0,A_1,A_2$, and
+accepts all rainbow triples and types $A_i A_i A_{i+1}$, with
+subscripts read modulo three. It satisfies the three restrictions
+directly. On parts of equal size $n$ it gives
+$n^3+3n\binom n2=n^2(5n-3)/2$ edges. The uniform law on three
+colours gives $15/27=p_*$. A \emph{cyclic refinement} replaces the
+three colours by arbitrary classes with this rule. Two colours are
+\emph{twins} if interchanging one occurrence for the other never
+changes the value of the array.
+
+\subsection{First and second variations}
+A law is \emph{stationary} on its support if $A(i,x,x)=p(x)$ for
+every $i$ of positive mass. This holds at every maximum on the
+simplex. Indeed all derivatives along differences $e_i-e_j$ on the
+support vanish, and the common degree is determined by averaging.
+Write $|u|=\sum_i u_i$ also for signed vectors.
+\begin{lemma}\label{lem:hessian}
+At such a maximum of value $p$, every signed vector $u$ supported
+on the positive coordinates satisfies
+\[
+                  A(u,u,x)\le p|u|^2 .
+\]
+If $|u|=0$ and equality holds, $p(x+tu)$ is constant throughout the
+feasible segment. In particular, at a maximum with the least number
+of positive coordinates the quadratic form $A(u,u,x)$ is strictly
+negative on nonzero redistributions of zero sum within the support.
+\end{lemma}
+\begin{proof}
+For $v=u-|u|x$, both signs of small $t$ are feasible in $x+tv$.
+Summing the two values gives $2p+6t^2 A(v,v,x)\le2p$.
+Use stationarity to expand $A(v,v,x)$. A remaining cubic term
+in a flat direction would be positive for one sign, which is
+impossible. Moving to an endpoint then reduces the support.
+\end{proof}
+
+The lemma gives information on the entire positive support. A
+sample of a bounded number of colours need not itself be stationary
+or maximizing on the induced template. This distinction is essential
+in passing from small templates to a universal bound.

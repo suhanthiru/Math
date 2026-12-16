@@ -134,6 +134,8 @@ struct Offer {
     p: I,
     fee: I,
     rank: I,
+    wt: I,
+    pd: I,
 }
 // A prefix of assigned points must jointly account for enough missing pairs.
 #[derive(Clone, Copy, Debug)]
@@ -669,6 +671,8 @@ fn row(s: &Front, i: usize, trips: &mut Trips, book: &mut Book) -> Vec<Vec<Offer
                                 vis: g.bill,
                                 p: ceiling,
                                 fee,
+                                wt: INF,
+                                pd: INF,
                                 rank: if count > d { misses[d as usize] } else { 0 },
                             });
                         }
@@ -1417,8 +1421,11 @@ fn extra_match(s: &Front, t: &[Offer], e: usize) -> bool {
                 w * (n + 2 * z - 1 - v),
                 if n + 2 * z > v { c.w0 } else { 0 },
             );
-            let q =
-                (floor - 1 - t[i].p - b(n + 2 * z) + tur(n + 2 * z, c.k)).div_euclid(z) - (w - v);
+            let full = min(
+                t[i].p + b(n + 2 * z) - tur(n + 2 * z, c.k),
+                t[i].wt + b(n + 2 * z) - b(n) - tur(2 * z, c.k),
+            );
+            let q = (floor - 1 - full).div_euclid(z) - (w - v);
             let q = if u == cap[i] { w } else { q };
             if q > prev {
                 variants.push((u, q));
@@ -1760,7 +1767,10 @@ impl Trace<'_> {
             }
         }
         self.hist[6] += 1;
-        if !prices(s, t, self.budget) || !exact_test(s, &updated, self.budget) {
+        if !shifted_cover(s, &updated, self.budget)
+            || !prices(s, t, self.budget)
+            || !exact_test(s, &updated, self.budget)
+        {
             return false;
         }
         self.hist[7] += 1;
@@ -2003,6 +2013,7 @@ fn actual_prefix(c: Case, d: I, v: I, keep: I, prices: &[Vec<I>], ceil_sum: I) -
         cur.fill(INF);
         cur[0] = 0;
         let mut seen = 0;
+        let mut charged = false;
         for row in prices {
             next.fill(INF);
             for (p, &fee) in row.iter().enumerate().take(high + 1) {
@@ -2012,6 +2023,7 @@ fn actual_prefix(c: Case, d: I, v: I, keep: I, prices: &[Vec<I>], ceil_sum: I) -
                     0
                 };
                 let cost = max(fee, owe);
+                charged |= owe > fee;
                 if cost >= best {
                     continue;
                 }
@@ -2027,6 +2039,9 @@ fn actual_prefix(c: Case, d: I, v: I, keep: I, prices: &[Vec<I>], ceil_sum: I) -
             bill = min(bill, max(cur[m], lower[m]));
         }
         best = min(best, 100 * b + bill);
+        if !charged {
+            break;
+        }
     }
     best
 }
@@ -2100,6 +2115,55 @@ fn exact_row(s: &Front, t: &[Offer], i: usize, hold: I) -> I {
         best = min(best, amount);
     });
     best
+}
+fn shifted_cover(s: &Front, t: &[Offer], budget: I) -> bool {
+    let c = s.c;
+    let w = c.w();
+    let k = c.k as usize;
+    let mut bill = 0;
+    for i in 0..k {
+        let u = t[i];
+        if u.c == 0 {
+            continue;
+        }
+        let d = s.d[i];
+        let v = s.v[i];
+        let mut base = v;
+        let mut mark = v;
+        for j in 0..k {
+            let cap = s.f[j] - t[j].c;
+            if i == j || cap <= 0 || 2 * c.a + s.v[j] + v <= c.g {
+                continue;
+            }
+            if s.d[j] == 0 {
+                if cap > c.w0 {
+                    mark = min(mark, max(0, w - d - c.a - cap));
+                }
+                continue;
+            }
+            base = min(base, max(0, w - d - s.d[j] - c.a - cap + 1));
+        }
+        let y = u.c;
+        let l = max(0, w - d + c.g - 2 * c.a);
+        let req = if y > d { max(c.w0, w * (y - d - 1)) } else { 0 };
+        let m = u.p;
+        let z = max(0, req - m);
+        let mut best = u.z * mark;
+        for a in 0..=min(l / 2, v) {
+            let p = min(a, max(0, m - u.pd));
+            // price for marks, other doubles, larger supports, and remaining cover
+            best = max(
+                best,
+                u.z * min(a, mark)
+                    + max(0, y - u.z - u.h) * min(a, base)
+                    + p
+                    + fractional_cost(y, z, l - 2 * a)
+                    - m,
+            );
+        }
+        bill += best;
+    }
+    bill <= budget
 }
 fn exact_test(s: &Front, t: &[Offer], budget: I) -> bool {
     let k = s.c.k as usize;
@@ -2397,6 +2461,7 @@ fn detailed_groups(s: &Front, t: &mut [Offer]) -> bool {
         }
         let mut ps = -INF;
         let mut qs = -INF;
+        let mut pd = -INF;
         parts(u.h, ng, c.k - 2, &mut |arr| {
             let g = arr.iter().take_while(|&&q| q == 0).count();
             let pair = results[g];
@@ -2433,6 +2498,7 @@ fn detailed_groups(s: &Front, t: &mut [Offer]) -> bool {
                 extra -= (singles - free) * max(0, limit_support(c, d, &rest, 1) - l);
             }
             let loss = b(u.c) - b(u.z) + pair.1 + extra;
+            pd = max(pd, u.z + pair.0);
             ps = max(ps, u.z + extra + pair.0);
             qs = max(qs, loss);
         });
@@ -2440,6 +2506,8 @@ fn detailed_groups(s: &Front, t: &mut [Offer]) -> bool {
             return false;
         }
         t[i].p = min(t[i].p, ps);
+        t[i].pd = pd;
+        t[i].wt = qs + min(marked_limit(c, s.ell), u.z + b(u.z));
         if u.c > d {
             let need = max(c.w0, w * (u.c - d - 1));
             if qs + min(marked_limit(c, s.ell), u.z + b(u.z)) < need {

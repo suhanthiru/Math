@@ -6,6 +6,7 @@ and the SOS matrices on selected polynomial columns. The coefficient map
 records sums within monomial orbits. The common degree-nine coefficient
 is free in the three-point and four-point identities simultaneously.
 """
+from array import array
 from collections import defaultdict
 from itertools import permutations,combinations,product
 from math import comb,prod,lcm
@@ -49,7 +50,8 @@ def packed_inverse(A,ids,full):
     # Take a reverse Cholesky factor in the selected ordering. When full
     # is false the omitted coordinates are constant and never interact
     # with the varying part. Keep only the Schur-complement factor.
-    order=ids+[i for i in range(len(A)) if i not in set(ids)]
+    chosen=set(ids)
+    order=ids+[i for i in range(len(A)) if i not in chosen]
     q=len(ids)
     H=A[np.ix_(order[::-1],order[::-1])]
     U=la.cholesky(H,lower=True,check_finite=True)[::-1,::-1]
@@ -66,7 +68,7 @@ class Ledger:
         self.d=d
         self.J,self.m=allorbits(d)
         self.blocks=[]
-        self.row=[]; self.values=[];self.wide={}; self.ptr=[0]
+        self.row=array('i'); self.values=array('q');self.wide={}; self.ptr=[0]
         self.whitening={};self.base=0
     def register(self,name,ids,width,top,U,D):
         n=len(ids)
@@ -167,6 +169,9 @@ class Ledger:
             d=20 if k<=3 else self.d
             n=comb(k,2);ok=tm.square_weights(k)
             tags=sorted(p[6:-4] for p in z.namelist() if p.startswith('dense_sos'+str(k)))
+            def code(t):
+                return sum(int(r)<<(5*i) for i,r in enumerate(t))
+            J={code(u):v for u,v in self.J[k].items()}
             count=0
             for tag in tags:
                 sets=list(tm.polyfile(z,k,tag,ok))
@@ -181,23 +186,22 @@ class Ledger:
                 rows=self.register(tag,select,len(select),0,U,D)
                 # Accumulate the square coefficients by the orbit of
                 # the monomial multiplied by the invariant prefactor.
-                J=self.J[k]
                 @lru_cache(None)
                 def fold(ei,a):
                     p=defaultdict(int)
                     for b,v in weights[ei]:
-                        p[J[tuple(x+y for x,y in zip(a,b))]]+=v
-                    return tuple(p.items())
+                        p[J[a+b]]+=v
+                    return tuple((i,j) for i,j in p.items() if j)
                 table=[];weights=[]
                 for e,g,Y in sets:
-                    weights.append([(tuple(map(int,r[:n])),int(v)*(D//g)) for r,v in e.terms()])
-                    table.append([[(r[:n],v) for r,v in Y[i].items()] for i in select])
+                    weights.append([(code(r[:n]),int(v)*(D//g)) for r,v in e.terms()])
+                    table.append([[(code(r[:n]),v) for r,v in Y[i].items()] for i in select])
                 for p,q in rows:
                     Z=defaultdict(int)
                     for t,Y in enumerate(table):
                         for a,x in Y[p]:
                             for b,y in Y[q]:
-                                s=tuple(u+v for u,v in zip(a,b))
+                                s=a+b
                                 c=x*y*(1 if p==q else 2)
                                 for r,v in fold(t,s):Z[r]+=c*v
                     self.append(Z)
@@ -207,7 +211,7 @@ class Ledger:
                 del A,U,sets
             announce('SOS size',k,'columns',count,'nnz so far',len(self.row))
 def generate(d,file):
-    must(d==0 or 9<=d<=18,'variation degree')
+    must(d==0 or 9<=d<=20,'variation degree')
     H=Ledger(d)
     with zipfile.ZipFile(tm.DEFAULT) as z:
         H.kernels(z);H.edged();H.soss(z)

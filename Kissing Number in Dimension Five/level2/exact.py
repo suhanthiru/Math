@@ -130,11 +130,15 @@ def unions(s):
         gr.append(pad(a)+pad(b)+(a.bit_count(),b.bit_count()))
     return np.asarray(gr,np.int32)
 class Table:
-    def __init__(self,d1,d2,pair_only=False):
-        demand(0<=d1<=18 and d1<=d2<=48,'degrees')
+    def __init__(self,d1,d2,pair_only=False,low=0):
+        demand(0<=low<=d1<=26 and d1<=d2<=48,'degrees')
         self.d1=d1; self.d2=d2
         self.pair_only=pair_only
-        P=read_data(d1)
+        if d1>18 or low:
+            from highzones import read_data as extended
+            P=extended(d1,low)
+            if low:P.update(read_data(0))
+        else:P=read_data(d1)
         self.dag=[]
         def unit(i):
             return tuple(int(j==i) for j in range(8))

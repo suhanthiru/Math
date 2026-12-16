@@ -1,0 +1,37 @@
+\section{The comparison theorem for primitive schedules}\label{sec:primitive}
+The comparison extends to the primitive schedules of Zhang and Jiang \cite{ZJ}.
+
+In this appendix only, allow any $\kappa<1$ and use differentiable functions satisfying both first-order quadratic models with curvatures $\kappa L,L$, with a stationary point at $0$. Put $e_i=\nabla f(x_i)/L$, $\phi_i=(f(x_i)-f(0))/L$. For normalized steps $h_i\ge0$ with $p_i=1-\kappa h_i>0$, set
+\[
+ A_i=\prod_{j<i}p_j^{-1},\qquad
+ \sigma=\sum_{i<N}h_i A_{i+1},\qquad a=1+\sigma,\qquad
+ J_i=\nn{x_i}^2-2\phi_i-\frac{\nn{x_i-e_i}^2}{1-\kappa}.
+\]
+Thus $A_N=1+\kappa\sigma$ by telescoping. The quantity $J_i\ge0$ is the slack from the stationary point to $i$ for $f/L$, by \eqref{eq:q}. The definition of a primitive schedule \cite[Def.~2]{ZJ} is precisely the following inequality for every such run.
+\begin{equation}\label{eq:primitive}
+ \nn{x_0}^2\ge (1-\kappa)\sum_{i<N} h_i A_{i+1} J_i
+    +A_N\nn{x_N}^2+2(1-\kappa)\sigma\phi_N+\sigma a\nn{e_N}^2 .
+\end{equation}
+In their notation $Q_{i,\star}=-LJ_i/2$. Multiply their (3.1) by $2/L$ and substitute the expression for $J_N$ in the term $\kappa\sigma J_N$. The discrepancy terms cancel.
+
+\begin{proposition}\label{prop:primitive}
+Let $N\ge1$. An admissible constant schedule $h$ is primitive if and only if
+\[
+              |1-h|^N\bigl(1+h S_N(1-\kappa h)\bigr)\le1 .
+\]
+For $0\le\kappa<1$ this is precisely $0\le h\le h_*$. For $\kappa<0$ the upper endpoint is the unique equality step in $(1,2)$.
+\end{proposition}
+\begin{proof}
+The zero step gives equality. For $h>0$ we have $\sigma=h S_N(p)$ and $Q_{*i}=hJ_i$ in unit-step coordinates. The distance telescope in Section~\ref{sec:red} shows that the left side of \eqref{eq:primitive} minus its right side equals $\HH_N(p,r)/h$ \emph{exactly}. The quadratic example proves necessity by \eqref{eq:obstruction}.
+
+To prove sufficiency also for $\kappa<0$, note that $p>0$ and the criterion implies $r<1$. If $r>0$ then $r<p$ since $p^Na_N(p,p)>1$ and $r^Na_N(p,r)$ increases in $r$ at fixed $p$. We can thus raise $r$ to balance at $\hr\in(0,\min(p,1))$ as in Section~\ref{sec:transfer}. Indeed $a_N(p,1)>1$ even when $p>1$. The history proof and \eqref{eq:move}--\eqref{eq:contraction} use only the two curvature bounds and yield $\HH_N(p,r)\ge0$. For $\kappa<0$ the test holds for $0<h\le1$ by $p>1-h$, and $h S_N(1-\kappa h)$ has derivative $Np^{-N-1}>0$. This proves the endpoint assertion.
+\end{proof}
+
+\begin{corollary}
+For any primitive schedule with $0\le\kappa<1$, the attainable pairs are exactly \eqref{eq:region} with $a=1+\sigma$. In particular the exact final gradient norm is $LR/(1+\sigma)$.
+\end{corollary}
+\begin{proof}
+Drop the sum of $J_i$ in \eqref{eq:primitive}. Since $A_N=1+\kappa\sigma$, \eqref{eq:budget} and the scalar comparison follow as before. For the converse, set $\sigma_N=0$ and $\sigma_i=(h_i+\sigma_{i+1})/p_i$ backward, so $\sigma_0=\sigma$. On $f_{1,\tau}$ with $\tau=s-\beta z$ we have $x_i=z+(1+\sigma_i)s$ and $e_i=(1+\kappa\sigma_i)s$ by substitution. These iterates give the required pair.
+\end{proof}
+
+For example, at $\kappa=1/4$ the one-step schedule $52/45$ is primitive by Proposition~\ref{prop:primitive}, with $\sigma=13/8$. Joining two such blocks by \cite[Thm.~3.6]{ZJ} gives $(52/45,53/32,52/45)$ with $\sigma=19/2$. Its terminal region for $R=1$ is exactly that of three steps of $4/3$ in Figure~2. The standalone \code{src/primitive_check.py} verifies \eqref{eq:primitive} for this nonconstant example by seven weighted interpolation inequalities and two squares.

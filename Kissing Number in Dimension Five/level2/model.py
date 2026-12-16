@@ -38,10 +38,14 @@ class Block:
         return M[...,self.i,self.j]*self.scale
 
 class Kernel:
-    def __init__(self,d1=14,d2=20,radials=0):
-        assert 0<=d1<=d2 and d2<=48 and d1<=18
+    def __init__(self,d1=14,d2=20,radials=0,low=0):
+        assert 0<=low<=d1<=d2 and d2<=48 and d1<=26
         self.d1=d1; self.d2=d2
-        polys=read_data(d1)
+        if d1>18 or low:
+            from highzones import read_data as extended
+            polys=extended(d1,low)
+            if low:polys.update(read_data(0))
+        else:polys=read_data(d1)
         self.blocks=[]
         self.pos={}
         self.scale={}

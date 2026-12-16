@@ -1,0 +1,447 @@
+\section{An explicit purity bound for the qutrit}
+\label{sec:purity}
+We now allow all directions of the qutrit marginal, including
+ones for which neither \eqref{eq:qrmarginal} nor the test of
+Theorem~\ref{thm:cone} holds. The joint state can have arbitrary
+rank. Only the qutrit marginal is required to be close to
+maximally mixed.
+
+\begin{theorem}\label{thm:purity}
+For a qubit and a qutrit, in every pair of complementary
+settings, we have
+\begin{equation}\label{eq:purity}
+ \Tr\beta^2\le\frac{11}{32}\quad\Longrightarrow\quad G\ge0 .
+\end{equation}
+If $xz\ne0$ the inequality is strict for nonproducts.
+The hypothesis is equivalent to
+$\|\beta-I/3\|_2^2\le1/96$.
+\end{theorem}
+
+In the proof we use the $X,Q$ crossed estimate and the full
+ternary tables. When the measured $X$ information loses little
+on passing to $R$, the corresponding centered Bob matrix is
+close to a circulant in $Q$. All three off-diagonal entries
+are then useful in the odd tests. In particular the three sums
+$z_i+z_j$ over the unordered pairs control the whole vector
+$(z_i)$. An extra curvature estimate will prevent the imaginary
+parts of Alice's coherences from canceling these tests.
+
+\subsection{Two costs for the unmeasured component}
+
+Use the $X$ basis on Alice and $Q$ on Bob, with blocks
+$P,C,T_-$ as in Lemma~\ref{lem:odd}. Write $\beta=P+T_-$,
+$H=P-T_-$, $x=\Tr H$, $K=H-x\beta$.
+In this section use $z_i$ for the \emph{real} biases, with
+\[
+ p_i=\beta_{ii},\qquad x_i=H_{ii}/p_i,\qquad
+ z_i+\mathrm i y_i=2C_{ii}/p_i.
+\]
+Write $z,y$ for their means. Let $d_i=x_i-x$,
+$V=\sum p_i d_i^2$, $Y_0=\sum p_i(y_i-y)^2$,
+$k=43/200$, and
+\[
+ \mathcal L=\mathcal K_\beta(K)-V_R(K),\qquad
+ E=2\left(\sum_i p_i k_0(x_i,z_i)-k_0(x,z)\right).
+\]
+For $F_0(r,s)=f(\sqrt{\|r\|^2+s^2})-f(\|r\|)$ on the unit
+ball in $\mathbb R^2\times\mathbb R$, with $f=\log 2-h$, put
+\[
+ J=2\left(\sum p_i F_0((x_i,z_i),y_i)-F_0((x,z),y)\right).
+\]
+Then with $\mathcal R$ as in Lemma~\ref{lem:odd}, using the
+full complex transverse coordinates,
+\begin{equation}\label{eq:puritybase}
+           2G\ge\mathcal L+\mathcal R+E+J,\qquad E\ge-kV .
+\end{equation}
+Indeed $E+J$ is exactly twice the conditional information
+difference $I(A:Q)-I(X:Q)-I_Q$. Apply the proof of that lemma,
+\eqref{eq:loss2} and \eqref{eq:capE}.
+
+\begin{lemma}\label{lem:purityphase}
+One has $J\ge0$. If $\max |d_i|\le4/15$ then
+\begin{equation}\label{eq:purityphase}
+              J\ \ge\ \tfrac9{40}Y_0+\tfrac{14}{75}y^2 V .
+\end{equation}
+\end{lemma}
+\begin{proof}
+At an interior point the Hessian of $F_0$ on an increment
+$(v,w)$ has each of the lower bounds
+\[
+                 (1-k)w^2,\qquad \tfrac13 s^2\|v\|^2 .
+\]
+In the plane of the radial coordinate $u=\|r\|$ and $s$,
+write $F_0=k_0(u,s)+f(s)$. The first bound follows from
+\eqref{eq:capE} at infinitesimal displacements in the second
+coordinate, allowing simultaneous variation in the first,
+and $f''(s)\ge1$. For the second bound minimize the quadratic
+form over the increment in $s$. By the inverse Hessian in
+Lemma~\ref{lem:weighted}, the radial coefficient is then
+\[
+ \frac{1}{1-u^2-\delta(u^2+s^2)s^2}-\frac{1}{1-u^2}\ge s^2/3 .
+\]
+In the angular direction the coefficient is
+$T(u^2+s^2)-T(u^2)\ge s^2/3$ by its series, with no mixed
+terms. Continuity covers the axes.
+
+Use weights $3/10,7/10$ on these bounds. For a chord
+from the mean to the $i$th conditional vector put $e=y_i-y$.
+The factor in the second bound integrates to
+\[
+ 2\int_0^1(1-t)(y+te)^2\,dt
+     =y^2+\tfrac23 ye+\tfrac16 e^2\ge\tfrac45 y^2-\tfrac7{18}e^2.
+\]
+Keep only the $d_i^2$ component of $\|v\|^2$ before applying
+this last estimate. Now
+$3(1-k)/10-(7/30)(7/18)(4/15)^2>9/40$,
+which gives \eqref{eq:purityphase} after averaging.
+\end{proof}
+
+\subsection{A weighted estimate for the real biases}
+For now suppose $V>0$ and put
+\[
+ \epsilon=\sqrt{\tfrac23\sum_i(p_i-1/3)^2},
+ \quad a=\tfrac13-\epsilon,\quad b=\tfrac5{12},\qquad
+ w_i=\frac{p_i d_i^2}{V}.
+\]
+The purity hypothesis implies $0\le\epsilon\le1/12$ and
+$\lambda_{\max}(\beta)\le b$. Indeed for any real traceless
+triple the squared maximum absolute value is at most two
+thirds of the sum of squares. In particular
+$1/3-\epsilon\le p_i\le1/3+\epsilon$.
+The $w_i$ sum to one and $w_i\le1-p_i$ by Cauchy--Schwarz on
+the other two terms of $\sum p_i d_i=0$.
+
+Use the odd test with weight $1-u^2$ on the full interval and set
+\begin{align}
+ A(t)&=3\int_0^1\frac{u^2(1-u^2)}{1-u^2t^2}\,du,\qquad
+ A_i=A(x_i),\quad r_i=A_i z_i,\quad n=3\int_0^1u^2(1-u^2)^2\,du
+ =\tfrac8{35},\nonumber\\
+ Z_0^2&=\sum_{i<j}(r_i+r_j)^2
+        =\sum_i r_i^2+\left(\sum_i r_i\right)^2,\qquad
+ C_1=\tfrac{31}{10}\left(\tfrac{93}{100}+\tfrac{17}4\epsilon\right).
+ \label{eq:purityw}
+\end{align}
+Here $2/5\le A_i\le1$.
+We claim that
+\begin{equation}\label{eq:purityreal}
+                       -E\le C_1 Z_0^2 V .
+\end{equation}
+
+First, in the notation of Appendix~\ref{sec:rarecurve},
+$d_0(s)\le(31/10)(1-s)^2$ for $0\le s<1$. A polynomial check
+is given below. The Schur complement calculation
+\eqref{eq:Rcurve} then bounds the Hessian of $k_0(x,z)$
+on increments $(v,w)$ from below by $-(31/10)z^2 v^2$.
+Indeed, whenever the negative part is present,
+$g(p,q)\le q d_0(p+q)/(1-p)^2\le31q/10$.
+The result on the axes follows by continuity.
+Integrate along each chord from the mean and average, giving
+\[
+ \frac{-E}{V}\le\frac{31}{10}
+ \left(\tfrac12 z^2+\tfrac13 z\sum_i w_i z_i+
+                 \tfrac16\sum_i w_i z_i^2\right).
+\]
+The form in parentheses, with $z=\sum p_i z_i$, is bounded
+by $(93/100+17\epsilon/4)Z_0^2$. Here is the reduction to
+small matrices. Use $z_i=B_i r_i$, where $1\le B_i\le5/2$.
+For fixed $\epsilon$ allow $p$ in the box just derived with
+sum one, and $w$ independently in the probability simplex
+with $w_i\le2/3+\epsilon$. The form is convex in $p$ and
+linear in $w$. It is positive semidefinite in the $z_i$ by
+its integral origin, hence convex in the $B_i$ for fixed $r$.
+It therefore suffices to take vertices. By permutation take
+\[
+ w=(2/3+\epsilon,1/3-\epsilon,0),\qquad
+ p\text{ a permutation of }(1/3,1/3+\epsilon,1/3-\epsilon),
+ \qquad B_i\in\{1,5/2\}.
+\]
+For each of these 48 cases the difference as a matrix in $r$
+is
+\begin{equation}\label{eq:puritymatrix}
+ M_{ij}=\left(\tfrac{93}{100}+\tfrac{17}4\epsilon\right)
+          (1+\delta_{ij})-
+  B_i B_j\left(\frac{p_i p_j}2+
+  \frac{p_i w_j+w_i p_j+\delta_{ij}w_i}{6}\right).
+\end{equation}
+The matrices $M(0),M(1/12)$ and
+$4M(1/24)-M(0)-M(1/12)$ are all positive definite by the
+checks below. They are the coefficients of
+$(1+t)^2 M(t/(12(1+t)))$. This proves \eqref{eq:purityreal}.
+
+\subsection{Transfer to the three off-diagonal entries}
+
+Suppose $xz\ne0$, $\rho$ is a nonproduct and $G\le0$.
+The proof of Theorem~\ref{thm:shape} already excludes $V=0$.
+If $V_R(K)=0$ use data processing and
+Lemma~\ref{lem:saturation}. Thus both variances are positive
+and $\mathcal L\le kV$. We work at full rank first.
+All the inequalities used below extend to a nonfaithful
+$\rho$ with faithful $\beta$ by approximation. For clarity,
+when passing to the boundary one uses the explicit lower
+bound on $\mathcal R$ below, whose entries are continuous on
+$|x_i|\le1$. No inverse of a singular joint block is needed.
+
+Let $F$ be the measured $R$ score of $K$, centered in $\beta$.
+In $Q$ coordinates it has constant diagonal $f_0$ and forward
+cyclic entries $t e^{\mathrm i\phi}$ with $0<t\le2/3$.
+The upper bound follows by applying the Fourier formula to
+three numbers in $[-1,1]$ before centering. The maximum of
+the modulus is attained at a vertex of the cube, giving
+$2/3$.
+Use cyclic triples $(i,j,k')$ of $(0,1,2)$ and set
+\begin{align*}
+ b_i&=e^{-\mathrm i\phi}\beta_{jk'},\qquad
+ e_i=\Re b_i,\qquad \bar e=(e_0+e_1+e_2)/3,\\
+ h_0^2&=2\sum_i |b_i|^2,\qquad
+ u^2=2\sum_i(e_i-\bar e)^2,\qquad v^2=h_0^2-u^2 ,
+\end{align*}
+using nonnegative square roots. In particular
+$h_0^2+3\epsilon^2/2\le1/96$ and $6\bar e^2\le v^2$.
+Define
+\begin{align}
+ c&=\frac{u+3\sqrt2\,\epsilon v}{\sqrt{2a}},\qquad
+ \ell=\tfrac13-\tfrac12\epsilon
+  -\min\left\{\tfrac{h_0}2,\tfrac{u}{\sqrt{12}}+\tfrac v2\right\}
+                     -v(v+\sqrt2\,u). \label{eq:puritytrans}
+\end{align}
+Let $N=K-(\beta F+F\beta)/2$. Write $N_{\rm d}$ for its
+diagonal part in $Q$ and $N_{\rm o}$ for the rest. Put
+$L_{\rm d}=\|N_{\rm d}\|_2^2/b$, $L_{\rm o}=\|N_{\rm o}\|_2^2/b$.
+The arithmetic-mean operator
+$\mathcal A_\beta(M)=(\beta M+M\beta)/2$ dominates
+$\Omega_\beta$ and is at most $b$ times the identity as a
+quadratic form. Since $\Tr KF=V_R(K)=\Tr\beta F^2$,
+\[
+ \mathcal L\ge\Tr N\mathcal A_\beta^{-1}(N)
+ \ \ge\ \max\left\{L_{\rm d}+L_{\rm o},\ \sum N_{ii}^2/p_i\right\},
+\]
+where the last test uses a diagonal observable.
+We claim
+\begin{align}
+ \sqrt V &\le ct+\min\{\sqrt{\mathcal L},
+                              \sqrt{b L_{\rm d}/a}\},\label{eq:puritydiag}\\
+   \min_{j\ne k'} |K_{jk'}|
+         &\ge \ell t-\sqrt{b L_{\rm o}/2} . \label{eq:purityoff}
+\end{align}
+In fact, $f_0=-2t\sum e_i$ by centering. Thus the diagonal
+of $(K-N)/t$ has entries
+$-(e_i-\bar e)-2(p_i-1/3)\sum e_j$. Its Euclidean norm
+is at most $u/\sqrt2+3\epsilon v$, proving
+\eqref{eq:puritydiag} by the triangle inequality.
+For \eqref{eq:purityoff}, multiply the $jk'$ entry of
+$(K-N)/t$ by $e^{-\mathrm i\phi}$ and take the real part.
+This yields
+\[
+        \frac{p_j+p_{k'}}2
+        -2e_i\sum e_j
+        +\tfrac12\Re\left(e^{-3\mathrm i\phi}
+                                     (\bar b_j+\bar b_{k'})\right).
+\]
+Here $\bar b_j$ denotes complex conjugation. The first term
+is at least $1/3-\epsilon/2$. The magnitude of the second
+is at most $v(v+\sqrt2\,u)$ since
+$|e_i-\bar e|\le u/\sqrt3$. The last has magnitude at most
+$h_0/2$ by Cauchy--Schwarz. Separating the centered real
+triple $e_i-\bar e$ leaves a contribution at most $u/\sqrt{12}$
+from it, since the sum of two entries is minus the third.
+The rest contributes at most $v/2$, proving
+\eqref{eq:purityoff}.
+
+The scalar checks below give
+\begin{equation}\label{eq:purityrange}
+    \max |d_i|\le\sqrt{(1/a-1)V}
+   \le \frac{2c\sqrt{1/a-1}}{3(1-\sqrt k)}<\tfrac4{15}.
+\end{equation}
+We used \eqref{eq:puritydiag}, $\mathcal L\le kV$ and
+$t\le2/3$.
+
+\subsection{Using the phases in the odd tests}
+Write $D_z=\diag(A_i(z_i+\mathrm i y_i))$,
+$D_x=\diag(x_i)$ and
+\[
+ W=P(I-D_x)D_z-D_z(I+D_x)T_- .
+\]
+In the proof of Lemma~\ref{lem:odd} test with
+$u(1-u^2)$ times an arbitrary Hermitian matrix.
+Its quadratic cost before the factor $n/3$ is
+$\Tr\beta B^2\le b\|B\|_2^2$ for a Hermitian test $B$.
+Optimizing gives
+\[
+           \mathcal R\ge
+                 \frac{\|(W+W^\dagger)/2\|_2^2}{3nb}.
+\]
+For a pair $i<j$ rotate the $ij$ entry by the negative
+argument of $K_{ij}$, choosing zero angle for a zero entry.
+Denote the similarly rotated $\beta_{ij}$ by $b'_{ij}$.
+Then the real part of the rotated $ij$ entry of
+$W+W^\dagger$ is
+\begin{align*}
+ |K_{ij}|(r_i+r_j)
+  -(\Re b'_{ij})(d_i r_i+d_j r_j)
+  -(\Im b'_{ij})(c_j y_j-c_i y_i),
+ \qquad c_i=(1-x x_i) A_i .
+\end{align*}
+This follows by inserting $2P=(1+x)\beta+K$ and
+$2T_-=(1-x)\beta-K$. The term in $K_{ij}$ involving the
+imaginary coordinates becomes purely imaginary.
+
+We have
+\[
+ |c_i-(1-x^2) A(x)|\le A_i |d_i|,\qquad
+ 0\le c_i\le 2/3 .
+\]
+Indeed, after taking a common denominator inside the
+integral, the numerator of the difference apart from the
+weight is
+$d_i[-x(1-u^2)+u^2 x_i(1-x^2)]$.
+Its absolute value is at most $|d_i|(1-u^2x^2)$.
+Use $(1-x^2)A(x)\le2/5$ and \eqref{eq:purityrange}
+for the second claim.
+
+Take the Euclidean norm over the three pairs.
+For each pair $|d_i r_i+d_j r_j|\le\sqrt{V/a}\,Z_0$.
+Also
+\[
+ |c_j y_j-c_i y_i|\le
+   \sqrt{2/a}\left(\tfrac23\sqrt{Y_0}+|y|\sqrt V\right),
+\]
+by subtracting $y$ in each term and applying the estimate
+on $c_i-(1-x^2) A(x)$. Since $\sum_{i<j}|b'_{ij}|^2=h_0^2/2$,
+\eqref{eq:purityoff} gives
+\[
+\begin{split}
+ (\ell t-\sqrt{b L_{\rm o}/2})Z_0
+ &\le \sqrt{6nb\mathcal R}+h_0\sqrt{\frac{V}{2a}} Z_0\\
+ &\quad+\frac{h_0}{\sqrt a}
+               \left(\tfrac23\sqrt{Y_0}+|y|\sqrt V\right).
+\end{split}
+\]
+Use \eqref{eq:purityphase}, Cauchy--Schwarz, and
+$(4/9)(40/9)+75/14<37/5$ to combine costs:
+\begin{equation}\label{eq:puritycombine}
+ \left(\ell t-\sqrt{b L_{\rm o}/2}-h_0\sqrt{\frac V{2a}}\right) Z_0
+ \le \sqrt{D_1(\mathcal R+J)},\qquad
+ D_1=\tfrac47+\frac{37h_0^2}{5a}.
+\end{equation}
+
+\subsection{Closing the comparison}
+We have $Z_0>0$ since $z\ne0$. By
+\eqref{eq:puritybase} and \eqref{eq:purityreal},
+\[
+ \mathcal R+J\le\min\{k,C_1 Z_0^2\} V-\mathcal L
+                         \le C_1 Z_0^2 (V-\mathcal L/k).
+\]
+The scalar tests below give $\ell>0$, and $c>0$ follows from
+\eqref{eq:puritydiag} under the supposition of a nonpositive
+gap. Substitute the last display into \eqref{eq:puritycombine},
+divide by $Z_0$, multiply by $c$, and use \eqref{eq:puritydiag}.
+This gives
+\[
+ (\ell-c h_0/\sqrt{2a})\sqrt V\le
+       \ell\sqrt{bL_{\rm d}/a}+c\sqrt{bL_{\rm o}/2}
+                         +c\sqrt{D_1 C_1(V-\mathcal L/k)} .
+\]
+By Cauchy--Schwarz and $L_{\rm d}+L_{\rm o}\le\mathcal L$,
+\[
+ \ell-c h_0/\sqrt{2a}\le
+     \sqrt{k(\ell^2 b/a+c^2 b/2)+c^2 D_1 C_1}.
+\]
+The reverse strict inequality is verified below. This proves
+Theorem~\ref{thm:purity} for $xz\ne0$. To see explicitly
+that the boundary argument is valid, replace $\mathcal R$
+in \eqref{eq:puritybase} and all subsequent applications by
+the continuous lower bound $\|(W+W^\dagger)/2\|_2^2/(3nb)$.
+The remaining costs are continuous at all states with
+$\beta>0$. The cases $xz=0$ follow by~\cite{zq}.
+
+\subsection{Finite arithmetic for the purity bound}
+Here are complete sign tests with subdivisions. No optimization
+output is used.
+
+\paragraph{Curvature and three by three matrices.}
+For the claimed bound on $d_0$ use
+$d_0(s)=s-2+(\sum_{j\ge0}s^j/(2j+3))^{-1}$.
+Set
+\[
+ P(s)=(51-72s+31s^2)\sum_{j=0}^{36}\frac{s^j}{10(2j+3)}-1.
+\]
+For $i=0,\ldots,15$, substitute
+$s=(i+(i+1)t)/(16+16t)$ and multiply by $(1+t)^{38}$.
+All 624 coefficients over these tests are strictly positive,
+so the truncated series suffices. For \eqref{eq:puritymatrix}
+compute the three matrices specified there using rational
+entries. In every one of the 144 cases all three leading
+principal minors are positive.
+
+\paragraph{Remaining scalar bounds.}
+Use $0\le\epsilon\le1/12$, $0\le v\le h_0$ with
+$h_0^2=u^2+v^2\le1/96-3\epsilon^2/2$.
+Divide the $(\epsilon,v)$ rectangle into squares of side
+$1/m$, with $m=1200$, omitting squares where the lower left
+corner violates $3\epsilon^2/2+v^2\le1/96$.
+Use the upper $\epsilon$ in $a,C_1,\ell,c$ and the upper $v$
+in $\ell,c$. Bound $h_0$ above by $\sqrt{1/96-3\epsilon^2/2}$
+and $u$ above by $\sqrt{1/96-3\epsilon^2/2-v^2}$ using the
+lower left corner. Use these upper bounds in the costs,
+so $c$ is bounded above and $\ell$ below. For an upper
+square root of $x\ge0$ one may use
+$10^{-8}(1+\lfloor\sqrt{10^{16}x}\rfloor)$.
+Check \eqref{eq:purityrange} using the upper bound on $c$
+and verify, with $\ell>0$ and $\xi=c/\ell$,
+\[
+ \frac{\xi h_0}{\sqrt{2a}}<1,\qquad
+ \frac{k(b/a+\xi^2 b/2)+\xi^2 D_1 C_1}
+      {(1-\xi h_0/\sqrt{2a})^2}<1 .
+\]
+All comparisons have the required monotonicity. On the 9731
+squares, the upper bounds for $\max |d_i|$ and the last ratio
+are less than $0.234$ and $0.926$ respectively. See
+\path{src/check_purity.py}.
+
+\paragraph{Independent integer test.}
+The checks in \path{formal/Purity.lean} instead use monotonicity
+of $d_0$ on 1024 equal intervals. Bound it using the same
+finite sum at the left endpoint and compare with
+$(31/10)(1-s)^2$ at the right endpoint. For the small
+matrices, scale by $345600$ and verify positivity of the
+trace, sum of second principal minors and determinant.
+For the scalar test use $m=1440$ and upper roots for $h_0,u$
+in units of $1/(1000m)$ by integer squaring. Use
+$1.415,0.289,0.464$ as upper bounds for
+$\sqrt2,1/\sqrt{12},\sqrt{k}$ respectively.
+With $U=c\sqrt{2a}$ the last comparison after clearing
+denominators is
+\[
+  2a\ell-U h_0>0,\qquad
+  (2a\ell-U h_0)^2> k ab(4\ell^2+U^2)
+                +(\tfrac87 a+\tfrac{74}5 h_0^2) U^2 C_1 .
+\]
+The integer program uses these formulas on 13974 squares.
+The finite tests use \texttt{native\_decide} and rely on the
+Lean compiler. The reductions to these tests are analytic.
+
+\begin{example}\label{ex:purity}
+Take \eqref{eq:threeexamples} with
+\[
+ 48\beta=\begin{pmatrix}17&2&-1\\2&15&2\\-1&2&16\end{pmatrix},
+ \qquad D_1=\diag(-3,1,2),\qquad
+ (a,c,e,g,h)=(16,24,96,96,40).
+\]
+Then $\Tr\beta^2=197/576<11/32$, $x=z=1/4$.
+The two matched lists are
+$(-19/68,9/20,5/8)$ and $(-1/12,23/60,31/60)$.
+They have distinct entries and both fail the spacing test.
+All four marginal laws are nonuniform and neither measured
+observable commutes with $\beta$. We have
+$m_Q=1177/32640$, $m_R=13/288$, both in $(0,xz)$.
+The trace is one and the leading minors for $5760\rho$ are
+\[
+\begin{gathered}
+ 735,\quad921075,\quad1405265625,\quad1064477412450,\\
+ 442580702734620,\quad101765716673326200 .
+\end{gathered}
+\]
+The partial transpose determinant at this scale is
+$-163398987474769800$. The example is thus full rank and
+entangled. The arithmetic is in \path{src/check_purity_example.py}.
+\end{example}

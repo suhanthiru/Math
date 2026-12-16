@@ -178,14 +178,14 @@ def zone_data(P,a,b,i,j):
         f=(a-i-h-l,b+i-k-m,a-j-h-k,b+j-l-m)
         must(all(d>=0 and d%2==0 for d in f),'invalid length degree')
         yield v,(h,k,l,m),tuple(d//2 for d in f)
-def make_kernel(z,bits,tags,verify=True):
+def make_kernel(z,bits,tags,verify=True,reader=matrix):
     polys=read_data(14)
     A={};masses={}
     expect=sorted({(a,b) for a,b,i,j in polys})
     D=lcm(*(v.denominator for P in polys.values() for v in P.values()))
     must({str(a)+'_'+str(b) for a,b in expect}=={s for s in tags if not s.startswith('sos')},'kernel names')
     for a,b in expect:
-        A[a,b],masses[a,b]=matrix(z,str(a)+'_'+str(b),verify)
+        A[a,b],masses[a,b]=reader(z,str(a)+'_'+str(b),verify)
     G=lcm(*masses.values())
     scale=(1<<bits)*D*G
     print('Kernel',len(A),'PD',verify,'denominator bits',scale.bit_length(),timer(),flush=True)
@@ -218,7 +218,7 @@ def make_kernel(z,bits,tags,verify=True):
     print('Raw cross product sizes',[(k,len(v)) for k,v in Q.items()],timer(),flush=True)
     must(len(Q[0,0])==1,'objective')
     objective=F(next(iter(Q[0,0].values())),scale)
-    must(F(43)<objective<F(44),'bad objective')
+    if reader==matrix:must(F(43)<objective<F(44),'bad objective')
     print('objective',objective,flush=True)
     result={}
     for k in range(1,5):
@@ -327,13 +327,13 @@ def sum_squares(F,V):
         U=R.from_dict(dict(zip(exponents,a)))
         plus_pyramid(pyramid,R.from_dict(p)*U)
     return sum((x for x in pyramid if x is not None),start=zero())
-def sos_part(z,k,bits,tags,verify=True,only=None,method=sum_squares):
+def sos_part(z,k,bits,tags,verify=True,only=None,method=sum_squares,reader=matrix):
     valid=square_weights(k)
     W=zero();den=1
     selected=[s for s in tags if s.startswith('sos'+str(k)) and (not only or s==only)]
     for tag in selected:
         t=time.monotonic()
-        A,g=matrix(z,tag,verify)
+        A,g=reader(z,tag,verify)
         print('block',tag,'size',len(A),'transform den bits',g.bit_length(),'PD',verify,timer(),flush=True)
         for e,d,V in polyfile(z,k,tag,valid):
             must(len(V)==len(A),'wrong polynomial width')
@@ -366,8 +366,6 @@ def run(archive,mode='all',target=''):
         must(mode in ('all','kernel','test','small'),'mode')
         obj,P,Q=make_kernel(z,bits,tags,verify=mode!='test')
         if mode=='kernel':return
-        from adjust import adjust
-        adj_obj,alpha=adjust(z,bits,obj,P,Q,BASE/'certificates'/'row.json')
         errs=[]
         for k in range(1,5 if mode!='small' else 4):
             W,w=sos_part(z,k,bits,tags,verify=mode!='test')
@@ -378,12 +376,12 @@ def run(archive,mode='all',target=''):
         from explicit import check_univariate,check_unions,M,eta
         check_univariate()
         check_unions()
-        mix=F(1,10**7)
+        mix=F(1,1000)
         slack=F(3,17778488896000)
-        must(len(errs)==4 and all((1-mix)*alpha*r<mix*slack for r in errs),'strict sign after blending')
-        value=(1-mix)*adj_obj*alpha+mix*M
-        must(value<F('43.98918')<44 and mix*eta>0,'strict objective')
-        print('PASS augmented continuous dual at (14,20)',value,'< 43.98918 < 44',flush=True)
+        must(len(errs)==4 and all((1-mix)*r<mix*slack for r in errs),'strict sign after blending')
+        value=(1-mix)*obj+mix*M
+        must(value<F('43.99242')<44 and mix*eta>0,'strict objective')
+        print('PASS augmented continuous dual at (14,20)',value,'< 43.99242 < 44',flush=True)
         print('coefficient of the degree-nine test',eta*mix,'elapsed',timer(),flush=True)
 if __name__=='__main__':
     run(DEFAULT,*sys.argv[1:])

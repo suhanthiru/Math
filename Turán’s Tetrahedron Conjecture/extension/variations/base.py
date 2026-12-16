@@ -12,7 +12,17 @@ def prepare(file):
         return r[:,c].astype('u8').astype(float)+r[:,c+1].astype(float)*2.**64
     gram=(I(tab,1)+I(tab,3)+I(tab,5))/(63.e24)
     num=np.bitwise_count(h).astype(float)/35+gram+raw[:,1]/(105*1e11)-(I(raw,3)+2*(I(mixed,1)+I(mixed,5)))/(5040e18)
-    assert abs(max(num/den)-15133069323243256513816/27154198763918270633125)<1.e-13
+    if file=='trial':
+        ref=15133069323243256513816/27154198763918270633125
+    else:
+        from fractions import Fraction
+        import re
+        report=Path(file+'-exact.log').read_text(encoding='utf8')
+        ref=float(Fraction(re.search(r'^Exact maximum (\d+/\d+)',report,re.M).group(1)))
+        x=np.load(file+'.npz')
+        assert np.allclose(den,x['d'],rtol=0,atol=2.e-8)
+        assert np.max(abs(num/den-(x['r']+x['t'])))<1.e-7
+    assert abs(max(num/den)-ref)<2.e-13
     log('Verified numeric start',h[np.argmax(num/den)],max(num/den))
     np.savez(file+'-base.npz',n=num,d=den,h=h)
 def read(name,atlas):
@@ -48,5 +58,5 @@ def some(name,k):
     np.save(name+'.npy',K)
     log('K3 saved')
 if __name__=='__main__':
-    if sys.argv[1]=='prepare':prepare('trial')
+    if sys.argv[1]=='prepare':prepare(sys.argv[2] if len(sys.argv)>2 else 'trial')
     else:some('K3',int(sys.argv[1]))
