@@ -1,0 +1,72 @@
+\section{A one-dimensional comparison up to the switch}\label{sec:region}
+We can reproduce two terminal quantities simultaneously. This statement applies to arbitrary runs, including those that do not attain the worst case.
+
+\begin{theorem}[Attainable pairs]\label{thm:pairs}
+Let $0\le\kappa<1$, $N\ge1$ and $0<h\le h_*$. Put
+\[
+ a=a_N(p,r),\qquad \beta=\frac{\kappa}{1-\kappa},\qquad
+ s=\frac{\nn{\nabla f(x_N)}}{L},\qquad \phi=\frac{f(x_N)-f_*}{L}.
+\]
+The possible pairs $(s,\phi)$ for initial distance at most $R$ are exactly
+\begin{equation}\label{eq:region}
+ s\ge0,\qquad
+ \exists z\ge0:\quad z+as\le R,\quad \beta z\le s,\quad
+ 2\phi=s^2+2sz-\beta z^2.
+\end{equation}
+Every pair occurs on $f_{1,\tau}$ in \eqref{eq:examples}, with $\tau=s-\beta z$ and $x_0=z+as$.
+\end{theorem}
+\begin{proof}
+Let $e=\nabla f(x_N)/L$, $y=x_N-x_*-e$, $D=\nn{y}$ and $B=2\phi-s^2$. Interpolation with the minimizer in both orders, now for $f/L$, gives
+\begin{equation}\label{eq:ends}
+ \beta D^2\le B\le 2\ip{e}{y}-\beta D^2 \le 2sD-\beta D^2.
+\end{equation}
+In particular $\beta D\le s$. Put $A=p^{-N}$. Then $A+(p+r)S_N=a$ and $A(1+\beta)=1+\beta a$. Substitute $x_N-x_*=y+e$ into \eqref{eq:strong}. Using $2\ip{e}{y}\ge B+\beta D^2$ gives
+\begin{equation}\label{eq:budget}
+ R^2\ge A D^2+2A\ip{e}{y}+(a-A)B+a^2s^2
+      \ge (1+\beta a)D^2+aB+a^2s^2 .
+\end{equation}
+By \eqref{eq:ends} there is $z\in[0,D]$ with $B=2sz-\beta z^2$. Replacing $D$ by $z$ on the right of \eqref{eq:budget} gives $(z+as)^2\le R^2$.
+
+Conversely $\tau=s-\beta z$ belongs to $[0,s]$. On the stated objective, the iterates satisfy $x_i=z+s a_{N-i}$ and $\nabla f(x_i)=Ls p^{i-N}$ by substitution in the outer formula of \eqref{eq:examples}. They stay at or above $\tau$. At $x_N=z+s$ we have $2f(x_N)/L=(z+s)^2-(1-\kappa)(z+s-\tau)^2=s^2+2sz-\beta z^2$. Thus \eqref{eq:region} is sufficient.
+\end{proof}
+
+Taking $z=0$ and $s=R/a$ recovers the first branch of Theorem~\ref{thm:main}. For fixed $z$, the largest gap uses $s=(R-z)/a$. Maximizing that quadratic in $z$ gives $z=(a-1)R/(2a-1+\beta a^2)$ and $2\phi_{\max}=R^2/a_{2N}$, consistent with \cite{Kim}. The same comparison applied with $R=\nn{x_0-x_*}$ never increases the initial distance.
+
+
+\medskip
+\noindent\begin{minipage}{0.485\linewidth}\centering
+\input{region.tex}
+\end{minipage}\hfill
+\begin{minipage}{0.495\linewidth}
+\small\raggedright\textbf{Figure 2.} Attainable pairs for $N=3$, $h=4/3$, $\kappa=1/4$ and $R=1$. Here $a=21/2$. The marked runs start at $1$ with different breakpoints.
+\smallskip\par\centering
+\begin{tabular}{@{}lccc@{}}\toprule
+Maximum & $s$ & $2\phi$ & $\tau$\\\midrule
+Gap $F$ & $18/227$ & $16/681$ & $16/681$\\
+Gradient $G$ & $2/21$ & $4/441$ & $2/21$\\\bottomrule
+\end{tabular}
+\end{minipage}
+
+\subsection{Relaxed proximal point}\label{sec:proximal}
+Let $\psi$ be proper, closed and $\delta$-strongly convex with a minimizer $x_*$, $\delta\ge0$. For $\lambda>0$ put
+\[
+ w_i=\operatorname{prox}_{\lambda\psi}(x_i),\qquad
+ e_i=x_i-w_i,\qquad x_{i+1}=x_i-he_i,\qquad
+ \beta=\lambda\delta,\quad\kappa=\beta/(1+\beta).
+\]
+The final residual $e_N$ uses one additional proximal evaluation after $N$ updates.
+\begin{corollary}\label{cor:prox}
+Given $\nn{x_0-x_*}\le R$ and $0\le h\le2$, the exact worst-case residual norm is $R\Gamma_N$ using this $\kappa$. Under the hypotheses of Theorem~\ref{thm:pairs} the attainable pairs $(s,\Delta)=(\nn{e_N},\lambda(\psi(w_N)-\psi(x_*)))$ satisfy exactly \eqref{eq:region} with $\phi=\Delta+s^2/2$. For $N\ge1$ and $0<h\le h_*$,
+\[
+ \max\Delta=\frac{R^2}{2a(2+\beta a)} .
+\]
+\end{corollary}
+\begin{proof}
+The proximal subproblem has a unique minimizer by closedness, coercivity and strict convexity. Use $f(x)=\min_w\{\lambda\psi(w)+\nn{x-w}^2/2\}$. At $y$ write $w=\operatorname{prox}_{\lambda\psi}(y)$ and $e=y-w$. Using $w$ at $x$ gives the upper model of curvature one. For the lower model minimize over $u$
+\[
+ \lambda\psi(w)+\ip{e}{u-w}+\tfrac\beta2\nn{u-w}^2+\tfrac12\nn{x-u}^2.
+\]
+This is a lower bound by proximal optimality and strong convexity. Completing the square gives $f(y)+\ip{e}{x-y}+\kappa\nn{x-y}^2/2$. Thus $\nabla f(y)=e$ and $f\in\FF_{\kappa,1}$ (the two models imply Lipschitz continuity of the gradient by \eqref{eq:pair} with lower bound zero). Its minimum is $\lambda\psi(x_*)$.
+
+For sharpness, $\lambda\psi(u)=\beta u^2/2+\tau|u|$ gives $f_{1,\tau}$ with $L=1$ and $\mu=\kappa$, by soft thresholding. The indicator of $\{0\}$ gives $f_2$. Apply Theorems~\ref{thm:main} and~\ref{thm:pairs}. Finally $\Delta=sz-\beta z^2/2\le (R-z)z/a-\beta z^2/2$ with equality at the optimum for $z=R/(2+\beta a)$ and $s=(R-z)/a$. At $\delta=0$ this recovers the residual and gap bounds of \cite{Jones} and, for the optimal step, the residual result of \cite{Chikhi}.
+\end{proof}

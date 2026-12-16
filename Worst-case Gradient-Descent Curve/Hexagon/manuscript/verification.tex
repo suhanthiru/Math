@@ -1,0 +1,33 @@
+\section{Verification and reproducibility}\label{sec:check}
+\paragraph{Performance estimation.}
+At $L=R=1$ we maximize $\nn{\nabla f(x_N)}^2$ over $N+1$ values and the positive semidefinite Gram matrix of $x_0,\nabla f(x_0),\ldots,\nabla f(x_N)$. Impose $\nn{x_0}^2\le1$ and all ordered interpolation inequalities, including the minimizer, with iterates given by gradient descent \cite[Thms.~4--5]{THG}. In \code{src/pep.py} we tested the original and scaled formulations on $N=1,2,3$, $\kappa=0,1/4$ and $h=6/5,3/2,8/5$. On the larger grid the greatest apparent relative excess in squared norm was $1.024\cdot10^{-7}$. We reran the five largest apparent violations. Exact checks in the original units found negative interpolation slacks in all five (\code{src/audit_replay.py}).
+
+A restricted dual used all edges except $i\to *$ for $i<N$, with one square $\nn{x_N-\nabla f(x_N)}^2$. At $(N,h,\kappa)=(1,4/3,1/4),(2,3/2,0),(2,4/3,3/8)$ the coefficient equations have unique solutions. The exact reconstructions agree with the general certificate.
+
+For an odd horizon away from balance, take $N=3$ and $\kappa=1/4$. Direct iteration gives $(P_N,|r|^N)=(343/2971,1/125)$ at $h=6/5$ and $(125/1673,1/8)$ at $h=3/2$. The certificates verify both optima using the original interpolation constraints.
+
+\begin{proposition}[Rational dual certificates]\label{prop:rational}
+If $0<h<2$ and $0\le\kappa<1$ are rational and $N\ge1$, a sharp PEP dual exists with rational multipliers and a rational positive semidefinite slack matrix.
+\end{proposition}
+\begin{proof}
+Use unit-step coordinates with $L=1$. The proof expresses $h\nn{x_0}^2-(h\Gamma_N^2)^{-1}\nn{g_N}^2$ as a nonnegative combination of actual interpolation slacks and squared norms. Indeed, use \eqref{eq:uppergap}--\eqref{eq:lowergap} for each auxiliary slack and \eqref{eq:contraction} on the left. For the terminal estimates use
+\begin{align*}
+ 2h F_N-\nn{g_N}^2
+ &=h Q_{N*}+\frac{m}{b}\nn{h x_N-g_N}^2,\\
+ h^2\nn{x_N}^2-\nn{g_N}^2
+ &=h(Q_{N*}+Q_{*N})+\left(1+\frac{2m}{b}\right)\nn{h x_N-g_N}^2 .
+\end{align*}
+At balance all coefficients are rational. Otherwise the positive square terms include the terminal discrepancy and all $U_j$ or all $V_j$, by strict relaxation and Lemma~\ref{lem:weights}. Their simultaneous vanishing leaves at most a line in the scalar variables $(x_0,g_0,\ldots,g_N)$. The attaining example supplies a nonzero rational vector on that line, so the slack matrix has exactly this kernel.
+
+Fix the zero multipliers and impose cancellation of the function values and annihilation of this rational vector by the slack matrix. These are rational affine equations in the remaining weights, since $\Gamma_N$ is rational. Their rational solutions are dense in their real solution set by elimination. Strict positivity of the remaining weights and positive definiteness on the complementary space persist under sufficiently small perturbations. This gives a rational certificate.
+\end{proof}
+
+\pagebreak
+\paragraph{Rational replay.}
+Run \code{python src/grid.py} with assertions enabled to check all 678 rows (677 distinct triples) using the parameter columns and stored rational duals. It rebuilds the scalar example, slacks and dual matrix from the original inequalities. After clearing denominators, it tests the exact null vector and uses integer elimination to prove positivity on a complement, or checks a rank-one factorization. This also covers the five apparent violations. A shorter test, \code{python src/rational_check.py}, includes those five and four pairs of rational points bracketing switches within $2^{-64}$.
+
+\paragraph{Algebraic replay.}
+Run \code{python src/replay.py} to check 33 explicit certificates, including irrational switches. Each file specifies example data, nonnegative interpolation weights and a sum of squared linear forms. The checker expands the slacks, tests feasibility and complementarity, and matches every function-value and Gram coefficient. Example gradients $e_i$ are raw, while the square vectors act on $g_i=h e_i$. The Lean slack $I$ equals $bQ$ in the unit-step notation. A polynomial modulus and a sign-changing rational interval specify each algebraic root. Rational interval refinement proves the signs.
+
+\paragraph{Formal proof.}
+In \code{lean}, run \code{lake build} then \texttt{lake env lean -{}-run KernelReplay.lean}. Lean~4 verifies the bound and attainment, including the endpoints, in \code{THG.sharp_space}. For $N>0$, \code{THG.conjecture_three} uses the original fraction and \code{THG.textbook} states the result using only mathlib definitions, including \code{StrongConvexOn} and \code{gradient}. Lean also checks the minimizing step, the necessary gradient modes, the mixed construction and Theorem~\ref{thm:pairs} at $L=1$. The proximal results use an actual minimizing map. The replay checks proof terms again in Lean's kernel and audits axiom dependencies. See the README for details.

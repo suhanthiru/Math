@@ -1,0 +1,473 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{navy}{RGB}{23,46,67}
+\definecolor{teal}{RGB}{0,99,96}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={The minimum-codegree-ten branch at order 45}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2ex plus -.5ex}{1ex}{\large\sffamily\bfseries\color{navy}}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1ex plus .3ex}{-.8em}{\normalfont\bfseries\color{teal}}}
+\def\ps@research{\def\@oddhead{\small\sffamily\color{teal}COMPUTATIONAL COMBINATORICS\hfill RAMSEY NUMBERS\quad / \quad DECEMBER 2026}
+\def\@oddfoot{\small\sffamily\color{navy}The minimum-codegree-ten branch\hfill\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\newcommand{\RR}{\mathcal{R}}
+\newcommand{\red}{\mathrm R}
+\newcommand{\blue}{\mathrm B}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\ph}{\varphi}
+\begin{document}
+{\color{navy}\sffamily\bfseries\LARGE The minimum-codegree-ten branch\\[2pt] at order 45\par}
+{\color{teal}\rule{\linewidth}{1.1pt}}
+
+Call an edge colouring of $K_{45}$ \emph{clean} if neither colour
+contains a $K_5$. Let $c_{ij}$ count the triangles of the edge colour
+through $ij$. All graphs and counts in this note are finite.
+
+\paragraph{Status.}
+The order-21 classification and its low-side price checks remain
+in progress. The reduction below is conditional on those checks.
+
+\paragraph{Claim under verification.}
+If a clean colouring has $c_{ij}\ge10$ for every edge, then each
+colour is a strongly regular graph with parameters $(45,22,10,11)$.
+Consequently any clean irregular colouring must have an edge in
+at most nine monochromatic triangles.
+
+\paragraph{Scope.}
+The claim imposes no lower bound on the number of monochromatic
+fours through an edge. It extends the argument in [3], which
+assumed at least eighteen such fours through \emph{every} edge.
+It leaves the conference graphs and the lower codegrees to be
+examined separately.
+
+\section{The two neighbourhood sizes}
+Use the colour in question for adjacency on a colour neighbourhood.
+The resulting graph has no four-clique and no independent five.
+Call this type $(4,5)$. All degrees inside it are at least ten,
+since they count the corresponding $c_{ij}$. At most thirteen
+vertices can be common neighbours in the edge colour, by
+$R(3,5)=14$. By $R(4,5)=25$ both colour degrees lie in $[20,24]$.
+
+The exact extremal counts below come from [1, \S3 and Table~1].
+We use the graphs in [2]. The census checker verifies every graph,
+tests distinctness by isomorphism and checks the published counts
+\emph{before} imposing the minimum degree.
+\begin{center}\small
+\begin{tabular}{rr|rr}
+Order&Edges&All types&Minimum degree at least ten\\\hline
+20&100&1&0\\
+21&106&10,188&103\\
+21&107&31&5\\
+23&120&7,800&1,716\\
+23&121&119&63\\
+23&122&2&2
+\end{tabular}
+\end{center}
+Order twenty would require at least 100 edges, the maximum. Thus
+all colour degrees are 21, 22 or 23. The maximum edge counts at
+these three orders are 107, 114 and 122.
+
+\newpage
+\section{The missing order-21 layer}
+An order-21 neighbourhood with 105 edges must be 10-regular.
+Our separate classification uses no published count at this density.
+Let $X$ be such a graph of type $(4,5)$. Choose $x$ in a minimum
+number $m$ of triangles in $X$. Write $C=N_X(x)$ and let $D$ be the
+other ten vertices. Then
+\[
+ |C|=|D|=10,\qquad e(C)=m,\quad e(D)=m+5.
+\]
+Indeed the rectangle between the two parts contains $90-2m$ edges.
+The graph on $C$ has type $(3,5)$ and the graph on $D$ has type
+$(4,4)$. The verifier rebuilds all 313 and 103,706 types respectively.
+Every order-$n$ graph arises by adding a minimum-degree vertex to
+an order-$(n-1)$ graph. At each addition the checker enumerates
+all possible neighbour sets, tests the defining properties and
+removes isomorphic copies. The order-ten lists give $10\le m\le20$.
+
+\paragraph{The ten rows.}
+A vertex $i\in C$ of degree $p$ within $C$ sees a set $T_i\subset D$
+of size $9-p$. Its neighbourhood in $X$ consists of $x$, the $p$
+vertices in $N_C(i)$ and $T_i$. It has type $(3,5)$ and at least
+$m$ edges. In this neighbourhood $x$ sees exactly the $p$ mutually
+nonadjacent vertices. Each known row $j\in N_C(i)$ specifies
+$T_j\cap T_i$. The verifier directly builds all extensions of the
+fixed graph on $T_i$ by $x$ and those independent vertices. It
+keeps every submultiset of the resulting contacts. Thus any missing
+partial pattern is impossible. The generator instead permutes
+already complete order-ten graphs.
+
+For $jk\in E(D)$ the two vertices can have at most four common
+neighbours in $X$. Their full neighbourhoods therefore have union
+of size at least sixteen. The search checks both bounds on partial
+rows, allowing each remaining position to augment the union.
+It also checks degree capacity and forbids independent fives.
+
+\paragraph{Coverage and symmetry.}
+Fix representatives of $C$ and $D$. A lexicographically least tuple
+of row masks under automorphisms of $C$ survives. For example,
+if such an automorphism fixes all indices below $i$ and sends
+$i$ to $j>i$, the tuple with entries read in the permuted order
+must have $T_i\le T_j$ at the first possible difference.
+These tests apply even when branching out of order. Branching
+chooses one unassigned row and retains every admissible value.
+The checker compares all search counts and all successful labelled
+leaves, then removes isomorphic copies for the price checks.
+
+\paragraph{Replay totals.}
+The classification is being completed. All thresholds must pass
+before the corresponding claim can be used.
+
+\newpage
+\section{An excess matrix}
+Write $a_i=d_{\red}(i)-22$, $\epsilon_i=a_i^2$,
+$D=\diag(a)$, $r=\sum_i\epsilon_i$, $A=\sum_i a_i$.
+Here $r$ counts irregular vertices and is even by the degree sum.
+Let $S$ have zero diagonal, $-1$ on red and $+1$ on blue. Let $E$
+have zero diagonal and $E_{ij}=c_{ij}-10$ elsewhere. Define
+\[
+  s=E\1,\qquad Q=S-2D,\qquad H=D^2+E.
+\]
+An edge has weight $E_{ij}\in\{0,1,2,3\}$. The weight from a
+vertex into a colour neighbourhood $V$ equals $2e(V)-10|V|$.
+Both parts of $s_i$ are even. Their respective maxima at orders
+21, 22 and 23 are 4, 8 and 14.
+
+For a red pair the two common counts in red and blue are
+$10+E_{ij}$ and $11+E_{ij}-a_i-a_j$. Exchange the colours for the
+other case. Row scalar products give, with $J=\1\1^{\mathsf T}$,
+\[
+ S^2=45I-J+2(SD+DS)+4E,\qquad Q^2=45I-J+4H .
+\]
+As $Q\1=-4a$, applying $Q^2$ to $\1$ gives
+\[
+  Qa=-\epsilon-s,\quad s=\epsilon-Sa,\qquad
+  0\le s_i\le r,\qquad \sum_i s_i=3r .
+\]
+If $r=0$ this proves the claim. Assume $r>0$. Let $X,Y$ count
+total unordered edge weight between irregular vertices of opposite
+and equal sign respectively. Put $t=\sum_{a_i\ne0}s_i$.
+Compute $\|Qa\|^2$ in two ways and count irregular ends to get
+\begin{align}
+  \sum_i s_i^2+2t+8X-8Y &= 48r-A^2, \label{second}\\
+  2(X+Y)\le t &\le 3r/2+X+Y . \label{endpoints}
+\end{align}
+The remaining weight is $3r/2-X-Y$.
+
+\paragraph{Zero rows.}
+Commuting $Q$ with $Q^2$ gives
+\[
+        QH-HQ=\1a^{\mathsf T}-a\1^{\mathsf T}.             \tag{3}
+\]
+If $s_i=s_j=0$, then $S_{ij}(\epsilon_j-\epsilon_i)=a_j-a_i$.
+Thus all zero-weight irregular vertices have the same sign.
+Call their set $Z$, write $z=|Z|$ and choose the colour names to
+put $a=-1$ there. Let $p,q$ count negative and positive vertices,
+so $p+q=r$. When $z=0$ choose $p\ge q$. This retains at least
+one orientation of every colouring.
+
+\newpage
+\section{The three parts of the remaining weight}
+At an irregular root $u$, temporarily orient the less frequent
+colour as red, so $a_u=-1$. Write $U,W$ for its neighbourhoods
+of sizes 21 and 23. Let $k,n$ count irregular vertices of the
+same and opposite sign as $u$, including $u$ in $k$.
+Write $T,O$ for these two counts inside $U$.
+Since $s=\epsilon-Sa$,
+\[
+  d=T-O=(k-n-s_u)/2,\qquad r-24\le T+O\le21 .
+\]
+Every opposite pair contributes to $O$ at exactly one end.
+In particular $\sum_{u\ {\rm irregular}}O_u=pq$.
+
+Put $\delta_i=E_{ui}$, $L=\sum_U\delta_i$, $B=\sum_W\delta_i$,
+$K=\sum_i\delta_i^2$. Let $\ph=\sum_i a_i\delta_i$ be opposite
+minus same-sign incident weight, and $\ph_L,\ph_B$ its two parts.
+Let $F,G$ be the weights internal to $U,W$ and $C$ the weight
+between them. With $s=s_u$ locally, we have
+\begin{align*}
+ F+O &=r/2-6+(L+K)/2+\ph,\\
+ C &=r-12+s-K-2L,\\
+ G &=18-2s+(K+3L)/2+O-\ph.                       \tag{4}
+\end{align*}
+To obtain the first formula let $P=S[U,U]$, $M=S[U,W]$.
+Then $P\1=-2\delta_U$, $M^{\mathsf T}\1=\1-2a_W-2\delta_W$
+by counting common neighbours. From $S^2$,
+\[
+ MM^{\mathsf T}=45I-2J-P^2+2(PD_U+D_UP)+4E_U .
+\]
+Taking the sum of entries gives
+\[
+ 63-4\sum_U\delta_i^2-8\sum_U a_i\delta_i+8F
+     =\sum_W(1-2a_i-2\delta_i)^2 .
+\]
+There are $k-1-T$ negative vertices in $W$. Simplification gives
+the first formula.
+
+For the second put $b=\epsilon+s$ in vector notation. From $Qa=-b$
+and the square of $Q$, $Sb=A\1-47a+2Ds-4Ea$. The $u$ coordinate,
+$\sum_i b_i=4r$ and $\sum_U\epsilon_i=T+O$ give
+\[
+ \sum_U s_i=2r-24+s+2\ph-2O=L+2F+C .
+\]
+The third formula now follows from $s+F+C+G=3r/2$.
+The scalar $B$ is even. In particular $L\in\{0,2,4\}$ and
+$B\in\{0,2,\ldots,14\}$.
+
+\newpage
+\section{Weighted inequalities from the crossing rectangle}
+Use either $V=U$ or $W$. For this calculation alone call the
+colour of $V$ red and let $x_i=-a_i$ in that orientation.
+Put $b=|V|$, $m=44-b$, $P=S[V,V]$ and let $M$ be its crossing
+matrix. Its row sums are $22-b+2\delta_i+2x_i$.
+The same Gram formula as on the preceding page applies.
+
+For any integral vector $v$ on $V$ and integer $h$, all $m$
+coordinates of $M^{\mathsf T}v+h\1$ have parity
+$\pi=(\sum_i v_i+h)\bmod 2$. Its squared norm is at least $m\pi$.
+Thus the following quantity is nonnegative.
+\[
+ \begin{aligned}
+  &45\|v\|^2-2(\1^{\mathsf T}v)^2-\|Pv\|^2
+    +2h\sum_i v_i(22-b+2\delta_i)+m(h^2-\pi)\\
+  &\quad +4\sum_i v_i\big(h-(Pv)_i\big)x_i
+            +8\sum_{i<j}v_i v_j E_{ij}.
+ \end{aligned}
+\]
+Take a positive integral combination and denote the resulting
+constant, linear and pair coefficients by $c,z_i,y_{ij}$.
+For $R>0$ rational with all $y_{ij}\le R$, put
+$u_i=z_i+R(\alpha+\beta\delta_i)$. The price
+\[
+ \alpha\sum_V x_i+\beta\sum_V\delta_i x_i
+     -\gamma\,\#\{i\in V:x_i=-1\}-\sum_{i<j\in V}E_{ij}
+\]
+is at most $\left\lfloor (c+\sum_i\max(0,u_i,-u_i-R\gamma))/R
+\right\rfloor$. This uses nonnegative $E$ and maximizes over
+the three possible signs independently.
+
+\begin{center}\small
+\begin{tabular}{l|rrr|r}
+Neighbourhood&$\alpha$&$\beta$&$\gamma$&Upper bound\\\hline
+All 21-vertex sides&5&0&1&19\\
+21, containing a mark $\delta_i=2$&5&0&1&7\\
+23, $B=12$&1&0&0&$-7$\\
+23, $B=12$&1&1&0&$-4$\\
+23, $B=14$&1&2&0&$-11$\\
+23, $B=14$&2&1&0&$-14$
+\end{tabular}
+\end{center}
+On $U$ the first price gives $F+O\ge 5d-19$.
+On $W$, $\sum x_i=(n-O)-(k-1-T)=1-d-s$ and
+$\sum\delta_i x_i=\ph_B$. These signs use the colour of $W$.
+The four large-side bounds are among 197 checked inequalities
+on 65 graphs, using 6,061 integer vectors.
+
+\newpage
+\section{Local capacities}
+Call a positive $\delta_i$ a mark. A mark of weight two is a
+double. The order-21 lists have two singles or a single double
+when $L=2$, and four singles when $L=4$. Only one graph has a
+double. Consequently an edge between opposite signs has weight
+at most two. Its low end means the endpoint at which the edge
+belongs to the smaller colour neighbourhood.
+
+Any opposite double on the high side must have the same
+12-vertex common graph as the double at its low end.
+Testing that isomorphism for every marked position in the
+order-23 lists gives the last column below.
+\begin{center}\small
+\begin{tabular}{r|rrr}
+$B$ & Minimum marked positions & Maximum $\sum_W\delta_i^2$&
+Maximum compatible doubles\\\hline
+10&5&20&4\\
+12&7&22&4\\
+14&12&18&2
+\end{tabular}
+\end{center}
+For $B\le8$ the largest square sum subject only to marks at most
+three is $9\lfloor B/3\rfloor+(B\bmod3)^2$.
+
+Here are details of the bounds in the checker.
+Initially
+\[
+ F+O\le f=r/2-6+(L+3s)/2+
+        [L=2,\ O>0]+\min(B/2,n-O).
+\]
+Indeed $\delta_i^2+2a_i\delta_i\le3\delta_i$ except for opposite
+doubles, each giving two more. Reject $f<\max(O,5d-19)$.
+If $f<5d-7$ the low side cannot have a double. An additional
+restriction on doubles is given on the next page.
+Let $\widehat K$ be the sum of the low and high square bounds,
+capped at $r-12+s-2L$ by $C\ge0$. The low bound is $L$, plus
+two if a low double remains possible. Reject $\widehat K<s$.
+
+Let $x,y$ bound opposite weights on the low and high sides.
+Use the number of available opposite positions outside $Z$,
+plus the number of possible doubles there, capped by $L,B$
+respectively. For each side bound doubles by the available
+positions, half the weight and the catalogue maximum.
+Write $v=1-d-s$ and $g=18-2s+(\widehat K+3L)/2+O$. Then
+\[
+ \max(O,5d-19)-r/2+6-(L+\widehat K)/2\le\ph\le g.
+\]
+For $B=12$ also impose $\ph\le g-7-v$ and $2\ph\le g+x-4-v$.
+For $B=14$ impose $3\ph\le g+2x-11-v$ and
+$2\ph\le g+x-14-2v$. These follow from $G+\ph\le g$ and
+$\ph_L\le x$. Round the upper bound $b$ down. Opposite weight
+is at most $\min(x+y,\lfloor(s+b)/2\rfloor)$ since the
+remaining incident weight dominates the same-sign weight.
+
+\newpage
+\section{Contacts with the zero rows}
+Restore the original orientation. Let $h_i$ count red neighbours
+of $i$ in $Z$. Every regular vertex with $s_i=0$ sees all of
+$Z$ in red by (3). Let $P$ count these vertices. Two members
+of $Z$ have ten common red neighbours on a red pair and nine
+on a blue pair. Two of the $P$ vertices have at most eleven.
+Using also single-vertex degrees gives
+\[
+ P\le P_*(z)=
+ \begin{cases}
+ 45&z=0,\\21&z=1,\\10&2\le z\le11,\\
+ 1&12\le z\le22,\\0&z\ge23 .
+ \end{cases}
+\]
+Counting contacts and ordered pairs in $Z$, and using (4) at each
+member of $Z$, gives the five equalities
+\begin{align*}
+ \sum_i h_i&=21z,&
+ \sum_{a_i=-1}h_i&=\sum_Z T_u,&
+ \sum_{a_i=1}h_i&=\sum_Z O_u,\\
+ \sum_i h_i(h_i-1)&=9z(z-1)+\sum_Z h_i,&
+ \sum_i s_i h_i&=(2r-24)z-2\sum_Z O_u .
+\end{align*}
+
+Apply (3) to $i$ and a member $u\in Z$. The $u$ column of
+$E$ vanishes, so
+$\sum_j E_{ij}S_{ju}=1+a_i+(1-\epsilon_i)S_{iu}$
+for $i\ne u$. Hence
+\[
+  H_i=\sum_j E_{ij}h_j=
+ \begin{cases}
+ zs_i/2 & a_i=-1,\\
+ z(s_i/2-1) & a_i=1,\\
+ z(s_i/2-1)+h_i & a_i=0.
+ \end{cases}                                                   \tag{5}
+\]
+The first case includes $i\in Z$ by direct inspection.
+We require $0\le H_i\le zs_i$.
+For each $1\le j\le z$ we also have
+\[
+ \sum_i s_i(j-h_i)_+ \ \ge\ \sum_i(js_i-H_i)_+ .
+\]
+Indeed each row lists the heights of its neighbours repeated with
+multiplicity $E_{ik}$. The sum of the positive parts dominates the
+positive part of the sum. Summing and using symmetry proves the
+inequality.
+
+If $z>0$ and $a_i=-1$, $s_i=2$, the red incident weight into the
+neighbourhood of each member of $Z$ is exactly one. A single
+double is impossible.
+
+\newpage
+\section{Demand from positive vertices of weight two}
+Let $J_0=\{i:s_i>0,\ h_i=0\}$ and
+$P_2=\{i:a_i=1,\ s_i=2\}$. From (5) every unit of weight
+incident with $P_2$ goes to $J_0$. This is a directed count
+from $P_2$ to the receiving set, including both directions
+of any edge within $P_2$.
+
+\paragraph{A capacity of eleven.}
+When $z\ge14$, any two members of $J_0$ have at least fourteen
+common blue neighbours. Their edge must be red since a blue
+edge has at most thirteen. Thus $|J_0|\le4$. Such a red pair
+has $11+E_{ij}-a_i-a_j$ common blue neighbours. If $z=15$,
+both ends must be negative with a low double, which uses the
+entire low mass of each. Hence there are at most two members.
+For $z\ge16$ there is at most one.
+
+We claim that for $z\ge14$ an irregular member $i$ of $J_0$
+receives at most eleven units from $P_2$. The claim also holds
+trivially if $J_0$ is empty. A positive member must be alone.
+Indeed a negative partner would give at most thirteen common blue
+neighbours since a red edge at a negative vertex has weight at
+most two. A nonnegative partner also gives at most thirteen.
+
+If there is just one recipient, every sender uses a double.
+All such doubles have the same colour. For two senders $v,w$
+the $(v,w)$ entry of (3) reduces to $2S_{vi}=2S_{wi}$.
+There are at most five double positions of any one colour at
+an irregular recipient, by the mark counts on page 6.
+
+It remains to consider a negative recipient with another member
+of $J_0$. Each red edge to another member costs at least one unit,
+so at most three low units remain for senders outside $J_0$.
+No sender is itself in $J_0$ in this case. At most four high
+doubles from positive senders are compatible, for at most eight
+more units. A blue single from a sender would have to accompany
+another blue single to a different member of $J_0$, by evenness
+of both colour sums. That pair has a common blue neighbour outside
+$Z$, so both recipients are negative, joined by a low double.
+This leaves no low weight and permits no third recipient. There
+is at most one common blue neighbour outside $Z$ in this case,
+giving at most nine units in total. This proves the claim.
+No improved capacity is used for regular recipients.
+
+\newpage
+\section{The integer separation certificates}
+There are five blocks of sizes $z,p-z,q,45-r,3r/2$. The first
+four give vertices of $Z$, other negatives, positives and regular
+vertices. The last gives one record per unit of edge weight, of
+kind red opposite, blue opposite, same sign or other.
+
+Each irregular row specifies $L,B,T,O,h$. Fit all contacts in their
+sign classes and sides, excluding the root itself. For a negative
+vertex the low side contains $h$ members of $Z$ and for a positive
+vertex it contains $z-h$. The other members, excluding a root in
+$Z$, are on the high side. Marks cannot use members of $Z$.
+For regular roots vary the red counts $T,O$ in the negative and
+positive classes with $T-O=(p-q-s_i)/2$ and
+$r-22\le T+O\le22$. Fit $h$ among these $T$.
+
+The eight equalities use total $s_i$, total $O$ at irregular
+vertices, (1) and the five contact identities on page 7.
+All remaining inequalities are oriented with the available
+quantity at least the required one. They use (2), the bound on
+$P$, the convex and capacity inequalities, and the following counts.
+\begin{itemize}
+\item Opposite weight $X$ must fit at each sign, both in total
+and by colour. For each colour one can also count a unit at a
+high position and a possible extra at a low double, or vice versa.
+The sum of $\ph$ over irregular vertices is $2X-2Y$.
+\item Opposite edges incident with $P_2$ must end at negative
+members of $J_0$. Thus count $X$ at these negative members and
+at positives outside $P_2$, also separately in each colour.
+\item To bound $X+2|P_2|$, count opposite capacity at negative
+members of $J_0$ and at positives outside $J_0$, total weight
+at positives in $J_0$ and receiving capacity at regular members
+of $J_0$. Indeed positive recipients use disjoint units for
+opposite edges and for weight received from positive senders.
+\end{itemize}
+For each case the verifier checks an empty required block or a
+weighted sum of the constraints. A multiplier on an inequality
+must be nonnegative. The required total must strictly exceed
+the sum of each block size times the largest score of a row in
+that block. Of 8,118 cases, 4,687 have an empty block and 3,431
+use strict inequalities. Two independent programs agree on these
+counts and on the minimum integer margin of one.
+
+{\footnotesize\raggedright
+[1] V. Angeltveit and B. D. McKay, \href{https://arxiv.org/pdf/2409.15709}{$R(5,5)\le46$}.\quad
+[2] B. D. McKay, \href{https://users.cecs.anu.edu.au/~bdm/data/ramsey.html}{Extremal Ramsey graphs}.\par
+[3] \href{seventeen.pdf}{An edge in at most seventeen monochromatic fours at order 45}, companion note.\par}
+\end{document}
