@@ -6,16 +6,17 @@ All ranks in this note are over $\mathbb F_2$. Use the trace convention and the 
 
 * In every length-23 decomposition, the number of first factors in any $V_u$ is at most six, with multiplicity. The bound is attained.
 * In a putative $W$ decomposition, pass to the length-21 quotient by the center $p$ of the first mode. Suppose the matrix induced by $p$ modulo $V_u$ has rank two. Then **at most four** first factors lie in the image of $V_u$. In particular, for an invertible center the low representatives form a subset of the $7\times7$ array $(uv^\mathsf T)_{u,v\ne0}$ with at most four in every row and every column. For a rank-two center the row assertion holds when $u$ is outside its image.
-* A separate check rules out $W$ in a family attaining six in the full tensor. The hypothesis on the span of the exterior products is stated below.
+* **In a binary $W$ expansion, at most five first factors lie in any row or column space.** The last two sections complete the proof, including the case where the center is in the row. A separate computation below also describes a family attaining six in the full tensor.
 
 The computer proofs use the unconditional binary quotient table, including the published lower bounds of 15 at slot 410 and 14 at slot 249. The point and full rank bounds come from the [December proof](https://arxiv.org/html/2612.19539v1). To reproduce the row results from this folder run the following commands. The optional ungrouped run also tries all 315 choices at the indicated step.
 
 ~~~
 python -B rowcert.py --ungrouped
 python -B replay.py --replay c410
+python -B sixcert.py --replay
 ~~~
 
-The first command rebuilds slot 410 with the Python classification and slot 249 with Rust. The second repeats the independent Rust computation at slot 410. Compilations and temporary outputs stay under this folder.
+The first command rebuilds slot 410 with the Python classification and slot 249 with Rust. The second repeats the independent Rust computation at slot 410. The third handles slot 248 and the remaining six-factor case. Compilations and temporary outputs stay under this folder.
 
 ## A general test with two projections
 
@@ -79,4 +80,67 @@ Assume exactly six first factors in the row and project all 17 exterior pairs by
 [Rowspace enumeration](rowspace.py) reduces every one of the $63\cdot511$ simple pairs modulo each optimal span. The exterior set is drawn from the original fifteen and one nonzero coset. It has no duplicate since a single duplicate would exhaust the one relation and give at most seven $B$ directions in total. Try every subset of size 17 spanning dimension 16, keep relations using at least three $B$ directions and solve for the $C$ coefficients. This leaves 96 and 53 sets. The sole relation allows adding one arbitrary nine-bit $y$ along its support. Its column zero $d$ must be nonzero. Adding multiples of column zero to the other columns is an available shear on $C$ with an inverse shear on $A$. This reduces 448 choices to 112.
 
 Restricting column zero to the annihilator of $d$ leaves a $B$-flattening of rank six. The six interior $B$ factors must therefore span the matrices $B$ with $Bd=0$. Evaluating the top-row equations by $B\mapsto Bd$ fixes three affine systems in the 17 unknown top-row coordinates, one system per coordinate. [rowext.py](rowext.py) enumerates all solutions. The remaining flattening maps bijectively to the dimension-six image on the restricted column zero. Test all $7\cdot3$ simple directions of that image, recover all bases, and check every resulting full tensor. The two runs give 63,372 and 22,554 lists up to permutation in the chosen coordinates, none with a $W$ triple. These are counts after the indicated normalizations, not counts of all orbits. This final family does not cover a 16-dimensional span containing no optimal rectangular span.
+
+
+## Slot 248 and the remaining six-factor case
+
+Assume the center $p$ is outside the top row and has matrix rank one after deleting that row. Normalize the lower rows to matrix unit $e_{10}$. Add the lower nonzero row to the top one if necessary to put $p_{00}=0$. In our encoding the four possible words are $8,10,12,14$. We retain all three nonzero choices of the last two top-row bits because a symmetry chosen later on the rectangular quotient need not preserve one particular choice. The space killed on deleting the row and the point has label 248. As with 249, its stabilizer preserves the deleted row space.
+
+In $T_p$, six factors in the top row imply 15 exterior products. The exterior pairs in the next quotient have rank at least 14 by the published bound. Their span cannot have dimension 15, because then the $C$ factors on those terms have column zero identically zero and the six interior products would have to give $B$-flattening rank nine. Consequently the span has dimension 14, with a unique binary relation $\delta$. Column zero on its support must equal a single nonzero three-bit vector $d$. Elsewhere it is zero. Six is the only extreme to test here, since the general inequality above gives $m\le6$ with $r=21,d_{\rm row}=3,b=14$.
+
+Choose any exterior product in that relation as the extra one. The other fourteen projected pairs $P_i=\bar A_i\otimes B_i$ form a basis, giving an optimal list $\sum_{i=1}^{14}P_i\otimes C_i^0$ after the row deletion. Its third factors have zero column zero. Put $C_{15}^0=0$ and $\delta_{15}=1$. The extra pair is the simple matrix $P_{15}=\sum_{i\le14}\delta_iP_i$. All possible third factors are
+$$
+ C_i=C_i^0+\delta_i y,
+ \qquad y=[d\mid w],
+$$
+where $w$ comprises the last two columns of $y$.
+
+### The linear test
+
+Restricting column zero to the two-dimensional annihilator of $d$ leaves exactly six row products giving a $B$-flattening of rank six. Thus their second factors form a basis of $\{B:Bd=0\}$. Apply $B\mapsto Bd$ to each of the three missing row equations. Write $r_{ij}$ for top-row bit $j$ of exterior factor $i$, in the representative having bit 8 zero. Let $v_i=B_i d$ and $p_0$ denote the top row of $p$. On column zero the equations reduce to
+$$
+ \sum_i r_{ij}\delta_i v_i=e_j .
+$$
+In particular the $v_i$ on the relation support span dimension three. This requires at least three nonzero coefficients of the additional pair in the old basis since the $B$ factor of that pair is in the span of the $B$ factors used to express it.
+
+Use the three forms $e_{0j}+p_{0j}e_{10}$ annihilating $p$. Substitute the previous equation into the last two columns. With $C_i^{0\prime}$ denoting these columns and $[d\mid0]$ a two-column matrix, the remaining equations are
+$$
+ \sum_i r_{ij}\,v_i\otimes C_i^{0\prime}
+     = e_j\otimes w+p_{0j}e_0\otimes[d\mid0].
+$$
+All three rows together use 63 binary equations in 45 row bits and six bits of $w$.
+
+Two separate programs compute the counts. [sixfinish.rs](sixfinish.rs) scans $2^{14}$ subset sums in Gray order, solves a common 21-row system for each top coordinate and tries all 64 values of $w$. [sixaudit.rs](sixaudit.rs) directly checks the matrix-unit equations of every projected input. For each nonzero left factor $x$ in dimension five it finds the kernel after projecting the pairs by $x$. Nonzero elements of that kernel give exactly the simple sums with left factor $x$. This second implementation constructs a single 63-row system with a different layout, testing consistency and counting solutions by nullity, with no loop over $w$.
+
+| Test | Output |
+|---|---:|
+| Canonical first-factor profiles in slot 248 | 50,032 |
+| Successful profiles | 1,292 |
+| Projected lists after permutations at equal first factors | 1,298,515 |
+| Simple sums involving at least three old pairs | 1,734,753 |
+| Choices of sum and $d$ spanning three $v$ directions | 129,121 |
+| Choices passing the linear test at $p=8$ | 63,665 |
+| Choices passing at any of $p=10,12,14$ | 0 |
+| Assignments of the outside row and $w$ at $p=8$ | 355,097,936 |
+
+In particular this already excludes six at a rank-two point, even without requiring $W$. To complete the rank-one point case, the remaining flattening must have rank six and must project bijectively to its image after restricting column zero to the annihilator of $d$. Evaluate the residual on each of the $7\cdot3$ simple input directions there. Those yielding a simple element of the correct first direction are the only possible basis elements. Try every independent basis and recover the six interior $B$ factors by the inverse change of coordinates. This gives 12,014,892 quotient lists, counting repeated outputs. The Rust checker tests the point quotient on a full basis of dual forms and the tangent condition at all 21 products. None lifts to $W$.
+
+[Run record](proofs/c248.json) · [Search code](suball.rs) · [Replay script](sixcert.py). The replay with no option checks the summary and one example. The following command regenerates the 187 MB intermediate list from the table, reruns both linear tests, checks every completion and compares the transcript.
+~~~
+python -B sixcert.py --replay
+~~~
+
+## The center in the row
+
+This final case follows from the slot-410 lemma alone. Suppose a full 23-term expansion has six first factors in the row. Its 17 exterior pairs modulo that row have dimension 16 as proved above. Their column-zero coefficients span one direction $d$. After restriction to the annihilator of $d$, the six interior products must supply $B$-flattening rank six. Their second factors are therefore independent, and each third factor has nonzero restricted column zero.
+
+If the center $p$ lies in the row, two of those products are $p\otimes y\otimes c$ and $p\otimes b\otimes z$. The term $x\otimes b\otimes c$ cannot be interior, since it repeats a second factor there. It cannot be exterior either, since $c$ has nonzero restricted column zero. This is a contradiction.
+
+If $p$ is outside the row, six interior products survive in the point quotient and are excluded by slots 248 and 249. By cyclic permutation and transposition this proves the five-factor bound for every row and column space in every mode of a binary $W$ expansion. Equivalently, among the 21 factors projected by a center $p$, the capacities in the image of a row space $V$ are as follows.
+
+| Matrix rank of $p$ modulo $V$ | Upper bound in $T_p$ for a $W$ solution |
+|---|---:|
+| 0 | 3 |
+| 1 | 5 |
+| 2 | 4 |
 

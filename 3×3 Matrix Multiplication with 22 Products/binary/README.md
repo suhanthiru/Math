@@ -7,7 +7,7 @@
 In any proposed solution, expand $W$ as three products. Count factors in the resulting 23-term list with multiplicity. A line means the three nonzero points of a two-dimensional linear subspace of $3\times3$ matrices. The following conclusions apply separately in each of the three modes.
 
 - **Every line contains at most four factors in any length-23 decomposition.** The only case that needed a five-product test was slot 478. In a collision, a line containing four must have at least two rank-one points, hence be of type 478 or 480. The three critical four-product tests use slots 481, 482 and 483.
-- **Any row or column space contains at most six factors in a length-23 decomposition.** The [row proof](rows.md) also gives a bound of four after projection by the center whenever the projected center has matrix rank two modulo that row or column space.
+- **Every row or column space contains at most five factors in a collision.** Six is attainable in an ordinary length-23 decomposition. The [row proof](rows.md) gives respective bounds of three, five and four after projection by the center when its matrix rank modulo that row or column is zero, one or two.
 - **The 98 lines of class 484 contain at most two factors**, even in a general length-23 decomposition. This follows from an exact quotient rank of 21. In particular none is a possible direction line of $W$.
 - **On class 479, three factors force at most twelve low cosets outside the line** for a collision solution. A low coset contains at least one matrix of rank one. This assertion uses the published list of successful profiles with at least thirteen low cosets. With three factors and at least thirteen low cosets, every length-23 lift repeats the rank-one point and has either sixteen or seventeen low cosets outside, counted with multiplicity.
 - **At an invertible center, the 21 projected factors are distinct and at least 17 are low.** Here low refers to cosets modulo the center. A nonzero coset has just two representatives. The proof first reduces to 97 sets of high cosets up to symmetry and then rules out all sets of size at least five by exact completion. Among the low cosets no five rank-one representatives can share a fixed left or right factor.
@@ -24,9 +24,10 @@ python -B cert484.py
 python -B replay.py --replay --workers 2
 python -B cert484.py --replay --workers 2
 python -B rowcert.py --ungrouped
+python -B sixcert.py --replay
 ~~~
 
-The first two commands only audit recorded inputs, block coverage, counts and hashes. The last three recompile from source and recompute the searches. For a shorter independent run use `python -B replay.py --replay c479`. Individual runs use the class names shown by `replay.py`. A partial run assumes any lower bounds on which it depends. Digests detect altered results. They do not on their own prove a negative assertion. The computer proofs here are native exhaustive searches, not Lean-certified derivations.
+The first two commands only audit recorded inputs, block coverage, counts and hashes. The last four recompile from source and recompute the searches. For a shorter independent run use `python -B replay.py --replay c479`. Individual runs use the class names shown by `replay.py`. A partial run assumes any lower bounds on which it depends. Digests detect altered results. They do not on their own prove a negative assertion. The computer proofs here are native exhaustive searches, not Lean-certified derivations.
 
 [Preceding project](../README.md) · [Rank-21 proof for class 484](class484.md) · [Run records](proofs) · [Small upper bounds](quotient_uppers) · [Point-lift test](tangent.py)
 

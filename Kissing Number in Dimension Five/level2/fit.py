@@ -5,6 +5,16 @@ from condition import *
 from support import load,save
 from ipm import *
 
+def write_checkpoint(source,destination):
+    """Windows may briefly hold open the previous NPZ during an audit."""
+    for attempt in range(25):
+        try:
+            source.replace(destination)
+            return
+        except PermissionError:
+            time.sleep(.08)
+    print('old checkpoint open, leaving new data at',source,flush=True)
+
 def problem(d1,d2,xs,w,cut,whiten='base',shift=0.,extra=None,edge=-1,hybrid=None,energy=0,maxek=10,harmonic=0):
     K=Kernel(d1,d2)
     L=equilibrate(K,xs,w,mode=whiten)
@@ -109,13 +119,13 @@ def run(opt,extra=None,method=Equations):
             save(scratch/(opt.name+'-best.npz'),xs,z.x,k=k)
         tmp=scratch/(opt.name+'-tmp.npz')
         np.savez(tmp,k=k,x=z.x,p=z.p,s=z.s,y=z.y,best=best,F=basis_to_orig(K,L,z.y))
-        tmp.replace(scratch/(opt.name+'-state.npz'))
+        write_checkpoint(tmp,scratch/(opt.name+'-state.npz'))
         if (scratch/(opt.name+'.stop')).exists():
             print('checkpoint stop');return True
         return best>opt.target
     z=solve(A,cone,e,c,w*opt.scale,mu0=opt.mu,pshift=opt.pshift,reg=opt.reg,refine=opt.refine,
         steps=opt.steps,frac=opt.frac,tol=opt.tol,callback=callback,initial=initial,
-        start=start,corrector=opt.correction,method=method)
+        start=start,corrector=opt.correction,method=method,adaptive=getattr(opt,'adaptive',False))
     print('best feasible (numerical)',best,'final primal',z.x[0],'dual',z.y[0],'cut multiplier',z.y[-1]/opt.cut if opt.cut else 0.)
     return z
 
@@ -124,6 +134,7 @@ def parser():
     for k,t in [('d1',int),('d2',int),('name',str)]:p.add_argument(k,type=t)
     for k,d in dict(data='small',edge=-1,cut=100.,whiten='base',shift=1e-6,mu=.0001,pshift=.1,reg=2e-14,refine=1,steps=100,frac=.98,tol=1e-6,correction=1.,scale=1.,target=1e3,resume='',chunk=6144).items():p.add_argument('--'+k,type=type(d),default=d)
     p.add_argument('--gpu',action='store_true')
+    p.add_argument('--adaptive',action='store_true')
     p.add_argument('--hybrid',action='store_true')
     p.add_argument('--tensor',type=int,default=0)
     p.add_argument('--buckets',action='store_true')

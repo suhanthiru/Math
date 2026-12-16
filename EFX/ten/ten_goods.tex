@@ -1,4 +1,4 @@
-\documentclass[11pt,letterpaper]{article}
+\documentclass[12pt,letterpaper]{article}
 \usepackage[margin=1in,headheight=15pt,headsep=17pt,footskip=27pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
 \definecolor{ink}{RGB}{25,54,76}
@@ -69,16 +69,16 @@ Total &142&55&87\\
 Each residual case has a finite refutation by explicit competing
 allocations, weighted sums of comparisons and Boolean unit propagation.
 The proof files can be checked without an optimization or satisfiability
-solver. The last two pages describe a further hand exchange and the
-scope of the verification.
+solver. Pages 10--14 give additional exchanges and a separate theorem
+about adjoining small goods. Pages 15--16 cover construction and replay.
 
 \head{Relation to earlier work}
 Alkassar, Fouz and Mehlhorn~\cite{AFM} treat up to nine arbitrary goods
-for four agents. Atashbar~\cite{TA} treats up to fifteen goods for four
-agents with at most three common types. Our argument uses neither
-existence theorem. Its starting point is the partial-allocation method
-of the excess-four manuscript~\cite{four}. We give all exchange arguments
-needed here, including the escape for two nonsingletons from that work.
+for four agents. Bratby~\cite{nine} gives additional nine-good proofs.
+Atashbar~\cite{TA} treats up to fifteen goods for four
+agents with at most three common types. Our argument starts from
+Bratby's partial-allocation method for four more goods than agents~\cite{four}. We give all exchange arguments
+needed here, including that work's two-nonsingleton exchange.
 The theorem leaves the question for an arbitrary number of goods open.
 
 \newpage
@@ -571,7 +571,268 @@ and $f$ respectively. As $|R_i|\le2$ the assertion follows.
 \hfill$\square$
 
 \newpage
-\parthead{11 \quad REPRODUCTION}{What the verification establishes}
+\parthead{11 \quad ADDITIONAL EXCHANGE}{A restriction on a three-cycle}
+
+\topic{Setup.}
+Let $X_s=\{z\}$, let $a,b$ be sources and let the remaining agent $p$
+hold a pair. Consider the cycle
+\[
+                 s\free{f}a\free{f}b\longrightarrow s.
+\]
+Assume $|R_a|=1$, $1\le |Q_a|\le 2$ and $1\le |R_b|\le 2$.
+For instance, \code{T1332s012x} has $|Q_a|=|R_b|=2$.
+Put $D=Q_a\cup R_b$ and $E=Q_a\cup X_b$. Nothing in the argument
+below requires a particular size of $Q_b$.
+
+\topic{Proposition 9.}
+If either $s$ or $b$ precedes $a$ in priority, the favorite good $g$
+of $a$ is in $X_p$. In $a$'s row it beats every pair of $E$. Agent $p$
+does not prefer any pair of $E$ to $X_p$. There is a proper subset
+$H$ of $D$, meeting both $Q_a$ and $R_b$, with $v_b(H)>v_b(z)$.
+
+\emph{Proof.}
+Every set of $|R_b|$ old goods of $b$ together with $f$ is safe by
+minimality. It cannot improve $s$ by the old path $b\to s$. Also
+$v_s(Q_a)<v_s(f)$ since $P_a$ improves $s$ and $X_a$ is unenvied.
+Consequently
+\[
+         v_s(D)<u_s,\qquad v_a(D)>u_a.
+\]
+The second inequality holds because $a$ prefers $P_b$ and (2) holds.
+
+Let $g$ be $a$'s favorite of $X_p$. Give $P_a$ to $s$ and $z$ to
+$b$. Both improve. Give $a$ its best pair in $E$, keeping $p$ fixed.
+That pair covers $Q_a$ and $R_b$ in $a$'s row. These respectively beat
+$f$ and $R_a$, the latter by $v_a(P_b)>u_a>v_a(P_a)$. Thus $a$
+passes all deletions of $P_a$. Only a deletion of $X_p$ can obstruct
+this exchange. So $g$ beats the best pair. Now if $p$ preferred any
+pair of $E$, give it that pair and give $g$ alone to $a$. Every test
+would pass.
+
+If $b$ tolerated all proper subsets of $D$ at its new value $v_b(z)$,
+we could give $D$ to $a$ and keep $p$ fixed unless $p$ preferred a
+proper subset of $D$. Such a subset has size at most three. Give it
+to $p$ and give $g$ to $a$. Its deletions are tolerated by $s,b$ by
+construction and by $a$ by the pair bound. Again this is impossible.
+
+Thus $b$ strictly prefers some proper $H\subset D$ to $z$. Neither
+part alone suffices since $v_b(z)>u_b\ge v_b(X_a)$. Give $H$ to $b$,
+$z$ to $a$, $P_a$ to $s$ and keep $p$ fixed. If $v_a(z)\ge v_a(g)$,
+$a$ and $p$ tolerate every deletion of $H$ by the two pair bounds.
+This would again improve the priority vector. So $g$ beats $z$ too,
+proving the favorite assertion.\hfill$\square$
+
+\newpage
+\parthead{12 \quad VARYING PRIORITY}{Two partitions of the same six goods}
+
+The next argument relates different lexicographic maxima. It independently
+excludes the simultaneous occurrence of several of the larger cases.
+The main verification includes them in full.
+
+\topic{Lemma 10.}
+Let $L$ be a finite ground set, and $i=1,2,3$ index three nonnegative
+additive valuations with separate thresholds $\theta_i$. For each $i$
+suppose that
+\[
+             L=T_i\more U_i\more\{d_i\},\qquad
+             2\le |T_i|\le 3,\qquad |U_i|\ge3 .
+\]
+It is impossible for all the following inequalities to hold.
+\begin{align*}
+  v_i(T_i),\ v_i(U_i)&>\theta_i &&\text{for every }i,\\
+  v_i(T_j)&\le\theta_i &&\text{for }i\ne j,\\
+  v_i(C)&\le\theta_i &&\text{for }i\ne j,\quad C\subsetneq L\lessg T_j.
+\end{align*}
+
+\emph{Proof.}
+Write $W_j=L\lessg T_j$. For $i\ne j$ we have $d_i\in T_j$.
+Otherwise $T_j$ and $W_j\lessg\{d_i\}$ would each be worth at most
+$\theta_i$ to $i$, yet they partition the same goods as $T_i,U_i$.
+It follows that the three $d_i$ are distinct.
+
+If $|T_i|=2$, write $T_i=\{d_j,d_k\}$ with $\{i,j,k\}=\{1,2,3\}$.
+Then $U_j$ avoids both those goods as $d_k\in T_j$. Since
+$|U_j|\le |L|-3$, it is a proper subset of $W_i$, impossible in row $j$.
+
+Thus $T_i=\{d_j,d_k,e_i\}$, where the $e_i$ lie outside the three
+distinguished goods. The $e_i$ are distinct, since $e_i=e_j$ gives
+$U_i=U_j$, which would have to be both high and low in row $i$.
+
+Now $W_j\cup W_k=L\lessg\{d_i\}$ and $|W_j\cap W_k|=|L|-5\ge2$.
+Delete a different member of the intersection from each set. The two
+proper subsets still cover $L\lessg\{d_i\}$, at cost at most $2\theta_i$
+in row $i$. Since the values are nonnegative, their union is worth
+at most that much, contradicting the two high sets.\hfill$\square$
+
+\topic{Exactly seven goods.}
+In this case the final two low sets are disjoint triples. With all $T_i$
+of size three the symbolic Lean theorem \code{Seven.obstruction} proves
+the contradiction for integer values. There is also a direct finite
+check in \code{seven.py}. Fixing $T_1,U_1$ by relabeling leaves
+$(\binom73\binom43)^2=19{,}600$ choices. A triple gets conflicting
+bounds in 12,886 choices. Repartitioning six goods suffices for the rest.
+
+\newpage
+\parthead{13 \quad VARYING PRIORITY}{Three choices of the next agent}
+
+\topic{Proposition 11.}
+Fix any number of agents $n\ge3$ with positive generic additive values
+and any ordered priority prefix of $n-3$ agents. For each of the last
+three agents $a$, put $a$ first after the prefix, order the other two
+arbitrarily, and choose a lexicographic maximum among partial \ef{}
+allocations. The following situation cannot hold for all three choices.
+
+\begin{itemize}
+\setlength{\itemsep}{3pt}\setlength{\topsep}{1pt}
+\item Exactly one good $f$ is free. The last three agents can be denoted
+by $s,a,b$ with $X_s=\{z\}$, $2\le |X_a|\le3$ and $|X_b|\ge3$.
+\item The sources $a,b$ and the singleton holder form a directed cycle
+$s\free{f}a\free{f}b\to s$ with the claims of Lemma 2, and $|Q_b|=1$.
+\end{itemize}
+
+\emph{Proof.}
+All three maxima have the same bundles on the prefix. Each successive
+maximum there is taken over the same feasible set conditional on
+the earlier values, and genericity determines the bundle from its value.
+Thus the same ground set remains. In each maximum, $z$ is the favorite
+of both $s$ and $b$ on this ground set. Indeed $s$ covers every other
+individual good by \ef{} and the free-good bound, while $b$ envies $s$
+and covers all the other individual goods too. Each pair of the three
+agents occurs as $\{s,b\}$ once, so $z$ is the same good in all three
+maxima.
+
+Remove $z$ to get $L$. In the maximum indexed by $a$, put
+\[
+        T_a=X_a,\quad U_a=R_b\cup\{f\},\quad \{d_a\}=Q_b,
+        \qquad \theta_a=v_a(z).
+\]
+Agent $a$ strictly prefers $T_a$ to $z$ since otherwise the old edge
+$a\to s$ and the claim at $a$ give an improving rotation.
+It strictly prefers $U_a$ to $T_a$ by the claim at $b$.
+
+Both other agents value $T_a$ below their own thresholds because $a$
+is unenvied and $b$ envies $s$. Every one-good deletion of
+$X_b\cup\{f\}$ is safe by the cardinality minimum at $b$, which is
+$|X_b|$. No such deletion can improve $b$ or $s$ by the old path
+$b\to s$. Thus both value every proper subset of $L\lessg T_a$ at
+most at their thresholds. This gives the impossible system of Lemma 10.
+\hfill$\square$
+
+\topic{Ten goods.}
+For a fixed first agent, one can choose the second agent to avoid
+all four patterns
+\code{T1233s012x}, \code{T1242s013x}, \code{T1332s012x},
+\code{T1332s022x} with the outside agent first and $a$ second.
+Both orders of the last two are covered by the proposition. The proof
+needs no bound on the number of goods held by the fixed prefix.
+
+\newpage
+\parthead{14 \quad INDEPENDENT EXTENSION}{Adjoining four small goods}
+
+\topic{Theorem 12 (computer-assisted).}
+Given any \ef{} allocation among four additive agents, adjoin at most
+four goods. Suppose every agent values each new good weakly below
+every old good. The allocation can be extended with all new goods
+assigned, retaining \ef{} and each agent's old utility as a lower bound.
+Only a permutation of the intact old bundles and a distribution of the
+new goods are needed. There is no bound on the number of old goods.
+
+\emph{Proof.}
+Pad the new goods to four with zeros. Rotate old bundles around any
+strict envy cycle until acyclic. Each rotation preserves \ef{} and
+improves all participants. There are finitely many permutations.
+Index the agents in a topological order of the resulting envy graph.
+Write $w_i(j)$ for agent $i$'s value of the old bundle now held by
+$j$, treated as token $j$. Then $w_i(i)\ge w_i(j)$ for $j<i$.
+Use tokens $4,5,6,7$ for the extras in nonincreasing order in row $0$.
+Extend $w_i$ additively over tokens.
+
+Consider redistributions $Y$ of the eight tokens with one old token per
+agent. It suffices to require
+\[
+    w_i(Y_i)\ge w_i(i),\qquad
+    w_i(Y_i)\ge w_i(Y_j\lessg\{g\})\quad
+    (i\ne j,\ g\in Y_j\cap\{4,5,6,7\}).
+\]
+Indeed targets without extras pass their deletion tests by the old
+allocation and the floors. At a target with extras, deleting any old
+physical good reduces its value at least as much as deleting an extra.
+Removing the zero padding preserves all remaining deletion tests.
+
+\topic{Finite check.}
+If every listed redistribution failed, one strict failure per word
+would persist after sufficiently small perturbations of the eight
+\emph{token} values in each row. Make these positive, break the six
+old inequalities in favor of the diagonal and order the four extras
+strictly in row $0$. This is possible by first raising each diagonal
+and making decreasing small increments on those four extras. Then
+avoid all subset ties as on page 2. The perturbation is only for the
+displayed token inequalities.
+
+In \code{corollaries/bottom4.json.gz} the nine order comparisons are
+the context. Each eight-digit word gives the owner of each token with
+the first four digits a permutation. Its clause lists precisely the
+possible strict failures above. Using the same integer and propagation
+checks as on page 9, \code{check\_bottom.py} verifies 2,505 such clauses,
+50,148 weighted clauses and 50,235 derived clauses ending in a contradiction.
+\hfill$\square$
+
+Groups of at most four can be appended repeatedly when the dominance
+condition holds at each stage. In particular, the theorem covers ten
+goods with a common bottom four directly. The first six admit \ef{}
+by the source count on page 3, since $4+(k+1)+k\ge7$ for $k\ge1$.
+
+\newpage
+\parthead{15 \quad CONSTRUCTION}{Obtaining an allocation from the proof}
+
+\topic{Rational values.}
+The program \code{allocate.py} clears denominators separately in each
+row, adds zeros up to ten goods and transforms each resulting integer
+entry $w_{ig}$ to
+\[
+                           1024w_{ig}+2^g.
+\]
+The binary terms separate subset ties and their total is only 1023.
+Every strict comparison between original subset sums therefore survives.
+An \ef{} answer on the lifted input, restricted to the actual goods,
+satisfies every original test. The program also checks them directly.
+
+\topic{Making progress.}
+Start with four distinct singletons, one per agent. At every partial
+allocation apply the following steps in order.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}\setlength{\topsep}{0pt}
+\item If the first agent can improve with a singleton, give it that
+singleton alone and release the rest.
+\item For each old root $j$, test every nonempty subset of $X_j\cup F$
+for safety and preference by a reachable vertex. Apply the path exchange
+if possible. This includes old cycles and a preferred free subset.
+\item Use the claims and rotations on pages 3--4. If two bundles alone
+are nonsingletons, use the exchange on page 5.
+\item At a residual cycle name the agents and goods as on pages 6--7.
+Try the distinct assignments from that proof file with the actual
+deletion tests. Accept a complete answer or a strict priority improvement.
+\end{enumerate}
+The preceding steps need no oracle for a globally maximal partial
+allocation. If no early exchange is available, the path and order
+conditions in every context clause hold locally. If the last step also
+failed, every recorded competitor clause would hold, contradicting the
+file. Each nonterminal move strictly increases the priority vector over
+a finite set. No polynomial running time is claimed.
+
+\topic{Connection to the original regions.}
+Sort the goods for agent 0, breaking ties arbitrarily. Its first two labels
+are $0,1$. The other three ordered pairs form a multiset from 90 choices,
+giving $\binom{92}{3}=125{,}580$ names. Distinct first labels account
+for $\binom93 9^3=61{,}236$ names. Of the 64,344 with a repeated first
+label, exactly 6,720 use seven distinct labels, leaving 57,624.
+Theorem 1 applies throughout all of them, without a separate hypothesis
+on rankings. The program \code{regions.py} enumerates the names and
+exercises one exact example per selected name. Those tests are separate
+from the proof, and the counts have no probability interpretation.
+
+\newpage
+\parthead{16 \quad REPRODUCTION}{What the verification establishes}
 
 \topic{Files and scope.}
 The directory \code{trimmed/} contains the compressed JSON refutations.
@@ -583,24 +844,24 @@ and its checkers. The first is sufficient to check the finite part.
 \end{quote}
 The first command uses only Python's standard library. The second runs
 a separately written Lean implementation after local decompression.
-It requires a build with Lean 4.8.0, described in the accompanying
-README. Both generate their own inventories, decode the case and
-priority, reconstruct the initial clauses and check the arithmetic
-and Boolean refutation. A missing or duplicated case prevents a
+It requires Lean 4.8.0 and the build in the README.
+Both implementations generate the inventory, decode the priority,
+reconstruct the clauses and check the refutation. A missing or duplicated case prevents a
 successful full run. A separate graph enumeration in \code{check\_cycles.py}
 tests the two-label reasoning and the single-label inventory.
 
 \topic{Formal and informal parts.}
-In \code{Kernel.lean}, the theorem \code{Ten.refutation} proves that
-the checked arithmetic and propagation steps cannot lead from true
-initial clauses to a contradiction in a consistent interpretation
-with the stated sign semantics. It applies to arbitrary finite traces.
-The native Lean program runs the kernel on the supplied data. This
-is a partial formalization. The proof here justifies the exchange
-reductions, enumeration, encoding of the initial clauses and the
-passage from general real valuations to generic integer valuations.
-The machine checks also rely on the implementations of the readers
-and execution environments.
+The Lean theorem \code{Ten.Semantics.file\_sound} in
+\code{Document.lean} applies to arbitrary finite traces. For generic
+nonnegative integer scores, a priority containing the agents, and true
+stated context relations, an accepted trace rules out terminality.
+The proof covers the signed comparison encoding, competitor tests,
+projection masks, arithmetic and propagation. The executable runs the
+proved checker natively. The reductions, correspondence of generated
+contexts to those reductions, completeness of the enumeration and
+passage from real values to integers are justified here on paper.
+The readers and execution environments remain trusted. The separate
+bottom-block check is written in Python.
 
 \topic{Discovery.}
 The search interleaved Boolean satisfiability, exact linear feasibility
@@ -621,9 +882,11 @@ Nine Goods}. \href{https://arxiv.org/html/2608.08590v1}{arXiv:2608.08590v1}, 202
 exact certificates for four agents up to 15 goods, five agents up to 12
 goods and six agents up to 10 goods}.
 \href{https://hexagonmath.org/2612.00537v1}{Hexagon 2612.00537v1}, 2026.
-\bibitem{four} \emph{Complete EFX Allocations with Four More Goods than
+\bibitem{four} J. Bratby. \emph{Complete EFX Allocations with Four More Goods than
 Agents}. Repository edition of 26 November 2026.
 \href{https://github.com/jb11206/EFX_four-more-goods-than-agents/blob/b1fc0737e66fdfd7d786b3e364358065dec322f4/proof/EFX_EXCESS_FOUR_MANUSCRIPT.tex}{Manuscript at commit \texttt{b1fc0737e66f}}, Sections 4--5 and Appendix A.
+\bibitem{nine} J. Bratby.
+\href{https://github.com/jb11206/EFX_4x9/blob/main/THEOREM.md}{\emph{EFX for four agents and nine goods}, theorem and Lean entry points}, 2026.
 \end{thebibliography}
 \endgroup
 \end{document}

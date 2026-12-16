@@ -75,19 +75,21 @@ def plans(folder, code):
 def signal(m):
     return [g for g in range(10) if (m >> g) & 1]
 
+@lru_cache(maxsize=384)
+def row_tables(row):
+    """Cache immutable value and worst-deletion tables for repeated rows."""
+    a = [0]*1024
+    for b in range(1,1024):
+        h = b & -b
+        a[b] = a[b-h] + row[h.bit_length()-1]
+    trim = tuple(max((a[b-h] for h in ITEMS[b]),default=0) for b in range(1024))
+    return tuple(a), trim
+
 class Instance:
     def __init__(self, raw, folder=HERE/'trimmed'):
         self.raw = raw
         self.folder = Path(folder)
-        val, trim = [], []
-        for row in lift(raw):
-            a = [0]*1024
-            for b in range(1,1024):
-                h = b & -b
-                a[b] = a[b-h] + row[h.bit_length()-1]
-            val.append(a)
-            trim.append([max((a[b-h] for h in ITEMS[b]),default=0) for b in range(1024)])
-        self.v, self.trim = val, trim
+        self.v, self.trim = zip(*(row_tables(tuple(row)) for row in lift(raw)))
 
     def accepts(self, x):
         return all(self.v[i][x[i]] >= self.trim[i][b] for i in N for b in x)

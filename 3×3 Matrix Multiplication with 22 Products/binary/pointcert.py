@@ -1,4 +1,4 @@
-"""Replay completed branches at an invertible point. Never accepts an open leaf.
+"""Replay completed branches at a specified point. Never accepts an open leaf.
 
 Record a finished range with --collect. Without this switch, recompile,
 regenerate profiles and completions in a temporary project subfolder, and
@@ -11,6 +11,11 @@ import argparse,json,sys,os,tempfile,hashlib,struct
 ROOT=Path(__file__).resolve().parent
 JOBS={'foura':('wrun',65,78,16,352,96,10000),
       'rowfourb':('rowrun',48,65,16,416,96,16000),
+      'rowone':('rowrun',1,2,16,416,16,10000),
+      'rowtwo':('rowrun',3,10,16,416,32,10000),
+      'rowthree':('rowrun',16,30,16,416,64,10000),
+      'twozero':('sing',0,4,16,416,32,10000),
+      'twoone':('sing',0,24,16,416,32,10000),
       'rowzero':('rowrun',0,1,16,416,1,8000)}
 FRONT=[1,1,3,11,31,84,204,395,646,861,905,747,468,207,61,13,1]
 assert sum(FRONT)==4639
@@ -18,7 +23,7 @@ def split(s):return s.split()
 def numeric(s,limit=3):return tuple(map(int,s.split(maxsplit=limit)[:limit]))
 def sha(lines):return hashlib.sha256(''.join(x+'\n'for x in sorted(lines)).encode('ascii')).hexdigest()
 
-def audit(folder,key,first,stop,width,cutoff,trace,redo=None):
+def audit(folder,key,first,stop,width,cutoff,trace,redo=None,singular=False,high=0):
     partial=trace is not None
     count=sum(FRONT[:trace+1])if partial else None
     wanted=set(range(first,stop))if redo is None else set(redo)
@@ -44,7 +49,7 @@ def audit(folder,key,first,stop,width,cutoff,trace,redo=None):
         else:
             h,low,fronts,nb,v,orb,u,y=map(int,index[i][2:])
             q=int(index[i][1],16)
-            assert h==q.bit_count()
+            assert h==((q&7).bit_count()*2+high if singular else q.bit_count())
             labels=[i,q,h,low]
             if redo is not None:assert fronts==redo[i]
         assert nb==(fronts+width-1)//width==len(rows)
@@ -79,6 +84,9 @@ def main():
     key=args.key;trace=args.trace_at_most;workers=args.workers
     assert 1<=workers<=12
     src,lo,hi,tail,filters,width,limit=JOBS[key]
+    singular=src=='sing'
+    point=17 if singular else 273
+    begin=[int(key=='twoone'),1]if singular else[]
     first=lo if args.start is None else args.start
     stop=hi if args.end is None else args.end
     assert lo<=first<stop<=hi
@@ -97,15 +105,15 @@ def main():
                 compiled[s]=exe
             return compiled[s]
         if not args.collect:
-            run(build(src),first,stop,workers,tail,filters,width,limit,key, *([]if trace is None else['--trace-at-most',trace]))
-        a,op,sol=audit(ROOT if args.collect else d,key,first,stop,width,limit,trace)
+            run(build(src),*begin,first,stop,workers,tail,filters,width,limit,key, *([]if trace is None else['--trace-at-most',trace]))
+        a,op,sol=audit(ROOT if args.collect else d,key,first,stop,width,limit,trace,singular=singular,high=int(key=='twoone'))
         print('First pass',a['totals'],flush=True)
         result={'key':label,'initial':a}
         if op:
             (d/'retry.txt').write_text('\n'.join(op)+'\n',encoding='ascii')
-            run(build(src),first,stop,workers,tail,filters,4,30000000,'delayed','--redo','retry.txt')
+            run(build(src),*begin,first,stop,workers,tail,filters,4,30000000,'delayed','--redo','retry.txt')
             jobs=Counter(int(l.split()[0])for l in op)
-            b,left,x=audit(d,'delayed',first,stop,4,30000000,None,jobs)
+            b,left,x=audit(d,'delayed',first,stop,4,30000000,None,jobs,singular,int(key=='twoone'))
             assert not left and b['totals']['profiles']==len(op)
             print('Second pass',b['totals'],flush=True)
             result['delayed']=b
@@ -115,16 +123,16 @@ def main():
             chunks=[]
             for k,l in enumerate(sorted(sol)):
                 v=list(map(int,split(l)[3:]));assert len(v)==63
-                chunks.append(struct.pack('<64H',273,*v))
+                chunks.append(struct.pack('<64H',point,*v))
             raw=b''.join(sorted(chunks));f=d/'solutions.bin'
             f.write_bytes(raw)
             out=sp.check_output([str(build('tan')),str(f)],cwd=d,text=True).strip()
-            assert out==f'points {{273: {len(sol)}}} hits 0',out
+            assert out==f'points {{{point}: {len(sol)}}} hits 0',out
             result['binary_records']=[len(sol),hashlib.sha256(raw).hexdigest()]
             print(out,flush=True)
             for k,row in enumerate(struct.iter_unpack('<64H',raw)):
                 s=list(zip(row[1::3],row[2::3],row[3::3]))
-                assert not any(restorations(s,273)),k
+                assert not any(restorations(s,point)),k
         if args.collect:
             path.write_text(json.dumps(result,indent=2)+'\n',encoding='ascii')
             print('Collected',path)

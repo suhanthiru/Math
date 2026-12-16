@@ -1,0 +1,117 @@
+\section{A cyclic colouring allowing internal triples}\label{sec:palette}
+
+The next condition permits arbitrary internal hypergraphs. It does not
+ask for an assignment on pairs. Give colours one of three labels
+$0,1,2$ and read sums modulo three. A \emph{backward} triple has label
+sum two. Equivalently its two equal labels are $i$ and its remaining
+label is $i-1$. Let $E_-$ be the mass of accepted backward triples
+and $R_*$ that of omitted triples with three different labels.
+
+\begin{theorem}\label{th:palette}
+Let $A$ be any tetrahedron-free template with a probability law. If
+the masses $a,b,c$ of the three label classes are at most $2/3$, then
+\[
+ p\le\frac59-\frac{(a-b)^2+(b-c)^2+(c-a)^2}{1000}-R_*+E_- .
+\]
+In particular, if no backward triple is accepted, then $p\le5/9$,
+with equality only for the full cyclic construction on three equal
+parts. The same sharp conclusion holds without a mass restriction
+if all three parts are nonempty on the support, there are no backward
+edges and the law is stationary.
+\end{theorem}
+
+We give a short independent bound sufficient for this argument. In
+five independent draws, form a graph $G$ in which $ij$ is present
+when the triple on the other three slots is omitted. It has no
+isolated vertex, by tetrahedron-freeness. With $d_i$ the ordinary
+degree and $G_i$ its neighbourhood, put
+\[
+ U=\sum_{i<j,\,ij\notin G}(3|G_i\cap G_j|-d_i d_j),\qquad
+ V'=\sum_{i<j,\,ij\in G}(-1)^{d_i+d_j}.
+\]
+For all such graphs $23e(G)-2U-7V'\ge88$. The table gives direct
+enumeration over the ten possible pairs, discarding isolated vertices
+in the sense of rejecting any graph containing one. The verifier is
+\texttt{oriented/fivedegree.py}.
+\begin{center}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Edges&3&4&5&6&7&8&9&10\\
+Graphs&30&135&222&205&120&45&10&1\\
+Minimum&88&88&90&104&100&184&228&160\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both sums have nonnegative expectation. Condition on the three
+slots other than $i,j$, which fixes $ij\in G$ or $ij\notin G$.
+The incidence vectors from $i,j$ to those three slots are independent
+and identically distributed, since each is determined by the opposite
+draw and the three fixed slots. In $U$ use the positive semidefinite
+matrix $3I-\mathbf1\mathbf1^{\mathsf T}$ on this pair of vectors.
+In $V'$ the two extra degrees of the edge $ij$ cancel in the sign,
+giving a square in expectation. Hence $230(1-p)\ge88$, or
+$p\le71/115<5/8$.
+
+\begin{proof}[Proof of Theorem~\ref{th:palette}]
+Let $A_0,A_1,A_2$ have masses $a,b,c$ in that order. Refer to a
+class of mass $a$ and its successor of mass $b$, cycling the names
+when needed. Let $p_a$ be the density inside the first class and $t_a$
+the conditional probability of an omission for two draws from it and
+one from the next class. If a class has zero mass, discard terms
+involving a draw from that class, or use a limit. For fixed singleton
+$z$ in the next class, the graph of pairs missing from its link covers
+every accepted triple in the first class. Otherwise those three slots
+with $z$ would form a tetrahedron. If the pair density of this graph is
+$t$ and the probability of two adjacent pairs is $w$, the probability
+of at least one pair is at most $3t-2w\le3t-2t^2$ by
+inclusion-exclusion and Jensen. Average over $z$. Thus
+\[
+ p_a\le\min(3t_a-2t_a^2,\,5/8).
+\]
+For a zero successor mass one can set $t_a=1/4$ in this last inequality.
+
+Let $G_*=5/9-6abc-3(a^2b+b^2c+c^2a)$.
+Counting the five possible kinds of term gives
+\[
+ p=5/9-G_*-R_*+E_-+\sum_{\rm cyc}(a^3p_a-3a^2 b t_a).
+\]
+Maximizing the summand over $t_a$ with the preceding upper bound
+gives at most
+\[
+ U(a,b)=
+ \begin{cases}
+ 0 & b\ge a,\\
+ 9a(a-b)^2/8 & 2a/3\le b\le a,\\
+ a^2(5a/8-3b/4) & b\le2a/3 .
+ \end{cases}
+\]
+Indeed the quadratic reaches the cap at $t_a=1/4$. On the interval
+$[0,1/4]$ its unconstrained optimizer for the summand is
+$3(a-b)/(4a)$ when $a>0$.
+
+For reproducibility we detail the finite rational check of
+\[
+ G_*-\sum_{\rm cyc} U(a,b)\ \ge\
+            \big((a-b)^2+(b-c)^2+(c-a)^2\big)/1000 .
+\]
+Make both sides homogeneous of degree three using $a+b+c=1$.
+Intersect the simplex and the three upper mass bounds with each of
+the $3^3$ closed regions specified by the pieces of $U$. Triangulate
+each polygon from a vertex, using $(1/3,1/3,1/3)$ if it is present.
+The resulting 36 triangles cover the simplex subject to the caps,
+including boundaries by continuity. For the difference $P$ of the two
+sides let $T$ be its symmetric trilinear polarization. It suffices to
+check the ten values of $T$ on triples of triangle vertices, with
+repetitions. Indeed the barycentric expansion of $P$ is then a sum
+of nonnegative terms. In \texttt{oriented/palette.py}, 23 triangles
+pass immediately and subdivision at edge midpoints, bisecting also
+the corner at the balanced point where present, gives 55 further
+passing triangles. All calculations use rational numbers.
+
+When there are no backward edges, equality thus requires equal masses
+and no missing transversal. At equal masses each summand is bounded
+by $-2a^3t_a^2$, so all forward triples are present and there are no
+internal triples. Finally, for a stationary law with all three classes
+nonempty, a vertex of the predecessor of a largest class of mass $a$
+has degree at most $1-a^2$. Thus if $p\ge 5/9$ we have $a\le2/3$.
+\end{proof}

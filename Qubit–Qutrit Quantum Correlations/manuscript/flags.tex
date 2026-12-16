@@ -44,7 +44,11 @@ on the qubit marginal for nonnegativity for all extensions.
 In particular an absolute Bloch component of at least
 $0.3239828951033$ in the unmeasured direction suffices.
 The largest possible overcount is $0.01619354058275552\ldots$
-nats. We identify all optimizers for basis measurements and give
+nats. We also find all pairs of admissible weights on the two
+measured informations. In particular the sharp upper bound
+on their sum divided by quantum mutual information is
+$1.0726925403424\ldots$. We identify all optimizers of the
+additive bound for basis measurements and give
 independent finite checks for the analytic sign tests and the
 numerical constant. A qutrit cannot attain the global maximum.
 The possibility of a smaller violation with a qutrit is left open.
@@ -104,6 +108,7 @@ For use in the equality cases we record a pinching criterion.
 \input{swap}
 \input{liftexample}
 \input{maxgap}
+\input{ratio}
 
 \paragraph{Reproduction.}
 With Python and the requirements file from the accompanying
@@ -113,6 +118,8 @@ python src/check_qubit_lift.py
 python src/check_qubit_lift_poly.py
 python src/check_qubit_optimum.py
 python src/check_qubit_optimum_int.py
+python src/check_weighted.py
+python src/check_weighted_poly.py
 \end{verbatim}
 \begin{thebibliography}{99}
 \bibitem{sbh} J. Schneeloch, C. J. Broadbent and J. C. Howell,

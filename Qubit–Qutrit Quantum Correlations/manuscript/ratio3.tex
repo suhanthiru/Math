@@ -1,0 +1,55 @@
+\subsection{A relative bound specific to a qutrit}\label{sec:ratio3}
+
+\begin{corollary}\label{cor:ratio3}
+For the qubit--qutrit problem,
+\[
+ I_Q+I_R\le \frac{225303500000}{217669858927}\,I(A:B)
+                 <1.03507\,I(A:B)
+\]
+where the last inequality assumes a nonproduct.
+In fact $G\ge-0.081092\min(I_Q,I_R)$.
+Every violation requires
+\[
+        I(X:Q)<0.849425\,I_R,\qquad I(Z:R)<0.849425\,I_Q .
+\]
+\end{corollary}
+\begin{proof}
+For any weights $a,b$ of Theorem~\ref{thm:ratio},
+\eqref{eq:crosslift} and \eqref{eq:wyloss} with $t=1-b$ give
+\begin{equation}\label{eq:weighted23}
+  I(A:B)\ge a I_Q+\frac{3b}{1+2b} I_R .
+\end{equation}
+Indeed $I(A:Q)\ge a I_Q+b I(X:Q)$ and
+$I(X:B)\ge(1-b)I(X:Q)+3b I_R/(1+2b)$.
+Exchange the settings as well. With $a=1,b=b_*$ this gives the
+bound involving the smaller information. In the proof of
+Corollary~\ref{cor:wyfour} replace $5/23$ by $k=1-b_*$ and
+take $t=\sqrt{3k/2}$. The new coefficient is
+$1/[3(1-\sqrt{2k/3})^2]<0.849425$.
+
+For the displayed relative bound take the average of the two
+versions of \eqref{eq:weighted23} at
+$a=0.987044$, $b=0.851821$. We verify these weights explicitly.
+Use $c,d,U$ as in the proof of Theorem~\ref{thm:ratio}.
+For $0\le s<1$ one has
+\[
+              U(s)\le L(s)=3.137234-1.213252s .
+\]
+Indeed this line is above the tangent of the concave $U$ at
+$s_0=0.551864$. Check the two endpoints with the same series
+bounds as in Corollary~\ref{cor:ratios}. Since the test matrix
+improves with increasing $\delta$, use $\delta=1/L(s)$.
+After multiplying \eqref{eq:weights} by $L(s)$ it suffices that
+$C\ge0$ or $P\ge0$, where
+\[
+ C=[cd(1+(1-s)^2)-s^2]L(s)+(c+d+2s)s,\qquad
+ P=4(1-s)^2cd(cL(s)+s)(dL(s)+s)-C^2 .
+\]
+On the intervals cut by $0,1/4,s_0,3/4,1$ test respectively
+$C,P,P,C$ in Bernstein degrees $3,6,6,3$.
+The floors of the minimum coefficients times $10^9$ are
+$4761026,42,35,17861332$. These follow from the binomial rule
+in Section~\ref{sec:liftdet}. The two weighted verifiers
+use rational interpolation and positive rational substitutions,
+respectively.
+\end{proof}

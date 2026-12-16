@@ -17,6 +17,7 @@ SEARCH={
  'c410':('410',6,10,90,128,500000,15,264,0,2),
  'c478':('478,210,240,241,363,400,409',107,15,180,128,50000,18,28951,36,32),
  'c481':('481,210,240,241,363,400,409',1863,15,160,1024,10000,19,1767796,9,12),
+ 'c468':('468,241,400,409',93,16,176,256,4000,19,107209235,1083,0),
  'c467':('467',1,17,160,32,10000,19,4916675,3,0),
  'c477':('477,409',1,17,160,32,30000,19,94133,0,0),
  'c482':('482',6,17,192,16,4000,19,230270,0,1),
@@ -115,6 +116,15 @@ def getlogs(key,directory):
             uppers.check({int(key[1:]):s})
     else:assert not op and not sat
     data={'batches':report,'totals':dict(tot),'deferred':op,'positive':sat,'work_sha256':digest(rows)}
+    if key=='c468':
+        assert not lines(directory/'late468.txt')
+        closed=lines(directory/'late468.log')
+        assert closed[-1]=='total 0' and len(closed)==len(op)+1
+        late=[list(map(int,l.split()))for l in closed[:-1]]
+        assert [a[:2]for a in late]==sorted([[int(l.split()[0]),int(l.split()[2])]for l in op])
+        # allsol counts below the root. The first pass counts the root too.
+        assert all(len(a)==8 and 4000<=a[2]<=50000000 and a[3]==0 and a[5:]==[0,0,0]for a in late)
+        data['delayed']=[sum(a[2]for a in late),max(a[2]for a in late),digest(closed)]
     if key in ('c410','c478'):
         projected=lines(directory/f'projected{key[1:]}.txt')
         data['projected_sha256']=digest(projected)
@@ -245,7 +255,9 @@ def run(key,d,t,compiled):
         # so newly discovered buckets would cause an audit failure
         go('campaign',[label,0,1000000,t,tail,filters,width,limit,key])
         projected=f'projected{key[1:]}.txt'
-        if key=='c467':
+        if key=='c468':
+            go('allsol',[label,key+'.open',50000000,'late468.txt'],'late468.log')
+        elif key=='c467':
             go('allsol',[label,key+'.open',50000000,projected])
             assert not lines(d/projected)
             assert lines(d/'allsol.out')[-1]=='total 0'
@@ -314,4 +326,3 @@ def main():
         print('Every requested computation reproduced.')
     else:print('Log and input audit only. Use --replay for full recomputation.')
 if __name__=='__main__':main()
-

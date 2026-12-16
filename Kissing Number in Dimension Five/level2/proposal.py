@@ -32,13 +32,11 @@ def generate(opt):
         full=x[a:b]
         weights=w[a:b]
         keep=opt.keep if k==4 and opt.keep>0 else len(X)
-        # Preserve the calibration rows during a warm start.
-        if keep>=len(X):ix=np.arange(len(X))
-        else:
-            orig_pos=np.flatnonzero(weights>0)
-            orig_zero=np.flatnonzero(weights==0)
-            new_sel=orig_zero[np.argsort(-full[orig_zero])[:max(0,keep-len(orig_pos))]]
-            ix=np.sort(np.concatenate([orig_pos,new_sel]))
+        # Only size four is thinned. The base kernel uses pairs to set
+        # its reference metric, and the edge localizers use triples.
+        ix=np.sort(np.argsort(-full)[:keep])
+        if keep<len(X):
+            show('thinned',k,'dropped mass',full.sum()-full[ix].sum())
         active=X[ix];used=[]
         def append(Y,v,count,priority=None,dec=4):
             nonlocal active

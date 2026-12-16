@@ -140,14 +140,14 @@ class Equations:
             if err>old:
                 dy,dp,dx,ds,err=prev
                 break
-            if k==self.refine or err<2.e-13:break
+            if k==self.refine or err<getattr(self,'refine_floor',2.e-13):break
             old=err
             prev=(dy,dp,dx,ds,err)
             dy=dy+self.trisol(h)
         return Point(dx,dp,ds,dy),err
 
 def solve(A,cone,e,c,x0,mu0=1.e-3,pshift=0.01,reg=0.,refine=1,steps=80,frac=.98,
-          tol=1.e-8,callback=None,initial=None,start=0,corrector=1.,method=Equations):
+          tol=1.e-8,callback=None,initial=None,start=0,corrector=1.,method=Equations,adaptive=False):
     t0=time.monotonic()
     if initial is None:
         x=x0.copy()
@@ -170,7 +170,20 @@ def solve(A,cone,e,c,x0,mu0=1.e-3,pshift=0.01,reg=0.,refine=1,steps=80,frac=.98,
         if max(gap,pn,dn)<tol or k==steps:break
         D=x/s
         sc=Scaling(cone,p,y)
-        eq=method(A,sc,D,reg,refine)
+        if adaptive and hasattr(A,'digits'):
+            cap=getattr(A,'max_digits',A.digits)
+            A.max_digits=cap
+            last=getattr(A,'last_dr',.01)
+            A.digits=min(cap,5 if last>.002 and gap>1.e-3 else (6 if last>.00025 else 7))
+            try:
+                eq=method(A,sc,D,reg,refine)
+            except ArithmeticError:
+                if A.digits==cap:raise
+                A.digits=cap
+                eq=method(A,sc,D,reg,refine)
+            A.last_dr=eq.dr
+        else:eq=method(A,sc,D,reg,refine)
+        if adaptive:eq.refine_floor=max(2.e-13,min(3.e-7,pn*.0003))
         Ta=-x-D*rd
         da,err=eq.direction(rp,rd,-p,Ta)
         ap,ad=sc.step(da.p,da.y,da.x,da.s,x,s)
