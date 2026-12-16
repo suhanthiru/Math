@@ -1,0 +1,158 @@
+\section{A pair cover with no restriction on its shape}\label{sec:shadow}
+
+A marked graph need not be a union of cliques. The following estimate
+uses a second variation of a different optimization problem. Write
+$\gamma=\sqrt{260}/29$, so $\gamma>5/9$ by squaring. This constant
+concerns a loss term in a covering inequality, not the Turán density.
+
+\begin{theorem}\label{th:shadow}
+Let $G$ be a symmetric zero-one relation on a probability space of
+finitely many colours. Allow loops. Suppose every edge of a
+tetrahedron-free template $H$ contains a pair in $G$. For independent
+samples let $e$ be the pair probability of $G$ and $M$ the triple
+probability of $H$. Then
+\[
+                  e-M/3\ \ge\ \gamma e^{3/2}.
+\]
+\end{theorem}
+
+\begin{proof}
+It suffices to treat a loopless graph and a simple three-graph, with
+all repeated-index triples absent. To see this, split each original
+colour into $n$ clones of equal mass, pull back both relations and
+delete pairs or triples repeating a clone. The hypotheses are
+preserved, and the two probabilities converge by the union bound
+on collisions.
+
+Fix these two simple graphs and vary the nonnegative weights $w_i$.
+An integral over a vertex means summation against $w$, without
+normalization. Write $S=\int1$, $e=\int G_{ij}$,
+$M=\int H_{ijk}$, $Q=Se-M/3$. Here and below every free integration
+index is drawn independently. The case $e=0$ is immediate. For
+$\eta>0$, minimize
+\[
+                  \frac{Q+\eta S^3}{e^{3/2}} .
+\]
+The numerator is at least $\eta S^3$ by the covering assumption.
+On the compact simplex $S=1$ the quotient diverges as $e$ tends
+to zero, so a minimizer exists. Delete weights zero at this minimum
+and rescale to $e=1$. Write $\lambda$ for the attained ratio.
+
+Put $d_i=\int_j G_{ij}$, $k_{ijk}=G_{ij}+G_{ik}+G_{jk}$ and
+$h_i=\int_{j,k}(k_{ijk}-H_{ijk})$. The function
+$Q+\eta S^3-\lambda e^{3/2}$ has minimum zero at the chosen weights.
+Its first derivative gives $h_i+3\eta S^2=3\lambda d_i$.
+For any $G$-edge $ij$ set $m_{ij}=\int_k(1-H_{ijk})$.
+Half the second derivative along $\mathbf e_i-\mathbf e_j$ is
+\[
+      -2m_{ij}+3\lambda-\tfrac32\lambda(d_i-d_j)^2 .
+\]
+Here we used simplicity, and this direction keeps $S$ fixed.
+Consequently
+\begin{equation}\label{eq:shstation}
+       h_i\le3\lambda d_i,\qquad m_{ij}\le3\lambda/2
+       \quad(ij\in G).
+\end{equation}
+
+Use the following moments, at $e=1$.
+\[
+\begin{array}{ll}
+ U=\int_i d_i^2,\quad D=\int_i d_i^3,&
+ V=\int_{i,j}G_{ij}d_i d_j,\quad B=D+V,\\
+ T_i=\int_{j,k}G_{ij}G_{ik}G_{jk},&
+ X=V-\int_i d_iT_i,\\
+ r_i=\int_{j,k}G_{jk}(1-H_{ijk}),&
+ r_i^0=\int_{j,k}G_{jk}(1-G_{ij})(1-G_{ik})(1-H_{ijk}),\\
+ f_{ij}=\int_k(1-G_{ik})(1-G_{jk})(1-H_{ijk}),&
+ L=\int_{i,j}G_{ij}f_{ij}=\int_i r_i^0 .
+\end{array}
+\]
+We have $D\ge V$ by averaging $(d_i-d_j)^2$ on edges, and $X\ge0$
+since $T_i\le\int_j G_{ij}d_j$.
+
+Draw two pairs with the probability weights $w_iw_jG_{ij}$.
+At least one of the four triples is absent, so
+$4\int_i d_i r_i\ge1$. The probability of no cross pair in $G$
+is at most $4\int_i d_i r_i^0$ by the same argument. It is also
+at least $1-4V+3\int_i d_iT_i=1-V-3X$. Indeed if $a$ counts
+cross pairs and $b$ counts triangles of $G$ on the four slots,
+\[
+       \mathbf1_{a=0}\ \ge\ 1-a+3b/4 .
+\]
+For $a=0,1,2,3,4$ the maximum $b$ is respectively $0,0,1,2,4$.
+Each of the four possible triangles has probability $\int_i d_iT_i$.
+These arguments allow shared vertices between the sampled pairs.
+
+A pointwise identity gives the rest of the proof. Put
+$I=G_{ij}\lor G_{ik}$. Then
+\[
+ k_{ijk}-H_{ijk}
+ =G_{ij}G_{ik}+G_{jk}(1-H_{ijk})+I G_{jk}
+                          +I(1-G_{jk})(1-H_{ijk}).
+\]
+It uses that $H_{ijk}=0$ if $k_{ijk}=0$. In particular
+$r_i^0\le h_i-d_i^2\le d_i(3\lambda-d_i)$. Thus
+\[
+ d_i r_i^0\le\tfrac32\lambda r_i^0+d_i^3/8 .
+\]
+For $d_i>3\lambda/2$ use
+$(d_i-3\lambda/2)(3\lambda-d_i)
+  = d_i^2/8-9(d_i-2\lambda)^2/8$.
+The no-cross-pair test now gives
+\begin{equation}\label{eq:shfirst}
+  \frac14\le\frac32\lambda L+\frac34X+\frac18 D+\frac14 V
+             \le\frac32\lambda L+\frac34 X+\frac3{16}B .
+\end{equation}
+
+Next integrate the identity with multiplier $d_i$. The first term
+gives $D$, the second at least $1/4$, and the third $V+X$.
+In the last term keep just triples with precisely one marked pair.
+Renaming its two endpoints gives
+\begin{equation}\label{eq:shsecond}
+ 3\lambda U\ \ge\ \int_i d_i h_i\ \ge\
+  \frac14+B+X+W,\qquad W=\int_{i,j}G_{ij}(d_i+d_j)f_{ij}.
+\end{equation}
+By \eqref{eq:shstation}, $f_{ij}^2\le(3\lambda/2)f_{ij}$ on edges.
+The second moment of $d_i+d_j+f_{ij}$ on a random edge is at least
+$(2U+L)^2$, hence $B+W\ge(2U+L)^2/2-3\lambda L/4$.
+Putting $P=U+L/2$ in \eqref{eq:shsecond} gives
+\[
+       X+\tfrac34\lambda L
+          \le \tfrac98\lambda^2-\tfrac14-2(P-3\lambda/4)^2 .
+\]
+Finally use $B\le3\lambda U-1/4$ in \eqref{eq:shfirst} to obtain
+\begin{align*}
+ \tfrac{19}{64}
+ &\le \tfrac9{16}\lambda U + \tfrac32\lambda L+\tfrac34X\\
+ &\le \tfrac9{16}\lambda P+\tfrac{13}8(X+\tfrac34\lambda L)\\
+ &\le \tfrac{7569}{3328}\lambda^2-\tfrac{13}{32}
+                -\tfrac{13}{4}(P-87\lambda/104)^2 .
+\end{align*}
+Thus $\lambda^2\ge260/841$. Apply this to the ratio at every original
+law and let $\eta$ decrease to zero.
+\end{proof}
+
+The local counting tests in \texttt{transversal/shadow.py} use all
+768 assignments of a nonempty graph and a covered tetrahedron-free
+three-graph on four labelled slots. The program also checks the
+moment formulas on 2100 integer weighted examples, including loops,
+and independently verifies the scalar identities.
+
+\begin{corollary}\label{cor:shadow}
+In the cyclic counting argument of Section~\ref{sec:palette} replace
+the bound on the internal density by
+\[
+           p_a\le3t_a-3\gamma t_a^{3/2}.
+\]
+In particular with balanced classes, write $s_i$ for the conditional
+backward density. The bound $5/9$ holds whenever
+$\sum_i s_i\le\gamma\sum_i t_i^{3/2}$.
+\end{corollary}
+\begin{proof}
+For each fixed singleton in the next class the missing-pair graph
+covers all internal triples. Apply Theorem~\ref{th:shadow} and use
+convexity of the power $3/2$ when averaging. The result follows
+by the same counting identity. Neither completeness of the
+transversals nor a particular shape of the missing-pair graphs is
+needed.
+\end{proof}

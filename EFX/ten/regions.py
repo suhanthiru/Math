@@ -75,7 +75,9 @@ def exercise(folder,mode):
         if sum(tested.values())%10000==0:
             print('checked',dict(tested),flush=True)
     need(count=={'distinct':61236,'remaining':57624,'paired':6720},'bad region census')
-    need(sum(classes.values())==125580,'bad total')
+    need(classes=={1:165,2:8775,3:55404,4:61236},'bad first-choice multiplicities')
+    need(classes[3]-count['paired']==48684,'wrong 2,1,1 subfamily')
+    print('Remaining 2,1,1 names',classes[3]-count['paired'],'other remaining names',classes[1]+classes[2])
     print('Canonical names',dict(count),'by count of distinct first goods',dict(classes))
     if mode!='census':
         need(tested=={k:v for k,v in count.items() if k!='distinct' or mode=='all'},'missing example')

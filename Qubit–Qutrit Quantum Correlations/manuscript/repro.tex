@@ -123,11 +123,19 @@ and nonnegativity of the right side. Its coefficient comparison
 uses \texttt{native\_decide}, which additionally trusts the Lean
 compiler and native evaluator. This is also true for
 \path{LiftGrid.lean}, which verifies the coefficient grid in the
-lifted convexity proof. The files
+lifted convexity proof, and for \path{OneLabel.lean},
+which reads \path{inputs/wy.json} and verifies the 7,920
+integer tests and the three pivot computations for
+Sections~\ref{sec:wy} and~\ref{sec:region}. This last file
+needs only Lean, without Mathlib. Run \texttt{lean formal/OneLabel.lean}
+from the project root. The numerical inverse and independent
+checks of the construction are \path{src/one_label.py} and
+\path{src/check_region.py}. The files
 \path{Selected.lean}, \path{ConditionalBias.lean},
 \path{Planes.lean}, \path{Marginal.lean}, \path{Table.lean},
 \path{Swap.lean} and \path{Score.lean} prove algebraic steps
 of the corresponding sections. Each file can be checked with
 the same Lean command. The formalization does not cover the
-quantum reductions, the full entropy arguments, the large Gram
+quantum reductions, the full entropy arguments, the mathematical
+interpretation of the pivot tests, the remaining Gram
 certificates, the interval traversals or the general CQC claim.

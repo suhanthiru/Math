@@ -95,3 +95,34 @@ The final exclusion is one affine equation on $H/F$ since $R$ gives a nonzero cl
 A further simple in $H$ with a $d$ component would let us use eighteen products, this simple and just $q,w,w'$, for at most 22. A further simple representing $R,R'$ or $R+R'$ would allow one more ordinary pair in $S$. Indeed solve for one of $w,w'$ in terms of this simple, the other summands of the class, and $F$. Absorb all first-factor coefficients into the corresponding terms, allowing the transverse coefficient of $q$ to change. The previous exclusions apply. Therefore $F=F(H)$. For each $q$ outside $S$ we need two independent classes containing rank-two matrices reduced by $q$ and a third independent class containing a rank-two matrix crossed at $q$.
 
 [span18.rs](span18.rs) rechecks the same 748,263 spaces for the first case. It makes 84,943,104 tests without a shift and 426,141,236 tests with a shift. The second case has 11,729,279 spaces. Neither case succeeds. [The run record](proofs/span18.json) binds the counts to the block hashes.
+
+## Three ordinary pairs outside S
+
+Here are the searches for the next case. They use the exclusions above, the row bound of five and the [plane lift](planes.md). Let $w_1,w_2,w_3$ be the three exceptions, with first factors $u_1,u_2,u_3$. Begin with the span $F$ of the remaining seventeen ordinary pairs. If $q\in S$, adjoin $q$ to $F$. This makes its dimension eighteen in that case, seventeen otherwise, since all 23 paired products are independent.
+
+Write $\bar u$ for reduction modulo $a$ and $\tilde w$ for reduction modulo $S$. Form a list of columns $\bar u_i$, adding $\bar x$ if $q\notin S$. Denote the span of this list by $U$ and its dimension by $g$. All columns are nonzero. If $g=1$ there would be five occurrences on one line already from $a,a,u_1,u_2,u_3$. The sum of the columns tensored with the corresponding residues is zero. The residues are nonzero, so $g$ is strictly less than the number of columns. Thus $g=2$ if $q\in S$, and $g=2$ or $3$ if $q\notin S$.
+
+Lift a basis of $U$ arbitrarily. Write the exterior first factors, and $x$ when $q\notin S$, in these coordinates and $a$. The $g$ paired sums $R_j$ belonging to those basis directions lie in $S$, as does the coefficient $d'$ at $a$, which is $d$ plus the indicated paired terms. Then
+$$
+ H=F+D=F+\langle R_1,\ldots,R_g,d'\rangle .
+$$
+This follows in both directions by contraction since the lifted directions and $a$ are independent.
+
+Every nontrivial formal sum of the $R_j$ uses a nonempty set of the exterior pairs. Indeed the columns span $U$, and $q$ alone, when included, does not lie in $S$. If this sum equaled zero or a simple modulo $F$, solve for one $w_i$ and substitute. All added first factors can be absorbed at existing pairs, including $q$, except for at most one new simple in $S$. Any disappearance would contradict rank 23, and otherwise the case with at most two exceptions applies. A formal sum with a $d'$ component cannot be zero or simple modulo $F$ either. Substitution would recover $D$ from the simple basis of $F$, the three exceptions, $q$ if outside, and at most one extra simple, for a total cost at most 22. Therefore $\dim H=\dim F+g+1$ and $F=F(H)$.
+
+### Two cases of dimension 21
+
+With $q\in S$, the unique dependence of the three columns uses all of them. The three nonzero residues are equal. We can take $u_1,u_2$ as the lifts, giving
+$$
+ R_1=w_1+w_3,\quad R_2=w_2+w_3,\quad d'=d+\epsilon w_3 .
+$$
+The two rank-two matrices need independent classes modulo $F$ and a common simple rank reducer $w_3$ outside $S$. For each such possibility and each simple $q\in H$, compute the classes in $H/F$ attained by either $\mathcal T_q$ or $w_3+\mathcal T_q$. At least one must be independent of the two previous classes. This is the same linear calculation as in the preceding case.
+
+With $q\notin S$ and $g=3$, the unique dependence again uses every column. All the residues are equal. Change $x$ by $a$ if needed to take $x=u_1+u_2+u_3$, absorbing the change in the tangent term. Each $R_i=w_i+q$ has rank two with common reducer $q$, and $d'$ has rank two and is crossed at $q$. The first three classes must span at least three dimensions and the union with the crossed classes must span four. These rank tests are necessary. [star17.rs](star17.rs) and [starcore.rs](starcore.rs) use them without needing to choose a basis first.
+
+### The remaining case of dimension 20
+
+For $q\notin S$ and $g=2$, the space $Y$ spanned by $a,x,u_1,u_2,u_3$ has dimension three and contains six occurrences. Row and column spaces are already excluded. Every other three-space has quotient rank at least 17, so the seventeen ordinary pairs spanning $F$ all come from exterior products. The inverse image of $F$ under the slice map is $Y^\perp$. Indeed contractions in $Y^\perp$ land in $F$, and $D/(D\cap F)$ has dimension three. Thus $H$ determines $Y$. Any simple basis of $F$ supplies a projected list. Changing basis only changes free coordinates in $F$ in the three lift equations. [plane17.rs](plane17.rs) uses [plane_core.rs](plane_core.rs) to try all lifts, for every possible center in $Y$.
+
+To enumerate the necessary $H$ without enumerating every codimension-three subspace, note that $S$ contains at most thirty simple points. At most thirteen are outside $H$. Among the seven nonzero cosets of $H$ in $S$ at least one contains zero or one simple point. Adding it produces a space $K$ of codimension two containing $D$, with simple span of dimension seventeen or eighteen. The earlier enumeration finds every such $K$. If it adds no simple, the simple span of $K$ plus $D$ recovers $H$. If it adds one simple, that simple is independent of $D$ and the other simple points of $K$ together. Find all these points by taking relations modulo $D$ and discarding every point used in any basis relation. Remove each possible point in turn and add $D$ to the span of what is left. This recovers every required $H$. Duplicates are removed using the full simple list, and the program rechecks the dimensions and membership in the reconstructed $H$.
+

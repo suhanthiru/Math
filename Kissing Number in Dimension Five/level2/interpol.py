@@ -1,4 +1,4 @@
-"""Independent integer interpolation and directed Bernstein verification on S^3.
+"""Independent integer interpolation and directed Bernstein verification on S^2 and S^3.
 
 Sphere polynomials recovered from exact values on the equidistant
 (2d+1)^3 grid. Upper controls propagate by integer midpoint operations
@@ -11,7 +11,7 @@ from math import comb,lcm
 from fractions import Fraction as F
 from pathlib import Path
 from functools import lru_cache
-from spherealt import inverse,apply,need,circle,pos
+from spherealt import inverse,apply,need,circle,pos,values
 def sphere4(S,N,A,b,d):
     L=S.denominator*d
     X=[j*(S.numerator+S.denominator)-L for j in range(d+1)]
@@ -74,12 +74,13 @@ def verify(file,maximum=30000):
     start=time.monotonic()
     data=json.loads(Path(file).read_bytes())
     S=F(data['s']);m=data['m'];N=data['N'];k=data['d'];A=data['F'];b=data['a']
-    need(m==4 and 15<=N<=30 and 1<=k<=12 and F(1,3)<S<F(1,2),'sphere')
+    need(type(m)==type(N)==type(k)==int and m in (3,4) and 3<=N<=30 and
+         1<=k<=12 and 0<S<F(1,2),'sphere')
     d=2*k;n=d+1
     need(len(A)==k+1 and len(b)<=d and all(type(x)==int and x>=0 for x in b),'scalars')
     for j,h in enumerate(A):pos(h,k-j+1)
-    print('S^3 at',S,'exclude',N,'variable degree',d,hashlib.sha256(Path(file).read_bytes()).hexdigest(),flush=True)
-    G,D=sphere4(S,N,A,b,d)
+    print('S^'+str(m-1),'at',S,'exclude',N,'variable degree',d,hashlib.sha256(Path(file).read_bytes()).hexdigest(),flush=True)
+    G,D=(sphere4 if m==4 else values)(S,N,A,b,d)
     V=inverse(d)
     for axis in (1,0,2):
         G=apply(V,G,axis);D=apply(V,D,axis)

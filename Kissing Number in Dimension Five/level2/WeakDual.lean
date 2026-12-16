@@ -97,6 +97,17 @@ theorem floor1424deg12 (L : List A) (w z p q u v : A → Nat) (K unit : Nat)
   floor_of_data L w z p q u v K unit 302699466448410775115041 7036874417766400000000
     unitPos mass (by decide) rows traceBound cutSign
 
+theorem floor1426 (L : List A) (w z p q u v : A → Nat) (K unit : Nat)
+    (unitPos : 0 < unit)
+    (mass : 140737488355328 * sumW w z L = 6060323882994575 * unit)
+    (rows : ∀ a, z a + (p a + u a) ≤ q a + v a)
+    (traceBound : sumW w q L ≤ K + sumW w p L)
+    (cutSign : sumW w v L ≤ sumW w u L) :
+    43 * unit < K :=
+  floor_of_data L w z p q u v K unit 6060323882994575 140737488355328
+    unitPos mass (by decide) rows traceBound cutSign
+
+#print axioms floor1426
 #print axioms floor1424
 #print axioms floor1424deg12
 

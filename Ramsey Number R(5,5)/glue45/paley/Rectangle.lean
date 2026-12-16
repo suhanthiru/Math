@@ -78,7 +78,7 @@ theorem sound {p : Partial V} {small : Bool} (proof : Reject small p)
     intro h
     have diff : g i j ≠ c := fun eq => blocked_sound b h ok ⟨ne,eq⟩
     have v := extend_paint h sym ne
-    have eq : g i j = (!c) := by cases c <;> cases e : g i j <;> simp_all
+    have eq : g i j = (!c) := by cases c <;> cases _e : g i j <;> simp_all
     rw [eq] at v
     exact ih v
   | split i j ne _ _ lh rh =>

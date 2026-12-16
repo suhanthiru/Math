@@ -1360,6 +1360,181 @@ fn center_test(s: &Front, t: &[Offer], e: usize) -> bool {
     true
 }
 
+// Allow more deletions to increase the matching threshold at a partner.
+// Only doubles from that partner group need to be deleted.
+fn extra_match(s: &Front, t: &[Offer], e: usize) -> bool {
+    let c = s.c;
+    let k = c.k as usize;
+    let ell = s.ell as usize;
+    let w = c.w();
+    let d = s.d[e];
+    let a = t[e];
+    let keep = max(0, a.c - a.z - a.h);
+    let offset = keep + a.z - d - 1;
+    if a.c <= d || d == 0 || w < 23 || c.w0 < 5 {
+        return false;
+    }
+    let mut th = [-1; L];
+    let mut cap = [0; L];
+    let mut stars = 0;
+    let mut order = Vec::new();
+    for i in 0..k {
+        if i == e {
+            continue;
+        }
+        let g = min(
+            s.f[i] - t[i].c,
+            min(2 * c.a + s.v[i] + s.v[e] - c.g, d + s.d[i]),
+        );
+        cap[i] = min(g, if i < ell { a.z } else { keep });
+        if cap[i] == 0 {
+            continue;
+        }
+        if i < ell {
+            stars += 1;
+            continue;
+        }
+        order.push(i);
+    }
+    let mut opts = Vec::new();
+    let goal = max(c.w0, w * (a.c - d - 1));
+    let mut max_slots = keep;
+    while max_slots > offset && goal - b(a.c) + b(a.z + keep - max_slots) <= a.p {
+        max_slots -= 1;
+    }
+    if max_slots < 0 {
+        return false;
+    }
+    let mut room = max_slots;
+    for &i in &order {
+        let n = t[i].c;
+        let v = s.d[i];
+        let mut variants = Vec::new();
+        let mut prev = 0;
+        for u in 0..=min(cap[i], max_slots) {
+            let z = u + 1;
+            let floor = max(
+                w * (n + 2 * z - 1 - v),
+                if n + 2 * z > v { c.w0 } else { 0 },
+            );
+            let q =
+                (floor - 1 - t[i].p - b(n + 2 * z) + tur(n + 2 * z, c.k)).div_euclid(z) - (w - v);
+            let q = if u == cap[i] { w } else { q };
+            if q > prev {
+                variants.push((u, q));
+                prev = q;
+            }
+        }
+        if variants.is_empty() {
+            return false;
+        }
+        room -= variants[0].0;
+        if room < 0 {
+            return false;
+        }
+        opts.push(variants);
+    }
+    // In any combination with the given slot counts, try all possible
+    // numbers of removed centers, counting the remaining unlabeled pairs.
+    let mut ind = [0; L];
+    loop {
+        let mut units = 0;
+        let mut max_charge = 0;
+        let mut less = 0;
+        let mut scarce = 0;
+        let mut pmax = 0;
+        for (j, &i) in order.iter().enumerate() {
+            let (u, q) = opts[j][ind[j]];
+            units += u;
+            th[i] = q;
+            if u > 0 {
+                max_charge = max(max_charge, max(2 * u + 1, cap[i]));
+                pmax = max(
+                    pmax,
+                    min(1 + sq(1 + d * s.d[i]), min(w - d - 1, w - s.d[i] - 1)),
+                );
+            }
+            if q < 4 {
+                less += cap[i];
+            }
+            if q < 2 {
+                scarce += cap[i];
+            }
+        }
+        if units <= max_slots {
+            let mut pass = true;
+            for removed in (0..=min(units, keep)).rev() {
+                let size = c.r + offset - removed;
+                let mut lower = if size >= c.r {
+                    max(c.w0, w * (size - c.r))
+                } else {
+                    0
+                };
+                // Restore all assignments or just the deleted doubles.
+                lower = max(lower, goal - b(a.c) + b(a.z + keep - removed) - a.p);
+                if removed > 0 && offset >= 0 {
+                    lower = max(
+                        lower,
+                        max(c.w0, w * offset) - b(a.z + keep) + b(a.z + keep - removed)
+                            - removed * pmax,
+                    );
+                    lower = max(lower, w * (size + 1 - c.r) - size + (w - d - pmax));
+                }
+                let ordinary = keep - removed;
+                let mut other = max_charge * (units - removed);
+                for &i in &order {
+                    let mut partners = 0;
+                    for &j in &order {
+                        if j < i && (th[i] + 1) * (th[j] + 1) <= w + s.d[i] * s.d[j] {
+                            partners += cap[j];
+                        }
+                    }
+                    if partners > 0 {
+                        other += (0..=min(cap[i], ordinary))
+                            .map(|x| x * min(partners, ordinary - x))
+                            .max()
+                            .unwrap();
+                    }
+                }
+                if scarce > 0 && ordinary > 0 {
+                    for &g in &cap[..ell] {
+                        if g > 0 {
+                            other += max(g, min(scarce, ordinary));
+                        }
+                    }
+                }
+                let mut extra = if c.w0 >= 10 {
+                    stars
+                } else if c.w0 >= 8 {
+                    2 * stars
+                } else {
+                    b(stars) + stars * ((c.w0 + other) / (c.w0 - 4))
+                };
+                if other == 0 && (less == 0 || ordinary == 0) && c.w0 >= 7 && stars <= 4 {
+                    extra = min(extra, if stars == 4 { 10 } else { 2 * stars });
+                }
+                if other + extra >= lower {
+                    pass = false;
+                    break;
+                }
+            }
+            if pass {
+                return true;
+            }
+        }
+        let mut j = 0;
+        while j < order.len() && ind[j] + 1 == opts[j].len() {
+            ind[j] = 0;
+            j += 1;
+        }
+        if j == order.len() {
+            break;
+        }
+        ind[j] += 1;
+    }
+    false
+}
+
 fn quote(c: Case, d: I, v: I, z: I, u: I, t: I) -> [I; 3] {
     let w = c.w();
     let mut res = [INF; 3];
@@ -1557,8 +1732,10 @@ impl Trace<'_> {
             }
         }
         self.hist[2] += 1;
-        if !prices(s, t, self.budget) {
-            return false;
+        for e in (ell..k).rev() {
+            if extra_match(s, t, e) {
+                return false;
+            }
         }
         self.hist[3] += 1;
         let mut updated = self.t;
@@ -1571,8 +1748,10 @@ impl Trace<'_> {
             }
         }
         self.hist[4] += 1;
-        if !exact_test(s, &updated, self.budget) {
-            return false;
+        for e in (ell..k).rev() {
+            if extra_match(s, &updated, e) {
+                return false;
+            }
         }
         self.hist[5] += 1;
         for e in (ell..k).rev() {
@@ -1581,6 +1760,10 @@ impl Trace<'_> {
             }
         }
         self.hist[6] += 1;
+        if !prices(s, t, self.budget) || !exact_test(s, &updated, self.budget) {
+            return false;
+        }
+        self.hist[7] += 1;
         true
     }
     fn visit(&mut self, i: usize, n: I, h: I, z: I, a: I, b: I) -> bool {
@@ -2427,7 +2610,7 @@ fn main() {
             g,
             w0,
         };
-        assert!((3..=15).contains(&k) && w0 >= 3 && (25..=28).contains(&r));
+        assert!((3..=15).contains(&k) && w0 >= 3 && (25..=32).contains(&r));
         assert!((-1..=1).contains(&c.x) && q > 0 && a >= 0 && c.budget() >= 0);
         let mut batch = Run::default();
         MANY.with(|tbl| tbl.borrow_mut().clear());
@@ -2460,7 +2643,7 @@ fn main() {
             id,
             c,
             &batch.cnt[..6],
-            &batch.stats[..7]
+            &batch.stats[..8]
         );
         for i in 0..8 {
             total.cnt[i] += batch.cnt[i];
@@ -2472,6 +2655,6 @@ fn main() {
         "Total {} checks, pivot counts {:?}, trace counts {:?}",
         cases,
         &total.cnt[..6],
-        &total.stats[..7]
+        &total.stats[..8]
     );
 }

@@ -105,7 +105,7 @@ def check(d,A,B):
             top=[F(-a,b) for a,b in zip(U,H) if b>0]
             if not top or lo<min(top):continue
         splits+=1
-        need(k<40 and splits<=2000,'unresolved')
+        need(k<50 and splits<=30000,'unresolved')
         for M in (L,R):stack.append((apply(M,U,2-k%3),apply(M,H,2-k%3),k+1))
     return splits,depth
 

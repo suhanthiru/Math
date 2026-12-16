@@ -45,3 +45,17 @@ $$
 For $t\le2$ the weight of this label is at most two. At $t=3$ one needs $l\ge2$ since $f\le3$, and at $t=4$ one needs $l\ge3$ since $f\le6$.
 
 If $t\ge5$ the other at most three light centers cover the missing pairs among the leaves, so $f\le3t-6$. Thus $l\ge t-1\ge4$. One other label occurs on two pairs from this star and must share its center. Then only two centers can cover pairs among the leaves, so $f\le2t-3<3t-7$, impossible. The weight $t-l/2$ is therefore at most $5/2$ per label. With at most three labels, even $t=4$ is impossible. Indeed $l\ge3$ forces a repeated other label, leaving at most one center to cover the leaf pairs, giving $f\le3<5$. This proves the bounds.
+
+## Restoring discarded points
+
+We can also allow $b<0$ and $\sum u_i>b$ by including a test on the full set of assignments. Continue to assume $c_e>d_e$. At each deleted count $z$ let $t=N+z_e-z$ be the count of retained assignments, so $s=w-d_e+t$. Use the earlier lower bound $\max(W_*,w(s-r))$ only when $s\ge r$, and take zero in its place otherwise. In all cases use
+$$
+            W(Y')\ge \max(W_*,w(c_e-d_e-1))-B(c_e)+B(t)-P_e .
+$$
+Indeed restoring all assignments at $e$ adds at most $P_e$ missing pairs with $C_e$, and at most $B(c_e)-B(t)$ other missing pairs. When $b\ge0$ one can restore just the $z$ removed doubles and use the bound
+$$
+         W(Y')\ge \max(W_*,wb)-B(t+z)+B(t)-z p_{\max},
+$$
+where $p_{\max}$ is the largest single miss bound at a partner with $u_i>0$. The corresponding term for restoring a single double still applies when it gives a positive lower bound. Taking any subset of possible choices for the $u_i$ is sufficient as long as a successful choice is checked at **every** allowed deleted count.
+
+For example let $r=28,\ W_*=10,\ d_e=10,\ c_e=16,\ z_e=5,\ h_e=4,\ P_e\le43$. Here $N=7,\ b=1$. At $z=2$ the remaining order is only 27, but the first bound still gives $W(Y')\ge135-120+45-43=17$. This permits matching tests allowing both of two nonlight partners to use a deletion.

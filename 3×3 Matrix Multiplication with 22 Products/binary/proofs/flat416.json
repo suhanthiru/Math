@@ -32,5 +32,11 @@
  ],
  "profiles_sha256": "a7b1f3d88dd37147ad985f7be29692043589b156c5510ec8150d7d4e3818c364",
  "transcript_sha256": "5d99c57ab2b1808a6a5d012b066b01021ddba25caa203161a1ca352a422d1a12",
- "projected_sha256": "aeba6c930d9176b789a2fd6f30ffd41208e3a4bac8a875249edca941fe7f0b05"
+ "projected_sha256": "aeba6c930d9176b789a2fd6f30ffd41208e3a4bac8a875249edca941fe7f0b05",
+ "exterior": [
+  87182,
+  0,
+  48524,
+  2474724
+ ]
 }

@@ -152,7 +152,7 @@ fn audit(p:&Graph,t:&Table,h:&Graph,proofs:&boards::Proofs,extra:&HashSet<Key>){
             }
         }
     }
-    println!("VERIFIED {} unordered pairs, {} degree and common-neighbour survivors, {} after the three-set bound, {} required whole boards, {:?}",n as u64*(n+1) as u64/2,tested,count,whole,begin.elapsed())
+    println!("VERIFIED {} unordered pairs, {} degree and common-neighbour survivors, {} after all numeric filters, {} required whole boards, {:?}",n as u64*(n+1) as u64/2,tested,count,whole,begin.elapsed())
 }
 fn main(){
     let start=Instant::now();

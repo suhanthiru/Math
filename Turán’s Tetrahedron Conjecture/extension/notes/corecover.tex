@@ -1,0 +1,106 @@
+\section{A cover by stationary cyclic cores}\label{sec:corecover}
+
+The preceding results let us pass from individual reference triples
+to a description of a whole support.
+
+\begin{theorem}\label{th:corecover}
+Let $x$ be a positive stationary law of density $5/9$ on a
+tetrahedron-free template. Suppose some nonempty family of cyclic
+cores stationary on the support covers all but at most two colours.
+Then the entire template with its law $x$ consists of the ordered
+layers in Corollary~\ref{cor:orientlayers}.
+\end{theorem}
+
+\begin{proof}
+Use the same letter for a core and its uniform law. For every
+stationary core $W$ we have \eqref{eq:cap} with the corresponding
+predecessor function $g_W$. For two cores $W,U$,
+$A(W,U,U)=p_*$. By the cardinality formula of \eqref{eq:cap},
+the three predecessor classes for $W$ therefore have equal mass
+under $U$. Thus each member of $W$ sends exactly one arrow to $U$,
+and conversely. Also, for every colour $v$,
+\[
+                    A(W,U,v)=p_*.
+\]
+If some cores overlap, make separate copies of the colours at each
+occurrence, pulling back all entries of the template and splitting
+the original positive weights. These identities still hold.
+
+We give the finite compatibility argument for two and three cores.
+Use local labels $0,1,2$ in forward order on each core. For a pair
+of cores the two cross arrow maps are permutations with no opposite
+arrows. The nonarrows are a perfect matching. When this matching
+identifies the two cycles with the same orientation, the cross arrows
+follow that orientation. If it reverses the cycles, the cross arrows
+can follow either of them. To check exhaustiveness, for each of the
+$6^2$ pairs of permutations reject opposite arrows, form the triple
+list within the two cores and test all four-slot multisets. The list
+is prescribed by the arrows for double types. For two distinct
+colours of one core and a member of the other, both pairs not
+excluded by the predecessor's out-fork are required by stationarity.
+The test gives exactly nine possibilities, three rotations for each
+of the above three cases. In each, all triples have the rule of no
+isolate and no out-fork.
+
+For three cores rotate the second and third so that their matching
+to the first identifies their respective zero labels. For each pair
+in order $12,13,23$ record its relation as $0$ for equal orientation,
+$+$ if cross arrows follow the first listed core and $-$ if they
+follow the second. The matching from the first core of a pair to
+the second sends $a$ to $h+a$ for relation $0$ and $h-a$ otherwise.
+Only $h$ for pair $23$ remains free, giving $3^4=81$ tests.
+For clarity the following are the successful relation words.
+\[
+ \begin{array}{c|l}
+ h&\text{words}\\\hline
+ 0&000,\quad 0\!-\!-,\quad 0\!-\!+,\quad 0\!+\!-,\quad 0\!+\!+,\\
+  &-0-,\quad -0+,\quad +0-,\quad +0+,\\
+  &--0,\quad -+0,\quad +-0,\quad ++0 .
+ \end{array}
+\]
+There is one extension in each case, again by no isolate and no
+out-fork. The enumeration in \texttt{templates/layers.py} works as
+follows. The 27 triples with one member per core form a three-by-three-by-three
+array. On any line, the two fixed colours prescribe the count by
+\eqref{eq:cap} for the third core. Enumerate all subsets of that
+size, rejecting an out-fork and any two entries giving a tetrahedron
+with the prescribed two-core triples. Intersect the line choices by
+requiring agreement at common positions, then test tetrahedron-freeness
+on the complete list. These tests cover all possibilities.
+
+Thus all nonarrow matchings are consistent. Identify the classes
+globally using the first core. Each core has one of the two signs.
+Between cores of opposite signs put a precedence arrow from the
+one whose sign dictates the cross arrows to the other. This complete
+bipartite orientation has no directed four-cycle. Otherwise take
+one colour in each of the four cores, alternately in classes $0$ and
+$1$. They form a tetrahedron by the rule just verified. A shortest
+directed cycle in a bipartite tournament would be a four-cycle,
+by the chord from its first to its fourth vertex. A topological
+order therefore exists. Merge consecutive cores of the same sign.
+
+Let $Y$ be the union of the cores and $y$ any positive mixture of
+their uniform laws. The resulting law is balanced on every merged
+layer. The identities $A(W,U,v)=p_*$ give $A(y,y,v)=p_*$ on the
+whole support. Theorem~\ref{th:decompose} and its proof give
+saturation on every merged layer taken separately. On each such
+layer all colours of $Y$ have pure links, since their arrow relations
+are constant on each class of that layer. Theorem~\ref{th:sync}
+requires at least three split colours if there is any split. There
+are at most two outside $Y$, so all links are pure on every layer.
+
+We may consequently use any transversal of each layer as a stationary
+core. Choose one per layer in Theorem~\ref{th:local}. Varying the
+transversals leaves all predecessor labels unchanged. Every member
+of $Y$ is assigned to its own layer and class. In particular two
+copies of the same original colour must have the same position.
+Pairs touching $Y$ agree with their assigned pairs in their
+completions on the chosen cores. Indeed the link of any colour is
+the assigned link on pairs from different layers by varying the
+transversals, and also on pairs in one layer by the pure-link
+description. Now the proof of Proposition~\ref{prop:phases} applies
+with $Y$ in place of $C$ in its coverage hypothesis. Pairs that
+can change involve only the at most two colours outside $Y$.
+This proves the assertion, also after identifying the duplicated
+colours.
+\end{proof}

@@ -295,3 +295,16 @@ Trace counts   2060366  439925  335065  129908  0
 ```
 
 Thus the proposed exclusion at 26 colors follows subject to the reductions in the proof and the correctness of the implementation. The counters refer to parameter assignments.
+
+## Recheck through 27 colors
+
+The updated implementation also applies [variable matching](variable-matching.md) after the test with one possible center per group. The eighth counter counts choices passing this additional test. In the run below this last test was unnecessary because the seventh counter was already zero. A Python general case is counted once in the parameter total but only the Rust cases contribute to the counter arrays.
+
+```
+ r  sets  general   pivot counts                                trace counts
+25    29       1    31006  795  27876  27828  27381  20407     65924 7370 4315 782 645 0 0
+26    30       0    43368 1694  87844  87701  87038  72422     666668 99945 51405 28307 20128 0 0
+27    34       1    62266 3964 299756 299556 296694 253603     8153271 2701382 1764767 1096284 850365 5 0
+```
+
+These totals come from the seven-counter revision. All three orders passed. At 27 colors the five choices left over after the more precise transfer test were excluded by the group and label argument in [the extra tests](finite-extra.md).

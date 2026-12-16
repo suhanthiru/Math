@@ -77,6 +77,7 @@ def triangle(c,t):
 
 def exclude(n,w):
     starts=[]
+    print('testing',n,w,flush=True)
     for i in range(n):
         neigh=[j for j in range(n) if adj(w,i,j)]
         d=permitted[len(neigh)]
@@ -87,12 +88,13 @@ def exclude(n,w):
     a=0
     for j,x in enumerate(rows):
         if all(((x<<k)&A | (x>>(17-k)))>=x for k in range(1,17)):a|=1<<j
-    starts[min(range(n),key=lambda i:starts[i].bit_count())]&=a
+    degree=[sum(adj(w,i,j) for j in range(n)) for i in range(n)]
+    starts[max(range(n),key=lambda i:(degree[i],i))]&=a
     stats=Counter()
     def dfs(d,q):
         stats[len(q)]+=1
         if not d:raise ValueError(('extension found',n,w,q))
-        i=min(d,key=lambda k:d[k].bit_count())
+        i=min(d,key=lambda k:(d[k].bit_count(),-degree[k]))
         for ix in masks(d[i]):
             x=rows[ix]
             child={}

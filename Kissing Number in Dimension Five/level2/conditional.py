@@ -78,6 +78,27 @@ def induced_edges(X,N,d,start,v):
         start=b.end
     return np.column_stack(extras),bl,meta
 
+class SideColumns:
+    """Keep the sparse families separate until a panel reaches the solver."""
+    def __init__(self,M):
+        self.shape=(M.shape[0],0)
+        self.parts=[]
+        self.add(M)
+    def add(self,A,sparse=False):
+        if sparse:
+            from scipy.sparse import csr_matrix
+            A=csr_matrix(A)
+        self.parts.append(A)
+        if A.shape[0]!=self.shape[0]:raise ValueError('side heights')
+        self.shape=(self.shape[0],self.shape[1]+A.shape[1])
+    def put(self,sl,H):
+        start=0
+        for A in self.parts:
+            W=A[sl]
+            H[:,start:start+A.shape[1]]=W if isinstance(W,np.ndarray) else W.toarray()
+            start+=A.shape[1]
+        assert start==H.shape[1]
+
 def assemble(opt):
     xs,w=load(BASE/'scratch'/(opt.data+'.npz'))
     N=opt.N;tot=math.comb(N,4)
@@ -96,16 +117,17 @@ def assemble(opt):
         extra,B,meta=root_blocks(X,N,opt.root,R.n,v)
     else:
         extra,B,meta=induced_edges(X,N,opt.edge,R.n,v)
+    extra=SideColumns(extra)
     if getattr(opt,'harmonic',0):
         from harmonic import blocks as harmonic_blocks,dummy
         Z,W,m1=harmonic_blocks(dummy(X),v,N,opt.harmonic,R.n+extra.shape[1],opt.maxek)
-        extra=np.column_stack([extra,Z])
+        extra.add(Z)
         B+=W;meta+=m1
         del Z
     if getattr(opt,'energy',0):
         from energy import blocks as energy_blocks,dummy
         Z,W,m1=energy_blocks(dummy(X),v,N,opt.energy,R.n+extra.shape[1],opt.maxek)
-        extra=np.column_stack([extra,Z])
+        extra.add(Z)
         B+=W;meta+=m1
         del Z
     if getattr(opt,'caps',0):
@@ -117,30 +139,38 @@ def assemble(opt):
             a=np.zeros((b.dim,b.dim))
             a[b.i,b.j]=a[b.j,b.i]=h/b.scale
             print('cap',b.lam,'initial min',np.linalg.eigvalsh(a)[0],flush=True)
-        extra=np.column_stack([extra,Z])
+        extra.add(Z)
         B+=W;meta+=m1
         del Z
     if getattr(opt,'slices',0):
         from slices import make
         if opt.buckets:raise ValueError("slices include the scalar buckets")
         Z,W,m1=make(X,N,v,opt.slices,R.n+extra.shape[1])
-        extra=np.column_stack([extra,Z])
+        extra.add(Z,True)
         B+=W;meta+=m1
         del Z
+    if getattr(opt,'flags',''):
+        import flags
+        for filename in opt.flags.split(','):
+            Z,W,m1=flags.make(X,N,v,filename,R.n+extra.shape[1])
+            extra.add(Z)
+            B+=W;meta+=list(m1.items())
+            del Z
     if getattr(opt,'buckets',False):
         from grid import columns
         bucket,t=columns([np.empty((0,0)),np.empty((0,1)),np.empty((0,3)),X],v,N)
-        extra=np.column_stack([extra,bucket])
+        extra.add(bucket,True)
+        del bucket
     if getattr(opt,'integer',''):
         from integercuts import columns
         counts=columns(X,N,opt.integer,tot)
         print('integer cuts',counts.shape[1],'initial minimum',min(v@counts),flush=True)
-        extra=np.column_stack([extra,counts])
+        extra.add(counts)
     if getattr(opt,'lens',''):
         from lens import columns
         for path in opt.lens.split(','):
             pairs=columns(X,v,N,path,tot)
-            extra=np.column_stack([extra,pairs])
+            extra.add(pairs)
             del pairs
     pad=0
     if getattr(opt,'profiles',''):
@@ -148,7 +178,7 @@ def assemble(opt):
         levels=LEVELS if opt.profiles=='default' else list(map(int,opt.profiles.split(',')))
         H,P,zscale,Zq=prep(X,v,N,levels,tot)
         pad=len(P)
-        extra=np.column_stack([extra,H])
+        extra.add(H)
         opt.star=(levels,Zq,zscale)
         del H
     cone=Cone(R.blocks+B,R.n+extra.shape[1]+1)
@@ -192,7 +222,7 @@ def assemble(opt):
         if speed:C(Y,data)
         else:
             for b,t in zip(R.blocks,TT):data[:,b.sl]=Y[:,b.sl]@t
-        data[:,R.n:-1]=extra[sl]
+        extra.put(sl,data[:,R.n:-1])
         data[:,-1]=-1./tot
         put(slice(sl.start+1,sl.stop+1),data)
         count+=len(Y)
@@ -255,6 +285,7 @@ def parser():
                     tol=1e-10,frac=.98,cap=0,resume='').items():p.add_argument('--'+k,type=type(d),default=d)
     p.add_argument('--integer',default='')
     p.add_argument('--lens',default='')
+    p.add_argument('--flags',default='')
     p.add_argument('--tensor',type=int,default=0)
     p.add_argument('--buckets',action='store_true')
     p.add_argument('--radials',type=int,default=0)

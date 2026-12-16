@@ -1,0 +1,170 @@
+\section{Disjoint blocks with the forward rule changed}\label{sec:cliques}
+
+A different route is to allow changes on many disjoint subsets of the
+three parts. This gives a sharp result in the presence of arbitrary
+internal triples, including some examples with internal triples at
+equality.
+
+\begin{theorem}\label{th:cliques}
+Let the three classes $A_0,A_1,A_2$ have mass $1/3$ each. In each
+class mark any family of disjoint blocks. Normalize all masses
+within a class to sum to one. A pair is marked if its members belong
+to the same marked block, including repeated slots. Assume the
+following conditions.
+\begin{enumerate}
+\item With two slots in $A_i$ and one in $A_{i+1}$, the triple is
+present precisely when the pair in $A_i$ is unmarked.
+\item With two slots in $A_i$ and one in $A_{i-1}$, only marked pairs
+can occur. If every transversal triple is present this is automatic,
+by adjoining a slot of $A_{i+1}$.
+\end{enumerate}
+The other choices, including internal triples, are arbitrary subject
+to tetrahedron-freeness. Suppose either of the following holds.
+\begin{enumerate}
+\item[(a)] In each class the largest block has mass at most $1/4$ or
+the mass outside all its marked blocks is at least the mass of its
+largest block. The choice can vary by class.
+\item[(b)] Each class has at most one marked block, with no restriction
+on its size.
+\end{enumerate}
+Then $p\le5/9$. At equality, after discarding zero masses, each class
+has a single block of the same mass $a$, allowing $a=0$ for three
+empty block families. The internal triples have exactly two slots in
+that block. The backward triples have all three slots in marked blocks,
+and all transversal triples are present. All indicated triples occur.
+These are two ordered layers, allowing a layer of zero mass.
+\end{theorem}
+
+\subsection{A sharp bound on the cost of internal triples}
+On a probability space with the above disjoint blocks let $e$ be
+the marked pair probability and $t$ the largest block mass, with
+$t=0$ for no blocks. Suppose every triple of a tetrahedron-free
+template on this space contains a marked pair. Write $M$ for its
+density. Under the size assumption in (a) we have
+\begin{equation}\label{eq:blockcost}
+           e-\frac M3\ \ge\ \frac23e^{3/2}+\frac13t^3.
+\end{equation}
+This is strict if there are two positive blocks. With one positive
+block, equality requires all triples with exactly two slots in that
+block, and no others.
+
+To prove the bound, identify a block by its mass $a$, using separate
+indices for equal masses. Write $m_a$ for its internal density.
+For any fixed slot $z$ outside that block let $\ell_{az}$ be the
+probability of a missing triple on $z$ and two draws from the block.
+Then $m_a\le 3\ell_{az}$ by the tetrahedron condition. With $z$ drawn
+in a second block $b$, put $\ell_{ab}=\mathbb E_{z\in b}\ell_{az}$.
+Decomposing by the unique repeated block gives
+\[
+ e-M/3=\sum_a\left[a^3(1-m_a/3)
+                   +a^2\int_{z\notin a}\ell_{az}\,d\mu(z)\right].
+\]
+If the unmarked mass is at least $t$, the unmarked singleton terms
+alone pay for $a^3m_a/3$. We can then put $q(a)=1$. In the other
+case use the fraction $a/(1-a)$ of every outside term to pay for
+this quantity, leaving $q(a)=(1-2a)/(1-a)$, where now $a\le1/4$.
+
+Order blocks by decreasing mass. For $a$ preceding $b$, put
+$h=1-\ell_{ba}$. For a fixed pair in $b$ draw two further slots
+independently in $a$. If both complete the first pair to edges,
+at least one of the other two triples must be missing. Averaging
+and using Jensen gives $h^2\le 2\ell_{ab}$. The retained terms
+for this pair of blocks are thus bounded below by
+\[
+ q(a)a^2b\,\ell_{ab}+q(b)ab^2\,\ell_{ba}
+ \ \ge\ b^2\phi(a,b),\qquad
+ \phi(a,b)=a q(b)-\frac{b q(b)^2}{2q(a)} .
+\]
+This is the minimum of the corresponding quadratic over real $h$.
+
+For each new block of mass $b$ and preceding blocks $a_1,\dots,a_k$
+with $k\ge1$, write $U=\sum a_i^2$. We claim
+\begin{equation}\label{eq:append}
+ b+\sum_{i=1}^k\phi(a_i,b)\ \ge\ \sqrt{U+b^2/2}
+ \ >\ \frac{2}{3b^2}\big((U+b^2)^{3/2}-U^{3/2}\big).
+\end{equation}
+The last inequality is strict concavity of the square root averaged
+over $[U,U+b^2]$. When $q=1$, each summand is $a_i-b/2$. Subtracting
+the square root from the left hand side gives a function increasing
+in every $a_i$, so it suffices that $1+k/2\ge\sqrt{k+1/2}$.
+
+For the other choice of $q$, the difference on the left of
+\eqref{eq:append} is concave in each $a_i$ separately. Indeed
+$1/q(a)$ is convex and the square root is a Euclidean norm of the
+vector with one constant coordinate appended. It suffices to test
+endpoints $b$ and $1/4$. The estimates are
+\[
+ \phi(b,b)=b q(b)/2\ge b/3,\qquad
+ \phi(1/4,b)=\tfrac14-b+b^2\,\frac{5/4-2b}{(1-b)^2}
+          \ge\tfrac14-b+\tfrac54 b^2 .
+\]
+Let $j$ count endpoints of size $1/4$ and $m$ the other endpoints,
+and put $r=4b$. We must prove
+\[
+ j-(j-1)r+\frac{5j}{16}r^2+\frac{mr}{3}
+      \ \ge\ \sqrt{j+(m+1/2)r^2} .
+\]
+When $j=0$ use $(1+m/3)^2\ge m+1/2$. For $j\ge1$, the function
+$\sqrt{j+(m+1/2)r^2}-mr/3$ is decreasing for $m\ge0$ if
+$j\ge7r^2/4$. In this case set $m=0$. For $j=1$ use
+$\sqrt{1+r^2/2}\le1+r^2/4$. For $j=2$ the left side is at least
+$8/5>\sqrt{5/2}$. For $j\ge3$ it is minimized at $r=1$, where
+$(1+5j/16)^2>j+1/2$. In the remaining case $j=1$ and
+$r\ge\sqrt{4/7}>3/4$. The maximum over real $m\ge0$ is then
+$11r/12+1/(3r)$. The required inequality follows from
+$15r^3-44r^2+48r-16>0$, which holds at $3/4$ and has positive
+derivative everywhere.
+
+Multiplying \eqref{eq:append} by $b^2$ and summing telescopes,
+starting with the first block's contribution $t^3$. This proves
+\eqref{eq:blockcost}. In the single-block case $a\le1/2$ and
+$m_a\le3\ell_{az}-2\ell_{az}^2$ by the same union bound with
+overlaps as in Section~\ref{sec:palette}. Thus equality requires
+$m_a=0$ even when $a=1/2$, and no omissions on outside singletons.
+
+\subsection{Putting the classes together}
+Let $e_i,t_i,M_i$ be the quantities just defined for $A_i$. An
+internal edge must have a marked pair, since otherwise any slot
+of the next class gives a tetrahedron. For a fixed marked pair,
+its completions in the preceding class must be contained in a
+single marked block there. Indeed two such completions making an
+unmarked pair would give both remaining triples by the forward
+rule. This also excludes an unmarked singleton by using it twice.
+Writing $R_i$ for the conditional backward density, we get
+$R_i\le e_i t_{i-1}$. Consequently
+\[
+ 9(5/9-p)\ \ge\ \sum_i(e_i-M_i/3-R_i)
+ \ \ge\ \sum_i\big(\tfrac23e_i^{3/2}
+              +\tfrac13t_i^3-e_i t_{i-1}\big)\ \ge\ 0
+\]
+by Young's inequality, proving (a). Equality requires the stated
+single-block structure by \eqref{eq:blockcost} and
+$\sqrt{e_i}=t_{i-1}$ around the cycle.
+
+For (b) put $a=t_i$, $b=t_{i-1}$. Let $\ell$ be the least nonnegative
+solution of $3\ell-2\ell^2=m_a$, or zero if there is no block. A
+singleton anywhere outside this block has missing pair density at
+least $\ell$ on the block. In particular this holds both for
+unmarked singletons in its own class and for singletons in the
+preceding block. Thus
+\[
+ e_i-M_i/3-R_i
+ \ \ge\ a^2(a-b)-a^2(2a-1-b)\ell+\tfrac23 a^3\ell^2
+ \ \ge\ a^2(a-b)-\tfrac38 a(a-b)_+^2 .
+\]
+Here $2a-1-b\le a-b$. The identity
+\[
+ 3a^2(a-b)=a^3-b^3+(2a+b)(a-b)^2
+\]
+proves the bound on summing, strictly unless all three block masses
+agree. For equal positive masses the quadratic then forces $\ell=0$.
+The remaining equalities give exactly the triples in the statement.
+
+To check the converse, leave the unmarked part of $A_i$ in class
+$i$ and place its marked block in class $i+1$. Give the marked
+layer the earlier position and reverse sign, and the unmarked layer
+the forward sign. The triple rule of Corollary~\ref{cor:orientlayers}
+is precisely the indicated list. The script
+\texttt{transversal/cliques.py} checks this correspondence on all
+six-colour multisets and tests the cost estimate on integer
+partitions with denominator at most 32. \hfill$\square$

@@ -44,8 +44,8 @@ distances and two Fisher metrics. In particular $1+1/\sqrt3$
 is the optimal upper bound on $u+v$, approached only as a
 limit. We give a sharp tradeoff between Fisher information
 loss and quantum variance. The proof includes a finite
-certificate for a covariance inequality and two independent
-integer verifiers.
+certificate for a covariance inequality, two independent
+integer verifiers and a formal check of the finite tests.
 \end{abstract}
 
 \section{One classical label, two measurements}
@@ -168,7 +168,7 @@ python src/check_wy.py
 python src/check_wy_grid.py
 \end{verbatim}
 The first uses python-flint. The second uses only the Python
-standard library. The only input data needed is
+standard library. The only input data for the proof are in
 \path{inputs/wy.json}. Its SHA-256 digest, split after
 32 characters, is
 \begin{verbatim}
@@ -200,6 +200,27 @@ each level. Homogeneity then gives the zero polynomial.
 The tests count $\binom{12}4(4\cdot3+4)=7920$ identities.
 The independent elimination uses exact integer pivots and
 rejects any division with nonzero remainder.
+
+The standalone command \texttt{lean formal/OneLabel.lean} with
+Lean 4.24.0 uses the standard Lean distribution. It reads the
+same JSON data at elaboration time. The theorems
+\texttt{polynomial\_grid} and \texttt{matrix\_check} verify the
+7,920 evaluations and the successful elimination with the three
+stated ranks. They use \texttt{native\_decide}, so the Lean
+compiler and evaluator are trusted. The interpretations by
+interpolation, Schur complements and the analytic arguments
+are mathematical proofs in the text.
+
+To reconstruct a pair of signals numerically, try
+\begin{verbatim}
+python src/one_label.py label .62 .73
+python src/check_region.py
+\end{verbatim}
+The inverse uses mpmath and bisection, with the log odds of the
+prior as the outer variable. The second program recomputes the
+five comparisons directly from the three outcome probabilities
+and stress tests the bounds on mixed states with NumPy.
+These calculations illustrate the proof.
 
 \begin{thebibliography}{9}
 \bibitem{cp} P. J. Coles and M. Piani,

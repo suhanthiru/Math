@@ -10,8 +10,9 @@ In any proposed solution, expand $W$ as three products. Count factors in the res
 - **Every row or column space contains at most five factors in a collision.** Six is attainable in an ordinary length-23 decomposition. The [row proof](rows.md) gives respective bounds of three, five and four after projection by the center when its matrix rank modulo that row or column is zero, one or two.
 - **The 98 lines of class 484 contain at most two factors**, even in a general length-23 decomposition. This follows from an exact quotient rank of 21. In particular none is a possible direction line of $W$.
 - **On class 479, three factors force at most twelve low cosets outside the line** for a collision solution. A low coset contains at least one matrix of rank one. This assertion uses the published list of successful profiles with at least thirteen low cosets. With three factors and at least thirteen low cosets, every length-23 lift repeats the rank-one point and has either sixteen or seventeen low cosets outside, counted with multiplicity.
-- **At an invertible center, the 21 projected factors are distinct and at least 18 are low.** Here low refers to cosets modulo the center. A nonzero coset has just two representatives. The proof first reduces to 97 sets of high cosets up to symmetry and then rules out all sets of size at least four by exact completion. Among the low cosets no five rank-one representatives can share a fixed left or right factor.
-
+- **At an invertible center, the 21 projected factors are distinct and between 18 and 20 are low.** Here low refers to cosets modulo the center. A nonzero coset has just two representatives. The proof first reduces to 97 sets of high cosets up to symmetry and then rules out all sets of size at least four by exact completion. With all 21 cosets low, 326 quotient lists survive and none admits the required lift. Among the low cosets no five rank-one representatives can share a fixed left or right factor.
+- **Six occurrences in a three-space through the center cannot have type 414 or 416.** The [plane search](planes.md) exhausts the entire quotient and all W lifts in these two cases.
+- **At a rank-two center with all 21 projected factors low, the projected factors must be distinct.** The [repetition search](proofs/twozero-1-4.json) uses the published class-479 profile computation as described below.
 - **At a rank-one center there are at least three high factors.** The [missing-point inequality](missing.md) holds over arbitrary fields. At equality the [incidence lemma](incidence.md) rules out at least 148 of 1,469 screened triples in the binary problem. In particular class 479 cannot occur at equality.
 - **The ordinary pairs cannot all come from a tested paired span.** The [paired-span calculations](spans.md) allow every term to change. So far they exclude all but two ordinary pairs lying in a single paired span of a catalogue record, including the cases with zero or one exception. This result has a catalogue hypothesis.
   
@@ -32,6 +33,10 @@ python -B upper488.py
 python -B relcert.py --both
 python -B h3verify.py
 python -B incert.py
+python -B pointcert.py rowzero
+python -B pointcert.py twozero --start 1
+python -B planesproof.py --replay
+python -B groupcheck.py --replay --cross
 python -B pointcert.py rowfourb
 python -B pointcert.py foura
 python -B spanproof.py --replay pairspan span19 span18
@@ -142,6 +147,12 @@ With three products in the line we have two cases.
 
 The [Python probe search](lift3.py) and [Rust Gray enumeration](lift3.rs) recover the same bytes for the sorted 270 full lists. All have two copies of the rank-one point and one of the rank-two points. There are 90 lists at sixteen low cosets and 180 at seventeen. None contains $W$. The entire class-479 conclusion assumes the published numerical exhaustiveness of the ten profiles, which is more specific than the published theorem excluding two-term lifts. The replay repeats the completion and three-product lift stages from those ten inputs.
 
+## Low factors at a rank-two center
+
+Normalize the center to $17=e_{00}+e_{11}$. Of the 255 nonzero quotient points, 46 have a rank-one representative. A repeated point must give a four-occurrence line. The only possibility is type 480, with three such points. For at most seven high factors the type-479 result above excludes three other low points. Indeed a third occurrence on such a line would leave at least thirteen low factors outside it, each still low in the line quotient.
+
+In the all-low case [sing.rs](sing.rs) enumerates subsets of the three possible doubles up to the stabilizer of $17$. The remaining variables are single occurrences. It imposes the row capacities of five or four according to the rank of the projection of the center, as well as the other quotient inequalities. With at least one double, 14,293,055 representative profiles survived these constraints. There were no solutions and the 70 first-pass cutoffs were all decided after 5,419,054 further nodes. The result uses the external type-479 list assumption.
+
 ## Projection at an invertible center
 
 Move $a$ to the identity matrix $I$ by invertible left and right multiplication. If two projected factors agree then their preimages, together with the two copies of $I$, put four products in a line containing $I$. The saturation results therefore force distinctness.
@@ -164,8 +175,9 @@ The distribution gives necessary conditions. It does not assert that every set e
 | 6 | 87,269 | 0 |
 | 5 | 2,924,635 | 0 |
 | 4 | 76,184,739 | 0 |
+| 0 | 46,626,814 | 326 |
 
-For high counts five through eight the replay keys are [sixplus](proofs/sixplus.json), [fiveA](proofs/fiveA.json) and [fiveB](proofs/fiveB.json). At count four the two records are [rowfourb](proofs/rowfourb.json) for seeds 48 through 64 and [foura](proofs/foura.json) for 65 through 77. The former uses the row restrictions too. There are no deferred profiles in these runs. The [positive controls](points.py) come from actual length-23 decompositions with a repeated factor of each matrix rank. Run the compiled [wtest.rs](wtest.rs) with a single argument 1, 17 or 273. Other arguments perform sampling only.
+For high counts five through eight the replay keys are [sixplus](proofs/sixplus.json), [fiveA](proofs/fiveA.json) and [fiveB](proofs/fiveB.json). At count four the two records are [rowfourb](proofs/rowfourb.json) for seeds 48 through 64 and [foura](proofs/foura.json) for 65 through 77. The former uses the row restrictions too. There were no deferrals at counts four through eight. At zero, [rowzero](proofs/rowzero.json) closed the 55 deferred profiles with a further 7,971,622 nonroot nodes. All 326 quotient solutions at that count failed the final direction test below, checked both by Rust and by Python. The [positive controls](points.py) come from actual length-23 decompositions with a repeated factor of each matrix rank. Run the compiled [wtest.rs](wtest.rs) with a single argument 1, 17 or 273. Other arguments perform sampling only.
 
 ### Exact test of the final direction
 

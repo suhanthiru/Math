@@ -69,9 +69,9 @@ Total &142&55&87\\
 Each residual case has a finite refutation by explicit competing
 allocations, weighted sums of comparisons and Boolean unit propagation.
 The proof files can be checked without an optimization or satisfiability
-solver. Page 10 gives a shorter proof with more files. Pages 11--17 add
-exchanges and a theorem about small goods. Pages 18--20 cover
-construction, an example and replay.
+solver. Page 10 gives a shorter proof with more files. Pages 11--18 add
+exchanges and a theorem about small goods. Pages 19--23 cover
+construction, an example, formalization and replay.
 
 \head{Relation to earlier work}
 Alkassar, Fouz and Mehlhorn~\cite{AFM} treat up to nine arbitrary goods
@@ -565,7 +565,7 @@ The same contradiction applies. No assumption about how many
 claims can share the free good is needed in this argument.
 
 \topic{Reproduction.}
-In addition to the 87-case check on page 20, run
+In addition to the 87-case check on page 23, run
 \begin{quote}\small
 \verb|python -I -S earlier.py| \quad and \quad
 \verb|python -I -S pure.py --direct|.
@@ -637,20 +637,20 @@ and $f$ respectively. As $|R_i|\le2$ the assertion follows.
 
 \topic{Setup.}
 Let $X_s=\{z\}$, let $a,b$ be sources and let the remaining agent $p$
-hold a pair. Consider the cycle
+hold two or three goods. Consider the cycle
 \[
-                 s\free{f}a\free{f}b\longrightarrow s.
+                 s\free{f}a\free{f}b\longrightarrow s .
 \]
-Assume $|R_a|=1$, $1\le |Q_a|\le 2$ and $1\le |R_b|\le 2$.
-For instance, \code{T1332s012x} has $|Q_a|=|R_b|=2$.
-Put $D=Q_a\cup R_b$ and $E=Q_a\cup X_b$. Nothing in the argument
-below requires a particular size of $Q_b$.
+Assume $R_a=\{r\}$, $1\le |Q_a|\le 2$ and $1\le |R_b|\le 2$.
+Put $D=Q_a\cup R_b$, $E=Q_a\cup X_b$. Let $G$ be $a$'s favorite
+one-good deletion of $X_p$ and $B$ its favorite pair in $E$.
 
 \topic{Proposition 9.}
-If either $s$ or $b$ precedes $a$ in priority, the favorite good $g$
-of $a$ is in $X_p$. In $a$'s row it beats every pair of $E$. Agent $p$
-does not prefer any pair of $E$ to $X_p$. There is a proper subset
-$H$ of $D$, meeting both $Q_a$ and $R_b$, with $v_b(H)>v_b(z)$.
+If either $s$ or $b$ precedes $a$ in priority, then
+$v_a(G)>\max\{v_a(B),v_a(z)\}$. When $p$ holds a pair, $G$ is
+$a$'s favorite individual good. Agent $p$ prefers no pair of $E$ to
+$X_p$. A proper subset $H$ of $D$ meets both $Q_a$ and $R_b$ and
+satisfies $v_b(H)>v_b(z)$.
 
 \emph{Proof.}
 Every set of $|R_b|$ old goods of $b$ together with $f$ is safe by
@@ -660,32 +660,89 @@ Consequently
 \[
          v_s(D)<u_s,\qquad v_a(D)>u_a.
 \]
-The second inequality holds because $a$ prefers $P_b$ and (2) holds.
+The second inequality follows from the claim at $b$ and (2).
 
-Let $g$ be $a$'s favorite of $X_p$. Give $P_a$ to $s$ and $z$ to
-$b$. Both improve. Give $a$ its best pair in $E$, keeping $p$ fixed.
-That pair covers $Q_a$ and $R_b$ in $a$'s row. These respectively beat
-$f$ and $R_a$, the latter by $v_a(P_b)>u_a>v_a(P_a)$. Thus $a$
-passes all deletions of $P_a$. Only a deletion of $X_p$ can obstruct
-this exchange. So $g$ beats the best pair. Now if $p$ preferred any
-pair of $E$, give it that pair and give $g$ alone to $a$. Every test
-would pass.
+Give $P_a$ to $s$ and $z$ to $b$. Both improve. Give $B$ to $a$,
+keeping $p$ fixed. In $a$'s row, $B$ covers $Q_a$ and $R_b$, which
+beat $f$ and $r$ respectively. Thus $a$ tolerates both deletions of
+$P_a$. Only a deletion of $X_p$ can obstruct this exchange. So $G$
+beats $B$. Now if $p$ preferred any pair of $E$, give it that pair and
+give $G$ to $a$. Every test would pass, since $G$ is part of an old
+bundle and $a$ covers every singleton in $E$.
 
 If $b$ tolerated all proper subsets of $D$ at its new value $v_b(z)$,
 we could give $D$ to $a$ and keep $p$ fixed unless $p$ preferred a
 proper subset of $D$. Such a subset has size at most three. Give it
-to $p$ and give $g$ to $a$. Its deletions are tolerated by $s,b$ by
-construction and by $a$ by the pair bound. Again this is impossible.
+to $p$ and give $G$ to $a$. Its deletions are tolerated by $s,b$ by
+construction and by $a$ by the pair bound.
 
-Thus $b$ strictly prefers some proper $H\subset D$ to $z$. Neither
-part alone suffices since $v_b(z)>u_b\ge v_b(X_a)$. Give $H$ to $b$,
-$z$ to $a$, $P_a$ to $s$ and keep $p$ fixed. If $v_a(z)\ge v_a(g)$,
+Thus $b$ prefers some proper $H\subset D$ to $z$. Neither part alone
+suffices since $v_b(z)>u_b\ge v_b(X_a)$. Give $H$ to $b$, $z$ to
+$a$, $P_a$ to $s$ and keep $p$ fixed. If $v_a(z)\ge v_a(G)$,
 $a$ and $p$ tolerate every deletion of $H$ by the two pair bounds.
-This would again improve the priority vector. So $g$ beats $z$ too,
-proving the favorite assertion.\hfill$\square$
+This would again improve the priority vector. Hence $G$ also beats
+$z$, proving the assertion.\hfill$\square$
 
 \newpage
-\parthead{13 \quad VARYING PRIORITY}{Three partitions with one leftover}
+\parthead{13 \quad ADDITIONAL EXCHANGE}{Putting a shared favorite pair first}
+
+\topic{Proposition 9a.}
+In the setup of Proposition 9, $b$ cannot precede both $a$ and $p$.
+If $s$ has first priority, the favorite good of $p$ belongs to
+$\{r,f\}$. Its value to $p$ exceeds that of every pair in $E$.
+
+\emph{Proof.}
+Suppose the first agent is $s$ or $b$. Let $H,Y$ be the favorite
+one-good deletions of $D$ for $b,p$ respectively. In $p$'s row let
+$C$ be the favorite pair of $E$, $w$ the favorite good of $X_p$,
+and $t$ the better of $r,f$. Write $U>_i V$ for $v_i(U)>v_i(V)$.
+Use the first applicable line, with $z,w,t$ denoting singletons.
+
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Condition & $s$ & $a$ & $b$ & $p$\\
+\midrule
+$B>_a G$ & $P_a$ & $B$ & $z$ & $X_p$\\
+$z>_b H$ and $X_p>_p Y$ & $P_a$ & $D$ & $z$ & $X_p$\\
+$z>_b H$ & $P_a$ & $G$ & $z$ & $Y$\\
+$C>_p t$ and $C>_p w$ & $P_a$ & $G$ & $z$ & $C$\\
+$w>_p C$ and $w>_p t$ & $P_a$ & $B$ & $z$ & $w$\\
+$z>_p t$ & $P_a$ & $G$ & $H$ & $z$\\
+Otherwise & $z$ & $G$ & $H$ & $t$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In every row $b$ improves. In the first six $s$ improves too.
+The first three are the exchanges on page 12. In particular $Y$
+improves $p$ in line three. Later $G>_a B$ and $H>_b z$.
+The displayed choice makes $p$ tolerate every deletion, since
+deleting from $H$ leaves at most two goods of $E$. Agent $a$
+covers $r,f$ and every pair in $E$. Also $s$ values $H$ below
+its floor. Thus every chosen allocation is \ef{}.
+
+Maximality excludes the first six rows. Now $t$ beats $C,w,z$,
+making $t$ the global favorite of $p$. The last row keeps $s$
+unchanged, so $b$ cannot precede both $a$ and $p$.\hfill$\square$
+
+\topic{Choice of priority.}
+Suppose the four first choices have multiplicities $2,1,1$. Put the
+two agents sharing a favorite first, in either order. In this setup,
+both $s$ and $b$ have favorite $z$, since $s$ owns it and $b$ envies
+it while every other individual good is bounded by its old floor.
+Thus the first two agents would be $s,b$ in some order, contrary to
+Proposition 9a. This excludes the five residual patterns
+\begin{center}\small
+\texttt{T1233s012x}\quad\texttt{T1242s012x}\quad\texttt{T1323s011x}\\
+\texttt{T1332s011x}\quad\texttt{T1332s012x}.
+\end{center}
+Of the 57,624 remaining names on page 19, exactly 48,684 have
+this form. Ties can be perturbed toward the named favorites.
+\code{paired\_first.py} uses the seven moves and at most 82 proof files.
+
+\newpage
+\parthead{14 \quad VARYING PRIORITY}{Three partitions with one leftover}
 
 The next argument relates different lexicographic maxima. It independently
 excludes the simultaneous occurrence of several of the larger cases.
@@ -735,7 +792,7 @@ $(\binom73\binom43)^2=19{,}600$ choices. A triple gets conflicting
 bounds in 12,886 choices. Repartitioning six goods suffices for the rest.
 
 \newpage
-\parthead{14 \quad VARYING PRIORITY}{Three choices of the next agent}
+\parthead{15 \quad VARYING PRIORITY}{Three choices of the next agent}
 
 \topic{Proposition 11.}
 Fix any number of agents $n\ge3$ with positive generic additive values
@@ -788,7 +845,7 @@ Both orders of the last two are covered by the proposition. Indeed if each choic
 one such order per choice and apply the proposition.
 
 \newpage
-\parthead{15 \quad VARYING PRIORITY}{The case of unequal leftovers}
+\parthead{16 \quad VARYING PRIORITY}{The case of unequal leftovers}
 
 \topic{Lemma 12 (at most one large parcel).}
 Let $|L|\le7$ and let each of three rows give a partition
@@ -852,10 +909,10 @@ $T_i$ & $U_i$ & Individual values in row $i$ & $\theta_i$ & $v_i(T_i)$ & $v_i(U_
 Every required low set meets its bound. The first row has $u_1=3$.
 
 \newpage
-\parthead{16 \quad VARYING PRIORITY}{Consequences for the ten-good cases}
+\parthead{17 \quad VARYING PRIORITY}{Consequences for the ten-good cases}
 
 \topic{Corollary 13.}
-Fix the first agent $p$. As on page 14, choose each other agent $a$
+Fix the first agent $p$. As on page 15, choose each other agent $a$
 in turn for second priority. In each order suppose the last three
 agents form a cycle
 \[
@@ -876,7 +933,7 @@ included. Thus $z$ is common to the three choices and $L=G\lessg
          T_a=X_a,\qquad U_a=P_b,\qquad D_a=Q_b,\qquad
          \theta_a=v_a(z).
 \]
-As on page 14 both sets are high for $a$, and $T_a$ is low for the
+As on page 15 both sets are high for $a$, and $T_a$ is low for the
 other two. Every subset of $X_b\cup\{f\}$ of size at most $|P_b|$
 is safe by minimality. None can improve $b$ or $s$ by the path
 $b\to s$, so it is low for both. Apply Lemma 12.\hfill$\square$
@@ -905,7 +962,7 @@ problem. \code{Wider.lean} checks the numerical implications of (7) and
 the final contradiction using the two low triples.
 
 \newpage
-\parthead{17 \quad INDEPENDENT EXTENSION}{Adjoining four small goods}
+\parthead{18 \quad INDEPENDENT EXTENSION}{Adjoining four small goods}
 
 \topic{Theorem 14 (computer-assisted).}
 Given any \ef{} allocation among four additive agents, adjoin at most
@@ -961,7 +1018,7 @@ goods with a common bottom four directly. The first six admit \ef{}
 by the source count on page 3, since $4+(k+1)+k\ge7$ for $k\ge1$.
 
 \newpage
-\parthead{18 \quad CONSTRUCTION}{Obtaining an allocation from the proof}
+\parthead{19 \quad CONSTRUCTION}{Obtaining an allocation from the proof}
 
 \topic{Rational values.}
 The program \code{allocate.py} clears denominators separately in each
@@ -1011,7 +1068,7 @@ exercises one exact example per selected name. Those tests are separate
 from the proof, and the counts have no probability interpretation.
 
 \newpage
-\parthead{19 \quad EXAMPLE}{From a repeated favorite to a cycle}
+\parthead{20 \quad EXAMPLE}{From a repeated favorite to a cycle}
 
 \topic{Removing distinct favorites.}
 Suppose the agents can be assigned distinct goods $h_i$ such that each
@@ -1068,7 +1125,110 @@ no further safe path move. The proof file must cover all valuations
 of this pattern and may use a different successful allocation.
 
 \newpage
-\parthead{20 \quad REPRODUCTION}{What the verification establishes}
+\parthead{21 \quad FORMAL REDUCTION}{Checking coverage before symmetry}
+
+The Lean proof follows page 10. It can use any collection of typed
+files. A file consists of a state and a list of proof lines.
+\code{Ten.approved} has two parts. First, every file must pass
+\code{Ten.Pattern.checks}. Second, the actual states must pass the
+coverage test of \code{Census.lean}. Here is that test.
+
+\topic{The input vectors.}
+Index the four agents in their original order. Use every vector
+$s\in\{1,\ldots,6\}^4$ of total at most nine. For each $j$ choose
+\[
+             p_j\in \{0,1,2,3\}\lessg\{j\},\qquad
+             r_j\in\{0,\ldots,s_j-1\}.
+\]
+These are the tail and tag of one selected incoming arrow.
+There are 126 ordered size vectors and
+\[
+   3^4\sum_s\prod_j s_j
+       =81[x^5](1-x)^{-9}=104{,}247
+\]
+ordered triples of vectors. We do not test whether each is realizable.
+There are 40,824 triples with one of the three shapes on page 1.
+These counts concern partial allocations and arrows. They have a
+different meaning from the 57,624 preference regions on page 19.
+
+\topic{The witness for a vector.}
+Require a state and an agent permutation $\rho$ with the right size
+at every vertex. For each vertex $j$ marked by the state, require
+\[
+   p_{\rho(j)}=\rho(\operatorname{prev}(j)),
+     \qquad r_{\rho(j)}=\text{tag of }j.
+\]
+Both inverse identities for $\rho$ are checked. An unmarked state
+needs only the sizes. Every state must also pass \code{Geometry.lean}.
+For example, the retained part of a claim must have the stated size
+and precede every discarded good within that block.
+
+\topic{Why the test suffices.}
+If a counterexample exists, take the maximum on page 2, with priority
+$0,1,2,3$. Relabel one free good as 9. Each unenvied agent admits the
+claim on page 3 even if other goods are free. Thus an input triple
+exists. The witnessing state specifies how to match the four blocks.
+For a claim, match its prefix to the claimant's best old goods, in
+decreasing order, and sort the rest in the same row. Match all
+remaining spare goods arbitrarily. The permutation preserves
+cardinalities and deletions, and the transformed priority is one of
+the 24 orders. The old maximum now satisfies the state's assumptions.
+The verified refutation contradicts maximality.
+
+\newpage
+\parthead{22 \quad FORMAL REDUCTION}{Real values through binary prefixes}
+
+\topic{What is formalized.}
+The theorem \code{Ten.four\_ten} in \code{Solution.lean} says that
+if the typed files pass \code{Ten.approved}, every table of nonnegative
+integer entries has a complete allocation satisfying (1). In
+\code{Restrict.lean}, \code{Ten.Dyadic.four\_up\_to\_ten} gives the
+result for any subset of the ten positions using real values
+represented by binary prefixes. It has the same finite premise.
+Here we spell out the interpretation of this representation in
+ordinary real arithmetic.
+
+\topic{Enclosing a sum.}
+A single nonnegative value is represented by a sequence of integers
+$d_n\ge0$ with
+\[
+                     2d_n\le d_{n+1}\le 2d_n+1 .
+\]
+For a real number $v\ge0$, take $d_n=\lfloor 2^n v\rfloor$.
+Conversely, the intervals $[d_n,d_n+1]/2^n$ are nested and have exactly
+one common point. Either binary expansion of a dyadic rational works.
+Write $D_n(A)$ for the sum of the prefixes at level $n$ for a bundle
+$A$ in one row. Then
+\[
+       D_n(A)\le 2^n v(A)\le D_n(A)+|A|.
+\]
+Consequently $v(A)\le v(B)$ is equivalent to
+\[
+              D_n(A)\le D_n(B)+|B|\qquad\text{for every }n.        \tag{8}
+\]
+Indeed, if $v(A)>v(B)$ choose $n$ so that the scaled difference
+exceeds $|A|+|B|$. This violates (8).
+
+\topic{The finite step in Lean.}
+\code{Dyadic.lean} defines the weak comparison by (8). A violation at
+one level persists since
+\[
+ D_{n+1}(A)-D_{n+1}(B)-|B|
+   \ \ge\ 2\bigl(D_n(A)-D_n(B)-|B|\bigr).
+\]
+There are finitely many rows and pairs of masks. Choose a common
+level past the first violation for every pair that ever violates (8).
+Every weak comparison of the integer sums at that level is valid
+for the represented values. No effective bound on the level is needed.
+
+For fewer than ten goods, pad the integer table at this level by
+zeros. Intersect each output bundle with the active positions.
+Deletions of active goods commute with intersection and the integer
+comparisons are unchanged. Thus the allocation satisfies (8) on the
+active goods, including every deletion of a zero-value good.
+
+\newpage
+\parthead{23 \quad REPRODUCTION}{What the verification establishes}
 
 \topic{Files and scope.}
 The directory \code{certified/} contains the compressed JSON refutations.
@@ -1076,7 +1236,7 @@ Run the following commands from the directory containing this note
 and its checkers. The first is sufficient to check the finite part.
 \begin{quote}\small
 \verb|python -I -S pure.py --directory certified|\\
-\verb|python -I -S lean_replay.py|
+\verb|python -I -S lean_replay.py --ledger|
 \end{quote}
 The first command uses only Python's standard library. The second runs
 a separately written Lean implementation after local decompression.
@@ -1087,19 +1247,19 @@ successful full run. A separate graph enumeration in \code{check\_cycles.py}
 tests the two-label reasoning and the single-label inventory.
 
 \topic{Scope of the formal proof.}
-For generic nonnegative integer weights, \code{cycle\_excluded} in
-\code{Pattern.lean} proves that an accepted trace excludes terminality
-for any state with the specified old allocation, cycle, sorting and
-priority. This covers the context generator, signed encoding, projection
-masks, competitor clauses, arithmetic and propagation. The theorem
-\code{recorded\_exchange} in \code{Progress.lean} gives a successful
-move in the file itself. Further Lean results cover termination,
-integer tie-breaking, the minimum claim, and exchange of disjoint goods.
+The second command adds the 15 preliminary shapes and the 173
+direct cycles. It checks all 275 sets of lines, retaining each state
+for the final coverage check on page 21. The two parts are the finite
+premise of the Lean theorems on page 22. \code{Progress.lean} also
+proves that some competitor in the matching file itself works whenever
+its context is realized. The more economical paper proof on pages
+2--9 uses only the 87 residual cases.
 
-The replayer executes the proved checker natively. The structural
-reduction to a labelled cycle, renaming, completeness of the inventory
-and passage from real to integer inputs are justified on paper.
-The readers and execution environments remain trusted.
+The Lean kernel checks the implications. The finite premise is
+evaluated by native execution, so this requires trust in the reader,
+compiler and execution environment. Python checks the same proof
+lines independently. The identification of binary prefixes with real
+values uses the elementary real arithmetic on page 22.
 
 \topic{Discovery.}
 The search interleaved Boolean satisfiability, exact linear feasibility

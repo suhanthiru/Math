@@ -66,11 +66,7 @@ fn certify(p:&Graph,t:&Table){
             assert!(good.insert((n,w)),"duplicate witness");
         }else{
             assert_eq!(answer,"N");assert_eq!(tokens.next(),None);
-
-            
-            
             assert!(bad.insert((n,w)),"duplicate rejection");
-            
         }
     }
     assert_eq!(graphs.next(),None);

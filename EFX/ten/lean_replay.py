@@ -4,6 +4,7 @@ import gzip
 from pathlib import Path
 import subprocess
 import tempfile
+import shutil
 import time
 
 def main():
@@ -11,6 +12,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--directory', type=Path)
     group=parser.add_mutually_exclusive_group()
+    group.add_argument('--ledger',action='store_true',
+        help='Check all 275 traced files, then prove coverage of their actual headers.')
     group.add_argument('--early',action='store_true',help='Check the 15 preliminary shapes instead.')
     group.add_argument('--direct',action='store_true',help='Check the 173 direct cycles instead.')
     parser.add_argument('--exe', type=Path, default=here/'local'/'replay.exe')
@@ -22,14 +25,20 @@ def main():
     start = time.perf_counter()
     with tempfile.TemporaryDirectory(dir=scratch, prefix='unpack-') as temp:
         files = []
-        for i, p in enumerate(sorted(opt.directory.glob('*.json.gz'))):
+        dirs=[opt.directory]
+        if opt.ledger:
+            if opt.partial:parser.error('--ledger requires complete inputs')
+            dirs += [here/'direct',here/'preliminary']
+        paths = [p for d in dirs for p in sorted(d.glob('*.json.gz'))]
+        for i, p in enumerate(paths):
             q = Path(temp)/f'{i}.json'
-            q.write_bytes(gzip.decompress(p.read_bytes()))
-            files.append(str(q))
+            with gzip.open(p,'rb') as src,q.open('wb') as dest:
+                shutil.copyfileobj(src,dest,1024**2)
+            files.append(q.name)
         if not files:
             raise SystemExit('No proof files')
-        argv = [str(opt.exe.resolve())] + (['--early'] if opt.early else ['--direct'] if opt.direct else []) + ([] if opt.partial else ['--all']) + files
-        subprocess.run(argv, check=True)
+        argv = [str(opt.exe.resolve())] + (['--ledger'] if opt.ledger else ['--early'] if opt.early else ['--direct'] if opt.direct else []) + ([] if opt.partial else ['--all']) + files
+        subprocess.run(argv, check=True, cwd=temp)
     print('Elapsed seconds',round(time.perf_counter()-start,3))
 
 if __name__ == '__main__':

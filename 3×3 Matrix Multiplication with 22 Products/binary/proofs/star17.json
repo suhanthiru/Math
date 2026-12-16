@@ -1,0 +1,24 @@
+{
+ "key": "star17",
+ "input": "6bfdf6d82590d4aac323191ba737c881dd3335f6f6a854341024ed213efea2ed",
+ "blocks": 251,
+ "sha256": "5baf0fe140660cbe04b99112e780230822810a52bbeaab04f96ee527997e8261",
+ "totals": {
+  "oriented": 192477,
+  "forms": 101225472,
+  "spaces": 691255038,
+  "hull17_21": 66469844,
+  "hull18_21": 11729279,
+  "hull17_20": 1624638,
+  "masks": 344729356,
+  "ranktwo": 74153738,
+  "pairs": 51706003,
+  "triples": 6161687,
+  "distinct4": 0,
+  "distinct3": 719835,
+  "tangent": 14328591,
+  "translated": 1233641,
+  "direct": 3827375
+ },
+ "hist": []
+}

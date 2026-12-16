@@ -1,0 +1,53 @@
+{
+ "id": 428,
+ "profiles": [
+  243918,
+  906,
+  139,
+  "41b280b018bd570a",
+  117285,
+  77,
+  33
+ ],
+ "completions": [
+  2133504,
+  33096,
+  27972,
+  33096,
+  33096,
+  0
+ ],
+ "hash": "cb9c1195f2dd6307",
+ "orbits": [
+  33096,
+  197,
+  33096
+ ],
+ "counts": {
+  "lists": 197,
+  "systems": 60512775,
+  "solved": 3370294,
+  "trials": 58552794,
+  "admissible": 8164440,
+  "roots": 21272,
+  "surviving": 196,
+  "balanced": 0,
+  "mixed": 27168,
+  "internal": 326016,
+  "external": 1721592,
+  "refined": 0,
+  "linear": 2047608,
+  "consistent": 0,
+  "refined_hits": 0,
+  "seconds": 27168
+ },
+ "text": {
+  "flat428.profiles": "e5e0b7422f928ef957f96b85876171043c625179675db3effd5e2349d9138470",
+  "grp428all.transcript": "a2aa7cc30a7171ec7c23136ba98167295f5880ac7b06b104c87f3df3d9d8b080",
+  "min428.work": "12c2ee7b6ca2a6e1c9f4e2bba469bed7aa130c51ff7a005b9124b7461046e799"
+ },
+ "data": {
+  "grp428all.bin": "96aa9d634147763a239dccdc2817191a2c4017938a38bb1b10c642a546c13f4e",
+  "min428.bin": "3ec801444c9a0f5fa3c86f5b0382ae4ebebce62635e662e41f8a5bc6369e1b6b"
+ }
+}
