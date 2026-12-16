@@ -1,6 +1,6 @@
 """Standalone checker for four agents, ten goods, EFX0. Python standard library only.
 No solver, discovery code, generated executable, or saved verdict is trusted.
-Read the mathematics in terminal.md and the proof format in README.md first.
+See ten_goods.tex for the exchange reduction and README.md for the format.
 """
 import argparse,gzip,hashlib,json,sys,time
 from itertools import product,permutations,combinations
@@ -232,7 +232,7 @@ def check_file(path):
 def main():
     a=argparse.ArgumentParser()
     a.add_argument('files',type=Path,nargs='*')
-    a.add_argument('--directory',type=Path,default=Path(__file__).resolve().parent/'proofs')
+    a.add_argument('--directory',type=Path,default=Path(__file__).resolve().parent/'trimmed')
     a.add_argument('--partial',action='store_true',help='Allow a strict subset for development')
     ps=a.parse_args()
     paths=ps.files or sorted(ps.directory.glob('*.json.gz'))

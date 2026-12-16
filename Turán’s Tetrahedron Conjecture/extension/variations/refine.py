@@ -21,12 +21,12 @@ def reproject(C,x0,eta,d,limit=11,tol=3e-12):
         residual=max(abs(q-qprev))
         log(step,'use',sum(P.active),cost,'max/avg µ',round(max(pred)*1e6,9),round((d*y)@pred*1e6,9),'norm',round(beta_norm(move),5),'correction',round(beta_norm(adjust),5),'res',round(residual*1e6,10))
         if residual<tol:break
-        if not beta_norm(move)<5 or step>=3 and max(pred)>1.e-4:return
+        if not beta_norm(move)<9.5 or step>=5 and max(pred)>2.e-4:return
         qprev=q
     C.d=d
     return move,y,pred
-def run(inp,stem,steps,eta=14500,repeat=7):
-    C,y,init=start(inp)
+def run(inp,stem,steps,eta=14500,repeat=7,base='trial',prefix='inv'):
+    C,y,init=start(inp,base,prefix)
     z=C.state
     m=C.m
     log('direction',beta_norm(init),'dual norm',np.linalg.norm(y),'active',np.count_nonzero(m.h))

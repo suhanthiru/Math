@@ -1,0 +1,71 @@
+{
+  "key": "rowzero-t7",
+  "initial": {
+    "seeds": {
+      "0": [
+        [
+          0,
+          0,
+          0,
+          49
+        ],
+        730,
+        730,
+        {
+          "profiles": 16325191,
+          "orbit": 5481884640,
+          "nodes": 51681981,
+          "deferred": 14,
+          "completions": 326
+        },
+        "0c8335b7352385e5839767c58a2dd3af0cbf56725908adbb4334586397df18d7"
+      ]
+    },
+    "totals": {
+      "profiles": 16325191,
+      "orbit": 5481884640,
+      "nodes": 51681981,
+      "deferred": 14,
+      "completions": 326
+    },
+    "work": "0c8335b7352385e5839767c58a2dd3af0cbf56725908adbb4334586397df18d7",
+    "open": "acc8a8e5a38e5b65ee7a6b1446208f15e2c68d0a2c9508a61becad8925fcf429",
+    "sat": "7a13e856594a0f577791bf6a60ca446961477fb18237c6871966bad58fa4918d"
+  },
+  "delayed": {
+    "seeds": {
+      "0": [
+        [
+          0,
+          0,
+          0,
+          49
+        ],
+        14,
+        4,
+        {
+          "profiles": 14,
+          "orbit": 0,
+          "nodes": 345668,
+          "deferred": 0,
+          "completions": 0
+        },
+        "96f408d9a670da9ba61229226b439eaf0181f4ab0896abb5666c467d0b9f2d07"
+      ]
+    },
+    "totals": {
+      "profiles": 14,
+      "orbit": 0,
+      "nodes": 345668,
+      "deferred": 0,
+      "completions": 0
+    },
+    "work": "96f408d9a670da9ba61229226b439eaf0181f4ab0896abb5666c467d0b9f2d07",
+    "open": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sat": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "binary_records": [
+    326,
+    "0c8aae54db95826134560c1868014202d801a969ef4fc6e13a255d01eb8eb7fb"
+  ]
+}

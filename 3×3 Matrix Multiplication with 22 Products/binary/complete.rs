@@ -104,7 +104,7 @@ pub struct Frame<'a>{
     pub info:[&'a Eq;128],
     pub tight:u128,pub slack:u128,
     // Binary number of unassigned active terms by slice.
-    count:[u128;5],
+    pub count:[u128;5],
 }
 impl<'a> Frame<'a>{
     pub fn from_residual(d:&Data,m:u64,eq:&'a [Eq])->Frame<'a>{

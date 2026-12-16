@@ -1,0 +1,127 @@
+\section{The sharp relative inequalities on a qubit}\label{sec:ratio}
+We now allow unequal prices on the two measured informations.
+For an ensemble of qubit states with classical label $C$, put
+$J_X=I(C:X)$, $J_Z=I(C:Z)$ and let $\chi$ be the entropy of
+the mean state less the mean entropy. The method is the inverse
+Hessian argument of Wang, Wang and Chen~\cite{wwc}. We keep
+both weights and optimize the resulting determinant over the
+direction at each fixed radius.
+
+\begin{theorem}[All admissible weights]\label{thm:ratio}
+Let $a,b>0$. The following three properties are equivalent.
+\begin{enumerate}
+\item For every qubit ensemble, $\chi\ge aJ_Z+bJ_X$.
+\item For every qubit and arbitrary finite Bob as in
+Theorem~\ref{thm:lift}, $I(A:B)\ge a I_Q+b I_R$.
+\item One has $a,b\le1$. Put $c=1/a-1$, $d=1/b-1$ and
+$\delta=\delta(s)=(1-1/T(s))/s$. For every $0<s<1$,
+\begin{align}
+ &s^2(cd+(c+d+2)\delta-1)\notag\\
+ &\qquad +(1-s)\left(\sqrt{c(d+\delta s)}
+                    +\sqrt{d(c+\delta s)}\right)^2\ge0 .
+ \label{eq:weights}
+\end{align}
+\end{enumerate}
+Testing condition 2 on mixtures of two product states in
+dimension $2\times4$ already suffices. Alice's two states and
+the mixing weight are arbitrary and Bob uses the two flags in
+\eqref{eq:flagslift}. With a zero weight the other must simply
+be at most one.
+\end{theorem}
+\begin{proof}
+An ensemble of two eigenstates of either measurement forces
+the corresponding weight to be at most one. If 1 holds, use
+the crossed inequality before subtracting the measured terms.
+\[
+ I(A:B)\ge I(X:B)+I(A:Q)-I(X:Q).
+\]
+The first term is at least $b I_R+(1-b)I(X:Q)$, and the second
+at least $a I_Q+bI(X:Q)$ by 1. This gives 2. It suffices to
+treat rank-one projective measurements by the refinement
+argument in Theorem~\ref{thm:lift}. Conversely the two perfect
+flags in that theorem test 1 for every binary ensemble.
+
+Condition 1 is exactly convexity on the Bloch ball of
+$f(\sqrt{x^2+y^2+z^2})-a f(z)-b f(x)$. Binary ensembles suffice
+by the definition of convexity. Write $s=x^2+y^2+z^2$.
+The Hessian of the first term has radial eigenvalue $1/(1-s)$
+and tangential eigenvalue $T(s)$ by differentiation. Its inverse
+is $(1-\delta s)I-(1-\delta)rr^t$ for $r=(x,y,z)^t$.
+By the Schur complement the condition in the open ball is
+\[
+ \begin{pmatrix}
+ c(1-z^2)+\delta(x^2+y^2)&(1-\delta)xz\\
+ (1-\delta)xz&d(1-x^2)+\delta(z^2+y^2)
+ \end{pmatrix}\succeq0 .
+\]
+Checking at $y=0$ suffices. Indeed, as $s$ increases $\delta$
+is increasing and below one. To see this put
+\[
+ J(s)=\frac{T(s)-1}s=\int_0^1\frac{u^2}{1-su^2}\,du,\qquad
+ U(s)=1/\delta(s)=s+1/J(s).
+\]
+The same strict Cauchy--Schwarz argument as in
+Lemma~\ref{lem:lift} gives $JJ''>2(J')^2$.
+Thus $U$ is strictly concave, with $U'(0)=-4/5$ and $U(1-)=1$.
+The diagonal entries in the test increase with $y^2$ and the
+absolute off-diagonal decreases.
+
+At $y=0$ put $u=z^2,\ v=x^2$ so $s=u+v$.
+The determinant is
+\[
+ (1-s)(cd+\delta(cu+dv))+(cd+(c+d+2)\delta-1)uv .
+\]
+For $uv>0$, divide by $uv$ and minimize at fixed $s$, using
+\[
+ \inf_{0<t<1}\left(\frac{P}{t}+\frac{Q}{1-t}\right)
+       =(\sqrt P+\sqrt Q)^2,\qquad P,Q\ge0.
+\]
+This gives \eqref{eq:weights}, including limits where the
+infimum occurs at an endpoint. At $uv=0$ the determinant is
+nonnegative. Continuity of the entropy covers all boundary
+states. Conversely any negative curvature yields a violating
+binary ensemble on a short chord in that direction.
+\end{proof}
+
+\begin{corollary}[Two sharp constants]\label{cor:ratios}
+The least $\Lambda$ and greatest $b_*$ in
+\[
+ I_Q+I_R\le\Lambda I(A:B),\qquad I_Q+b_* I_R\le I(A:B)
+\]
+for arbitrary finite Bob are
+\[
+ \Lambda=\max_{0\le s<1}\frac1{(1-s/2)T(s)},\qquad
+ b_*=\frac1{1+\max_{0\le s<1}s(U(s)-2)} .
+\]
+In particular
+\[
+ 1.072692540342435<\Lambda<1.072692540342437,\qquad
+ 0.790675521305348<b_*<0.790675521305350 .
+\]
+The factors are already sharp among separable states with
+two terms and the stated complementary bases in dimension four.
+\end{corollary}
+\begin{proof}
+With equal weights the worst split in the determinant test
+is $x^2=z^2=s/2$. The radial curvatures agree before weighting,
+while the two tangential curvatures in this plane are $T(s)$
+and $1/(1-s/2)$. This gives the first formula. At the maximizing
+$s$, equally weighted qubits displaced by $\pm\epsilon(1,0,-1)$
+from $(\sqrt{s/2},0,\sqrt{s/2})$ give ratios approaching $\Lambda$
+with the two flags. For $a=1$, \eqref{eq:weights} reduces to
+$d\ge s(U(s)-2)$, proving the second formula with sharpness by
+Theorem~\ref{thm:ratio}.
+
+The first denominator has a unique minimum because its series
+begins $1-s/6$ and all remaining coefficients are positive.
+The second maximand has a unique maximum by strict concavity
+and monotonic decrease of $U$ together with the endpoint values.
+The critical points are within $10^{-17}$ above the respective
+numbers $0.58328962322689499$ and $0.48454181689666263$.
+For a rational check use
+$T'(s)=[(1-s)^{-1}-T(s)]/(2s)$ and the first 112 terms of the
+series for $T$ with tail at most $s^{112}/[225(1-s)]$.
+The derivative signs at these brackets and the enclosures of the
+two optimal values are verified by \path{src/check_weighted.py}
+and independently by \path{src/check_weighted_poly.py}.
+\end{proof}

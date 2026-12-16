@@ -14,6 +14,7 @@ ROOT=HERE.parent
 ZONALS='4f51a18c0d7f731861eb80443ba5e2d93a2cfb1d3692f173f4d2476111b7b824'
 HASHES={'1420':'12937d1a9c4c15e01f002dc113ef9c61ad8066d0ad347fef489e4a8c6f40edef'}
 HASHES['1422']='0726dc1e15c76a4d9ba35e7627708ec7b92b2351ec2f4f38136ee0c884aa074c'
+HASHES['1424']='ef90c7aa33b2010fa2c13e71a84fb4b608032f1df895479cdf02cad8295ce10a'
 def require(p,what):
     if not p:raise ValueError(what)
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -175,6 +176,20 @@ def check(name,check_matrices):
         require(F('1.05704')<a<F('1.05705') and F('.03219')<b<F('.03220'),'score')
         signs=localizer_test(bernstein(pack,7))
         print('PASS all degree-nine weights, smallest homogeneous-basis pivot',float(min(signs)))
+    if name=='1424':
+        require(N==F(3032661614609607,70368744177664) and N>F('43.09671'),'N')
+        require(F('.86111')<a<F('.86112') and F('.77716')<b<F('.77717'),'score')
+        for d in (7,8):
+            signs=localizer_test(bernstein(pack,d))
+            print('PASS multiplier degree',d,'smallest homogeneous-basis pivot',float(min(signs)))
+        E=centroid(W)
+        cs=hscore(E,1)
+        require(F('-2.05507')<cs<F('-2.05506'),'centroid h1')
+        localizer_test(bernstein(E,6))
+        print('centroid h1',float(cs))
+        mixture(pack,N,9,[(F(185623,250000000),'D5',(0,1,4,5,8)),
+                          (F(868197,500000000),'Q5',(0,3,6,9))],'43.07837')
+        mixture(pack,N,10,[(F(885289,100000000),'Q5',(0,3,6,9,12,15))],'43.01618')
     if check_matrices:matrices(name,raw)
     else:print('Separate matrix check required. Use --matrices or exact.py.')
 if __name__=='__main__':

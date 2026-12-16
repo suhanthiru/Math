@@ -13,6 +13,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--bin',type=Path,help='Directory containing lean and leanc')
     p.add_argument('--output',type=Path,default=scratch/'replay.exe')
+    p.add_argument('--bottom-output',type=Path,default=scratch/'bottom.exe')
     args = p.parse_args()
     bindir = args.bin
     if bindir is None:
@@ -40,18 +41,22 @@ def main():
         return r.stdout
     if 'version 4.8.0,' not in run([lean,'--version']):
         print('Warning: only Lean 4.8.0 has been tested.', file=sys.stderr)
-    objects=[]
-    for mod in ('Kernel','Semantics','Interpretation','Document','Replay'):
+    def compile_module(mod):
         source=tmp/(mod+'.c')
         target=tmp/(mod+'.o')
         run([lean,'-o',tmp/(mod+'.olean'),'-c',source,mod+'.lean'])
         run([leanc,'-O2','-c',source,'-o',target])
-        objects.append(target)
-    run([leanc,'-O2',*objects,'-o',args.output.absolute()])
+        return target
+    objects=[compile_module(mod) for mod in ('Kernel','Semantics','Interpretation','Document')]
+    run([leanc,'-O2',*objects,compile_module('Replay'),'-o',args.output.absolute()])
+    block=[compile_module(mod) for mod in ('Bottom','BottomReplay')]
+    run([leanc,'-O2',*objects,*block,'-o',args.bottom_output.absolute()])
+    for mod in ('Seven','Perturb'):
+        run([lean,'-o',tmp/(mod+'.olean'),mod+'.lean'])
     names = subprocess.check_output([args.output.absolute(),'--list'],text=True,env=env,cwd=base).splitlines()
     if len(names)!=87 or len(set(names))!=87:
         raise ValueError('wrong inventory')
-    print('Built the replayer and generated 87 distinct residual cases.')
+    print('Built both replayers, checked additional lemmas, and generated 87 distinct residual cases.')
 
 if __name__=='__main__':
     main()

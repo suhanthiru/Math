@@ -120,6 +120,13 @@ def assemble(opt):
         extra=np.column_stack([extra,Z])
         B+=W;meta+=m1
         del Z
+    if getattr(opt,'slices',0):
+        from slices import make
+        if opt.buckets:raise ValueError("slices include the scalar buckets")
+        Z,W,m1=make(X,N,v,opt.slices,R.n+extra.shape[1])
+        extra=np.column_stack([extra,Z])
+        B+=W;meta+=m1
+        del Z
     if getattr(opt,'buckets',False):
         from grid import columns
         bucket,t=columns([np.empty((0,0)),np.empty((0,1)),np.empty((0,3)),X],v,N)
@@ -212,7 +219,8 @@ def run(opt):
         np.savez(tmp/(opt.name+'-state.npz'),k=k,best=best,x=z.x,p=z.p,s=z.s,y=z.y)
         return best>opt.target or (tmp/(opt.name+'.stop')).exists()
     return solve(A,cone,e,c,x0,mu0=opt.mu,pshift=opt.regp,reg=opt.reg,refine=opt.refine,
-                 steps=opt.steps,tol=opt.tol,frac=opt.frac,callback=cb,method=method,start=start,initial=init)
+                 steps=opt.steps,tol=opt.tol,frac=opt.frac,callback=cb,method=method,start=start,initial=init,
+                 adaptive=getattr(opt,'adaptive',False))
 def parser():
     p=argparse.ArgumentParser()
     for k,t in [('d1',int),('d2',int),('name',str)]:p.add_argument(k,type=t)
@@ -222,6 +230,7 @@ def parser():
     p.add_argument('--integer',default='')
     p.add_argument('--tensor',type=int,default=0)
     p.add_argument('--buckets',action='store_true')
+    p.add_argument('--slices',type=int,default=0)
     p.add_argument('--caps',type=int,default=0)
     p.add_argument('--caplist',default='199')
     p.add_argument('--energy',type=int,default=0)
@@ -231,6 +240,7 @@ def parser():
     p.add_argument('--panel',type=int,default=768)
     p.add_argument('--slim',type=int,default=0)
     p.add_argument('--gpu',action='store_true')
+    p.add_argument('--adaptive',action='store_true')
     return p
 
 if __name__=='__main__':run(parser().parse_args())

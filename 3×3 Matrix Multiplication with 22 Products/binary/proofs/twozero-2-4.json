@@ -1,0 +1,53 @@
+{
+  "key": "twozero-2-4",
+  "initial": {
+    "seeds": {
+      "2": [
+        [
+          2,
+          3,
+          4,
+          41
+        ],
+        712,
+        23,
+        {
+          "profiles": 130327,
+          "orbit": 8302305,
+          "nodes": 505505,
+          "deferred": 0,
+          "completions": 0
+        },
+        "8dde4b485d808bec19218c957a5f38b5a133450059744ec12b993aa9a59adc0d"
+      ],
+      "3": [
+        [
+          3,
+          7,
+          6,
+          40
+        ],
+        218,
+        7,
+        {
+          "profiles": 41,
+          "orbit": 5344,
+          "nodes": 2443,
+          "deferred": 0,
+          "completions": 0
+        },
+        "9fbbb9def58edb1cd1baa75f4202fddd42328fd8d9d9fc50a0f2bc1481d48d6a"
+      ]
+    },
+    "totals": {
+      "profiles": 130368,
+      "orbit": 8307649,
+      "nodes": 507948,
+      "deferred": 0,
+      "completions": 0
+    },
+    "work": "3d4e8a56dbf9ade152f8ad2feea445062bd3bf7eb8a6b5e2ac0ec96f7ad7267e",
+    "open": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sat": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

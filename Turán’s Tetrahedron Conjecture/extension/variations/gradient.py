@@ -1,8 +1,8 @@
 """Analyze the KKT residual for the rounded Gram update at fixed dual masses."""
 from adaptive import *
-def start(initial):
-    z=State()
-    C=Grow(z)
+def start(initial,base='trial',prefix='inv'):
+    z=State(base)
+    C=Grow(z,prefix=prefix)
     x=np.load(initial+'.npz')
     y=x['alpha']
     extra=list(x.get('extra',[]))
