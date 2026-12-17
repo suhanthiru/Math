@@ -1,0 +1,353 @@
+\section{The induction}\label{s:ind}
+
+We use three quantities associated with a connected graph $H$ of
+minimum degree two and maximum degree three. Write $t$ and $d$ for the
+numbers of vertices of degrees three and two, respectively. Write $p$
+for the largest number of vertex-disjoint copies of $B$ in $H$. The
+copies need only be subgraphs. Put
+\[
+  \beta=|E(H)|-|V(H)|+1=\tfrac12 t+1,\quad
+  E=|V(H)|-9r,\qquad
+  s=E-2d+2=2\beta-9r-d.
+\]
+To avoid confusion, we write $E(H)$ inside cardinality signs for an edge
+set, and $E_H$ for the numerical excess. Subscripts on the other
+quantities have the same meaning. The key point is the negative sign
+on $d$ in the last expression for $s$. When resistance drops by one
+and cycle rank drops by four, we make up the missing unit by finding
+one more vertex of degree two in the smaller graph.
+
+\begin{theorem}\label{t:ind}
+Let $H$ be connected, simple and critical. The following bounds hold.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $d=0$, then $s\ge-6$, and $s\ge-4$ unless $H=P$.
+\item If $d>0$, then $E_H\ge-4$ for $d=1$ and $E_H\ge0$ for $d\ge2$.
+\item If $d>0$ and $H\ne D$, then $s\ge-2p-2$.
+For $D$ one has $s=-4$.
+\item If $d>0$, $H$ has no triangle and $p=0$, then $s\ge0$,
+apart from the case $t=6,d=1$.
+\end{enumerate}
+\end{theorem}
+
+Here and below a component of a minimum subgraph means a component
+after discarding isolated vertices. We take the subgraph minimal
+under edge inclusion with the same resistance. Its components are
+critical. If it is a proper subgraph of a connected bridgeless
+subcubic graph, every such component has $d_i\ge2$. Indeed if it
+misses vertices there are at least two outgoing edges. If it spans
+the graph, the omission of an edge leaves at least two deficient
+incidences. Thus, when the theorem is known on smaller orders, a
+smaller connected simple bridgeless graph with at least two vertices
+of degree two has nonnegative excess even if it is not critical.
+If there is just one vertex of degree two the excess is at least
+$-4$. These conclusions also hold for resistance zero.
+
+\begin{proof}
+We use induction on order. It is convenient to carry along the
+following assertions for connected loopless critical multigraphs
+with a double edge. In the cubic case $s\ge-4$. In the noncubic
+case, apart from the triangle $J$ with one doubled edge, we have
+\[
+ s\ge-2p-2,\qquad E_H\ge-4\ \ (d=1),\qquad E_H\ge0\ \ (d\ge2).
+\]
+For $J$ the parameters are $d=1$, $r=1$, $s=E_J=-6$.
+
+\subhead{Double edges}
+A triple edge or an isolated double edge has resistance zero. One
+attachment would be a bridge. If the two attachments go to the
+same vertex, the graph is $J$ by bridgelessness. Otherwise replace
+the pair with its two attachments by one edge between the far ends.
+The resistance stays the same. To lift a coloring, copy the new
+edge color to the attachments and use the other two colors on
+the double edge. For a blank new edge, use a free color at one
+end and leave the other attachment blank. Conversely, if all
+four edges are colored, the two attachments have the same color,
+and if any is blank we can leave the new edge blank. The reduced
+graph is critical. For an unchanged edge apply the projection to
+a minimum coloring with that edge blank. For the new edge use
+a minimum coloring with an attachment blank. In both cases the
+projection must remain minimum.
+The reduction preserves $d$, lowers $E_H$ and $s$ by two, and
+can create at most one additional disjoint copy of $B$, since any
+new copy uses the new edge. Induction gives the stated bounds,
+including when the reduced graph is $P,D$ or $J$.
+
+\subhead{A nontrivial two-edge cut}
+Now suppose $H$ simple. If a cut of size two has at least two
+vertices on each shore, apply Lemma~\ref{l:two}. Write $A'$ for
+the closure by a vertex and $C'$ for the closure by an edge.
+Both are smaller critical graphs, $A'$ is simple and noncubic,
+and $C'$ may have a double edge. With subscripts $1,2$ denoting
+the two closures, we have
+\[
+ \begin{split}
+ r_H&=r_1+r_2-1,\quad d_H=d_1+d_2-1,\quad p_1+p_2\le p_H+2,\\
+ E_H&=E_1+E_2+8,\qquad s_H=s_1+s_2+8.
+ \end{split}
+\]
+For the inequality on $p$, discard at most one copy using each new
+vertex or edge. The remaining copies are disjoint in $H$.
+
+If $H$ is cubic then $d_1=1,d_2=0$, and $E_H\ge-4-8+8=-4$.
+If $d_H=1$, either $d_1\ge2$ and $E_1\ge0$, or $d_1=d_2=1$
+and $E_H\ge-4-6+8$. If $d_H\ge2$, one closure has at least two
+vertices of degree two, and the other has excess at least $-8$.
+This proves (a) and (b) in this case.
+
+For (c) first suppose $A'=D$. Then $C'$ is noncubic. If
+$C'=J$ or $D$, we get $s_H\ge-2$. Otherwise
+$s_H\ge-4-2p_2-2+8\ge-2p_H$.
+The case $A'=D$ is impossible in (d), since $D$ minus its
+degree-two vertex contains triangles. Thus suppose $A'\ne D$.
+If $C'$ is noncubic other than $D,J$, the bound on $p_1+p_2$
+gives $s_H\ge-2p_H$. If $s_2\ge-4$, we also get
+$s_H\ge-2p_1-2-4+8\ge-2p_H$. The only other possibilities are
+$C'=J$ or $P$. In either case $s_H\ge-2p_1\ge-2p_H-2$.
+For (d), $J$ minus the added edge contains a triangle, and $P$
+minus that edge contains a copy of $B$.
+
+\subhead{The cubic graph obtained by suppression}
+Henceforth $H$ has no two-edge cut except cuts isolating a vertex.
+By Lemma~\ref{l:spacing}, suppressing the vertices of degree two
+gives a cubic graph $K$ in which the subdivided edges form a matching.
+Every cut in $K$ has size at least three. Indeed a cut of size
+one or two would lift to one of the same size in $H$ and neither
+shore in $K$ could be a single vertex. Loops are impossible by
+simplicity and the spacing lemma. Parallel edges would give a
+two-edge cut or the graph of two vertices with a triple edge.
+The latter cannot give a simple $H$ by subdividing a matching.
+Thus $K$ is simple. In particular $t\ge4$.
+
+For $t=4$ we have $K=K_4$. With zero or two subdivisions the
+graph is three-edge-colorable. In the latter case, on the four-cycle
+left by the two opposite edges use $0,1,0,2$ in cyclic order, and
+fill each subdivided edge with the two different missing colors at
+its ends. One subdivision gives $D$, of resistance one by counting
+the sizes of the matchings and leaving half a subdivided edge blank.
+
+\subhead{Triangles}
+For $t\ge6$, any triangle of $H$ has three attachments. A triangle
+containing a vertex of degree two would give a nontrivial two-edge
+cut. The far ends of the three attachments are distinct, since
+otherwise the triangle with a common neighbor gives a cut of size
+at most two. Contract the triangle. By Lemma~\ref{l:triangle} the
+resistance is unchanged and the smaller graph is critical.
+As in the double-edge reduction, $E_H$ and $s_H$ are two larger
+than the corresponding quantities in the smaller graph,
+$d$ is unchanged, and the smaller $p$ is at most $p_H+1$.
+This proves all the assertions, including if the smaller graph
+is $P$ or $D$.
+
+\subhead{A copy of the Petersen graph minus one vertex}
+We now assume that $H$ is triangle-free. Suppose it contains
+$B$. If $H=B$ the assertions follow directly from $r_B=1$,
+$d_B=3$. If the copy contains all vertices of degree three of $H$,
+any additional edges must form a path between two ports, possibly
+a single edge. This follows from the absence of bridges and the
+three free incidences. Such a path can be colored, and the two
+colors at its ends can be accommodated by a minimum coloring of $B$
+by Lemma~\ref{l:block}. The resistance stays one, contradicting
+criticality.
+
+Otherwise the cut of the nine vertices in $K$ after ignoring
+any vertices of degree two has size at least three. More precisely,
+partition $K$ according as its vertices belong to the copy or
+lie outside it. Each crossing edge of $K$ uses an outgoing edge
+of the copy in $H$. Hence all three ports have outgoing edges,
+there are no extra internal edges, and all nine vertices have
+degree three in $H$.
+
+Let $R$ be the graph outside the copy. Every optimum on $R$,
+with pendant edges for the three attachments, must give a
+rainbow word. Otherwise the combined coloring would attain
+$r_R+1$, which is still a lower bound on deleting one attachment,
+contrary to criticality. In particular the three outside ends
+have degree three in $H$. A deficient outside end has an
+alternative color available at its pendant edge, contradicting
+the rainbow condition. If two ends coincide, the two-edge-cut
+condition and bridgelessness force $R$ to be a singleton, giving
+$H=P$. In this case $s_H=-6$. Otherwise the ends are distinct.
+The graph $R$ is connected and bridgeless. Each component has
+minimum degree at least two and needs three attachments by the
+cut condition. A bridge would split it into two shores each
+needing at least two of the three attachments, since both
+shores have at least two vertices.
+
+Join two nonadjacent outside ends by one edge to form $R'$,
+which is simple and bridgeless. Such a pair exists by triangle-freeness.
+The rainbow condition gives $r_{R'}=r_R+1$. Also $r_H=r_R+2$,
+since an optimal coloring on $R$ can be joined to $B$ leaving
+one attachment blank, and equality at $r_R+1$ would require a
+common word. Thus $E_H=E_{R'}$ and $d_{R'}=d_H+1$.
+The observation preceding the proof gives (a) and (b).
+
+For (c) let $C$ be a minimal subgraph of $R'$ of resistance
+$r_{R'}$, with $\ell$ critical components $C_i$. Write $d_C$
+and $\beta_C$ for the respective sums, and set $h=\beta_{R'}-\beta_C\ge0$.
+Deleting an edge cannot increase the sum of the cycle ranks of
+the components. All $d_i\ge2$ as $d_H>0$. Also
+$\sum p_i\le p_H$, since at most one copy uses the added edge
+and we removed one whole copy of $B$.
+Let $a$ count the degree-three vertices of $H$ outside $B$ absent
+from $C$, and $b$ those outside $B$ having degree two in $C$.
+By counting degree-three vertices in $R'$ and $C$,
+\[
+    a+b=2h+2\ell-1,\qquad b\ge 3\ell-2.
+\]
+Indeed each component contains vertices of $K$ and has at least
+three incidences leading out in $K$. At most two of all these
+incidences can be used by the added edge.
+Every old degree-two vertex lost from $H$ has two neighbors
+among the $a+b$ vertices, except possibly if a lost edge
+is replaced at an end by the added edge. The latter edge is at
+two former neighbors of the removed copy, which have already
+lost an incidence there. Thus losing an additional incidence
+still drops their degree below three. The neighbor pairs are
+disjoint by Lemma~\ref{l:spacing}. Consequently
+\[
+ d_C-d_H\ \ge\ b-\lfloor(a+b)/2\rfloor
+       \ \ge\ 2\ell-1-h .
+\]
+Since $\beta_H=\beta_{R'}+5$ and $r_H=r_C+1$,
+\[
+ s_H=\sum_i s_i+1+2h+d_C-d_H
+       \ \ge\ \sum_i s_i+2\ell+h\ \ge\ -2p_H .
+\]
+This finishes the case containing $B$.
+
+\subhead{The remaining cubic graphs}
+Here $H=K$ is triangle-free and contains no $B$.
+Remove any vertex. The remaining graph is connected because at
+least three edges must leave each component. Its rank is
+$\beta_H-2$, and its resistance is $r_H-1$ by criticality and
+Lemma~\ref{l:one}. This number is positive by parity in cubic
+graphs. Take a minimal subgraph $C$ of that resistance with
+$\ell\ge1$ critical components. Each has $d_i\ge3$ by the cut
+condition, so by (d) has $s_i\ge0$. It follows that
+\[
+ s_H\ge\sum_i s_i+4-9+\sum_i d_i\ge-2.
+\]
+This gives (a).
+
+\subhead{The remaining noncubic graphs}
+We have $d>0$, no triangle and no copy of $B$. The case $t=6$,
+$d=1$ has resistance one. The only simple cubic graphs of order
+six are the prism and $K_{3,3}$, by taking complements, and each
+is three-edge-colorable. Subdividing one edge costs exactly one
+defect by the matching size bound. For $r=1$ in all other cases
+we have $s=t-7-d\ge0$ by Lemma~\ref{l:base} and $d\le t/2$.
+
+Assume $r\ge2$. Apply Lemma~\ref{l:path} and take a minimal
+subgraph $C$ of $H-S$ with resistance $r-1$. There are
+$\ell\ge1$ critical components. Write $h=\beta(H-S)-\beta_C\ge0$.
+Define $a,b$ as before, now counting all vertices of degree three
+in $H$ that are absent from $C$ or have degree two there.
+Each $C_i$ uses at least one vertex of $K$, and misses the three
+vertices of $K$ deleted in $S$. Thus
+\[
+ a+b=6+2h+2\ell,\qquad b=\sum_i b_i\ge3\ell,\qquad
+ d_C-d_H\ge b-\tfrac12(a+b)\ge 2\ell-3-h .
+\]
+Here $b_i$ counts the vertices of $K$ now of degree two in $C_i$.
+The inequalities follow as before, with no added edge.
+In particular each $d_i\ge3$ and induction gives $s_i\ge0$.
+Consequently
+\[
+ s_H=\sum_i s_i+2h-1+d_C-d_H
+       \ \ge\ h+2\ell-4.
+\]
+This proves (d) unless $\ell=1$ and $h\le1$.
+
+In fact, if $\ell=1$, the desired conclusion follows as soon
+as $2h+d_C-d_H\ge1$. Since $d_C-d_H\ge b-4-h$,
+only the following possibilities remain:
+\[
+ (h,b)=(0,3),\ (0,4),\ (1,3).
+\]
+We treat these below.
+
+\subhead{The last three possibilities}
+Let $A$ be the $a$ vertices of $K$ absent from $C$. The number of
+edges leaving $A$ in $K$ is exactly $b$. In fact it is at least
+three and at most $b$, with even difference from $b$ since unused
+edges between retained vertices consume two incidences each.
+It follows that $C$ consists of the entire opposite shore in $K$
+with its old subdivisions. Write $M$ for the number of lost
+subdivisions, on internal or outgoing edges of $A$. Since
+$d_C-d_H=b-M$, failure requires $M\ge b+2h$.
+
+If $b=4$, then $a=4$ and $M=4$. All four leaving edges must be
+subdivided and use different vertices of $A$, so $A$ is a square.
+Give the exterior halves the colors from a minimum coloring of $C$
+with pendant edges. For each pair of consecutive vertices in
+a partition into two pairs, give the interior halves there a common
+color avoiding the two exterior colors. The two edges between the
+pairs can take the same color avoiding both common colors. Complete
+each pair by the remaining color. This extends with no extra defect.
+
+Now $b=3$ and the three attachments are at distinct vertices of $A$
+and of $C$ by the cut condition in $K$. There is a minimum coloring
+of $C$ in which the three pendant edges use exactly two colors.
+Indeed at one of the three vertices choose a minimum coloring
+with an incident edge blank, by criticality. The vertex has two
+available colors for its pendant edge. With the other two pendant
+colors fixed one of these choices gives exactly two colors.
+
+If all three leaving edges are subdivided, first color the interior
+of $A$ with its subdivisions. This is possible since it is simple
+and triangle-free with only $a-3\le4$ vertices of degree three.
+Otherwise it would contain a critical graph with at most four
+vertices of degree three. Such a graph is impossible by the spacing
+lemma. With at most two vertices of degree three it is too small,
+and with four it must be a $K_4$ with a matching subdivided, or
+have a nontrivial two-edge cut. In the latter case each shore
+contains a cycle of length at least four, impossible with at most
+six vertices in all. The former case was treated above.
+Fill the three pendant edges on this side. Permute their colors
+to differ at each position from the two-color exterior word.
+For completeness, the three exterior colors up to order are
+$0,0,1$. If the colors on the first two inside edges are distinct,
+give them $1,2$ in such an order that the third edge avoids $1$.
+If they are equal give them $2$ and send any different third color
+to $0$. This joins the two colorings.
+
+This settles $(h,b)=(1,3)$ since then $a=7$, $M\ge5$ and
+all ten available ends of the matching are used. For $(0,3)$,
+$a=5$ and $M\ge3$. With fewer than three leaving edges subdivided
+there must be exactly three subdivisions, one or two on leaving
+edges. The internal graph of $A$ has degree sequence $3,3,2,2,2$
+and is one of two graphs, as is seen by complementation.
+Here is the full check. Name the vertices of degree three $0,1$,
+the others $2,3,4$, and the three external ends $5,6,7$. In order,
+the edges are
+\[
+ \begin{array}{c|cccccc|ccc}
+ I&02&03&04&12&13&14&25&36&47\\
+ II&01&02&21&03&34&41&25&36&47 .
+ \end{array}
+\]
+For a subdivided edge read two digits in the indicated direction.
+The column labels are the required colors at $5,6,7$. All two-color
+words reduce to these by permuting colors.
+\[
+ \begin{array}{cl|ccc}
+ &\text{Subdivided edges}&001&010&011\\\hline
+ I&04,13,25&012010222001&102101222010&021212002011\\
+ I&04,25,36&012010220201&012110220210&012010220211\\
+ II&01,34,25&011021022001&011020122010&120120202011\\
+ II&02,41,36&021210210201&101221200010&021210210211\\
+ II&01,25,36&011020220101&011021220010&012010210211\\
+ II&01,36,47&102101202001&011221000120&011221000121\\
+ II&02,36,47&021210102021&021210102120&012121200101
+ \end{array}
+\]
+In $I$ the two parts can each be permuted freely. In $II$ a
+subdivision must break the triangle $012$, and we can interchange
+$0,1$ together with $3,4$. For one outside subdivision at $25$
+the other two must be $01,34$. At $36$ they must be $02,41$.
+For two outside subdivisions, either $25$ is among them and
+$01$ is forced, or the pair is $36,47$ and any triangle edge
+is possible. This exhausts the table. Every extension contradicts
+$r_C=r_H-1$, completing (d). In the present case (b) and (c)
+follow as well.
+\end{proof}

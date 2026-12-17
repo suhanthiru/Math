@@ -20,6 +20,8 @@ groups={
         'exchange_tests.py',
         'paired_first.py --test',
         'alternating.py',
+        'singleton.py --test --verify',
+        'singleton.py --classic --verify',
         'seven.py',
         'wider.py',
         'stress.py --bottom 3000',

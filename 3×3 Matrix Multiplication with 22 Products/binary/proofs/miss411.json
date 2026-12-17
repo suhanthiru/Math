@@ -1,0 +1,33 @@
+{
+ "id": 411,
+ "rank": 17,
+ "paired": "e179abf7ca34f031f5d84313c428c69adf8dd45f8b4761a89ea05748771f5184",
+ "blocks": 762,
+ "settings": [
+  24,
+  64,
+  19,
+  0,
+  0,
+  2
+ ],
+ "sha256": "795231e6262b7449c8a6dc91c90e32090c334e713aed327eafa59dfab04ef70a",
+ "counts": {
+  "spaces": 48761,
+  "bases": 1118912,
+  "batches": 60744,
+  "dimension": 1401919,
+  "calls": 3396876,
+  "raw": 364461620,
+  "two": 6952572,
+  "roots": 483064,
+  "trials": 1118912,
+  "qs": 485268,
+  "seen": 4750379,
+  "both": 14917,
+  "final": 1074024,
+  "simple": 3424278,
+  "leaf": 14924919,
+  "choices": 183419
+ }
+}

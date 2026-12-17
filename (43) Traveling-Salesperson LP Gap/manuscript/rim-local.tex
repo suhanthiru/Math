@@ -1,0 +1,218 @@
+\section{A cycle with prescribed exterior parities}\label{sec:local}
+
+Let $Z$ be a simple cycle. Write its edge values as $1-d_e$, with
+\[
+ d\ge0,\qquad \sum_{e\in Z}d_e=1,\qquad
+ a_i=d_{i-1,i}+d_{i,i+1}\quad (i\in V(Z)).
+\]
+Indices are cyclic. In a closed subtour point $a_i$ is the total value
+leaving the cycle at $i$ if the cycle is induced.
+Let $S$ be a random even subset of its vertices. We seek an internal
+connected multigraph on $Z$ with odd-degree set $S$, allowing
+randomization conditional on $S$. A unit is an edge with $d_e=0$.
+
+\begin{theorem}[Cycle extension]\label{thm:local}
+Fix $1\le k<2$ and put $\alpha=2-k$. Suppose
+\begin{align}
+ \max_e d_e&\le\delta=\frac{\alpha}{16k},                                      \label{eq:size}\\
+ \tfrac32\PP(|S|=2)+3\PP(|S|\ge4)&\le1,                                      \label{eq:freq}\\
+ \tfrac32\PP(i\in S,\ |S|=2)&\le k a_i\qquad (i\in V(Z)).                      \label{eq:terminal}
+\end{align}
+There is such a conditional distribution with edge means at most
+$4(1-d_e)/3$. All units are present in every outcome. Every multiplicity
+is at most two and at most one edge is missing.
+\end{theorem}
+
+In particular the conditions with $k=1$ hold if all $d_e\le1/16$ and
+$\PP(i\in S)\le 2a_i/3$ for every $i$. Indeed $\sum_i a_i=2$ and
+$2\PP(|S|=2)+4\PP(|S|\ge4)\le\E |S|$.
+The theorem uses no rationality or independence hypothesis. A set of size
+at least four is charged only for its probability, irrespective of its size.
+
+\subsection{The two possible parity patterns}
+
+Assign arbitrary prices $c_e\ge0$, and write
+\[
+ C=c(Z),\qquad D=\sum_e d_e c_e,\qquad
+ m(F)=\max(\{c_e:e\in F,\ d_e>0\}\cup\{0\}),\qquad M=m(Z).
+\]
+We will prove that the expected minimum price is at most $4(C-D)/3$.
+This suffices by separation. For each $S$ take the convex hull of the
+finitely many allowed multiplicity vectors. Their probability-weighted
+Minkowski sum plus the nonnegative orthant is a closed convex set. Any
+strict separation from the target vector, oriented as a lower bound on
+the set, uses a nonnegative price.
+
+For $S=\varnothing$ use the cycle once. Otherwise choose the two complementary
+edge sets $A,B$ whose odd-degree vertex set is $S$. Traversing the cycle,
+switch membership exactly at $S$. One may use $B$ once and $A$ twice,
+omitting a maximally priced nonunit in $A$ if one exists. The omission
+preserves parity and leaves a spanning path in the support. Interchanging
+the sets gives another choice. The better price is
+\[
+ \tfrac32 C-L(S),\qquad
+ L(S)=\max_{F=A,B}\{C/2-c(F)+2m(F)\}.
+\]
+In particular $L(S)\ge m(A)+m(B)\ge M$ by averaging.
+For $|S|=2$, $A$ and $B$ are the two arcs between its vertices.
+
+Give the genuine pairs $S$ mass $3\PP(S)/2$ each, and complete to a
+probability space with auxiliary outcomes of common score
+\[
+ L_*=\min\{C/2,C/4+M/2\}.
+\]
+Write $L$ for the score on this new space and $\mathbb E_*$ for expectation
+there. By \eqref{eq:freq} the mass of the auxiliary outcomes is at least
+twice $3\PP(|S|\ge4)/2$. Thus three halves of the expected excess cost
+over $C$ is at most $C/2-\mathbb E_*L$. Indeed each scaled unit of mass
+on larger sets costs at most $\max(0,C/2-M)$ in excess.
+Our goal reduces to
+\begin{equation}\label{eq:target}
+                           \mathbb E_* L\ge 2D.
+\end{equation}
+
+\subsection{An interval carrying little endpoint mass}
+
+Suppose \eqref{eq:target} fails. The auxiliary score is at least
+$C/4\ge 2D$ by \eqref{eq:size}. Therefore $M<2D$, with $M>0$.
+Normalize all prices by $M$, so that
+\[
+ M=1,\qquad \tfrac12<D\le1,\qquad
+ C\ge D/\delta>8,\qquad L_*=C/4+1/2>5/2 .
+\]
+Set $w=2D-1\in(0,1]$. Every score is at least one.
+
+Each genuine pair contributes one endpoint at each of its two vertices.
+Assign two endpoints also to each auxiliary outcome, allowing repeats.
+Arrange that the expected number of endpoints at $i$ is at most $ka_i$.
+This is possible by \eqref{eq:terminal} since the total capacity is $2k$.
+One may use identical endpoints in each auxiliary outcome and split its
+mass among vertices. Tag each endpoint with one of the two incident
+edges, with probabilities proportional to the two deficits. Hence edge $e$
+receives at most $kd_e$ endpoint mass at each of its ends. In particular
+every tag has price at most one, even when a unit is very expensive.
+Probability statements about these tagged pairs refer to the new space.
+
+For $0<t<1$ call a nonunit of price at least $t$ high, and call all
+other edges low. Put $s(t)=\sum_{e\ {\rm low}}d_e$. We have
+\[
+ \int_0^1\PP_*(L<1+t)\,dt
+ =\mathbb E_* (2-L)^+
+ >2(1-D)=2\int_0^1s(t)\,dt .
+\]
+Fix a threshold for which $p=\PP_*(L<1+t)>2s$, writing $s=s(t)$.
+All outcomes counted in $p$ are genuine pairs. Both their arcs have
+price greater than $C/2-1-t$. As $L\ge1+\min(m(A),m(B))$, one arc
+contains only low edges.
+
+There is at least one high edge. The paths of low edges between consecutive
+high edges are called gaps, and their prices are sums over their edges.
+Call a gap long if its price exceeds $C/2-1-t$. The number $g$ of long
+gaps is between one and three since $C>8$. Endpoints of every pair
+counted in $p$ lie in the same long gap, including its ends. Their total
+available mass there, summed over the long gaps, is at most
+$2k(s+g\delta)$. This counts both ends of low edges and the two boundary
+incidences with high edges per gap. Consequently
+\[
+ 2s<p\le k(s+g\delta),\qquad s<g/16 .
+\]
+If $g\ge2$, the price outside the long gaps is less than four.
+It follows that $D<4\delta+3/16\le7/16$, impossible.
+Denote the unique long gap by $G$ and its complementary path by $B_0$.
+We have
+\begin{equation}\label{eq:long}
+ b=c(B_0)<C/2+1+t,\qquad s<1/16,\qquad
+ p\le1/8,\qquad t<8w/7 .
+\end{equation}
+For the last inequality use $1+w>\mathbb E_*L\ge 1+(1-p)t$.
+
+\subsection{Measuring distance from the two ends}
+
+Give each endpoint weight $1/2$ times the probability of its pair,
+so their total weight is one. Call an endpoint usable if its tag is
+high, with the following exclusion. Discard it if its vertex is strictly
+inside $B_0$ and its mate strictly inside $G$.
+Such a pair cannot be counted in $p$. Since the endpoints in $G$
+including its ends have total weight at most $k(s+\delta)$ and the
+pairs counted in $p$ consume weight $p$ there, the discarded weight
+is at most $k(s+\delta)-p\le k\delta$. The mate inside $G$ pays for
+the discarded endpoint in this count.
+
+Let $W$ be the sum of the weights of usable endpoints times their tag
+prices. The weight at each tag $e$ is at most $kd_e$. Thus the weighted
+sum of $1-c_e$ on all tags is at most $k(1-D)$. Low tags contribute
+at most $kst$ in price. Using \eqref{eq:long} gives
+\begin{equation}\label{eq:W}
+ W\ge 1-k(1-D)-kst-k\delta
+ \ \ge\ \frac{7\alpha}{16}+\frac{3k}{7}w.
+\end{equation}
+
+Use price coordinates in $[0,b]$ on $B_0$, retaining the path order
+at ties. Each high edge $e$ is an interval $[l_e,r_e]$ there. Set
+\[
+ H_e=\min\{r_e,b-l_e,b/2\},\qquad h=2+t.
+\]
+A usable endpoint tagged $e$ receives the number
+$T=\min(2,(H_e-h)^+)$. Give every other endpoint zero.
+Let $T_1,T_2$ be the two numbers in a pair.
+
+\begin{lemma}\label{lem:upper}
+For every pair $T_1+T_2\le4(L-1)/3$.
+\end{lemma}
+\begin{proof}
+First consider a genuine pair. If one vertex is strictly inside $G$,
+it has no high tag. A usable mate can only be at an end of $B_0$, with
+$H_e\le1$, giving zero too. Otherwise order the vertices on $B_0$ with
+coordinates $u\le v$. Write $J$ for the intervening path.
+For the left vertex a high tag is either to its left or lies in $J$,
+so its $H_e$ is at most $u+m(J)$. The right bound is $b-v+m(J)$.
+For an unusable endpoint use zero in place of $H_e$. Their sum is at most
+\[
+ u+b-v+2m(J)\le L+b-C/2\le L+1+t.
+\]
+If either number is positive, subtracting $h$ at least once bounds
+$T_1+T_2$ by $L-1$.
+
+For an auxiliary pair, one positive number alone is at most two,
+which suffices since $L>5/2$. If both are positive, their sum is at most
+\[
+ \min(4,b-2h)\le \min(4,2(L-1)-2)\le4(L-1)/3.
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:lower}
+$\mathbb E_*(T_1+T_2)\ge 39w/28$.
+\end{lemma}
+\begin{proof}
+For $0\le z<b/2$, every high edge with $H_e\le z$ lies entirely
+within price distance $z$ of one end or the other. Such edges have total
+price at most $2z$, hence usable weighted price at most $2k\delta z$.
+For $z\ge b/2$ the same bound follows from $W\le k\delta b$.
+Since tag prices are at most one, the weight of usable endpoints
+with $H_e>z$ is at least $W-2k\delta z$. Integrate from $h$ to $h+2$.
+Each endpoint was given half the pair probability, giving
+\begin{align*}
+ \mathbb E_*(T_1+T_2)
+ &\ge 2\int_h^{h+2}(W-2k\delta z)\,dz
+  =4W-8k\delta(3+t)\\
+ &\ge \frac{\alpha}{4}+\frac{12k-4\alpha}{7}w
+ \ge \frac{39}{28}w .
+\end{align*}
+The second line uses \eqref{eq:W}, \eqref{eq:long} and $k\delta=\alpha/16$.
+In the final step $w\le1$, and $\alpha/4+(12k-4\alpha)/7$ is increasing
+in $k$ and equals $39/28$ at one.
+\end{proof}
+
+The upper bound gives an expectation strictly below $4w/3$,
+contradicting \cref{lem:lower}. This proves \eqref{eq:target} and
+\cref{thm:local}.
+
+\paragraph{Construction.}
+For a listed boundary law and rational data, list the two complementary
+choices and each possible omission, including no omission.
+For the empty set it suffices to list the cycle.
+An LP allocates the specified probability of each set among its choices
+and enforces the edge means. Its size is polynomial in the length of the
+cycle and the listed law. Allowing all choices avoids any knowledge of the
+separating prices. This proves deterministic polynomial constructibility
+in that representation.

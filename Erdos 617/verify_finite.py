@@ -73,6 +73,11 @@ def parameters(r):
                 for h in range(1,k+1):
                     b=h*(r//k)+min(h,r%k)
                     W=max(W,b-B(h+1)+max(0,ceil(h*h-b,3)))
+                # When W(U)=2 and r>2k, all independent k-sets outside
+                # U use the same point. Count a deletion of r+1 vertices.
+                if r>=29 and W==2 and r>2*k and (
+                        (r+1)*(s-1)-B(r)-1+floor(k-1,n-r-1)>limit):
+                    W=3
             gamma=n-2*r-N[k-2]
             tests.append((k,n,s-r,limit,q,gamma,W))
 

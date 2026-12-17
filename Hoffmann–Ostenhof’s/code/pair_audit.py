@@ -8,4 +8,4 @@ def run(n):
     subprocess.run([exe,str(n)],input=data,check=True)
 
 if __name__=='__main__':
-    for n in (map(int,sys.argv[1:]) if sys.argv[1:] else range(15,26)):run(n)
+    for n in (map(int,sys.argv[1:]) if sys.argv[1:] else range(15,28)):run(n)

@@ -110,7 +110,7 @@ def verify_small(cwd,extended):
             shutil.copy(path,cwd/'certificates')
         python(cwd,'pair_words')
         for script in ['check_cuts','four_ports','cayley_example','black_trees','five_trees',
-                       'odd_layers','return_layers','six_pole','six_trees','lean_six',
+                       'odd_layers','return_layers','strip','six_pole','six_trees','lean_six',
                        'small_shores','shore_catalogue','four_glue','paired','transversals','planes','eight']:
             python(cwd,script)
         python(cwd,'check_structures','--max-n','16')
@@ -125,6 +125,7 @@ def verify_small(cwd,extended):
         check.append('certificates/five_trees.json.gz')
         check.append('certificates/odd_layers.json.gz')
         check.append('certificates/return_layers.json.gz')
+        check.append('certificates/strip.json')
         check.append('certificates/small_shores.json.gz')
         check.append('certificates/four_glue.json')
         check.append('certificates/paired.json.gz')

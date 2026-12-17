@@ -87,7 +87,12 @@ theorem coordinates {z : ℝ} (hm : 0 ≤ m) (ht : 0 < 1-β*m) :
         (((1+m)*s)^2 + 2*((1+m)*s)*z - (1+m)*β/(1-β*m)*z^2) =
         (1+m)/(1-β*m)*(2*(1-β*m)*G -
           ((1-β*m)*m*s^2 + 2*(1-β*m)*s*z - β*z^2)) := by
-      field_simp
+      have cancel (x : ℝ) : (1-β*m)*(x/(1-β*m)) = x := by
+        rw [mul_comm,div_mul_cancel₀ _ ht.ne']
+      apply mul_left_cancel₀ ht.ne'
+      rw [mul_sub (1-β*m),mul_sub (1-β*m),
+        ← mul_assoc (1-β*m) ((1+m)*β/(1-β*m)) (z^2),
+        ← mul_assoc (1-β*m) ((1+m)/(1-β*m)),cancel,cancel]
       ring
     constructor
     · intro hg

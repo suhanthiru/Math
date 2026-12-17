@@ -92,4 +92,4 @@ def check(n):
 
 if __name__=='__main__':
     import sys
-    for n in (map(int,sys.argv[1:]) if sys.argv[1:] else range(15,26)):check(n)
+    for n in (map(int,sys.argv[1:]) if sys.argv[1:] else range(15,28)):check(n)

@@ -60,7 +60,7 @@ def enclose(f,independent=False):
             require(abs(p-arb(mp.nstr(q,106)))<arb('1e-55'),'mpmath mismatch')
     return dict(bits=bits,quant=str(raw[0]),iq=str(raw[1]),ir=str(raw[2]),gap=str(g),
           N=str(N),ratio=str(a),negative=bool(g<0),below18=bool(18*g<N),
-          verified_float=float(a),verified_gap=float(g))
+          above18=bool(18*g>N),verified_float=float(a),verified_gap=float(g))
 
 def main():
     pa=argparse.ArgumentParser(description=__doc__)
@@ -94,6 +94,7 @@ def main():
     print('rows, converged, raw negative, verified negative, certified ratio < 1/18',
           len(rows),sum(r['success'] for r in rows),sum(float(r['gap'])<0 for r in rows),
           sum(c['negative'] for c in checked),sum(c['below18'] for c in checked))
+    print('certified ratio > 1/18',sum(c['above18'] for c in checked))
     for k in ['verified_float','verified_gap']:
         r=min(checked,key=lambda z:z[k])
         print('minimum',k,'id',r['id'],'ratio',r['ratio'],'G',r['gap'],'N',r['N'])

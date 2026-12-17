@@ -42,7 +42,7 @@ if __name__=='__main__':
     ap.add_argument('--lean',action='store_true',help='Build the Lean 4.24 kernel proofs')
     ap.add_argument('--replay',action='store_true',help='Build Lean proofs and replay the compiled declarations over Std')
     ap.add_argument('--mathlib',type=Path,metavar='DIR',help='Build Lean proofs and check the optional interface using a built Mathlib v4.24.0 tree')
-    ap.add_argument('--pdf',action='store_true',help='Build paper/main.tex using a local pdflatex')
+    ap.add_argument('--pdf',action='store_true',help='Build both papers with the local pdflatex')
     ap.add_argument('--quick',action='store_true',help='Skip all census checks')
     args=ap.parse_args()
     if not __debug__:
@@ -54,6 +54,7 @@ if __name__=='__main__':
             rust('bridge',19)
             rust('census24')
         py('exact','--test')
+        py('ratio','--write')
         py('pairs')
         rust('full_pairs')
         py('make_local')
@@ -72,6 +73,7 @@ if __name__=='__main__':
     if args.regenerate or not args.quick:
         py('cut_examples',*(['--write'] if args.regenerate else []))
     py('verify_cut_examples')
+    py('verify_ratio')
     if not args.stress:
         py('fourrank')
     py('test_boundary',*(['--full','--limit',14] if args.stress else []))
@@ -136,7 +138,8 @@ if __name__=='__main__':
         flags=['-interaction=nonstopmode','-halt-on-error','-output-directory=../tmp/pdfs']
         if os.name=='nt' and 'miktex' in (shutil.which('pdflatex') or '').lower():
             flags.insert(0,'--disable-installer')
-        for _ in range(2):
-            run('pdflatex',*flags,'main.tex',cwd=BASE/'paper')
-        shutil.copyfile(out/'main.pdf',dest/'packing.pdf')
+        for stem,pdf in [('main','packing'),('resistance','resistance')]:
+            for _ in range(2):
+                run('pdflatex',*flags,stem+'.tex',cwd=BASE/'paper')
+            shutil.copyfile(out/(stem+'.pdf'),dest/(pdf+'.pdf'))
     print('All requested checks completed.')

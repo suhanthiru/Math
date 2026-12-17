@@ -24,7 +24,7 @@ def targets(interop):
         modules += ['MathlibPacking', 'Sharpness', 'CycleRank', 'Bridgeless', 'SmallCuts', 'AllCuts']
         names += ['CubicPacking.' + s for s in PUBLIC +
                   ('above_twelve bridge_resistance cycle_rank cubic_resistance bounded_packing '
-                   'bridgeless_bound eight_ninths small_cut cut_bound').split()]
+                   'bridgeless_bound eight_ninths small_cut cut_bound glue_masks resistance_cut').split()]
         names += ['Network.Subcubic.Cut.' + s for s in ('formula','realize','one_blank','glue_any','half_bound')]
         names += ['Network.Net.cycle_bound', 'Network.Subcubic.cycle_rank']
         names += ['Sharpness.Wiring.' + s for s in

@@ -70,8 +70,8 @@ Each residual case has a finite refutation by explicit competing
 allocations, weighted sums of comparisons and Boolean unit propagation.
 The proof files can be checked without an optimization or satisfiability
 solver. Page 10 gives a shorter proof with more files. Pages 11--22 add
-exchanges and a theorem about small goods. Pages 23--35 give a
-construction, sharp utility guarantees, examples and replay details.
+exchanges and a theorem about small goods. Pages 23--45 give a
+construction, sharp utility guarantees, an 11-case variant and replay details.
 
 \head{Relation to earlier work}
 Alkassar, Fouz and Mehlhorn~\cite{AFM} treat up to nine arbitrary goods
@@ -565,7 +565,7 @@ The same contradiction applies. No assumption about how many
 claims can share the free good is needed in this argument.
 
 \topic{Reproduction.}
-In addition to the 87-case check on page 35, run
+In addition to the 87-case check on page 45, run
 \begin{quote}\small
 \verb|python -I -S earlier.py| \quad and \quad
 \verb|python -I -S pure.py --direct|.
@@ -1763,7 +1763,8 @@ Here the examples give explicit limits on the use of priority in the
 cycle analysis.
 
 \newpage
-\parthead{33 \quad FORMAL REDUCTION}{Checking coverage before symmetry}
+\input{singleton.tex}
+\parthead{43 \quad FORMAL REDUCTION}{Checking coverage before symmetry}
 
 The Lean proof follows page 10. It can use any collection of typed
 files. A file consists of a state and a list of proof lines.
@@ -1814,7 +1815,7 @@ the 24 orders. The old maximum now satisfies the state's assumptions.
 The verified refutation contradicts maximality.
 
 \newpage
-\parthead{34 \quad FORMAL REDUCTION}{Real values through binary prefixes}
+\parthead{44 \quad FORMAL REDUCTION}{Real values through binary prefixes}
 
 \topic{What is formalized.}
 The theorem \code{Ten.four\_ten} in \code{Solution.lean} says that
@@ -1866,7 +1867,7 @@ comparisons are unchanged. Thus the allocation satisfies (8) on the
 active goods, including every deletion of a zero-value good.
 
 \newpage
-\parthead{35 \quad REPRODUCTION}{What the verification establishes}
+\parthead{45 \quad REPRODUCTION}{What the verification establishes}
 
 \topic{Files and scope.}
 The directory \code{certified/} contains the compressed JSON refutations.
@@ -1889,8 +1890,8 @@ For a fast third check of all 275 files and coverage, run
 \topic{Scope of the formal proof.}
 The second command adds the 15 preliminary shapes and the 173
 direct cycles. It checks all 275 sets of lines, retaining each state
-for the final coverage check on page 33. The two parts are the finite
-premise of the Lean theorems on page 34. \code{Progress.lean} also
+for the final coverage check on page 43. The two parts are the finite
+premise of the Lean theorems on page 44. \code{Progress.lean} also
 proves that some competitor in the matching file itself works whenever
 its context is realized. The more economical paper proof on pages
 2--9 uses only the 87 residual cases.
@@ -1899,7 +1900,7 @@ The Lean kernel checks the implications. The finite premise is
 evaluated by native execution, so this requires trust in the reader,
 compiler and execution environment. Python checks the same proof
 lines independently. The identification of binary prefixes with real
-values uses the elementary real arithmetic on page 34.
+values uses the elementary real arithmetic on page 44.
 
 \topic{Discovery.}
 The search interleaved Boolean satisfiability, exact linear feasibility

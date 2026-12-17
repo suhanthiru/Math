@@ -23,7 +23,7 @@ def fields(s,n=2):
     return tuple(map(int,s.split(maxsplit=n)[:n]))
 def sha(rows):
     return hashlib.sha256((''.join(s+'\n'for s in sorted(rows))).encode('ascii')).hexdigest()
-def report(key,d):
+def report(key,d,*,allow_success=False):
     source,ids,first,end,tail,filters,width,limit=JOBS[key]
     stem=lambda ext:lines(d/(key+'.'+ext))
     heads=sorted(stem('meta'),key=lambda s:fields(s,1))
@@ -31,10 +31,12 @@ def report(key,d):
     data=defaultdict(list)
     for s in stem('work'):data[fields(s,1)[0]].append(s)
     assert set(data)<=set(range(first,end))
-    assert not stem('sat'),'positive quotient, inspect before using this claim'
+    positive=stem('sat')
+    assert allow_success or not positive,'positive quotient, inspect before using this claim'
+    pos=Counter(fields(x)for x in positive)
     op=stem('open')
     oc=Counter(fields(x) for x in op)
-    parsed=[fields(x,3) for x in op]
+    parsed=[fields(x,3) for x in op+positive]
     assert len({(i,m)for i,j,m in parsed})==len(parsed)
     stats=Counter();record=[]
     for line in heads:
@@ -51,15 +53,16 @@ def report(key,d):
             a=r.split();assert len(a)==12
             v,w,x,y,z=map(int,a[2:7])
             n,t,s=map(int,a[8:11])
-            assert 0<=y<=x<=w and y<=z and 0<=t<=y and t==oc[i,j] and s==0
+            assert 0<=y<=x<=w and y<=z and 0<=t<=y and t==oc[i,j] and s==pos[i,j] and t+s<=y
             assert (limit+1)*t+y-t<=n<=(limit+1)*y
             counts.update(prefixes=v,potential=w,profiles=y,orbit=z,nodes=n,deferred=t)
+            if allow_success:counts['success']+=s
             counts['xor']^=int(a[7],16)
         assert tuple(counts[k]for k in ['prefixes','potential','profiles','orbit'])==tuple(map(int,[pref,pot,valid,orbit]))
         assert counts.pop('xor',0)==int(check,16)
         stats.update(counts)
         record.append([line,counts['nodes'],counts['deferred'],sha(rows)])
-    assert stats['deferred']==len(op)
+    assert stats['deferred']==len(op) and stats['success']==len(positive)
     return dict(settings=JOBS[key],summary=stats,batches=record,open=sha(op)),op
 
 def closed(profiles,log,output):

@@ -475,6 +475,24 @@ $303$ witnesses the chord. The replay checks that its first
 return is where the calculation predicts and verifies the actual
 flow after the deletion.
 
+For Theorem~\ref{thm:strip}, \texttt{code/strip.py} generates ten
+permutation groups with their Cayley graphs and traces the circuits
+directly. For the dihedral quotient of rotation order seven we
+include the $504$-vertex example
+\[
+ x=((0\,1\,2),v,w),\qquad a=((2\,3),s,1)
+      \quad\text{in }S_4\times D_{14}\times C_3
+\]
+with $v,s$ as before and $w$ of order three. Here $|R|=6$,
+$|J|=3$ and $k=2$. Two controls on $42$ vertices have obstructing
+gcd three and no chord at the tested location after the first
+switch. A third control, the cyclic quotient of order seven with
+$x=((0\,1\,2),v)$ and $a=((0\,1)(2\,3),1)$ in $A_4\times C_7$,
+exhibits the half-turn exception. The first switch misses the
+chord here too. The script checks the single intersection and
+subsequent deletion for the second switch. These are tests of
+specified transformations, not claims of nonremovability.
+
 \subsection{What Lean verifies}
 
 The Lean 4.19.0 files use the standard library. The structure
@@ -656,6 +674,7 @@ python code/inverse.py --degree 7
 python code/paired.py
 python code/odd_layers.py
 python code/return_layers.py
+python code/strip.py
 \end{verbatim}
 \end{minipage}\par\medskip\noindent
 The survey replay uses the input fields stored alongside the answers

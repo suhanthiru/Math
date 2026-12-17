@@ -55,3 +55,17 @@ In particular, in any nonlight row take its private clique together with all its
 
 For a double assigned at a nonlight row, with a light partner, write $p,q$ for the miss counts in that order. If $p>0$, a missed point in the first clique sees all $q$ missed points of the second one. Hence $q\le w-W$ by the bound on $r$-sets.
 
+## When at most two pairs are missing
+
+The two-edge case also gives an order reduction. Let $r>2k$, and let $H$ be a selected color graph on $n$ vertices with independence number at most $k$, minimum degree $s-1$ and edge limit $M$. Suppose that for every $r$-set $U\subset V(H)$ an independent $k$-set exists outside $U$.
+
+If $W(U)=2$, there is a single point $y$ contained in **every** such independent set outside this $U$. Indeed any independent $k$-set outside dominates $U$, and so at least one vertex of it sends three or more edges to $U$ since $2k<r$. That point misses at least two of the other colors on the cut. Each missed color must occur inside $U$ by the independence bound $r$ in that other color. Hence the two missing pairs have distinct colors, say $i,j$, and the point sees exactly three edges of the selected color in $U$. All outside vertices with three such edges must skip both $i,j$. Two distinct such vertices would have to be adjacent in color $i$, since one can take $r-1$ independent vertices in $U$ in that color. The same would hold in color $j$, impossible.
+
+Deleting $U$ and this unique $y$ leaves independence number at most $k-1$. The number of removed edges is at least
+$$
+       (r+1)(s-1)-[B(r)-2+3]=(r+1)(s-1)-B(r)-1 .
+$$
+Thus if this quantity plus the available edge floor at index $k-1$ and order $n-r-1$ exceeds $M$, then $W(U)=2$ is impossible. Smaller counts were already excluded since every independent $k$-set outside requires a point missing two other colors. In particular at $n=kr+1,\ s=r+2$ the deletion costs at least $B(r)+3r$. With the floor $(k-1)B(r)+B(r+1)-3r+4$ this exceeds the main edge budget by four.
+
+The first hypothesis on $U$ matters. The finite program invokes this step only when that exterior independence condition is supplied by an earlier bound.
+

@@ -1,0 +1,130 @@
+\section{A continuous family of sharp covariance bounds}\label{sec:front}
+The estimates below give a quantitative version of the
+product-anchor condition. We begin with Bob alone. Use
+$V_D,L_D,C,M,K$ from Section~\ref{sec:covariance}, and
+abbreviate $V=V_D+V_F,\ L=L_D+L_F$. For $t\ge1$ set
+\[
+ k(t)=\frac{1+1/t}{3},\qquad d(t)=\frac{2t-1/2-1/t}{3}.
+\]
+\begin{theorem}\label{thm:front}
+For complementary qutrit bases and every state $\beta$,
+\begin{equation}\label{eq:front}
+ |C+K|\le k(t)V+d(t)L \qquad (1\le t<\infty).
+\end{equation}
+For each $t\ge(1+\sqrt3)/2$, keeping either coefficient
+fixed, the other is best possible. This holds already for
+faithful states and two observables with just two eigenvalues
+each. In particular, if $0\le L\le V/3$ then
+\begin{equation}\label{eq:frontenv}
+ |C+K|\le \tfrac13\big(V-L/2+2\sqrt{2L(V-L)}\big).
+\end{equation}
+At $L=0$ the coefficient $1/3$ of $V$ is attained.
+\end{theorem}
+
+The original estimate \eqref{eq:cov} is recovered at $t=2$ by
+rescaling $D,F$ reciprocally. The new feature is the leading
+constant at small skew together with control of its error.
+The curve in \eqref{eq:frontenv} is approached at every
+limiting $L/V$ in $[0,1/(3+\sqrt3)]$.
+
+\begin{proof}
+Here is an integer polynomial certificate, with two independent
+ways of checking it. Both treat all real $t\ge1$ at once.
+Set $u=t-1$. With the homogeneous definitions $v,l,b,\Phi$
+from Section~\ref{sec:covariance}, the identity to check is
+\begin{align}
+ \Phi^t(J_0+uJ_1+u^2J_2)\Phi/h
+   &=(1+t)(v(D)+v(F))\nonumber\\
+   &\quad+(2t^2-t/2-1)(l(D)+l(F))-3t\,b(D,F).
+ \label{eq:frontcert}
+\end{align}
+Here the superscript on $\Phi$ denotes transpose. In
+\path{inputs/front.json} the key \texttt{den} gives the
+positive integer $h$. The three elements of \texttt{coeff}
+give the top halves $(A_j\ B_j)$ of the symmetric integer
+matrices
+\[
+ J_j=\begin{pmatrix}A_j&B_j\\B_j^t&A_j\end{pmatrix}.
+\]
+The rows in \texttt{congruence}, concatenated in their stored
+order, give a nonsingular matrix $W$ of order 120.
+In all three $WJ_jW^t$ the same blocks separate. Their sizes
+in order are
+\[
+  2,2,4,4,\ 7,6,6,7,\ 7,6,7,6,\ 14,14,14,14 .
+\]
+For each resulting block $B(u)$ of order $m$,
+\emph{every coefficient} of $\det(vI+B(u))$ in $v,u$ is
+nonnegative. Consequently, for each $u\ge0$, the determinant
+is positive for every $v>0$, by its leading term $v^m$.
+This proves positive semidefiniteness by symmetry and congruence.
+
+The first checker, \path{src/check_front.py}, expands
+\eqref{eq:frontcert} in 14 variables using
+$\sqrt{-3}^{\,2}=-3$ and clearing denominators. There are
+4,594 nonzero terms. It checks $\det W\ne0$ and the vanishing
+of every entry between distinct blocks. For each block it
+computes the characteristic polynomials of $-B(u)$ at
+$u=0,\ldots,2m$. Forward differences determine the coefficient
+polynomials in $u$, since their degrees are at most $2m$.
+These are expanded in powers of $u$ after multiplication by
+$(2m)!$. The 136 polynomials include the 16 leading ones.
+
+The second checker, \path{src/check_front_grid.py}, uses only
+integer arithmetic from the Python standard library. It
+evaluates at $t=1,2,5$ on the grid of nonnegative integer
+nine-tuples of sum four. This grid determines each homogeneous
+quartic. Indeed on the affine hyperplane of sum four, the
+polynomials $\prod_i\binom{s_i}{m_i}$ indexed by grid points
+$m$ are cardinal functions of degree at most four, and their
+number $\binom{12}4$ is the dimension of that space.
+Homogeneity extends the identity off the hyperplane.
+Coordinate directions and their sum determine a quadratic
+form on two variables, and four coordinate pairings determine
+a bilinear form. Thus $3\binom{12}4(3+3+4)=14{,}850$
+integer tests suffice. For positivity the second checker
+uses polynomial elimination within each block. If the
+current pivot is $p$ and the preceding one $q$, starting
+with $q=1$, replace the remaining square by
+$(pB-vv^t)/q$, where $v$ is the current column below the
+pivot. Every division is exact. Require a nonzero pivot
+polynomial nonnegative for $u\ge0$ or a zero remaining
+matrix. The sign can be checked by nonnegative coefficients,
+if necessary after the two substitutions $u=1+y,1/(1+y)$
+and clearing positive denominators. Away from the finitely
+many roots of the pivots this is ordinary positive elimination
+up to positive scalars. Continuity includes the roots.
+This also checks the change of basis independently.
+
+Divide \eqref{eq:frontcert} by $3t$ and apply the same
+argument to $-F$ for \eqref{eq:front}. Minimizing
+$(V-L)/t+2Lt$ on $[1,\infty)$ gives \eqref{eq:frontenv}
+when $0<L\le V/3$. Take a limit for $L=0$.
+
+For optimality let $q\in Q,r\in R$ be rephased to give
+$\langle q,r\rangle=c=1/\sqrt3$. On their span with
+projection $\Pi$ let $H$ be the reflection interchanging
+$q,r$, zero off the plane. Let $w$ be the remaining unit ray.
+Choose the centered versions of $P_q,P_r$ and take
+\[
+ S_\epsilon=P_w+\epsilon(\Pi+vH),\quad
+ \beta_\epsilon=S_\epsilon^2/\Tr S_\epsilon^2,\qquad
+                 v=\frac{\sqrt3}{2t-1}.
+\]
+For $t>(1+\sqrt3)/2$, $0<v<1$ so this is faithful with
+positive square root proportional to $S_\epsilon$. At equality
+of the parameter take a limit from above.
+The respective coefficients at order $\epsilon^2$ for
+$V_D,L_D,C,K$ are
+\[
+ 1+2cv+v^2,\quad (1-c^2)v^2,\quad
+ c^2(1+v^2)+2cv,\quad(c+v)^2 .
+\]
+They follow by multiplication since products of centering
+terms are of order $\epsilon^4$. The two diagonal costs agree
+under interchange. Substitution gives equality of the leading
+coefficients in \eqref{eq:front} and $L/V\to1/(1+2t^2)$.
+Both costs are positive at this order for every finite
+parameter in the stated range. Finally $\beta=\Pi/2$ has
+$L=0$, $C=K=-1/12$ and $V=1/2$.
+\end{proof}

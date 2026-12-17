@@ -40,6 +40,15 @@ Taking \(x=x'\) shows the output is independent of the orbit and phase. Define \
 \end{proof}
 This removes the pointwise fixed-point hypothesis in the related construction of \cite[Lem.~5.3]{day}. The accompanying Lean proof for integer distances instead observes that the distance between successive states eventually stops decreasing, at which time successive outputs agree.
 
+In particular, adding terms on both sides of \(T_8\) cannot rescue
+a full-cube proof if each added block uses the same partition on both
+sides and remains separate from the original terms. Take \(Z\) to be
+the product of the added cubes and cancel it. This includes arbitrary
+common additions to a fully unit presentation. The product hypothesis
+is essential to this argument. Extra realizability constraints can
+couple the two factors, and merging common inputs while splitting
+common outputs can change the metric on \(Z\).
+
 Take products of maps for unit inequalities, rearrange repeated terms, and cancel every common unit on the two sides by Lemma~\ref{lem:cancel}. The class with full unit maps is therefore closed under nonnegative \emph{integer} addition, with cancellation. This argument contains no division by a common factor. Both single-entropy nonnegativity and the subadditivity \(J_{ij}=S_i+S_j-S_{ij}\) have unit proofs. For subadditivity when \(i,j\ne O\), take OR. For \(j=O\), the pins are \(11\mapsto0,\ 01\mapsto1,\ 00\mapsto0\), so XOR works. A single positive entropy requires no output.
 
 \subsection{The lattice and the role of the purifier}

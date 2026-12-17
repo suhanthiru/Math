@@ -1,0 +1,299 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.02in,top=1.03in,bottom=1in,headheight=14pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{172E40}
+\definecolor{teal}{HTML}{006860}
+\definecolor{warm}{HTML}{873B19}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+ pdftitle={The effect of penalty smoothness on the relaxed proximal gap},
+ pdfsubject={A scope check for the proximal corollary accompanying the final-gradient bound}]{hyperref}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}Referee supplement\enspace/\enspace Relaxed proximal point}
+\fancyhead[R]{\sffamily\small\color{teal}Smoothness and attainment}
+\fancyfoot[L]{\footnotesize\color{ink}Consequence of the terminal region theorem\enspace\textbar\enspace 16 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\code}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\pg}[1]{\clearpage\section{#1}}
+\newcommand{\prx}{\operatorname{prox}}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\parindent}{1em}
+\setcounter{secnumdepth}{0}
+\linespread{1.045}
+\renewcommand{\arraystretch}{1.08}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[1]{Statement}{start}
+\noindent{\small\bfseries\sffamily\color{teal}REFEREE SUPPLEMENT\hfill 16 DECEMBER 2026}\par
+\vspace{0.5em}\hrule height 0.8pt
+\vspace{1.1em}
+\noindent{\color{ink}\LARGE\bfseries The effect of penalty smoothness\\[2pt]on the relaxed proximal gap\par}
+\medskip
+\noindent\large A test of the assumptions in Corollary 7\normalsize\par
+\bigskip
+\noindent The distinction between a maximum and a supremum matters for the proximal consequence of the final-gradient theorem. Requiring a differentiable penalty can remove all maximizers. A common gradient Lipschitz bound changes the sharp value itself. We derive the exact change from Theorem 6 of the manuscript under review and show why the original branch restriction matters. These calculations do not modify Taylor--Hendrickx--Glineur's gradient conjecture.
+
+\head{Setup}
+Work in $\R^d$, $d\ge1$. Absorb $\lambda>0$ into the penalty $F=\lambda\psi$. Translate a minimizer to zero and subtract the minimum. Let $F$ be proper, closed and $\beta$-strongly convex, $\beta=\lambda\delta\ge0$. For $\nn{x_0}\le R$, $R\ge0$, $0\le h\le 2$ and $N$ updates, put
+\[
+ w_i=\prx_F(x_i),\qquad e_i=x_i-w_i,\qquad x_{i+1}=x_i-he_i,\qquad
+ s=\nn{e_N},\quad G=F(w_N).
+\]
+Here $\prx_F(x)$ minimizes $F(w)+\nn{w-x}^2/2$. The gap $G$ uses $N+1$ proximal evaluations and is measured in units of $\lambda$.
+
+\head{Fixed smoothness}
+Assume $F$ is differentiable everywhere with gradient Lipschitz constant at most $M>\beta$. Define
+\[
+ m=1/M,\quad r=1-\beta m,\quad p=1-\frac{\beta h}{1+\beta},
+ \quad a=1+h\sum_{j=1}^{N}p^{-j},\quad D=2a+m+\beta a^2 .
+\]
+For $N>0$ and $h>0$ suppose
+\begin{equation}\label{eq:branch}
+ p>0,\qquad
+ \left|1-\frac h{1+m}\right|^N\frac{a+m}{1+m}\le1 .
+\end{equation}
+For $N=0$ or $h=0$ use $a=1$ with no further condition.
+\head{Proposition 1}
+For each fixed positive dimension, the attainable pairs are exactly
+\begin{equation}\label{eq:region}
+\begin{gathered}
+ s\ge0,\quad \exists z\ge0,\quad z+(a+m)s\le R,\qquad \beta z\le rs,\\
+ 2rG=rm s^2+2rsz-\beta z^2 .
+\end{gathered}
+\end{equation}
+In particular, the two separate sharp maxima are
+\begin{equation}\label{eq:max}
+ \boxed{\displaystyle \max G=\frac{R^2}{2(2a+\beta a^2+1/M)},\qquad
+ \max s=\frac{R}{a+1/M}.}
+\end{equation}
+No joint maximization of the two coordinates is asserted.
+
+\pg{The scaled envelope and the full region}
+\head{Necessity}
+Write $f(x)=F(w)+\nn{x-w}^2/2$ with $w=\prx_F(x)$, $e=x-w=\nabla F(w)$. The upper and lower quadratic models for $F$ at $w$ have curvatures $M$ and $\beta$. Add $\nn{y-u}^2/2$ to each model in the variable $u$ and minimize. For either curvature $c$ the resulting expression is
+\[
+ f(x)+\ip e{y-x}+\frac{c}{2(1+c)}\nn{y-x}^2 .
+\]
+Thus $f$ has gradient $e$ and curvatures $\beta/(1+\beta)$ and $1/(1+m)$. The two global models imply the corresponding smoothness bound by subtracting the tangent plane at a second point and minimizing the upper model. The normalized objective $\widehat f=(1+m)f$ has upper curvature one, lower curvature $k=(1+m)\beta/(1+\beta)<1$ and gradient $(1+m)e$.
+
+Run gradient descent on $\widehat f$ with step $\widehat h=h/(1+m)$. This produces precisely the given states. The lower contraction parameter is $1-k\widehat h=p$, and the first denominator is $\widehat a=(a+m)/(1+m)$. Thus~\eqref{eq:branch} is exactly the first-branch condition for the normalized problem. At the terminal state,
+\[
+ q=\nn{\nabla\widehat f(x_N)}=(1+m)s,\qquad
+ \phi=\widehat f(x_N)=(1+m)(G+s^2/2),\qquad
+ \frac{k}{1-k}=\frac{(1+m)\beta}{r}.
+\]
+Theorem 6 gives $z\ge0$ with $z+\widehat a q\le R$, $kz/(1-k)\le q$ and
+$2\phi=q^2+2qz-kz^2/(1-k)$. Substitution gives~\eqref{eq:region}. If there are no updates or $h=0$, the same region follows from the proof of Theorem 6 with $\widehat a=1$. Indeed the required budget in that proof follows from $\nn{x_N}^2=\nn{v}^2+2\ip{\nabla\widehat f(x_N)}{v}+q^2$ with $v=x_N-\nabla\widehat f(x_N)$ and the endpoint upper inequality.
+
+\head{Sufficiency}
+Given~\eqref{eq:region}, let $\tau=s-\beta z/r\ge0$ and on the real line set
+\begin{equation}\label{eq:huber}
+ F(u)=\frac{u^2-r(|u|-m\tau)_+^2}{2m},\qquad x_0=z+(a+m)s .
+\end{equation}
+The derivative is continuous and piecewise affine with slopes $M$ and $\beta$. For $x\ge(1+m)\tau$ the proximal point and residual are
+\[
+ w=\frac{x-r\tau}{1+\beta},\qquad
+ e=\frac{\beta x+r\tau}{1+\beta}.
+\]
+Let $a_j$ denote the denominator $a$ with $N$ replaced by $j$. Then $x_i=z+(a_{N-i}+m)s$ and $e_i=p^{i-N}s$. Indeed $1+\beta(a_j-1)/(1+\beta)=p^{-j}$, $a_j-a_{j-1}=hp^{-j}$ and $x_i\ge(1+m)\tau$. For zero updates use the zeroth power directly. Hence $w_N=z+ms$, $w_N-m\tau=z/r$ and substitution into~\eqref{eq:huber} gives exactly $G$. A quadratic of curvature $\beta$ on the orthogonal complement preserves these data in any positive dimension.
+
+\pg{Sharpness and the role of the branch}
+\head{Two exact certificates}
+Set $b=1+\beta a$. The region gives the scalar identity
+\begin{equation}\label{eq:square}
+ r\big[(z+(a+m)s)^2-2DG\big]=(bz-ars)^2.
+\end{equation}
+This proves the gap upper bound. Choose
+\[
+ \tau=R/D,\qquad z=ar\tau,\qquad s=b\tau .
+\]
+Then $z+(a+m)s=R$ and $s-\beta z/r=\tau$. Thus~\eqref{eq:huber} attains the bound. For the residual maximum use $z=0$ and $s=R/(a+m)$.
+
+A direct check in the original vectors uses $w=w_N$, $e=e_N$. Write
+\[
+ J=b\nn{w-me}^2+r(a+m)(2G+a\nn e^2),\qquad
+ S=2\ip e w-\beta\nn w^2-m\nn e^2-2rG .
+\]
+The budget in the proof of Theorem 6 applied to $\widehat f$ gives $J\le rR^2$. To see $S\ge0$, compare the lower model at $w$ with the upper model at zero at the point $m(e-\beta w)/r$. Direct expansion gives the independent identity
+\[
+ J-2rDG=\nn{b w-(a+m)e}^2+ab S .
+\]
+In particular no equality case is lost in reducing the vectors to scalars.
+
+\head{Which steps are covered?}
+For $N>0$ the original first branch has $p>0$ and $|1-h|^Na\le1$. If $\widehat h>1$, then $\widehat h<h$ and $\widehat a\le a$, giving~\eqref{eq:branch}. If $0<\widehat h\le1$, use $p\ge1-\widehat h$. For $\widehat h<1$ it follows that $\widehat a\le(1-\widehat h)^{-N}$ by summing a geometric series. At $\widehat h=1$ the oscillatory factor vanishes. The new range can be larger. For $N=1$, $\beta=5/19$, $m=1/5$, $h=8/5$, we have $p=2/3$, $a=17/5$ and
+\[
+ (h-1)a=51/25>1,\qquad
+ (\widehat h-1)\widehat a=(4/3-1)\cdot 3=1 .
+\]
+The formula for the gap is asserted on~\eqref{eq:branch}. A matching example outside it would by itself give only a lower bound.
+
+\head{Other boundaries}
+If $\beta=M>0$, equality of the quadratic models forces $F(u)=\beta\nn u^2/2$. Then $2\max G=\beta p^{2N}R^2/(1+\beta)^2$ and $\max s=\beta|p|^N R/(1+\beta)$ for every step. When $p>0$, $1+\beta a=(1+\beta)p^{-N}$ makes these agree with~\eqref{eq:max}. For $M=\beta=0$ the penalty is constant and both quantities vanish. Zero radius gives zero in every case.
+
+\pg{What equality forces on the penalty}
+Assume the hypotheses of Proposition 1, with $R>0$ and $0\le\beta<M$. Attainment of the \emph{gap} in~\eqref{eq:max} forces a particular segment of the objective, including a point where the second derivative along the segment fails to exist. The conclusion also holds at the boundary of~\eqref{eq:branch} and for zero updates.
+
+\head{The two contacts}
+Suppose $G=R^2/(2D)$. Then $w\ne0$ and the vector identity on page 3 forces both $S=0$ and
+\[
+ e=\frac{b}{a+m} w,\qquad
+ z_0=\frac{m}{r}(e-\beta w)=\frac{m}{a+m}w .
+\]
+The upper and lower models
+\[
+ U(v)=\frac{\nn v^2}{2m},\qquad
+ L_w(v)=G+\ip e{v-w}+\frac\beta2\nn{v-w}^2
+\]
+satisfy $L_w\le F\le U$ and
+\[
+ U(v)-L_w(v)=\frac{r}{2m}\nn{v-z_0}^2+\frac{S}{2r}.
+\]
+Indeed the coefficient of the linear term is $\beta w-e$ and the value at $z_0$ is $S/(2r)$. Consequently both models agree with $F$ at $z_0$.
+
+The functions $F-L_w$ and $U-F$ are convex. For the former use strong convexity. For the latter, the global upper model of curvature $M$ gives its first-order convexity inequality. They are nonnegative, with zeros at $z_0,w$ for the former and $0,z_0$ for the latter. Convexity forces
+\[
+ F=U\text{ on }[0,z_0],\qquad F=L_w\text{ on }[z_0,w].
+\]
+Substituting $e=bw/(a+m)$ in $S=0$ gives $2G=D\nn w^2/(a+m)^2$. Thus $\nn w=(a+m)R/D$ and $\nn{z_0}=mR/D$. With $\xi=w/\nn w$,
+\[
+ \boxed{\displaystyle F(t\xi)=\frac{t^2-r(t-mR/D)_+^2}{2m}
+       \qquad (0\le t\le (a+m)R/D).}
+\]
+This fixed segment is present in every attaining penalty, even in a higher-dimensional space.
+
+\head{Supremum under a second derivative requirement}
+Both intervals have positive length. Their second derivatives are $M$ and $\beta$, so twice differentiability at $z_0$ is impossible. Nevertheless the supremum over $C^\infty$ objectives with these same curvature bounds is unchanged. Smooth the even example~\eqref{eq:huber} on the line by convolution with a nonnegative even smooth probability density supported in $[-\epsilon,\epsilon]$. Subtract its new value at zero. Evenness preserves the minimizer and averaging preserves both curvature bounds. The gradient changes uniformly by at most $M\epsilon$. Strong monotonicity of the identity plus the new gradient bounds the change of each proximal output at fixed input by $M\epsilon/(1+\beta)$. Nonexpansiveness then gives convergence of the finite run, and local uniform convergence gives convergence of $G$. Add the same orthogonal quadratic in higher dimensions.
+
+\pg{Strictness without a common upper curvature}
+\head{Proposition 2}
+Take $R>0$, $N>0$ and the original first branch $0<h\le h_*$, including the tie. The exact supremum of $G$ over everywhere differentiable penalties, or over smooth penalties with a finite but unspecified Lipschitz constant, is
+\begin{equation}\label{eq:original}
+ \frac{R^2}{2a(2+\beta a)} .
+\end{equation}
+No penalty differentiable at its minimizer attains this value. These assertions also hold at zero updates or zero step with $a=1$. Here and below smooth approximations may even be chosen real analytic as shown on page~\pageref{page:density}.
+
+\head{Proof}
+For any positive $m$ with $\beta m<1$, Proposition 1 applies on this range of steps. Taking $m\downarrow0$ in its lower example gives the required lower limit. The upper bound is Corollary 7 under the hypotheses inherited from Theorem 6. The following equality test uses its proof.
+
+Let $w=w_N$, $e=e_N$ and $b=1+\beta a$. Proximal optimality and strong convexity give
+\begin{equation}\label{eq:support}
+ F(v)\ge G+\ip e{v-w}+\frac{\beta}{2}\nn{v-w}^2
+ \qquad\text{for every }v.
+\end{equation}
+In particular $\sigma=\ip e w-\beta\nn w^2/2-G\ge0$. Applying the budget in the proof of Theorem 6 to the envelope at upper curvature one gives
+\[
+ R^2\ge b\nn w^2+2aG+a^2\nn e^2 .
+\]
+For zero updates or zero step this follows by expanding $\nn{w+e}^2$ and using $\sigma\ge0$. Therefore
+\begin{equation}\label{eq:strict}
+ R^2-2a(2+\beta a)G
+ \ \ge\ \nn{a e-bw}^2+2ab\sigma .
+\end{equation}
+Equality in~\eqref{eq:original} would require $ae=bw$ and $\sigma=0$. In that event~\eqref{eq:support} reduces to
+\[
+ F(v)\ge\ip{e-\beta w}v+\frac{\beta}{2}\nn v^2 .
+\]
+Hence $e-\beta w$ is a subgradient at zero. If zero has only the zero subgradient, then $e=\beta w$. Combining the two equations gives $w=0$, hence $G=0$, contradicting~\eqref{eq:original}. In particular ordinary differentiability at the minimizer suffices. This implication needs no smoothness bound elsewhere.
+
+\head{What is being differentiated?}
+Here it is the penalty in a proximal step. In the gradient theorem it is the smooth objective, which can be the envelope of a nonsmooth penalty. A nonsmooth penalty is permitted in Corollary 7. The maximum claimed there is correct in its stated class. By contrast, requiring a second derivative of the gradient-descent objective at the terminal point is a different restriction, studied on page 19 of the referee report.
+
+\pg{All one-step gaps and an explicit stress test}
+\head{One update}
+For $N=1$ the same strictness holds for the true maximum on the entire interval $0\le h\le2$. We use the exact one-update certificate on pages 17--18 of the referee report. In its notation,
+\[
+\begin{aligned}
+ A&=1+\beta,\quad B=A+h,\quad C=A+1,\quad c=A-\beta h,\quad d=A^2+c,\\
+ W&=B^2-Ah^2,\qquad Z=2(h-1)B^2-Ch^3 .
+\end{aligned}
+\]
+Write $x=x_0$, $y=x_1$, $u=\prx_F(x)$, $v=\prx_F(y)$. For either $z=\prx_F(l)$, condition~\eqref{eq:support} bounds $2(F(z)-F(t))$ above by
+$Q(l,t)=2\ip{l-z}{z-t}-\beta\nn{z-t}^2$. The report proves
+\[
+ 2G\le (1-\theta)Q(y,0)+\theta\bigl[Q(y,u)+Q(x,0)\bigr]
+ \le T R^2 ,
+\]
+with attained upper endpoint in the unrestricted class. Here
+\[
+ (\theta,T)=
+ \begin{cases}
+ (hc/W,\ c^2/(Bd)),& Z\le0,\\
+ (h(h-1)/B,\ (h-1)^2/C),& Z>0 .
+ \end{cases}
+\]
+For $h>0$ the weight is positive since $c>0$ on the first case and $h>1$ on the second. Also $\theta<1$ since $W-hc=AB$ and $B-h(h-1)=A+h(2-h)$. Equality therefore requires both comparisons to zero to be tight. As on the previous page, differentiability at zero forces $x=Au$, $y=Av$ and $2G=\beta\nn v^2$. At $h=0$ the same conclusion follows from $y=x$ and $u=v$. Thus $v=cx/A^2$ and $2G\le \beta c^2 R^2/A^4$. But
+\[
+ A^4-\beta Bd=c^2,\qquad Cc^2-Bd(h-1)^2=-hZ .
+\]
+For $c\ne0$ these give $\beta c^2/A^4<c^2/(Bd)\le T$. For $c=0$ the quadratic value is zero and $T>0$. In either case there is no differentiable maximizer when $R>0$.
+
+\head{The failure of a branch-free reading}
+Let $N=\lambda=R=1$, $\beta=1/3$, $h=8/5$ and $x_0=1$. Then $h_*=4/3$, $a=11/3$ and~\eqref{eq:original} gives $27/638$. The finite penalty
+\[
+ F(t)=t^2/6+\max\{-9t/35,t\}
+\]
+has $w_0=0$, $x_1=-3/5$ and $w_1=-9/35$. Indeed $1\in\partial F(0)$ and $x_1-w_1=F'(w_1)$. It gives $G=27/350$, the true maximum. Finiteness of the initial penalty cannot rescue the extrapolation.
+
+\pg{A smooth violation and density of smooth data}\label{page:density}
+\head{A fixed smooth witness}
+Keep the preceding parameters and use
+\[
+ F(t)=\tfrac{15}{2}t^2-\tfrac{22}{3}(-t-1/88)_+^2 .
+\]
+The derivative is $t/3-1/6$ below $-1/88$ and $15t$ above it. The two agree at the join. Thus the penalty is $1/3$-strongly convex with gradient Lipschitz constant 15 and minimum at zero. Solving $w_i+F'(w_i)=x_i$ gives
+\[
+ w_0=1/16,\qquad x_1=-1/2,\qquad w_1=-1/4,\qquad
+ G=9/176>27/638 .
+\]
+Its residual $1/4$ is below the sharp bound $3/5$ in the unrestricted class. Convolve with any nonnegative even $C^\infty$ probability density supported in $[-1/176,1/176]$. The two curvature bounds are preserved by averaging translations. On the neighborhoods of $0,w_0,w_1$, the derivatives are affine, so all three gradients are unchanged. With $\nu$ the variance, the new gap is
+\[
+ 9/176-(22/3)\nu\ \ge\ 215/4224\ >\ 27/638 .
+\]
+The case lies outside~\eqref{eq:branch} for $M=15$. This is a counterexample only to an extrapolation of Corollary 7.
+
+\head{Proposition 3}
+For every fixed finite proximal run and every $\beta\ge0$, a finite penalty realizes exactly the same data. Real analytic penalties of lower curvature at least $\beta$, each with a finite gradient Lipschitz constant, approximate the entire run arbitrarily well, including its values at the proximal points. The starting point and the minimizer can be kept fixed.
+
+\head{Proof}
+Adjoin the sample $(w_*,e_*,F_*)=(0,0,0)$. For each sample let $q_i(z)=F(w_i)+\ip{e_i}{z-w_i}+\beta\nn{z-w_i}^2/2$. The finite maximum $H=\max_i q_i$ satisfies $H\le F$ with equality at each $w_i$ by~\eqref{eq:support}. Each support survives there, so all the proximal evaluations survive. The added sample guarantees $H\ge0$ and $H(0)=0$.
+
+For $\epsilon>0$ and $k=N+2$ samples, set
+\[
+ H_\epsilon(z)=\epsilon^2\log\sum_i\exp(q_i(z)/\epsilon^2)
+                         +\epsilon\nn z^2/2 .
+\]
+This gives $0\le H_\epsilon-H-\epsilon\nn z^2/2\le\epsilon^2\log k$. Its Hessian is $(\beta+\epsilon)I$ plus $\epsilon^{-2}$ times a weighted covariance of the fixed vectors $e_i-\beta w_i$, so it is globally bounded for each $\epsilon$. The minimizer $b_\epsilon$ satisfies $\nn{b_\epsilon}^2\le2\epsilon\log k$. Recenter by $F_\epsilon(z)=H_\epsilon(z+b_\epsilon)-H_\epsilon(b_\epsilon)$. Then $F_\epsilon\to H$ locally uniformly, with minimum zero at zero. The convergence of the proximal points is proved on the next page.
+
+\pg{Limits, formal scope and reproduction}
+For each fixed input $x$, let $u=\prx_H(x)$ and $u_\epsilon=\prx_{F_\epsilon}(x)$. Since both penalties are minimized at zero with value zero, comparison with the zero candidate gives $\nn{x-u_\epsilon}\le\nn x$ and $\nn{x-u}\le\nn x$. Both outputs lie in a common compact ball. Write $\eta_\epsilon$ for the uniform difference between the two penalties on this ball. Strong convexity of the original proximal objective and optimality for the perturbed one give
+\[
+ \frac{1+\beta}{2}\nn{u-u_\epsilon}^2
+ \le H(u_\epsilon)+\tfrac12\nn{u_\epsilon-x}^2
+                 -H(u)-\tfrac12\nn{u-x}^2\le2\eta_\epsilon\longrightarrow0.
+\]
+Every one of these proximal maps is nonexpansive by adding the two optimality inequalities for the subgradients. Thus convergence at a fixed input implies convergence for converging inputs. Induct on the finite number of updates, then use local uniform convergence again for the values. This proves Proposition 3. It applies to the full one-step maximum on page 6 as well as the arbitrary-horizon bound on the original first branch. It does not preserve a prescribed upper curvature $M$.
+
+\head{What is used}
+The argument takes the terminal region and its budget from Theorem 6 of the reviewed manuscript, and the one-update bound on page 6 from the accompanying referee report. The inputs are frozen in the audit kit. The coordinates of the new scalar region, its sharp value and the strictness implication are checked separately. No numerical optimization is used. This is a scope check within the same collaboration, without a priority claim.
+
+\head{Lean}
+\code{SmoothPenalty.lean} proves the coordinate equivalence for a given $z$, the scalar square identity and the attained scalar maximum. \code{ProximalStrict.lean} proves~\eqref{eq:strict} at the algebraic level and proves strictness from the supporting inequality, the terminal budget and differentiability at the minimizer. Both files import only Mathlib. The envelope argument, realizing trajectories, one-update strictness beyond the original branch and approximation by analytic penalties are mathematical arguments here. The new Lean files are separate from the two frozen checks of the original gradient conjecture.
+
+\head{Commands}
+Use CPython 3.12 with assertions enabled, Lean 4.24.0 and the compiled Mathlib revision \code{f897ebcf72cd16f89ab4577d0c826cd14afaafc7}. From the folder containing the supplement, with \code{lean} on the path, run
+\begin{quote}\small\ttfamily
+python -B -I -S proximal\_control.py\\
+python -B -I -S smooth\_penalty.py\\
+python -B -I -S check\_proximal.py --mathlib PATH\_TO\_MATHLIB
+\end{quote}
+The exact controls include 629 runs on the certified branch, 118 of them beyond the original first branch, and 80 equal-curvature checks. Another 135 runs check the example only. The vector identity is checked coefficientwise by an exact scalar polynomial grid. Its terms are coordinatewise sums, with the scalar variable $G$ entering affinely. The grid is a check of the identity, independent of how the trajectory was obtained.
+\end{document}

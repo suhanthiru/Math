@@ -45,6 +45,9 @@ check_cone_poly inputs/cone2.json
 check_cone inputs/cone3.json
 check_cone_poly inputs/cone3.json
 check_triangle
+check_front
+check_front_grid
+check_front_scalar
 check_purity
 check_uniform --independent --table
 check_threshold --arb --table

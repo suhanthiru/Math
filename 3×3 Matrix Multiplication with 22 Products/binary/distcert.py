@@ -18,7 +18,9 @@ def main():
     mode=p.add_mutually_exclusive_group()
     mode.add_argument('--collect',action='store_true')
     mode.add_argument('--replay',action='store_true')
-    a=p.parse_args();key=a.key;assert 1<=a.workers<=12
+    a=p.parse_args();key=a.key;
+    if key=='dist480two':p.error('this case has positive profiles, use distrestore.py')
+    assert 1<=a.workers<=12
     JOBS[key]=TASKS[key]
     src,labels,start,end,tail,filters,width,limit=TASKS[key]
     with tempfile.TemporaryDirectory(dir=R,prefix='distinct_')as t:

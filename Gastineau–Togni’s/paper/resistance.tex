@@ -1,0 +1,499 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,top=1.04in,bottom=1.05in,left=1.08in,right=1.08in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage{enumitem,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{153455}
+\definecolor{teal}{HTML}{00695F}
+\definecolor{rust}{HTML}{A23F1D}
+\definecolor{grayblue}{HTML}{526473}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=teal,urlcolor=teal,
+  pdftitle={The asymptotic resistance ratio of snarks is nine},
+  pdfsubject={Minimum deletions for three-edge-colorability}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{grayblue}Resistance of cubic graphs}
+\fancyhead[R]{\small\color{grayblue}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\enspace #1}{}}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1pt}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.65em}
+\setlength{\emergencystretch}{1.4em}
+\widowpenalty=8000
+\clubpenalty=8000
+\newtheoremstyle{mainthm}{7pt}{7pt}{\itshape}{}{\bfseries\color{ink}}{.}{.45em}{}
+\theoremstyle{mainthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\pk}{\ensuremath{(1,1,1,3)}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\res}{r}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\xx}{\ensuremath{X}}
+\newcommand{\yy}{\ensuremath{Y}}
+\newcommand{\zz}{\ensuremath{Z}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+\newcommand{\preprint}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\subhead}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\tikzset{v/.style={circle,inner sep=0pt,minimum size=4.5pt,fill=ink},
+         M/.style={draw=ink,line width=.85pt},
+         S/.style={draw=teal,line width=1.4pt},
+         H/.style={draw=rust,line width=1.35pt,densely dashed},
+         L/.style={font=\small,inner sep=2pt}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\scshape\color{teal}Graph theory \enspace / \enspace Research manuscript\par}
+\vspace{10pt}
+{\LARGE\bfseries\color{ink}The asymptotic resistance ratio\\[3pt]of snarks is nine\par}
+\vspace{10pt}
+{\small 17 December 2026}
+\end{center}
+\begin{abstract}
+The resistance of a graph is the fewest edges whose deletion
+makes it three-edge-colorable. For a connected simple bridgeless
+cubic graph of order $n$ and resistance $r$ we prove $9r\le n+8$.
+Examples with $9r=n$ exist at unbounded orders. Thus the asymptotic
+resistance ratio of Luko\v{t}ka, M\'a\v{c}ajov\'a, Maz\'ak and
+\v{S}koviera equals nine, also with edge connectivity three.
+For a connected simple bridgeless graph of degrees two and three
+with at least two vertices of degree two, we prove $9r\le n$.
+The proof keeps track of degree-two vertices in critical subgraphs
+and uses a finite check on graphs of order at most eighteen.
+\end{abstract}
+
+\section{Resistance and the ratio}\label{s:start}
+
+Graphs are finite, undirected and simple unless we explicitly
+allow parallel edges. A partial coloring assigns colors $0,1,2$
+to some edges, each color forming a matching. An uncolored edge
+is a \emph{defect}. The resistance $r(G)$ is the minimum number
+of defects. We call a coloring giving this minimum optimal. In
+particular no condition on distances is used to define resistance.
+A \emph{snark} in the broad sense used here is a connected
+bridgeless cubic graph of positive resistance.
+
+Luko\v{t}ka, M\'a\v{c}ajov\'a, Maz\'ak and \v{S}koviera
+\cite[Sections 2 and 6]{LMMS} consider
+\[
+  A_r^k=\liminf_{|V(G)|\to\infty}\frac{|V(G)|}{r(G)}
+\]
+over snarks $G$ of cyclic edge connectivity at least $k$.
+For $k=2$ this is the unrestricted bridgeless case, and $k=3$
+excludes two-edge cuts. A shore of any two-edge cut in a
+bridgeless cubic graph contains a cycle by summing degrees.
+The bounds $8\le A_r^2\le A_r^3\le9$ are recorded
+in~\cite{LMMS}, following Steffen~\cite{Steffen}.
+Our aim is the matching lower bound of nine.
+The distinction between resistance and the minimum number of odd
+cycles in a two-factor is essential here. Our argument works
+directly with partial edge-colorings.
+
+\begin{theorem}\label{t:main}
+Suppose $G$ is connected, simple and bridgeless, has $n$ vertices
+and all degrees two or three. Write $d$ for the number of vertices
+of degree two and $r=r(G)$. Then
+\[
+ 9r\le
+ \begin{cases}
+ n&d\ge2,\\
+ n+4&d=1,\\
+ n+8&d=0.
+ \end{cases}
+\]
+In the cubic case we can replace $8$ by $6$ except for the
+Petersen graph. Moreover $A_r^2=A_r^3=9$.
+\end{theorem}
+
+The orders of the Petersen graph and its one-vertex triangle
+expansion show that the constants $8$ and $6$ cannot be reduced
+in these statements. The graph $D$ obtained by subdividing
+one edge of $K_4$ shows the necessity of $4$.
+For the packing edge-coloring problem of Gastineau and Togni
+\cite{GT}, our companion manuscript proves that the minimum number
+of defects can be attained with line-graph distance at least four
+in every connected simple subcubic graph other than the Petersen
+and Tietze graphs. Thus these bounds apply to the size of a
+minimum fourth class under that distance constraint as well.
+The proof here is independent of that theorem.
+
+\section{Critical graphs and cuts}\label{s:tools}
+
+Resistance is monotone under taking subgraphs and additive over
+components. It also adds across a bridge. To restore a bridge,
+choose a free color at each end and permute colors on one component
+to make the colors agree. Here and throughout, graphs are subcubic.
+We call a graph \emph{critical} in this paper if its resistance
+is positive and deleting any edge lowers it. Equivalently every
+edge is blank in some optimal coloring and there is at least one
+defect. The drop on deletion is always at most one. Connected
+critical graphs are bridgeless with minimum degree two.
+
+If a color is missing at a vertex, it does not occur on any
+edge there. In the subgraph on any two ordinary colors the
+components are paths, even cycles and isolated vertices.
+Interchanging those colors in one component preserves properness
+and all defects. In particular, if we temporarily replace each
+edge of a cut by one edge to a private leaf on each shore, an
+interchange beginning at a colored leaf edge changes colors at
+at most one more leaf edge. These assertions hold also for
+loopless multigraphs.
+
+\begin{lemma}\label{l:spacing}
+In a connected critical graph the vertices of degree two have
+pairwise distance at least three.
+\end{lemma}
+\begin{proof}
+Adjacent such vertices would have a common free color when their
+edge was blank. Suppose instead that $x,y$ of degree two have
+common neighbor $v$. Take an optimal coloring with $xv$ blank.
+At $x$ the other edge must have a color, say $2$, and $v$ must
+use the other two colors, say $0$ on $vy$ and $1$ on its third
+edge. Otherwise one could fill $xv$. The path on $1,2$ from
+$v$ must end at $x$, since otherwise an interchange there frees
+$1$ at $v$. Move the defect from $xv$ to $vy$, putting $0$
+on $xv$. The other edge at $y$ must now have color $2$ for
+the same reason. The same unchanged path from $v$ must end
+at $y$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{l:one}
+Restoring one deleted vertex costs at most one defect.
+\end{lemma}
+\begin{proof}
+First color the edges to be restored at the old ends as pendant
+edges. This is always possible by the degree bound. If all
+three edges have the same color, interchange that color with
+a second color on the path from one of the leaves. This changes
+one or two of the three. Thus one can identify the leaf ends
+and clear at most one repeated color.
+\end{proof}
+
+\begin{lemma}\label{l:triangle}
+Contracting a triangle with three distinct outside neighbors
+preserves resistance. In a critical graph it gives another
+critical graph.
+\end{lemma}
+\begin{proof}
+A partial coloring of the contracted graph lifts by assigning
+distinct ordinary colors to the three attachment positions,
+keeping all the colored ones. Color each triangle edge with
+the color at the opposite position and restore the blanks.
+Conversely if all triangle edges are colored the colored
+attachments are already distinct. Otherwise we can afford one
+blank on the attachments. Apply the argument of
+Lemma~\ref{l:one} to the colored attachments only.
+The projection does not increase the cost and keeps any
+specified blank exterior edge, including a blank attachment.
+This proves both assertions.
+\end{proof}
+
+\begin{lemma}\label{l:two}
+In a connected critical graph a two-edge cut with at least two
+vertices on each shore has the following form. Color the edges
+of each shore optimally and add the pendant edges. On one shore
+$A$ the two pendant colors are always equal, and on the other
+$C$ always different. Complete $A$ by joining the two cut ends
+to a new vertex and complete $C$ by adding an edge between the
+two cut ends. These closures $A',C'$ are critical, and
+\[
+ r(A')=r(A)+1,\quad r(C')=r(C)+1,\quad
+ r(G)=r(A)+r(C)+1 .
+\]
+\end{lemma}
+\begin{proof}
+Both shores are connected and the two ends on either shore
+are distinct, since otherwise there would be a bridge.
+If the shores permit a common equality pattern of the two
+colors, permute colors to match and join them. This realizes
+$r(A)+r(C)$, contradicting criticality at either cut edge.
+The two nonempty sets of patterns must therefore be opposite
+singletons. Permutations can always make one position agree,
+giving the displayed cost for $G$. The same observation gives
+the costs for the closures.
+Deleting an interior edge on either shore must either lower
+the optimum on that shore or allow the other pattern at the
+old cost, by restricting an improved coloring. In the first
+case the updated closure costs at most one more than the
+new shore optimum. In the second case there is no extra cost.
+Thus the corresponding closure is critical at that edge.
+Deleting any new edge also drops the cost by one.
+\end{proof}
+
+\subhead{The Petersen block}
+Write $P$ for the Petersen graph and $B=P-v$.
+Use a hexagon $0,\ldots,5$ with three ports $a_i$ joined to
+$i,i+3$ for $0\le i<3$. Adding a common neighbor of the ports
+gives $P$. For example, in the model with two pentagons
+$0,\ldots,4$ and $5,\ldots,9$ joined at positions $i,2i\bmod 5$,
+the hexagon is $(0,1,2,3,6,5)$, the ports are $(4,7,9)$ and the
+removed vertex is $8$. The rotations and the interchange of
+pentagons with reflection on one make $P$ vertex-transitive.
+
+\begin{lemma}\label{l:block}
+One has $r(P)=2$, $r(B)=1$. At minimum internal cost the three
+pendant colors of $B$ realize precisely the words with a repeated
+letter.
+\end{lemma}
+\begin{proof}
+In a perfect matching of $P$ the number of joining edges is odd.
+Three are impossible because the unmatched positions on each
+pentagon would have to be adjacent on both. With five the
+complement is two pentagons, and with one, rotating it to
+positions $0,0$ leaves pairs $1,2$ and $3,4$ matched on each
+side, again giving two complementary pentagons. One color
+of a three-edge-coloring would be a perfect matching with
+only even cycles in the complement.
+A cubic graph cannot have resistance one, since each color
+misses an even number of vertices, so the two ends of a single
+blank would miss the same color. Two defects suffice for $P$
+by giving all joining edges the same color and alternating
+the remaining colors on the pentagons with one blank on each.
+
+Lemma~\ref{l:one} gives $r(B)\ge1$, and three distinct pendant
+colors with one defect would restore $P$ at that cost.
+For explicit witnesses list the six hexagon edges starting
+with $01$, then the six edges to the ports in order of their
+hexagon ends. For words $000$ and $001$ we can use
+\texttt{010102122231} and \texttt{010201222113}, where $3$
+means blank. Rotations and permutations of colors suffice.
+\end{proof}
+
+\section{Two local reductions}\label{s:local}
+
+\begin{lemma}\label{l:path}
+Let $H$ be a connected critical graph obtained by subdividing
+a nonempty matching of a simple cubic graph $K$ of order at
+least six and edge connectivity three. There is a vertex set
+$S$ for which $H-S$ is connected and
+\[
+ \beta(H-S)=\beta(H)-4,\qquad r(H-S)=r(H)-1 .
+\]
+Here the cycle rank of a connected graph is
+$\beta=|E(H)|-|V(H)|+1$.
+\end{lemma}
+\begin{proof}
+Let $x$ subdivide an edge with end $a$. Choose another
+neighbor $b$ of $a$ in $K$. There is a neighbor $c$ of $b$
+other than $a$ not adjacent to $a$. Otherwise the two common
+neighbors together with $a,b$ give a cut of size at most two.
+Thus $a,b,c$ induce a path. The graph $K-\{a,b,c\}$ is
+connected since each component requires three of the five
+exiting edges.
+Take $S$ to consist of $x,a,b,c$ and the subdivision of $bc$
+if present. The edge $ab$ is unsubdivided by the matching
+condition. In $H$, $S$ induces a path in the indicated order
+with the possible subdivision. Its complement is connected,
+as remaining subdivisions on exiting edges are pendant.
+The $|S|-1$ inner edges and five leaving edges give the
+claimed change in cycle rank.
+
+Color $H-S$ optimally, giving the five pendant edges at
+$x,a,b,c,c$ the colors $\alpha,\lambda,\mu,\nu,\xi$
+at the exterior ends. If $\nu\ne\xi$, restore all except
+$b$ at no extra cost. On $xa$ avoid $\alpha,\lambda$ and
+handle a pendant subdivision greedily. If $\nu=\xi$,
+try instead to omit $c$. Again color $xa$ avoiding
+$\alpha,\lambda$, then give $ab$ the third color at $a$.
+The latter can avoid $\mu$ unless $\alpha=\mu\ne\lambda$.
+Indeed $\alpha=\lambda$ gives two choices, and otherwise
+$ab$ has color $\alpha$.
+In the exceptional case interchange $\lambda,\alpha$ on
+the path from the second pendant edge in the exterior
+coloring. At most one other pendant changes. If neither
+the first nor the third changes, the first two now agree.
+If either changes, the first and third now differ.
+We can finish as before, then apply Lemma~\ref{l:one} to the
+omitted vertex. Criticality gives the other inequality.
+\end{proof}
+
+\begin{lemma}\label{l:base}
+Let $H$ be a connected simple triangle-free graph with $t$
+vertices of degree three, $d$ of degree two and no others.
+Let the vertices of degree two have pairwise distance at least
+three. If $t\ge4$, $d>0$, $t-7-d<0$, then $H$ is three-edge-colorable,
+contains $B$, or has $(t,d)=(4,1)$ or $(6,1)$.
+\end{lemma}
+\begin{proof}
+The neighbor pairs of the $d$ vertices are disjoint, so
+$d\le t/2$. Thus $t<14$, and $t$ is even. The cases left to
+test are those in Table~\ref{tab:base}. Delete the $d$ vertices
+to obtain $F$ on $t$ vertices, of which $2d$ have degree two
+and all others degree three. Each completion pairs the degree-two
+vertices of $F$, using only nonedges by triangle-freeness,
+and joins each pair through a private new vertex.
+Discard disconnected results.
+
+If $2d=t$ take all unions of cycles of lengths summing to $t$
+with all lengths at least four. If $2d=t-2$ take one component
+containing both vertices of degree three by parity, together
+with any such union of cycles. Following the paths of the first
+component from its two branch vertices gives either three
+paths between them, or one joining path and a cycle based
+at each. In the first case use positive path lengths with
+any two summing to at least four. In the second case use two
+cycle lengths at least four and a positive joining length.
+In both cases the three lengths sum to one more than the
+order of that component. We can sort the three path lengths
+in the first case and the two cycle lengths in the second.
+For $(8,2)$ fix the two neighbor pairs as $01,23$ by labeling
+and generate every triangle-free graph with the prescribed
+degrees and these two nonedges.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{rr r r r r}
+\toprule
+$t$&$d$&Tests&Connected&Colored&With $B$ witness\\
+\midrule
+4&2&1&1&1&0\\
+6&2&4&4&4&0\\
+6&3&4&4&3&1\\
+8&2&1\,452&1\,452&1\,428&24\\
+8&3&43&43&43&0\\
+8&4&64&63&63&0\\
+10&4&688&684&684&0\\
+10&5&880&876&876&0\\
+12&6&16\,635&16\,491&16\,491&0\\
+\bottomrule
+\end{tabular}
+\caption{The finite check. Counts refer to the specified labelings,
+with no quotient by automorphisms of the fixed graphs.}
+\label{tab:base}
+\end{table}
+
+For each connected result, try assigning the three colors in
+edge order, skipping colors used at either endpoint, stopping
+on success. Alternatively test all injections of the nine
+vertices of $B$ that preserve edges. Table~\ref{tab:base}
+records the successful certificates, given in full in
+\file{proofs/ratio.tsv}. Here is pseudocode for the only
+row not generated by paths and cycles.
+\begin{quote}\small
+Start with eight vertices, target degrees $(2,2,2,2,3,3,3,3)$.
+For $i=0,\ldots,7$ in turn let $u$ be the target degree of
+$i$ less its present degree. Branch over all $u$-subsets of
+later vertices with positive remaining demand. Join $i$ to
+that subset, rejecting a forbidden pair or triangle. Output
+every completed graph.
+\end{quote}
+Each step fixes exactly the remaining neighbors of $i$.
+Independent verification of the table is described at the end.
+\end{proof}
+
+\input{ratioind}
+
+\section{Consequences and sharpness}\label{s:end}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+For positive resistance pass to a minimal subgraph with the
+same resistance. If it is proper, all its components have at
+least two vertices of degree two and hence nonnegative excess
+by Theorem~\ref{t:ind}(b). Otherwise apply the same theorem to
+the original graph, using $s=E_G+2$ in the cubic case.
+
+For sharpness start with the prism on two disjoint $m$-cycles
+joined in corresponding positions, $m\ge3$. This cubic graph
+has edge connectivity three. A cut splitting both cycles has
+at least four edges. A cut splitting just one uses at least
+two edges on it and a joining edge. With no split the cut
+has $m$ edges. Replace each vertex by $B$ as in the Petersen
+inflation of Hoffmann-Ostenhof~\cite{HO}, attaching the
+three edges at separate ports.
+
+This retains edge connectivity three. To see this, replace
+one vertex at a time. A cut not splitting the inserted part
+projects under contraction. A cut not splitting its exterior
+comes from a cut of $P$ by restoring the deleted vertex on the
+exterior side. If both parts split, each supplies at least two
+internal crossing edges. Indeed the side of a split incident
+with at most one attachment had a cut of size at least three
+in the graph before removing its vertex. Here $P$ itself has
+edge connectivity three, since the same two-cycle argument
+as for the prism applies to its two pentagons with joining edges.
+
+There are $2m$ disjoint copies of $B$, each requiring a defect
+by Lemma~\ref{l:block}. Give every joining edge color $0$ and
+use the word $000$ in each block. Thus $r=2m$ and $n=18m$.
+These examples give the upper bound nine for each asymptotic
+ratio. The inequality $9r\le n+8$ implies
+$n/r\ge9n/(n+8)$ when $r>0$, giving the matching lower bound.
+\end{proof}
+
+\section{Verification}\label{s:verify}
+
+All local computations can be repeated with the Python standard
+library. From the distribution root, with assertions enabled,
+use
+\begin{quote}\small
+\begin{verbatim}
+python src/verify_ratio.py
+python src/ratio.py
+python src/fourrank.py
+\end{verbatim}
+\end{quote}
+The first program reconstructs the graphs and reads the certificates.
+Each line of \file{proofs/ratio.tsv} lists an edge set as a hexadecimal
+string of successive byte pairs, each pair giving its two ends.
+The edges are sorted, smaller end first. The second field is either
+a three-color word in that order, or \texttt{B} followed by nine
+vertex images in hexadecimal byte notation, the hexagon then its
+three ports. The 19\,618 connected cases have 19\,593 ordinary
+colorings and 25 copies of $B$ as certificates. No infeasibility
+claim depends on the failure of a search.
+
+For $(8,2)$ the verifier enumerates the possible edges within
+each half $\{0,1,2,3\}$ and $\{4,5,6,7\}$, then fills a four-by-four
+zero-one matrix with the remaining row and column sums. In the
+other rows it uses an explicit list of component lengths and
+forms pairings from the largest available label. It checks the
+seven extension rows by reading the words from \file{paper/ratioind.tex}
+and comparing their full symmetry expansion to the allowed choices
+of subdivisions. The second program generates the small witnesses
+using a different enumeration. Pass \verb|--write| to replace
+the supplied file. The third program independently checks the
+local argument on the five leaving edges in Lemma~\ref{l:path}.
+The induction in this paper is a mathematical proof with a finite
+check. The Lean formalization of the packing theorem does not
+establish the resistance ratio.
+
+\begin{thebibliography}{10}
+\setlength{\itemsep}{4pt}
+\bibitem{GT}
+N. Gastineau and O. Togni,
+On $S$-packing edge-colorings of cubic graphs,
+\emph{Discrete Applied Mathematics} \textbf{259} (2019), 63--75.
+\doi{10.1016/j.dam.2018.12.035}. \preprint{1711.10906}.
+
+\bibitem{HO}
+A. Hoffmann-Ostenhof,
+Even subdivision-factors of cubic graphs,
+2012. \preprint{1211.1714}.
+
+\bibitem{LMMS}
+R. Luko\v{t}ka, E. M\'a\v{c}ajov\'a, J. Maz\'ak and M. \v{S}koviera,
+Small snarks with large oddness,
+\emph{Electronic Journal of Combinatorics} \textbf{22} (2015), \#P1.51.
+\doi{10.37236/3969}. \preprint{1212.3641}.
+
+\bibitem{Steffen}
+E. Steffen,
+Measurements of edge-uncolorability,
+\emph{Discrete Mathematics} \textbf{280} (2004), 191--214.
+\doi{10.1016/j.disc.2003.05.005}.
+\end{thebibliography}
+
+\end{document}

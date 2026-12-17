@@ -1,4 +1,4 @@
-\documentclass[11pt,letterpaper]{article}
+\documentclass[12pt,letterpaper]{article}
 \usepackage[margin=0.94in,headheight=14pt,headsep=16pt]{geometry}
 \usepackage{amsmath,amssymb,xcolor,hyperref}
 \definecolor{navy}{RGB}{23,46,67}
@@ -33,12 +33,14 @@ $ij$ in its own colour. Put
 \[
              W=\sum_{i<j}\max(0,10-c_{ij}).
 \]
-\paragraph{Claim under verification.}
+\paragraph{Theorem.}
 Either $c_{ij}=10$ for every pair, or $W\ge18$.
 In particular, if all the $c_{ij}$ are at least nine, a single
 edge of codegree nine forces at least eighteen such edges.
-This is a restriction on the regular branch of the order-45
-problem. It leaves both the constant case and larger deficits open.
+The conclusion also gives at least six edges with codegree
+above ten, since the positive sum equals the shortfall and each
+positive excess is at most three. It leaves both the constant
+case and larger deficits open.
 
 \section{The support and its projection}
 Let $S$ have entries $-1$ on red edges, $1$ on blue edges and
@@ -81,13 +83,13 @@ above. The product of the nonzero eigenvalues on $V^\perp$ has
 absolute value at least one. Their squared sum is therefore at
 least their number. Since $\tr B^2=s(s-1)$,
 \begin{equation}
-             44r\le s(s-2)+(s\bmod 2),\qquad s\ge15.       \tag{1}
+             44r\le s(s-2)+(s\bmod 2),\qquad s\ge15.
 \end{equation}
 Let $P$ be orthogonal projection onto $V$. Commutation with $B$
 gives $B^2\succeq B^2P=45P+4E[H,H]$. In particular
 \begin{equation}
    \frac{v_i^2}{\|v\|^2}\le P_{ii}\le\frac{s-1}{45}
-   \qquad(0\ne v\in V).                                    \tag{2}
+   \qquad(0\ne v\in V).
 \end{equation}
 The second bound is strict for even $s$, since then $B\dd_i$
 has odd coordinate sum and is outside $V$.
@@ -102,7 +104,7 @@ since $S$ preserves $V$. Away from their two endpoints the
 columns disagree $22-2E_{ab}$ times. Thus if $t$ lights
 have the same unordered neighbour pair,
 \begin{equation}
-                        t\le s-24+2E_{ab}.                  \tag{3}
+                        t\le s-24+2E_{ab}.
 \end{equation}
 
 \newpage
@@ -130,7 +132,7 @@ They cannot meet all eleven weight-two rows, as $24<44$.
 The other weight-two vertices form an isolated graph in which
 each vertex has four neighbours. Its size is divisible by four
 by the support rule, at least five and at most ten, hence eight.
-This component has rank at least two. Each member of $F$ now has
+This isolated subgraph has rank at least two. Each member of $F$ now has
 three unit edges to the other three weight-two vertices, leaving
 a nonzero entry within $F$. This gives a triangle of nonzero
 entries, whose principal determinant is nonzero. The total rank
@@ -148,8 +150,10 @@ commutes with $M$, and $R^2=45I+16M$. By reading one coordinate
 of each image, a diagonal entry is odd of size at most three
 and off-diagonal entries are even of size at most four. The
 row norm forces absolute values $3$ on the diagonal and $4,4,2$
-elsewhere. For a row $(\sigma,a,b,c)$ its mate is
-$(a,\sigma,c,b)$, but $\sigma a+bc=8$ is impossible.
+elsewhere. Indeed the squared norm 45 has just one such
+decomposition, $9+16+16+4$. For a row $(\sigma,a,b,c)$ its mate is
+$(a,\sigma,c,b)$, but $\sigma a+bc=8$ is impossible. If $|a|=2$, the possible magnitudes on the left
+are 10 and 22. If $|a|=4$, they are 4 and 20.
 
 \newpage
 \section{Paths between heavy vertices}
@@ -159,7 +163,7 @@ At each coordinate outside the triple at most two disagreements
 contribute, and at each of the three coordinates at most one.
 The sum is even and at most $2s-3$, hence at most $2s-4$. Thus
 \begin{equation}
- E_{ab}+E_{ac}+E_{bc}\ge35-s.                              \tag{4}
+ E_{ab}+E_{ac}+E_{bc}\ge35-s.
 \end{equation}
 Set $b_0=2W-s=\sum_{i\in H}(w_i-1)$. The sum on the left is
 at most $\lfloor(3+b_0)/2\rfloor$, by counting positive weights.
@@ -228,14 +232,14 @@ Each of $p,q$ is even, since $S^2$ on these rational eigenspaces
 is $53I,37I$ respectively. Remove them from $V$. The remaining
 space is $S$-invariant and supported on the $t$ vertices, whence
 \begin{equation}
-                45r-53p-37q\le t(t-1).                     \tag{5}
+                45r-53p-37q\le t(t-1).
 \end{equation}
-This follows by taking the squared trace norm on this subspace
+This follows by taking the sum of squared eigenvalues on this subspace
 and comparing with the entire principal matrix of $S$.
 Finally
 \begin{equation}
        45^{t\bmod2}(37\cdot53)^c\det(45I_t+4G)
-          \quad\hbox{is an integer square}.                 \tag{6}
+          \quad\hbox{is an integer square}.
 \end{equation}
 On $V$ the product is $\det(S|_V)^2$ up to the contribution
 from the zero eigenvalues of $G$. The extra power of 45 has
@@ -367,14 +371,18 @@ A lower bound on $45r-53p-37q$ now suffices for (5). Remaining
 cases use Euler's criterion at odd primes in (6).
 
 \paragraph{Replay.}
-The two counts can differ because the programs keep different
-representatives. The criterion is exhaustion in each direction.
-\emph{Final counts pending.} The file \texttt{Support.lean}
-checks the indicated arithmetic reductions separately.
+Rust rejects all 13,357,652 completions and C++ rejects all
+7,805,304. The counts differ due to the ordering rules and the
+nine-heavy shortcut. The Rust computation uses just the first
+part of the argument on page 6 to restrict that case.
+The two programs exhaust the same necessary conditions.
+\texttt{Support.lean} separately checks arithmetic in (1), (4),
+the rounding in (5), and steps of the last two hand reductions.
+The graph and spectral arguments remain mathematical proofs.
 
 {\footnotesize\raggedright
 For context see V. Angeltveit and B. D. McKay,
 \href{https://arxiv.org/abs/2409.15709}{$R(5,5)\le46$}.
-The argument uses the classical small Ramsey bounds above and
+Only classical small Ramsey bounds are used. We use
 no graph catalogue or assumption about the conference case.\par}
 \end{document}

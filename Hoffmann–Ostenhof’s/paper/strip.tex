@@ -1,0 +1,244 @@
+\subsection{A test using two adjacent layers}\label{sec:strip}
+
+The next test also permits a dihedral quotient. In this case one
+needs only the center of the group for a useful sufficient condition.
+The conclusion concerns the matching generator.
+
+\begin{theorem}\label{thm:strip}
+Let $\Gamma=\langle x,a\rangle$ be finite with $a$ an involution.
+Suppose that $q\ge6$ and that one of the following maps
+is a homomorphism.
+\begin{enumerate}
+\item For $\eta=1$, map to $C_q$ by $x\mapsto v$, $a\mapsto1$.
+\item For $\eta=-1$, map to the dihedral group of order $2q$ by
+$x\mapsto v$, $a\mapsto s$.
+\end{enumerate}
+Here $v$ has order $q$ and $s$ is a reflection inverting $v$.
+Define
+\[
+ y=axa,\quad r=x y^{-\eta},\quad R=\langle r\rangle,\quad
+ J=R\cap xRx^{-1},\quad k=[R:J],\quad z=r^k.
+\]
+Then $J$ is cyclic and normal in $\Gamma$. Write $xzx^{-1}=z^\lambda$
+and $x^{-1}zx=z^\mu$. Every $a$-edge in the cubic Cayley graph
+can be a chord of a bicolored circuit if
+\begin{equation}\label{eq:strip}
+             \gcd(1+k(\lambda+\mu),|J|)=1 .
+\end{equation}
+In particular the graph has a removable edge if $|J|$ is a power
+of two, including $1$. In the dihedral case with $x$ of odd order,
+$J$ is central and the test reduces to
+$\gcd(1+2k,|J|)=1$. In that case a trivial center suffices.
+\end{theorem}
+\begin{proof}
+Put $m=|R|$. The subgroup $J$ is the unique subgroup of its order in each of
+$R,xRx^{-1}$. Thus $xJx^{-1}=J$ and $x^{-1}Rx\cap R=J$.
+For $\eta=1$, conjugation by $a$ inverts $r$, while for $\eta=-1$
+it sends $r$ to $x^{-1}rx$. This proves normality. In the latter
+case the actions of $a$ and $x^{-1}$ on $J$ agree. Their common
+order divides both two and the order of $x$, giving centrality
+when that order is odd. If $|J|$ is even, both $\lambda,\mu$ are
+odd. This proves the arithmetic assertions, allowing arbitrary
+exponents when $J$ is trivial.
+
+\smallskip\noindent\textit{Coordinates.}
+In the cyclic case layer $i$ is the fiber of $v^i$. In the dihedral
+case use the two fibers of $v^i,v^i s$ together. Write $N$ for the
+kernel of the indicated homomorphism. In layers $-1,0,1,2$ use the
+following coordinates, where $g\in N$:
+\[
+\begin{array}{c|cc}
+ &\text{first fiber}&\text{second fiber, if present}\\ \hline
+ \text{vertex}&g x^i&g x^i a\\
+ \text{coordinate}&g&g b_i
+\end{array}
+ \qquad b_i=x^i a x^{-\eta i}.
+\]
+Thus $x$-edges carry coordinates unchanged between successive
+layers in this range. The direction of the step in the second
+fiber is reversed. In layer $i$ a step along $a$ takes a coordinate
+$g\in N$ to $g b_i$. Its reverse multiplies by $b_i^{-1}$. In
+the cyclic case there is just one fiber and $b_i$ is an involution.
+We have $b_0=a$, $b_1 b_0^{-1}=r$ and
+\[
+                b_{i+1} b_i^{-1}=x^i r x^{-i}.
+\]
+
+\smallskip\noindent\textit{The switch.}
+Use the proper cyclic layer sequence with
+$(c_{-3},c_{-2},c_{-1},c_0,c_1,c_2)=(C,B,C,B,C,B)$. This extends
+because the end colors are distinct. As before, use that sequence
+on the $x$-edges, and color the $a$-edges by the missing
+color. All $a$-edges in layers $-2$ through $2$ have color $A$.
+The $AB$ circuit through $1$ lies in layers $0,1$. On each layer
+it visits the coordinates
+\[
+                    U=R\ \dot\cup\ R a .
+\]
+Indeed alternating turns in the two layers give the generator
+$r$. In the cyclic case $a\notin R$, since otherwise the cyclic
+group would contain the two involutions $a,b_1$, which would have
+to agree, giving $R=1$. In the dihedral case the two sets are in
+different fibers. Interchange $A,B$ on this circuit.
+
+Consider the new $AC$ factor. For a connectivity calculation
+contract the new $A$-edges crossing between layers $0,1$ at $U$.
+From a coordinate $g\in R$, travel to the left through layer $-1$,
+turn and return. The first coordinate tested in layer $0$ is
+$g b_{-1}$. If outside $U$, turn by $b_0^{-1}$ and repeat. Thus
+the successive coordinates tested are
+\[
+                g(b_{-1}b_0^{-1})^j b_0,\qquad j=1,2,\ldots .
+\]
+On the right the identical calculation tests
+$g(b_2 b_1^{-1})^j b_1$.
+The two powers have bases $x^{-1}r^{-1}x$ and $xrx^{-1}$, respectively.
+Thus each test first hits $R a$ at $j=k$.
+
+First assume that, in the cyclic case with $m$ even,
+\begin{equation}\label{eq:no-flip}
+             x^{-1}h x\ne h a,\qquad h=r^{m/2}.
+\end{equation}
+Then an earlier return to $R$ is impossible. For the dihedral quotient
+each test is in the second fiber. For the cyclic quotient such
+a return on the left would put a power of $x^{-1}rx$ in $R a$,
+all of whose elements have order two. Thus $m$ is even and that
+power is $x^{-1}h x$. It commutes with $a$, since $a$ inverts
+$x^{-1}rx$. The only elements of $R a$ commuting with $a$ are
+$a$ and $h a$. But $a$ cannot belong to the cyclic rotation
+subgroup of $\langle a,b_{-1}\rangle$ by the same argument as
+above, and $h a$ is expressly excluded. Similarly a return on the
+right would require $x h x^{-1}=h b_1$ since $b_1$ inverts
+$xrx^{-1}$ and $R a=R b_1$. Conjugating back gives the same
+excluded equality.
+
+Consequently the pairings from $R$ to $R a$ are
+\[
+              g\longmapsto g z^{-\mu}a,\qquad
+              g\longmapsto g z^\lambda r a.
+\]
+Their alternating composition on $R$ multiplies by
+$r z^{\lambda+\mu}$ or its inverse. Under \eqref{eq:strip} this
+generates $R$, since $|R|=k|J|$. Thus the new $AC$ circuit
+contains all of $U$ and the $B$-edge from $1$ to $a$ is a chord.
+Translations give the assertion in this case.
+
+\smallskip\noindent\textit{When the half-turns disagree.}
+It remains to treat the cyclic case with $x^{-1}h x=h a$.
+Put $a_i=x^iax^{-i}$, $D_i=\langle a_i,a_{i+1}\rangle$ and
+$h_i=x^ihx^{-i}$. Each $D_i$ has order $2m$ and half-turn
+$h_i$, and $h_{i-1}=h_i a_i$.
+Here $J=1$. Indeed, for even $|J|$ the two half-turns coincide,
+whereas for odd $|J|>1$ the equation $a=h_{-1}h_0$ expresses $a$
+as a product of two elements centralizing $J$, although $a$
+inverts $J$. Consequently
+\[
+              D_{i-1}\cap D_i=\{1,a_i,h_i,h_i a_i\}.
+\]
+To see equality, the two rotation groups meet trivially, and a
+rotation in one which is a reflection in the other must be the
+unique involution among the rotations.
+
+Before the switch the $AB$ circuit in layers $0,1$ and either
+incident $AC$ circuit in the neighboring strips meet in two
+$a$-edges, opposite on both circuits. Indeed the coordinates for
+a circuit between layers $i,i+1$ are a left coset of $D_i$ on
+each layer. Halfway around this circuit of length $4m$ acts on the
+coordinates by right multiplication by $h_i$. In layer $i$ the two
+half-turns give the same opposite edge, with its ends reversed.
+This also applies to the $AB$ circuits in layers $-2,-1$
+meeting the $AC$ circuits in layers $-1,0$. Use the same coordinates
+$g x^i$ also at $i=-2$.
+
+After the switch on $U$, the outside $AC$ path from coordinate
+$1$ in layer $0$ returns in that layer at $h_0$. Indeed it is one
+of the two paths left on removing the opposite $a$-edges, and the
+half-turn on its old circuit takes $a_0$ to $a_0 h_{-1}=h_0$.
+On the right the corresponding path from $1$ in layer $1$ ends
+at $a_1 h_1=h_0$. The two paths and the two new $A$ crossings
+form a single $AC$ circuit. The left path contains one edge from
+each opposite pair of $a$-edges in layer $-1$ of its old circuit.
+Choose an $AB$ circuit in layers $-2,-1$ through one such edge.
+It is unchanged, and it meets the new $AC$ circuit in just this
+edge, since the six indicated layers $-2$ through $3$ are
+distinct. Interchanging $A,C$ on the new circuit makes this
+$a$-edge a chord of an $AB$ circuit. Translate once more.
+\end{proof}
+
+The chord in this theorem is an $a$-edge, so this argument alone
+gives no white circuit.
+
+\begin{corollary}\label{cor:noindex}
+Suppose $x$ has odd order, $\Gamma$ has no subgroup of index two,
+and the abelianization of $\Gamma$ has order at least seven.
+Then all $a$-edges are removable.
+\end{corollary}
+\begin{proof}
+In the abelianization $a$ is trivial, so this quotient is cyclic
+generated by the image of $x$. Apply the cyclic case of
+Theorem~\ref{thm:strip}. If $|J|>2$, the conjugation action on
+$J$ has image generated by the odd-order action of $x$ and the
+commuting nontrivial inversion by $a$. Projecting this image onto
+its order-two factor gives an index-two subgroup, impossible.
+Thus $|J|\le2$.
+\end{proof}
+
+\begin{corollary}\label{cor:dihedral}
+There are nonbipartite examples of arbitrarily large girth
+satisfying the dihedral test with $|J|=3$. In these examples
+$x$ has odd order, no cyclic quotient as in Theorem~\ref{thm:layers}
+exists, and both
+\[
+ \langle x\rangle\cap\langle xy^{-1}\rangle,\qquad
+ \langle x\rangle\cap\langle xy\rangle
+\]
+are nontrivial. In particular the transversal in
+Proposition~\ref{prop:transversal} is impossible.
+\end{corollary}
+\begin{proof}
+Fix a girth target $d\ge7$. Take an odd integer $b>d$ prime to
+three. Form a rooted tree of blocks, each initially a set of $b$
+points with a cyclic permutation. For every tree edge pair a point
+of each incident block by a transposition, using each point at
+most once. Start with a single block and add children at every
+unused point down to depth $d$. Extend the tree at a leaf by a
+path of further blocks so the number $t$ of blocks is an odd
+multiple of three. Add a final singleton child at an unused point of a
+leaf. Let $f$ be the product of the cyclic permutations, fixing
+the singleton, and $u$ the product of the transpositions.
+
+The group $K=\langle f,u\rangle$ is transitive. Its center is trivial,
+since a central element must fix the unique fixed point of $f$.
+The permutation $fu$ is a cycle of length $L=bt+1$. Indeed each
+transposition merges cycles in distinct tree components when the
+edges are added one at a time. Then $L$ is even,
+$L\equiv1\pmod 3$ and $\gcd(b,L)=1$.
+
+Take an odd prime $q>|K|+3$ and write $v,s$ for the generators of
+the dihedral group as in Theorem~\ref{thm:strip}. For $w$ of order
+three, use the subgroup of $K\times D_{2q}\times C_3$ generated by
+\[
+                  x=(f,v,w),\qquad a=(u,s,1).
+\]
+A reduced word of length less than $d$ in $x,x^{-1},a$ cannot
+close. Start at a point of the root block in the first coordinate.
+Every $u$-step moves farther down the tree, since between them
+a nonempty run of fewer than $b$ steps of $f$ or $f^{-1}$
+moves off the point just used. A pure nonempty run cannot close
+either. The order $3bq$ of $x$ is odd.
+
+The element $r=xy=(xa)^2$ has coordinates $((fu)^2,1,w^2)$.
+It generates the entire third factor by taking powers, since
+$3\nmid L$. This factor is contained in $J$. Conversely $J$ is
+central by the theorem, and its projections to the first two
+groups are central since both projections of the generated
+subgroup are onto. Thus $|J|=3$ and $k=L/2\equiv2\pmod3$,
+which satisfies \eqref{eq:strip}.
+The third factor lies also in $\langle x\rangle$. Similarly
+$xy^{-1}$ has second coordinate $v^2$ and third coordinate $1$.
+Its powers contain $\{1\}\times\langle v\rangle\times\{1\}$,
+also contained in $\langle x\rangle$.
+Finally, a cyclic image killing $a$ sends $x$ to an element
+whose order divides both $3bq$ and the order of $xa$, which
+divides $3L$. Their gcd is three, proving the claim.
+\end{proof}
