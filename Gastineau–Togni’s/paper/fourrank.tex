@@ -130,6 +130,95 @@ Apply induction to $H-S$, which again has no piece $D$, and
 restore $S$ by the lemma. This proves the theorem.
 \end{proof}
 
+
+\subhead{When is the bound tight?}
+Write $B=P-v$, and put $q(H)=\beta(H)-4\res(H)$ for connected $H$.
+We will use two facts about $B$. On its three ports a minimum
+coloring realizes every non-rainbow word, meaning any triple
+with at least two colors equal. In the hexagon model of
+Section~\ref{sec:sharp}, list the six hexagon edges in forward
+order, then the six edges from hexagon vertices to ports in
+order of the hexagon vertex, starting at zero. For port words
+\texttt{000} and \texttt{001} we can use \texttt{010102122231}
+and \texttt{010201222113}, respectively. As before $3$ denotes
+a defect. Rotate and permute colors to obtain all such words.
+A rainbow word would restore $P$ at cost one.
+
+In a simple cubic graph with no cut of size less than three and
+order at least 12, different copies of $B$ are vertex-disjoint.
+Indeed each uses all but three incidences on its nine vertices, so
+the subgraph is induced and its vertex set has cut size three.
+Two cuts of size three cannot cross. If their four regions are
+nonempty, then the two opposite intersection regions have cut
+sizes summing to at most six, with equality only when the other
+two regions have no edges between them. Apply this to both
+opposite pairs. All four regions have cut size three and there
+are no diagonals, so the sizes of the four successive interfaces
+alternate $s,3-s,s,3-s$. Each original cut would have even size.
+Nested sets of the same order coincide. Finally, if two overlapping
+sets cover the graph, the complement of the first lies inside the
+second and has size from three to eight. Complete the second to
+$P$ with a single vertex on its three ports. The same subset still
+has cut size three. This is impossible in $P$, where every cut
+of size three isolates a vertex. Indeed a shore of size $j\le5$
+would have $(3j-3)/2$ edges. For $j=3,5$ this contradicts girth five.
+
+\begin{prop}\label{prop:tight}
+Equality in Theorem~\ref{thm:fourrank} holds exactly when
+every piece is a single vertex, $D$, a member of $\mathcal H$,
+or $B$.
+\end{prop}
+\begin{proof}
+All listed pieces give equality, so use additivity and induction
+to prove necessity. For a nontrivial bridgeless piece $H$ other
+than $D$ we must have $q(H)=0$. A triangle reduction decreasing
+rank by one could give equality only when it leads to $D$.
+The terminal doubled pair of rank two and resistance one can
+give equality only if the original had rank four. In both cases
+$H\in\mathcal H$ by the proof of Theorem~\ref{thm:beta}.
+We can therefore suppose that $H$ is triangle-free.
+
+In the two-edge-cut argument a common word costs a unit of slack.
+Without a common word, the shore that forces distinct colors
+must itself have $q=0$. Its bridges lie in series between the
+two terminals, since a bridge off that path would be a bridge
+of $H$. Thus its pieces form a chain with two specified incidences
+per piece, supplied by the cut edges and the bridges. By induction
+only singletons and $B$ are possible, since a member of
+$\mathcal H$ has room for just one extra incidence. A singleton
+requires different colors at the two incidences. A copy of $B$
+permits any pair. Hence equality of the two end colors is possible
+for any such chain except a lone singleton. This contradicts the
+choice of a nontrivial cut.
+
+We are left with the graph $K$ and the paths $S$ used in the last
+part of Theorem~\ref{thm:fourrank}. Write $r=\res(H)$. If $r=1$,
+then $\beta(H)=4$, and the assertion follows from
+Theorem~\ref{thm:beta}. Otherwise $r\ge2$ and $t=8r-2\ge14$.
+For every choice of $S$, the smaller graph $H-S$ has $q=0$ and
+resistance $r-1$. By induction its only pieces of positive
+resistance are copies of $B$. Indeed a proper copy of a member
+of $\mathcal H$ inside $H$ would have to meet the remainder by
+a bridge. Each of the $r-1$ copies of $B$ uses nine vertices of
+degree three in $H$, since two or fewer outgoing edges would
+contradict the cut condition on $H$. These copies therefore
+occur in $K$.
+
+All copies of $B$ obtained this way in $K$ are disjoint, and
+there are at most $r-1$ of them since $9r>t$. Thus the same
+$r-1$ copies survive every deletion of $S$. Let $a,a'$ be the
+ends in $K$ of the edge subdivided by $x$. All vertices within
+two steps of $\{a,a'\}$ lie outside these copies. Indeed every
+one occurs in some $S$, by starting at either end and using
+a shortest path for a vertex at distance two. For distance
+one we can complete the path as in the theorem. There are at
+least six such vertices. The two ends have at least three
+different neighbors outside the pair, since two common neighbors
+give a cut of size at most two. If this gives just five vertices,
+connectivity gives another at distance two. Now
+$t\ge9(r-1)+6>8r-2$, a contradiction.
+\end{proof}
+
 \subhead{Sharpness and the cubic case}
 For $k\ge2$ take a tree with $k$ leaves and every internal
 vertex of degree three. Replace each leaf by a member of

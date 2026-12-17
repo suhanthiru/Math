@@ -375,6 +375,10 @@ def kernel(z,tags):
     assert_that(alpha>0 and 1+alpha*r==-Q(1,10**14),'singleton adjustment')
     assert_that(alpha*objective<UPPER<44,'objective')
     out('rescaled objective',alpha*objective,float(alpha*objective))
+    for label,x,p in [('objective',alpha*objective,12),('eta',alpha*Q((1<<216)+EDGE,1<<256),15)]:
+        m=x.numerator*10**p//x.denominator
+        assert_that(m-1<x*10**p<m+1,'exact decimal bounds')
+        out(label,'strictly between',m-1,'and',m+1,'over 10^',p)
     univar=[0]*21
     for powers,x in p2.terms():
         assert_that(not any(powers[1:]) and powers[0]<=20,'univariate degree')

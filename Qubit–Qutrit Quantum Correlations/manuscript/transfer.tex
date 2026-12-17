@@ -1,0 +1,291 @@
+\section{Reducing a ternary readout to a binary one by a channel}
+\label{sec:transfer}
+Here is a way to use the binary result without requiring that
+two columns have the same conditional bias. The channel can be
+chosen after looking at the state. In particular a small matrix
+test on one binary measurement gives a bound \emph{before} Bob
+makes his other measurement. The dimension of the original Bob
+space is arbitrary in this test.
+
+\subsection{An information loss comparison}
+Use $Q,R$ for any two finite measurements on Bob. Let
+$\mathcal N$ be a quantum channel from Bob to a qutrit $B'$,
+and write $\rho'$ for the resulting state. On the output use
+two binary projective measurements, with first projections
+$P_q,P_r$ of rank one such that $|\langle q,r\rangle|^2=1/3$.
+Write $E=\mathcal N^*(P_q)$, where the adjoint acts on observables.
+We use $I(Z:E)$ for the binary effect $E$ versus $I-E$ and
+likewise for other effects. Put
+\[
+ L=I(X:B)-I(X:R),\quad L'=I(X:B')-I(X:P_r),\qquad
+ G'=I(A:B')-I(Z:E)-I(X:P_r).
+\]
+\begin{proposition}\label{prop:transfer}
+For every such choice,
+\begin{equation}\label{eq:transfer}
+     G\ge G'+ L-L' + I(Z:E)-I_Q,\qquad G'\ge0 .
+\end{equation}
+In particular, if $I_Q-I(Z:E)\le L-L'$ then CQC holds.
+\end{proposition}
+\begin{proof}
+As in \eqref{eq:crosslift}, data processing on Bob gives
+\[
+ I(A:B)-I(X:B)\ge I(A:B')-I(X:B').
+\]
+This follows by applying the channel to
+$D(\rho\Vert\Delta_X\rho)$ and subtracting the unchanged
+pinching cost of Alice. For a channel with Kraus operators $M_j$
+one can use the isometry $u\mapsto\sum_j |j\rangle M_j u$ and
+discard the index by averaging unitary shifts and phases.
+Subtract and add the indicated measured informations. The
+sign of $G'$ is Theorem~\ref{thm:binary}.
+\end{proof}
+
+\subsection{A test with no second measurement on Bob}
+Set $K=K_X=\Tr_A[((X-xI)\otimes I)\rho]$. The following
+hypothesis is a linear matrix inequality with linear equalities.
+All unknown matrices act on the original Bob space.
+\begin{theorem}\label{thm:transfer}
+Let $0\preceq E\preceq I$ and suppose there is a matrix $V$ with
+\begin{equation}\label{eq:transferLMI}
+ \begin{pmatrix}E& V\\ V^\dagger&I-E\end{pmatrix}\succeq0,
+ \qquad
+ \Tr V D=\sqrt2\,\Tr(I-2E)D\quad(D=\beta,K).
+\end{equation}
+Then
+\begin{equation}\label{eq:quantumbob}
+                  I(A:B)\ge I(Z:E)+I(X:B).
+\end{equation}
+In particular $I(Z:E)\ge I_Q$ suffices for CQC with \emph{any}
+measurement $R$. The effect $E$ may be a search variable.
+\end{theorem}
+
+We prove a more general test that can use a third output.
+Let $A_1$ be a positive operator with $E+A_1\preceq I$,
+and replace $I-E$ by $A_1$ in the matrix in
+\eqref{eq:transferLMI}. For each Hermitian $D$ form
+\begin{equation}\label{eq:channel}
+ \mathcal N(D)=
+ \begin{pmatrix}
+ \Tr E D&\Tr V^\dagger D&0\\
+ \Tr V D&\Tr A_1 D&0\\
+ 0&0&\Tr(I-E-A_1)D
+ \end{pmatrix}.
+\end{equation}
+This is a channel. Indeed if the positive block matrix is
+$\sum_j a_j a_j^\dagger$ with block columns
+$a_j=\binom{u_j}{v_j}$, use Kraus operators $|0\rangle\langle u_j|+
+|1\rangle\langle v_j|$ and send the remaining effect to
+$|2\rangle$. Conversely these constraints describe exactly
+the channels with this block output and first effect $E$.
+For example, the upper block of the adjoint applied to
+matrix units gives the stated Gram factorization by taking
+the first two rows of each Kraus operator.
+
+Take $q=|0\rangle$, $r=(|0\rangle+\sqrt2 |1\rangle)/\sqrt3$,
+and denote $\mathcal N(\beta),\mathcal N(K)$ by $B_0,K_0$.
+For $p=\Tr E\beta\ne1/3$ and $k=\Tr E K\ne0$ define
+$g=k/(1/3-p)$. The condition for $L'=0$ is exactly
+\begin{equation}\label{eq:transfereq}
+       [B_0,P_r]=0,\qquad K_0=g(P_r-B_0).
+\end{equation}
+These are linear constraints for fixed $E$. If $k=0$, taking
+$V=A_1=0$ gives $L'=0$. If $p=1/3$ and $k\ne0$, zero loss
+is impossible in this construction.
+
+\begin{proof}
+A binary measurement preserving $I(X:B')$ can be refined
+to a basis measurement. Equality in data processing for its two
+conditional states forces the diagonal ratio representation
+of Lemma~\ref{lem:saturation}. The two ratios on the refined
+complement of $r$ are equal wherever the probabilities are
+positive, by equality for the classical merging step.
+Thus either $K_0=0$ or $B_0$ commutes with $P_r$ and
+$K_0=g(P_r-B_0)$ for some real $g$. In detail,
+$K_0=B_0(aP_r+b(I-P_r))$ with trace zero.
+The nonscalar case gives $[B_0,P_r]=0$ and
+$g=(a-b)\Tr B_0P_r$. This form is sufficient as well.
+Taking the $00$ entry proves the claims about $p,k,g$.
+When $X$ is constant the case $K_0=0$ applies directly.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transfer}]
+Take $A_1=I-E$. Then \eqref{eq:transferLMI} says precisely
+that both $B_0$ and $K_0$ are diagonal in the two-dimensional
+basis $r,(\sqrt2 |0\rangle-|1\rangle)/\sqrt3$ on the active
+plane. Indeed the lower off-diagonal entry is real and equals
+$\sqrt2$ times the second diagonal entry minus $\sqrt2$ times
+the first. The two conditional output matrices of $X$ are
+linear combinations of $B_0,K_0$. They have no support outside
+this plane, so $L'=0$. The proof of Proposition~\ref{prop:transfer}
+now gives \eqref{eq:quantumbob}.
+\end{proof}
+
+For a rank-one input projection $E=P_e$, let $\Pi=I-E$ and
+put $v_1=\Pi\beta e$, $v_2=\Pi K e$. There is a direct two by
+two test. With $M_{ij}=\langle v_i,v_j\rangle$ and
+$d=(1-2p,-2k)^t$, condition \eqref{eq:transferLMI} is equivalent to
+\begin{equation}\label{eq:transferGram}
+                            M\succeq 2dd^t .
+\end{equation}
+Indeed positivity makes $V=|e\rangle\langle v|$ with
+$v\perp e,\ \|v\|\le1$. One needs
+$\langle v,v_j\rangle=\sqrt2\,d_j$. These equations define a
+contraction on $\operatorname{span}\{v_1,v_2\}$ precisely when
+\eqref{eq:transferGram} holds, including dependent columns.
+Extend by zero on its orthogonal complement.
+
+\begin{example}\label{ex:transferGram}
+Let $\beta=\diag(1/2,1/4,1/4)$, $D=\diag(1,-1/2,-1/2)$,
+$T=|q_0\rangle\langle q_1|+|q_1\rangle\langle q_0|$ and
+$0<\delta\le1/50$. Set
+\[
+ 2\rho=(I+(X+Z)/4)\otimes\beta+
+                \delta[X\otimes(D+3T)-Z\otimes D].
+\]
+This is positive definite since the unperturbed right side
+is bounded below by $(1-\sqrt2/4)I/4$ and the perturbation
+has norm at most $5\delta$. At $e=q_0$ take
+$v=-(2\sqrt2/3)q_1$. Both equations hold and the two remaining
+$Z$ biases coincide. Hence $I(A:B)\ge I_Q+I(X:B)$.
+Here the conditional $X,Z$ biases after $Q$ are
+$(1/4,1/4)\pm2\delta(1,-1)$ with total weight $1/2$ each.
+The plain comparison $I(A:Q)\ge I_Q+I(X:Q)$ fails for
+sufficiently small $\delta$. Its second variation has the
+sign of $T(1/8)-16/15<0$, now using the scalar function
+$T$ from Section~\ref{sec:qubit}. For this sign use
+$T(1/8)\le1+(1/8)/(3(1-1/8))$.
+\end{example}
+
+\subsection{A test on the other two rays}
+We again assume a qutrit and mutually unbiased bases.
+Fix $q\in Q$ and call the three rays of $R$ simply $r,j,k$,
+choosing phases so that
+\[
+ q=(r+j+k)/\sqrt3,\qquad s=(j+k)/\sqrt2,\qquad
+ w=(j-k)/\sqrt2 .
+\]
+Put $\Pi=I-P_r$, $b=\Tr\beta\Pi>0$ and
+$\sigma=\Pi\beta\Pi/b$ on the two-dimensional space $\Pi$.
+Condition on the event $\Pi$ and measure $X$ on Alice.
+Let $\chi_0$ be the information of this binary label in the
+conditional quantum system on Bob, and $J_1,J_2$ the corresponding
+informations measured in $(j,k)$ and $(s,w)$.
+Denote by $\mathcal D$ the pinching at $r$ versus $\Pi$ and by
+$\mathcal N$ the pinching at $w$ versus $w^\perp$.
+These commute. Set $c_r(\xi)=D(\xi\Vert\mathcal D\xi)$.
+
+\begin{proposition}\label{prop:pairtransfer}
+With this channel, $E=P_q$ and
+\begin{equation}\label{eq:pairtransfer}
+          L-L'\ge b(\chi_0-J_1-J_2)
+                      -c_r(\beta)+c_r(\mathcal N\beta).
+\end{equation}
+In particular, suppose $[\beta,P_r]=0$. If the two absolute
+biases $a_1=|\sigma_{jj}-\sigma_{kk}|$ and
+$a_2=2|\Re\sigma_{jk}|$ satisfy
+\begin{equation}\label{eq:paircondition}
+ T(2\Tr\sigma^2-1)\ge A(a_1,a_2)
+\end{equation}
+with $\sigma$ faithful and $A$ as in Section~\ref{sec:lift},
+then CQC holds for $Z$ versus the binary question $q$ and
+$X$ versus the full basis $R$. A pure $\sigma$ also suffices.
+In all these cases the conclusion applies to the original
+tables if the two remaining $Q$ columns have identical
+conditional $Z$ laws. For instance equal $R$ probabilities
+on $j,k$ suffice under the one commutation, as does
+$2|\Im\sigma_{jk}|\ge0.324$.
+\end{proposition}
+\begin{proof}
+For Bob's states conditioned on $X$, let
+$C=I(X:B)-I(X:\mathcal D B)$ be the loss at the first pinching.
+It equals the average of $c_r$ on the conditional states minus
+$c_r(\beta)$. The corresponding $C'$ after $\mathcal N$ obeys
+$C-C'\ge -c_r(\beta)+c_r(\mathcal N\beta)$, by commutation and
+data processing on each conditional state. Next the direct-sum
+entropy formula gives
+\[
+ I(X:B)=C+I(X:P_r)+b\chi_0,\qquad
+ I(X:B')=C'+I(X:P_r)+b J_2 ,
+\]
+since $\mathcal D\mathcal N$ measures in $r,s,w$.
+Also $I_R=I(X:P_r)+bJ_1$. Substitution gives \eqref{eq:pairtransfer}.
+Under the commutation both $c_r$ terms vanish.
+Apply Theorem~\ref{thm:lift} to the qubit $\sigma$ and the
+classical label to get $\chi_0\ge J_1+J_2$. Indeed the two
+measurements on that qubit are complementary, with the
+remaining bias of modulus $2|\Im\sigma_{jk}|$.
+If $\sigma$ is pure all three quantities vanish. The last
+sufficient conditions use the fair-readout result and
+Corollary~\ref{cor:ycrit}. Now use Proposition~\ref{prop:transfer}.
+If $b=0$, the original state is a product.
+\end{proof}
+
+The sign in \eqref{eq:pairtransfer} cannot be dropped merely
+because the marginal commutes with $P_r$. Take Bob's conditional
+states given the two equiprobable $X$ signs to be the projections
+onto $j$ and $s$, respectively. Take a state classical in $X$
+that realizes these conditionals. Here $b=1$ and $C=C'=0$.
+Then $L-L'=h(1/\sqrt2)-2h(1/2)+\log2<0$. This is exactly
+the two-basis qubit label deficit also used by the dimension-four
+control. The original CQC inequality holds since Alice's $Z$
+law is uniform. This example concerns the proposed comparison
+of the two losses.
+
+\begin{example}[Two full tables and a lossless output]\label{ex:transfer}
+Starting from the density matrix $\rho_*$ of
+Example~\ref{ex:onescore}, set
+\[
+ \begin{aligned}
+ U&=|q_0\rangle(\langle q_1|-\langle q_2|)
+       +(|q_1\rangle-|q_2\rangle)\langle q_0|,\qquad
+ D=\diag(0,1,-1),\\
+ \rho&=\rho_*+
+   \frac{(32X+12I)\otimes U+6Z\otimes D}{196608}.
+ \end{aligned}
+\]
+The perturbation has trace zero. The leading minors of
+$196608\rho$ are
+\[
+ \begin{gathered}
+ 67452,\quad 1664580312,\quad 635051038608,\quad
+ 10327923870235776,\\
+ 92496305373609268992,\qquad 35074012632485994800640.
+ \end{gathered}
+\]
+Its partial transpose has determinant $-44784726336187626281472$
+at the same scaling, so this is a full-rank entangled state.
+The two marginal laws on Bob remain as in that example, with
+three distinct entries in each. The two conditional bias lists
+now both have three distinct entries. Indeed in the $Q$ list the
+two zeros become $1/4112,-1/4096$ while the $R$ list is unchanged.
+In particular neither measured observable commutes with $\beta$
+and the binary-partition theorem does not apply directly.
+
+Choose $q_0,r_0$ and the channel of
+Proposition~\ref{prop:pairtransfer}. It averages the state with
+its conjugate by the unitary exchanging $q_1,q_2$ on Bob. Thus
+both measured informations of the new state are the respective
+binary informations. All perturbations of the plane and flag
+in these two examples are odd under this exchange and disappear.
+In the resulting state $H_X'=(3/8)(511/1024)P_{r_0}$, and
+$\beta'$ is scalar on the plane spanned by $q_0,r_0$ and
+block diagonal across it. Thus $L'=0$.
+In units of $10^{-6}$ nats the three losses
+satisfy
+\[
+ \begin{array}{rl}
+ 4.4788<& I(X:B)-I(X:B')<4.4789,\\
+ 0.9518<& I_R-I(X:P_{r_0})<0.9519,\\
+ 0.0148<& I_Q-I(Z:P_{q_0})<0.0149.
+ \end{array}
+\]
+It follows that $G>3.51\cdot10^{-6}$ nat even before using
+the size of $G'$. The two original crossed bounds lie in
+$(-12,-7)$ in these units. The script
+\path{src/check_transfer.py} uses exact determinants and
+spectral enclosures at 176 and 288 bits. It separates the even
+and odd spaces of the exchange before enclosing the new
+spectra, so a coincident eigenvalue in the two spaces causes
+no difficulty.
+\end{example}

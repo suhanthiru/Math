@@ -71,6 +71,7 @@ check_score_example
 check_variance_example
 check_skew_curve
 check_triangle_examples
+check_transfer
 check_purity_example
 purity_stress
 check_region

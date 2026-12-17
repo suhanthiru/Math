@@ -24,12 +24,13 @@ Order & Connected & Prime & Root records & Local laws & Terms\\\midrule
 11&265&227&1\,688&6\,991&76\,779\\
 12&1\,544&1\,354&13\,094&55\,703&658\,357\\
 13&10\,778&9\,722&114\,016&459\,456&6\,705\,185\\
+14&88\,168&81\,305&1\,138\,270&4\,610\,709&115\,174\,757\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{proposition}\label{prop:rooted}
-Every prime piece of order at most 13 admits the rooted rule, for
+Every prime piece of order at most 14 admits the rooted rule, for
 all parent vertices and all three input biases.
 \end{proposition}
 \begin{proof}
@@ -85,8 +86,9 @@ Every prime piece of order at most 16 can serve as a center with
 arbitrary requests at all vertices.
 \end{proposition}
 \begin{proof}
-Use \cref{prop:rooted} and \cref{lem:compose} through order 13.
-For the next three orders the first test gives an integer-weighted
+Use \cref{prop:rooted} and \cref{lem:compose} through order 14.
+For orders 14--16 a separate computation gives a shorter certificate
+at the center. The first test gives an integer-weighted
 mixture of two-factors. For a chosen term take the factor or its
 complement fairly. The program \file{src/check_center.c} verifies
 degree two, that each pairing at each vertex has weight exactly
@@ -147,7 +149,7 @@ checksum to identify it.
 \begin{proof}[Proof of \cref{thm:main}]
 The integral and two-vertex cases have already been handled.
 By \eqref{eq:mass} there is at most one piece of order greater
-than 13. Root the tree there if it exists and anywhere otherwise.
+than 14. Root the tree there if it exists and anywhere otherwise.
 Through center order 16, \cref{prop:center} applies, with
 \cref{prop:rooted} and \cref{lem:binary} at the other pieces.
 \largerootproof

@@ -69,3 +69,13 @@ $$
 times, where $R_a$ denotes the same missing-pair floor at $n-a$ in place of $n$, using zero when $n-a\le d$. For $R-a\Delta$ count all pairs in the original row and charge the removed nonlight pairs by the degree bound. For $R_a$ count just the remaining vertices.
 
 Take the larger of these bounds and zero, minimize over the support multisets, then minimize the sum across rows over nonnegative integers $u$ with total $U$ from (2). This last minimum is an ordinary dynamic program. If it exceeds $L$, the row choices are impossible. Allowing $u$ larger than the actual matching number anywhere only weakens the estimate.
+
+## An earlier test on a single row
+
+The same proof gives a less expensive necessary test before all rows are known. In any actual row $e$ let $l_e$ count the pairs with light labels. Then
+$$
+       \sum_e \big((L+1)(\nu_e-u_e)+l_e\big)\le L .               \tag{4}
+$$
+At a fixed support multiset, use (1) with just its first upper bound and the preliminary $P_e$ to obtain an upper bound on $u_e$. Using preliminary miss caps in the two lower bounds above, find the first $v$ at which the lower bound $l$ for light labels is at most $L$. Only $0\le v\le q$ is needed, since each labeled pair touches one of the $q$ assignments on two or three supports. If no such $v$ is found, one can use the trivial lower bound zero on $(L+1)\nu_e+l_e$. Otherwise a valid lower bound is $(L+1)v+l$. Indeed $\nu_e<v$ is excluded, $\nu_e=v$ requires the stated light labels, and any larger $\nu_e$ suffices on its own.
+
+Subtract $(L+1)$ times the preliminary upper bound on $u_e$ to get the stored lower bound on the summand in (4). Minimize this signed value when merging possible multisets, just as for other costs. The search may now minimize suffix sums of this bound. It may also add the inequality with any nonnegative multiplier to the existing linear cost inequalities, increasing the corresponding threshold by that multiplier times $L$. Neither operation assumes that the minima for different estimates come from the same choices.

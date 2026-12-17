@@ -86,7 +86,7 @@ def pack(y):
             if v and v!=a:return (0,0)
             v=a;p|=1<<j
     return v,p
-def masks(s,y):
+def masks(s,y,cap=2):
     # Choose the simple parts of the low dual space; at most two
     # projected first labels are available at each (u,v).
     n=len(s)
@@ -108,15 +108,15 @@ def masks(s,y):
             return
         v=ys[i]
         b=rref(by[v])
-        for a in range(min(2,n-k,len(b)),-1,-1):
+        for a in range(min(cap,n-k,len(b)),-1,-1):
             for g in sub(b,a):
                 if len(basis(acc+g))==k+a:
                     yield from build(i+1,acc+g,k+a,groups+([(v,g)]if a else []))
     return tuple(build(0,(),0,[]))
-def ds(h,ss,y):
+def ds(h,ss,y,cap=2):
     parts=[];j=4
     for u,s in enumerate(ss,1):
-        p=masks(s,y[j:j+len(s)])
+        p=masks(s,y[j:j+len(s)],cap)
         if not p:return
         parts.append(p);j+=len(s)
     for a in product(*parts):
@@ -125,14 +125,14 @@ def ds(h,ss,y):
             for v,ts in g:
                 d[v].extend(xx(u,b)for b in ts)
         yield tuple((v,rref(s))for v,s in sorted(d.items()))
-def generate():
+def generate(details=None,cap=2):
     total=Counter();cases=[];hist=Counter()
     for d,e in product(range(2),repeat=2):
         for z,w in permutations((1,2,3),2):
             h=list(setup(d,e,z,w))
             seen=set()
             def visit(ss,y):
-                for k in ds(h,ss,y):
+                for k in ds(h,ss,y,cap):
                     total['decompositions']+=1;seen.add(k)
             m,stat=run(h,visit);total.update(stat)
             total['spans']+=len(seen)
@@ -145,6 +145,9 @@ def generate():
                 hist[sum(2*g[1]for g in poss)]+=1
                 cases.append((d,e,z,w,t))
     print(total,hist,flush=True)
+    if details is not None:
+        details['census']=dict(total)
+        details['label_capacity']={str(k):v for k,v in hist.items()}
     return cases
 if __name__=='__main__':
     import json

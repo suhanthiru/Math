@@ -3,8 +3,8 @@ from itertools import combinations
 @cache
 def options(t,s,e,y):
     return tuple((p,d) for p,f,w,d in reducegroup(s,2) if e==f and y==w)
-def alive():
-    for i,(d,e,z,w,l) in enumerate(lists()):
+def alive(cases=None):
+    for i,(d,e,z,w,l) in enumerate(lists(cases)):
         for t in range(1,8):
             a=[choices(t,v,s,1)for v,s in l]
             for pick in product(*a):

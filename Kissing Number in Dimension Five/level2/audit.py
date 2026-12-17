@@ -110,6 +110,10 @@ def run(file,mode='full'):
         eta=alpha*F((1<<216)+data.change,1<<256)
         must(eta>0,'edge multiplier')
         print('edge coefficient',eta,float(eta),flush=True)
+        for label,u,j in [('objective',value,12),('eta',eta,15)]:
+            h=round(u*10**j)
+            must(F(h-1,10**j)<u<F(h+1,10**j),'decimal rounding')
+            print(label,'strictly between',h-1,'and',h+1,'denominator',10**j,flush=True)
         A=[F(0)]*21
         for e,c in P[2].terms():
             must(not any(e[1:]) and e[0]<=20,'pair degree')
@@ -134,6 +138,7 @@ def run(file,mode='full'):
             R,U=scalesum(R,U,weighted(k)*data.change,1<<256)
             error=prior+F(norm1(R),U)
             print('union',k,'total residual budget',float(error),timer(),flush=True)
+            must(error<F(1,10**22),'absolute error budget')
             slack=alpha*(F(1,1<<WITNESS[k][1])-error-bound(k)*F(1,1<<40))
             print('certified margin',float(slack),flush=True)
             must(slack>0,'uniform positivity',k)

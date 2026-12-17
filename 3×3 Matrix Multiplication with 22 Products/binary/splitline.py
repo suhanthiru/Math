@@ -43,8 +43,9 @@ def choices(t,v,s,mode):
     else:code=2
     ex,ts=reducechoices(s,code)
     return tuple([((),())]*int(ex)+[(e,y) for j,e,y in ts if j==t])
-def lists():
-    return [(d,e,z,w,tuple((v,tuple(s))for v,s in l))for d,e,z,w,l in json.loads(Path('splitsets.json').read_text())]
+def lists(cases=None):
+    if cases is None:cases=json.loads(Path(__file__).resolve().with_name("splitsets.json").read_text(encoding="ascii"))
+    return [(d,e,z,w,tuple((v,tuple(s))for v,s in l))for d,e,z,w,l in cases]
 def assay(mode):
     stat=Counter();typ=Counter();best=Counter()
     for i,(d,e,z,w,l) in enumerate(lists()):

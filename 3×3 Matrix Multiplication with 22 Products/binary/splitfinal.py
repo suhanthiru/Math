@@ -9,9 +9,9 @@ def targets(v,p,s,c):
                  for (u,b,l),y in zip(p,a)]
 def highterm(a,b,c):
     return (tr(sum(n<<(3*i)for i,n in enumerate(a)))<<3,tr(sum(n<<(3*i)for i,n in enumerate(b))),tr(c[0]<<3|c[1]<<6))
-def finalsets():
+def finalsets(cases=None):
     stat=Counter();out=set();subsets=set()
-    for i,t,k,l,p,h in alive():
+    for i,t,k,l,p,h in alive(cases):
         o=[options(t,s,e,y)for (v,s),(e,y)in zip(l,p)]
         c=force(l,h);hi=highvalue(h,t)
         sub=[[(value(q,s,cs,t),q,d)for q,d in opt]for (v,s),opt,cs in zip(l,o,c)]

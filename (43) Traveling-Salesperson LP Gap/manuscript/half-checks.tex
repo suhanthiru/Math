@@ -9,6 +9,7 @@ python src/build.py --checkers
 python src/quartic.py 5 6 7 8 9 10 11 12 13 14 15 16
 python src/census.py 5 6 7 8 9 10 11 12 13
 python src/check_local.py 5 6 7 8 9 10 11 12 13
+python src/fast_tables.py 14 -j 8
 python src/center_aux.py 14 15 16
 python src/line_test.py --check
 python src/line_test.py --check --file cert/line14.jsonl.gz
@@ -20,8 +21,15 @@ lean lean/Ports.lean
 \end{verbatim}
 \input{large-replay}
 The center checks use the prime order of the graph streams just
-reconstructed. The rooted checks use the matched ordered edge lists
-in \file{data/primeN.jsonl}. Edges in a mask are numbered from zero
+reconstructed. Through order 13 the rooted checks use the matched
+edge lists in \file{data/primeN.jsonl}. At order 14 the eight
+archives in \file{cert/roots} are indexed by consecutive ranges
+of the prime stream. They supply all 14 parent records per graph.
+Of the $4\,553\,080$ parent and input combinations, $4\,527\,039$
+use one law each. The greatest total weight is $10\,010\,208$.
+The read-only mode of \file{src/fast_tables.py} passes every record
+to \file{src/check_local.py}, including the coverage check for
+all request vectors. Edges in a mask are numbered from zero
 in list order, least significant bit first. For the larger graph6
 files this means increasing larger endpoint, then smaller endpoint.
 All weights in the tables are integers before normalization.

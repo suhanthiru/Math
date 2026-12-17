@@ -1,0 +1,43 @@
+{
+ "census": {
+  "decompositions": 5368,
+  "subspaces": 48112,
+  "bases": 18432,
+  "hits": 682,
+  "spans": 2776
+ },
+ "label_capacity": {
+  "24": 966,
+  "22": 271,
+  "26": 1064,
+  "20": 47,
+  "28": 348,
+  "32": 12,
+  "30": 64,
+  "18": 4
+ },
+ "paired_spaces": "1f98ebacf334416e384f4aa42a4304deb17a71124873b103a39182b80a6b6020",
+ "line": {
+  "choices": 22,
+  "2_tested": 163840,
+  "2_survive": 8,
+  "3_tested": 16384,
+  "signatures": 14,
+  "sets": 8
+ },
+ "systems": "ea83ec8f5c4f50903a160c28a8898f5dc6495b10c236f65f1ffff063e30b1c8c",
+ "column_test": "0 18 Census { sets: 8, dirs: 0, projs: 0, consistent: 0, assignments: 0, matchable: 0, full: 0, flips: 0, hash: 0 }",
+ "cross": {
+  "r2_h2": 15523,
+  "r2_h3": 450,
+  "r3_h3": 4018,
+  "r2_h4": 18,
+  "choices": 22,
+  "tested2": 163840,
+  "passed2": 8,
+  "blocked_planes": 56,
+  "r3_h5": 4,
+  "tested3": 16384,
+  "signatures": 14
+ }
+}

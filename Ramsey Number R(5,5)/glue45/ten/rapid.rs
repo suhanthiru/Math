@@ -340,6 +340,8 @@ fn read11(rules:&[Rule])->Vec<Graph>{
     println!("Regenerated {} order-10 D bases, {} terminal D extensions, {} relevant isomorphism types",size(&cur),count,size(&needed));
     rows
 }
+#[cfg(mirror)]
+include!("mirror.rs");
 fn main(){
     let t=Instant::now();
     let legal=[15,16,17,116,117,118,216,217,218];
@@ -361,7 +363,15 @@ fn main(){
     println!("Rebuilt common and private graph families in {:?}",t.elapsed());
     let threads=env::var("THREADS").map_or(3,|v|v.parse::<usize>().unwrap());
     assert!((1..=32).contains(&threads));
-    for rule in rules{
+    #[cfg(mirror)] for rule in rules{
+        let name=env::var("SHARDS").unwrap();
+        let (lo,hi)=name.split_once('-').unwrap();
+        let (a,b)=(lo.parse::<usize>().unwrap(),hi.parse::<usize>().unwrap());
+        assert!(a<b&&b<=12);
+        let (n,calls,found)=calculate(&c,&d,rule,a..b,threads);
+        println!("INDEPENDENT ENUMERATION state {} residues {}..{} pairs {} nodes {} labelled {} {:?}",rule.code(),a,b,n,calls,found,t.elapsed())
+    }
+    #[cfg(not(mirror))] for rule in rules{
         let leaves=read_solutions(rule.code());
         let (n,calls,found)=stage(&c,&d,rule,&leaves,threads);
         println!("VERIFIED state {} pairs {} nodes {} surviving labelled graphs {} {:?}",rule.code(),n,calls,found,t.elapsed())

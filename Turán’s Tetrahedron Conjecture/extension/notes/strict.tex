@@ -1,0 +1,51 @@
+\section{Reduction to strict equality points}\label{sec:strict}
+The results on reference laws allow a dimension reduction for
+the equality question. In this section a layered law includes
+the one-layer construction and arbitrary merging or splitting
+of twins. A positive law is called strict in second variation
+when $A(v,v,x)<0$ for all nonzero zero-sum $v$.
+
+\begin{theorem}\label{th:strict}
+Fix an admissible template $H$ with $p\le p_*$ on its simplex.
+If every equality law on every induced subtemplate which is strict
+in second variation is layered, then all equality laws on $H$ are
+layered. More precisely, a nonlayered equality law of smallest
+support would be strict in second variation. It would admit no
+layered reference law $y$ on any subset of that support satisfying
+$A(v,y,y)=p_*$ for every colour $v$ in the support.
+\end{theorem}
+
+\begin{proof}
+Take a smallest nonlayered equality law $x$ and restrict to its
+positive support. If second variation is not strict,
+Lemma~\ref{lem:hessian} gives a constant segment with endpoints
+$y,z$ of smaller supports and $x$ in its relative interior. Both
+endpoints are layered by minimality. For every interior point $w$
+we have $A(v,w,w)=p_*$ for all colours $v$ since $w$ is a positive
+maximum. By continuity this holds at both endpoints, including at
+colours absent from them. Theorem~\ref{th:decompose} expresses
+each endpoint as a mixture of stationary core laws on the entire
+support. Together their cores cover the support of $x$. By
+Theorem~\ref{th:corecover}, $x$ must be layered, a contradiction.
+
+If there were a reference $y$ as stated, then $A(y,x,x)=p_*$
+by stationarity at $x$ and $A(x,y,y)=p_*$ by the hypothesis.
+The redistribution $v=y-x$ therefore has $A(v,v,x)=0$.
+It is nonzero since $x$ is not layered. This again contradicts
+strictness.
+\end{proof}
+
+In particular, consider the assertion that the bound and its
+layered classification hold simultaneously on every support size.
+If the assertion fails, choose the first failing size, and at that
+size maximize over templates and laws. If the bound fails, take a
+maximizer. If only the classification fails, take a nonlayered
+equality law. In either case there is a positive joint maximum,
+strict in second variation, on at least eight colours, with no
+stationary core. For the upper-bound case the latter fact follows
+from Theorem~\ref{th:reference} applied to the core. All the pair
+replacement constraints of Section~\ref{sec:response} apply also
+in the equality case, since their proofs require only joint
+maximality, strictness and positivity. Thus the remaining cases
+for the bound and for the classification obey the same restrictions.
+This reduction does not exclude such strict points.

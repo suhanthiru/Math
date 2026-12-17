@@ -1,7 +1,8 @@
 """Standard-library checks for the edge localizers and the archived dyadic table.
 
 This program checks domains and edge inequalities. Run with --matrices to
-also run Nyam-Osor's independent exact-integer level-2 checker (may take hours).
+also check exact matrices (Nyam-Osor for angular degrees through 18,
+momentcrt for higher ones). This may take hours.
 The faster enclosed-arithmetic matrix check is in exact.py.
 """
 import argparse,sys,gzip,json,itertools,hashlib,subprocess,tarfile
@@ -17,6 +18,7 @@ HASHES['1422']='0726dc1e15c76a4d9ba35e7627708ec7b92b2351ec2f4f38136ee0c884aa074c
 HASHES['1424']='ef90c7aa33b2010fa2c13e71a84fb4b608032f1df895479cdf02cad8295ce10a'
 HASHES['1822']='f2379dcd13fc2a41521171d4defef156dfcf0ed6dd7cda0da717a1ccec71eb41'
 HASHES['1426']='ace1798d2fe594c89ebde32ad5faa654e2a73e53b5a8a851a9040bfa7f0349f5'
+HASHES['2222']='f955c75207d2a7d54259086a81c37b39abe3c3347c16a89ebe1babfbec11611f'
 def require(p,what):
     if not p:raise ValueError(what)
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -143,6 +145,9 @@ def mixture(pack,N,d,cases,lower):
     print('all h up to degree',d, 'pivots',len(pivots),'positive. N =',value,'>',lower)
 
 def matrices(name,raw):
+    if int(name[:2])>18:
+        subprocess.run([sys.executable,'-B','-u',str(HERE/'momentcrt.py'),name,'2'],check=True,cwd=ROOT)
+        return
     scratch=HERE/'scratch'; scratch.mkdir(exist_ok=True)
     pol=scratch/'pol'; pol.mkdir(exist_ok=True)
     archive=ROOT/'universal'/'zonal_5.tgz'
@@ -204,6 +209,14 @@ def check(name,check_matrices):
         for d in (7,):
             signs=localizer_test(bernstein(pack,d))
             print('PASS multiplier degree',d,'smallest homogeneous-basis pivot',float(min(signs)))
+    if name=='2222':
+        require(N==F(759702711325515,17592186044416) and N>F('43.18409'),'N')
+        require(F('.53463')<a<F('.53464') and F('.93224')<b<F('.93225'),'score')
+        for d in (7,):
+            signs=localizer_test(bernstein(pack,d))
+            print('PASS multiplier degree',d,'smallest homogeneous-basis pivot',float(min(signs)))
+        mixture(pack,N,10,[(F(48493,50000000),'D5',(0,1,4,5,8)),
+                           (F(58463,250000000),'D5',(0,1,4,5,8,9))],'43.174014')
     if check_matrices:matrices(name,raw)
     else:print('Separate matrix check required. Use --matrices or exact.py.')
 if __name__=='__main__':

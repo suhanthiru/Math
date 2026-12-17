@@ -1,0 +1,308 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{navy}{RGB}{23,46,67}
+\definecolor{teal}{RGB}{0,99,96}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={A finite test for the conference case at order 45}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2ex plus -.5ex}{1ex}{\large\sffamily\bfseries\color{navy}}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1ex plus .3ex}{-.8em}{\normalfont\bfseries\color{teal}}}
+\def\ps@research{\def\@oddhead{\small\sffamily\color{teal}COMPUTATIONAL COMBINATORICS\hfill RAMSEY NUMBERS\quad / \quad DECEMBER 2026}
+\def\@oddfoot{\small\sffamily\color{navy}The conference case at order 45\hfill\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\newcommand{\RR}{\mathcal{R}}
+\newcommand{\red}{\mathrm R}
+\newcommand{\blue}{\mathrm B}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\ph}{\varphi}
+\begin{document}
+{\color{navy}\sffamily\bfseries\LARGE A finite test for the conference case\\[2pt]at order 45\par}
+{\color{teal}\rule{\linewidth}{1.1pt}}
+We examine a strongly regular graph with parameters $(45,22,10,11)$
+and its complement. Colour edges red and nonedges blue. A colouring
+is \emph{clean} if it has no five-clique in either colour.
+
+\paragraph{Computational status.}
+This is a reduction with computations in progress. No assertion
+of nonexistence is made until the final table has been verified.
+
+\section{Selecting a root edge}
+Let $m_e$ count monochromatic fours through an edge $e$. For a
+monochromatic triangle $T$ let $p_T$ count extensions to a
+monochromatic four. The \emph{link} $C_e$ is the graph in the
+colour of $e$ on the common neighbours in that colour. It has
+ten vertices, $m_e$ edges, no triangle and no independent five.
+Its degrees are precisely the ten numbers $p_T$ for triangles
+through $e$. Let $r_e$ count degrees equal to two.
+
+We use the following previously checked restrictions, with the
+certificates in [1,2]. They hold in both colours.
+\begin{itemize}
+\item $m_e\ge15$. Equality makes $C_e$ cubic.
+\item Every $p_T$ lies in $\{2,3,4\}$, and $r_e\le2$.
+\item At least one edge has $m_e\le17$.
+\end{itemize}
+Choose an edge maximizing $r_e$ and, subject to that, minimizing
+$m_e$. Write $r,m$ for these two values. If $r=0$, then
+$15\le m\le17$. Otherwise $m\ge16$. Rebuilding the 313 link
+types shows that $m\le18$ if $r>0$. We may interchange the
+colours to make the selected edge $ux$ red.
+
+\paragraph{The finite cover.}
+There are nine possible pairs $(r,m)$. The code $100r+m$ used
+in the files records the root choice. It follows for every other
+link that its number $r'$ of twos satisfies $r'\le r$ and, when
+$r'=r$, its edge count $m'$ satisfies $m'\ge m$. These conditions
+include the case when there are several tied edges in either colour.
+
+\newpage
+\section{Orienting the ends}
+Let $C=C_{ux}$, let $D$ and $B$ be the private red neighbours of
+$u$ and $x$ respectively, and let $L$ be the common blue neighbours.
+Each of $D,B,L$ has size eleven. Let $X$ be the red graph on
+$N_{\red}(u)=\{x\}\cup C\cup D$. It is 10-regular, with neither
+a four-clique nor an independent five. The graph on $D$ has
+neither a clique nor an independent set of size four. We have
+\[
+             e(C,D)=90-2m,\qquad e(D)=m+10.
+\]
+Indeed, the degrees on $C$ contribute ten incidences with $x$
+and $2m$ internal incidences. The remaining degree sum on $D$
+gives the second formula.
+
+For $i\in C$ let $p_i$ be its degree in $C$. For other vertices
+off the root edge let $w_i$ count their red neighbours in $C$.
+Write $h_j(s)=(s-j)(s-j-1)$. The identity of [1] gives
+\[
+ \sum_C h_3(p_i)+\sum_{D\cup B}h_5(w_i)+\sum_L h_4(w_i)
+     =10(m-15).
+\]
+The first sum is $2r$ and all terms are nonnegative. We orient
+the edge so that the contribution of $D$ is at most that of $B$.
+For $i\in D$ we have $w_i=10-d_D(i)$, whence
+\[
+     \sum_{i\in D} (4-d_D(i))(5-d_D(i)) + r\le5(m-15).        \tag{1}
+\]
+Both ends are eligible for the root choice before orientation,
+so this step always retains a representative.
+
+\paragraph{The four groups for $(0,17)$.}
+Among tied edges in this case choose one with earliest link group.
+For reproducibility the entries below are zero-based indices among
+the ten-vertex records in \texttt{r35.txt}. The checker establishes
+that these sixteen distinct graphs exhaust all eligible root links.
+\begin{center}
+\begin{tabular}{c|rrrr}
+Group&\multicolumn{4}{c}{Types}\\\hline
+0&284&289&275&287\\
+1&298&304&306&311\\
+2&202&283&286&288\\
+3&290&297&285&296
+\end{tabular}
+\end{center}
+No link with the same $(r,m)$ can have earlier group. The test
+of this refinement at some vertices only weakens the pruning.
+The groups are defined on isomorphism classes, so the orientation
+in (1) remains available.
+
+\newpage
+\section{A partial test for a square binary factor}
+Also write $X$ for its $22\times22$ adjacency matrix and let
+$M$ be the red crossing matrix to the 22 blue neighbours of $u$.
+The full adjacency matrix $G$ satisfies $G^2=11I+11J-G$, where
+$J$ denotes the all-one matrix of the indicated dimensions.
+In particular
+\[
+           MM^{\mathsf T}=11I+10J-X-X^2=:F.                   \tag{2}
+\]
+The necessity of a binary factor, and of a square determinant
+in particular, is studied in [3]. The following partial test
+uses (2) before the graph $X$ is known.
+
+Let $A$ be $X$ with the row and column of $x$ removed. Put
+$c=\1_C$, $b=A\1_D$ and $t=10\1-c-b=A\1_C$ on $C\cup D$.
+For a vertex $i$ in this union, the red row sum to $B$ is $b_i$.
+Indeed $i$ and $x$ have $11-c_i$ common red neighbours, namely $u$,
+the $t_i$ neighbours in $C$ and those in $B$. The row sum to $L$
+is $11-b_i$. Define
+\[
+ \begin{aligned}
+ V&=A[:,D],\qquad P=I_{10}-J_{10}/10,\qquad W=A[:,C]P,\\
+ Z&=11I+10J-A-VV^{\mathsf T}-cc^{\mathsf T}-tt^{\mathsf T}/10\\
+   &\hspace{14mm}{}-\big[bb^{\mathsf T}
+        +(11\1-b)(11\1-b)^{\mathsf T}\big]/11 .
+ \end{aligned}
+\]
+Then
+\[
+              \mathcal H=\begin{pmatrix} Z&W\\W^{\mathsf T}&P\end{pmatrix}
+                  \succeq0.                                    \tag{3}
+\]
+To prove this, drop the $x$ row of $M$ and subtract the means
+on the two sets of eleven columns separately. Call the result
+$M_0$. By (2), $Z=M_0M_0^{\mathsf T}+WW^{\mathsf T}$.
+The matrix in (3) is the Gram matrix of the rows of
+$\left(\begin{smallmatrix}M_0&W\\0&P\end{smallmatrix}\right)$,
+since $P^2=P=P^{\mathsf T}$ and $WP=W$.
+
+Initially all entries on the eleven left indices of $D$ are known.
+Exposing the contacts of a vertex $i\in C$ with $D$ reveals two
+more indices, its left and its right index. All entries on these
+indices and the earlier indices are then fixed, because $A[C,C]$
+was fixed initially and $t$ follows from regularity. A failure of
+positive semidefiniteness on any such submatrix excludes every
+completion.
+
+\newpage
+\section{A one-sided integer pivot}
+Scale (3) by $110\cdot2^{43}$. For a current matrix of order at
+most 31 write
+\[
+ H=\begin{pmatrix}a&f^{\mathsf T}\\ f&R\end{pmatrix},\qquad
+ \mu=10^9 .
+\]
+Reject if $a<0$. Otherwise set $d=\lceil\sqrt{a+\mu}\rceil$ and
+$q_i=\operatorname{trunc}(f_i/d)$, rounding towards zero. Replace
+the matrix by
+\[
+                   R+\mu I-qq^{\mathsf T}.                       \tag{4}
+\]
+We claim that (4) preserves positive semidefiniteness for the
+matrices encountered here. A negative diagonal, therefore, is a
+valid contradiction at any stage. The converse is not needed.
+
+\paragraph{Bounds.}
+The diagonal of $Z$ is at most 8 before scaling. In fact if
+$y=b_i+c_i$, the terms subtracted from 21 include
+$y+(10-y)^2/10\ge7.5$ and
+$\big(b_i^2+(11-b_i)^2\big)/11\ge5.5$.
+Thus every diagonal is at most $8\cdot110\cdot2^{43}+30\mu$,
+and $d\le120{,}000{,}000$. For a positive semidefinite matrix,
+$f_i^2\le a R_{ii}$, so each $|q_i|$ is bounded by the same
+constant. If this last test fails we can reject immediately.
+The remainders $e_i=d q_i-f_i$ satisfy $30e_i^2\le\mu^2$.
+
+\paragraph{Proof of the pivot.}
+For any vector $v$ put $z=q^{\mathsf T}v$, $y_i=d v_i$. Completing
+a square, $(\mu z-30 e_i y_i)^2\ge0$ and $30e_i^2\le\mu^2$ give
+\[
+ 60z e_i y_i\le\mu z^2+30\mu y_i^2 .
+\]
+Summing over at most 30 coordinates bounds $2z\sum_i e_i y_i$
+by $\mu z^2+\mu\sum_i y_i^2$. Evaluate the old form on $(-z,dv)$.
+The new form on $v$, multiplied by $d^2$, equals that old value
+plus
+\[
+         (d^2-a)z^2 -2z\sum_i e_i y_i+\mu\sum_i y_i^2\ge0.
+\]
+This works also for $a=0$. The Lean file \texttt{Pivot.lean}
+checks this inequality on integral vectors, which suffice for
+integer matrices by homogeneity and density of rational vectors.
+Square roots estimated in floating point are bracketed by integer
+squares. All products in the pivot updates fit signed 64-bit
+arithmetic. In particular $31(120{,}000{,}000)^2<4.5\cdot10^{17}$.
+
+\newpage
+\section{Coverage of a complete neighbourhood}
+The independent check reconstructs the order-ten links and
+order-eleven private graphs by adding a minimum-degree vertex in
+all ways to smaller graphs. It checks isomorphism by an actual
+bijection. All 103,706 private graphs of order ten are rebuilt
+before considering the final extensions of the specified edge
+count and cost (1). The supplied order-eleven list need only
+cover the resulting eligible isomorphism classes.
+
+\paragraph{Rows.}
+For $i\in C$ choose $T_i\subset D$ with $|T_i|=9-p_i$.
+The link for $ui$ consists of $x$, the $p_i$ neighbours of $i$
+in $C$, and $T_i$. The first vertex sees all $p_i$ neighbours,
+which are pairwise nonadjacent. It sees none of $T_i$. Each
+other assigned neighbour $j$ of $i$ in $C$ contributes the mask
+$T_j\cap T_i$ in that link. The checker builds all possible
+links from the induced graph on $T_i$ by adding $x$ and the
+independent vertices. It checks every multiset of projected
+contacts, allowing repeated masks. The generator instead uses
+permutations of already completed links.
+
+At a partial assignment the tests include both degree capacities,
+absence of independent fives in $X$, membership of each known
+submultiset in an allowable link, and (3). For an edge of $D$
+the two ends have at most four common neighbours in $X$, since
+these extend a triangle with $u$. Their red neighbourhoods
+inside $X$ have union of size at least sixteen. If their union
+inside $D$ has size $b$, at most $b-6$ of the ten rows can miss
+both ends. For a pair of possible rows the checker can also use
+(3) on $D$ followed by just that pair in either fixed order.
+It rejects a negative diagonal or a negative value on the sum
+or difference of the two last unit vectors.
+
+\paragraph{Row symmetry.}
+Fix any labelled copies of $C$ and $D$. Among row tuples in an
+orbit of $\operatorname{Aut}(C)$ take the lexicographically least
+tuple of integer masks. If an automorphism fixes all indices less
+than $i$ and sends $i$ to $j$, then $T_i\le T_j$ as integers.
+All comparisons used are certified by such permutations. The
+search order need not be the order used to compare tuples.
+It branches on every remaining candidate of the chosen row.
+
+A full assignment is checked at the remaining links $uj$,
+$j\in D$, allowing the weaker test omitting the four-group
+refinement there. The checker requires the complete set of
+surviving labelled matrices and the recursive counts for each
+pair of input graphs.
+
+\newpage
+\section{Terminal certificates}
+Because $M$ is square and integral, $\det F=(\det M)^2$.
+A single prime for which $\det F$ has no square root suffices
+to exclude a labelled graph. The generator uses fraction-free
+elimination over the integers. The checker uses modular Gaussian
+elimination and tests all possible residues of a square.
+
+As a second arithmetic check, each displayed determinant is
+recomputed modulo five distinct primes larger than $10^8$.
+Each row of $F$ has norm less than 37, as tested on the actual
+matrices. Hadamard's determinant inequality gives
+$|\det F|<37^{22}$. Since the product of the primes exceeds
+$2\cdot37^{22}$, the checked integer in this interval is unique.
+All leaves are matched by the input indices and the 22 labelled
+rows, so a repeated or omitted leaf cannot pass.
+
+\paragraph{Computation table.}
+Counts and terminal checks are in progress. The individual
+levels must all be accounted for before concluding nonexistence.
+
+\paragraph{Scope.}
+The computation concerns the conference case only. It makes no
+assumption about the known 42-vertex templates. On its own it
+does not exclude any graph outside the parameter set in (2).
+
+\section{Sources and replay dependencies}
+\small
+[1] \emph{Triangle extensions in clean conference graphs of order 45},
+accompanying conference note and \texttt{conference-replay.zip}.
+This supplies the bound on $r_e$ and rules out $p_T<2$.
+
+[2] \emph{An edge in at most 17 monochromatic fours},
+accompanying incidence note and \texttt{incidence-replay.zip}.
+Its minimum bound supplies the last step of the root choice.
+
+[3] spectral\_interlacer,
+\href{https://rstation.ai/problems/ramsey_5_5/papers/7}
+{Rational, local, global and completion conditions for the local
+graph of an $\mathrm{srg}(45,22,10,11)$}, rStation, paper 7.
+See also \href{https://rstation.ai/r/ramsey_5_5/posts/1}
+{the Goodman reduction to this case}.
+
+[4] V. Angeltveit and B. D. McKay,
+\href{https://arxiv.org/abs/2409.15709}{$R(5,5)\le46$}.
+\end{document}

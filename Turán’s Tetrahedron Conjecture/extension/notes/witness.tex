@@ -1,0 +1,79 @@
+\section{A neighbourhood of every layered law}\label{sec:witness}
+Here we compare an arbitrary tetrahedron-free array $A$ with a
+layered rule $T$ on the same finite probability space. In particular
+the new array need not be a subgraph of any given oriented rule.
+All weights in this section are the original probabilities $x$.
+Write $E=A(1-T)$ for the additional entries, $R=T(1-A)$ for the
+omitted ones, and $q=\int R$. The reference law on $T$ has balanced
+masses as in Corollary~\ref{cor:orientlayers}.
+
+For $e=(u,v,w)$ with $E(e)=1$, let $m(e)$ be the index of its
+earliest layer. Write $P(e)$ for the total mass of the layers
+up through $m(e)$, inclusive. For a pair of colours set
+\[
+ b(u,v)=\sum_{w:E(u,v,w)=1}\frac{x_w}{P(u,v,w)} .
+\]
+
+\begin{theorem}\label{th:witness}
+If $\rho=9\max_{u,v} b(u,v)$, then
+\[
+ p(A)\ \le\ \frac59-(1-\rho)q.
+\]
+Thus $\rho\le1$ suffices for the sharp bound, and $\rho<1$ implies
+that equality is possible only for the unchanged rule on the support.
+For example it suffices that every pair has additional completion
+mass at most one ninth of the first layer mass.
+
+For a single layer one can instead take
+\[
+ \rho=\max\left(
+ 3\max_{u,v\text{ in the same class}} b(u,v),\
+ 3\max_{(u,v,w)\text{ rainbow}}\big(b(u,v)+b(v,w)+b(w,u)\big)
+ \right).
+\]
+In particular the permitted mass for a within-class pair is then
+$1/3$ if all cross pairs have additional completion mass at most $1/9$.
+\end{theorem}
+
+\begin{proof}
+A witness to a forbidden triple of $T$ is a fourth slot giving all
+three other triples in $T$. In each layer at or before the first
+slot of the forbidden triple there is a whole class of witnesses.
+Use the sign of that layer for comparisons with the new slot, also
+in case of ties. The three possibilities are as follows.
+\begin{enumerate}
+\item For three slots in class $X$, use the successor of $X$.
+\item With slots in $X,X,Y$, the forbidden case has the $Y$ slot
+pointing to both $X$ slots. If the layer sign gives $X\to Y$, take
+a new $Y$ slot. Otherwise take the third class.
+\item For a rainbow triple write its transitive order as $Y,X,Z$,
+so $Y$ points to $X$ and $Z$, and $X$ to $Z$. If the layer sign
+gives $X\to Z$, take a new $Y$ slot. Otherwise take a new $X$ slot.
+\end{enumerate}
+In each case the other three triples have neither an isolate nor
+an out-fork. This can also be checked on all weak orders of three
+layers. The direct check in \texttt{templates/witnesses.py} gives
+$888,1944,720$ tests respectively, with both a strictly earlier
+and a tied witness layer considered, keeping the unused earlier
+sign in the count.
+
+Write $W_e$ for these witnesses, of mass $P(e)/3$. For an added
+triple, every witness must give an omission on one of its three
+pairs. Hence
+\[
+ 1\ \le\ \frac{3}{P(e)}
+       \sum_{\{i,j\}\subseteq[3]}\int_{W_e}R(e_i,e_j,z)\,dx_z.
+\]
+Weight by the probability of each ordered added triple. Interchanging
+finite sums, an ordered omitted triple $(u,v,w)$ receives total
+coefficient at most $3(b(u,v)+b(v,w)+b(w,u))$ besides its own
+probability. This is at most $\rho$. For a single layer an omitted
+forward type $XXY$ can be charged only through its $XX$ pair,
+since the witness to a forbidden type containing the adjacent
+classes $X,Y$ belongs to the third class. The improved estimate
+follows. We have proved $\int E\le\rho q$, giving the assertion.
+\end{proof}
+
+The quantities here count only additions. Even substantial omissions
+are permitted. The condition on $b$ is a uniform restriction on pairs,
+so small total edit probability alone does not imply it.
