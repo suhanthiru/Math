@@ -71,6 +71,17 @@ def samples():
         require(check(w,(2,3,3),1,2,0)==j,('missed branch',j))
     print('Rational examples for all four outcomes passed.')
 
+def small_outsider():
+    # Only the two sources must be split into nonempty parts. A residual
+    # ten-good case has a larger fourth bundle, but the local lemma does not.
+    for size in (0,1):
+        w=[[10,7,2,2,2,1]+[1]*size+[5],
+           [2,6,4,4,4,0]+[2]*size+[3],
+           [11,1,8,4,4,2]+[1]*size+[1],
+           [0,0,0,0,0,0]+[1]*size+[0]]
+        require(check(w,(2,3,size),1,2,0)==1,'fourth bundle')
+    print('Empty and singleton fourth bundles passed.')
+
 def negatives():
     w=[[10,4,4,1,1,1,0,2,2,3],
        [1,8,0,4,5,4,0,1,1,4],
@@ -140,6 +151,7 @@ def varied(trials=800):
 
 if __name__=='__main__':
     samples()
+    small_outsider()
     negatives()
     perturbed()
     varied()

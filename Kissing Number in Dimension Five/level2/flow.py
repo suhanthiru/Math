@@ -24,6 +24,7 @@ class Block:
         self.f=np.where(self.i==self.j,1.,RT)
         self.e=(self.i==self.j).astype(np.float64)
         self.sl=slice(offset,offset+self.n)
+        self.ri,self.rj,self.nr=self.i,self.j,self.n
         self.U=U.copy()
         self.I=np.eye(len(ids))
     def unpack(self,y):
@@ -47,26 +48,82 @@ class Block:
         R=la.cholesky((self.I+step)[::-1,::-1],lower=True)[::-1,::-1]
         self.U=self.U@R
         self.transform(A,R)
-        return T[self.i,self.j]
+        return T[self.ri,self.rj]
+
+
+class Partitioned(Block):
+    """Restrict directions in a large SOS matrix to small disjoint
+    principal submatrices in whitened coordinates. Keep all diagonal
+    directions. The resulting raw changes are checked without this restriction.
+    """
+    def __init__(self,t,U,m,tile):
+        super().__init__(*t,U,m)
+        assert self.nr==self.dim*(self.dim+1)//2
+        self.parts=[]
+        group=(self.dim+tile-1)//tile
+        pos=0;terms=[]
+        for shift in range(group):
+            ix=np.arange(shift,self.dim,group)
+            q=len(ix)
+            i,j=np.triu_indices(q)
+            u=slice(pos,pos+len(i))
+            self.parts.append((ix,i,j,u))
+            pos+=len(i)
+            terms.append((ix[i],ix[j]))
+        self.i,self.j=np.hstack(terms)
+        self.n=len(self.i)
+        self.f=np.where(self.i==self.j,1.,RT)
+        self.e=(self.i==self.j).astype(np.float64)
+        self.sl=slice(m,m+self.n)
+    def fill(self,A,C):
+        # Explicitly project the sparse polynomial relations into
+        # svec coordinates of the permitted directions.
+        C=C.astype(float).tocsr()
+        U=self.U
+        for s in range(0,self.n,max(8,800000//self.nr)):
+            J=slice(s,min(self.n,s+max(8,800000//self.nr)))
+            a=self.i[J];b=self.j[J]
+            V=U[self.ri[:,None],a]*U[self.rj[:,None],b]
+            V+=U[self.rj[:,None],a]*(U[:,b]*(a!=b))[self.ri]
+            V/=(self.f[J]*self.den)
+            A[:,J]=C@V
+    def transform(self,A,R,initial=False):
+        assert not initial
+        for ix,i,j,u in self.parts:
+            S=R[np.ix_(ix,ix)]
+            V=A[:,u]
+            B=np.zeros((len(A),len(ix),len(ix)))
+            B[:,i,j]=B[:,j,i]=V/self.f[u]
+            B=S.T@(B@S)
+            V[:]=B[:,i,j]*self.f[u]
 
 class Sector:
-    def __init__(self,r0,r1,items,Us,C,col):
+    def __init__(self,r0,r1,items,Us,C,col,tile=0):
         self.r0=r0;self.r1=r1;self.bounds=slice(r0,r1)
-        self.blocks=[];m=0
+        self.blocks=[];m=0;h=0
         self.start=col;self.edge=None
         for t in items:
             key=t[0]
-            b=Block(*t,Us[key],m)
+            b=Partitioned(t,Us[key],m,tile) if tile else Block(*t,Us[key],m)
+            b.rawsl=slice(h,h+b.nr);h+=b.nr
             self.blocks.append(b)
             if key=='edge':self.edge=m
             m+=b.n
         self.width=m
-        self.sl=slice(col,col+m)
+        self.raw_width=h
+        self.sl=slice(col,col+h)
         self.e=np.concatenate([b.e for b in self.blocks])
         self.A=np.empty((r1-r0+2,m),dtype=np.float64)
-        self.A[:2]=C[:2,self.sl].toarray()
-        self.A[2:]=C[2+r0:2+r1,self.sl].toarray()
-        for b in self.blocks:b.transform(self.A[:,b.sl],b.U,True)
+        if tile:
+            self.A[:2]=0.
+            for b in self.blocks:
+                s=slice(col+b.rawsl.start,col+b.rawsl.stop)
+                b.fill(self.A[2:,b.sl],C[2+r0:2+r1,s])
+                if b.dim>90:announce('whitened tiles',b.key,b.nr,b.n)
+        else:
+            self.A[:2]=C[:2,self.sl].toarray()
+            self.A[2:]=C[2+r0:2+r1,self.sl].toarray()
+            for b in self.blocks:b.transform(self.A[:,b.sl],b.U,True)
     def constraints(self):
         return self.A[2:]
     def prepare(self,ratio):
@@ -87,10 +144,10 @@ class Sector:
         return min(spectrum),max(spectrum)
     def update(self,t,x):
         y=x[self.sl]
-        for b in self.blocks:y[b.sl]+=b.update(self.A[:,b.sl],t*b.D)
+        for b in self.blocks:y[b.rawsl]+=b.update(self.A[:,b.sl],t*b.D)
 
 class Program:
-    def __init__(self,d):
+    def __init__(self,d,tile=0):
         self.d=d
         C,blocks,Us,self.first=open_map(d)
         self.C=C.astype(float)
@@ -106,10 +163,10 @@ class Program:
         for k,l,r in [(0,0,self.m),(2,0,21),(3,21,b),(4,b,self.m)]:
             items=[t for t in blocks if group_name(t[0])==k]
             if not items:continue
-            S=Sector(l,r,items,Us,C,col)
+            S=Sector(l,r,items,Us,C,col,tile if k==4 else 0)
             self.sectors.append(S)
-            self.scaling.extend(np.concatenate([np.full(v.n,v.den,dtype=float) for v in S.blocks]))
-            col+=S.width
+            self.scaling.extend(np.concatenate([np.full(v.nr,v.den,dtype=float) for v in S.blocks]))
+            col+=S.raw_width
             announce('sector',k,l,r,'columns',S.width)
         must(col==self.n,'width')
         self.scaling=np.array(self.scaling)
@@ -163,15 +220,15 @@ class Program:
         for S in self.sectors:S.update(a,self.x)
         return n[0],a,low,high
 def main(o):
-    P=Program(o.d)
+    P=Program(o.d,o.tile)
     announce('initial',P.value())
     for k in range(o.steps):
         g,a,l,r=P.advance(o.central,o.step,o.pump,o.growth)
         v,eta,gap,ob,s=P.value()
         announce('iteration',k+1,'value',round(v,12),'eta',format(eta,'.5g'),'residual',format(gap,'.4g'),
                  'gradient',format(g,'.4g'),'step',round(a,4),'spectrum',round(l,3),round(r,3))
-        np.savez(SAVE/(o.name+'.npz'),x=P.x,d=o.d,value=v,iter=k+1)
-        if (k+1)%10==0:np.savez(SAVE/(o.name+'-'+str(k+1)+'.npz'),x=P.x,d=o.d,value=v,iter=k+1)
+        np.savez(SAVE/(o.name+'.npz'),x=P.x,d=o.d,tile=o.tile,value=v,iter=k+1)
+        if (k+1)%10==0:np.savez(SAVE/(o.name+'-'+str(k+1)+'.npz'),x=P.x,d=o.d,tile=o.tile,value=v,iter=k+1)
         if (SAVE/(o.name+'.stop')).exists():break
         if g<1.e-11:break
         if o.rebalance and (k+1)%o.rebalance==0:P.balance()
@@ -180,6 +237,6 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('d',type=int)
     parser.add_argument('name')
-    for key,value in dict(steps=30,central=.35,step=.7,pump=1.e-5,growth=1.2,rebalance=16).items():
+    for key,value in dict(steps=30,tile=0,central=.35,step=.7,pump=1.e-5,growth=1.2,rebalance=16).items():
         parser.add_argument('--'+key,type=type(value),default=value)
     main(parser.parse_args())

@@ -55,7 +55,7 @@ def main():
     run([leanc,'-O2',*objects,*proof,'-o',args.output.absolute()])
     block=[compile_module(mod) for mod in ('Bottom','BottomReplay')]
     run([leanc,'-O2',*objects,*block,'-o',args.bottom_output.absolute()])
-    for mod in ('Dyadic','Restrict','Seven','Wider','Four','Prices'):
+    for mod in ('Dyadic','Restrict','Seven','Wider','Four','Prices','Cross','Fixed'):
         run([lean,'-o',tmp/(mod+'.olean'),mod+'.lean'])
     groups=set()
     for mode,n in [([],87),(['--direct'],173),(['--early'],15)]:

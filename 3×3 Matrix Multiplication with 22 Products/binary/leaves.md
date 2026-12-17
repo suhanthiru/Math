@@ -77,3 +77,19 @@ This gives 196,199,880 choices for 411 and 101,851,041 for 413. They may still i
 
 [leaftrial.rs](leaftrial.rs) first tries the last equation in $J$ or, if a single bit remains, in the corresponding $F_i$. If the relaxed test passes it repeats the equation on each eligible $F_i$ separately. A candidate exterior pair must come from the same basis choice. [leafrun.rs](leafrun.rs) writes a line for every 64 input spaces and stops on any hit. Summaries count grouped fiber solutions as well as individual surviving basis choices.
 
+## Results and replay
+
+| Type | Bases | Batches | Rank-two first choices | Mixed second choices | Balanced second choices | Final tests | Exact successes |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| [411](proofs/flat411.json) | 196,199,880 | 6,706,722 | 2,932,562 | 83,485 | 114,736 | 5,836,420 | 0 |
+| [413](proofs/flat413.json) | 101,851,041 | 4,889,168 | 2,642,524 | 473,757 | 94,743 | 15,891,871 | 0 |
+
+There were three positive results in the relaxation to the batch sum for type 411. Each failed in its own space. Type 413 had none. The final tests include 3,791,708 and 10,964,899 exterior choices, respectively. The complete block records have 762 and 864 rows. The original run for 411 used two segments with a boundary after 43,520 paired spaces. [join411.py](join411.py) checked the boundary and both empty hit files. Replay uses one continuous run for each type.
+
+Use a Python interpreter with assertions and Rust edition 2021. The [checker](leafproof.py) tests all 104,017 representatives on matrix units, including paired rank, and compares the counters and hashes with the [classification record](proofs/leafall.json) and both run records above. The second command regenerates all the data, including the type-248 input. Omit the last option if that file was already obtained from the [rank-14 classification](sixcert.py). The separate [projected test](projected.md) also uses the classification.
+
+~~~
+python -B leafproof.py
+python -B leafproof.py --replay --from-table
+~~~
+

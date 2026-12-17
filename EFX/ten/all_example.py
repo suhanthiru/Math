@@ -2,7 +2,7 @@
 
 Enumerate every ownership word. Evaluate the original deletion inequalities
 on lists of goods, and also count the effect of skipping zero-value goods.
-The output includes the example from page 22 of the note.
+The output includes the example from page 24 of the note.
 """
 import json
 from itertools import product

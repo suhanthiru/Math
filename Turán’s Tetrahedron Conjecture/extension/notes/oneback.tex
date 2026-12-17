@@ -1,0 +1,95 @@
+\section{One backward type with arbitrary links}\label{sec:oneback}
+The charging argument from Section~\ref{sec:receiver} can also be
+used with unequal classes and no fixed graph of missing forward
+pairs. In particular, one can allow a backward type to occur
+even on pairs with forward completions.
+
+\begin{theorem}\label{th:oneback}
+Partition the positive support into classes $A,B,C$ of respective
+masses $a,b,c\le 2/3$, with $a\ge c$. Assume there are no edges
+of types $AAC,ABB,BBB$. All other types, including $BCC$, are
+unrestricted subject to tetrahedron-freeness. Then
+\[
+ p\le\frac59-\frac{(a-b)^2+(b-c)^2+(c-a)^2}{1000}.
+\]
+Equality at $5/9$ requires the full cyclic construction with equal
+class masses.
+\end{theorem}
+
+We first give a version without any assumption on which types are
+absent. Integrals below use the original weights, without rescaling
+the measure of a class. Write $M_X$ for the accepted mass on $X^3$,
+and $R_{XXY}$ for the omitted mass on $X\times X\times Y$. For
+fixed $z\in A$ put
+\[
+ G_{ij}=1-A(z,i,j)\quad(i,j\in C),\qquad
+ D_{iv}=1-A(z,i,v)\quad(i\in C,\ v\in B).
+\]
+The same letter $A$ denotes the class and, with arguments, the array.
+Write
+\[
+ d_i=\int_C G_{ij}\,dj,\quad e_z=\int_C d_i\,di,\quad
+ F_z=\int_{C\times B}D,\quad
+ L_z=\int_{C^2}G_{ij}\min(d_i,d_j)\,di\,dj,\quad
+ U_z=\int_B\left(\int_C D_{iv}\,di\right)^2dv .
+\]
+Put $P_{CCB}=\int_{C^2\times B}A$. The following estimate holds at
+every $z\in A$ and uses only the four-slot constraints.
+\begin{equation}\label{eq:trade}
+ P_{CCB}+M_C/3\ \le\
+      c(e_z+2F_z)+R_{BBC}-U_z-L_z/6.
+\end{equation}
+In particular the two loss terms satisfy
+$2cL_z\ge e_z^2$ and $bU_z\ge F_z^2$.
+
+\begin{proof}
+Put $\ell_i=\int_{B^2}(1-A(i,v,w))\,dv\,dw$ and
+$s_{ij}=\int_B A(i,j,v)\,dv$. Two members of $B$ completing $ij$
+force at least one omitted triple with their pair and $i$ or $j$.
+Thus $s_{ij}^2\le\ell_i+\ell_j$. On a marked pair $G_{ij}=1$
+set $r=\max(d_i,d_j)>0$. The square $(r-s_{ij})^2\ge0$ gives
+\[
+ 2s_{ij}\le r+\frac{\ell_i}{d_i}+\frac{\ell_j}{d_j}.
+\]
+Write $W=\int_C d_i^2\,di$. Integration on marked pairs gives
+$\int_{C^2} G_{ij}s_{ij}\le W-L_z/2+R_{BBC}$.
+On an unmarked pair a completion in $B$ needs at least one of the
+two corresponding entries of $D$. Taking the union over all pairs
+gives an upper bound $2cF_z-U_z$ for this part. Finally every
+accepted triple in $C$ contains a marked pair by adjoining $z$.
+Inclusion-exclusion gives $M_C\le 3ce_z-3W+T$, where the triangle
+mass $T$ of $G$ is at most $L_z$. Adding proves \eqref{eq:trade}.
+For the first loss bound use Cauchy--Schwarz on marked pairs and
+$1/\min(d_i,d_j)\le1/d_i+1/d_j$. The second is immediate by the
+same inequality on $B$. All four-slot arguments include repeated
+colours.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:oneback}]
+If $a=0$ then $c=0$, inconsistent with $b\le2/3$. Average
+\eqref{eq:trade} over $z\in A$ with its conditional law. The
+first term on the right has mean $(c/a)(R_{CCA}+2R_{ABC})$, where
+$R_{ABC}$ is the omitted mass on $A\times B\times C$. Since $a\ge c$,
+\[
+ P_{CCB}+M_C/3-R_{BBC}-R_{CCA}-2R_{ABC}
+              \le -\mathbb E_{z\mid A}(U_z+L_z/6).
+\]
+The left hand side accounts for all changes from the cyclic
+construction, divided by three, except for $M_A/3-R_{AAB}$.
+The latter is at most $U(a,b)/3$ in the notation of
+Section~\ref{sec:palette}. Apply its scalar bound, which even
+allows the other two nonnegative $U$ terms. Equality at $5/9$
+forces equal masses. The two loss bounds then force all $CCA$
+and $ABC$ triples to be present. They exclude every $BCC$ by
+adjoining any member of $A$. The equality case of
+Theorem~\ref{th:palette} completes the proof.
+\end{proof}
+
+The proof of \eqref{eq:trade} also explains exactly what remains if
+$BBB$ edges are permitted. With the two other exclusions unchanged
+the upper bound increases by at most
+$M_B-3\mathbb E_{z\mid A}(U_z+L_z/6)$, before using any slack in
+the scalar bound. The individual pair calculation is the one in
+\texttt{lean/Receiver.lean}. The check \texttt{templates/bridge.py}
+tests the charged part on $5536$ integer-weighted choices, with the
+backward set taken as large as the two missing links permit.

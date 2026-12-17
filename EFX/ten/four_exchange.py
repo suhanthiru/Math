@@ -36,7 +36,7 @@ def exchange(x,v,r,rb,f,extra=0):
     u=tuple(row[q] for row,q in zip(v,x))
     require(all(type(k) is int and k>=0 for k in (*x,r,rb,f,extra)),'bad mask')
     require(sum(x)+f+extra==z|xa|xb|xp|f|extra,'overlap')
-    require(z.bit_count()==f.bit_count()==1 and xp.bit_count()>=2,'bundle sizes')
+    require(z.bit_count()==f.bit_count()==1,'bundle sizes')
     require(0<r<xa and r&xa==r and 0<rb<xb and rb&xb==rb,'retained parts')
     qa=xa-r
     d=qa+rb

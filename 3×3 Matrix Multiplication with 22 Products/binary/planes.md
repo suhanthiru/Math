@@ -2,7 +2,7 @@
 
 All statements concern $\mathbb F_2$. Use [the binary hypotheses](README.md) and let a plane mean a three-dimensional vector subspace $Y$ of one matrix factor. Write $a$ for the center in that factor. Count occurrences among the 23 products, including the two copies of $a$.
 
-**Result.** A plane $Y$ through $a$ cannot contain six occurrences if its type is 414, 416, 427, 428 or 432. There are no hypotheses on the other two modes. The search uses the rank and line bounds in the main note and enumerates the entire quotient. It makes no use of the catalogue of full algorithms.
+**Result.** Every plane $Y$ through $a$ contains at most five occurrences. This page treats types 414, 416, 427, 428 and 432. The [two remaining cases](leaves.md) cover types 411 and 413. There are no hypotheses on the other two modes. The search uses the rank and line bounds in the main note and enumerates the entire quotient. It makes no use of the catalogue of full algorithms.
 
 All planes other than the row and column spaces of type 410 have quotient lower bound at least 17. For type 410 the [row calculation](rows.md) already excludes six. Thus a plane with six occurrences must have quotient rank exactly 17, with seventeen exterior products giving an optimal decomposition.
 
@@ -99,5 +99,7 @@ The profile count was 906 labeled, 139 canonical. Of these 77 were successful on
 
 In the [428 run](proofs/flat428.json) there were 21,272 choices for the first functional and 27,168 mixed choices after the second. The test for the last functional failed 326,016 times with an interior transverse term and 1,721,592 times with an exterior one, accounting for all choices.
 
-These results leave only type 411 or 413 if six occurrences lie in a plane through a center. A hypothetical collision need not have any such plane.
+### Consequence for the quotient by the center
+
+The [remaining two types](leaves.md) also have no lift, after checking 298,050,921 choices of reduced bases. This gives the five-occurrence bound through any center. Thus, of the 21 projected first factors modulo $a$, at most one value can occur twice. Indeed, two distinct doubled values would span a plane together with $a$, containing six occurrences. A line $L$ through $a$ containing four occurrences has **nineteen distinct exterior first factors modulo $L$**. Any equality would again give six occurrences in a plane through $a$. These conclusions apply in every mode. A plane missing the center but containing the transverse factor is a different case.
 

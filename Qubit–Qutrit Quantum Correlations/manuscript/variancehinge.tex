@@ -1,0 +1,99 @@
+\begin{lemma}[Two contractions]\label{lem:varhinge}
+The first inequality in \eqref{eq:vargap} and both inequalities
+in \eqref{eq:varloss} hold for finite measurements on any finite
+Bob. If Bob is a qutrit with two mutually unbiased bases, then
+\[
+              2L_X\ge(V_{XQ}+V_{XR})/\sqrt{8/3}-V_{XR}.
+\]
+\end{lemma}
+\begin{proof}
+Let $\Delta_X$ be Alice's pinching, which deletes the off-diagonal
+blocks in her $X$ basis. Data processing for
+$D(\rho\Vert\Delta_X\rho)$ under Bob's measurement $Q$ gives
+\[
+       I(A:B)-I(X:B)\ge I(A:Q)-I(X:Q).
+\]
+Indeed before and after the measurement we subtract the same
+$D(\alpha\Vert\Delta_X\alpha)$ from the pinching cost. This
+proves the crossed inequality. An arbitrary measurement with
+effects $E_i$ can be implemented by the isometry
+$v\mapsto\sum_i |i\rangle\otimes\sqrt{E_i}v$ followed by
+pinching the outcome register and discarding the other factor.
+Discarding a factor does not increase $D$, since one can
+replace it by a maximally mixed state by averaging conjugations
+by cyclic shifts and diagonal phases. Isometries preserve $D$
+on the support.
+
+Here are details of a useful formula for a binary input,
+in the spirit of the positive-part representations
+in~\cite{frenkel,ht}. Write
+\[
+ W=\Tr_A[(X\otimes I)\rho],\qquad x=\Tr W,\qquad
+ k(t)=\Tr(W-t\beta)_+-(x-t)_+ .
+\]
+The subnormalized blocks for $X$ are $(\beta\pm W)/2$,
+so $-\beta\preceq W\preceq\beta$. For a measurement $M$ use
+$k_M$ with $W,\beta$ replaced by the lists $\Tr WE_i,\Tr\beta E_i$.
+These functions vanish outside $[-1,1]$. We claim
+\begin{equation}\label{eq:varint}
+ I(X:B)=\int_{-1}^1\frac{k(t)}{1-t^2}\,dt,\qquad
+ I(X:M)=\int_{-1}^1\frac{k_M(t)}{1-t^2}\,dt.
+\end{equation}
+For a direct proof, the convex function $\Tr(W-t\beta)_+$
+is the maximum of $\Tr E(W-t\beta)$ over $0\preceq E\preceq I$.
+Its right derivative plus one is a distribution function on
+$[-1,1]$. If $U_0$ has that law, integration from one gives
+$\mathbb E(U_0-t)_+=\Tr(W-t\beta)_+$, so $\mathbb E U_0=x$.
+For $a>0$ put $T_a=(aI+\beta)^{-1/2}W(aI+\beta)^{-1/2}$.
+For even $n\ge2$,
+\[
+        \int_0^\infty\Tr T_a^n\,da
+             =\frac{\mathbb E U_0^n}{n-1}.
+\]
+Indeed for $t>0$ the count of eigenvalues of $T_a$ above
+$t$ equals the positive eigenvalue count of $W-t\beta-taI$,
+by congruence. Integrate that count first in $a$ to get
+$\Tr(W-t\beta)_+/t$, then against $nt^{n-1}\,dt$. The
+positive eigenvalues contribute $\mathbb E(U_0)_+^n/(n-1)$.
+Negating $W$ deals with the others, since the trace gives the
+corresponding identity for $\mathbb E(t-U_0)_+$.
+
+With $F(B)=\Tr B\log B$, integration of the scalar logarithms
+of the eigenvalues gives
+\begin{align*}
+ \tfrac12[F(\beta+W)+F(\beta-W)]-F(\beta)
+   &=-\tfrac12\int_0^\infty\log\det(I-T_a^2)\,da\\
+   &=\sum_{n\ge2,\ n\ {\rm even}}\frac{\mathbb E U_0^n}{n(n-1)}
+     =\mathbb E f(U_0).
+\end{align*}
+For the first equality integrate to a common cutoff. The trace
+terms at infinity cancel, and the determinant ratio is the
+product of $\det(I\pm T_a)$. The eigenvalues of $T_a$ have
+modulus below one, so monotone convergence justifies the
+series. Entropy of the two blocks now gives
+$I(X:B)=\mathbb E f(U_0)-f(x)$. The integral Taylor remainder
+with $f''(t)=1/(1-t^2)$ gives \eqref{eq:varint}, first for
+$f(\lambda t)$ with $0<\lambda<1$ and then by monotone
+convergence of the curvatures. The same proof applies to lists.
+
+Since $0\le k_M\le k$ by the variational formula, we may
+lower the weight to one in the difference for $L_X$. Also
+$2\int_{-1}^1 k_M(t)\,dt=V_{XM}$ by integrating the hinges.
+This proves \eqref{eq:varloss}.
+
+For the extra conclusion put $H=W-t\beta$. By reversing sign
+if necessary assume $\Tr H\ge0$. Each hinge difference is the
+smaller of the positive and negative masses, unchanged by this
+reversal. Reduce the positive part of $H$ proportionally until
+the matrix is traceless. Its negative mass $k$ is unchanged,
+and the negative masses of its measured diagonals can only grow.
+For a traceless triple the negative mass equals the largest
+absolute entry. Thus the new sum for $Q,R$ is a pairing of
+the traceless matrix with $\pm P_q\pm P_r$ for some two rays
+$q,r$ from the two bases. The pairing is at most $k$ times
+the spectral diameter of the signed sum. Equal signs give
+diameter $1+1/\sqrt3$ and opposite signs give $2\sqrt{2/3}$
+by diagonalizing on their plane. Consequently
+$k_Q+k_R\le\sqrt{8/3}\,k$ pointwise. Integration with unit
+weight finishes the proof.
+\end{proof}

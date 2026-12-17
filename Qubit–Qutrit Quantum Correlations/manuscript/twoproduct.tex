@@ -1,0 +1,183 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=.94in,bottom=.98in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,xcolor}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,allcolors=teal!60!black,
+ pdftitle={Two product terms and a sharp variance penalty},
+ pdfsubject={Complementary quantum correlations for a qubit and a qutrit},
+ bookmarksnumbered=true,bookmarksopen=false]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dx}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{1.5pt}
+\setcounter{tocdepth}{1}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\VarianceNote}{1}
+\title{\vspace{-2em}\textbf{Complementary quantum correlations\\ for two product terms}\\[4pt]
+\large A sharp variance bound and its qubit--qutrit application}
+\author{\small Research manuscript \enspace$\cdot$\enspace Draft for independent verification}
+\date{\small 16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the complementary quantum correlations inequality
+holds for every mixture of two product states in dimension
+$2\times3$. We allow arbitrary weights and mixed local factors,
+including noncommuting factors on both sides. More generally it
+suffices that the conditional qubit biases from two qutrit
+measurements lie on a single line. Our proof gives a margin in
+terms of the measured variances and a test that tolerates deviations
+from that line. For a qubit with an arbitrary finite partner we
+determine the optimal additive penalty proportional to the smaller
+variance. Dimension four on the partner side suffices for sharpness.
+\end{abstract}
+\section{Problem and scope}\label{sec:intro}
+For a state $\rho$ with marginals $\alpha=\rho_A,\ \beta=\rho_B$
+write $S(\rho)=-\operatorname{Tr}\rho\log\rho$. Denote the Shannon
+entropy by $H$, use natural logarithms throughout, and set
+$0\log0=0$. For two orthonormal bases on a space of dimension $d$,
+mutual unbiasedness means that every squared cross overlap is $1/d$.
+Each party has an ordered pair of such bases. Label Alice's settings
+$Z,X$ and Bob's $Q,R$, respectively. The complementary quantum
+correlations (CQC) question of Schneeloch, Broadbent and
+Howell~\cite{sbh} asks whether
+\begin{equation}\label{eq:CQC}
+ G=I(A:B)_\rho-I_Q-I_R\ \ge\ 0,\qquad
+ I(A:B)_\rho=S(\alpha)+S(\beta)-S(\rho).
+\end{equation}
+Here $I_Q=I(Z:Q)$ and $I_R=I(X:R)$. For example, $I_Q$ is the
+row entropy plus the column entropy minus the joint entropy of
+$p_{ij}=\operatorname{Tr}\rho(P_{z_i}\otimes P_{q_j})$, where
+$P_v=|v\rangle\langle v|$. Measuring just one party leaves a
+classical--quantum state. We use $I(A:Q)$ and $I(Z:B)$ for the
+mutual informations of such states. The entropy of a direct sum
+$\bigoplus_i p_i\tau_i$ is $H(p)+\sum_i p_i S(\tau_i)$, directly
+from its eigenvalues.
+
+\paragraph{Position in the dimension classification.}
+If a dimension is one, all terms vanish. Wang, Wang and Chen prove
+CQC for two qubits~\cite{wwc} and give equal-dimension
+counterexamples for $d\ge3$~\cite{wwcneg}. Zhang and Qian~\cite{zq}
+give violations for every pair with both dimensions at least three,
+and for $2\times n$ with $n\ge4$, up to exchange. This classification
+concerns validity for all states and all choices of bases. One
+violating choice suffices to exclude a dimension pair. In their
+Section V, the $2\times5$ case uses a separate full-rank numerical
+certificate. Their Section XI singles out $2\times3$.
+
+For any finite Bob and arbitrary finite-outcome Bob POVMs, Theorem VI.1
+of~\cite{zq} suffices if either of Alice's two complementary rank-one
+readouts is fair. For a qutrit, Corollary VII.6 gives $G>1/32$ nat
+for equal weights on $|0,u\rangle$ and $|+,v\rangle$, $u\perp v$,
+when the qubit readouts are the corresponding Pauli measurements.
+An anonymous candidate manuscript~\cite{ep} reports the sharp bound
+$8/3$ for the sum of triangular discriminations on an orthonormal
+qutrit pair and a gap of at least $0.1005$ nat for that equal mixture.
+The question for arbitrary qubit--qutrit states remains open here.
+
+\begin{theorem}[Two product terms]\label{thm:shortline}
+Let $\tau_i$ be density matrices on $\mathbb C^2$ and $\eta_i$
+density matrices on $\mathbb C^3$. Then for all $0\le p\le1$ and
+any allowed pairs of bases,
+\[
+ \rho=p\tau_0\otimes\eta_0+(1-p)\tau_1\otimes\eta_1
+ \quad\Longrightarrow\quad G\ge0.
+\]
+If both measured informations are positive the gap is strict.
+\end{theorem}
+In particular the states $|0,u\rangle$ and $|+,v\rangle$
+are allowed with any overlap between $u$ and $v$, even if Alice's
+two measurement bases are unrelated to the two qubit signals.
+All separable states of rank at most two are included. To see
+the last assertion, choose two pure product terms in a separable
+decomposition spanning the range in rank two. If they share
+a local ray every vector in the range shares it, giving a product.
+Otherwise a combination with both coefficients nonzero has
+Schmidt rank two, by using the two factors on either side as
+local bases. Positivity puts every term of the decomposition in
+the range. Only the two original product rays can occur.
+
+\paragraph{Method.}
+We compare the cost of using both qubit readings on a single
+ensemble with the information lost by measuring Bob. Each
+comparison is quadratic in the relevant conditional biases.
+Theorem~\ref{thm:shortline} follows from Corollary~\ref{cor:varshort}
+at the end. The qutrit step needs only the spectral diameters
+of the sums and differences of two rank-one projections. We do
+not use a classification of qutrit states or a numerical search.
+
+\paragraph{Fixed bases.}
+Let $F_d$ have entries $d^{-1/2}e^{2\pi i jk/d}$ for
+$0\le j,k<d$. Map the first basis to the standard basis by a local
+unitary. The matrix of the second has equal entry moduli. Adjust
+row phases, which preserve the first basis rays, and column phases,
+which do not affect projectors, until the first row and column are
+positive. After multiplying by $\sqrt d$, each remaining row sums
+to zero by orthogonality. For $d=2$ this forces $(1,-1)$. For
+$d=3$ the two other entries are the two nontrivial cube roots of
+unity, since two unit complex numbers summing to $-1$ have real
+part $-1/2$ each. The two rows must be distinct. Thus, up to
+permutations, the pair is standard/Fourier. This reduction acts
+separately on each party, and the corresponding unitary conjugation
+of the state is a bijection preserving its three entropies.
+Relabeling rows or columns preserves classical mutual information.
+In particular we may use Pauli $Z,X$ and the qutrit standard and
+Fourier bases. We write $Y$ for the remaining Pauli matrix, with
+$ZX=iY$.
+
+\input{entropyfacts}
+
+\input{variance}
+
+\paragraph{Reproduction.}
+All calculations in this note can be checked using the displayed
+formulas. The optional script \path{src/check_variance.py} verifies
+the decimal brackets, slope signs and rounded variance tests by
+integer and rational arithmetic. Run \texttt{python src/check\_variance.py}
+at the root of the accompanying files with Python 3.11 or later.
+The additional qutrit checks at the end of the script concern
+a stronger projection estimate in the longer manuscript. No part
+of this proof depends on an optimizer or on the longer text.
+
+\begin{thebibliography}{99}
+\bibitem{sbh} J. Schneeloch, C. J. Broadbent and J. C. Howell,
+Uncertainty relation for mutual information,
+\emph{Phys. Rev. A} \textbf{90}, 062119 (2014).
+\arx{1404.6496}.
+\bibitem{wwc} J. Wang, Q. Wang and K. Chen,
+Complementary quantum correlations are universal for qubits
+(2026). \arx{2608.04916v1}.
+\bibitem{wwcneg} J. Wang, Q. Wang and K. Chen,
+When complementary measurements count the same classical bit twice:
+Counterexamples to CQC, ECQC, and complementarity-based certification
+(2026). \arx{2608.03828v3}.
+\bibitem{zq} T. Zhang and L. Qian,
+The complementary quantum correlations conjecture:
+Counterexamples and sufficient conditions (2026).
+\arx{2608.14806v4}.
+\bibitem{ep} Anonymous, Sharp qutrit discrimination and unavoidable
+correlation overcounting for complementary measurements,
+Evidence Press, candidate manuscript (2026).
+\dx{10.5281/zenodo.23933731}.
+\bibitem{frenkel} P. E. Frenkel, Integral formula for quantum
+relative entropy implies data processing inequality,
+\emph{Quantum} \textbf{7}, 1102 (2023). \arx{2208.12194}.
+\bibitem{ht} C. Hirche and M. Tomamichel, Quantum R\'enyi and
+$f$-divergences from integral representations,
+\emph{Commun. Math. Phys.} \textbf{405}, 208 (2024).
+\arx{2306.12343}.
+\end{thebibliography}
+\end{document}

@@ -69,8 +69,8 @@ Total &142&55&87\\
 Each residual case has a finite refutation by explicit competing
 allocations, weighted sums of comparisons and Boolean unit propagation.
 The proof files can be checked without an optimization or satisfiability
-solver. Page 10 gives a shorter proof with more files. Pages 11--20 add
-exchanges and a theorem about small goods. Pages 21--25 cover
+solver. Page 10 gives a shorter proof with more files. Pages 11--22 add
+exchanges and a theorem about small goods. Pages 23--27 cover
 construction, an example, formalization and replay.
 
 \head{Relation to earlier work}
@@ -565,7 +565,7 @@ The same contradiction applies. No assumption about how many
 claims can share the free good is needed in this argument.
 
 \topic{Reproduction.}
-In addition to the 87-case check on page 25, run
+In addition to the 87-case check on page 27, run
 \begin{quote}\small
 \verb|python -I -S earlier.py| \quad and \quad
 \verb|python -I -S pure.py --direct|.
@@ -802,7 +802,7 @@ all nine residual cases
 \texttt{T1323s011x}\quad\texttt{T1332s011x}\quad\texttt{T1332s012x}\\
 \texttt{T1332s022x}\quad\texttt{T1422s011x}\quad\texttt{T1422s021x}.
 \end{center}
-Of the 57,624 names on page 21, exactly 48,684 have this form.
+Of the 57,624 names on page 23, exactly 48,684 have this form.
 Ties can be perturbed toward the prescribed favorites. The separate
 proof uses 78 files with 1,260,486 records, checked by
 \code{paired\_first.py --verify}.
@@ -991,62 +991,190 @@ $T_i$ & $U_i$ & Individual values in row $i$ & $\theta_i$ & $v_i(T_i)$ & $v_i(U_
 Every required low set meets its bound. The first row has $u_1=3$.
 
 \newpage
-\parthead{19 \quad VARYING PRIORITY}{Consequences for the ten-good cases}
+\parthead{19 \quad VARYING PRIORITY}{Comparing maxima with the same first agent}
 
 \topic{Corollary 13.}
-Fix the first agent $p$. As on page 17, choose each other agent $a$
-in turn for second priority. In each order suppose the last three
-agents form a cycle
+Fix the first agent $p$. For each of the three other agents $i$, put
+$i$ second and choose any order of the last two. At a maximum, suppose
+in every choice the last three form a cycle
 \[
-                    s\free{f}a\free{f}b\longrightarrow s,
+                    s\free{f}i\free{f}b\longrightarrow s,
         \qquad X_s=\{z\}.
 \]
-Here $a,b$ are sources and the claims are as in Lemma 2.
-No size restriction on their old bundles or unused parts is imposed.
-At most one choice can have $|P_b|\ge3$. If it does, $|P_b|=3$
-and in the other two choices $a$ holds four goods.
+Here $i,b$ are sources with claims as in Lemma 2. At most one choice can
+have $|P_b|\ge3$. If it does, $|P_b|=3$ and in the other two choices
+$i$ holds four goods.
 
 \emph{Proof.}
-As before $X_p$ is fixed. It has at least two goods by Lemma 5. Each
-of $s,b$ has $z$ as its favorite, even when the goods of $p$ are
-included. Thus $z$ is common to the three choices and $L=G\lessg
-(X_p\cup\{z\})$ has size at most seven. Put
+By genericity the bundle $P=X_p$ is fixed. It has at least two goods by
+Lemma 5. Agents $s,b$ share the global favorite $z$ by old \ef{} and
+the bound on the free good. Thus $z$ is the same across the three
+choices, since the pairs of agents overlap. On
+$L=G\lessg(P\cup\{z\})$, of size at most seven, put
 \[
-         T_a=X_a,\qquad U_a=P_b,\qquad D_a=Q_b,\qquad
-         \theta_a=v_a(z).
+         T_i=X_i,\qquad U_i=P_b,\qquad D_i=Q_b,\qquad
+         \theta_i=v_i(z).
 \]
-As on page 17 both sets are high for $a$, and $T_a$ is low for the
-other two. Every subset of $X_b\cup\{f\}$ of size at most $|P_b|$
-is safe by minimality. None can improve $b$ or $s$ by the path
-$b\to s$, so it is low for both. Apply Lemma 12.\hfill$\square$
+In row $i$ we have $v_i(U_i)>v_i(T_i)>\theta_i$. An old edge
+$i\to s$ would give an improving rotation with the claim into $i$.
+Each other row among the three values $T_i$ below its threshold.
+Every subset of $X_b\cup\{f\}$ of size at most $|U_i|$ is safe by
+minimality. None can improve $b$ or $s$ by the path $b\to s$, so
+each is low for both. Apply Lemma 12.\hfill$\square$
 
-\topic{Choosing an order.}
-For fixed $p$ there is a choice of second agent that avoids all five
-cases
-\begin{center}\small
-\texttt{T1233s012x}\quad\texttt{T1242s012x}\quad\texttt{T1242s013x}\\
-\texttt{T1332s012x}\quad\texttt{T1332s022x}
-\end{center}
-with $p$ outside the cycle and $a$ second, for either order of the last
-two agents. Otherwise choose one offending order for each $a$.
-Moreover, if all three cycles occur and one has a large parcel,
-the other two are \code{T1422s011x} or \code{T1422s021x}. Tag 3
-at the four-good source would allow (4).
+\topic{Why count alone is insufficient.}
+The script \code{wider.py} enumerates the partitions and tests covers
+by one or two low sets. Positive integer examples for both exceptional
+size lists show that the bound of one in Lemma 12 is sharp under its
+abstract hypotheses. They make no assertion about attainable maxima.
+\code{Wider.lean} checks the implications of (7) for sizes and the
+final two-triple contradiction.
 
-\topic{Limits of the counting argument.}
-The script \code{wider.py} independently enumerates the partitions and
-tests covers by one or two low sets. It supplies positive integer examples
-for both exceptional size lists, with the exceptional row of sizes
-$(2,3,2)$ or $(3,3,1)$. Thus the bound of one in Lemma 12 is sharp
-under its abstract hypotheses. The examples concern those inequalities
-alone. They make no assertion that such maxima occur in an allocation
-problem. \code{Wider.lean} checks the numerical implications of (7) and
-the final contradiction using the two low triples.
+\topic{Using just two choices.}
+For the next two pages consider any two such cycles on the last
+three agents with distinct middle agents $i,k$. They need not yet
+be second in priority. Write $j$ for the third agent. The same $P,z,L$
+and the high and low bounds above apply to the two decompositions.
+In each row $r\in\{i,j,k\}$ we have $\delta_r(P)\le v_r(z)$, since
+in at least one maximum $r$ is $s$ or $b$. Agent $p$ tolerates all
+deletions of $U_i,T_i,U_k,T_k$ at $v_p(P)$.
+
+\topic{Without a size bound.}
+These last observations hold for any number of goods, even with more
+than one spare. Use the same label for both claims in each cycle.
+Now $z$ is the common favorite of $s,b$ on $G\lessg P$, enough to
+identify it across the two maxima. Put any further spares into $D_i$.
+The sets $T_i,U_i$ are still high for $i$ and low for $j,k$. The
+bounds on all small subsets of $L\lessg T_i$ will only be used
+when there is exactly one spare.
+
+In fact each of $T_i,U_i$ must meet both $T_k,U_k$. Given a disjoint
+pair, give its two members to $i,k$ respectively, keep $P$ and give
+$z$ to $j$. The high and low bounds and safety for $p$ give \ef{}.
+Agent $i$ keeps its old value or gains, $j$ cannot lose and $k$
+strictly improves from the maximum indexed by $i$.
 
 \newpage
-\parthead{20 \quad INDEPENDENT EXTENSION}{Adjoining four small goods}
+\parthead{20 \quad VARYING PRIORITY}{A swap between two maxima}
 
-\topic{Theorem 14 (computer-assisted).}
+\topic{Lemma 14.}
+Under the two-choice assumptions on page 19, if $i$ is second in
+its order then $|U_i|\ne 2$. There is no size bound on $P$ or $L$
+needed for this swap.
+
+\emph{Proof.}
+Suppose $U=U_i$ is a pair. Give $U$ to $i$ throughout, a strict gain.
+We will keep $P$ at $p$ or improve $p$, contradicting maximality.
+The bundles $V=T_k,W=U_k$ are disjoint, high in row $k$, low in rows
+$i,j$, and have deletions tolerated by $p$. If one misses $U$,
+give it to $k$ and give $z$ to $j$, keeping $p$ fixed. The high and
+low bounds give every deletion test.
+
+Thus each meets $U$ in one good. Write $U=\{x,y\}$ with
+$v_k(x)\le v_k(y)$ and name the two high sets so $x\in V$.
+Let $M=V\lessg\{x\}$, and put $Y=(V\cup W)\lessg U$. We have
+\[
+      v_k(M)>v_k(y)=\delta_k(U),\qquad
+      v_k(Y)>v_k(z),\qquad v_i(Y)<v_i(z).
+\]
+Indeed $v_k(V)>v_k(z)\ge v_k(U)$. For the other comparisons
+subtract the value of $U$ from the sum of the two disjoint sets.
+
+Put $c=\min\{v_k(P),v_k(z)\}\ge\delta_k(P)$.
+If $v_k(M)\ge c$ give $M$ to $k$, $z$ to $j$ and keep $P$.
+This works since $M\subset V$. Otherwise
+\[
+                  c>v_k(M)>\delta_k(U).
+\]
+Choose an inclusion-minimal subset $Z$ of $Y$ preferred by at least
+one of $p,j,k$ at thresholds $v_p(P),v_j(z),c$, respectively.
+Such a subset exists by the bound on $v_k(Y)$. Choose one preferring
+agent and allocate as follows.
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Preferring agent & $p$ & $i$ & $j$ & $k$\\
+\midrule
+$k$ & $P$ & $U$ & $z$ & $Z$\\
+$j$ & $P$ & $U$ & $Z$ & $z$\\
+$p$ & $Z$ & $U$ & $z$ & $P$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Everyone attains the indicated thresholds since $v_k(P),v_k(z)\ge c$.
+They cover all deletions of $P,U,z,Z$ by construction. Agent $i$
+covers $Y$ and all deletions of $P$. This proves the contradiction.
+The third line handles a possible objection from the first agent.
+\hfill$\square$
+
+The statements \code{Ten.Four.paired\_switch} and
+\code{Ten.Four.lower\_leftover} in \code{Cross.lean} and
+\code{Fixed.lean} verify this swap and its variant on the next page.
+
+\newpage
+\parthead{21 \quad VARYING PRIORITY}{Only one possible middle agent}
+
+\topic{Theorem 15.}
+In the ten-good reduction, fix the first agent $p$ and vary the
+priority of the last three arbitrarily. Among all resulting maxima,
+at most one agent $i$ can occur in a residual cycle on the last three
+of the form $s\free{f}i\free{f}b\to s$ with $X_s=\{z\}$.
+In particular at least two choices of the second agent avoid all nine
+patterns on page 15 with $p$ outside and $i$ second, for both final orders.
+
+\emph{Proof.}
+Suppose two choices of middle agent $i,k$ occur.
+Use the notation on page 19. We first show that each must be second
+in its own maximum. For the cycle at $i$ use the definitions of
+pages 13--14 with $a=i$, $X_p=P$. We have $\delta_i(P)\le v_i(z)$.
+
+If $\delta_i(P)\le v_i(B)$ use line one with $W=P$. Otherwise form
+$H\subseteq D$ as on page 14. It is eligible. If $p$ prefers $H$ to
+$P$, give $(P_i,P,z,H)$ to $(s,i,b,p)$. Agent $i$ covers $P_i$ and $H$
+since $v_i(P)\ge\delta_i(P)>v_i(B)$. The other tests follow from
+eligibility and safety. If $p$ does not prefer $H$, then $b$ prefers
+$H$ to $z$. Give $(P_i,z,H,P)$ to $(s,i,b,p)$. This works since
+$v_i(z)\ge\delta_i(P)>v_i(B)$. In every case $p$ keeps its bundle
+or improves, and $s,b$ improve. Thus $i$ must be second. The same
+holds for $k$. See \code{Ten.Four.earlier\_second} for the exchanges.
+
+By Lemma 14 both $U_i,U_k$ have size at least three. The two-row
+argument (7) forces $|L|=7$, $|T_i|=|T_k|=|U_i|=|U_k|=3$.
+Indeed a larger $U$ leaves at most three places outside it, impossible
+by (7). With both of size three, (7) forces $|D_i|=|D_k|=1$.
+Write $D_r=\{d_r\}$. Then $d_k\in T_i$ and $d_i\in T_k$ as on page 16.
+
+Interchange $i,k$ if necessary so $v_p(d_i)\le v_p(d_k)$. Put
+\[
+   Y=(T_i\lessg\{d_k\})\cup\{d_i\}=(T_k\cup U_k)\lessg U_i.
+\]
+As on page 20, $Y$ is high for $k$ and low for $i$. Also
+$v_p(Y)\le v_p(T_i)\le v_p(P)$ since $T_i$ is unenvied.
+Keep $P$, give $U_i$ to $i$, and give a minimum subset of $Y$ preferred
+to $z$ by $j$ or $k$ to a preferring agent. Give $z$ to the other.
+All deletions pass and $i$ improves, a contradiction.\hfill$\square$
+
+\topic{Corollary 15a (any number of goods).}
+For four agents with positive generic additive values fix $p$ first.
+Consider such cycles on the last three agents, with the claims from
+Lemma 2. With one spare and $|Q_b|=1$ at most one middle agent can
+occur, in any of the six orders. If we require the middle agent to be
+second, the same bound holds for the union of this family with
+$|R_b|=1$ and any positive number of spares.
+
+\emph{Proof.}
+By page 19 the two choices would have common $P,z$. If one uses
+$|R_b|=1$ with its middle agent second, apply Lemma 14.
+Otherwise each has one spare and one leftover. Then $d_k\in T_i$
+and $d_i\in T_k$ by the first argument on page 16, without any size
+restriction. The final swap above works with any priority, since
+$j,k$ each attain at least the value of $z$ and thus cannot lose.
+\hfill$\square$
+
+\newpage
+\parthead{22 \quad INDEPENDENT EXTENSION}{Adjoining four small goods}
+
+\topic{Theorem 16 (computer-assisted).}
 Given any \ef{} allocation among four additive agents, adjoin at most
 four goods. Suppose every agent values each new good weakly below
 every old good. The allocation can be extended with all new goods
@@ -1100,7 +1228,7 @@ goods with a common bottom four directly. The first six admit \ef{}
 by the source count on page 3, since $4+(k+1)+k\ge7$ for $k\ge1$.
 
 \newpage
-\parthead{21 \quad CONSTRUCTION}{Obtaining an allocation from the proof}
+\parthead{23 \quad CONSTRUCTION}{Obtaining an allocation from the proof}
 
 \topic{Rational values.}
 The program \code{allocate.py} clears denominators separately in each
@@ -1150,7 +1278,7 @@ exercises one exact example per selected name. Those tests are separate
 from the proof, and the counts have no probability interpretation.
 
 \newpage
-\parthead{22 \quad EXAMPLE}{From a repeated favorite to a cycle}
+\parthead{24 \quad EXAMPLE}{From a repeated favorite to a cycle}
 
 \topic{Removing distinct favorites.}
 Suppose the agents can be assigned distinct goods $h_i$ such that each
@@ -1208,7 +1336,7 @@ no further safe path move. Among the $4^{10}$ complete allocations,
 the test restricted to positive-value deletions.
 
 \newpage
-\parthead{23 \quad FORMAL REDUCTION}{Checking coverage before symmetry}
+\parthead{25 \quad FORMAL REDUCTION}{Checking coverage before symmetry}
 
 The Lean proof follows page 10. It can use any collection of typed
 files. A file consists of a state and a list of proof lines.
@@ -1232,7 +1360,7 @@ There are 126 ordered size vectors and
 ordered triples of vectors. We do not test whether each is realizable.
 There are 40,824 triples with one of the three shapes on page 1.
 These counts concern partial allocations and arrows. They have a
-different meaning from the 57,624 preference regions on page 21.
+different meaning from the 57,624 preference regions on page 23.
 
 \topic{The witness for a vector.}
 Require a state and an agent permutation $\rho$ with the right size
@@ -1259,7 +1387,7 @@ the 24 orders. The old maximum now satisfies the state's assumptions.
 The verified refutation contradicts maximality.
 
 \newpage
-\parthead{24 \quad FORMAL REDUCTION}{Real values through binary prefixes}
+\parthead{26 \quad FORMAL REDUCTION}{Real values through binary prefixes}
 
 \topic{What is formalized.}
 The theorem \code{Ten.four\_ten} in \code{Solution.lean} says that
@@ -1311,7 +1439,7 @@ comparisons are unchanged. Thus the allocation satisfies (8) on the
 active goods, including every deletion of a zero-value good.
 
 \newpage
-\parthead{25 \quad REPRODUCTION}{What the verification establishes}
+\parthead{27 \quad REPRODUCTION}{What the verification establishes}
 
 \topic{Files and scope.}
 The directory \code{certified/} contains the compressed JSON refutations.
@@ -1328,12 +1456,14 @@ Both implementations generate the inventory, decode the priority,
 reconstruct the clauses and check the refutation. A missing or duplicated case prevents a
 successful full run. A separate graph enumeration in \code{check\_cycles.py}
 tests the two-label reasoning and the single-label inventory.
+For a fast third check of all 275 files and coverage, run
+\code{quickcheck.py --build --controls} with the Rust compiler.
 
 \topic{Scope of the formal proof.}
 The second command adds the 15 preliminary shapes and the 173
 direct cycles. It checks all 275 sets of lines, retaining each state
-for the final coverage check on page 23. The two parts are the finite
-premise of the Lean theorems on page 24. \code{Progress.lean} also
+for the final coverage check on page 25. The two parts are the finite
+premise of the Lean theorems on page 26. \code{Progress.lean} also
 proves that some competitor in the matching file itself works whenever
 its context is realized. The more economical paper proof on pages
 2--9 uses only the 87 residual cases.
@@ -1342,7 +1472,7 @@ The Lean kernel checks the implications. The finite premise is
 evaluated by native execution, so this requires trust in the reader,
 compiler and execution environment. Python checks the same proof
 lines independently. The identification of binary prefixes with real
-values uses the elementary real arithmetic on page 24.
+values uses the elementary real arithmetic on page 26.
 
 \topic{Discovery.}
 The search interleaved Boolean satisfiability, exact linear feasibility

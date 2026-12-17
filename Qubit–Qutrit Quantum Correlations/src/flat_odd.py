@@ -25,7 +25,7 @@ def quad(x):
     w=tm(.5*(t+u))[1] if abs(t-u)<min(1-t,1-u)*2e-6 else (a-c)/(t-u)
     return np.array([[b,w],[w,d]])
 
-def matrices1(B,x,z,model="log",real=True):
+def matrices1(B,x,z,model="log",real=True,weights=False):
     # K=(H-xmean beta)/delta, K_qq=A=p(1-p). Other coordinates are free.
     # A real beta can always be chosen by diagonalizing the lower block
     # and changing two phases. For real=True we also restrict K and F.
@@ -60,7 +60,7 @@ def matrices1(B,x,z,model="log",real=True):
     S=.5j*(adj(W)-W)
     D=gram(A,S) if not real else np.zeros_like(met)
     return dict(met=met,V=V,J=J,op=(gram(A,A),gram(S,S),D+D.T),
-                K=K,F=F,p=p,A=p.prod(),x=x,z=z,delta=d,B=B)
+                K=K,F=F,p=p,A=p.prod(),x=x,z=z,delta=d,B=B,weights=(W,avg) if weights else None)
 
 def reduced(g,w=.5,sk=0.,detail=False):
     # Hermitian-test weight 1-w, anti-Hermitian weight w,

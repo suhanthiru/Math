@@ -67,13 +67,14 @@ def refine(P,G,err):
         local=S.constraints().T@z[S.bounds]
         for b in S.blocks:
             T=b.U@b.unpack(local[b.sl])@b.U.T
-            dx[S.sl][b.sl]=T[b.i,b.j]
+            dx[S.sl][b.rawsl]=T[b.ri,b.rj]
     return dx,np.sqrt(z@rhs)
 def pd_hint(P,x):
     smallest=(1.,None);largest=1.
     for S in P.sectors:
         for b in S.blocks:
-            d=b.unpack(x[S.sl][b.sl]*b.f)
+            d=np.zeros((b.dim,b.dim))
+            d[b.ri,b.rj]=d[b.rj,b.ri]=x[S.sl][b.rawsl]
             a=la.solve_triangular(b.U,d,lower=False)
             r=la.solve_triangular(b.U,a.T,lower=False)
             e=la.eigvalsh((r+r.T)/2)+1
@@ -84,7 +85,7 @@ def pd_hint(P,x):
 def run(o):
     a=np.load(SAVE/(o.name+'.npz'))
     d=int(a['d']);p=o.bits
-    P=Program(d);P.x[:]=a['x']*(1-o.blend)
+    P=Program(d,int(a['tile']) if 'tile' in a else 0);P.x[:]=a['x']*(1-o.blend)
     T=ExactMap(d,p)
     announce('starting ratio',P.value())
     G=factor(P)

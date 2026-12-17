@@ -1,0 +1,102 @@
+\section{Pair replacements in a smallest counterexample}\label{sec:response}
+Here we return to an arbitrary number of colours. Suppose there is a
+counterexample and let $m$ be the least possible number of positive
+colours. By Section~\ref{sec:start} this assumption is equivalent to
+$\pi(K)>p_*$. For this $m$ take a template and law jointly maximizing
+$p$ over all admissible rules on $m$ colours. The law has positive
+coordinates, the rule is inclusion-maximal, and every nonzero
+redistribution has strictly negative second variation. In particular
+$m\ge8$. The following consequences use joint maximality.
+
+\begin{proposition}\label{prop:replace}
+Write $O_i=\{u:i\to u\}$, $a_i=x(O_i)$,
+$N_{ij}=\{u:A(i,j,u)=1\}$, and $b_{ij}=x(N_{ij})$.
+\begin{enumerate}
+\item $O_i$ is the unique maximum-weight independent set in the
+link $L_i(u,v)=A(i,u,v)$ restricted to $V\setminus\{i\}$, with loops
+taken into account.
+\item For $i\ne j$, form a graph on $V$ as follows. On
+$V\setminus\{i,j\}$ use $L_i\cap L_j$, including loops. Join $i$
+to each $u\notin\{i,j\}$ with $i\to u$, and do the same for $j$.
+Join $i$ to $j$. Give $i,j$ half their weights, and leave all other
+weights unchanged. Then $N_{ij}$ is the unique maximum-weight
+independent set in this graph.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For the first assertion change all $iiu$ at once. The four-slot
+test is exactly independence, with $i,i,u,u$ accounting for the
+loops. The variable part of the objective for a proposed set $S$
+is $3x_i^2 x(S)$. For the second change all $iju$ at once.
+The four-slot tests with two further colours away from $i,j$ give
+the intersection of the links. Those involving a second $i$ or $j$
+give the incident edges in the stated graph, with $i,i,j,j$ forbidding
+the simultaneous choice of both. The variable objective is
+$6x_ix_j$ times the weight of $S$ after halving the two endpoints.
+Thus both choices maximize the indicated linear objectives.
+
+If another set has equal value, the new template at the same law
+is also a joint maximum. For the first assertion any changed member
+$u$ has its degree altered by $x_i^2$ in absolute value. For the
+second, any changed nonendpoint has its degree altered by $2x_ix_j$.
+Both are impossible since stationarity fixes every degree at the
+unchanged value $p$. If only endpoints change, a tie requires switching
+one arrow to its opposite with $x_i=x_j$. The change in the degree
+of $i$ then has absolute value $x_i^2$, again impossible.
+\end{proof}
+
+For example, at any nonarrow $ij$ one has
+\begin{equation}\label{eq:response}
+ b_{ij}\ge\max(a_i,a_j),\qquad x(O_i\cap N_{ij})>x_j .
+\end{equation}
+Indeed $O_i,O_j$ are candidates for the second test. In the first
+test replace $O_i\cap N_{ij}$ by $j$. The nonarrow condition excludes
+a loop at $j$, so uniqueness gives the strict inequality. In
+particular if $h$ has maximum individual weight and is nonadjacent
+to $i$, then $O_i\cap N_{ih}$ contains at least two colours.
+These are restrictions on the full template, and need not persist
+on a small induced subset.
+
+\begin{corollary}\label{cor:arcs}
+Write $e$ for the number of arrows. Under the same assumptions,
+\[
+                 e\ \ge\ m+\left\lceil(2m-8)/5\right\rceil .
+\]
+In particular at least $m+2$ arrows are required.
+\end{corollary}
+\begin{proof}
+Let $h$ be any fixed colour, $I=\{i:O_i=\{h\}\}$, and
+$T=V\setminus(I\cup\{h\})$. Set $l=|I|$ and $t=|T|$.
+Associate to each $i\in I$ its set of incoming arrows from $T$.
+These $l$ subsets of $T$ are distinct. Indeed for $i,j\in I$
+distinct we have $A(i,j,h)=1$ by \eqref{eq:response}. No triple
+of three members of $I$ is present, by adjoining $h$. By strict
+curvature on $e_i-e_j$, $2b_{ij}>a_i+a_j=2x_h$. Hence some
+$k\in T$ completes $ij$. It cannot point to both, and if it points
+to neither, \eqref{eq:response} applied at $i,k$ and $j,k$ gives
+both $A(i,k,h)$ and $A(j,k,h)$, a tetrahedron. Thus the subsets
+differ at $k$. This proves
+\[
+        l\le 2^t,\qquad
+        \sum_{k\in T}|O_k\cap I|\ \ge\ 2l-t-2
+\]
+by counting the possible empty set and singletons.
+
+Let $R=\sum_i (|O_i|-1)_+$. There is at most one sink, since
+two sinks would violate \eqref{eq:response}. If there is none,
+choose a heaviest $h$. Each member of $T$ either receives an arrow
+from $h$ or has at least two outgoing arrows by
+\eqref{eq:response}. Thus $t\le R+1$, and the sum of incoming
+incidences just counted is at most $t+R$. Substitution of
+$l=m-1-t$ gives $2m\le5R+8$, and $e=m+R$.
+If there is a sink, use it as $h$. Every other colour points to it,
+so $t\le R$ and the incidence sum is at most $R$. Thus
+$2m\le4R+4$ and $e=m-1+R$, which also implies the stated result
+for $m\ge8$.
+\end{proof}
+
+The integer check \texttt{templates/response.py} reconstructs the
+one-colour and two-colour replacement problems independently from
+four-slot tests. In orders $2,3,4$ the lists have respectively
+$3,45,5689$ admissible rules. The check tests membership and the
+change of objective for each replacement with unequal integer masses.

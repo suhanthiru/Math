@@ -1,0 +1,212 @@
+\section{A sharp variance penalty and a test on four tables}\label{sec:variance}
+For a qubit ensemble with classical label $C$, write
+$J_X=I(X:C)$, $J_Z=I(Z:C)$, $\chi=I(A:C)$. Here $A$ denotes
+the unmeasured qubit. Define
+\[
+ V_{XC}=\operatorname{Var}(\mathbb E[X\mid C]),\qquad
+ V_{ZC}=\operatorname{Var}(\mathbb E[Z\mid C]).
+\]
+All biases use signs $\pm1$. The variance is over the label, with
+its actual probabilities. For example, $V_{XQ}$ is the variance of
+the conditional $X$ bias after measuring $Q$ on Bob. It is distinct
+from the matched variance $V_{XR}$. We will use all four variances
+$V_{XQ},V_{XR},V_{ZQ},V_{ZR}$.
+
+\begin{theorem}[Sharp one-coordinate penalty]\label{thm:variance}
+The least $\kappa$ such that
+\begin{equation}\label{eq:varpen}
+ 2(J_X+J_Z-\chi)\le\kappa V_{XC}
+\end{equation}
+for every qubit ensemble is
+\[
+ \kappa=\max_{0\le s<1}\frac{\psi(s)}{1-s},\quad
+ \psi(s)=\frac{\sqrt{U(s)-1}-1}{\sqrt{U(s)-1}+1},\quad
+ U(s)=s+\left(\int_0^1\frac{u^2}{1-su^2}\,du\right)^{-1}.
+\]
+There is a unique maximizer. In particular,
+\[
+  0.21359317481777<\kappa<0.21359317481778 .
+\]
+The same optimal constant holds with $V_{ZC}$ in place of $V_{XC}$,
+and in the two-party bound
+\begin{equation}\label{eq:varpenAB}
+ 2G\ge-\kappa\min\{V_{XR},V_{ZQ}\}
+\end{equation}
+for a qubit with any finite Bob and arbitrary finite-outcome
+measurements on Bob. Two product terms with Bob of dimension
+four suffice for sharpness in \eqref{eq:varpenAB}.
+\end{theorem}
+
+\subsection{Optimizing the qubit curvature}
+\begin{proof}[Proof of the ensemble assertion]
+Put $f(t)=\log 2-h(t)$ where $h(t)$ is the binary entropy at
+bias $t$, and let $(x,y,z)$ be a qubit Bloch vector. With
+$s=x^2+y^2+z^2$, inequality \eqref{eq:varpen} is convexity of
+\[
+        f(\sqrt{s})-f(x)-f(z)+\kappa x^2/2 .
+\]
+We follow the inverse Hessian method of~\cite{wwc}. Set
+$T(s)=\operatorname{arctanh}(\sqrt{s})/\sqrt{s}$, $T(0)=1$,
+and $\delta=1/U$. The inverse Hessian of $f(\sqrt{s})$ in
+the open ball is
+\[
+         T(s)^{-1}I-(1-\delta)(x,y,z)^t(x,y,z).
+\]
+Indeed the radial and tangential eigenvalues of the Hessian
+are $1/(1-s)$ and $T(s)$, and $\delta s=1-1/T(s)$.
+For any tested coefficient $0\le k<1$, taking a Schur complement
+against the two subtracted curvatures $1/(1-z^2)$ and
+$1/(1-x^2)-k$ gives the test
+\[
+ \begin{pmatrix}
+ \delta(x^2+y^2)&(1-\delta)xz\\
+ (1-\delta)xz&\displaystyle\delta(z^2+y^2)+
+                  \frac{k(1-x^2)^2}{1-k(1-x^2)}
+ \end{pmatrix}\succeq0 .
+\]
+Writing $J$ for the integral in $U$, we have $JJ''>2(J')^2$
+since $(\int g)(\int g^3)>(\int g^2)^2$ by Cauchy--Schwarz for
+the nonconstant positive integrand $g$ (up to a zero at $u=0$). Thus $U$ is strictly concave, with $U(0)=3$,
+$U'(0)=-4/5$ and $U(1-)=1$. Hence $\delta$ increases to one.
+At fixed $x,z$, increasing $y^2$ increases the diagonal entries
+and decreases the absolute off-diagonal, so it suffices to
+take $y=0$.
+
+For $x\ne0$ and $y=0$ the determinant test reduces to
+\[
+ \frac{k(1-x^2)^2}{1-k(1-x^2)}\ge (U-2)z^2 .
+\]
+At $x=0$ the matrix is positive semidefinite. If $U>2$ set
+$b=U-2$ and $v=z^2/(1-x^2)$. The required lower bound on $k$
+is
+\[
+       \frac{b\,v(1-v)}{(1-s)(1+bv)},\qquad 0\le v\le s .
+\]
+On $[0,1]$ its maximum is $\psi(s)/(1-s)$, by differentiation
+at $v=(1+\sqrt{1+b})^{-1}$. When $U\le2$ no positive
+coefficient is needed.
+
+The function $\psi$ is strictly concave by composition.
+Consequently $D(s)=\psi(s)+(1-s)\psi'(s)$ is strictly decreasing,
+and it determines the sign of the derivative of $\psi(s)/(1-s)$.
+The rational estimates below give a sign change at a point
+$s_*>1/2$ with $U(s_*)>2$. There the maximizing $v$ is
+less than $1/2$, so the relaxation of $[0,s]$ to $[0,1]$
+costs nothing. This gives the stated maximum and a coefficient
+less than one. Continuity extends convexity to the closed ball.
+Every smaller nonnegative coefficient fails the determinant test
+at the optimizing split. Two equally weighted points on a
+sufficiently short chord in a negative curvature direction violate
+the proposed inequality. The changing $x$ coordinate has nonzero
+variance since the curvature restricted to $x$ constant is
+nonnegative. This proves sharpness.
+\end{proof}
+
+\paragraph{Rational check.}
+At the two rational points $s_-=0.57213524426136$ and
+$s_+=0.57213524426137$, respectively, one has
+\[
+ D(s_-)>10^{-15},\qquad D(s_+)<-6\cdot10^{-16},\qquad
+ 2.44<U(s_\pm)<2.45 .
+\]
+For the claimed decimal interval the lower bound is from
+$\psi(s_+)/(1-s_+)$ and the upper bound from $-\psi'(s_+)$.
+Indeed the tangent at $s_+$ has negative value at one.
+Here are exact instructions for all comparisons. Take the
+terms $0\le j<128$ of $J=\sum s^j/(2j+3)$ and of its derivative.
+The omitted tails are bounded by $s^{128}/(259(1-s))$ and
+$s^{127}/(2(1-s))$. Use
+\[
+ w=\sqrt{s+1/J-1},\qquad
+ \psi=(w-1)/(w+1),\qquad
+ -\psi'=\frac{J'/J^2-1}{w(w+1)^2}.
+\]
+Enclose the square roots at the two endpoints by multiples
+of $10^{-30}$ by integer squaring. All comparisons then use
+rational arithmetic. Alternatively, 64 terms and the points
+$0.57213,0.57214$ give opposite signs and
+$0.213593<\kappa<0.213596$, sufficient for the sign tests below
+with threshold $0.973$ or $0.86$.
+
+\subsection{From a qubit ensemble to the two-party problem}
+\begin{proof}[Proof of the two-party assertion]
+For $L_X=I(X:B)-I(X:R)$ the crossed pinching inequality gives
+\begin{equation}\label{eq:vargap}
+ 2G\ge2L_X+2[I(A:Q)-I(X:Q)-I_Q]
+              \ge2L_X-\kappa V_{XQ}.
+\end{equation}
+This uses \eqref{eq:varpen} on the ensemble after $Q$.
+We have
+\begin{equation}\label{eq:varloss}
+ 2L_X\ge0,\qquad 2L_X\ge V_{XQ}-V_{XR}.
+\end{equation}
+\ifdefined\VarianceNote
+The next lemma proves both the crossed inequality and
+\eqref{eq:varloss}.
+\else
+Indeed Lemma~\ref{lem:metric} bounds $2L_X$ below by
+$\mathcal K_\beta(K_X)-V_{XR}$, where
+$\mathcal K_\beta(K_X)\ge V_{XQ}$. The argument applies to
+finite measurements by the isometry and refinement in
+Section~\ref{sec:pearson}. Equivalently, one can use the hinge
+formula \eqref{eq:scalarI} directly with effects in place of
+projections.
+\fi
+Combining \eqref{eq:vargap} and \eqref{eq:varloss} gives
+$2G\ge-\kappa V_{XR}$ since $\kappa<1$. Exchange the settings
+to get \eqref{eq:varpenAB}.
+
+To attain the sharp constant in the limit, encode the two
+labels of the short chord into $(1,0,1,0)^t/\sqrt2$ and
+$(0,1,0,-1)^t/\sqrt2$ on Bob. These orthogonal rays have
+disjoint readouts in the standard basis and also in the
+four-dimensional Fourier basis, on even and odd indices,
+respectively. Thus the quantum information is $\chi$ and the
+two measured informations are $J_Z,J_X$ with exactly the
+corresponding conditional variances.
+\end{proof}
+
+\ifdefined\VarianceNote
+\input{variancehinge}
+\fi
+
+\subsection{An elementary qutrit consequence}
+\begin{corollary}\label{cor:varshort}
+Let $c=\sqrt{8/3}$. In dimension $2\times3$,
+\begin{equation}\label{eq:varshort}
+ 2G\ \ge\ (1/c-\kappa)V_{XQ}-(1-1/c)V_{XR}
+\end{equation}
+and the same holds with the settings exchanged.
+Thus a violation requires $V_{XR},V_{ZQ}>0$ and
+\[
+ \max\left\{\frac{V_{XQ}}{V_{XR}},\frac{V_{ZR}}{V_{ZQ}}\right\}
+       <\frac{c-1}{1-c\kappa}<0.973 .
+\]
+If all the conditional points $(\mathbb E[X\mid M=j],
+\mathbb E[Z\mid M=j])$ for $M=Q,R$ lie on one affine line, then
+\[
+ G\ge\tfrac12(2/c-1-\kappa)\min\{V_{XR},V_{ZQ}\}
+            \ge0.005575\min\{V_{XR},V_{ZQ}\}.
+\]
+In particular the bound applies to every two-term product mixture.
+\end{corollary}
+\begin{proof}
+By \eqref{eq:vargap}, it suffices to show
+$2L_X\ge(V_{XQ}+V_{XR})/c-V_{XR}$.
+\ifdefined\VarianceNote
+This is part of Lemma~\ref{lem:varhinge}.
+\else
+Use \eqref{eq:Ksum} for $W=H_X$ in \eqref{eq:scalarI}.
+In the loss integral drop the weight $1/(1-t^2)$ to one
+since the difference of numerators is nonnegative. Twice
+the unweighted integral of each classical numerator $k_{XM}$
+is precisely $V_{XM}$ by integrating the two affine hinges.
+\fi
+A vanishing matched variance gives zero corresponding
+information, so data processing suffices. Otherwise on a common
+line the centered conditional $X$ and $Z$ biases are proportional
+with the same nonzero factor in both tables. The ratios in the
+maximum therefore multiply to one, so one is at least one.
+For a mixture of two products each conditional qubit is a
+mixture of the same two local states. This proves the claim.
+\end{proof}

@@ -1,0 +1,264 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{navy}{RGB}{23,46,67}
+\definecolor{teal}{RGB}{0,99,96}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Codegree three at order 45}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2ex plus -.5ex}{1ex}{\large\sffamily\bfseries\color{navy}}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1ex plus .3ex}{-.8em}{\normalfont\bfseries\color{teal}}}
+\def\ps@research{\def\@oddhead{\small\sffamily\color{teal}COMPUTATIONAL COMBINATORICS\hfill RAMSEY NUMBERS\quad / \quad DECEMBER 2026}
+\def\@oddfoot{\small\sffamily\color{navy}Codegree three at order 45\hfill\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\newcommand{\RR}{\mathcal{R}}
+\newcommand{\red}{\mathrm R}
+\newcommand{\blue}{\mathrm B}
+\newcommand{\PP}{P_{17}}
+\begin{document}
+{\color{navy}\sffamily\bfseries\LARGE Codegree three at order 45\par}
+{\color{teal}\rule{\linewidth}{1.1pt}}
+A colouring is \emph{clean} if it contains no monochromatic $K_5$.
+Consider a red edge $uv$ of a clean $K_{45}$. Suppose that exactly
+three vertices see both ends in red. Denote their set by $K$, and
+write $L$ for the common blue neighbours. The following tests concern
+the graph of \emph{red} edges within $L$.
+
+\paragraph{Status.}
+The mixed case is checked. The equal-side case is being verified.
+
+\paragraph{Target statement.}
+The only possible red degrees of the two ends and the necessary
+bounds on $e_{\red}(L)$ are as follows, up to interchanging the ends.
+\begin{center}
+\begin{tabular}{cc|cc|cc}
+$d(u)$&$d(v)$&$|L|$&$e_{\red}(L)$&Initial types&Remaining types\\\hline
+20&21&7&$\le 8$&24&21\\
+21&21&6&$\le 6$&33&18
+\end{tabular}
+\end{center}
+The types count graphs on $L$ up to isomorphism. An initial type
+passes the single order-17 block test in [2]. A remaining type
+has no assertion of existence attached to it. The same bounds hold
+with both colours exchanged. Nothing here assumes that three is
+the minimum codegree of the whole colouring.
+
+\section{The four parts of a rooted pair}
+Write $A$ for the vertices seeing $u$ in red and $v$ in blue,
+and $B$ for the vertices seeing $u$ in blue and $v$ in red.
+Neither private part contains a monochromatic four. Therefore
+$|A|,|B|\le17$ by $R(4,4)=18$. Also both colour degrees are at
+least 20 by $R(4,5)=25$. Since $d(u)=4+|A|$ and $d(v)=4+|B|$,
+both degrees are 20 or 21. Two ends of degree 20 would have
+$|L|=8$ and both blue degrees 24. That case is excluded by the
+separate two-neighbourhood computation in [1]. We may take $|B|=17$.
+
+The blue graph on each of $A\cup L$ and $B\cup L$ has no four-clique
+and no independent five. Indeed either part lies in a blue
+neighbourhood of an end. In particular a colouring sought here
+must induce one of the types in [2], which treats $B\cup L$
+without imposing the other private part. If $|A|=17$, [2] also
+excludes a red diamond in $L$, that is, four vertices spanning
+at least five red edges.
+
+\newpage
+\section{Numerical restrictions on the two contact lists}
+Fix the labelled red graph $H$ on $L$. For $z\in L$ and a private
+part $P$ let $S_P(z)$ be the set of blue neighbours of $z$ in $P$.
+The blue graph on $S_P(z)$ is triangle-free, with no independent
+four. Thus $|S_P(z)|\le8$ by $R(3,4)=9$. For a nonempty red
+clique $T$ in $H$ put
+\[
+ a_P(T)=\left|P\setminus\bigcup_{z\in T} S_P(z)\right|,
+ \qquad b(T)=\left|\bigcap_{z\in T} N_H(z)\right|.
+\]
+Common red neighbours of $T$ have no red clique of order $5-|T|$
+and no blue five. In particular
+\[
+ a_A(T)+a_B(T)+b(T)\ \le\
+ \begin{cases}24& |T|=1,\\13& |T|=2,\\4& |T|=3.\end{cases}
+ \tag{1}
+\]
+For the second inequality use $R(3,5)=14$. On any one private
+side the red common neighbours of a red pair have no red triangle
+or blue four, so there are at most eight of them.
+
+\paragraph{A joint budget.}
+Every vertex of $K$ has at most eight red neighbours in each
+private part. A triangle among these contacts would complete
+a red five with that vertex and the end adjacent to the part.
+Moreover $K$ contains at most two red edges. The red degree sum
+over $K$ is at least 60, of which at most $3(2+8+8)+4=58$ can
+come from outside $L$. Hence there are at least two red edges
+from $K$ to $L$. It follows that
+\[
+ 2e(H)+\sum_{z\in L}
+     \left(a_A(\{z\})+a_B(\{z\})\right)+2 \le 24|L|.       \tag{2}
+\]
+In the mixed case the bound before subtracting $2e(H)$ is 166
+for the sum of private red contacts. In the equal case it is 142.
+
+\paragraph{Necessary tests within a side.}
+A blue pair in $L$ may not have a blue edge in the intersection
+of its blue contact sets. A blue triple may not share a blue
+contact. A red pair may not have a red triangle among the common
+red contacts, and a red triple may not have a red edge there.
+These are direct clique tests. If three mutually blue vertices are
+red neighbours of $z$, they cannot all have a specified blue
+contact in $P$. Thus, when every allowable contact list for a
+red neighbour of $z$ contains the same point, such a triple
+rules out that choice for $z$.
+
+\newpage
+\section{Enumerating private parts and contact assignments}
+The unique private part of order 17 is checked in [2]. In blue
+we use the Paley graph on $\mathbb F_{17}$. For order 16 the
+checker independently recovers two isomorphism classes. At a
+distinguished vertex the two colour degrees are 7 and 8. Orient
+its more frequent colour as blue for this enumeration only. The
+blue side in blue and the red side in red are triangle-free with
+no independent four. Adding one vertex in all ways and removing
+isomorphic copies gives three types of order eight and nine of
+order seven. Exhausting the $8\times7$ rectangle and checking
+\emph{both} colour orientations at each leaf recovers the two
+types, with 64 matches each in this enumeration.
+
+\paragraph{Labelling.}
+Number $L$ from 0. The identifier of $H$ is the least integer
+over all its labellings obtained by summing $2^{j(j-1)/2+i}$
+over red edges $ij$, $i<j$. The included classifier verifies the
+list of possible identifiers by checking every graph through
+order seven, including exclusions inherited from a proper
+induced subgraph. Each type is treated with its labels fixed.
+
+The checker enumerates all blue contact masks in each private
+part. There are 7,991 for order 17, and 5,604 and 5,625 for
+the order-16 types. Successive choices intersect the domains
+of the remaining masks using the preceding tests. At each step
+all masks still in the chosen domain are tried. Lower bounds
+for unassigned contacts use at least $|P|-8$ red contacts per
+vertex. In particular (1) forces $|S_P(z)|\ge d_H(z)+2$ on
+two order-17 sides and at least $d_H(z)+1$ in the mixed case.
+
+\paragraph{Symmetry.}
+Choose the greatest label of maximum degree in $H$. For each
+private part minimize its contact at that label as an integer
+mask, then its entire tuple lexicographically, over automorphisms
+of that part. This preserves an assignment in every orbit. The
+two private automorphisms are independent. If the sizes agree,
+swapping the ends exchanges the tuples, so unordered pairs suffice.
+
+In the mixed case we also minimize the order-17 tuple under
+automorphisms of $H$, renormalizing the private labels after
+each permutation. Apply that same permutation to the order-16
+tuple and normalize its private labels. The search over the
+order-16 part is unrestricted except for its private normalization
+and necessary tests. Therefore this additional reduction cannot
+discard the last representative. Permuting $L$ on just one side
+of an already paired assignment would be unsound.
+
+\newpage
+\section{What is actually refuted}
+Each paired assignment leaves the $A$--$B$ rectangle unknown.
+For $z\in L$ the two known graphs on the red neighbours of $z$
+within $A\cup L$ and $B\cup L$ overlap on the labelled set $N_H(z)$.
+Their union after filling the missing crossings must have no red
+four and no blue five. A refutation of this problem is enough,
+since any whole completion would restrict to one of its solutions.
+
+The local certificates give both labelled graphs and a binary
+tree. A lookup requires isomorphisms preserving the order of
+the common vertices. The same permutation of these vertices
+can be applied on both sides. The checker uses explicit
+isomorphisms after any preliminary invariant tests. When no local
+tree applies, it requires a tree for the entire 40-vertex graph
+on $A\cup B\cup L$ with no five in either colour. All its
+private-to-private edges are available to the search. The
+vertices omitted from this graph cannot repair a contradiction.
+
+\paragraph{Tree semantics.}
+A split specifies a crossing position and both colours occur
+as children. A colour that completes a forbidden clique is
+impossible. The checker propagates these forced assignments
+until it reaches a contradiction or no colour is forced.
+Every leaf must have a contradiction. The parser consumes the
+whole tree, even below an already refuted path. It checks the
+dimensions, excludes a repeated split on a path, and rejects
+truncation and trailing nodes. The soundness of the forcing and
+splitting rules is formalized in \texttt{Rectangle.lean} in [2].
+
+\section{Mixed degrees 20 and 21}
+The three types with at least nine edges are exactly the following.
+The second column counts order-17 tuples after the simultaneous
+symmetry reduction. The third counts paired assignments after
+the filters, summed over both order-16 private graphs.
+\begin{center}\small
+\begin{tabular}{r|rrrr}
+Word&Tuples&Assignments&Local trees&Whole trees\\\hline
+39598&4&187,048&13,714&0\\
+104052&12&12,213,665&319,760&1\\
+104099&21&23,045,976&222,055&0\\\hline
+Total&37&35,446,689&555,529&1
+\end{tabular}
+\end{center}
+The single whole proof uses 73 nodes for a rectangle with
+$16\cdot17=272$ unknown positions. The local trees have
+17,780,905 nodes in all.
+
+\newpage
+\section{Equal degrees 21 and 21}
+Of the 33 types passing the one-sided test, six contain a red
+diamond. Their words are $119,239,1214,1460,1468,1469$. The table
+covers the additional words chosen for the two-sided test.
+The assignment counts refer to unordered pairs after (1) and (2).
+\begin{center}\small
+\begin{tabular}{r|rrrr}
+Word&Tuples&Assignments&Local trees&Whole trees\\\hline
+1141&32,608&13,149,868&12,712&588\\
+1197&1,564&44,130&86&988\\
+1269&83,668&195,135,633&850,643&0\\
+1270&3,742&14,848&222&0\\
+1457&16,156&10,479,027&21,005&598\\
+1465&11,110&1,113,574&32,545&2\\
+3441&57,830&\textit{pending}&\textit{pending}&\textit{pending}\\
+3443&3,632&91,955&309&0\\
+3875&48&262&23&0
+\end{tabular}
+\end{center}
+The remaining list if all checks pass is
+\[
+\begin{gathered}
+116,117,235,236,237,1140,1184,1185,1187,\\
+1191,1194,1196,1198,1260,1268,1456,3440,3873.
+\end{gathered}
+\]
+Each remaining word has at most six set bits. The program
+\texttt{plan3.py} checks both tables against the verified class
+list, including the order-seven edge cutoff. The small integers
+in the proof filenames are internal indices, not the words.
+
+\paragraph{Scope and dependencies.}
+The two 20-degree ends are treated in [1]. The single-block
+classification and the diamond computation [2] are replayed in
+the present check. Neither the residual order-six nor order-seven
+list is exhausted by this work. The published interval
+$43\le R(5,5)\le46$ is unchanged.
+
+\small
+[1] \emph{Overlap of two 24-vertex neighbourhoods in Ramsey $(5,5)$ colourings},
+accompanying overlap note and \texttt{overlap-7-8-replay.zip}.
+The computation uses the order-24 catalogue of
+\href{https://arxiv.org/abs/1703.08768}{Angeltveit and McKay}.
+
+[2] \emph{Paley blocks and an excluded diamond in Ramsey $(5,5)$
+colourings}, accompanying note and \texttt{paley-replay.zip}.
+See also \href{https://rstation.ai/problems/ramsey_5_5/papers/26}
+{design\_synthesist, rStation paper 26} and
+\href{https://arxiv.org/abs/2409.15709}{the upper bound of Angeltveit and McKay}.
+\end{document}

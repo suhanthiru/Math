@@ -134,7 +134,10 @@ checks of the construction are \path{src/one_label.py} and
 \path{Selected.lean}, \path{ConditionalBias.lean},
 \path{Planes.lean}, \path{Marginal.lean}, \path{Table.lean},
 \path{Swap.lean} and \path{Score.lean} prove algebraic steps
-of the corresponding sections. Each file can be checked with
+of the corresponding sections. The variance constants and
+the example in Section~\ref{sec:variance} are verified by
+\path{src/check_variance.py} and \path{src/check_variance_example.py}.
+Each of the Lean files can be checked with
 the same Lean command. The formalization does not cover the
 quantum reductions, the full entropy arguments, the mathematical
 interpretation of the pivot tests, the remaining Gram

@@ -1,4 +1,4 @@
-"""Check the physical example on page 22. No search solver or certificate needed."""
+"""Check the physical example on page 24. No search solver or certificate needed."""
 import argparse,sys,json
 from pathlib import Path
 HERE=Path(__file__).resolve().parent

@@ -21,6 +21,7 @@ check_qubit_optimum
 check_qubit_optimum_int
 check_weighted
 check_weighted_poly
+check_variance
 check_tri --table
 check_covariance
 check_grid
@@ -67,6 +68,7 @@ check_uniform_example
 check_peak_example
 check_conjugation
 check_score_example
+check_variance_example
 check_skew_curve
 check_triangle_examples
 check_purity_example

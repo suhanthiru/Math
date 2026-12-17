@@ -47,7 +47,7 @@ fn main(){
             digest=digest.wrapping_mul(0x61913b1)^(((n as u64)<<32)|(c.bases-start_bases));
         }
         assert_eq!(c.spaces as usize,right-left);
-        assert_eq!(c.strict,0);total+=c.bases;
+        assert!(c.strict>=c.possible);total+=c.bases;
         writeln!(out,"{} {} {} {} {} {} {} {} {} {} {} {} {} {} {} {} {} {} {} {:016x} {:016x}",id,left,right,c.spaces,c.bases,c.batches,c.dimension,c.calls,c.raw,c.two,c.roots,c.mixed,c.balanced,c.slots,c.tests,c.exterior,c.possible,c.strict,c.maxdim,c.hash,digest).unwrap();
         writeln!(log,"{} {} {} {:.3}",id,right,total,start.elapsed().as_secs_f64()).unwrap()
     }

@@ -29,7 +29,18 @@ pub fn cases(q:&Quotient)->Vec<Case>{
                 }
             }
             if k<2{for &i in &high{if s.iter().all(|&j|i>j){let mut t=s.clone();t.push(i);nxt.push(t)}}}
-            let mut guards=rows.into_iter().collect::<Vec<_>>();
+            let blocked=rows.iter().filter(|&(_,&c)|c==0).fold(0u64,|v,(&m,_)|v|m);
+            let allowed=bits(((1u64<<low.len())-1)&!blocked).collect::<Vec<_>>();
+            if allowed.len()<r-k{continue}
+            let mut small=BTreeMap::new();
+            for (m,c)in rows{
+                let z=allowed.iter().enumerate().fold(0u64,|s,(j,&i)|s|(((m>>i)&1)<<j));
+                if z.count_ones()>c{
+                    assert!(c!=0);let u=small.entry(z).or_insert(c);*u=c.min(*u)
+                }
+            }
+            let low=allowed.iter().map(|&i|low[i]).collect::<Vec<_>>();
+            let mut guards=small.into_iter().collect::<Vec<_>>();
             guards.sort_unstable_by_key(|&(v,c)|(100000*c/v.count_ones(),c,v));
             let mut group=stab.iter().map(|g|low.iter().map(|&x|1u64<<low.iter().position(|&y|y==g[x]).unwrap()).collect()).collect::<Vec<Vec<u64>>>();
             group.sort_unstable();group.dedup();
