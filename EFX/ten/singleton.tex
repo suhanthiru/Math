@@ -1,0 +1,461 @@
+\parthead{33 \quad THE SHARED PAIR}{All cycles containing the singleton}
+
+\topic{Theorem 20 (alternative reduction).}
+Assume the first choices have multiplicities $2,1,1$. Put the pair
+with the same first choice first, in either order. For Theorem 1 it
+suffices to check just the 26 residual files whose names start with
+\code{T2} or \code{T3}, excluding \code{T3312s11xx}. Ties may be
+perturbed towards any such choice. This argument uses none of the
+other 61 files.
+
+\emph{Proof.}
+Assume for a contradiction there is no complete solution, and use
+pages 2--6. A residual cycle with no singleton on it has exactly one
+of the indicated names or is excluded by Proposition 8. This includes
+the possibility that a singleton exists \emph{off} the cycle.
+
+Take a cycle through the singleton holder $s$, where $X_s=\{z\}$.
+It begins at $s$ in the canonical naming. Its predecessor $b$ has
+an old edge $b\to s$. By the individual good bounds on page 2, $z$
+is the favorite of both $s,b$. In particular both precede the other
+two agents, who will be called $a,p$. This is the only use of the
+multiplicity hypothesis in the arguments below.
+
+\begin{center}\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Cycle before returning to $s$ & Cases & Argument\\
+\midrule
+$s\free{f}a\free{f}b$ & 9 & Pages 13--15\\
+$s\to p\free{f}a\free{f}b$ & 9 & Page 34\\
+$s\free{f}a\free{f}p\to b$ & 9 & Page 35\\
+$s\free{f}a\free{f}p\free{f}b$ & 18 & Pages 35--36\\
+$s\free{f}a\to p\free{f}b$ & 15 & Pages 37--39\\
+\midrule
+Total & 60 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+All counts are after substitution (4). We can always use a shorter
+cycle if one is found. In particular, a new two-cycle is handled by
+(4), Proposition 8 or one of the 26 retained files. A triangle through
+$s$ is handled by (4) or page 15.
+
+\topic{Convention for the proof.}
+A good in a formula for a set means its singleton. Juxtaposition
+of disjoint sets denotes union. Inequalities between sets with a
+subscript refer to that agent's values. Each intervention below
+gives disjoint bundles satisfying (1), with $b$ strictly improved
+and $s$ unchanged or strictly improved, unless we explicitly give
+a different priority improvement.
+
+\newpage
+\parthead{34 \quad THE SHARED PAIR}{Two consecutive old edges}
+
+\topic{A useful choice between three agents.}
+For a set $D$ and finitely many value bounds on its subsets, suppose
+$D$ itself violates at least one bound. Take an inclusion-minimal
+violator $H\subseteq D$. All its proper subsets satisfy all bounds.
+Consequently we can give $H$ to any agent whose bound it violates,
+provided the other observers attain their respective bounds. We will
+use the choice also with an observer whose bound is below its old
+utility.
+
+\topic{Case 1.}
+The cycle is
+\[
+                  s\to p\free{f}a\free{f}b\to s .
+\]
+Here $a,b$ are the two sources, with $a$ later. Write $G$ for a
+favorite one-good deletion of $X_p$ in row $a$. Lemma 5 gives
+\[
+            v_a(G)>\max\{v_a(X_b),v_a(P_a)\}.
+\]
+Write $D=Q_aR_b$. We have
+\[
+                  v_a(D)>u_a,\qquad v_p(D)<u_p .
+\]
+Indeed $a$ prefers $P_b$ and $Q_a>_a f$. Also $Q_a<_p f$ because
+$p$ prefers $P_a$ to the unenvied $X_a$. The path $b\to s\to p$
+gives $v_p(P_b)\le u_p$.
+
+Take a minimal $H\subseteq D$ violating one of the bounds
+\[
+       v_a(H)\le v_a(G),\qquad v_s(H)\le u_s,\qquad v_b(H)\le u_b .
+\]
+It exists because $u_a\ge v_a(G)$. Use any applicable line.
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Violated bound & $s$ & $a$ & $p$ & $b$\\
+\midrule
+$a$ & $X_p$ & $H$ & $P_a$ & $z$\\
+$s$ & $H$ & $G$ & $P_a$ & $z$\\
+$b$ & $z$ & $G$ & $P_a$ & $H$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Agent $a$ attains at least the value of $G$, sufficient for all
+deletions of $X_p$ and $P_a$. Minimality handles the deletions of
+$H$ for $a,s,b$ and $p$ tolerates even $D$. The other comparisons
+follow from old safety, since $p$ improves and $s,b$ do not lose.
+This contradicts maximality.
+
+\newpage
+\parthead{35 \quad THE SHARED PAIR}{Two claims in succession}
+
+\topic{Cases 2 and 3.}
+Consider the two cycles
+\[
+   s\free{f}a\free{f}p\to b\to s,\qquad
+   s\free{f}a\free{f}p\free{f}b\to s .
+\]
+We will normally give $P_a$ to $s$ and $z$ to $b$. Define
+$D=Q_aR_p$. In row $a$,
+\[
+            Q_a>_a f,\quad R_p>_a R_a,\quad Q_p<_a f.
+\]
+The middle inequality follows from $P_p>_a X_a>_a P_a$ and the
+last from $P_p>_a X_a\ge_a X_p$.
+
+\topic{A menu for $a$.}
+Use $Q_a,R_p$ and every pair from $D$. Each is safe. The best value
+on this menu covers $\delta_a(P_a)$. For $|R_a|=1$ this follows
+from the first two inequalities. For $|Q_a|=1$ every good of $X_a$
+beats $f$ in row $a$ by minimality of the claim, so it suffices to
+cover $R_a$. Otherwise $|Q_a|=|R_a|=2$ and $|X_p|=|X_b|=2$ by
+counting. The pair $R_p e$ for $e\in Q_a$ suffices by the replacement
+inequality on page 14.
+
+\topic{Case 2, ordinary edge into $b$.}
+Add $X_b,X_p$ to the menu and give $a$ its favorite option. Give $p$
+the old $X_p$ if $a$ takes $X_b$, and $X_b$ otherwise. This is disjoint.
+Agent $p$ weakly improves. Agent $a$ covers every deletion since its
+menu includes both possible bundles of $p$. This settles the first
+cycle.
+
+\topic{Case 3, claim into $b$.}
+We can assume $a$ does not prefer $P_b$, since otherwise $a$ could
+claim at $b$, giving a shorter triangle through $s$. It could replace
+$R_b$ by its favorites of the same cardinality by minimality. Also
+no $e\in X_a$ has $ef>_p X_p$. This would give a claim at $a$ by
+$p$ and a two-cycle, or contradict minimality if $|R_a|>1$. Hence
+\[
+ R_b<_a R_p,\qquad R_b>_p R_p,\qquad R_b>_p e\quad(e\in X_a).
+\]
+For the last two inequalities use $R_b f>_p X_p>_p P_p$ and
+$ef\le_p X_p$. The weak comparisons here are strict by genericity.
+
+\newpage
+\parthead{36 \quad THE SHARED PAIR}{Two disjoint sets of old goods}
+
+\topic{Case 3, continued.}
+In addition to $D=Q_aR_p$ put $E=Q_pR_b$. These are disjoint
+subsets of the goods outside $P_a$ and $z$. We have
+\[
+            D>_a X_a,\quad E>_p X_p,\quad E<_a X_a .
+\]
+The first two follow by replacing $f$ by a preferred leftover in a
+claim. The third uses $Q_p<_a f$ and $P_b\le_a X_a$.
+Recall that $s,b$ take $P_a,z$ unless specified otherwise.
+
+\topic{If $E$ is a pair,}
+give it to $p$. Give $a$ its best option on the original menu on page
+35. This covers both singleton deletions from $E$ since $R_b<_a R_p$
+and $Q_p<_a Q_a$. Every bundle is safe and $p$ improves.
+
+\topic{If $D$ is a pair,}
+give it to $a$. Both goods of $D$ are below $R_b$ in row $p$ by
+page 35. If $R_b$ covers all deletions of $P_a$ in this row, give it
+to $p$. Otherwise take $L\subsetneq P_a$ maximizing $v_p(L)$, so
+$L>_p R_b$. Choose a minimal $H\subseteq E$ violating at least one of
+\[
+             v_p(H)\le v_p(L),\quad v_s(H)\le u_s,\quad v_b(H)\le u_b .
+\]
+Existence follows from $v_p(E)>u_p\ge v_p(L)$. Use any applicable line.
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Violated bound & $s$ & $a$ & $p$ & $b$\\
+\midrule
+$p$ & $P_a$ & $D$ & $H$ & $z$\\
+$s$ & $H$ & $D$ & $L$ & $z$\\
+$b$ & $z$ & $D$ & $L$ & $H$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Minimality covers the tests of $p,s,b$ against $H$. Agent $a$
+tolerates even $E$. The pair $D$ and the safe parcel $P_a$ or its
+subset $L$ meet the other tests by construction.
+
+\topic{Otherwise}
+both $D,E$ have size three, since the nine old goods also include
+$z,R_a,Q_b$. Hence $|R_a|=1$ and $|Q_a|\le2$. Give $a$ its preferred
+one of $Q_a,R_p$ and $p$ its preferred one of $Q_p,R_b$. Agent $a$
+covers $P_a$ and both options for $p$ by page 35. In row $p$,
+$Q_p>_p f$, and $R_b$ beats $R_p$ and each good of $X_a$. This
+covers every relevant deletion. All four sets are safe.
+
+\newpage
+\parthead{37 \quad THE SHARED PAIR}{Alternation with a larger claim}
+
+\topic{Case 4.}
+Continue to call the other nonsource $p$. The cycle is
+\[
+                  s\free{f}a\to p\free{f}b\to s .
+\]
+Write $X_p=Gh$ with $G$ the highest-valued one-good deletion in
+row $a$. By Lemma 5, $G>_a X_b,P_a$. We may assume
+$v_a(P_b)\le u_a$ by the shorter triangle argument on page 35.
+Let $L$ be a most valuable proper subset of $P_a$ for $p$. We use
+\[
+ v_p(R_b)>u_p-v_p(f)\ \ge\
+ \max\big(\{v_p(R_a)\}\cup\{v_p(e):e\in X_a\cup X_p\}\big).       \tag{7}
+\]
+Agent $p$ cannot improve by $P_a$ or by any safe pair $ef$ by
+the path $a\to p$ or its own replacement. The same argument bounds
+the value of any $|R_a|$ goods of $X_a$ by $u_p-v_p(f)$, by minimality.
+
+\topic{A choice used twice.}
+Normally give $P_a,z$ to $s,b$ and a specified set $J$ to $a$.
+Take $J$ disjoint from $P_a,z$. Suppose it covers $P_a$ in row $a$
+and $s,b$ tolerate $J$ at their
+old floors. Let $L$ cover all deletions of $J$ in row $p$. Suppose
+$U$ is disjoint from $P_a,z,J$ and $\delta_a(U)\le v_a(J)$.
+If $p,s$ or $b$ values $U$ strictly above $v_p(L),u_s$ or $u_b$,
+respectively, use the table on page 36 with $D$ replaced by $J$ and
+$H$ minimal in $U$ for these bounds. All tests pass for the same
+reasons. We call this the three-way choice. The kernel proof
+\code{Ten.Priority.choose} in \code{lex/Choice.lean} verifies the
+general rule. With $C=P_a$ it allows either $s$ or $b$ to want $C$.
+On page 34 take $C=X_p$, fixed bundle $P_a$, and compensation $G$,
+exchanging the names of the two lower-priority recipients.
+
+\topic{When $|R_a|\ge2$.}
+If $|X_p|=2$, page 26 excludes $|R_b|=1$. The only remaining sizes
+$(|X_a|,|X_p|,|X_b|)$ are $(3,2,3)$ and $(3,3,2)$. In both,
+$|R_a|=2$, $Q_a=\{q\}$, and $\delta_a(P_a)=v_a(R_a)$ as on page 35.
+
+For $(3,2,3)$ suppose first that $X_b\ge_p L$. Use $(P_a,X_p,X_b,z)$
+in order $s,a,p,b$. Equation (7) covers both deletions of $X_p$.
+Otherwise $L>_p X_b$. If $h\ge_a q$, use the three-way choice with
+$J=X_p$, $U=X_b q$. Agent $a$ covers even $U$ since $G>_a X_b$,
+and $U$ improves $b$. If $h<_a q$, take $J=Gq$, $U=R_b h$ instead.
+The pair $J$ dominates $U$ in row $a$ and $U$ improves $p$, since
+both old goods of $p$ beat $f$ in its row. Equation (7) gives the
+remaining bound for $L$.
+
+\newpage
+\parthead{38 \quad THE SHARED PAIR}{A replacement in a triple}
+
+\topic{The sizes $(3,3,2)$ with $|R_a|=2$.}
+Write $R_b=\{r\}$. If $h\ge_p f$, give $(P_a,G,rh,z)$ to $(s,a,p,b)$.
+Both middle bundles are safe pairs. In row $a$, $G$ beats $P_a,X_b$
+and $h$. In row $p$, $rh$ beats even the old floor.
+
+Otherwise replacing $h$ by $f$ strictly improves $p$. It cannot be
+safe. Thus some agent wants $ef$ for a good $e\in G$. Here and below
+an agent wants a bundle if it strictly prefers it to its old bundle.
+Agent $p$ cannot be this agent. If $s$ or $b$ wants $ef$, give it
+that pair, give the other $z$ and leave $a$ unchanged. Give $p$ its
+preferred one of $X_b$ and $X_p\lessg\{e\}$. This covers $e$ by (7),
+covers $f$ by $v_p(ef)\le u_p$, and covers $\delta_p(X_a)$ by the
+pair bound following (7).
+
+If $a$ wants $ef$, put $J=eq$ and $U=R_b(X_p\lessg\{e\})$.
+We have $e>_a R_a$ and $e>_a R_b$, since $P_a,P_b\le_a X_a$.
+Every other good in $X_p$ is worth less than $f$ to $a$ by old
+deletion tests and $ef>_a X_a$. Thus $J$ covers $P_a$ and every
+deletion of $U$ since $q>_a f$. Give $J$ to $a$. If $R_b\ge_p L$,
+give $p$ just $R_b$ with $s,b$ taking $P_a,z$. Equation (7) covers
+$J$ for $p$. If $L>_p R_b$ instead, apply the three-way choice, since
+$U$ improves $p$ by (7) and $v_p(X_p\lessg\{e\})\ge v_p(f)$.
+
+\topic{When $|R_a|=1$.}
+It remains to handle this case. If $p$ owns a pair, page 25 would put
+$p$ first, a contradiction. If $X_p$ is a triple and $X_b\ge_p f$,
+give $(P_a,G,X_b,z)$ to $(s,a,p,b)$. The pair $G$ covers $X_b,P_a$
+in row $a$, and (7) covers both goods of $G$ as well as $R_a$ for $p$.
+
+If $X_p$ has size four and $X_b$ covers all deletions of $X_p$ for
+$p$, give $(P_a,X_p,X_b,z)$. Here $f$ is worth at most
+$\delta_p(X_p)$ since $ef\le_p X_p$ for every $e\in X_p$.
+In both remaining cases $\delta_p(X_p)>v_p(X_b)>u_p-v_p(f)$.
+
+\newpage
+\parthead{39 \quad THE SHARED PAIR}{The last alternating cases}
+
+\topic{Finding a preferred subset.}
+Replacing a least good of $X_p$ by $f$ improves $p$. Thus some
+$H\subset X_p$ of size at most $|X_p|-2$ has $Hf$ preferred.
+Indeed the replacement cannot be safe, and every proper subset of
+$X_p$ is below all old floors. Choose $H$ of smallest possible size.
+Then $Hf$ is safe and $p$ cannot want it. In particular
+\[
+        v_p(X_p\lessg H)\ge v_p(f),\qquad R_b>_p H .
+\]
+
+\topic{If $H=\{e\}$,}
+write $W$ for $p$'s preferred one of $X_b,X_p\lessg H$. It covers $f$
+and each good of $X_a,X_p$ in row $p$. If $a$ wants $ef$, give $a$
+its preferred one of $e,Q_a$ and give $p$ the set $W$, with $s,b$
+receiving $P_a,z$. Agent $a$ covers $P_a$ since $e>_a R_a$ and
+$Q_a>_a f$. All deletions of $X_p\lessg H$ are worth less than $f$
+to $a$ by old \ef{}. If $W=X_b$ then $p$ holds four old goods
+(the triple case has $f>_p X_b$), so $X_b$ is a pair. Its goods
+are each below $e$ in row $a$ by the shorter triangle argument.
+
+If $s$ or $b$ wants $ef$, give it that pair and give the other $z$.
+Give $p$ the set $W$. If $X_a$ is a pair, leave $a$ unchanged.
+If $X_a$ is a triple, $X_p$ is also a triple and $W=X_p\lessg H$.
+Let $M$ be $a$'s best pair in $X_a$. If it covers each good of $X_p$
+in that row, give $M$ to $a$. It covers $f$ since $Q_a>_a f$.
+Otherwise let $g$ be $a$'s favorite good of $X_p$ and instead assign
+$(P_a,g,X_p\lessg\{g\},z)$. Now $g$ covers both $P_a$ and the two
+remaining goods individually. Agent $p$ covers $f$ and $R_a$.
+
+\topic{If $|H|=2$,}
+$X_a,X_b$ are pairs. Write $R_b=\{r\}$. Give $p$ the safe pair $r\ell$,
+where $\ell$ is a favorite good of $X_p\lessg H$ for $p$. This covers
+$Hf$ for $p$, since $r>_p H$ and \emph{every} two goods of $X_p$
+together beat $f$ in its row. Otherwise the complementary two with
+$f$ would be safe by minimality of $H$ and improve $p$.
+If $s$ or $b$ wants $Hf$, give it that set, the other $z$ and $a$
+its old pair. If $a$ wants $Hf$, give $s,b$ the sets $P_a,z$ and
+$a$ its preferred one of $H,Q_a$. This covers $R_a,r$ as $Hf>_a X_a$
+and $P_a,P_b\le_a X_a$, and covers $\ell$ by $H\ell\le_a X_a$.
+This finishes the reduction.\hfill$\square$
+
+\newpage
+\parthead{40 \quad THE SHARED PAIR}{The singleton outside the cycle}
+
+\topic{Theorem 21 (eleven files).}
+In Theorem 20 it suffices to check only the 11 files with all old
+bundles nonsingletons. These have 141,409 records. In particular
+every maximum with the shared pair first can be handled without
+a proof file whenever it has a singleton. Here and below the argument
+at a maximum assumes that no complete allocation exists.
+
+\emph{Proof.}
+Suppose there is a singleton $X_s=\{z\}$. Choose an incoming old edge
+$b\to s$ as in Lemma 6. Again, $s,b$ are the first two agents.
+We start with two-cycles, so that shorter cycles will always be
+available as contradictions in the later arguments.
+
+\topic{If $b$ belongs to a two-cycle,}
+write it $b\free{f}a\free{f}b$ and call the fourth agent $p$.
+We adapt pages 13--14. Keep $D=Q_aR_b$ and $E=Q_a X_b$. Use the
+old floors for \emph{all} three eligibility tests, replacing $v_b(z)$
+by $u_b$. As before, $B,C$ maximize $v_a,v_p$ on the eligible sets.
+The threshold $v_a(B)\ge\delta_a(P_a)$ still holds by pages 14--15,
+since $Q_a,R_b$ and all pairs of $E$ are eligible.
+
+Define $t,W$ as on page 13. Use its first two tests and, if either
+passes, give $z,P_a$ to $s,b$ respectively, with $a,p$ receiving
+$B,W$ or $G,C$ as in that table. The tests for $a,p$ are unchanged
+and $b$ now improves because it claims at $a$. If neither test
+passes we again have
+\[
+   v_a(D)>u_a\ge\delta_a(X_p)>v_a(B),\qquad
+   v_p(t)>\max\{v_p(C),v_p(W)\}.
+\]
+Take $G$ as on page 14. Choose a minimal $H\subseteq D$ preferred by
+at least one of $s,b,p$. Such a set exists since $D$ is ineligible.
+Then $H$ is eligible and $p$ cannot prefer it.
+
+Give $G,t$ to $a,p$ respectively. If $s$ prefers $H$, give it $H$
+and give $b$ the singleton $z$. Otherwise $b$ takes $H$ and $s$ keeps
+$z$. Eligibility and safety cover $s,b$. Agent $a$ covers $H,t$
+because $G>_a B$ and $t\subsetneq P_a$. Agent $p$ covers $H,G$
+because $C\ge_p H$ and $W\ge_p G$. This is a priority improvement.
+
+\newpage
+\parthead{41 \quad THE SHARED PAIR}{Two outside observers}
+
+\topic{If the two-cycle avoids $b$,}
+its participants are the two remaining agents $i,j$. We can assume
+substitution (4) fails in both directions. Use the sets $D_i,D_j$
+of Proposition 8. Its argument shows that they are triples, $X_b$ is
+a pair, and $s,b$ block different triples. Indeed a safe transfer of
+either entire triple with the opposite claim suffices if unblocked,
+and an observer cannot block both.
+
+There is an old edge from one of $i,j$ to $b$, since the only sources
+are $i,j$ and $b\to s$ prevents $s\to b$. Name that agent $i$.
+Let $J$ be $j$'s best pair from $D_j$.
+The proof on page 11 gives
+\[
+                   v_j(J)\ge \delta_j(X_b) .
+\]
+This bound used only improvements of all changed agents, so it
+applies to $j$ whichever of $i,j$ has earlier priority. More
+explicitly, if $g\in X_b$ beats $J$, take a blocking pair
+$K\subset D_j$ with remainder $h$. Then $gh$ improves $j$.
+If $b$ blocks, give $K$ to $b$ and leave $s$ fixed. If $s$ blocks,
+give $K$ to $s$ and $z$ to $b$. In either case give $P_j$ to $i$.
+This contradicts maximality.
+
+Now let $H\subset D_i$ be a blocking pair. It has one good of $Q_i$
+and one of $R_j$, as neither old source is envied. In row $j$ we have
+\[
+                Q_i<_j f<_j Q_j,\qquad R_j<_j R_i .
+\]
+The best pair $J$ in $D_j=Q_jR_i$ covers both $Q_j,R_i$, since both
+are proper subsets of a triple. Thus $J$ covers both deletions of $H$.
+
+Give $X_b$ to $i$ and $J$ to $j$. As before, if $s$ blocks $H$ then
+$s$ takes $H$ and $b$ takes $z$. If $b$ blocks, it takes $H$ and $s$
+keeps $z$. Agent $j$ tolerates $X_b,H$ by the two bounds just proved.
+The others see safe bundles and do not lose. The strict gain of $b$
+contradicts maximality.
+
+\topic{The order of the reductions.}
+All two-cycles in a state with a singleton have now been handled,
+independently of the 26-file proof. A triangle through $s$ is
+excluded by pages 13--15. A four-cycle necessarily includes $s$,
+and pages 34--39 require only the shorter cycles just excluded.
+
+\newpage
+\parthead{42 \quad THE SHARED PAIR}{Using a triangle that omits the singleton}
+
+\topic{The remaining triangle.}
+Its participants are $b,a,p$. Keep the old edge $b\to s$.
+Write $Y$ for the parcel on the outgoing edge of $b$ in the triangle,
+either an old bundle or a claim. It is safe and strictly improves $b$.
+We can use the four-cycle arguments with one precise change.
+
+Insert $s$ immediately after $b$ in the list. The first arrow after
+$s$ in that list still represents a preference of $b$. In every
+assignment in which $s,b$ would have received $Y,z$, give them
+$z,Y$ instead. When one takes a different improving set $H$ and the
+other takes $z$, keep the assignment as stated. All other agents
+observe exactly the same sets. Both $s,b$ tolerate all new sets at
+their old floors in the first situation and $b$ improves. To check
+that the proofs use no missing hypothesis, consider each first arrow.
+\begin{itemize}
+\setlength{\itemsep}{2pt}\setlength{\topsep}{1pt}
+\item If $Y=X_p$, use page 34. The path from $b$ to $p$ is now the
+single old edge $b\to p$. The bound on $v_p(D)$ and all three
+comparisons defining $H$ are unchanged.
+\item If $Y=P_a$ and $a$ claims at $p$, use pages 35--36. All the
+menu comparisons use the rows of $a,p$. A shorter claim from $a$
+to $b$ now gives a two-cycle. No value of $P_a$ in row $s$ is needed.
+\item If $Y=P_a$ and $a\to p$ is old, use pages 37--39.
+Equation (7) still follows from $a\to p$. The shorter claim from $a$
+to $b$ again gives a two-cycle. For the two references to pages 25--26,
+if $X_p$ is a pair and $|R_a|=1$, give $(z,X_p,R_b,P_a)$ to
+$(s,a,p,b)$. If $|R_b|=1$ and $p$ precedes $a$, give
+$(z,G,R_bh,P_a)$ instead. The same comparisons as on page 25 apply.
+If $a$ precedes $p$, use Lemma 17a at $(a,p)$ with claimant $b$.
+The choices include $X_a,X_b$ and the latter covers both deletions
+of $X_p$ in row $p$.
+\end{itemize}
+Thus a singleton cannot occur. This proves Theorem 21.\hfill$\square$
+
+\topic{Independent inventory.}
+Run \code{singleton.py --verify} for the eleven files and add
+\code{--classic} for the 26-file check with 216,413 records.
+The exchange code also tests each of the 76 omitted patterns.
+As throughout the note, the tests illustrate the case proof.
+
+\newpage
