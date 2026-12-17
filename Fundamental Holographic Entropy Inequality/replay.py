@@ -60,9 +60,13 @@ def controls():
     return
 
 def eight():
-    import wcheck,emit_bounds,t8_cnf,star_check,star_sums
+    import wcheck,emit_bounds,t8_cnf,star_check,star_sums,oa_check,pin_check
     require(emit_bounds.load()==star_sums.certificate(),'arithmetic proof')
     star_check.run()
+    oa_check.verify(C/'T8_OA.json.gz')
+    pin_check.verify(C/'T8_pins.json.gz')
+    import anchor_check
+    anchor_check.verify(C/'T8_anchors.json.gz')
     t8_cnf.run()
     require(wcheck.run('T8') == 254, 'T8 rank')
     require(wcheck.run('W8') == 251, 'W8 tight subspace')

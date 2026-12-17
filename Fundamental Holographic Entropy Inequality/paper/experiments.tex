@@ -58,6 +58,75 @@ Thus a witness to impossibility needs at least three additional words,
 even though the choices for different pairs need not agree. The global
 minimum lies between three and 19 by \S\ref{sec:forced}.
 
+\subsection{A sharp interval test}\label{sec:oa}
+Fix all nine pins and allow additional words between \(p_O\)
+and \(p_A\). Only the eleven left terms containing \(A\) can be on.
+Four nested pairs can each be off, have only the larger region on,
+or have both on. They are \(ABC\subset ABCH\) and the three split
+stars of \S\ref{sec:forced}. The terms \(ADE,AFG,ABDFH\) are
+independent. Thus this interval contains \(3^4\,2^3=648\) words.
+
+\begin{prop}
+On this interval the smallest obstruction has 19 words in addition
+to the pins. The possible positive integer multipliers are exactly
+\(m\ge 2\). Both endpoints \(1/3\) and \(2/3\) of
+Proposition~\ref{prop:forced} are attained on the whole interval.
+\end{prop}
+\begin{proof}
+The obstruction gives the upper bound of 19 and excludes \(m=1\).
+For the lower bound, \file{T8_OA.json.gz} supplies 19 partial maps
+at multiplier one. Their respective omission counts are
+\[
+3,2,1,3,7,1,2,3,1,3,5,3,7,7,3,5,10,5,4 .
+\]
+Each interval word is omitted at most once. Thus no subset of size
+at most 18 meets all omission sets. Restricting a map whose omission
+set it misses gives the required assignment.
+
+The doubled table restricts to this interval. The same file of
+partial maps also gives two complete interval maps at multiplier
+three, with \(z=1,2\), respectively, in the notation of
+\S\ref{sec:forced}. Concatenation adds multipliers, and every
+integer \(m\ge2\) is a nonnegative combination of 2 and 3.
+The checker \file{oa_check.py} enumerates the interval and tests
+the range, all pins, all ambient distances, disjointness of the
+omissions and the two indicated counts. The 21 assignments require
+4,476,380 pair tests including repeated pins.
+\end{proof}
+The two endpoint assignments are local. Extending either of them
+to every realizable input would require an additional argument.
+
+\begin{cor}\label{cor:uniqueinterval}
+Of the 36 intervals between distinct terminal pins, only \(O,A\)
+has an unscaled obstruction, always retaining all nine pins.
+Among obstructions whose extra words fit in any one terminal
+interval the smallest size is 19.
+\end{cor}
+\begin{proof}
+For each other pair the file \file{T8_pins.json.gz} supplies a map on
+the entire interval. The checker \file{pin_check.py} fixes the bits
+on which the endpoints agree, enumerates the pairwise compatible
+completions and tests all distances to the pins. Between two words
+in the interval, the shortest path of Lemma~\ref{lem:fold} changes
+only differing bits, so stays in the interval. Testing the induced
+edges therefore suffices. Across the 35 separate checks there are
+136,434 rows and 737,069 such edges. No agreement on intersections
+of these maps is needed for the conclusion.
+\end{proof}
+
+In fact, fix a terminal \(t\) and take the union of all the intervals
+from \(t\) except the pair \(O,A\). For each of the nine choices of
+\(t\), one unscaled map covers this entire union and all pins.
+The certificates in \file{T8_anchors.json.gz} and the separate
+checker \file{anchor_check.py} give 255,011 rows and 1,414,745
+edge tests in total. To justify the test, reflect the input bits
+that are on at \(t\), making its pin the origin. For any two words
+\(x,y\) in the union, the median of \(0,x,y\) is realizable and equals
+\(x\wedge y\). The shortest descent from \(x\) to \(x\wedge y\)
+stays in the interval containing \(0,x\), and likewise for \(y\).
+This proves all ambient distance bounds on the union. Distances to
+the nine pins are also checked directly.
+
 \subsection{Catalogue scope and outcomes}
 The data are pinned to \cite{hec}. We identify an inequality by the zero-based position of its coefficient vector in the six-party \file{facets.json}. We verified the compressed-shard hashes and matched the content identifiers of inequalities and proofs. Of 88,161 rows, 77,911 have a reported clearing scale greater than one. These fields explicitly disclaim minimality. A clearing factor can include the cost of going from a realizable proof to a full one. The integer or fractional values taken by the underlying map on realizable words are a separate matter.
 
@@ -94,8 +163,9 @@ standard logical axioms. Separate bit-vector calculations in
 checker of \file{bv_decide}. Their axiom reports identify the additional
 native computation. The combinatorial argument of \S\ref{sec:tetra} and
 the independent Python search of \S\ref{sec:cert} do not depend on that
-computation. No formal proof of the entire entropy cone, table ingestion
-or large lattice enumeration is claimed.
+computation. The formal proofs in \S\ref{sec:cert} include the table
+and the facet witnesses. The five-party lattice enumeration and the
+catalogue audit are separate computational checks.
 
 \section{Scope and further questions}\label{sec:end}
 There is a facet with no unscaled integer contraction, even for the most
