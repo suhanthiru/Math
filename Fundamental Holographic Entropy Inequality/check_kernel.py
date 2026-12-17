@@ -63,14 +63,20 @@ def stage(pool: ThreadPoolExecutor, lean: str, out: Path, mods: list[str], log_d
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
+    local = ROOT / 'tools/lean-4.36.0-windows/bin/lean.exe'
     ap.add_argument('--lean', default=os.environ.get('LEAN_BIN',
-                    str(ROOT / 'tools/lean-4.36.0-windows/bin/lean.exe')))
-    ap.add_argument('--jobs', type=int, default=max(1, (os.cpu_count() or 2) - 2))
+                    str(local) if local.is_file() else 'lean'))
+    ap.add_argument('--jobs', type=int, default=min(4, max(1, (os.cpu_count() or 2) - 2)))
     ap.add_argument('--keep', type=Path, default=None,
                     help='keep the built oleans and logs in this directory')
-    ap.add_argument('--part', choices=['validity', 'facet', 'all'], default='all')
+    ap.add_argument('--part', choices=['core', 'validity', 'facet', 'all'], default='all')
     a = ap.parse_args()
-    lean = shutil.which(a.lean) or a.lean
+    if a.jobs < 1:
+        ap.error('--jobs must be positive')
+    lean = shutil.which(a.lean)
+    if not lean:
+        ap.error('Lean executable missing. Use --lean /path/to/lean')
+    lean = str(Path(lean).absolute())
     subprocess.run([lean, '--version'], check=True)
     meta = json.loads((LEAN_DIR / 'Table/manifest.json').read_text(encoding='utf-8'))
     data = [f'Table.C{i}' for i in range(meta['chunk_files'])] + \
@@ -81,10 +87,13 @@ def main() -> None:
     graphs.sort(key=lambda m: -(LEAN_DIR / (m.replace('.', '/') + '.lean')).stat().st_size)
     cols = [f'Facet.A{i}' for i in range(fmeta['a_files'])]
     rows = [f'Facet.R{i}' for i in range(fmeta['r_files'])]
-    reports = []
+    reports = [('T8', 'T8.noIntegerContraction'), ('Edges', 'T8.doubled_edges_suffice'),
+               ('Graph', 'T8.graph_validity')]
     (ROOT / 'tmp').mkdir(exist_ok=True)
     out = (a.keep or Path(tempfile.mkdtemp(dir=ROOT / "tmp"))).resolve()
     out.mkdir(parents=True, exist_ok=True)
+    if any(out.iterdir()):
+        ap.error('--keep must point to a fresh directory')
     log_dir = out / 'logs'
     log_dir.mkdir(exist_ok=True)
     start = time.monotonic()

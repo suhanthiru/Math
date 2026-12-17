@@ -19,6 +19,7 @@ groups={
         'priority_check.py',
         'exchange_tests.py',
         'paired_first.py --test',
+        'alternating.py',
         'seven.py',
         'wider.py',
         'stress.py --bottom 3000',
@@ -32,6 +33,9 @@ groups={
     ),
     'construction':(
         'coverage.py',
+        'threshold.py',
+        'lex_example.py --moves moves.json.gz',
+        'obstruction.py --moves moves.json.gz',
         'example.py --lookup --directory moves.json.gz',
         'exercise.py --directory moves.json.gz --deep --random 2000',
         'regions.py --mode all --directory moves.json.gz',

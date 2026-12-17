@@ -185,6 +185,11 @@ def assemble(opt):
         Z,_,_,_=opposite.make(X,N,v,tot)
         extra.add(Z,True)
         del Z
+    if getattr(opt,'triples',''):
+        import tristar
+        Z,_,_=tristar.make(X,N,v,tot,opt.triples)
+        extra.add(Z,True)
+        del Z
     pad=0
     if getattr(opt,'profiles',''):
         from profiles import prep,LEVELS
@@ -301,6 +306,7 @@ def parser():
     p.add_argument('--flags',default='')
     p.add_argument('--links',default='')
     p.add_argument('--opposite',action='store_true')
+    p.add_argument('--triples',default='')
     p.add_argument('--tensor',type=int,default=0)
     p.add_argument('--buckets',action='store_true')
     p.add_argument('--radials',type=int,default=0)

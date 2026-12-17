@@ -92,7 +92,7 @@ impl Grouping{
                 basis.push(atom(b,c));bc.push((b,c))
             }}
         }
-        assert_eq!(sz,17);assert!(basis.len()<=51);
+        assert!(sz==17||sz==15);assert!(basis.len()<=51);
         Self{g,basis,ax,bc}
     }
     fn initial(s:&[Term])->Self{
@@ -178,7 +178,8 @@ impl Engine{
         }
         Self{rows,dim}
     }
-    fn scan(&self,y:M,g:&Grouping,r:&Rules,st:&mut Stats)->BTreeSet<u64>{
+    fn scan(&self,y:M,g:&Grouping,r:&Rules,st:&mut Stats)->BTreeSet<u64>{self.scan_rank(y,g,r,st,2)}
+    fn scan_rank(&self,y:M,g:&Grouping,r:&Rules,st:&mut Stats,want:usize)->BTreeSet<u64>{
         let mut out=BTreeSet::new();let mut vals=[0u128;128];
         for t in 0..self.dim{
             let x=mv(y,r.basis[t])as u128;
@@ -202,7 +203,11 @@ impl Engine{
                 if g.allowed(m,r){
                     st.adm+=1;
                     let x=y^g.value(m);
-                    if ranktwo(x){out.insert(m);}
+                    if if want==2{ranktwo(x)}else{
+                        assert_eq!(want,1);
+                        let mut a=0u128;
+                        x!=0 && (0..9).all(|j|{let w=(x>>(9*j))&511;if a==0{a=w}w==0||w==a})
+                    }{out.insert(m);}
                 }
             }
         }

@@ -12,9 +12,9 @@ class ExactMap:
     def __init__(self,d,p):
         data=np.load(SAVE/('directions'+str(d)+'.npz'))
         self.m=int(data['m'])
-        self.row=data['row'].tolist()
-        self.val=data['val'].tolist()
-        for i,x in json.loads(str(data['wide'])).items():self.val[int(i)]=x
+        self.row=data['row']
+        self.val=data['val']
+        self.wide=sorted((int(i),x) for i,x in json.loads(str(data['wide'])).items())
         self.pointers=data['ptr'].tolist(); self.p=p
         self.blocks=json.loads(str(data['blocks']))
         L=lcm(*(b[-1] for b in self.blocks));self.D=L<<p
@@ -25,11 +25,29 @@ class ExactMap:
         must(len(self.coeff)+1==len(self.pointers),'order')
     def evaluate(self,x):
         Y=[0]*self.m
-        r=self.row;c=self.val;ptr=self.pointers
-        for i,h in enumerate(x):
-            if not h:continue
-            q=self.coeff[i]*h
-            for j in range(ptr[i],ptr[i+1]):Y[r[j]]+=q*c[j]
+        ptr=self.pointers
+        # Only convert a bounded window to native integers at a time.
+        # Some direction maps have well over 100 million nonzeros.
+        wi=0
+        i0=0
+        while i0<len(x):
+            a=ptr[i0]
+            i1=i0+1
+            while i1<len(x) and ptr[i1+1]-a<800000:
+                i1+=1
+            b=ptr[i1]
+            r=self.row[a:b].tolist()
+            c=self.val[a:b].tolist()
+            while wi<len(self.wide) and self.wide[wi][0]<b:
+                k,v=self.wide[wi];wi+=1
+                c[k-a]=v
+            for i in range(i0,i1):
+                if x[i]:
+                    q=self.coeff[i]*x[i]
+                    for j in range(ptr[i]-a,ptr[i+1]-a):Y[r[j]]+=q*c[j]
+            i0=i1
+            del r,c
+        must(wi==len(self.wide),'wide entries')
         return Y
     def store(self,x,target,value):
         idx=0;pieces={}

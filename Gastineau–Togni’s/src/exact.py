@@ -77,8 +77,8 @@ def solve(g, avoid=(), units=None, proof=None):
             if proof is not None:
                 Path(str(proof)+".cnf").write_text(
                     f"p cnf {4*g.size()} {len(clauses)}\n" +
-                    ''.join(' '.join(map(str,cl))+' 0\n' for cl in clauses),encoding='ascii')
-                Path(str(proof)+".drat").write_text('\n'.join(s.get_proof())+'\n',encoding='ascii')
+                    ''.join(' '.join(map(str,cl))+' 0\n' for cl in clauses),encoding='ascii',newline='\n')
+                Path(str(proof)+".drat").write_text('\n'.join(s.get_proof())+'\n',encoding='ascii',newline='\n')
             return None
         model = set(s.get_model())
         sol = ''.join(str(next(c for c in range(4) if 4*i+c+1 in model)) for i in range(g.size()))
@@ -126,7 +126,7 @@ def tests():
         assert solve(g, proof=Path("proofs")/name) is None
         assert not exhaustive(g)
         enc = nx.to_graph6_bytes(g,header=False).strip().decode()
-        Path(f"proofs/{name}.g6").write_text(enc+"\n",encoding='ascii')
+        Path(f"proofs/{name}.g6").write_text(enc+"\n",encoding='ascii',newline='\n')
         print(name,enc,g.order(),g.size(),"line diameter",d,"UNSAT")
     # Every connected subcubic graph from the atlas (orders 1-7,
     # omitting the single vertex), plus every generated small cubic input.

@@ -1,0 +1,125 @@
+\subsection{When attenuating a component beats every real rotation}
+\label{sec:attenuation}
+The next comparison concerns the sign of $L-L'$ in
+Proposition~\ref{prop:transfer}. It shows why the operator
+inequalities in \eqref{eq:channel} can be useful even if one
+is willing to optimize the plane of a pinching.
+
+Use Bob's $R$ coordinates and put
+\[
+ q=(1,1,1)^t/\sqrt3,\quad e=(2,-1,-1)^t/\sqrt6,\quad
+ w=(0,1,-1)^t/\sqrt2.
+\]
+Take $Q$ to be the Fourier basis in these coordinates, with
+$q$ first. Use Alice's $X$ basis with $Z$ interchanging its
+two rays. Consider the state
+\begin{equation}\label{eq:attenuation}
+ \rho=\frac1{310}\begin{pmatrix}P&C\\C^t&T_-\end{pmatrix}
+\end{equation}
+with integer blocks
+\[
+ P=\begin{pmatrix}18&0&0\\0&50&-15\\0&-15&21\end{pmatrix},
+ \quad C=\begin{pmatrix}45&0&6\\0&37&-11\\-6&-23&15\end{pmatrix},
+ \quad T_-=\begin{pmatrix}136&-1&-1\\-1&63&-16\\-1&-16&22\end{pmatrix}.
+\]
+The leading minors before division are $18,900,14850,316575,
+8137980,21128373$. The trace before division is 310 and the
+partial transpose has determinant $-3971043$ at that scale.
+Thus the example has full rank and is entangled. All matrices
+are real in these coordinates. The two conjugate Fourier rays
+give the same measured probabilities, so $I_Q=I(Z:P_q)$.
+
+Use \eqref{eq:channel} with $E=P_q$ and
+\[
+ v=e\cos\theta+w\sin\theta,\qquad
+ V=\sqrt t\,|q\rangle\langle v|,\qquad A_1=t P_v,\quad 0\le t\le1.
+\]
+Indeed the upper output block uses one Kraus operator
+$|0\rangle\langle q|+\sqrt t\,|1\rangle\langle v|$.
+Write $L'(t,\theta)$ for its loss. At $t=1$ this just separates
+the plane from the remaining ray and uses the prescribed
+coordinates on that plane.
+\begin{proposition}\label{prop:attenuation}
+For \eqref{eq:attenuation}, in units of $10^{-6}$ nat,
+\[
+ \begin{aligned}
+ 162.7<L<162.8,\quad&
+ L'(1,\theta)>L+15\quad\text{for all real }\theta,\\
+ 27.3<L'(9/10,0)<27.4,\quad&
+                 135.4<L-L'(9/10,0)<135.5 .
+ \end{aligned}
+\]
+Thus the transfer proves $G>0.0001354$ nat on this state.
+The original crossed lower bound
+$I(A:Q)-I(X:Q)-I_Q+L$ is negative.
+\end{proposition}
+\begin{proof}
+We include the details of the interval certificate. For
+$D=P/310,T_-/310,\beta$ put
+\[
+ \begin{split}
+ n&=\Tr D,\quad a=q^tDq,\quad b=t v^tDv,\quad c=\sqrt t\,q^tDv,\quad
+ p=(a+2b+2\sqrt2\,c)/3,\\
+ m&=(a+b)/2,\qquad h_0=\sqrt{(a-b)^2/4+c^2}.
+ \end{split}
+\]
+Write $H$ for $-\sum s_i\log s_i$ also on subnormalized lists.
+Set
+\[
+ F(D)=H(p,n-p)-H(m+h_0,m-h_0,n-2m).
+\]
+The eigenvalues and the measured probabilities in these
+expressions show that $L'$ is the sum of the first two
+$F$ values less the third. For $L$ take the same combination
+of $H(\diag D)-S(D)$ where $\diag D$ denotes the diagonal list.
+For the crossed comparison take the binary $Q$ law of weight
+$244/930$ on $q$, with $(X,Z)$ biases $(-126,126)/244$ there
+and mean $(-132,194)/310$. The cyclic sums
+$C_{01}+C_{12}+C_{20}$ and $C_{10}+C_{21}+C_{02}$
+are both $-17$, so every Fourier expectation of $C$
+is real. In particular the two merged conditional qubits
+coincide, including their unmeasured coordinate. The value
+is $L$ plus the conditional average of $k_0$ less $k_0$ at
+the mean. It lies between $-143.4$ and $-143.3$ in the
+stated units.
+
+For the continuous check at $t=1$ we use
+$|\partial_\theta^2 L'|\le800$. Indeed each input $D$ is
+bounded below by $I/25$, checked by leading minors, and has
+trace at most one. Rotation in the $e,w$ plane followed by
+pinching has first and second derivatives of Frobenius norms
+at most $2,4$. This follows by once and twice commuting with
+a generator of norm one, since the pinching contracts the Frobenius norm. The binary readout has
+operator norm at most $\sqrt2$ from the Frobenius to Euclidean
+norm, by orthogonality of its two effects of ranks one and two.
+All spectra and probabilities stay in $[1/25,1]$. In
+$(\Tr D\log D)''$ along either path the term with the second
+derivative of the matrix is bounded in absolute value by
+$4\sqrt3\log25<28$ for the pinching and $8\log25<32$
+for the readout. The derivative of the trace is zero.
+The other term is nonnegative and bounded by $25$ times
+the squared Frobenius norm of the first derivative, by the
+logarithmic mean formula. Thus it is at most $100$ and $200$,
+respectively. The absolute second derivative of their entropy
+difference is at most $28+32+200=260$. Three such estimates
+give the claimed constant.
+
+On an arc of length $d$, a lower bound for the two endpoint
+values of $L'-L$, less $100d^2$, therefore bounds $L'-L$
+from below everywhere on the arc. This follows by comparing
+with the chord and a quadratic with second derivative 800.
+Starting with $[0,2\pi]$, accept an arc if this bound is
+strictly larger than $15\cdot10^{-6}$ and bisect otherwise.
+The 160-bit computation in \path{src/check_attenuation.py}
+accepts 3,282 arcs at maximum depth 16 and repeats the
+fixed evaluations at 256 bits. A second implementation
+\path{src/check_attenuation_charts.py} uses the four charts
+$\theta=j\pi/2+2\arctan u$, $0\le u\le1$, $j=0,1,2,3$,
+with rational sines and cosines at dyadic arguments.
+It bounds $d$ by twice the chart width and encloses the
+input eigenvalues by the trigonometric cubic formula.
+At 176 bits its four counts are $2257,253,288,1613$.
+The comparison concerns real planes with the displayed
+choice of the measured ray. No assertion about all complex
+rotations is needed.
+\end{proof}

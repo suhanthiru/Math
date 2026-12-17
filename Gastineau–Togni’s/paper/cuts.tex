@@ -1,0 +1,140 @@
+\section{The cost of an arbitrary cut}\label{sec:anycut}
+
+The two-word argument has a general form. In fact one may start
+with any partial coloring on each shore, for example the restriction
+of a known coloring or a prescribed set of deletions.
+
+\begin{theorem}\label{thm:half}
+Let $G$ be subcubic and let $U,V$ be the shores of any cut
+of size $k$. Given proper partial three-edge-colorings of the
+two induced subgraphs, there is a proper partial three-edge-coloring
+of $G$ with exactly the given defects within each shore and at
+most $\lfloor k/2\rfloor$ defects in the cut. In particular
+\[
+  0\le \res(G)-\res(U)-\res(V)\le \lfloor k/2\rfloor .
+\]
+For connected $G$ other than $P,T$ the same upper bound on the
+total number of defects is achievable in a \pk-packing.
+\end{theorem}
+
+\begin{proof}
+Insert the separate pendant edges as above. Fill them greedily
+on each shore. Allow changes within each shore that preserve
+the exact set of internal defects, always coloring all the
+pendant edges. Among such pairs of colorings choose one in
+which the two words agree at as many positions as possible.
+Write $m$ for the number of agreements and $d=k-m$ for the number
+of disagreements.
+
+For each disagreement $i$, say with colors $A,B$, look on
+each shore at the two-color path starting at the pendant edge at
+$i$. Swapping the colors along that path would repair $i$. It
+changes at most one further letter on that shore, which must be
+an agreement $j$ by maximality. Charge $j$ once from this shore
+for $i$. Thus $2d$ charges are made.
+
+An agreement $j$ can receive at most two charges from one shore.
+Indeed its color and either one of the other two colors specify
+a unique path from its pendant edge. This leaves at most one
+possible starting position for each of the two color pairs.
+If $j$ receives charges from both shores, their starting positions
+must coincide. Otherwise perform the two interchanges, one on
+each shore. They repair two different disagreements and can
+lose only the one agreement at $j$. Consequently the total
+number of charges at $j$ is at most two in all cases. It follows
+that $2d\le2m$, so $d\le\lfloor k/2\rfloor$.
+
+Join the agreements and leave the disagreements blank.
+Take minimum colorings on the shores for the resistance bound.
+Restriction gives the reverse bound. For a packing we can use
+Theorem~\ref{thm:main} or the conversion algorithm. This last
+step may move the defects.
+\end{proof}
+
+The proof gives an algorithm. From the first disagreement for
+which a path does not reach an agreement, perform the interchange.
+If every path reaches an agreement and $d>m$, use two paths
+charging one agreement from different starting positions and
+opposite shores. Each improvement raises $m$. For a scan, label
+the components of each two-color graph, recording the port
+ends in each component. This takes linear time. Hence for $n$
+vertices the construction takes $O(n(k+1))$ time before any
+conversion to a packing.
+
+\begin{theorem}\label{thm:halfsharp}
+For every $k\ge4$ there is a simple cubic graph of edge
+connectivity three and girth at least five with a cut of size $k$
+that is a matching, such that both shores are connected and
+three-edge-colorable and the minimum fourth class has size
+$\lfloor k/2\rfloor$.
+\end{theorem}
+\begin{proof}
+Let $m=\lfloor k/2\rfloor$. Take a tree with $m$ leaves and all
+its other vertices of degree three. Join the leaves in a cyclic
+order, using two parallel edges around the pair for $m=2$.
+This auxiliary cubic multigraph has no cut of size less than
+three. A cut separating leaves uses a tree edge and at least two
+cycle edges. A nonempty set of internal vertices of the tree
+has at least three edges leaving it by summing degrees in a forest.
+
+At each leaf substitute a copy of $B=P-v$, joining the tree edge
+at $x=a_0$ and the two cycle edges at $a_1,a_2$ in the hexagon
+notation of Section~\ref{sec:sharp}. For now put the internal
+vertices of the tree and all $x$ on the first shore and all
+remaining vertices on the second. There are two crossing edges
+per copy. For odd $k$, move hexagon vertex $0$ to the first shore
+in one copy. This replaces one crossing edge by two.
+
+In each copy one vertex on the first shore still has two crossing
+edges, namely $x$ or, in the modified copy, vertex $0$. Replace
+that vertex by the Heawood graph minus a vertex, giving its three
+incident edges separate ends. For clarity, the Heawood graph has
+vertices $L_i,R_i$, $i\in\mathbb Z/7$, with $L_i$ joined to
+$R_{i+s}$ for $s=0,1,3$. Remove $L_0$. The three values of $s$
+give a three-edge-coloring. The graph has girth at least six,
+since the six nonzero ordered differences of $0,1,3$ are distinct.
+It has edge connectivity three. Indeed for any two of the three
+values of $s$ their edges form a Hamilton cycle, since a nonzero
+step generates $\mathbb Z/7$. The three resulting cycles each
+cross every nontrivial cut at least twice, counting each edge
+twice in all.
+
+For both substitutions we used a cubic graph of edge connectivity
+three with one vertex removed. Such a substitution preserves
+edge connectivity three. In a cut of size at most two, if the
+vertices exterior to the inserted part all lie on one side, put
+the removed vertex on that side to get the same cut size in the
+inserted graph before removal. If the inserted part lies wholly
+on one side, contract it. Otherwise both parts split. Each then
+has at least two internal cut edges, since at least one of its
+two shores meets at most one of the three attaching edges and
+has cut size at least three before substitution. This also proves
+the assertion when the initial multigraph has parallel edges.
+The result is simple, as all cycle edges of the initial graph
+now have separate ends. Any cycle passing through one of the
+inserted parts uses a path between distinct ports. In $P-v$
+such a path has length at least three and in the Heawood graph
+minus a vertex at least four. Two more edges are needed to leave
+and return. Since the unexpanded tree has no cycle, the resulting
+graph has girth at least five.
+
+The cut is now a matching. The first shore is a tree with
+substituted parts. Color the tree greedily and permute colors in
+each inserted part to match its one attachment on that shore.
+For the second shore, $B-x$ is connected and has a coloring with
+both remaining ports missing the same color. In order on the six
+hexagon edges starting at $0$, use \texttt{010202}. On the edges
+to ports at positions $1,2,4,5$ use \texttt{2211}. Thus all joins
+around the ring can use $0$. In the modified copy just restrict
+this coloring after removing vertex $0$, which leaves that
+shore connected.
+
+Finally each of the $m$ disjoint expanded copies of $B$ needs an
+internal defect. An ordinary coloring there would contract the
+Heawood part to yield an ordinary coloring of $B$. Indeed fill
+any absent attachment temporarily at its inside end. The three
+attachment colors are distinct by parity on the 13 vertices,
+as each color must occur an odd number of times on the boundary.
+This proves the lower bound. Theorem~\ref{thm:half} gives the
+matching upper bound.
+\end{proof}

@@ -512,6 +512,19 @@ nonempty family closed under the indicated swaps. Theorems
 \texttt{beyond\_three} give the white-edge conclusions. For the
 position results use an indexing starting at the first exception.
 
+In \texttt{CutBalance.lean} the crossing indicator is the XOR
+of the two endpoint indicators of a vertex set. Using lists that
+enumerate vertices and edges without repetition, \texttt{cut\_identity}
+counts the incidences in either order. Theorems \texttt{sum\_two}
+and \texttt{sum\_three} give the port identities. In \texttt{Cut.lean},
+\texttt{glue\_two} and \texttt{glue\_three} prove the equivalence
+between global existence with any prescribed zero set and separate
+existence with that zero pattern on each shore, including the ports.
+The single-deletion consequences are \texttt{black\_two},
+\texttt{white\_three} and \texttt{white\_inside}. These statements
+use shore predicates directly and no native evaluation. Constructing
+the caps and iterating the reductions are left to the written proof.
+
 In \texttt{Matching.lean}, \texttt{single\_iff\_equal} proves the
 equivalence between a pair with one common edge and a proper
 assignment on all surviving stars with a common color on the four
@@ -580,7 +593,7 @@ edge list in the generator. Identifying those two presentations
 of the edge list is outside the Lean proof.
 
 The integer-flow equivalence, rank and obstruction computations,
-the length-fourteen and longer pair results, general cut, reconnection, tree,
+the length-fourteen and longer pair results, iterated cut reductions, reconnections, tree,
 two-circuit, directed and Cayley arguments, the signed walk bound and the survey
 remain outside Lean.
 

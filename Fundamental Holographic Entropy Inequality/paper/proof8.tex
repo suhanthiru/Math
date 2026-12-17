@@ -90,13 +90,13 @@ When deletion stops, branch on each remaining value of a shortest
 nonsingleton list. This exhausts the problem in five nodes including
 the root. The test makes no symmetry assumption.
 
-These 19 words give the unique minimal obstruction within the
-54-word star box with pins fixed. For each of the 19 choices of a
-word to omit, \file{star_check.py} constructs an assignment on all
-other 53 words and the pins. It verifies every ambient distance
-directly. Restricting such an assignment proves sufficiency for
-every subset missing even one of the 19. This argument makes no
-claim of minimality outside this box.
+In the 54-word star box the obstruction is unique and minimal.
+For each of its 19 words, \file{star_check.py} maps the other 53
+words and all pins. In the entire 648-word realizable \(O,A\)
+interval, 19 is still the minimum. The 19 partial maps checked by
+\file{oa_check.py} have disjoint omission sets. Any 18 words avoid
+one such set, so the corresponding map suffices. Every ambient
+distance is checked directly. The global minimum remains open.
 
 The same data give a compact SAT certificate. Introduce one Boolean
 variable for each surviving label at each word, with a clause requiring
@@ -125,15 +125,15 @@ arithmetic bounds from the pins and ambient metric, and uses only
 the standard Lean axioms of propositional extensionality, choice
 and quotient soundness.
 
-The companion theorem \file{T8.graph_validity} derives the primitive
-inequality on finite integer-capacity graphs from the binary range,
-pins and edge bounds of a doubled table. It includes the induced-edge
-reduction and the construction of inclusion-minimal minimizing shores.
-The table entries and graph rank are checked separately in Python.
-Relabeling output slots places the \(A\)-slots first in Lean.
-The result for real capacities also follows by homogeneity and
-continuity, since each cut minimum is the minimum of finitely many
-linear forms.
+In the research archive, \file{T8.valid} proves the inequality on
+finite integer-capacity graphs. It applies \file{T8.graph_validity}
+to the doubled table after kernel checks of its domain, range, pins
+and edges. Lean orders the \(A\)-slots first. The theorem \file{T8.facet}
+certifies the cut values, tightness, integer independence and strict
+witness. Its rank proof uses an integer right inverse up to a factor
+of 192. These checks use only the same three axioms. Homogeneity and
+continuity extend validity to real capacities, since each minimum is
+over finitely many linear forms.
 
 \subsection{How the example arose}
 The starting point was the \(A\)-interval in Hippel\"ainen's \(F_7\),

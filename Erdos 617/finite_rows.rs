@@ -136,6 +136,7 @@ struct Offer {
     rank: I,
     wt: I,
     pd: I,
+    bal: I,
 }
 // A prefix of assigned points must jointly account for enough missing pairs.
 #[derive(Clone, Copy, Debug)]
@@ -480,6 +481,157 @@ impl Case {
         )
     }
 }
+impl Case {
+    fn slack(self, paid: I) -> I {
+        if self.k < 4 || self.x < 0 {
+            return INF;
+        }
+        (self.envelope() - self.w() * self.k * self.x - paid).div_euclid(2) + self.shift()
+    }
+}
+// In a private clique with t assignments, try b distinct private endpoints.
+// Every missing pair supplies a lower bound on BOTH excesses separately.
+fn twin_bill(c: Case, rent: I, d: I, v: I, t: I, p: I, cap: I, prior: I) -> I {
+    let s = c.w() - d;
+    let j = c.k - 1 - c.x;
+    let base = j * (s - c.a - 1) - rent;
+    if t <= d || base <= 0 || j <= 1 {
+        return prior;
+    }
+    let need = max(c.w0, c.w() * (t - d - 1));
+    let mut best = INF;
+    let mut q = t;
+    for x in 0..=min(s - 1, p) {
+        let u = min(x, cap);
+        if need > b(t) + min(p, t * u) {
+            continue;
+        }
+        while q > 1 && need <= b(q - 1) + min(p, (q - 1) * u) {
+            q -= 1;
+        }
+        let rich = if u > 0 {
+            up(x, u)
+        } else if x > 0 {
+            continue;
+        } else {
+            0
+        };
+        if rich > t {
+            continue;
+        }
+        let high = max(0, up(base - j * u, j - 1));
+        let mut cost = x * max(0, high - v);
+        if cost >= best {
+            continue;
+        }
+        let h = max(0, up(base - j * x, j - 1));
+        let mut subtotal = INF;
+        for n in max(q, rich)..=t {
+            let y = max(h, up(base + j * (t - n - x), j - 1));
+            subtotal = min(
+                subtotal,
+                n * y + rich * max(0, high - y) + x * max(0, max(high, y) - v),
+            );
+            if subtotal <= prior {
+                return prior;
+            }
+        }
+        cost = subtotal;
+        best = min(best, cost);
+    }
+    max(prior, best)
+}
+fn multi_cap(w: I, d: I, rest: &[I], k: I) -> I {
+    let g = w + rest[rest.len() - 1] * max(d, rest[rest.len() - 2]);
+    let mut p = min(w - d - 1, sq(b(k) * g));
+    if k == 5 {
+        p = min(p, sq(5 * g + sq(10 * g * g)));
+        if g <= 30 {
+            p = min(p, 14);
+        }
+    }
+    p
+}
+// A necessary linear inequality from simultaneous source matchings.
+fn light_total(s: &Front) -> I {
+    if s.c.w0 < 8 || s.c.w() < 23 {
+        0
+    } else if s.c.w0 >= 10 {
+        s.ell
+    } else {
+        2 * s.ell
+    }
+}
+fn source_cost(s: &Front, d: I, count: I, dbl: I, easy: I, miss: &[I], total: I) -> I {
+    let c = s.c;
+    let w = c.w();
+    if count <= d || c.w0 < 8 || w < 23 {
+        return 0;
+    }
+    let lights = light_total(s);
+    let need = max(c.w0, w * (count - d - 1));
+    let free = min(total, miss[easy as usize..].iter().sum::<I>());
+    let required = need - b(count) + tur(count, c.k) - free;
+    let loose = free + b(count) - b(dbl);
+    let mut basis = easy;
+    let mut y = [0; 64];
+    for j in 0..easy as usize {
+        basis = max(basis, miss[j] + if j < dbl as usize { dbl - 1 } else { 0 });
+        y[j] = miss[j];
+    }
+    y[..easy as usize].sort_unstable_by_key(|x| -*x);
+    for v in 0..=easy {
+        let mut lack = INF;
+        for a in 0..=v {
+            let size = count - a;
+            let after = if size > d {
+                max(c.w0, w * (size - d - 1))
+            } else {
+                0
+            };
+            lack = min(
+                lack,
+                max(after, need - a * basis) - loose - (v - a) * (2 * v + 1),
+            );
+        }
+        if lack > lights {
+            continue;
+        }
+        let mut covered = 0;
+        for a in 0..=v as usize {
+            let m = y[..a].iter().sum::<I>()
+                + y[a..easy as usize]
+                    .iter()
+                    .map(|&z| min(z, v - a as I))
+                    .sum::<I>();
+            covered = max(covered, m);
+        }
+        let l = max(0, max(lack, required - covered));
+        if l <= lights {
+            return (lights + 1) * v + l;
+        }
+    }
+    0
+}
+fn dest_credit(s: &Front, d: I, n: I, p: I, slots: I) -> I {
+    let c = s.c;
+    let w = c.w();
+    if c.w0 < 8 || w < 23 || d == 0 {
+        return 0;
+    }
+    let threshold = sq(w + d * d);
+    let mut v = 0;
+    while v < slots {
+        let z = v + 1;
+        let m = n + 2 * z;
+        let low = max(w * (m - 1 - d), if m > d { c.w0 } else { 0 });
+        if z * (w - d + threshold) + p + b(m) - tur(m, c.k) < low {
+            break;
+        }
+        v += 1;
+    }
+    (light_total(s) + 1) * v
+}
 fn row(s: &Front, i: usize, trips: &mut Trips, book: &mut Book) -> Vec<Vec<Offer>> {
     let c = s.c;
     let d = s.d[i];
@@ -517,7 +669,7 @@ fn row(s: &Front, i: usize, trips: &mut Trips, book: &mut Book) -> Vec<Vec<Offer
     let mut limits = vec![cap, p3];
     for j in 4..=c.k {
         let g = w + z * max(d, y);
-        let mut a = min(w - d - 1, sq(b(j) * g));
+        let mut a = multi_cap(w, d, &other, j);
         if j == 4 {
             while a > 0 && 100 * g <= 19 * a * a {
                 a -= 1;
@@ -536,6 +688,7 @@ fn row(s: &Front, i: usize, trips: &mut Trips, book: &mut Book) -> Vec<Vec<Offer
     }
     assert!(maxc < 64 && vmax < 64);
     let bmax = c.budget() - (w - max(d, z)) * s.lam;
+    let rent = c.slack(c.budget() - s.fuel + s.lam);
     let mut views = vec![Vec::new(); vmax as usize + 1];
     let max_z = if d == 0 || s.ell == 0 {
         0
@@ -615,6 +768,8 @@ fn row(s: &Front, i: usize, trips: &mut Trips, book: &mut Book) -> Vec<Vec<Offer
                         continue;
                     }
                     let ceiling = misses.iter().sum::<I>() - max(0, prem - pm);
+                    let easy = arr.iter().take_while(|&&v| v <= 1).count() as I;
+                    let charge = source_cost(s, d, count, dbl, easy, &misses, ceiling);
                     misses.sort_unstable();
                     if let Some(g) = if count > d {
                         price(c, d, &misses, c.budget(), fee)
@@ -651,6 +806,33 @@ fn row(s: &Front, i: usize, trips: &mut Trips, book: &mut Book) -> Vec<Vec<Offer
                                     );
                                 }
                             }
+                            if count > d {
+                                cost = twin_bill(
+                                    c,
+                                    rent,
+                                    d,
+                                    v,
+                                    count,
+                                    ceiling,
+                                    *misses.last().unwrap(),
+                                    cost,
+                                );
+                                for j in d + 1..count {
+                                    let q = j as usize;
+                                    if q == misses.len() - 1 || misses[q - 1] < misses[q] {
+                                        cost = twin_bill(
+                                            c,
+                                            rent,
+                                            d,
+                                            v,
+                                            j,
+                                            min(ceiling, misses[..q].iter().sum()),
+                                            misses[q - 1],
+                                            cost,
+                                        );
+                                    }
+                                }
+                            }
                             if cost > maxbill {
                                 continue;
                             }
@@ -671,6 +853,8 @@ fn row(s: &Front, i: usize, trips: &mut Trips, book: &mut Book) -> Vec<Vec<Offer
                                 vis: g.bill,
                                 p: ceiling,
                                 fee,
+                                bal: charge
+                                    - dest_credit(s, d, count, ceiling, 1 + d + c.a + v - count),
                                 wt: INF,
                                 pd: INF,
                                 rank: if count > d { misses[d as usize] } else { 0 },
@@ -692,6 +876,7 @@ fn row(s: &Front, i: usize, trips: &mut Trips, book: &mut Book) -> Vec<Vec<Offer
         for i in 0..row.len() {
             let u = row[i];
             if a > 0 && (row[a - 1].c, row[a - 1].h, row[a - 1].z) == (u.c, u.h, u.z) {
+                row[a - 1].bal = min(row[a - 1].bal, u.bal);
                 row[a - 1].pay = min(row[a - 1].pay, u.pay);
                 row[a - 1].tr = min(row[a - 1].tr, u.tr);
                 row[a - 1].vis = min(row[a - 1].vis, u.vis);
@@ -725,7 +910,7 @@ struct Prices {
     threshold: I,
 }
 impl Prices {
-    fn new(s: &Front, theta: I, beta: I) -> Self {
+    fn new(s: &Front, theta: I, beta: I, gain: I) -> Self {
         let c = s.c;
         let k = c.k as usize;
         let l = s.lam as usize;
@@ -743,7 +928,10 @@ impl Prices {
                 let mut y = [INF; L];
                 for offer in row {
                     let j = min(need, max(offer.c, 0) as usize);
-                    y[j] = min(y[j], offer.pay + theta * offer.h - beta * offer.z + bias);
+                    y[j] = min(
+                        y[j],
+                        offer.pay + gain * offer.bal + theta * offer.h - beta * offer.z + bias,
+                    );
                 }
                 for j in (0..need).rev() {
                     y[j] = min(y[j], y[j + 1]);
@@ -767,7 +955,7 @@ impl Prices {
                 }
             }
         }
-        let threshold = c.budget() - s.lam * c.w()
+        let threshold = gain * light_total(s) + c.budget() - s.lam * c.w()
             + (theta + if c.w0 >= 6 { 2 * beta } else { 3 * beta }) * s.h;
         Self {
             local,
@@ -965,20 +1153,26 @@ fn handle(
         s.rows.push(tbl);
     }
     let mut ps = vec![];
-    for &(t, y) in &[
-        (0, 0),
-        (5, 0),
-        (13, 0),
-        (2, 4),
-        (0, 10),
-        (9, 3),
-        (24, 0),
-        (0, 40),
+    for &(t, y, z) in &[
+        (0, 0, 0),
+        (5, 0, 0),
+        (13, 0, 0),
+        (2, 4, 0),
+        (0, 10, 0),
+        (9, 3, 0),
+        (24, 0, 0),
+        (0, 40, 0),
+        (0, 0, 100),
+        (7, 0, 12),
+        (15, 3, 14),
     ] {
         if (ell == 0 && y != 0) || (h == 0 && t > 0) {
             continue;
         }
-        let p = Prices::new(&s, t, y);
+        if z > 0 && c.w0 < 8 {
+            continue;
+        }
+        let p = Prices::new(&s, t, y, z);
         if p.tail[0][lam as usize][(c.k + c.x) as usize] > p.threshold {
             return;
         }
@@ -1693,7 +1887,7 @@ struct Trace<'a> {
     low: I,
     transfer: bool,
     rep: [I; L],
-    suffix: Vec<Vec<[I; 4]>>,
+    suffix: Vec<Vec<[I; 5]>>,
     hist: [u64; 8],
     t: [Offer; L],
 }
@@ -1768,6 +1962,7 @@ impl Trace<'_> {
         }
         self.hist[6] += 1;
         if !shifted_cover(s, &updated, self.budget)
+            || !simultaneous(s, &updated)
             || !prices(s, t, self.budget)
             || !exact_test(s, &updated, self.budget)
         {
@@ -1776,7 +1971,7 @@ impl Trace<'_> {
         self.hist[7] += 1;
         true
     }
-    fn visit(&mut self, i: usize, n: I, h: I, z: I, a: I, b: I) -> bool {
+    fn visit(&mut self, i: usize, n: I, h: I, z: I, a: I, b: I, allow: I) -> bool {
         let s = self.s;
         if i == self.order.len() {
             return n == 0 && h == 0 && z >= self.low && self.end(z);
@@ -1791,10 +1986,12 @@ impl Trace<'_> {
             if f < 0 || g < 0 || l > self.light {
                 continue;
             }
-            let [minpay, mintr, zlo, zhi] = self.suffix[i + 1][f as usize * stride + g as usize];
+            let [minpay, mintr, zlo, zhi, cb] =
+                self.suffix[i + 1][f as usize * stride + g as usize];
             let a1 = a - u.pay;
             let b1 = b - u.tr;
-            if a1 < minpay
+            if cb + u.bal > allow
+                || a1 < minpay
                 || (self.transfer && b1 < mintr)
                 || zlo + l > self.light
                 || zhi + l < self.low
@@ -1802,7 +1999,7 @@ impl Trace<'_> {
                 continue;
             }
             self.t[j] = u;
-            if self.visit(i + 1, f, g, l, a1, b1) {
+            if self.visit(i + 1, f, g, l, a1, b1, allow - u.bal) {
                 return true;
             }
         }
@@ -1822,14 +2019,14 @@ fn traces(
     let mut order = (0..k).collect::<Vec<_>>();
     order.sort_unstable_by_key(|&i| lists[i].len());
     let stride = (s.h + 1) as usize;
-    let mut suffix = vec![vec![[INF, INF, INF, -INF]; (s.m + 1) as usize * stride]; k + 1];
-    suffix[k][0] = [0; 4];
+    let mut suffix = vec![vec![[INF, INF, INF, -INF, INF]; (s.m + 1) as usize * stride]; k + 1];
+    suffix[k][0] = [0; 5];
     for pos in (0..k).rev() {
         let row = &lists[order[pos]];
         for t in row {
             for i in 0..=s.m - t.c {
                 for j in 0..=s.h - t.h {
-                    let [a, b, l, z] = suffix[pos + 1][i as usize * stride + j as usize];
+                    let [a, b, l, z, m] = suffix[pos + 1][i as usize * stride + j as usize];
                     if a > budget {
                         continue;
                     }
@@ -1838,12 +2035,13 @@ fn traces(
                     x[1] = min(x[1], b + t.tr);
                     x[2] = min(x[2], l + t.z);
                     x[3] = max(x[3], z + t.z);
+                    x[4] = min(x[4], m + t.bal);
                 }
             }
         }
     }
-    let [a, b, l, z] = suffix[0][(s.m + 1) as usize * stride - 1];
-    if a > budget || (transfer && b > budget) || l > light || z < zmin {
+    let [a, b, l, z, q] = suffix[0][(s.m + 1) as usize * stride - 1];
+    if q > light_total(s) || a > budget || (transfer && b > budget) || l > light || z < zmin {
         return false;
     }
     let rep = repair_limits(s);
@@ -1863,7 +2061,7 @@ fn traces(
         hist: [0; 8],
         t: [Offer::default(); L],
     };
-    let ok = tr.visit(0, s.m, s.h, 0, budget, budget);
+    let ok = tr.visit(0, s.m, s.h, 0, budget, budget, light_total(s));
     for i in 0..8 {
         batch.stats[i] += tr.hist[i];
     }
@@ -1873,7 +2071,57 @@ fn traces(
 thread_local! {
  static MANY:RefCell<HashMap<Vec<I>,Vec<I>>>=RefCell::new(HashMap::new());
 }
+// Matching polynomial at 5 lists with a common cut bound.
+fn quint_order(x: &[I; 5], g: I) -> (I, I) {
+    let [a, b, c, d, e] = *x;
+    let t = a * b * c + d * (a * b + a * c + b * c);
+    let u = a * b * c * d - g * (a * b + a * c + a * d + b * c + b * d + c * d) + 3 * g * g;
+    (u, e * u - g * t + 3 * g * g * (a + b + c + d))
+}
+fn five_cost(c: Case, ds: &[I]) -> Vec<I> {
+    let d = ds[0];
+    let w = c.w();
+    let g = w + ds[4] * max(d, ds[3]);
+    let top = multi_cap(w, d, &ds[1..], 5);
+    let mut out = vec![INF; top as usize + 1];
+    for p in (if d == 0 { c.w0 } else { 0 })..=top {
+        let mut x = [p; 5];
+        for j in 1..5 {
+            if ds[j] == 0 {
+                x[j] = max(x[j], c.w0);
+            }
+        }
+        x.sort_unstable();
+        let [a, b, z, _, _] = x;
+        let (m, n) = quint_order(&x, g);
+        if a * b <= g || a * b * z <= g * (a + b + z) || m <= 0 {
+            out[p as usize] = 0;
+            continue;
+        }
+        if n > 0 {
+            continue;
+        }
+        // Concentrate increases in the largest entries first.
+        'add: for j in (1..5).rev() {
+            while x[j] < w - 1 {
+                x[j] += 1;
+                if quint_order(&x, g).1 > 0 {
+                    x[j] -= 1;
+                    break 'add;
+                }
+            }
+        }
+        out[p as usize] = 100 * max(0, 4 * w - c.a - ds.iter().sum::<I>() - x.iter().sum::<I>());
+    }
+    while out.last() == Some(&INF) {
+        out.pop();
+    }
+    out
+}
 fn large_list(c: Case, def: &[I], mult: I) -> Vec<I> {
+    if def.len() == 5 {
+        return five_cost(c, def);
+    }
     let w = c.w();
     let d = def[0];
     let (a, g) = (def[1], def[2]);
@@ -1904,6 +2152,20 @@ fn large_list(c: Case, def: &[I], mult: I) -> Vec<I> {
                     let px = bound(p, x, d, l);
                     let qx = bound(q, x, a, l);
                     let ux = bound(u, x, g, l);
+                    if min(min(pq, pu), min(min(px, qu), min(qx, ux))) > 0 {
+                        let a = p * q - pq;
+                        let b = p * u - pu;
+                        let e = p * x - px;
+                        let f = q * u - qu;
+                        let h = q * x - qx;
+                        let j = u * x - ux;
+                        let m = min(min(a, b), min(min(e, f), min(h, j)));
+                        if p * q * u * x + a * j + b * h + e * f + m * m
+                            > a * u * x + b * q * x + e * q * u + f * p * x + h * p * u + j * p * q
+                        {
+                            continue;
+                        }
+                    }
                     if pq * ux + pu * qx + qu * px <= 2 * p * q * u * x {
                         res[p as usize] = min(
                             res[p as usize],
@@ -1925,10 +2187,14 @@ fn large_list(c: Case, def: &[I], mult: I) -> Vec<I> {
 fn group_price(c: Case, d: I, other: &[I], h: I) -> Vec<I> {
     let w = c.w();
     let n = other.len();
-    if h > 2 {
-        let mut out = vec![0; (w - d) as usize];
+    if h > 3 {
+        let top = multi_cap(w, d, other, h + 2);
+        if top < 0 || (d == 0 && top < c.w0) {
+            return vec![];
+        }
+        let mut out = vec![0; top as usize + 1];
         if d == 0 {
-            for p in 0..min(c.w0, w) {
+            for p in 0..min(c.w0, top + 1) {
                 out[p as usize] = INF;
             }
         }
@@ -2116,6 +2382,166 @@ fn exact_row(s: &Front, t: &[Offer], i: usize, hold: I) -> I {
     });
     best
 }
+// Simultaneous matching numbers in all source rows.
+// Label P pairs of doubles and triples and D pairs of doubles.
+fn target_th(s: &Front, t: &[Offer], i: usize, u: I) -> I {
+    let c = s.c;
+    let w = c.w();
+    let n = t[i].c;
+    let d = s.d[i];
+    if u >= s.f[i] - n {
+        return w;
+    }
+    let z = u + 1;
+    let low = max(
+        w * (n + 2 * z - 1 - d),
+        if n + 2 * z > d { c.w0 } else { 0 },
+    );
+    let high = min(
+        t[i].p + b(n + 2 * z) - tur(n + 2 * z, c.k),
+        t[i].wt + b(n + 2 * z) - b(n) - tur(2 * z, c.k),
+    );
+    (low - high - 1).div_euclid(z) - (w - d)
+}
+// The sum over source rows of the matching numbers of
+// nonlight-labeled pairs cannot exceed this value.
+fn nonlight(s: &Front, t: &[Offer]) -> I {
+    let c = s.c;
+    let w = c.w();
+    let mut sum = 0;
+    for i in s.ell as usize..c.k as usize {
+        let goal = sq(w + s.d[i] * s.d[i]);
+        let mut j = 0;
+        while target_th(s, t, i, j) < goal {
+            j += 1;
+        }
+        sum += j;
+    }
+    sum
+}
+fn support_bill(s: &Front, t: &[Offer], i: usize, maxu: usize, fees: &mut [I; 64]) {
+    let c = s.c;
+    let w = c.w();
+    let z = t[i];
+    let d = s.d[i];
+    if z.c <= d {
+        fees.fill(0);
+        return;
+    }
+    let need = max(c.w0, w * (z.c - d - 1));
+    let mut others = s.d.clone();
+    others.remove(i);
+    let cap = ranked(w, d, &others, z.c);
+    let mut miss = [0; 64];
+    let mut root = [0; 64];
+    let mut tall = [0; 64];
+    for m in 1..=min(c.k - 2, z.h) {
+        tall[m as usize] = limit_support(c, d, &others, m);
+    }
+    parts(z.h, z.c - z.z, c.k - 2, &mut |arr| {
+        let mut free = 0;
+        let mut dbl = z.z;
+        let mut easy = z.z;
+        miss[..z.z as usize].fill(1);
+        for (v, &h) in arr.iter().enumerate() {
+            let j = (z.z as usize) + v;
+            if h == 0 {
+                miss[j] = cap[v];
+                dbl += 1;
+                easy += 1;
+            } else if h == 1 {
+                miss[j] = tall[1];
+                if miss[j] < 0 {
+                    return;
+                }
+                easy += 1;
+            } else {
+                let x = tall[h as usize];
+                if x < 0 {
+                    return;
+                }
+                free += x;
+            }
+        }
+        free = min(z.p, free);
+        let need_p = max(0, need - b(z.c) + tur(z.c, c.k) - free);
+        let loose = free + b(z.c) - b(dbl);
+        let mut basis = 0;
+        for q in 0..easy as usize {
+            root[q] = miss[q] + if q < dbl as usize { dbl - 1 } else { 0 };
+            basis = max(basis, root[q]);
+        }
+        basis = max(basis, easy);
+        miss[..easy as usize].sort_unstable_by_key(|x| -*x);
+        for u in 0..=maxu {
+            if fees[u] == 0 {
+                continue;
+            }
+            // A bipartite cover of the P pairs.
+            let mut covered = 0;
+            for a in 0..=min(easy as usize, u) {
+                let m = miss[..a].iter().sum::<I>()
+                    + miss[a..easy as usize]
+                        .iter()
+                        .map(|&y| min(y, (u - a) as I))
+                        .sum::<I>();
+                covered = max(covered, m);
+            }
+            let mut light = max(0, need_p - covered);
+            if light >= fees[u] {
+                continue;
+            }
+            // A general matching for all labeled pairs.
+            let v = u as I;
+            let mut lack = INF;
+            for a in 0..=v {
+                let size = z.c - a;
+                let after = if size > d {
+                    max(c.w0, w * (size - d - 1))
+                } else {
+                    0
+                };
+                let cost = max(after, need - a * basis) - loose - (v - a) * (2 * v + 1);
+                lack = min(lack, cost);
+            }
+            light = max(light, lack);
+            fees[u] = min(fees[u], light);
+        }
+    });
+}
+fn simultaneous(s: &Front, t: &[Offer]) -> bool {
+    let c = s.c;
+    if c.w0 < 8 || c.w() < 23 {
+        return true;
+    }
+    let lights = if c.w0 >= 10 { s.ell } else { 2 * s.ell };
+    let upper = nonlight(s, t) as usize;
+    if upper >= 64 {
+        return true;
+    }
+    let mut table = [0; 64];
+    for i in (0..c.k as usize).rev() {
+        if t[i].c <= s.d[i] {
+            continue;
+        }
+        let mut row = [INF; 64];
+        support_bill(s, t, i, upper, &mut row);
+        if row[0] == 0 {
+            continue;
+        }
+        let mut now = [INF; 64];
+        for u in 0..=upper {
+            for n in 0..=u {
+                now[u] = min(now[u], row[n] + table[u - n]);
+            }
+        }
+        if now[upper] > lights {
+            return false;
+        }
+        table = now;
+    }
+    true
+}
 fn shifted_cover(s: &Front, t: &[Offer], budget: I) -> bool {
     let c = s.c;
     let w = c.w();
@@ -2298,13 +2724,10 @@ fn orient(w: I, d: I, h: I, n: I, m: I) -> (I, I) {
 }
 
 fn limit_support(c: Case, d: I, rest: &[I], h: I) -> I {
-    if h >= 1 && h <= 2 {
+    if h >= 1 && h <= 3 {
         return group_price(c, d, rest, h).len() as I - 1;
     }
-    min(
-        c.w() - d - 1,
-        sq(b(h + 2) * (c.w() + rest[rest.len() - 1] * max(d, rest[rest.len() - 2]))),
-    )
+    multi_cap(c.w(), d, rest, h + 2)
 }
 // Improve every row using the actual remaining slots of each partner.
 

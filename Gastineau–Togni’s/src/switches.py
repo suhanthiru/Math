@@ -347,7 +347,7 @@ def run(graphs, samples):
         finally:
             o.s.delete()
     import json
-    Path('proofs/switches.json').write_text(json.dumps(examples,sort_keys=True)+'\n',encoding='ascii')
+    Path('proofs/switches.json').write_text(json.dumps(examples,sort_keys=True)+'\n',encoding='ascii',newline='\n')
     for k in sorted(stats):
         print(k,stats[k])
 

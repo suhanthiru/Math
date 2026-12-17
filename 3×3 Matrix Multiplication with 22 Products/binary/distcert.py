@@ -8,6 +8,7 @@ LABELS='480,210,240,241,363,400,409,467,468,474,477,484'
 TASKS={
     'dist480':('distrun',LABELS,0,1,15,416,40,5000),
     'dist480one':('distrun',LABELS,1,9,15,416,40,12000),
+    'dist480two':('distrun',LABELS,9,110,15,416,40,12000),
 }
 def main():
     if not __debug__:raise ValueError('enable assertions')

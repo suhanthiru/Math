@@ -113,19 +113,37 @@ The complete data are in \file{results/peel28.json} and
 \end{proof}
 
 \begin{theorem}\label{thm:orders}
-Subject to the input catalogues, a counterexample to the construction
-conjecture has at least $\Ybound$ vertices in $Y$ and at least
-$\Finalbound$ vertices in the assembled snark. Every uncolorable
-simplicial triangulation of genus two with a cycle of length at most
-five separating the handles has at least $\Finalbound$ triangles,
-or equivalently at least $\Primalbound$ vertices.
+Subject to completeness of the input catalogues, the following
+lower bounds hold. The second row uses in addition the reverse
+enumeration of Section~\ref{sec:triang}.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Evidence & $|V(Y)|$ & product order & triangles & primal vertices\\
+\midrule
+Two catalogue searches & 40 & 58 & 58 & 27\\
+Including the reverse search & $\Ybound$ & $\Finalbound$ & $\Finalbound$ & $\Primalbound$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two bounds concern a counterexample to the construction
+conjecture. The last two apply to every uncolorable simplicial
+genus-two triangulation with a cycle of length at most five
+separating the handles.
 \end{theorem}
 \begin{proof}
-The search in Sections~\ref{sec:catalog} and \ref{sec:expand}, with
-Lemma~\ref{lem:reduced}, gives $|Y|\ge\Ybound$ and at least
-$\Xbound$ triangles for a patch of support $\AD$. The arm contributes
-at least $20$, by Proposition~\ref{prop:R}. Deleting two vertices
-in the product gives the first assertion.
+Let $b$ denote the bound in the first numeric column.
+Sections~\ref{sec:catalog} and \ref{sec:expand} exclude smaller
+closures for $b=40$. If a minimum-order closure has order $40$,
+the last paragraph of Section~\ref{sec:order40} excludes a square.
+Cases A, B and C in Section~\ref{sec:opening} exhaust the remaining
+possibilities, all colored by program I in Section~\ref{sec:triang}.
+This proves the additional step for $b=\Ybound$ since cubic graphs
+have even order. A reduction of a nonminimal patch never increases
+its size. Hence any $\AD$ patch has order at least $b-2$ and any
+admissible $Y$ has order at least $b$, by Lemma~\ref{lem:reduced}.
+The arm contributes at least $20$, by Proposition~\ref{prop:R}.
+Deleting two vertices in the product gives at least $b+18$.
 
 Now take a shortest simple cycle separating the two handles. A
 triangle is impossible. Capping each side by a triangle and using
@@ -134,7 +152,7 @@ the bounds just proved by Proposition~\ref{prop:boundary}. A pentagon
 has no chord cutting off a disk on either side, as this would shorten
 the separator. By the pentagon computation of Section~\ref{sec:five}
 the only conflicts are $L_2,R_2$ and $L_3,R_3$. The respective
-$L$ patches have at least $\Xbound-3$ and $\Xbound-5$ triangles by
+$L$ patches have at least $b-5$ and $b-7$ triangles by
 \eqref{eq:fans}. Add $23$ and $25$, respectively. This gives the
 same bound in both cases. For a closed triangulation of genus two,
 $F=2V+4$, giving the vertex count.

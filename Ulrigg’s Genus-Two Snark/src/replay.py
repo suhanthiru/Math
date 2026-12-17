@@ -13,12 +13,17 @@ def small(arms=True):
     py('fetch','--check')
     for s in ['reproduce','verify','switches','cuts','hex_disk','seam','wheels','pentagon']:
         py(s)
+    py('returns','--records')
+    py('tricheck','--local')
+    py('trireport')
     if arms:
         py('collar')
         py('even')
         py('armverify')
     else:
         py('collar','--audit')
+        py('rim','--audit')
+        py('returns')
 
 def sphere_build():
     for name in ('sphere','fans','cover'):
@@ -46,7 +51,7 @@ def controls(j):
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument('mode',choices=['quick','controls','records','rotations','catalogues','spheres','full'])
+    ap.add_argument('mode',choices=['quick','controls','records','rotations','catalogues','spheres','reverse','full'])
     ap.add_argument('-j',type=int,default=4)
     ap.add_argument('--sphere',type=int,default=64)
     ap.add_argument('--deep',action='store_true')
@@ -72,11 +77,21 @@ def main():
         py('expand','--build','-j',a.j)
         py('audit','--build','-j',a.j)
         py('cyclic5','both','-j',a.j)
+    if a.mode in ('reverse','full'):
+        py('triang',13,'--parts',7,'--threshold',10,'-j',a.j)
+        py('triang',13,'--name','independent','--parts',9,'--threshold',11,'-j',a.j)
+        py('tricheck','--n',13,'--no-build')
+        py('triang',20,'--parts',512,'--threshold',12,'--no-build','-j',a.j)
+        py('octagons',18)
+        py('octagons',18,'--audit')
+        py('trireport')
     if a.mode in ('spheres','full'):
         sphere_build()
         py('even','--build')
         py('liftcheck',N,'--generate','--produce')
         py('compare_spheres',N,'--generate')
+    if a.mode=='records':
+        py('rim')
     if a.mode in ('records','spheres','full'):
         unpack(N)
         py('liftcheck',N,*(['--deep'] if a.deep else []))

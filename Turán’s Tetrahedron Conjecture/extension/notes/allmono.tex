@@ -1,0 +1,155 @@
+\section{One backward type and internal edges in all classes}
+\label{sec:allmono}
+
+\begin{theorem}\label{th:allmono}
+Let $A,B,C$ have masses $0<b\le c\le a\le2/3$, in the sense that
+$A$ has mass $a$, $B$ mass $b$ and $C$ mass $c$.
+Exclude only the types $AAC$ and $ABB$. The internal triples
+and the transversals are unrestricted subject to tetrahedron-freeness.
+For a pair $i,j\in C$ let $S_{ij}\subseteq B$ be its set of
+completions. Any one of the following suffices for the conclusion.
+\begin{enumerate}
+\item Every $S_{ij}$ has mass at most $3c/8$.
+\item The weight of $BBB$ edges in ordered sampling is at most
+$51c^3/2000$.
+\item There is a single graph of missing $BB$ pairs contained in
+the missing $BB$ link of every $i\in C$ and covering every $BBB$ edge.
+In particular this holds if the $BB$ link is independent of the
+choice of $i\in C$.
+\end{enumerate}
+Then
+\[
+ p\le\frac59-\frac{(a-b)^2+(b-c)^2+(c-a)^2}{1000},
+\]
+and equality at $5/9$ holds only for the full cyclic rule with equal
+masses.
+\end{theorem}
+
+For equal classes the first test concerns only the sizes of the sets
+of backward completions. They may overlap arbitrarily. There is no
+upper bound on the number of pairs having such completions. The
+second test permits even the entire preceding class as a completion
+set. In the third test the common graph may be empty if $M_B=0$.
+
+\begin{proof}
+During the local proof divide all weights by $c$ so that $C$ has mass
+one, and $B$ has mass $b/c\le1$. Fix $z\in A$ and use $G,D,F_z,U_z$
+from Section~\ref{sec:oneback} with the rescaled weights. Put
+$s_{ij}=|S_{ij}|$. Write $K_i$ for the graph on $B$ of pairs not
+completing $i\in C$, $\ell_i=\int K_i$, and
+$q=\int_{B^3}A/3$ for the accepted internal weight divided by three.
+Every $K_i$ covers the internal edges in $B$, and
+\begin{equation}\label{eq:Ks}
+                     S_{ij}^2\subseteq K_i\cup K_j.
+\end{equation}
+Both assertions follow by testing four slots. For $G$ on $C$, use
+$Q=e-M_C/3$, still with the rescaled weights.
+It will suffice to show
+\begin{equation}\label{eq:allmonotarget}
+             \int_{C^2}G_{ij}s_{ij}\le Q+\int_C\ell_i-q .
+\end{equation}
+In fact the contribution from unmarked pairs is at most
+$2F_z-U_z$ by Section~\ref{sec:oneback}. Multiplying by $c^3$
+and averaging over $z$ therefore gives, in the original weights,
+\[
+ P_{CCB}+\frac{M_C+M_B}{3}-R_{BBC}
+ \le\frac ca(R_{CCA}+2R_{ABC})-c^3\mathbb E_{z\mid A}U_z .
+\]
+The term $U_z$ on this line is still rescaled. The argument at the end
+of Section~\ref{sec:oneback} now applies, including the cost for
+$AAA$.
+
+In the third test let $\ell=t^2$ be the pair mass of the common
+cover. In the other tests let $\ell=t^2=\min_i\ell_i$, and take a
+minimizing graph as the cover. Set
+\[
+ h_i=\ell_i-\ell,\qquad g=\ell-q,\qquad D_0=g-\gamma t^3.
+\]
+By Theorem~\ref{th:shadow} on $B$, $q\le (b/c)\ell-\gamma t^3$,
+so $0\le D_0\le t^2$. If $t=0$, then $q=0$ and
+Section~\ref{sec:oneback} proves \eqref{eq:allmonotarget}, strictly
+when $e>0$. We henceforth take $t>0$. In the third test,
+\eqref{eq:Ks} gives $s_{ij}^2\le t^2+h_i+h_j$. Apply
+\eqref{eq:thin} and $K_0t^3<g$ to prove
+\eqref{eq:allmonotarget} strictly.
+
+\paragraph{The common cost of two covers.}
+For the first two tests fix $i,j$ and abbreviate $S=S_{ij}$,
+$s=|S|$, $q_S=\int_{S^3}A/3$. We claim
+\begin{equation}\label{eq:jointcost}
+ q-q_S\le w(s)(\ell_i+\ell_j-s^2),\qquad
+ w(s)=\max(1-s,(1+s)/2).
+\end{equation}
+The nonnegative pair weight $K_i+K_j-\mathbf1_{S^2}$ sums to at
+least one on each accepted triple with precisely two slots in $S$.
+It sums to at least two if the triple has at most one slot in $S$.
+Use these sums in the first case and half of them in the second.
+After division by three, a pair in $S^2$ receives multiplier at most
+$1-s$, a pair meeting $S$ once at most $s+(1-s)/2$, and a disjoint
+pair at most $1/2$. This proves \eqref{eq:jointcost}.
+
+When $s\ge t$ we have $q_S\le s\ell-\gamma t^3$. Indeed restrict
+the minimizing graph to $S$ and use Theorem~\ref{th:shadow}, noting
+that $v\mapsto sv-\gamma v^{3/2}$ increases on $[0,s^2]$.
+Thus $q-q_S\ge (1-s)t^2-D_0$. Since $w(s)\ge2/3$, we obtain
+\begin{equation}\label{eq:joints}
+ s^2\le h_i+h_j+t^2(1+\Delta(s))+\tfrac32 D_0,\qquad
+ \Delta(s)=\frac{(3s-1)_+}{1+s}.
+\end{equation}
+This holds trivially also for $s<t$.
+
+\paragraph{First test.}
+If $t\ge3/8$ use \eqref{eq:thin} with $s\le t$. Otherwise
+$\Delta(s)\le1/11$. By \eqref{eq:thin} and \eqref{eq:joints} it
+suffices to prove
+\[
+                K_0(12t^2/11+3D_0/2)^{3/2}<\gamma t^3+D_0.
+\]
+By convexity check $D_0=0,t^2$. The two strict inequalities follow
+respectively from
+\[
+ \frac{12}{25}\left(\frac{12}{11}\right)^{3/2}<\frac59,\qquad
+ \frac{12}{25}\left(\frac{12}{11}+\frac32\right)^{3/2}
+                    \frac38<1 .
+\]
+
+\paragraph{Second test.}
+Here $q\le17/2000$. If $t\ge1/10$, use
+$s^2\le h_i+h_j+\min(2t^2,1)$ from \eqref{eq:Ks}. We have
+\[
+           K_0\min(2t^2,1)^{3/2}<t^2-17/2000\le g .
+\]
+Indeed on $[1/100,1/2]$ in the variable $t^2$ check the two endpoints
+by convexity, and beyond $1/2$ the left side is constant.
+Thus \eqref{eq:thin} suffices.
+
+For $0<t<1/10$ put $u=(t^2+3D_0/2)^{1/2}\le159/1000$,
+$k=61/100$. For $s>1/3$,
+\[
+                 \Delta(s)\le 2k(s-u)-k^2t^2 .
+\]
+To check this, use $\Delta(s)=3-4/(1+s)$ and
+$4/(1+s)+2k(1+s)\ge 2\sqrt{8k}$, with
+$(3+2k+2k(159/1000)+k^2/100)^2<32k$.
+Consequently, for \emph{all} $s$ and $Z\ge u$,
+\[
+            t^2\Delta(s)-(s-Z)^2\le2kt^2(Z-u).
+\]
+For $s>1/3$ the slack includes the square $(s-Z-kt^2)^2$.
+For smaller $s$ use $\Delta(s)=0$.
+
+Apply \eqref{eq:thinprecise} with parameter $u$ and use
+\eqref{eq:joints}. The last integral, including its factor $1/2$,
+is at most $kt^2(e-m)$. Completing the square gives
+\[
+ \int G_{ij}s_{ij}-\int h_i-Q
+ \le K_0u^3+2k^2t^4<\gamma t^3+D_0=g .
+\]
+For the last step, the derivative of $K_0u^3$ in $D_0$ is
+$9K_0u/4<1$, and at $D_0=0$ use
+$12/25+2k^2/10<5/9$. This proves \eqref{eq:allmonotarget} strictly.
+
+All three tests now imply the claimed bound. Equality at $5/9$
+forces $t=0$ by strictness, hence $M_B=0$ and the equality argument
+of Theorem~\ref{th:oneback} applies.
+\end{proof}

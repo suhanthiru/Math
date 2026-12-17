@@ -1,6 +1,5 @@
 """Cross-check the search tables and generate the two reverse-search tables."""
 import argparse, json
-from pathlib import Path
 from run import OUT,check,ROOT
 from metrics import send,fmt,table
 import triang,octagons,tricheck
@@ -14,11 +13,16 @@ def compare(n):
         check(a['stats'][k]==b['stats'][k])
     return a,b
 
-def emit(top,disk,dual,write=False,draft=False):
+def emit(top=20,disk=18,dual=13,write=False,draft=False):
     if not draft:
-        check(top in (20,21) and dual>=20 and dual<=top and disk>=top-4)
+        check((top,disk,dual)==(20,18,13))
+        from torus_audit import check_records
+        full,partial = check_records()
+        a13,b13 = compare(13)
         p=json.loads((OUT/'trisets13.json').read_bytes())
-        check(p['maps']['count']==9854 and p['tests']==tricheck.local())
+        check(p['maps']==dict(n=13,count=9854,
+              sha256='b0c6744f9476410fe51882cf484b7a75927a1ea5beafea87ef88b9f3fd2ec14a'))
+        check(p['tests']==tricheck.local() and a13['min5']==full['min5'][:7])
     stats=[]
     for v in range(20,top+1):
         if v<=dual:
@@ -64,11 +68,14 @@ $n$ & A & B & C\\
 \end{tabular}
 \end{center}
 All these trials have checked colorings."""
-    if top>dual:
+    if not draft:
         tex+=r"""
-The comparison with II is through $v="""+str(dual)+r"""$.
-The final row is by I alone. Its penultimate count and both
-checksums at that order agree with the preceding runs."""
+The displayed order-$40$ row is from program I. It covers all
+$512$ residue classes of $97\,236$ subtrees, split on first reaching
+at least $12$ vertices. In II only classes $0$ through $480$ of
+$509$ were completed, accounting for $"""+fmt(partial['min5'][-1])+r"""$
+maps at $v=20$ in its different traversal. They gave no hit.
+We draw no completeness conclusion from the partial run."""
     send('tricounts',tex,write)
 
     if not draft:octagons.compare(disk,True)
@@ -104,16 +111,17 @@ $"""+str(2*disk+10)+r"""$ and $"""+str(2*disk+12)+r"""$, respectively."""
         tex+=r"""
 Consequently a smallest counterexample with a square needs at least
 $"""+str(2*disk+12)+r"""$ central vertices. Without a square,
-Sections~\ref{sec:opening} and \ref{sec:triang} exclude orders
-$40$"""+(r" and $42$" if top==21 else "")+r""". The separate
-catalogue computations cover every smaller order."""
+Sections~\ref{sec:opening} and \ref{sec:triang} exclude order
+$40$ by program I. The separate catalogue computations cover every
+smaller order. For case C the direct disk test also suffices, avoiding
+any reliance on Lemma~\ref{lem:flip}."""
     send('octcounts',tex,write)
     return stats
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('--top',type=int,default=20)
-    p.add_argument('--dual',type=int,default=20)
-    p.add_argument('--disk',type=int,default=17)
+    p.add_argument('--dual',type=int,default=13)
+    p.add_argument('--disk',type=int,default=18)
     p.add_argument('--draft',action='store_true')
     p.add_argument('--write',action='store_true')
     emit(**vars(p.parse_args()))

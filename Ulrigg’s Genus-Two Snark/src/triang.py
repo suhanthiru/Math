@@ -55,6 +55,7 @@ def seeds():
     return raw
 
 def build(name):
+    BIN.mkdir(exist_ok=True)
     cmd=['rustc','--edition','2021','-C','target-cpu=native','-O','-C','overflow-checks=on',
          str(ROOT/'src'/(name+'.rs')),'-o',exe(name)]
     subprocess.run(cmd,check=True)

@@ -103,6 +103,8 @@ def verify_small(cwd,extended):
     check.append('certificates/reconnect.json')
     check.extend(['certificates/partner.json','certificates/partner32.json','certificates/high_girth.json'])
     totals()
+    run([sys.executable,'-B',ROOT/'pace/audit.py',ROOT/'pace/control.json',
+         '--check',ROOT/'pace/control-proof.json'],cwd=cwd)
     if extended:
         for path in (ROOT/'certificates').glob('paired_*.txt.gz'):
             shutil.copy(path,cwd/'certificates')
@@ -138,6 +140,13 @@ def census(cwd,jobs):
         shutil.copy(ROOT/'certificates/six_trees.json.gz',cwd/'certificates')
     for path in (ROOT/'certificates').glob('paired_*.txt.gz'):
         shutil.copy(path,cwd/'certificates')
+    exe=folder/('insert'+ext)
+    run(['rustc','--edition=2021','-O',ROOT/'pace/insert.rs','-o',exe])
+    ctrl=[sys.executable,'-B',ROOT/'pace/run.py','10']
+    run([*ctrl,'0','--bin',exe],cwd=cwd)
+    result=run([*ctrl,'collect'],cwd=cwd,stdout=subprocess.PIPE)
+    require(json.loads(result.stdout)==json.loads((ROOT/'pace/control.json').read_bytes()),
+            'insertion control mismatch')
     python(cwd,'pair_audit')
     python(cwd,'replay_six')
     test=run([folder/('digraph_test'+ext),'7'],stdout=subprocess.PIPE).stdout

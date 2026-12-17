@@ -81,15 +81,14 @@ python check_lean.py --supplement --bitvectors
 
 The last option additionally runs `FourStars.lean` and `Lifted.lean` using `bv_decide` and the CaDiCaL executable in the Lean distribution. The printed axiom reports for those *two optional checks only* include a native computation axiom. The 19-word proof in `T8.lean` has no such dependency.
 
-Validity and facet rank are checked by kernel evaluation in a separate, longer run:
+The full archive includes the generated Lean modules for validity and facet rank. To check them directly, run the following commands with Lean on your path. Pass `--lean /path/to/bin/lean` if needed.
 
 ~~~
-python code/gen_table.py
-python code/gen_facet.py
-python check_kernel.py --jobs 10
+python check_kernel.py --part core --jobs 1
+python check_kernel.py --jobs 4
 ~~~
 
-`--part validity` or `--part facet` runs one half. On 18 cores the validity half took about 40 minutes and the facet half about an hour; each Lean process can use 2.5 GB, so lower `--jobs` if memory is short. A corrupted table bit makes the affected unit fail.
+`--part core` tests the common modules and obstruction. `--part validity` and `--part facet` each check one of the two large proofs. Each Lean process can use 2.5 GB, so lower `--jobs` if memory is short. Allow several hours for the full build. A different or corrupted table can only pass if it still proves the required property. To regenerate the supplied data in a separate working copy, use `python code/gen_table.py` and `python code/gen_facet.py`.
 
 To regenerate the derived Lean sources in a working copy, use the following commands. They rewrite the corresponding files.
 

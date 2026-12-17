@@ -1,0 +1,139 @@
+\section{Thinning a graph of covering pairs}\label{sec:thinning}
+
+Here we strengthen the pair-cover inequality by allowing a different
+price at every vertex. This will let us permit internal triples in
+all three classes of a cyclic colouring even in the presence of a
+backward type. Throughout this section the underlying measure is a
+probability law. Use $G,H,e,M$ as in Theorem~\ref{th:shadow}, put
+$Q=e-M/3$, and write
+\[
+ \gamma=\sqrt{260}/29,\qquad K_0=\frac4{27\gamma^2}
+ =\frac{841}{1755}<\frac{12}{25}.
+\]
+The use of $K_0$ below comes from maximizing
+$t m-\gamma m^{3/2}$ for $m\ge0$, which gives $K_0t^3$ for $t\ge0$.
+
+\begin{lemma}\label{lem:thinning}
+For arbitrary numbers $h_i\ge0$ and $t\ge0$,
+\begin{equation}\label{eq:thin}
+ \int G_{ij}\sqrt{t^2+h_i+h_j}\,di\,dj-\int h_i\,di
+ \ \le\ Q+K_0t^3.
+\end{equation}
+For $t>0$ there is a more precise version. Choose $h^*$ maximizing
+the left side over nonnegative vectors. Write
+\[
+ Z_{ij}=\sqrt{t^2+h_i^*+h_j^*},\qquad
+ R_{ij}=G_{ij}t/Z_{ij},\qquad m=\int R .
+\]
+Then for arbitrary $s_{ij}\ge0$,
+\begin{align}
+\int G_{ij}s_{ij}-\int h_i-Q
+&\le t m-\gamma m^{3/2}-\frac18(e-m)^2 \notag\\
+&\quad+\frac12\int\frac{G_{ij}}{Z_{ij}}
+ \big[s_{ij}^2-t^2-h_i-h_j-(s_{ij}-Z_{ij})^2\big].
+\label{eq:thinprecise}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Suppose $t>0$. The maximum exists since the square-root term grows
+sublinearly in $\int h_i$. Write $r_i=\int_j R_{ij}$.
+Differentiating at the maximum gives
+\[
+            r_i\le t,\qquad r_i=t\quad\text{if }h_i^*>0
+\]
+on the support. This also accounts for loops, by differentiating
+both occurrences of the same variable.
+
+For a symmetric fractional graph $P$ with $0\le P\le G$ define
+\[
+ c_P(i,j,k)=1-(1-P_{ij})(1-P_{jk})(1-P_{ki}),\qquad
+ Q_P=\int P-\frac13\int H c_P .
+\]
+We have $Q_G=Q$ and
+\begin{equation}\label{eq:fracshadow}
+             Q_P\ge\gamma\left(\int P\right)^{3/2}.
+\end{equation}
+Indeed split each atom into $n$ equal clones. Mark each unordered
+pair of distinct clones independently with the specified probability,
+and keep only those triples of distinct clones in $H$ having a
+marked pair. Theorem~\ref{th:shadow} applies to each realization.
+Take expectations, use convexity of the power $3/2$ and let
+$n\to\infty$. The probability of a repeated clone in three
+draws is at most $3/n$.
+
+We prove
+\begin{equation}\label{eq:thinloss}
+                 Q_G-Q_R\ \ge\ \int h_i^*+\frac18(e-m)^2 .
+\end{equation}
+Since $c_G\ge c_R$ and $H\le1$, replacing $H$ by $1$ in
+the difference gives a lower bound. Expanding the products gives
+\[
+ Q_G-Q_R\ge\int(G_{ij}G_{ik}-R_{ij}R_{ik})
+       -\frac13\int(G_{ij}G_{ik}G_{jk}-R_{ij}R_{ik}R_{jk}).
+\]
+Write $l_i=h_i^*/t^2$, $z_{ij}=(1+l_i+l_j)^{-1/2}$ and
+$u_{ij}=\sqrt{1+l_i}\,z_{ij}\le1$. Then $R_{ij}=G_{ij}z_{ij}$.
+Since $\int l_i r_i^2=\int h_i^*$, subtraction of $\int h_i^*$
+from this lower bound replaces the first integrand by
+$G_{ij}G_{ik}(1-u_{ij}u_{ik})$.
+
+Put
+\[
+ \alpha_{ij}=\frac{l_j}{1+l_i+l_j+\sqrt{1+l_i+l_j}},\qquad
+ \alpha_{ij}+\alpha_{ji}=1-z_{ij}.
+\]
+The following inequality holds on three slots, even when the draws
+coincide. The sums run over the three choices of the first slot.
+\begin{align}
+ &\sum_{\rm cyc}G_{ij}G_{ik}(1-u_{ij}u_{ik})
+ -G_{ij}G_{ik}G_{jk}(1-z_{ij}z_{jk}z_{ki})\notag\\
+ &\hspace{30mm}\ge
+             \frac12\sum_{\rm cyc}G_{ij}G_{ik}\alpha_{ij}\alpha_{ik}.
+ \label{eq:localthin}
+\end{align}
+For fewer than three marked pairs this follows from
+$1-u_{ij}=(l_j z_{ij}^2)/(1+u_{ij})\ge\alpha_{ij}/2$.
+
+For a triangle, $2uv\le u^2+v^2$ and
+$u_{ij}^2+u_{ji}^2=1+z_{ij}^2$ bound the left side below by
+$\det D/2$, where $D$ has diagonal one and off-diagonal $z_{ij}$.
+The full matrix with entries $(1+l_i+l_j)^{-1/2}$, including its
+diagonal, is positive semidefinite. It is the Gram matrix of
+$\exp(-l_i X^2/2)$ for a standard normal $X$.
+Hence $D$ is this matrix plus a nonnegative diagonal with entries
+$q_i=1-1/\sqrt{1+2l_i}$. Expansion in these diagonal entries shows
+$\det D\ge q_jq_k$ for any two distinct slots. Indeed the terms
+using both entries sum to $q_j q_kD_{ii}$ and the other terms are
+nonnegative principal minors times nonnegative factors.
+
+Finally write $\alpha_{ij}=q_j p_{ij}$, where
+\[
+ p_{ij}=\frac{1+2l_j+\sqrt{1+2l_j}}
+ {2(1+l_i+l_j+\sqrt{1+l_i+l_j})}.
+\]
+This identity includes $l_j=0$. Concavity of the square root gives
+$p_{ij}+p_{ji}\le1$. Independently orient each pair of slots from
+$i$ to $j$ with probability $p_{ij}$, in reverse with probability
+$p_{ji}$ and otherwise leave it empty. At most one slot points to
+both others. Thus $\sum_{\rm cyc}p_{ij}p_{ik}\le1$ and
+$\sum_{\rm cyc}\alpha_{ij}\alpha_{ik}\le\max_{j,k}q_j q_k$
+where the maximum uses distinct slots. This proves
+\eqref{eq:localthin}. Averaging, dividing by three and using
+Cauchy--Schwarz gives \eqref{eq:thinloss}, since
+\[
+ \frac12\int_i\left(\int_jG_{ij}\alpha_{ij}\right)^2
+     \ge\frac12\left(\int_{ij}G_{ij}\alpha_{ij}\right)^2
+     =\frac18(e-m)^2 .
+\]
+
+At the maximizer,
+$\int G_{ij}Z_{ij}=t m+2\int h_i^*$. This identity follows by
+integrating $Z_{ij}^2/Z_{ij}$ and using $h_i^* r_i=t h_i^*$.
+Combining \eqref{eq:fracshadow} and \eqref{eq:thinloss} proves
+\eqref{eq:thin} for $t>0$. The case $t=0$ follows by continuity.
+For \eqref{eq:thinprecise} use
+$2Z_{ij}s_{ij}=Z_{ij}^2+s_{ij}^2-(s_{ij}-Z_{ij})^2$
+and $\int_i h_i r_i/t\le\int_i h_i$. The same two bounds on $Q$
+then give the stated inequality.
+\end{proof}

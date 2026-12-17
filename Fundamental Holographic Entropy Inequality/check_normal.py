@@ -1,6 +1,8 @@
 """Compare the two printed sums directly to Lean and the Python verifier."""
 import re
+import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_lean import compare_supports
 from verify_t8 import L, R
 

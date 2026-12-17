@@ -1,7 +1,7 @@
 \section{A local question in genus two}\label{sec:intro}
 
-A simple triangulation asks for three edge colors, all different on
-each triangular face. Its dual asks for a proper three-edge-coloring
+A Gr\"unbaum coloring of a simplicial triangulation assigns three
+colors to the edges so that each triangle uses all three. Its dual asks for a proper three-edge-coloring
 of a cubic graph in a polyhedral embedding. Indeed simple triangles
 give distinct face corners in the dual and each primal edge is unique.
 Conversely facial cycles and the intersection condition of a polyhedral
@@ -40,13 +40,12 @@ the imported parts. The earlier committed finite exclusion is through
 order 32 for the central input. A separate order-34 calculation was
 reported as exploratory \cite{handoff}.
 
-After contracting the marked edge $m$ of a central snark $Y$, call
-the pair admissible if $Y/m$ is simple and has a cellular torus map
+For a central snark $Y$ and an edge $m$, call $(Y,m)$ admissible if $Y/m$ is simple and has a cellular torus map
 with facial cycles and at most one common edge per face pair.
 The missing object in the construction is exactly one such pair.
 In the simple dual, deleting the square corresponding to the site
-leaves a once-punctured torus. Its colorings have to pair the
-opposite rim edges in color in \emph{every} coloring. This condition
+leaves a once-punctured torus. In every coloring of this patch,
+opposite rim edges have equal colors. This condition
 will permit local replacements, even when their exteriors have no
 planar embeddings.
 
@@ -68,8 +67,11 @@ and two copies of $K_5$.
 length at most five separating its handles has a Gr\"unbaum coloring
 (Theorem~\ref{thm:evenshort}). The proof changes integer heights
 on an annulus and on a double cover of a punctured torus.
-In fact a smallest $\AD$ patch must have an odd degree in its
-interior (Theorem~\ref{thm:odd}).
+For an arbitrary counterexample with such a separator, the two
+pieces supply a $2$-factor of the dual with just two odd cycles.
+We use their homology classes to obtain Gr\"unbaum colorings on
+four double covers and a proper vertex four-coloring on an
+eight-sheeted cover (Theorem~\ref{thm:covers}).
 \item Without any minimality assumption, girth at least six forces
 cyclic six-edge-connectivity and an involution fixing both ends of
 the mark. The resulting plane problem has an exhaustive check through
@@ -81,10 +83,19 @@ least five and interior degrees at least six in the square patch.
 Its proof uses just the stars of the root in
 the plane problem and a switching calculation on at most twelve
 letters, checked by two different programs.
-\item The general computation leads to Theorem~\ref{thm:orders}.
-It searches marked edges, independently filters and checks rotations,
-and treats square insertions separately. The two pentagon bounds on
-the opposite side are sharp (Proposition~\ref{prop:R}).
+\item In a minimum-order $\AD$ patch there must be an interior
+vertex of degree five (Theorem~\ref{thm:interior}). The corresponding
+pentagon in the closure avoids both ends of the mark. This is stronger
+than requiring some odd interior degree. We give a separate proof
+of the latter in Appendix~\ref{sec:evenfamily}.
+\item The two catalogue searches independently filter marks, test
+rotations and handle square insertions. They give $|V(Y)|\ge40$.
+Reversing the search by opening edges and five-wheels in minimum-degree-five
+torus triangulations gives $|V(Y)|\ge\Ybound$. The last step has one
+complete run. A disk enumeration gives $|V(Y)|\ge48$ if a smallest
+failure has a square. The two pentagon bounds on the opposite side
+are sharp (Proposition~\ref{prop:R}). See Theorem~\ref{thm:orders}
+for the resulting size bounds.
 \end{enumerate}
 
 The distinction between the two sides matters throughout. A

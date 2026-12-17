@@ -1,4 +1,4 @@
-"""Audit the finite search accounts. Generate the three numerical TeX files.
+"""Audit the finite search accounts. Generate the numerical TeX files.
 Default is strict. --draft uses the fully cross-checked preceding order.
 """
 import argparse
@@ -179,7 +179,7 @@ Here I and II count the marks reaching rotation search in the two
 programs, with multiplicities. All hit counts were zero. Each parent
 used in rejecting weak maps in the reduction is covered by the direct
 search. Combining the two calculations excludes every reduced
-admissible pair of order below $\Ybound$."""
+admissible pair of order below $"""+str(bound)+r"""$."""
     if not args.draft:
         import cyclic5
         if args.hash_catalogues:cyclic5.digest()
@@ -214,6 +214,12 @@ girth-five graphs of order $40$."""
     s=sphere(N,args.write)
     print('decorated spheres',s)
     keys=['ResearchDate','Ybound','Xbound','Girthbound','Finalbound','Primalbound']
+    if not args.draft:
+        # The two catalogue implementations certify order < 40.
+        # The extra step uses ONLY completed reverse-search records.
+        from trireport import emit
+        emit(20,18,13,write=args.write)
+        bound=42
     vals=[args.date,bound,bound-2,4*N,bound+18,(bound+14)//2]
     send('bounds','\n'.join(r'\newcommand{\%s}{%s}'%(k,v) for k,v in zip(keys,vals)),args.write)
     print('All accounting checks passed.' if not args.draft else 'Draft, preceding bounds only.')

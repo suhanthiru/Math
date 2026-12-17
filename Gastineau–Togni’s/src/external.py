@@ -21,11 +21,11 @@ def targets(interop):
     modules = ['Network']
     names = ['Network.Subcubic.' + s for s in PUBLIC]
     if interop:
-        modules += ['MathlibPacking', 'Sharpness', 'CycleRank', 'Bridgeless', 'SmallCuts']
+        modules += ['MathlibPacking', 'Sharpness', 'CycleRank', 'Bridgeless', 'SmallCuts', 'AllCuts']
         names += ['CubicPacking.' + s for s in PUBLIC +
                   ('above_twelve bridge_resistance cycle_rank cubic_resistance bounded_packing '
-                   'bridgeless_bound eight_ninths small_cut').split()]
-        names += ['Network.Subcubic.Cut.' + s for s in ('formula','realize','one_blank')]
+                   'bridgeless_bound eight_ninths small_cut cut_bound').split()]
+        names += ['Network.Subcubic.Cut.' + s for s in ('formula','realize','one_blank','glue_any','half_bound')]
         names += ['Network.Net.cycle_bound', 'Network.Subcubic.cycle_rank']
         names += ['Sharpness.Wiring.' + s for s in
                   'question_3_8 exact_counts bridgeless prism_simple'.split()]

@@ -1,0 +1,161 @@
+{
+ "paired": "1f98ebacf334416e384f4aa42a4304deb17a71124873b103a39182b80a6b6020",
+ "17": {
+  "counts": {
+   "sets": 243,
+   "dirs": 172,
+   "projs": 172,
+   "consistent": 155,
+   "assignments": 486533,
+   "matchable": 9045,
+   "full": 23593,
+   "flips": 61771,
+   "hash": 16830260361290622001
+  },
+  "direct": [
+   [
+    17,
+    3,
+    16598
+   ],
+   [
+    17,
+    4,
+    6995
+   ],
+   [
+    18,
+    3,
+    19338
+   ],
+   [
+    18,
+    4,
+    7248
+   ],
+   [
+    19,
+    3,
+    7768
+   ],
+   [
+    19,
+    4,
+    2800
+   ],
+   [
+    20,
+    3,
+    768
+   ],
+   [
+    20,
+    4,
+    256
+   ]
+  ],
+  "full": "ca3161be411e2af5f34bae583739e0a7719fb2e07ec8206176779e6aa9b4e331",
+  "sets": "8d51bd08c6fd065c2aec5f9ecbc5caef94dbca57591771be4593e8580c6731d1",
+  "work": "ddf1783adb26fccff13ae8ef957092921e41a6312b135e9a6188e0f7dc1f428a"
+ },
+ "18": {
+  "counts": {
+   "sets": 1464,
+   "dirs": 27786,
+   "projs": 2556,
+   "consistent": 1403,
+   "assignments": 451692,
+   "matchable": 6211,
+   "full": 5327,
+   "flips": 13027,
+   "hash": 5747861341842044235
+  },
+  "direct": [
+   [
+    18,
+    3,
+    5327
+   ],
+   [
+    19,
+    3,
+    5084
+   ],
+   [
+    20,
+    3,
+    2272
+   ],
+   [
+    21,
+    3,
+    344
+   ]
+  ],
+  "full": "0aa3c8e3a08ed16c292b9140885297fff8df67539747c78887cbf69cfce14f25",
+  "sets": "af2fdc387a8a7ee9c25537c17760289a16bf2ac469e0d43495e7be9af478a08b",
+  "work": "2dd4adcc61d1e885af632b2e1c601affcef33fe66fbc2562383dce09d73eb4ff"
+ },
+ "19": {
+  "counts": {
+   "sets": 311,
+   "dirs": 82992,
+   "projs": 2928,
+   "consistent": 852,
+   "assignments": 5943,
+   "matchable": 168,
+   "full": 244,
+   "flips": 318,
+   "hash": 13980819897623382761
+  },
+  "direct": [
+   [
+    19,
+    3,
+    244
+   ],
+   [
+    20,
+    3,
+    74
+   ]
+  ],
+  "full": "73d72b70542f195cf795708a429d76142056c349305404838773a94c8c8b2772",
+  "sets": "21450c0accfeba720d320abd947f843a8de042cb11e047f1f43f708b7a38ca66",
+  "work": "e1f03082246173ab2dc1afdfdd6a19142bcf85ae8d9e9fccc53c4d4c435bb67e"
+ },
+ "20": {
+  "counts": {
+   "sets": 34,
+   "dirs": 93450,
+   "projs": 0,
+   "consistent": 0,
+   "assignments": 0,
+   "matchable": 0,
+   "full": 0,
+   "flips": 0,
+   "hash": 0
+  },
+  "direct": [],
+  "full": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "sets": "35180b26a4f7439b99167932fb8e72ca4ce1e809b9eac6dbc394f81287f28c9a",
+  "work": "330a7bc4851655457144bb3e8202210008b0e076d78a57650f0e468bc5d63c27"
+ },
+ "21": {
+  "counts": {
+   "sets": 1,
+   "dirs": 26040,
+   "projs": 0,
+   "consistent": 0,
+   "assignments": 0,
+   "matchable": 0,
+   "full": 0,
+   "flips": 0,
+   "hash": 0
+  },
+  "direct": [],
+  "full": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "sets": "e5e6dcada31788c66da1364d5b9ba2966e7fb8a31895f5a36b644a2287573107",
+  "work": "1b88ce486b374673a496e9d5530fe40b43d063e1b7667392e6a410af608eb04e"
+ }
+}

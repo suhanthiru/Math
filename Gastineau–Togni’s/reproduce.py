@@ -69,6 +69,9 @@ if __name__=='__main__':
     py('export_gaps','--check')
     py('check_unsat')
     py('sharp')
+    if args.regenerate or not args.quick:
+        py('cut_examples',*(['--write'] if args.regenerate else []))
+    py('verify_cut_examples')
     if not args.stress:
         py('fourrank')
     py('test_boundary',*(['--full','--limit',14] if args.stress else []))
@@ -101,6 +104,7 @@ if __name__=='__main__':
         py('verify_rank',16)
         py('fourrank','--census')
         py('smallcuts','--limit',16)
+        py('test_glue','--limit',14)
         py('test_rank_construct','--limit',16,'--jobs',3)
         rust('radius',4)
         py('challenge')
@@ -117,7 +121,7 @@ if __name__=='__main__':
             raise FileNotFoundError('Supply a built Mathlib tree as in interop/README.md')
         print('Checking with',m,'toolchain',(m/'lean-toolchain').read_text().strip(),flush=True)
         env={**os.environ,'LEAN_PATH':os.pathsep.join(map(str,paths))}
-        for module in ['MathlibPacking','Sharpness','CycleRank','Bridgeless','SmallCuts']:
+        for module in ['MathlibPacking','Sharpness','CycleRank','Bridgeless','SmallCuts','AllCuts']:
             cmd=['lean','-j2','--root=../interop','-o',str(built/f'{module}.olean'),f'../interop/{module}.lean']
             print('+',shlex.join(cmd),flush=True)
             subprocess.run(cmd,env=env,cwd=BASE/'formal',check=True)

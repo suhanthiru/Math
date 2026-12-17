@@ -193,16 +193,27 @@ The two traversals split their work at the first map on a path
 reaching or passing a prescribed order. This includes jumps across
 the threshold. Every worker reconstructs the initial part of the tree
 and takes its specified residue class of these successive subtrees.
-For every order from seven through seventeen the enumeration agrees
-with the counts in \cite{surf,seq}. We also compare the two programs
-on the total by order, the distribution by number of fives, and the
-numbers of trials of each type. At the last two orders we compute
-two order-independent checksums over the maps, using for each map
-a common choice of flag unrelated to either reduction. Maximize the
-degrees of the initial vertex, the next vertex, the chosen third
-vertex and the opposite third vertex, in this order, then maximize
-the code. The two checksums agree. These checks detect errors in the
-implementation. Coverage rests on the generation proof.
-No collision-resistance assumption is needed.
+The counts from I agree with \cite{surf,seq} at every order from
+seven through seventeen. As a separate control both programs were
+run to order $13$. Their counts by order, distributions by number
+of fives, and trial counts agree. At the last two orders of this
+control we also compared two commutative checksums over the maps.
+For each map take a common flag unrelated to either reduction.
+Maximize the degrees of the initial vertex, the next vertex, the
+chosen third vertex and the opposite third vertex, in this order,
+then maximize the code. Both checksums agree.
+
+For a check independent of these hashes, \file{src/tricheck.py}
+reads both complete lists at order $13$. It numbers vertices by
+traversing triangles from a flag and compares the sets of least
+codes exactly. Each list has $9\,854$ different maps, and the two
+sets are equal. In this test II omits the score lower bounds and
+diamond tests. No collision-resistance assumption is used in the
+coverage proof.
+
+The following table gives the map counts from I. For the large run
+the program checks the coloring witnesses as it constructs them.
+We keep the code, parameters and detailed block accounts. Rechecking
+the individual colorings requires rerunning the enumeration.
 
 \input{tricounts}

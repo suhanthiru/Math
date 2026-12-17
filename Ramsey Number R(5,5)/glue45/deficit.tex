@@ -1,0 +1,380 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{navy}{RGB}{23,46,67}
+\definecolor{teal}{RGB}{0,99,96}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={A gap in the codegrees of regular Ramsey colourings}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2ex plus -.5ex}{1ex}{\large\sffamily\bfseries\color{navy}}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1ex plus .3ex}{-.8em}{\normalfont\bfseries\color{teal}}}
+\def\ps@research{\def\@oddhead{\small\sffamily\color{teal}COMPUTATIONAL COMBINATORICS\hfill RAMSEY NUMBERS\quad / \quad DECEMBER 2026}
+\def\@oddfoot{\small\sffamily\color{navy}Codegrees of regular colourings\hfill\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\jj}{\mathbf j}
+\newcommand{\dd}{\mathbf e}
+\begin{document}
+{\color{navy}\sffamily\bfseries\LARGE A gap in the codegrees of regular\\[2pt] Ramsey colourings of order 45\par}
+{\color{teal}\rule{\linewidth}{1.1pt}}
+
+Give every edge of $K_{45}$ a colour, red or blue. Suppose both
+colour degrees are 22 at every vertex, and neither colour contains
+a five-clique. Write $c_{ij}$ for the number of triangles through
+$ij$ in its own colour. Put
+\[
+             W=\sum_{i<j}\max(0,10-c_{ij}).
+\]
+\paragraph{Claim under verification.}
+Either $c_{ij}=10$ for every pair, or $W\ge18$.
+In particular, if all the $c_{ij}$ are at least nine, a single
+edge of codegree nine forces at least eighteen such edges.
+This is a restriction on the regular branch of the order-45
+problem. It leaves both the constant case and larger deficits open.
+
+\section{The support and its projection}
+Let $S$ have entries $-1$ on red edges, $1$ on blue edges and
+zero diagonal. Put $E_{ij}=c_{ij}-10$ off the diagonal and
+$E_{ii}=0$. We use the following identities, where $J=\jj\jj^T$
+is the all-ones matrix.
+\[
+ S\jj=0,\qquad S^2=45I-J+4E,\qquad E\jj=0,\qquad ES=SE.
+\]
+Indeed, if a pair has $c$ common neighbours in its colour, it
+has $c+1$ in the other colour. Counting agreements proves the
+second identity and the rest follow. A common neighbourhood in
+the edge colour contains neither a triangle of that colour nor
+an independent five, so $c\le13$ by $R(3,5)=14$. The $21-c$
+vertices private to an end in this colour contain no monochromatic
+four, so $21-c\le17$ by $R(4,4)=18$. The programs safely allow
+the wider range $-7\le E_{ij}\le3$.
+
+Write $w_i=\frac12\sum_j|E_{ij}|$, the positive sum in row $i$.
+Then $\sum_i w_i=2W$. The sum of a row over red positions is
+even, since it is twice the edge count in the red neighbourhood
+minus 220. Let $H=\{i:w_i>0\}$, $s=|H|$, $V=\im E$ and $r=\dim V$.
+We work by contradiction with $1\le W\le17$, hence $s\le34$.
+
+\newpage
+\section{Spectral bounds}
+The rational space $V$ lies in $\jj^\perp$, is invariant under
+$S$ and is supported on $H$. On its orthogonal complement in
+$\jj^\perp$ the rational operator $S$ squares to $45I$. Thus the
+multiplicities of $\sqrt{45}$ and $-\sqrt{45}$ there agree.
+It follows that $r$ is even, $\tr(S|_V)=0$ and
+$\tr(S^2|_V)=45r$, using $\tr E=0$. If $r=2$, trace zero makes
+$S^2|_V$ scalar, hence $E|_V$ scalar and then zero. So $r\ge4$.
+
+Let $B=S[H,H]$ and view $V$ in these $s$ coordinates.
+The restriction of $B$ to $V^\perp$ has an integral characteristic
+polynomial by rational invariance and Gauss's lemma. Modulo two,
+$B=J-I$ has nullity $s\bmod 2$, bounding the real nullity from
+above. The product of the nonzero eigenvalues on $V^\perp$ has
+absolute value at least one. Their squared sum is therefore at
+least their number. Since $\tr B^2=s(s-1)$,
+\begin{equation}
+             44r\le s(s-2)+(s\bmod 2),\qquad s\ge15.       \tag{1}
+\end{equation}
+Let $P$ be orthogonal projection onto $V$. Commutation with $B$
+gives $B^2\succeq B^2P=45P+4E[H,H]$. In particular
+\begin{equation}
+   \frac{v_i^2}{\|v\|^2}\le P_{ii}\le\frac{s-1}{45}
+   \qquad(0\ne v\in V).                                    \tag{2}
+\end{equation}
+The second bound is strict for even $s$, since then $B\dd_i$
+has odd coordinate sum and is outside $V$.
+
+\paragraph{Light vertices.}
+In the graph of nonzero entries of $E$, a vertex of weight
+$w_i=1$ has row $\dd_a-\dd_b$. Call it light and call the other
+vertices of $H$ heavy. The two neighbours $a,b$ see $i$ in
+the same colour by evenness. Also $\dd_a-\dd_b\in V$, requiring
+$s\ge24$ by (2). The two columns of $S$ agree outside $H$,
+since $S$ preserves $V$. Away from their two endpoints the
+columns disagree $22-2E_{ab}$ times. Thus if $t$ lights
+have the same unordered neighbour pair,
+\begin{equation}
+                        t\le s-24+2E_{ab}.                  \tag{3}
+\end{equation}
+
+\newpage
+\section{Small supports}
+For $s\le23$ there are no lights, so $2s\le34$. In each of the
+remaining orders $15,16,17$ we have $r=4$ by (1). In order
+17 all weights are two. Four basis rows, each supported on at
+most four vertices, would have to cover all seventeen columns.
+
+For $s=15,16$, every nonzero vector in $V$ has support at least
+four by the strict bound $P_{ii}<1/3$. In particular, weight-two
+rows have four unit entries. Two such rows with intersecting
+supports agree up to sign. Indeed, align their signs at a common
+coordinate. For dot product $d$, their sum gives
+$P_{ii}\ge 2/(4+d)$ at this coordinate, so $d\ge3$. If $d=3$
+their difference has squared norm two, impossible. Thus $d=4$.
+
+\paragraph{Order 15.}
+The union of weight-two row supports has size divisible by four,
+so some vertex has only neighbours of weight at least three.
+There are at most four such neighbours and it needs all four.
+Let $F$ be this set. Every weight-two row meeting $F$ has support
+$F$. The four vertices there have weight three by the budget.
+They cannot meet all eleven weight-two rows, as $24<44$.
+The other weight-two vertices form an isolated graph in which
+each vertex has four neighbours. Its size is divisible by four
+by the support rule, at least five and at most ten, hence eight.
+This component has rank at least two. Each member of $F$ now has
+three unit edges to the other three weight-two vertices, leaving
+a nonzero entry within $F$. This gives a triangle of nonzero
+entries, whose principal determinant is nonzero. The total rank
+is at least five.
+
+\paragraph{Order 16.}
+At most two weights exceed two, so the disjoint supports cover
+all sixteen vertices. The four corresponding signed vectors of
+length four span $V$. On their normalizations by two, $E$ acts
+as $4M$ for a matching matrix $M$, after sign choices. Indeed
+rows in each block are proportional up to sign, each block
+contains a weight-two vertex, and the zero diagonal forbids
+entries within that block. The restriction $R=S|_V$ is symmetric,
+commutes with $M$, and $R^2=45I+16M$. By reading one coordinate
+of each image, a diagonal entry is odd of size at most three
+and off-diagonal entries are even of size at most four. The
+row norm forces absolute values $3$ on the diagonal and $4,4,2$
+elsewhere. For a row $(\sigma,a,b,c)$ its mate is
+$(a,\sigma,c,b)$, but $\sigma a+bc=8$ is impossible.
+
+\newpage
+\section{Paths between heavy vertices}
+If three distinct columns indexed in $H$ agree outside $H$, add
+their three disagreement counts, omitting each pair's endpoints.
+At each coordinate outside the triple at most two disagreements
+contribute, and at each of the three coordinates at most one.
+The sum is even and at most $2s-3$, hence at most $2s-4$. Thus
+\begin{equation}
+ E_{ab}+E_{ac}+E_{bc}\ge35-s.                              \tag{4}
+\end{equation}
+Set $b_0=2W-s=\sum_{i\in H}(w_i-1)$. The sum on the left is
+at most $\lfloor(3+b_0)/2\rfloor$, by counting positive weights.
+For $s\le32$ this contradicts (4). Consequently, after duplicates
+are removed, the neighbour pairs of lights form a matching.
+
+When $s=24$, every such pair $a,b$ has $E_{ab}>0$ by (3).
+Both are heavy. If one were light its own neighbour pair would
+intersect $\{a,b\}$ in just one element. If $t$ lights have this
+pair, their edges use $t$ units of positive weight on the pair
+in addition to $2E_{ab}$. Summing over the matching gives at most
+$b_0\le10$ lights. But the number of heavy vertices is at most
+$b_0$ too.
+
+\paragraph{The two largest orders.}
+For $s=33$ there is one heavy vertex $u$, of weight two. Its
+four distinct neighbours are lights. For each of them let $j$
+be its other neighbour. At least two different $j$ occur, as
+lights have degree two. Any two, $j,k$, agree with $u$ outside
+$H$. Equation (4) gives $E_{uj}+E_{uk}+E_{jk}\ge2$. Since
+$j,k$ have only one positive incident edge each, this forces
+$E_{uj}=E_{uk}=1$. Thus at most two such $j$ exist and each can
+serve as the other neighbour only once, a contradiction.
+
+If $s=34$ all vertices are light. A component of lights alone
+is an even cycle with alternating signs. For any such cycle of
+length at least six, three successive vertices at steps of two
+agree outside $H$ and have no nonzero entries between them.
+This contradicts (4). But 34 is not divisible by four. The same
+argument disposes of every all-light order not divisible by four.
+
+\newpage
+\section{The finite reduction}
+It remains to consider $25\le s\le32$. If there are only lights,
+each component is an alternating square and has nonzero eigenvalues
+$2,-2$. For $s=28$ both multiplicities are odd, impossible by
+the test below. Order 32 is treated separately on page 7.
+
+Trace the maximal paths with light interiors starting at a heavy
+vertex. Three successive lights force the neighbours just before
+and after the three to coincide, by the matching property. Thus
+each heavy vertex has one of exactly four forms of contact with
+lights, disregarding its direct contacts with other heavy vertices.
+\begin{itemize}
+\item There is no light neighbour.
+\item A square returns to this heavy vertex via three lights.
+\item A path via two lights leads to another heavy vertex.
+The two end signs agree.
+\item One or more paths via a single light each lead to a common
+heavy partner. The two end signs on each path are opposite.
+\end{itemize}
+Indeed a path with two or three lights pairs a heavy endpoint
+with a specific light. Another contact must use that same partner,
+which already has its two neighbours. In the returning square
+both contacts are already accounted for. With one interior light
+the two heavy endpoints are paired, so no other partner is possible.
+
+\paragraph{Spectral tests.}
+Delete the $c$ isolated all-light squares and let $G$ be the
+remaining signed matrix, of order $t=s-4c$. For the original
+matrix $E$ compute
+\[
+ r=\rank G+2c,\quad p=c+\dim\ker(G-2I),\quad q=c+\dim\ker(G+2I).
+\]
+Each of $p,q$ is even, since $S^2$ on these rational eigenspaces
+is $53I,37I$ respectively. Remove them from $V$. The remaining
+space is $S$-invariant and supported on the $t$ vertices, whence
+\begin{equation}
+                45r-53p-37q\le t(t-1).                     \tag{5}
+\end{equation}
+This follows by taking the squared trace norm on this subspace
+and comparing with the entire principal matrix of $S$.
+Finally
+\begin{equation}
+       45^{t\bmod2}(37\cdot53)^c\det(45I_t+4G)
+          \quad\hbox{is an integer square}.                 \tag{6}
+\end{equation}
+On $V$ the product is $\det(S|_V)^2$ up to the contribution
+from the zero eigenvalues of $G$. The extra power of 45 has
+even exponent since $\rank G$ is even.
+
+\newpage
+\section{Nine heavy vertices at order 25}
+Here is one further hand reduction used by the heavy-first check.
+Since $b_0\le9$, nine heavy vertices are possible only for
+$W=17$, $s=25$, all heavy weights two. Then
+$P_{aa}\le24/45$ for every coordinate.
+
+Fix a neighbour pair $\{a,b\}$ of a light. For a column $v$ of
+$E$ subtract its projection onto $\dd_a-\dd_b$. The remainder
+has coordinate $(v_a+v_b)/2$ at $a$ and squared norm
+$L=\|v\|^2-(v_a-v_b)^2/2$. If $v_a+v_b\ne0$, the two orthogonal
+directions give
+\[
+       \frac{24}{45}\ \ge P_{aa}\ \ge
+          \frac12+\frac{(v_a+v_b)^2}{4L}.
+\]
+But $\|v\|^2\le8$. For an odd sum the norm squared is at most six,
+since eight requires one $2$ and one $-2$ and the only other
+possibilities are four or six for a weight-two row. For a
+nonzero even sum the numerator is at least four. Both bounds
+give contradictions. Thus $E\dd_a=-E\dd_b$ and $E_{ab}=0$.
+
+Members of the pair have equal weight. This rules out the
+returning path of length four and the path of length three
+between heavy vertices. A heavy pair supports at most one
+single-light path by (3). Thus of the sixteen lights at most
+four belong to such paths, and all others lie in disjoint
+squares. The number of single-light paths is zero or four.
+
+With four paths there are four pairs of heavy endpoints and
+one other heavy vertex. The signed sum from a paired endpoint
+to each other pair is zero. Hence its unit edge to the interior
+light needs a balancing unit edge to the unpaired heavy vertex.
+That vertex cannot support eight unit edges.
+
+With no such paths, $c=4$, $t=9$ and $r\le12$ by (1).
+Write $r'=r-8$, $p'=p-4$, $q'=q-4$. Then $2\le r'\le4$ and all
+three are even. If $r'=p'+q'$, then $\tr G^2=4r'\le16$ whereas
+every row has squared norm at least four, giving at least 36.
+Otherwise the left side of (5) is
+$45(r'-p'-q')-8(p'-q')\ge90-16=74>72$.
+This completes the reduction.
+
+\newpage
+\section{Eight alternating squares}
+Suppose $s=32$ and every vertex of $H$ is light. Each of the
+eight squares has two pairs of opposite vertices. Their
+normalized differences give an orthonormal basis of $V$ in
+which $E=2M$ for a matching matrix $M$, choosing orientations
+within each pair. Indeed each difference is sent to twice the
+other difference in the same square, up to sign.
+
+In this basis $R=S|_V$ is symmetric, $MR=RM$ and $R^2=45I+8M$.
+A coordinate of the action on a difference gives a diagonal
+entry $\pm1$ and other entries $0,\pm2$. Each mate entry is zero,
+since every light sees both of its neighbours in the same colour.
+Thus the diagonal blocks are $\sigma_i I_2$ and the others have
+the form $\left(\begin{smallmatrix}a&b\\b&a\end{smallmatrix}\right)$.
+
+Each row has eleven nonzero off-diagonal entries. Among its
+seven off-diagonal blocks four or five must be double, meaning
+both $a,b$ are nonzero. The mate entry of $R^2$ gives
+$\sum 2ab=8$, so the number is odd. Thus each block row has
+five doubles, one single and one zero. Let $A$ be the adjacency
+matrix of the doubles, and $m$ the matching formed by the singles.
+
+Pass to the sum and difference within each block. The resulting
+two matrices $H_+,H_-$ have squares $53I,37I$ respectively.
+Both have diagonal $\sigma_i$. Singles contribute $\pm2$ to
+both. Doubles contribute $\pm4$ to exactly one and zero to
+the other. At a single $ij$, the off-diagonal equation for
+$H_\pm^2$ modulo 16 forces $\sigma_i=-\sigma_j$.
+
+Now take $i,j$ from different single pairs. In each off-diagonal
+equation all terms are divisible by eight. Products of two
+doubles vanish modulo 16. Divide by eight, add the two equations
+and reduce modulo two. This gives
+\[
+ A_{m(i),j}+A_{i,m(j)}
+       \equiv [\sigma_i=\sigma_j] A_{ij}\pmod2.
+\]
+If all four positions between two single pairs were doubles,
+choose equal signs from the two pairs. The congruence would
+read $0=1$. Thus each of the six unordered pairs of single
+pairs requires a zero block between them, yet there are only
+four unordered zero blocks.
+
+
+\newpage
+\section{Coverage and independent checks}
+For $13\le W\le17$, $25\le s\le\min(32,2W-1)$ generate the
+heavy vertices with masses $w_i\ge2$ and $\sum(w_i-1)=2W-s$.
+There are at most nine, and each $w_i\le10$. At both signs,
+the incident absolute weights must sum to $w_i$ separately.
+
+\paragraph{Paths first.}
+The Rust program takes multisets of the four path types on page 5,
+with endpoint weights included. Order the endpoints by weight.
+For a tie with single-light paths, interchange the endpoints if
+needed to sort the two counts of their signs. Reversing the
+returning square fixes its first sign. Place the unused lights
+in squares and fill every upper triangular heavy entry subject to
+the remaining sign budgets and (3). For identical single-vertex
+types one can permute the entire blocks. A least row-major upper
+triangle has entries in increasing weak order on adjacent tied
+columns that agree in all earlier rows, by swapping those columns
+and their rows. This is the only further ordering test.
+
+The modular rank of a matrix never exceeds its true rank. To
+determine ranks exactly take the maximum over six verified distinct
+primes above $10^8$. Hadamard's inequality bounds every minor of
+$G,G\pm2I$ by $22^{32}<10^{48}$, below the product of the primes.
+The program uses (1), parity, (5) and nonresidues for (6).
+
+\paragraph{Heavy graph first.}
+The C++ checker instead fills the heavy triangle in order of
+nonincreasing vertex weight, applying the same swap argument
+within a weight. It then pairs the unused signed capacities in
+all ways permitted by the four path forms, taking account of (3).
+The nine-heavy case uses page 6. Reduction modulo 1009 gives a
+lower bound on $r$ and upper bounds on $p,q$. Round to even
+integers in the stronger direction consistent with parity.
+A lower bound on $45r-53p-37q$ now suffices for (5). Remaining
+cases use Euler's criterion at odd primes in (6).
+
+\paragraph{Replay.}
+The two counts can differ because the programs keep different
+representatives. The criterion is exhaustion in each direction.
+\emph{Final counts pending.} The file \texttt{Support.lean}
+checks the indicated arithmetic reductions separately.
+
+{\footnotesize\raggedright
+For context see V. Angeltveit and B. D. McKay,
+\href{https://arxiv.org/abs/2409.15709}{$R(5,5)\le46$}.
+The argument uses the classical small Ramsey bounds above and
+no graph catalogue or assumption about the conference case.\par}
+\end{document}

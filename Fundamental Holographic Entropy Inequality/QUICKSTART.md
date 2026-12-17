@@ -21,6 +21,15 @@ Individual tests are available as `python verify_t8.py obstruction`,
 The first test needs no files apart from the script. A successful run
 exits with status zero.
 
+For file integrity run `python check_files.py`. Run `python check_normal.py`
+to compare the two printed sums in `paper/normal.tex` with both the literal
+Python supports and the Lean occurrence lists. To read the doubled output
+at the word in the proof, use the following command.
+
+~~~text
+python code/t8_query.py --active ABEG ABEGH ACDGH
+~~~
+
 ## The inequality
 
 Use named terminals A through H and purifier O. A string denotes the entropy
@@ -93,8 +102,13 @@ nonnegative sums of the pin, mass and order constraints. At the word with
 only ABEG, ABEGH and ACDGH active they give \(1\le3z\le2\) for the count
 \(z\) of ABDGH. Run `python code/star_sums.py` to reconstruct the two sums
 from the three-cycle proof, or `python code/star_check.py` to verify that
-each of the 19 words is indispensable within the 54-word star box. All
-of these checks use only standard Python.
+each of the 19 words is indispensable within the 54-word star box.
+Run `python code/oa_check.py` for the larger 648-word interval from O to A.
+It checks 19 maps with disjoint omission sets. Every subset of at most
+18 interval words is covered by at least one of them. Thus 19 is the
+minimum size on that interval. The checker also verifies two interval
+maps at multiplier three, attaining both endpoint ratios for the
+distinguished count. All of these checks use only standard Python.
 
 ## Formal proofs
 
@@ -105,7 +119,9 @@ the doubled pins, then builds the five Lean files from scratch. The theorem
 `T8.doubled_edges_suffice` and `T8.graph_validity` prove the edge reduction
 and deduce the inequality on finite integer-capacity graphs from the range,
 pins and edge checks of a doubled map. All use only standard Lean axioms.
-Python checks the actual table data and the tight graph rank.
+In this compact archive Python checks the actual table data and the tight
+graph rank. The research archive adds the kernel computations for the
+map and all graph witnesses, with theorems `T8.valid` and `T8.facet`.
 
 ## Context
 

@@ -45,7 +45,13 @@ For the parity calculation, \file{python src/even.py --build} runs
 both generators, compares the lists and constructs the matching
 witnesses. The command \file{python src/even.py} checks the stored
 witnesses without invoking a solver. Both Python checks are included
-in the quick replay.
+in the quick replay. To check the rest of Theorem~\ref{thm:interior},
+\file{python src/returns.py} builds the two return enumerators and
+checks both transcripts. The option \file{--records} compares the
+stored counts, including their common index set and the generated
+table, without rebuilding. The separate command
+\file{python src/rim.py --audit} repeats the rim calculations and
+verifies the certificates in Rust.
 
 \subsection{Search replay}
 
@@ -80,6 +86,36 @@ file uses the scheme of Section~\ref{sec:lift}. All reconstructed graphs
 are checked for Tait colorability, so necessity of the sphere model
 suffices. The tests never infer an obstruction from a failed attempt
 to find a matching.
+
+\subsection{Reverse enumeration}
+
+Run \file{python src/trireport.py} to verify the stored accounts for
+the reverse search. This checks the 21 seeds, the local substitutions,
+the two order-13 runs, the primary order-20 run, a separately labeled
+partial record for the second implementation and the octagon counts.
+The indices in these runs count vertices of the completed torus map,
+so $20$ corresponds to a central closure of order $40$. The independent
+script \file{src/torus_audit.py} checks the hashes of the seeds,
+parameters and search sources, recomputes the aggregate counters and
+checksums by block and checks the partition arithmetic. These checks
+are substantially cheaper than inspecting every coloring.
+
+To recompute the exact comparison of the control map sets, compile
+the two generators and run the third canonicalization, use
+\begin{verbatim}
+python src/tricheck.py --n 13
+\end{verbatim}
+To rebuild all the reverse-search evidence used for exclusion, use
+\begin{verbatim}
+python src/replay.py reverse -j 4
+\end{verbatim}
+The second order-$20$ traversal is unnecessary for this replay.
+The archive retains its $481$ completed blocks for audit. They are
+excluded from the primary totals. They cannot be substituted for
+blocks of the first traversal since the generation trees differ.
+The counters and hashes in the archive are execution records. The
+exhaustive claim uses the reduction arguments and the programs, with
+the usual dependence on their correct implementation and execution.
 
 \subsection{Lean 4}\label{sec:lean}
 
@@ -144,6 +180,14 @@ pentagon uses simplicity across two copies of a cut vertex.
 patterns and the finite prefix arithmetic of
 Section~\ref{sec:evenfive}. The elementary calculation can also be
 run with \file{python src/pentagon.py}.
+\item \file{Covers.lean} proves the path parity rule, the seam
+parities, the character count and binary linear and affine identities
+used in Section~\ref{sec:covers}. The choice of homology basis and
+the realization of the surface covers are geometric inputs.
+\file{Opening.lean} checks the two quadrilateral substitutions and
+the five-wheel replacement of Section~\ref{sec:cert} on all color
+values, including the third-color rule. It does not verify the map
+generators.
 \item \file{Disk.lean} checks implications on arbitrary 10-bit and
 31-bit support masks. The claims are the two pentagon conflicts,
 the planar pentagon test, the star exclusion, and the sufficiency of

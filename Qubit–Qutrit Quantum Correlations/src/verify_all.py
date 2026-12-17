@@ -72,6 +72,9 @@ check_variance_example
 check_skew_curve
 check_triangle_examples
 check_transfer
+check_attenuation
+check_attenuation_charts
+normalized --control
 check_purity_example
 purity_stress
 check_region
@@ -90,7 +93,9 @@ independent
 replay --verify
 separable --verify
 audit_results
-check_single"""
+check_single
+check_channel
+check_normalized --total 216 --all-mp"""
 RUST=['check_planes','binary','rare_verify','check_oblique','oblique_integer',
       'commuting_score','check_score']
 def tasks(g):

@@ -44,6 +44,24 @@ unique-zero flow with the disjunction of the matching criterion and
 a Tait coloring with `Access` for that edge. Both proofs use `propext`,
 `Classical.choice` and `Quot.sound`, without native evaluation.
 
+### Small cuts
+
+[CutBalance.lean](CutBalance.lean) represents a shore by a Boolean
+function on the vertices, with lists enumerating vertices and edges
+without repetition. Its crossing function uses both endpoints of each
+edge. The theorem `cut_identity` counts incidences in either order.
+`sum_two` and `sum_three` give the corresponding port identities.
+In [Cut.lean](Cut.lean), `glue_two` and `glue_three` prove that a
+prescribed zero set is feasible on the whole graph if and only if
+each side admits that zero pattern on its internal and incident
+edges. The proofs relabel the nonzero Klein values explicitly.
+`black_two`, `white_three` and `white_inside` yield the single-edge
+rules, with shore conditions in place of constructed cap graphs.
+The reported axioms are `propext`, `Classical.choice` and
+`Quot.sound`, with no native evaluation.
+
+### Signed words
+
 [Totals.lean](Totals.lean) supplies the finite sum and involution
 arguments. [Balance.lean](Balance.lean) proves completeness of the word
 enumeration, cancellation, and the positive-weight criterion. A ring
@@ -175,6 +193,6 @@ The following printed axiom lists use at most `propext` and `Quot.sound`.
   those edges after a matching exchange is done in the paper.
 
 Lean does not certify the entire conjecture, the translation to integer
-flows, length-14 arguments, path rank, cut reductions, the k = 20
+flows, length-14 arguments, path rank, iterated cut reductions, the k = 20
 walk inequalities, tree realizations, family theorems, census software
 or catalogues.

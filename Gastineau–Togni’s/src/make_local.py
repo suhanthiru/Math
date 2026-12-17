@@ -86,7 +86,7 @@ def expansions():
 
 if __name__=='__main__':
     data=dict(pairs=list(cases()),expand=list(expansions()))
-    Path('proofs/local.json').write_text(json.dumps(data,indent=2)+'\n',encoding='ascii')
+    Path('proofs/local.json').write_text(json.dumps(data,indent=2)+'\n',encoding='ascii',newline='\n')
     for row in data['pairs']:
         print(*row.values())
     for i,s in enumerate(data['expand']):

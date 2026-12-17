@@ -85,13 +85,14 @@ def parameters(r):
             exclude(k,k*r,cap(k,k*r))
             N[k]-=1+int(r>=19)
         if 4<=k<(r+1)//2-1:
-            extra={5:4*r-7,6:3*r-5}.get(k,3*r-4)
+            extra={5:4*r-7,6:3*r-(5 if r<30 else 0)}.get(k,3*r-4)
             value=cap(k,k*r)+1 if k==4 else k*B(r)+B(r+1)-extra
             if r>=29:value=min(value,cap(k,k*r)+1)
             exclude(k,k*r,value-1)
             certified[k,k*r]=value
             if value>cap(k,k*r): N[k]-=1
-            if r>=24 and k==4:
+            if (r>=24 and k==4) or (r>=30 and k==5):
+                assert value>cap(k,k*r)
                 exclude(k,k*r-1,cap(k,k*r-1))
                 N[k]-=1
     return tests

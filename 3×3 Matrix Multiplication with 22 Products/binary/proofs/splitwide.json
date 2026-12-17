@@ -1,0 +1,204 @@
+{
+ "census": {
+  "decompositions": 5368,
+  "subspaces": 48112,
+  "bases": 18432,
+  "hits": 682,
+  "spans": 2776
+ },
+ "label_capacity": {
+  "24": 966,
+  "22": 271,
+  "26": 1064,
+  "20": 47,
+  "28": 348,
+  "32": 12,
+  "30": 64,
+  "18": 4
+ },
+ "paired": "1f98ebacf334416e384f4aa42a4304deb17a71124873b103a39182b80a6b6020",
+ "sizes": {
+  "20": 207,
+  "19": 495,
+  "22": 8,
+  "18": 1002,
+  "17": 884,
+  "21": 24,
+  "16": 156
+ },
+ "17": {
+  "counts": {
+   "sets": 472,
+   "dirs": 148,
+   "projs": 148,
+   "consistent": 112,
+   "assignments": 298901,
+   "matchable": 4306,
+   "full": 5142,
+   "flips": 15380,
+   "hash": 5344792361933427069
+  },
+  "sets": "4424ff1cc56011e39114ef941609e486308e8c6710c7372e01465c828d1003df",
+  "work": "f865d7a2f3fbbfc2c2499831101fde044ac4263c16b84bc438acfe4c7d2a9537",
+  "full": "ff6861eac036ab24a62aee81d083912eb01fc7694c404594c1fe032a48d78705",
+  "direct": [
+   [
+    17,
+    2,
+    5142
+   ],
+   [
+    18,
+    2,
+    6750
+   ],
+   [
+    19,
+    2,
+    3072
+   ],
+   [
+    20,
+    2,
+    416
+   ]
+  ],
+  "old": {
+   "sets": 472,
+   "dirs": 148,
+   "projs": 148,
+   "consistent": 112,
+   "assignments": 298901,
+   "matchable": 4306,
+   "full": 5142,
+   "flips": 15380,
+   "hash": 5344792361933427069
+  }
+ },
+ "18": {
+  "counts": {
+   "sets": 6495,
+   "dirs": 115074,
+   "projs": 13129,
+   "consistent": 7289,
+   "assignments": 3086994,
+   "matchable": 34122,
+   "full": 33022,
+   "flips": 61584,
+   "hash": 881674462791816767
+  },
+  "sets": "b78a85bf186604eb2d216b0c590f146385170ee94082d681c4752739f9e14c99",
+  "work": "f56ff01cb2c7ece26236a79b8a2e8cba9d9072dae726fc81c20274477b47e226",
+  "full": "4e5499107a49db21a65175a9ba3843ba9c79940af4a788202b189799a941a663",
+  "direct": [
+   [
+    18,
+    2,
+    33022
+   ],
+   [
+    19,
+    2,
+    19814
+   ],
+   [
+    19,
+    3,
+    24
+   ],
+   [
+    20,
+    2,
+    7484
+   ],
+   [
+    20,
+    3,
+    16
+   ],
+   [
+    21,
+    2,
+    1224
+   ]
+  ],
+  "old": {
+   "sets": 6287,
+   "dirs": 108750,
+   "projs": 27840000,
+   "consistent": 6951,
+   "assignments": 3075358,
+   "matchable": 33552,
+   "full": 32602,
+   "flips": 60900,
+   "hash": 10313543958470147580
+  }
+ },
+ "19": {
+  "counts": {
+   "sets": 1514,
+   "dirs": 430710,
+   "projs": 28334,
+   "consistent": 8739,
+   "assignments": 146113,
+   "matchable": 1200,
+   "full": 1327,
+   "flips": 2231,
+   "hash": 13577927009700022480
+  },
+  "sets": "b0fcaea745f92c67dc34cc924628c746149565ab849ddb887a23737d8026030f",
+  "work": "566b0ee03507780ab92a4e44e4534e269671f86b3e34d0b2eb997d9dbc499c1c",
+  "full": "91ee695f3a2835a0b1b44919fd539943fb14b896bed2aa2d2e0fd05432cc24dc",
+  "direct": [
+   [
+    19,
+    2,
+    1327
+   ],
+   [
+    20,
+    2,
+    712
+   ],
+   [
+    21,
+    2,
+    192
+   ]
+  ]
+ },
+ "21": {
+  "counts": {
+   "sets": 7,
+   "dirs": 182280,
+   "projs": 8,
+   "consistent": 0,
+   "assignments": 0,
+   "matchable": 0,
+   "full": 0,
+   "flips": 0,
+   "hash": 0
+  },
+  "sets": "a0d0d86a7eaefae0b4f0493150a2c64871dd592f1b0e5d54a7fe797b133a0a13",
+  "work": "9d86ad731c313fdc0228963333207b4b49c0701b01beb151fc0c19c31f9d9d52",
+  "full": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "direct": []
+ },
+ "20": {
+  "counts": {
+   "sets": 170,
+   "dirs": 490350,
+   "projs": 3367,
+   "consistent": 106,
+   "assignments": 416,
+   "matchable": 0,
+   "full": 0,
+   "flips": 0,
+   "hash": 0
+  },
+  "sets": "d3e411bf03192cd437438f7dc727dafcfb6167d2a28ee7b74f2c9c249a6cc85e",
+  "work": "1b2f3ef0c39962d27304c0b6aab997519575b7ce4c8635d8eb59ab115f33a64a",
+  "full": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "direct": []
+ }
+}
