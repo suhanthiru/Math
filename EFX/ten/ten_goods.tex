@@ -70,8 +70,8 @@ Each residual case has a finite refutation by explicit competing
 allocations, weighted sums of comparisons and Boolean unit propagation.
 The proof files can be checked without an optimization or satisfiability
 solver. Page 10 gives a shorter proof with more files. Pages 11--22 add
-exchanges and a theorem about small goods. Pages 23--27 cover
-construction, an example, formalization and replay.
+exchanges and a theorem about small goods. Pages 23--32 give a
+construction, a sharp priority guarantee, examples and replay details.
 
 \head{Relation to earlier work}
 Alkassar, Fouz and Mehlhorn~\cite{AFM} treat up to nine arbitrary goods
@@ -338,7 +338,7 @@ for s in {1,2,3,4}^4 with sum 9 and at most one 1:
 \end{minipage}
 \end{center}
 For lengths $2,3,4$ the full counts are $12,46,84$ and the residual
-counts are $3,24,60$. Both replays compute the inventory from scratch.
+counts are $3,24,60$. The checkers recompute the inventory.
 \hfill$\square$
 
 \topic{Example.}
@@ -489,7 +489,7 @@ are harmless, since a consistent Boolean assignment can be extended to
 them arbitrarily.
 
 \topic{Lemma 7 (finite check).}
-\ifchecked Both replays accept one refutation for each of the 87 cases.
+\ifchecked All three checkers accept one refutation for each of the 87 cases.
 \else The pending check is one refutation for each of the 87 cases.\fi
 
 \ifchecked
@@ -565,7 +565,7 @@ The same contradiction applies. No assumption about how many
 claims can share the free good is needed in this argument.
 
 \topic{Reproduction.}
-In addition to the 87-case check on page 27, run
+In addition to the 87-case check on page 32, run
 \begin{quote}\small
 \verb|python -I -S earlier.py| \quad and \quad
 \verb|python -I -S pure.py --direct|.
@@ -1336,7 +1336,281 @@ no further safe path move. Among the $4^{10}$ complete allocations,
 the test restricted to positive-value deletions.
 
 \newpage
-\parthead{25 \quad FORMAL REDUCTION}{Checking coverage before symmetry}
+\parthead{25 \quad ALTERNATING CYCLE}{A claimant who owns a pair}
+
+\topic{Lemma 17.}
+For four agents, any number of goods and generic positive values,
+suppose a lexicographically maximal partial \ef{} allocation has the
+following simple cycle, with claims as in Lemma 2.
+\[
+                 s\free{f}A\to t\free{f}B\to s,
+             \qquad X_s=\{z\},\qquad |X_t|=2 .
+\]
+There is no size limit on the two sources $A,B$. The following
+restrictions hold.
+\begin{enumerate}
+\setlength{\topsep}{0pt}\setlength{\itemsep}{1pt}
+\item If $|R_A|=1$, agent $t$ is first and $B$ precedes $A$.
+\item If $|R_B|=1$, both sources precede $t$ and
+$\delta_t(P_A)>v_t(R_B)$.
+\end{enumerate}
+In particular, the two claims cannot both retain one old good.
+
+\emph{Proof.}
+Each good of $X_t$ beats $f$ for $t$, since replacing either by $f$
+would be safe. Thus $v_t(R_B)$ beats both individual goods of $X_t$
+by the claim at $B$. The path $A\to t$ gives $v_t(P_A)\le u_t$,
+so $v_t(R_B)>v_t(R_A)$. If $\delta_t(P_A)\le v_t(R_B)$, assign
+\[
+                 (s,A,t,B)\ \gets\ (P_A,X_t,R_B,z).
+\]
+Only $t$ might lose. It tolerates all deletions by the bounds above.
+All other agents gain and see safe bundles. Hence $t$ must be first
+in this event, which includes $|R_A|=1$.
+
+Let $i$ be the later source and $j$ the earlier. By Lemma 5 the better
+good $g$ of $X_t$ for $i$ beats both $X_j$ and $P_i$. Write $h$ for
+the other good. If $t$ precedes $i$, use the applicable row below.
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Condition & $s$ & $A$ & $t$ & $B$\\
+\midrule
+$i=B$ & $z$ & $X_A$ & $P_B$ & $g$\\
+$i=A$, $R_B=\{q\}$ & $P_A$ & $g$ & $\{q,h\}$ & $z$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $t$ gains, in the second row since $q$ beats $g$ for $t$.
+Only $i$ may lose. Its singleton covers all deletions by the choice
+of $g$. Every new bundle is safe. Thus neither row can apply,
+proving both restrictions.\hfill$\square$
+
+\topic{Ten goods.}
+This excludes \code{T1224s0101}, \code{T1323s0101}, \code{T1422s0101}
+and restricts priorities in six more cases. The 87-case replay includes
+all nine without this lemma. Together with Proposition 8 this leaves
+83 cases, or 71 with the priority choice on page 15 since $t$ cannot
+then be first. See \code{alternating.py} for the shorter inventories.
+
+\newpage
+\parthead{26 \quad THE PRIORITY THRESHOLD}{Preserving a designated agent's utility}
+
+\topic{Theorem 18.}
+For four agents and at most eight goods, take any partial \ef{}
+allocation and any designated agent. Some complete \ef{} allocation
+gives that agent at least its old value. With positive values, even
+with ties, every priority order admits a complete \ef{} allocation
+lexicographically at least as good as the partial one.
+For every larger number of goods both assertions can fail, even
+for positive generic integer valuations.
+
+\emph{Proof for generic positive values.}
+Suppose a maximum in the chosen order is incomplete. We will contradict
+maximality using only strict priority improvements, including when the
+new assignment happens to be complete. The argument on pages 2--3
+gives at least $k+1$ sources for $k$ free goods. Counting yields
+\[
+                      8\ge 4+(k+1)+k,
+\]
+so $k=1$. Lemma 5 uses only priority improvements and forces at least
+three nonsingletons. Thus seven goods are assigned as three pairs and
+one singleton.
+
+As on page 6, choose a cycle. Every claim is at a pair. Every claim
+immediately following a claim can therefore use the substitute (4).
+A contradiction follows unless there are at least two claims with
+ordinary incoming edges at their tails. A simple cycle on four vertices
+then alternates two ordinary edges with two claims. The singleton is
+a nonsource. This is exactly Lemma 17 with $|R_A|=|R_B|=1$, which
+is impossible.
+
+\topic{Removing genericity.}
+If necessary give a free good to an empty agent. This preserves (1)
+and weakly increases every utility. Repeat until complete or until all
+bundles are nonempty. In the latter case call this allocation $X$.
+Give every good a small positive increment in each row and each old
+own good a larger increment, still arbitrarily small. Retain all strict
+subset comparisons. For example, first add $\epsilon$ to each own
+good, then perturb all entries positively by less than $\epsilon/10$,
+avoiding the finitely many ties. Any set formerly tied with $X_i$
+and missing one of its goods is now strictly worse in row $i$.
+Thus all old deletion tests are preserved.
+
+Put the designated agent first. The lifted complete maximum cannot
+lower its original value. With originally positive values, any distinct
+bundle tied with $X_i$ must miss an own good. Hence the first changed
+agent actually improves in the original values. Every original deletion
+test holds by preservation of strict comparisons. The examples on the
+next two pages prove the sharpness assertion.\hfill$\square$
+
+\parthead{27 \quad THE LIMIT OF PRIORITY}{Forcing the same cycle in all six orders}
+
+\topic{Proposition 19.}
+For each $m\ge2$ there are four positive generic additive rows on
+$m+7$ goods with the following properties.
+\begin{itemize}
+\setlength{\topsep}{0pt}\setlength{\itemsep}{1pt}
+\item A complete \ef{} allocation exists. Agent $p$ obtains its largest
+utility among partial \ef{} allocations at exactly one allocation $X$,
+which leaves a good free.
+\item In each of the six orders with $p$ first, the maximum has the
+same cycle $s\free{f}a\free{f}b\to s$, with sizes $(1,2,3,m)$ and
+tags $(0,1,2)$.
+\end{itemize}
+For $m=3$ this is \code{T1233s012x}. Thus the bound of one middle agent
+in Theorem 15 is attained. One can avoid having that agent \emph{second}
+without eliminating the cycle itself.
+
+\topic{The seven ordinary goods.}
+We first prove that among partial \ef{} allocations of the goods below
+to the three indicated agents, exactly one attains the displayed floors.
+\begin{center}\small
+\begin{tabular}{@{}crrrrrrrrc@{}}
+\toprule
+Agent & $z$ & $r$ & $q$ & $d$ & $e$ & $t$ & $f$ & Floor $u_i$ & Bundle\\
+\midrule
+$s$&11&6&1&1&1&1&7&11&$z$\\
+$a$&1&6&6&4&4&1&5&12&$rq$\\
+$b$&14&1&8&9&2&2&1&13&$det$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Juxtaposition denotes a bundle. These three bundles pass all tests.
+
+\emph{Proof of uniqueness.}
+Without $z$, agent $s$ needs $rf$ or $fqdet$. The latter leaves too
+little for $a$. With $rf$ already taken, $a$ needs $q$. Agent $b$
+then needs $z$, since taking $det$ would leave too little for $a$.
+Now $a$ needs $qde$. But $b$ values $qd$ at $17$, above even $zt$
+at $16$. This violates a deletion test. Hence $s$ has $z$.
+
+Agent $b$ needs $d$. Without it $b$ needs $qet$ and at least one of
+$r,f$, leaving $a$ at most $10$. Next $a$ needs $r$. Without it
+$a$ needs $qf$ and at least one of $e,t$, leaving $b$ at most $12$.
+
+If $a$ takes $f$ too, it needs a third good. Agent $b$ needs at least
+two, leaving $s$ at most $12$. Deleting that third good leaves $rf$
+worth $13$ to $s$. Hence $a$ must take $q$ instead. Agent $b$ now
+needs $det$. Giving $f$ to $b$ exposes $def$ worth $13$ to $a$.
+Giving it to $s$ exposes $z$ worth $14$ to $b$. This proves uniqueness.
+\hfill$\square$
+
+\newpage
+\parthead{28 \quad THE LIMIT OF PRIORITY}{A fourth agent and a set of special goods}
+
+\topic{Proof of Proposition 19.}
+Add a set $H$ of $m$ special goods. Each one is worth
+\[
+                 c_i=(u_i-1/2)/(m-1),\qquad i=s,a,b .
+\]
+Agent $p$ values each ordinary good at $1$, one distinguished member of
+$H$ at $M+7$ and every other member at $M$, with integer $M\ge8$.
+Give $p$ all of $H$, keeping the three bundles on page 27.
+This is $X$. A deletion from $H$ leaves $u_i-1/2$ in row $i$.
+All cross-agent deletion tests at $X$ are strict.
+
+To attain $v_p(H)$, agent $p$ must get all of $H$ since the seven
+ordinary goods together are worth less than $M$. In any such \ef{}
+allocation, deleting one special good forces every other agent to get
+at least $u_i-1/2$ and thus at least $u_i$ by integrality.
+Page 27 forces the old three bundles. Agent $p$ cannot also take $f$,
+since then deleting a special good leaves more than $u_i$ to each
+other observer. So $X$ is the unique maximizer for $p$.
+
+The old bundles of $a,b$ are unenvied. Agent $b$ envies $s$.
+Agent $s$ claims $rf$ at $a$, and $a$ claims $def$ at $b$.
+No single good of $b$ with $f$ beats any old floor. Thus the claims
+are minimal and use the stated tags.
+
+\topic{A complete allocation.}
+Give $zf,ret,qd$ to $s,a,b$ respectively. Distribute $H$ cyclically
+in the order $p,a,b,s$, starting with the distinguished good.
+The ordinary allocation is strictly envy-free among $s,a,b$.
+The numbers of special goods differ by at most one. Thus every deletion
+of a special good passes. Agent $p$ has a premium of $7$ and at least
+as many special goods as anyone else. For a deletion of an ordinary
+good the only remaining tests concern targets with an extra special
+good. In row $s$ the values after an ordinary deletion from $ret,qd$
+are at most $7,1$ respectively, and $7+c_s<18$. In row $b$ the
+only possible such target is $a$, and $4+c_b<17$. Agent $a$ has no
+such target with ordinary goods. All tests are strict.
+
+All inequalities proving the cycle and both allocations are strict.
+Every other partial assignment fails a strict deletion test or gives
+$p$ strictly less. A sufficiently small generic perturbation therefore
+preserves all conclusions. For example, clear denominators and use the
+binary lift on page 23 with multiplier $2^{m+7}$.\hfill$\square$
+
+\topic{Check.}
+\code{obstruction.py} enumerates $4^7$ partial words on the ordinary
+goods. Fifteen attain the floors, of which one passes all deletions.
+
+\newpage
+\parthead{29 \quad THE LIMIT OF PRIORITY}{A loss at the third priority}
+
+In Proposition 19 the first agent must lose utility at completion.
+Here is a different test in which the first two utilities can be
+maintained, but the third must then decrease.
+
+\topic{The input.}
+Use actual positive integer entries $1024w_{ig}+2^g$ for the
+following table $w$. Masks use the convention on page 7.
+\begin{center}\small
+\begin{tabular}{@{}crrrrrrrrrr@{}}
+\toprule
+Agent &0&1&2&3&4&5&6&7&8&9\\
+\midrule
+0&14&5&4&1&1&1&1&6&1&12\\
+1&1&19&19&19&34&2&9&24&32&24\\
+2&23&6&9&4&20&2&4&8&1&1\\
+3&1&1&1&1&2&2&7&5&3&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each indicated order the table below gives the maximal partial
+assignment $X$ and the best complete assignment $Y$, both subject
+to (1). Columns of each tuple are always in agent order $0,1,2,3$.
+\begin{center}\small
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Priority & $X$ & $Y$ & Third utility, $X$ to $Y$\\
+\midrule
+$3,0,2,1$ & $(1,14,48,448)$ & $(1,46,528,448)$ & $22576\to22032$\\
+$3,2,0,1$ & $(544,14,1,448)$ & $(528,46,1,448)$ & $13856\to13840$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both maxima exhibit \code{T1323s011x}. Their singleton holders differ,
+yet the middle agent is $1$ in both. This gives a second sharp case
+of Theorem 15. A recorded competitor need only supply \emph{some}
+complete answer. It need not give the best complete vector.
+
+\topic{Independent verification.}
+\code{lex\_example.py} tests all $5^{10}$ ownership words, including
+the $4^{10}$ complete ones. It counts 1,578 complete solutions. Only
+the two indicated orders have incomplete maxima.
+\code{lex/Maximum.lean} verifies the two rows of optima by assigning
+the bundles in order $3,0,2,1$. After fixing a bundle, each remaining
+agent can get at most the entire residue. If even that value cannot
+cover a required deletion, the branch is impossible. Its theorem
+\code{Ten.Example.maximum} uses kernel reduction of the small search,
+independent of the main refutations.
+
+\topic{Earlier obstructions.}
+Chaudhury, Garg and Mehlhorn
+\href{https://arxiv.org/pdf/2002.05119#page=21}{(Section 5)}
+gave a three-agent obstruction to preserving all utilities. Loss for
+one designated agent was already known with four agents and nine goods,
+as shown by Chaudhury, Garg, Mehlhorn, Mehta and Misra
+\href{https://arxiv.org/pdf/2103.01628#page=20}{(Theorem 25)}.
+See also the two-item construction of Bu, Li, Liu, Song and Tao
+\href{https://arxiv.org/pdf/2205.14296#page=41}{(Lemma 2)}.
+Here the examples give explicit limits on the use of priority in the
+cycle analysis.
+
+\newpage
+\parthead{30 \quad FORMAL REDUCTION}{Checking coverage before symmetry}
 
 The Lean proof follows page 10. It can use any collection of typed
 files. A file consists of a state and a list of proof lines.
@@ -1387,7 +1661,7 @@ the 24 orders. The old maximum now satisfies the state's assumptions.
 The verified refutation contradicts maximality.
 
 \newpage
-\parthead{26 \quad FORMAL REDUCTION}{Real values through binary prefixes}
+\parthead{31 \quad FORMAL REDUCTION}{Real values through binary prefixes}
 
 \topic{What is formalized.}
 The theorem \code{Ten.four\_ten} in \code{Solution.lean} says that
@@ -1439,7 +1713,7 @@ comparisons are unchanged. Thus the allocation satisfies (8) on the
 active goods, including every deletion of a zero-value good.
 
 \newpage
-\parthead{27 \quad REPRODUCTION}{What the verification establishes}
+\parthead{32 \quad REPRODUCTION}{What the verification establishes}
 
 \topic{Files and scope.}
 The directory \code{certified/} contains the compressed JSON refutations.
@@ -1462,8 +1736,8 @@ For a fast third check of all 275 files and coverage, run
 \topic{Scope of the formal proof.}
 The second command adds the 15 preliminary shapes and the 173
 direct cycles. It checks all 275 sets of lines, retaining each state
-for the final coverage check on page 25. The two parts are the finite
-premise of the Lean theorems on page 26. \code{Progress.lean} also
+for the final coverage check on page 30. The two parts are the finite
+premise of the Lean theorems on page 31. \code{Progress.lean} also
 proves that some competitor in the matching file itself works whenever
 its context is realized. The more economical paper proof on pages
 2--9 uses only the 87 residual cases.
@@ -1472,7 +1746,7 @@ The Lean kernel checks the implications. The finite premise is
 evaluated by native execution, so this requires trust in the reader,
 compiler and execution environment. Python checks the same proof
 lines independently. The identification of binary prefixes with real
-values uses the elementary real arithmetic on page 26.
+values uses the elementary real arithmetic on page 31.
 
 \topic{Discovery.}
 The search interleaved Boolean satisfiability, exact linear feasibility
