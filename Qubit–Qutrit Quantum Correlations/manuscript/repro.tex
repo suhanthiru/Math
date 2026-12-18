@@ -137,8 +137,17 @@ checks of the construction are \path{src/one_label.py} and
 of the corresponding sections. The variance constants and
 the example in Section~\ref{sec:variance} are verified by
 \path{src/check_variance.py} and \path{src/check_variance_example.py}.
-Each of the Lean files can be checked with
-the same Lean command. The formalization does not cover the
+The files \path{formal/Front.lean} and \path{formal/Anchor.lean}
+also use only Lean 4.24.0 with \texttt{native\_decide}. Run
+them from the project root. For Section~\ref{sec:front} they
+check the 14,850 identities, invertibility modulo 1009,
+the block structure and 111 nonzero polynomial pivots, as
+well as the four intervals of scalar signs in the sharp
+product margin. The corresponding Python checks are
+\path{src/check_front.py}, \path{src/check_front_grid.py}
+and \path{src/check_front_scalar.py}.
+Use Mathlib for the other Lean files where imported.
+The formalization does not cover the
 quantum reductions, the full entropy arguments, the mathematical
 interpretation of the pivot tests, the remaining Gram
 certificates, the interval traversals or the general CQC claim.

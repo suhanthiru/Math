@@ -1,0 +1,139 @@
+\section{Removing the last restrictions on a single backward type}
+\label{sec:ranks}
+
+The ordering estimate \eqref{eq:ordergap} lets us account for the
+cost of each pair according to its position among all marked pairs.
+In particular the three additional tests in Theorem~\ref{th:allmono}
+can all be removed.
+
+\begin{theorem}\label{th:ranks}
+Let $A,B,C$ have masses $a,b,c$ with $0<b\le c\le a\le2/3$.
+Assume the only type exclusions $AAC$ and $ABB$. All internal and
+transversal triples and all four other two-class types are allowed
+subject to tetrahedron-freeness. Then
+\[
+ p\le\frac59-
+      \frac{(a-b)^2+(b-c)^2+(c-a)^2}{1000}.
+\]
+Equality at $5/9$ requires exactly the full cyclic rule on three
+equal classes, restricted to the support.
+\end{theorem}
+
+\begin{proof}
+Normalize $C$ to mass one and $B$ to mass $b/c\le1$, as in the proof
+of Theorem~\ref{th:allmono}. We prove a stronger form of
+\eqref{eq:allmonotarget}. Write $p_0=93/500$, so the internal
+triple mass on any set of mass $s$ is at most $3p_0s^3$, by
+Theorem~\ref{th:universal}. The coarser bound $3p_0$ also follows
+from the exact certificate in \cite{J}. Write $q=M_B/3$ in the
+rescaled weights. If $q=0$ use Theorem~\ref{th:oneback}.
+Otherwise choose $t$ by
+\[
+                 q=t^2-\frac23 t^3,\qquad 0<t\le 54/100.
+\]
+The right side increases on $[0,1]$ and exceeds $p_0$ at $54/100$.
+Every graph $K_i$ of omitted pairs in $B$ at $i\in C$ covers the
+internal edges of $B$. Hence by Theorem~\ref{th:orders} its pair
+weight $\ell_i$ satisfies $q\le\ell_i-\frac23\ell_i^{3/2}$.
+Put $h_i=\ell_i-t^2\ge0$.
+
+Fix $z\in A$ and use its graph $G$ of omitted pairs in $C$.
+Order these pairs as in the proof of Theorem~\ref{th:orders}.
+Use the continuous rank $x\in[0,e]$ and write $s=s(x)$ for
+the mass in $B$ completing the corresponding pair $ij$.
+By \eqref{eq:Ks} and \eqref{eq:jointcost},
+\begin{equation}\label{eq:rankD}
+ h_i+h_j\ge D(s):=
+  \left(s^2-2t^2+\frac{(q-p_0s^3)_+}{w(s)}\right)_+,\qquad
+             w(s)=\max(1-s,(1+s)/2).
+\end{equation}
+In fact the estimate on $q_S$ required here is just $q_S\le p_0s^3$.
+The rank cost in \eqref{eq:ordergap} uses $r(x)=\max(d_i,d_j)$,
+so
+\[
+ \int_0^e\frac{D(s(x))}{2r(x)}\,dx
+    \le \int G_{ij}\frac{h_i+h_j}{2\max(d_i,d_j)}
+    \le\int h_i .
+\]
+The second inequality follows by integrating first over neighbours,
+counting zero at an isolated vertex.
+
+Let $Q=e-M_C/3$. Combine \eqref{eq:ordergap} with $Q\ge e-p_0$
+using respective weights $k,1-k$, where $0<k\le1$. For
+$J=\int G_{ij}s_{ij}-\int h_i-Q$ this gives
+\begin{align*}
+ J&\le(1-k)p_0+\int_0^e
+     \left(s-(1-k)-\frac{k r^2+kx+D(s)}{2r}\right)dx\\
+ &\le(1-k)p_0+\int_0^e
+     \left(s-(1-k)-\sqrt{k^2x+kD(s)}\right)_+dx .
+\end{align*}
+We claim that with the choices below
+\begin{equation}\label{eq:rankgap}
+                  J\le(2/3-1/100)t^3.
+\end{equation}
+Since $\int_C\ell_i-q=\int_C h_i+2t^3/3$, this proves
+\eqref{eq:allmonotarget} with a strict saving of $t^3/100$.
+The averaging over $z$ and the last step of the proof of
+Theorem~\ref{th:allmono} then give the result.
+
+\paragraph{The one-dimensional bound.}
+At height $y\ge0$ the positive part in the last integral exceeds
+$y$ only for
+\[
+ k^2x< (s-(1-k)-y)_+^2-kD(s).
+\]
+Take the positive part of the right side and maximize over $0\le s\le1$
+to bound the length of this set of ranks. Integrate in height and
+substitute $u=s/t$, $v=((1-k)+y)/t$. Then
+\begin{align}
+ \frac{J}{t^3}
+ &\le \frac{(1-k)p_0}{t^3}+
+   \frac1{k^2}\int_{(1-k)/t}^\infty
+        \sup_{0\le u\le1/t}
+       \left((u-v)_+^2-kD(tu)/t^2\right)_+\,dv,
+       \label{eq:rankscalar}\\
+ \frac{D(tu)}{t^2}
+ &=\left(u^2-2+\frac{(1-t(2/3+p_0u^3))_+}{w(tu)}\right)_+.
+       \notag
+\end{align}
+All functions needed to bound the integral can now be chosen
+piecewise quadratic with rational data.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$100l$ & $100h$ & $k$ & Upper bound in millionths\\
+\midrule
+0 &30 &1 &594213\\
+30&46 &1 &634429\\
+46&48 &4/5 &655481\\
+48&50 &4/5 &647079\\
+50&52 &4/5 &645376\\
+52&54 &4/5 &648445\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here each row applies for $t\in[l,h]$ with $t>0$. The last column
+bounds the entire right side of \eqref{eq:rankscalar}.
+The following details specify the finite check in
+\texttt{transversal/ranks.py}. Put $N=200$ and let $U=3$ for $k=1$,
+otherwise $U=\lceil N/l\rceil/N$. On $0\le u\le1$ use the bound
+$(1-v)_+^2$. Cover $[1,U]$ by intervals $[L,H]$ of width $1/N$.
+For each use the upper bound
+\[
+  \left((H-v)_+^2-k\left(
+       L^2-2+\frac{(1-h(2/3+p_0H^3))_+}
+                      {\max(1-lL,(1+hH)/2)}\right)_+\right)_+ .
+\]
+For $k=1$ and $u>U$ add the bound
+$\big((U-v)_+^2-U^2+2\big)_+$. Indeed when $u>v$ use
+$(u-v)^2-u^2+2=v^2-2uv+2$, decreasing in $u$ for fixed $v$.
+For $v\ge U$ this last expression is nonpositive on $u\ge v$.
+For $k<1$ no tail is needed. The maximum of the specified bounds
+is convex in $v$ and zero for $v\ge U$. Its integral from
+$(1-k)/h$ to $U$ is at most the trapezoidal sum on 50 equal
+subintervals, since every chord lies above the function. Add
+$(1-k)p_0/l^3$ when $k<1$ after dividing the integral bound by $k^2$.
+The table follows by rational arithmetic and rounding up.
+Each entry is less than $2/3-1/100$ in the stated units.
+\end{proof}

@@ -1,0 +1,121 @@
+{
+  "key": "ftmid",
+  "initial": {
+    "seeds": {
+      "6": [
+        [
+          6,
+          24,
+          2,
+          48
+        ],
+        388215,
+        12132,
+        {
+          "profiles": 141264745,
+          "orbit": 282513650,
+          "nodes": 180331694,
+          "deferred": 2,
+          "completions": 0
+        },
+        "8110172582599efe82483d16cd9cd69c79768958824427bceb53f1c5a1671a5e"
+      ],
+      "7": [
+        [
+          7,
+          48,
+          2,
+          48
+        ],
+        38987,
+        1219,
+        {
+          "profiles": 65118547,
+          "orbit": 260447361,
+          "nodes": 85375018,
+          "deferred": 6,
+          "completions": 0
+        },
+        "c41b1407c59219cf0abf78473e57ada3eee90b4528138f4b26269a5e1cff8380"
+      ],
+      "8": [
+        [
+          8,
+          16777218,
+          2,
+          48
+        ],
+        63079,
+        1972,
+        {
+          "profiles": 29198501,
+          "orbit": 116773092,
+          "nodes": 33985054,
+          "deferred": 0,
+          "completions": 0
+        },
+        "9d70f1570b6e6a439938a96779b7b3cdc625bd4bc6db9155a72ee408672fa0a3"
+      ]
+    },
+    "totals": {
+      "profiles": 235581793,
+      "orbit": 659734103,
+      "nodes": 299691766,
+      "deferred": 8,
+      "completions": 0
+    },
+    "work": "b091eac3c863ab9e7eee5f51d7ba001a257ff365ec41aa2ed3ed805b1595385d",
+    "open": "7012115f864ae6d58cc7db1f81857c992000ef0c615f670e2eda3855a4587cea",
+    "sat": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "delayed": {
+    "seeds": {
+      "6": [
+        [
+          6,
+          24,
+          2,
+          48
+        ],
+        2,
+        1,
+        {
+          "profiles": 2,
+          "orbit": 0,
+          "nodes": 68661,
+          "deferred": 0,
+          "completions": 0
+        },
+        "af31e73799903ab5015f3dc48b04806ba5cbfa624aec80aeec1ea84095f9a068"
+      ],
+      "7": [
+        [
+          7,
+          48,
+          2,
+          48
+        ],
+        6,
+        2,
+        {
+          "profiles": 6,
+          "orbit": 0,
+          "nodes": 130820,
+          "deferred": 0,
+          "completions": 0
+        },
+        "c4e9e95cd27efaa651abf5503e5306366f1c6e2a7d039cbabcffc5e079f02831"
+      ]
+    },
+    "totals": {
+      "profiles": 8,
+      "orbit": 0,
+      "nodes": 199481,
+      "deferred": 0,
+      "completions": 0
+    },
+    "work": "ebb124879d7c77d5a852b37c91afb0eff000c0fbe33ef76e223ee587d3790804",
+    "open": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sat": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -20,9 +20,9 @@ $$
  X\in L(r)+q+F,\quad Z\in L(t)+q+F,\quad
  \operatorname{rank}X=\operatorname{rank}Z=2.
 $$
-Split $X=X_0+X_1$ and $Z=Z_0+Z_1$ into rank-one matrices. There are three unordered splits for each over this field, by the six ordered bases in dimension two. For some $i,j,\epsilon$ in $\mathbb F_2$ the following affine space must contain a rank-one matrix:
+Split $X=X_0+X_1$ and $Z=Z_0+Z_1$ into rank-one matrices. There are three unordered splits for each over this field, by the six ordered bases in dimension two. For some $i,j,\epsilon$ in $\mathbb F_2$ we need
 $$
- L(h)+X_i+Z_j+\epsilon q+F .
+ L(h)+X_i+Z_j+\epsilon q+F \text{ must meet the rank-one locus.}
 $$
 Allowing both bits for $\epsilon$ is safe. In the actual solution it is $h(x)$. In the actual exterior basis the two terms making $D$ have identical first factors even before projection. Their coefficients in each shift are therefore equal. One may impose this equality when retaining the actual basis. Relaxing this requirement only enlarges the search.
 
@@ -99,4 +99,65 @@ rustc -Awarnings --edition 2021 -O cornerrest.rs
 ~~~
 
 In particular, for types 411 and 413, use the notation of [the leaf classification](leaves.md). The case where $p=a\bmod Y$ is the surviving top coordinate is excluded by the lemma. A center whose image is **any other nonzero vector** must be handled separately.
+
+## Two types using the column-zero restriction
+
+The following independent calculation covers **all** projected positions $p$ for 411 and 413. It includes the surviving top coordinate. Thus the four-space lemma just proved is not a dependency for this computation.
+
+Write $Y=L+\langle e_{10}\rangle$ where $L$ is the two-space in the top row annihilated by $t\ne0$. Use the [104,017 paired spaces and their component decomposition](leaves.md). A shear from row one to row zero, if present when normalizing the five-coordinate tensor, can be removed. It acts trivially on the quotient by the whole row and $e_{10}$, and its action on the third coefficients with zero column zero is trivial. Thus it is possible to retain $e_{10}$ itself when carrying the plane to the stated form. All seven $t$ are included.
+
+### Which crossing must be tested
+
+For a fixed paired space, group a chosen simple basis by its second factors. Within a group at a fixed second factor, put the first vectors into reduced echelon form and apply the inverse change to the third vectors. This preserves $F$. No such group has more than two terms because a point has multiplicity at most two even in the full tensor. All products sharing a first or second factor lie in the same component, since their sum is a simple point.
+
+The exterior $b$ must occur exactly once, at $p$. Indeed the term at $x$ in the plane already has second factor $b$. In particular this group is unchanged in reduction. At a possible $y\ne b$, let $a_j,c_j$ denote the normalized first and third vectors. In order to recover a term at $p$ with third factor $c$, one must have
+$$
+ p=\sum_j u_j a_j,\qquad c=\sum_j v_j c_j,\qquad \sum_j u_j v_j=1 .
+$$
+This follows from the inverse basis change. [mlcut.rs](mlcut.rs) generates every such choice in the same component as $b$. The third factor at $b$ must differ from $c$. Also $c$ cannot already occur at two unchanged singleton second factors, since its interior occurrence would make three. We may relax the equal-lift requirement at $p$ and hence use the entire normalized $F$ for each of the three tests. A negative in this larger set suffices.
+
+### A necessary support dimension
+
+Write $c_{i0}=C_i e_0$ for column zero of each exterior term. Let
+$$
+ H=\operatorname{span}\{B_i:c_{i0}\ne0\},\qquad
+ H_q=H+\begin{cases}
+ \langle b\rangle & c e_0\ne0,\\
+ 0 & c e_0=0 .
+ \end{cases}
+$$
+The subspace $H$ is unchanged by a change of basis at equal second factors. In column zero the target has $B$-flattening rank nine and uses only the top row in the first mode. Quotient the second mode by $H_q$. Both the exterior and the transverse term disappear, so the five ordinary terms in $Y$ must supply flattening rank $9-\dim H_q$. Equality to five would require their projected second factors to be independent and all five corresponding columns to be nonzero. Contracting on the first coordinate $e_{10}$ would force a zero column at every one of those five positions outside $L$. There is such a position because the five are distinct. Consequently
+$$
+ \dim H_q\ge5.
+$$
+
+All exterior contributions on column zero are confined to the component containing the surviving top-row direction. Indeed the three corresponding contractions belong to the paired subspace at this direction. The components have disjoint coordinates and every basis change considered is internal to a component. The implementation checks the coordinate support in every input. A crossing from any other component has $c e_0=0$, so the one-component filter accommodates all these possibilities together.
+
+At least one of $r,t$ is nonzero on $L$. On column zero the contraction of the target depends only on this restriction. For a rank-two success there must be a nonzero vector $v$ on which the three-column matrix vanishes. For each of the three nonzero restrictions $j$ and each of the seven vectors $v$ the code tests
+$$
+ L(j)_0 v+b\,((c e_0)^{\mathsf T}v)
+ \ \in\ \langle B_i:c_{i0}^{\mathsf T}v=1\rangle .
+$$
+Here $L(j)_0$ is the representative contraction restricted to column zero, written as a matrix with nine rows and three columns. This necessary test permits every exterior shift. The only column-zero data needed are those of the one component.
+
+### Complete restoration tests
+
+Combine the surviving component choices and use the [batch membership masks](leafscan.rs) on batches of up to 64 bases whose sum has dimension at most 24. For each $q$ test all seven forms for rank two in $L(r)+q+F$. Each result carries its membership mask intersected with the bases allowing that $q$. For every pair of distinct forms with intersecting masks, take all $6^2$ choices of one summand from each and both values of $\epsilon$. The rank-one test requires a three-dimensional kernel in a fixed four-dimensional probe. Its fifteen possible hyperplanes give complete coverage. Membership must hold for a common basis through all three tests.
+
+| Type | Paired spaces | Component choices before filters | After filters | Complete bases tested | Pairs of first successes | Final tests | Hits |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| [411](proofs/miss411.json) | 48,761 | 14,924,919 | 183,419 | 1,118,912 | 14,917 | 1,074,024 | 0 |
+| [413](proofs/miss413.json) | 55,256 | 6,482,123 | 147,766 | 1,188,613 | 25,515 | 1,837,080 | 0 |
+
+The [replay](mlcheck.py) uses three controls in [mltest.rs](mltest.rs). One checks basis changes at the second crossed group. A second compares both rank searches against direct enumeration of every sum in sample spaces using independent Gaussian rank. The third plants a solution in synthetic affine targets to check that the final test can accept. It is not a solution for matrix multiplication.
+
+~~~
+python -B leafproof.py --replay --prepare-only --from-table
+python -B mlcheck.py --test
+python -B mlcheck.py --replay
+~~~
+
+## Conclusion
+
+Together with [the through-center argument](planes.md), the seven exclusions give **at most five occurrences in every three-dimensional subspace** in every mode of any binary collision. In particular if four factors lie on any line, the other nineteen have pairwise distinct nonzero images modulo that line. A four-space containing such a line has at most seven occurrences, by considering the three planes between that line and the four-space. These conclusions require neither a prescribed matrix rank for a center nor an assumption about how a scheme is obtained.
 

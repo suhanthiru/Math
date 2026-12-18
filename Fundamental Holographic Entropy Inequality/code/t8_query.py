@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Query the certified T8 map, or its common-threshold extension on the full cube.
+"""Query the certified T8 map or either of its full-cube extensions.
 
 Left supports use the order of verify_t8.py, with the first at the low bit.
 Returned counts can be read as blocks of prefix ones and remaining zeros.
@@ -13,8 +13,9 @@ from bisect import bisect_left
 from math import lcm
 from pathlib import Path
 
-sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
+sys.path[:0]=[str(Path(__file__).resolve().parent.parent),str(Path(__file__).resolve().parent)]
 from verify_t8 import L, R, Q, ROOT, PARTIES, PINS, enumerate_words, check, pin
+import block_lift
 
 A=tuple(a for _,a in L)
 DEN=lcm(*A)
@@ -57,6 +58,7 @@ def thresholds(v):
 
 class Map:
     def __init__(self):
+        self.blocks = {}
         self.keys=enumerate_words()
         with gzip.open(ROOT/'T8.bits.gz','rb') as f:
             meta=json.loads(f.readline())
@@ -81,6 +83,16 @@ class Map:
         samples=[self.doubled(x) for x in thresholds(fold(counts))]
         return tuple(map(sum,zip(*samples,strict=True)))
 
+    def merged(self,mask,copies=4):
+        """Counts for fixed merged inputs at multiplier twice the copy count."""
+        if copies == 6:
+            return self.full(expand(mask,False))
+        check(copies in (4,7,9),'copy count')
+        if copies not in self.blocks:
+            self.blocks[copies] = block_lift.load(copies)
+        masks = block_lift.apply(self.blocks[copies],mask,copies)
+        return tuple(map(sum,zip(*(self.doubled(x) for x in masks),strict=True)))
+
     def test(self):
         check(DEN==6,'denominator')
         for t,p in zip(PARTIES,PINS,strict=True):
@@ -89,6 +101,8 @@ class Map:
             v=expand(pin(L,t,1),True)
             check(v==expand(p,False) and fold(v)==v,'input pin')
             check(self.full(v)==tuple(DEN*r for r in target),'full pin')
+            for copies in (4,6,7,9):
+                check(self.merged(p,copies)==tuple(copies*r for r in target),'merged pin')
         # Each threshold is the common cut of all normalized coordinates.
         # Verify the scalar distance identity for every legal pair of levels.
         for a in sorted(set(A)):
@@ -107,19 +121,30 @@ class Map:
                 return sum(abs(k-l) for k,l in zip(u,v,strict=True))
             check(d(fold(a),fold(b))<=d(a,b)<=(x^y).bit_count(),'fold test')
             check(d(self.full(a),self.full(b))<=2*DEN*(x^y).bit_count(),'query test')
-        print('Both pin sets, all scalar thresholds and 1,000 sample pairs passed.')
+        for i in range(1000):
+            x=rng.getrandbits(len(A))
+            y=x^(1<<rng.randrange(len(A))) if i<500 else rng.getrandbits(len(A))
+            copies=(4,7,9)[i%3]
+            check(d(self.merged(x,copies),self.merged(y,copies))<=
+                  2*copies*block_lift.weight(x^y),'merged query')
+        print('Pins, all scalar thresholds and 1,000 pairs on each full cube passed.')
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--domain',choices=['real','merged','unit'],default='real',
-                    help='real uses the 27-bit realizable table at two. '
-                         'merged and unit use the 27- or 38-bit full extension at twelve.')
+                    help='real uses 27-bit realizable inputs at two. '
+                         'merged uses 27-bit full inputs at eight by default. '
+                         'unit uses 38-bit full inputs at twelve.')
+    ap.add_argument('--copies',type=int,choices=(4,6,7,9),
+                    help='merged domain only, multiplier twice this number (default 4)')
     src=ap.add_mutually_exclusive_group(required=True)
     src.add_argument('--mask',type=lambda x:int(x,0),help='integer mask, decimal, 0x or 0b')
     src.add_argument('--active',nargs='*',metavar='SUPPORT',help='activate each named input block in full')
     src.add_argument('--pin',choices=list(PARTIES))
     src.add_argument('--test',action='store_true')
     args=ap.parse_args()
+    if args.copies is not None and args.domain!='merged':
+        ap.error('--copies requires --domain merged')
     g=Map()
     if args.test:
         g.test()
@@ -142,6 +167,10 @@ def main():
     if args.domain=='real':
         y=g.doubled(x)
         k=2
+    elif args.domain=='merged':
+        copies=args.copies or 4
+        y=g.merged(x,copies)
+        k=2*copies
     else:
         y=g.full(counts)
         k=2*DEN

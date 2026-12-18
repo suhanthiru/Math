@@ -150,7 +150,10 @@ class Program:
     def __init__(self,d,tile=0):
         self.d=d
         C,blocks,Us,self.first=open_map(d)
-        self.C=C.astype(float)
+        # Avoid keeping a second 100-million-entry sparse matrix alive
+        # throughout the larger search.  Freeze checks every row afresh.
+        self.compact=d>=18
+        self.C=C[:2].astype(float,copy=False) if self.compact else C.astype(float,copy=False)
         self.scaling=[]
         self.n=C.shape[1]
         self.x=np.zeros(self.n)
@@ -171,6 +174,7 @@ class Program:
         must(col==self.n,'width')
         self.scaling=np.array(self.scaling)
         self.edge=self.sectors[0].edge
+        del C,Us
         self.balance()
     def balance(self):
         # Orthogonalize one identity family at a time. The kernel
@@ -183,7 +187,11 @@ class Program:
             scale=la.norm(M,axis=1)
             must(np.all(scale>0),'unsupported polynomial row')
             M/=scale[:,None]
-            Q,U,p=la.qr(M.T,pivoting=True,mode='economic',overwrite_a=True,check_finite=False)
+            if self.compact:
+                p=np.arange(len(M))
+                Q,U=la.qr(M.T,pivoting=False,mode='economic',overwrite_a=True,check_finite=False)
+            else:
+                Q,U,p=la.qr(M.T,pivoting=True,mode='economic',overwrite_a=True,check_finite=False)
             piv=min(abs(U.diagonal()))
             announce('QR',M.shape,'minimum diagonal',piv)
             must(piv>1.e-15 and len(p)==Q.shape[1],'ill-conditioned polynomial map',piv)
@@ -195,7 +203,7 @@ class Program:
         Y=self.C@(self.x/self.scaling)
         K=43.99+Y[0]; s=-self.first-Y[1]
         eta=(2.**(1-ETA)+self.x[self.edge] if self.edge is not None else 0.)
-        return K/s,eta/s,sum(abs(Y[2:])),K,s
+        return K/s,eta/s,(np.nan if self.compact else sum(abs(Y[2:]))),K,s
 
     def advance(self,central,step,pump,growth):
         ratio,eta,*_=self.value()
@@ -225,7 +233,7 @@ def main(o):
     for k in range(o.steps):
         g,a,l,r=P.advance(o.central,o.step,o.pump,o.growth)
         v,eta,gap,ob,s=P.value()
-        announce('iteration',k+1,'value',round(v,12),'eta',format(eta,'.5g'),'residual',format(gap,'.4g'),
+        announce('iteration',k+1,'value',round(v,12),'eta',format(eta,'.5g'),'residual',('deferred' if P.compact else format(gap,'.4g')),
                  'gradient',format(g,'.4g'),'step',round(a,4),'spectrum',round(l,3),round(r,3))
         np.savez(SAVE/(o.name+'.npz'),x=P.x,d=o.d,tile=o.tile,value=v,iter=k+1)
         if (k+1)%10==0:np.savez(SAVE/(o.name+'-'+str(k+1)+'.npz'),x=P.x,d=o.d,tile=o.tile,value=v,iter=k+1)

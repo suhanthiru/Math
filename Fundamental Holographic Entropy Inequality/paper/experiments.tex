@@ -93,7 +93,38 @@ the range, all pins, all ambient distances, disjointness of the
 omissions and the two indicated counts. The 21 assignments require
 4,476,380 pair tests including repeated pins.
 \end{proof}
-The two endpoint assignments are local. Extending either of them
+There is a more precise statement. Write \(z\) for the count at
+\(P_{12}\) as in \S\ref{sec:forced}. The attainable integer pairs
+on this entire interval, including all pin constraints, are
+\[
+ \{(m,z)\in\ZZ^2:m\ge1,\ m\le3z\le2m\}.
+\]
+In fact, the three certified pairs \((2,1),(3,1),(3,2)\) generate
+this set by nonempty sums. For \(2z\le m\), take \(3z-m\) copies of
+\((2,1)\) and \(m-2z\) copies of \((3,1)\). For \(2z\ge m\) reflect
+by \(z\mapsto m-z\) and use \((3,2)\) instead of \((3,1)\).
+The program \file{oa_scale.py} evaluates this construction in counts.
+
+\heading{Why the odd maps need additional input information}
+In \S\ref{sec:forced}, equality on each unordered pair forces
+\(b_{ij}=a_i(S_{ij})\) in unscaled units. Thus
+\(t_0(P_{ij})+b_{ij}=1\). The edge demand forces two universal
+units, exhausting the mass. At multiplier \(m\) the counts at
+\(P_{12}\) and \(P_{21}\), listed in the order
+\(ABCDEFGH, ACEG, ABDGH\), are therefore
+\[
+ (2m,m-z,z)\quad\text{and}\quad(2m,z,m-z).
+\]
+All other counts vanish. Their count distance is \(2|m-2z|\).
+Every doubled count map identifies this pair, whereas every odd
+map separates it. Hence no postcomposition of a doubled count
+map, even by an arbitrary function of all its output counts, can
+give an odd map. This argument applies to the 19 words already.
+It concerns counts, or equivalently prefix-sorted outputs. The
+positions of individual ones in unsorted blocks can carry additional
+information.
+
+The scale-three assignments are local. Extending either of them
 to every realizable input would require an additional argument.
 
 \begin{cor}\label{cor:uniqueinterval}

@@ -19,6 +19,8 @@ HASHES['1424']='ef90c7aa33b2010fa2c13e71a84fb4b608032f1df895479cdf02cad8295ce10a
 HASHES['1822']='f2379dcd13fc2a41521171d4defef156dfcf0ed6dd7cda0da717a1ccec71eb41'
 HASHES['1426']='ace1798d2fe594c89ebde32ad5faa654e2a73e53b5a8a851a9040bfa7f0349f5'
 HASHES['2222']='f955c75207d2a7d54259086a81c37b39abe3c3347c16a89ebe1babfbec11611f'
+HASHES['1428']='6599c75dc6a96388518cca2e1799d48aa1b07ed1f0fe8942a62cb7cebbf2bc3f'
+HASHES['2424']='08bb3548f10d3609336287bc9cfac6911750e04ee33d4becc72e6c7e548629d6'
 def require(p,what):
     if not p:raise ValueError(what)
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -203,6 +205,20 @@ def check(name,check_matrices):
         for d in (7,8):
             signs=localizer_test(bernstein(pack,d))
             print('PASS multiplier degree',d,'smallest homogeneous-basis pivot',float(min(signs)))
+    if name=='1428':
+        require(N==F(1516424855283291,35184372088832) and N>F('43.0993866099'),'N')
+        require(F('.53656')<a<F('.53657') and F('.17460')<b<F('.17461'),'score')
+        signs=localizer_test(bernstein(pack,7))
+        print('PASS 1428 degree-nine family. Smallest pivot',float(min(signs)))
+        mixture(pack,N,8,[(F(2479323,10**9),'Q5',(0,3,6,9,12,15))],'43.07682629')
+    if name=='2424':
+        require(N==F(6081336563957547,140737488355328) and N>F('43.2104951923'),'N')
+        require(F('.63989')<a<F('.63990'),'score')
+        for d in (7,8):
+            signs=localizer_test(bernstein(pack,d))
+            print('PASS multiplier degree',d,'smallest homogeneous-basis pivot',float(min(signs)))
+        mixture(pack,N,9,[(F(95129,10**9),'D5',(8,10,12,14,20,36))],'43.209619')
+        mixture(pack,N,10,[(F(116367,10**9),'D5',(8,10,12,14,20,36))],'43.20942339')
     if name=='1822':
         require(N==F(760520942251021,17592186044416) and N>F('43.23061'),'N')
         require(F('.29829')<a<F('.29830'),'score')

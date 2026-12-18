@@ -1,0 +1,178 @@
+\section{The sharp pair-cover inequality}\label{sec:orders}
+
+A different argument gives the optimal constant in
+Theorem~\ref{th:shadow}. It uses all three pairings of four slots.
+The dependence on the degrees of both pairs is important.
+
+\begin{theorem}\label{th:orders}
+Let $G$ be any symmetric zero-one graph on a finite weighted space
+of mass $S$, possibly with loops. Suppose a tetrahedron-free
+three-graph $H$ is covered by $G$, meaning every edge contains a
+marked pair. Set $e=\int G$ and $M=\int H$ in the unnormalized
+measure. Then
+\begin{equation}\label{eq:orders}
+                Q=Se-M/3\ \ge\ \frac23 e^{3/2}.
+\end{equation}
+The inequality is strict at $e>0$ for finite supports. The coefficient
+$2/3$ cannot be increased, even for triangle-free $G$.
+\end{theorem}
+
+\begin{proof}
+Use only positive masses. Write $d_i=\int_jG_{ij}$,
+$r_{ij}=\max(d_i,d_j)$ and
+\[
+ U=\int_i d_i^2,\qquad
+ L=\int_{ij}G_{ij}\min(d_i,d_j),\qquad
+ T=\int_{ijk}H_{ijk}G_{ij}G_{jk}G_{ki}.
+\]
+On a triple let $k$ count marked pairs. Define
+$\rho=\tfrac13\int(1-H)\mathbf1_{\{1\le k\le2\}}$. Counting according
+to $k$ gives
+\begin{equation}\label{eq:orderQ}
+             Q=U+\rho-T/3,\qquad
+             2U-L=\int_{ij}G_{ij}r_{ij}.
+\end{equation}
+For the first identity use $U=\frac13\int\binom{k}{2}$.
+We show that
+\begin{equation}\label{eq:pairTarget}
+ 2L+4\rho-\int_{ijkl}\frac{G_{ij}G_{kl}}
+                 {\max(d_i,d_j,d_k,d_l)}\ \ge\ \frac43 T .
+\end{equation}
+A term with zero numerator in this integral is zero.
+
+\paragraph{Allocating the cost of accepted triangles.}
+Work first on four specified slots. Slots are distinct positions even
+when they carry equal values. If a triple is a triangle of $G$
+accepted by $H$, order its degrees $a\ge b\ge c>0$, breaking ties
+arbitrarily. Give the three slots respective prices
+\[
+ u=\min\left(\frac1a,\frac1{2b}\right),\qquad
+ v=\frac{1-au}{b},\qquad 0 .
+\]
+Then
+\begin{equation}\label{eq:uvorder}
+ au+bv=1,\quad 0\le u,v\le\frac1{2b},\quad
+ v\le\frac1{2a},\quad u+v\le\frac1{2a}+\frac1{2b}.
+\end{equation}
+For $a\ge2b$ this is immediate. Otherwise $v=(2b-a)/(2b^2)$
+and $a(2b-a)\le b^2$. Each accepted triangle asks for the prices
+on those of its slots adjacent in $G$ to the fourth slot.
+The integral of its request over that fourth slot is exactly one.
+
+\paragraph{Receipts from matchings.}
+Consider each of the three perfect matchings on the four slots for
+which both pairs are marked. Its receipt is the sum of the following
+amounts, where $R$ is the largest of the four degrees.
+\begin{enumerate}
+\item Start at $-1/R$.
+\item Add $1/(2r_{ij})$ for every marked pair $ij$ outside the
+matching.
+\item For each absent triple with $k\le2$ add $1/(k d_z)$, where $z$
+is its unique slot outside the matching pair contained in the triple.
+\end{enumerate}
+All denominators are positive because of the matching. We claim
+the sum of receipts covers all requests.
+
+If there is no such matching, a triangle can have no marked pair
+to the remaining slot, hence the requests vanish. With no triangle
+of $G$, a matching with at least two other marked pairs pays for
+its initial cost immediately. With zero or one other marked pair
+at least one triple is absent by tetrahedron-freeness. Its contribution
+is at least $1/R$ or $1/(2R)$ respectively.
+
+Now suppose there is a triangle. We consider the number of marked
+pairs from the remaining slot to it, starting at one.
+\begin{enumerate}
+\item With one such pair there is one matching. Its two other
+marked pairs already pay at least $1/R$. If the triangle is accepted,
+some other triple is absent. Suppose the outside slot is joined to
+the slot of degree $a$ in the triangle. The two other marked pairs
+then pay $1/a$. An absent triple either has one marked pair and
+pays at least $1/R$, or has two and pays at least $1/(2b)$, since
+its unmatched slot has degree $b$ or $c$. After the initial cost
+the receipt is at least $\min(1/a,1/(2b))=u$.
+If the outside slot joins the slot of degree $b$, the two other
+marked pairs pay $1/(2a)+1/(2b)$ and an absent triple pays at
+least $1/(2R)$. This leaves at least $1/(2b)\ge v$. The last
+slot has price zero.
+
+\item With two such pairs the graph is a complete graph minus one
+pair. Denote the degrees on its common triangle edge by $A\ge B$,
+the other two by $C,D$. Put
+\[
+             Z(x)=\frac1{2\max(A,x)}+\frac1{2\max(B,x)} .
+\]
+Each of the two triangles, when accepted, can request only the
+prices of the two common slots. For the triangle with third
+degree $x$ the request is at most $Z(x)$. For $x\le B$ this
+is \eqref{eq:uvorder}, for $B<x\le A$ use $u\le1/(2x)$,
+and for $x>A$ use $v\le1/(2x)$. In a tie either ordering works,
+as the sum of the two largest prices is bounded by
+\eqref{eq:uvorder}.
+
+The two matchings together give, before counting absent triples,
+\[
+                  Z(C)+Z(D)+1/A-2/R.
+\]
+Since $Z(C),Z(D)\ge1/R$, this covers either request alone.
+If both triangles are accepted one of the other triples is absent.
+It has two marked pairs, and gives $1/(2C)+1/(2D)\ge1/R$
+over the two matchings, which covers the sum of requests.
+
+\item With three such pairs write the four degrees $a\ge b\ge c\ge d$.
+Every pair occurs outside two of the three matchings. The total
+receipt is $2/b+1/c$ after subtracting $3/a$. There are at most
+three accepted triangles. By \eqref{eq:uvorder} their requests
+sum to at most
+\[
+ \tfrac12(1/a+1/b)+\tfrac12(1/a+1/c)+\tfrac12(1/b+1/c)
+             =1/a+1/b+1/c\le2/b+1/c .
+\]
+Indeed the fourth available bound is another copy of the smallest
+of these three.
+\end{enumerate}
+
+Integrate the claim on four independent slots. For each matching
+the four possible extra pairs pay $2L$ in total, since integrating
+the other endpoints gives $d_i d_j/r_{ij}=\min(d_i,d_j)$.
+For each of the four triples the absent-triple payment integrates
+to at most $\rho$. Integrating the mate of $z$ cancels $d_z$ when
+positive, and the designated matching pair lies in $G$ on a
+fraction $k/3$ of the orderings. A slot with $d_z=0$ can only
+decrease the payment. The four requests integrate to $4T$. Divide
+by three to obtain \eqref{eq:pairTarget}.
+
+\paragraph{Summing in order.}
+Order the marked pairs by nondecreasing $r_{ij}$. Represent each
+ordered pair by an interval of length equal to its weight and
+let $r(t)$ be the resulting step function on $[0,e]$. The double
+integral over two marked pairs of $1/R$ equals
+$2\int_0^e t/r(t)\,dt$, by splitting the square along its diagonal.
+Combining \eqref{eq:orderQ} and \eqref{eq:pairTarget} proves the
+more precise estimate
+\begin{equation}\label{eq:ordergap}
+ Q\ge \frac12\int_0^e\left(r(t)+\frac{t}{r(t)}\right)dt
+   =\frac23e^{3/2}+
+          \frac12\int_0^e\frac{(r(t)-\sqrt t)^2}{r(t)}\,dt .
+\end{equation}
+A step function on a nontrivial interval cannot equal $\sqrt t$
+almost everywhere. This proves strictness for finite supports.
+
+\paragraph{Sharpness.}
+For $i=1,\dots,n$ take a centre of mass $1/n$ and a leaf class
+of mass $y_i=(i-1/2)/n$. The only marked pairs join a centre
+to its own leaf class. Thus $e=1$ and $S=1+n/2$.
+Accept a centre with two leaves if at least one is its own, and
+centres $i>j$ with a leaf if the leaf belongs to $i$. There are
+no other edges. A tetrahedron would need two centres and two leaves.
+The centres must be distinct and both leaves would have to belong
+to the higher centre, leaving the lower centre with no edge on
+those leaves. This also checks repeated positions.
+Counting the two types gives
+\[
+ Q=\frac1n\sum_{i=1}^n
+       \left(y_i^2+2y_i\frac{n-i+1}{n}\right)
+     =\frac23+\frac1{2n}+\frac1{12n^2}.
+\]
+Dividing all weights by $S$ preserves $Q/e^{3/2}$.
+\end{proof}

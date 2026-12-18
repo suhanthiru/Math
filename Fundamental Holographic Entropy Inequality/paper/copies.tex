@@ -1,0 +1,196 @@
+\section{How much can the input domain be reduced?}\label{sec:copies}
+
+The folding in \S\ref{sec:maps} supplies an exact reduction of a full
+cube. Here we determine its limits and then allow several realizable
+images of each input. Four images suffice to improve the full merged
+bound for \(T_8\) from 12 to eight. Throughout this section all supports
+are nonempty, proper, and oriented away from the same purifier.
+
+\subsection{Comparing presentations}
+
+\begin{prop}\label{prop:refines}
+Consider two integer presentations of the same positive combination
+of supports. There is a nonexpansive map from the first full cube to
+the second taking each occurrence word to its counterpart if and only
+if, at every support, the second partition refines the first. That is,
+the target parts can be grouped into the source parts with equal totals.
+\end{prop}
+\begin{proof}
+Refinement works by repeating bits. Conversely, the map must send
+every realizable word to the corresponding realizable word. Indeed,
+at the pins it is an isometry. For three points whose distances are
+preserved, the median lies on all three pair intervals and must map
+to their unique common point. The corresponding realizable words have
+identical distances in the two presentations, since copies agree.
+Induct through the majority construction of \S\ref{sec:maps}.
+
+Fix one support \(X\). Activate just its strict supersets to obtain
+one realizable word, then activate \(X\) as well for another. All
+active supports contain \(X\), and both choices are upward closed.
+Go from the first word to the second by changing the individual
+\(X\)-bits in any order. This shortest path has endpoints whose
+distance is preserved. Thus every step has its exact length in the
+image. Only target bits for \(X\) can change, each exactly once.
+Grouping them by the step of change gives the required refinement.
+\end{proof}
+
+The proposition concerns transformations that can be applied by
+composition, independently of the other side of the inequality.
+It does not preclude two incomparable presentations from both having
+proofs for a particular right side.
+
+\begin{thm}\label{thm:fixed}
+For a product of paths as in Lemma~\ref{lem:fold}, use one group for
+each distinct step size. Its compatible set \(K\) is precisely the
+set of points fixed by \emph{every} nonexpansive self-map fixing the
+pins. Thus \(K\) is the unique smallest image available by such a
+retraction. On the merged cube, retraction onto the realizable words is
+possible exactly when every pair of noncrossing splits has equal weights.
+\end{thm}
+\begin{proof}
+First consider a single group. The compatible endpoints are generated
+from the pins by medians and hence fixed, as above. For an arbitrary
+point in \(K\), replace every intermediate coordinate independently
+by either endpoint. Every resulting corner is compatible. A partial
+coordinate could have only full strict supersets, zero strict subsets
+and zero disjoint coordinates. Two partial coordinates must cross.
+The point lies between the lowest and highest of these corners, so
+its distances to both are preserved. The same is true for each pair
+of opposite corners. Comparing distances to two corners differing
+in just one partial coordinate determines that coordinate of the image.
+All the other coordinates are fixed by the interval itself.
+
+Now take the largest step size. A single smaller step cannot change
+any output in this group. Projection to these outputs therefore
+depends only on the largest-step inputs, and is nonexpansive on that
+factor with its pins fixed. It fixes the compatible points there
+by the first part. For any two such points with identical remaining
+inputs, this uses their entire distance budget. Thus on this product
+the remaining outputs are independent of the largest-step inputs.
+They give a nonexpansive self-map on the remaining factors, fixing
+their pins. Induction proves the assertion on \(K\). The retraction
+in Lemma~\ref{lem:fold} moves every point outside \(K\).
+
+If no noncrossing pair has unequal weights, the merged \(K\) is the
+realizable domain. Otherwise take a forbidden choice of two sides in
+distinct groups. Each choice separately occurs at a pin, so the product
+of these two group projections and any other pin projections belongs
+to \(K\) but is unrealizable. Such a point cannot be moved.
+\end{proof}
+
+Here two splits cross if all four intersections of their sides are
+nonempty. The size of \(K\) has a simple formula. In each group
+\(G\) the minimal positive supports form a clique \(C\) of the crossing
+graph. Choose a positive level for each of them and set their strict
+supersets full. All remaining coordinates are zero. This is a bijection,
+with the empty clique allowed. Hence
+\[
+ |K|=\prod_G\biggl(\sum_{C\ \mathrm{clique\ in}\ G}
+                       \prod_{i\in C}\frac{\alpha_i}{s_i}\biggr).
+\]
+For \(T_8\) this gives \(7{,}096{,}320\) merged points and
+\(16{,}492{,}080\) unit count vectors. Imposing all compatibility rules
+on merged endpoints leaves \(820{,}608\) points. These are limits for
+reductions by input retraction. A test using a particular output space
+may be smaller.
+
+\subsection{Averaging realizable images}
+
+Let \(X\) be the full merged or primitive unit cube, \(R\) its realizable
+words and \(d\) the input distance. Say that \(D\) copies suffice if
+there exist \(\rho_1,\ldots,\rho_D:X\to R\) taking pins to themselves
+with
+\begin{equation}
+ \sum_{j=1}^{D} d(\rho_j(x),\rho_j(y))\le Dd(x,y).
+ \label{eq:copies}
+\end{equation}
+We allow every positive integer \(D\). Concatenating the outputs of
+a realizable contraction of multiplier \(m\) on these images gives a
+full contraction at multiplier \(mD\) with the input presentation fixed.
+The individual \(\rho_j\) need not be contractions.
+
+\begin{thm}\label{thm:copies}
+For primitive unit inputs the possible \(D\) are precisely the
+positive multiples of \(\operatorname{lcm}_i\alpha_i\). For the
+merged inputs of \(T_8\), the possible \(D\) are exactly
+\[
+ \{4\}\ \cup\ \{D\in\ZZ:D\ge 6\}.
+\]
+In particular \(T_8\) has a full merged map at multiplier eight.
+The minimum full multiplier among arbitrary maps is left open.
+\end{thm}
+\begin{proof}
+View the tuple as a contraction into \(R^D\) with the average distance.
+It is diagonal on every realizable word by the median argument in
+Proposition~\ref{prop:refines}. Thus if \(x\) lies between realizable
+words \(a,b\), every \(\rho_j(x)\) lies in the same interval and
+\[
+ \sum_{j=1}^D d(a,\rho_j(x))=D d(a,x).
+\]
+For unit inputs take the two endpoints from the refinement proof and
+change a single copy of \(X_i\). Every summand is zero or \(\alpha_i\),
+so \(\alpha_i\mid D\). The common thresholds of \S\ref{sec:more}
+attain the least common multiple, and concatenation gives the rest.
+
+\heading{Two short lower bounds for the merged cube}
+In the next table \(a\) and \(b\) share the terms in the first column.
+The next two columns give the additional terms at each endpoint.
+Every unlisted term is off. In each row form \(x\) by adding the
+first term of the \(b\) column to \(a\), at distance one from \(a\).
+The last column lists \(d(a,y)\) on the realizable interval.
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Common & Extra at \(a\) & Extra at \(b\) & Distances\\
+\midrule
+\(ACDG, ACDGH, BCDEG\) & none & \(CDG,BCDFG\) & \(0,3,4\)\\
+\(CEGH, BCDEG, BCEFG\) & \(CEG\) & \(BDFH,ABDFH\) & \(0,2,4,5\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first row \(CDG\) forces \(BCDFG\). In the second row
+\(BDFH\) forces \(ABDFH\), which excludes \(CEG\). Both rows have
+realizable endpoints. The integer \(D\) has to be a sum of \(D\)
+entries of the last column in each row, with repetition. The first row
+excludes \(1,2,5\) and the second excludes 3.
+
+\heading{Constructing the tuples}
+Six copies work by common thresholds. The file \file{T8_copies.json}
+gives tuples for \(D=4,7,9\). Together these four sizes generate
+4 and every integer at least 6 by addition. Here is a small independent
+test of the tables, implemented in \file{block_lift.py}.
+
+Fold the merged inputs within each weight group. Join two axes when
+their supports are noncrossing and their weights differ. The connected
+components are the following five blocks and eight singletons.
+\begin{center}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Supports & Local inputs\\
+\midrule
+\(ABC,ABCH,DEFG\)&6\\
+\(ADE,BCFGH\)&4\\
+\(CDG,ACDG,BEFH,BCDFG\)&12\\
+\(CEF,CEG,BDFH,BEFG,CEGH,ABDFH,BCDEG,BCEFG\)&192\\
+\(BEGH,ABEGH\)&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+A local input obeys every equal-weight rule internal to its block.
+The corresponding table row supplies \(D\) local outputs, each obeying
+all internal rules. On legal local inputs all these outputs equal
+the input. Check \eqref{eq:copies} within each block for all ordered
+pairs, including repetitions. For two blocks sharing any compatibility
+rule, consider all pairs of local inputs satisfying their common rules.
+Check each of the \(D\) pairs of corresponding outputs against the
+same rules. There are 234 local rows, 37,108 ordered distance tests
+and 3,103 pairs of local inputs across interacting blocks, for each
+value of \(D\).
+
+Joining the \(j\)-th outputs across blocks now gives a realizable
+word for each \(j\). Adding the local distance inequalities proves
+\eqref{eq:copies} after folding, hence on the whole cube.
+All pins are fixed. This proves the asserted bounds.
+\end{proof}

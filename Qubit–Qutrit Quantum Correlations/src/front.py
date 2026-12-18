@@ -57,6 +57,8 @@ def affine_slack(A):
     z=-(U[:,:rank].T@h/s[:rank])@W[:rank]
     print('constraints',A.shape,'rank',rank,'free',len(z)-rank,
           'residual',la.norm(h+A[:,1:]@z),flush=True)
+    if la.norm(h+A[:,1:]@z)>1.e-6*(1+la.norm(h)):
+        raise ArithmeticError("inconsistent constraints, use --two for the leading coefficient")
     c=np.zeros((1+len(z)-rank,1+len(z)))
     c[0,:]=np.r_[1,z]
     c[1:,1:]=W[rank:]
@@ -101,7 +103,7 @@ def compact(c,y):
     m=len(c[0])
     return c[0]+cp.reshape(c[1:].reshape(len(c)-1,-1).T@y,(m,m),order='C')
 
-def search(start=2.,two=False,save='tmp/front.npz',verbose=False):
+def search(start=1.,two=True,save='tmp/front.npz',verbose=False):
     D,bs,U,phi=system(start,two)
     J,H,L=D
     h,i,p=phi
@@ -134,7 +136,8 @@ def search(start=2.,two=False,save='tmp/front.npz',verbose=False):
     except cp.error.SolverError:
         prob.solve(solver='SCS',eps=1.e-4,max_iters=4000,verbose=verbose)
     print('computed slack',r.value,prob.status,flush=True)
-    if y.value is None:return
+    if y.value is None or r.value is None or r.value<=0:
+        raise ArithmeticError("no positive numerical slack")
     J,H,L=numeric(D,y.value)
     for v in (0,.1,1,3,10,100,5000):
         w=la.eigvalsh(J+v*H+v*v*L)
@@ -144,8 +147,8 @@ def search(start=2.,two=False,save='tmp/front.npz',verbose=False):
     np.savez(save,S=P,start=start,two=two)
 if __name__=='__main__':
     pa=argparse.ArgumentParser()
-    pa.add_argument('--two',action='store_true')
-    pa.add_argument('--t',default=2,type=float)
+    pa.add_argument('--two',action=argparse.BooleanOptionalAction,default=True)
+    pa.add_argument('--t',default=1,type=float)
     pa.add_argument('--save',default='tmp/front.npz')
     pa.add_argument('--verbose',action='store_true')
     args=pa.parse_args()

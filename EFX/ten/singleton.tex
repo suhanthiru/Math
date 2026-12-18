@@ -380,8 +380,11 @@ a pair, and $s,b$ block different triples. Indeed a safe transfer of
 either entire triple with the opposite claim suffices if unblocked,
 and an observer cannot block both.
 
-There is an old edge from one of $i,j$ to $b$, since the only sources
-are $i,j$ and $b\to s$ prevents $s\to b$. Name that agent $i$.
+Choose an incoming arrow at $b$, writing $W$ for its parcel.
+If $b$ is a nonsource, $W=X_b$. If $b$ is a source, $W$ is one
+good of $X_b$ together with $f$. Neither arrow can come from $s$,
+since $b\to s$ would close a cycle with at most one claim. Name
+its tail $i$. Thus $W$ is a safe pair improving $i$.
 Let $J$ be $j$'s best pair from $D_j$.
 The proof on page 11 gives
 \[
@@ -403,10 +406,11 @@ and one of $R_j$, as neither old source is envied. In row $j$ we have
 The best pair $J$ in $D_j=Q_jR_i$ covers both $Q_j,R_i$, since both
 are proper subsets of a triple. Thus $J$ covers both deletions of $H$.
 
-Give $X_b$ to $i$ and $J$ to $j$. As before, if $s$ blocks $H$ then
+Give $W$ to $i$ and $J$ to $j$. As before, if $s$ blocks $H$ then
 $s$ takes $H$ and $b$ takes $z$. If $b$ blocks, it takes $H$ and $s$
-keeps $z$. Agent $j$ tolerates $X_b,H$ by the two bounds just proved.
-The others see safe bundles and do not lose. The strict gain of $b$
+keeps $z$. Agent $j$ covers all deletions of $W,H$ by the two bounds
+just proved and $f<_j Q_j$. The others see safe bundles and do not
+lose. The strict gain of $b$
 contradicts maximality.
 
 \topic{The order of the reductions.}

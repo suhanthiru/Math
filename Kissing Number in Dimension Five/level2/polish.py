@@ -21,6 +21,12 @@ def profiles(xs,w,kind):
                 if abs(h).max()>1.e-10:add(h/abs(h).max())
     return np.array(V)
 
+def constraints(opt,K,xs,w):
+    if not opt.buckets:return append_blocks(K,xs,w,opt.degree)[:2]
+    from grid import columns
+    A,t=columns(xs,w)
+    return A,[Block(('bucket',float(x)),[0],K.n+i) for i,x in enumerate(t)]
+
 def prepare(opt):
     tmp=BASE/'scratch'
     xs,w=load(tmp/(opt.data+'.npz'))
@@ -39,7 +45,7 @@ def prepare(opt):
     U=np.vstack([np.column_stack((V[:,:1],np.zeros((len(V),96)),V[:,1:])),mass])
     K=Kernel(opt.d1,opt.d2)
     L=equilibrate(K,xs,Ref)
-    B,blocks,_=append_blocks(K,xs,Ref,opt.degree)
+    B,blocks=constraints(opt,K,xs,Ref)
     A=np.zeros((len(U)+1,K.n+B.shape[1]))
     W=np.vstack([ww,U])
     A[0,0]=1
@@ -58,7 +64,7 @@ def recover(opt):
     xs,w=load(fn)
     f=np.load(fn)
     K=Kernel(opt.d1,opt.d2)
-    _,blocks,_=append_blocks(K,xs,w,opt.degree)
+    _,blocks=constraints(opt,K,xs,w)
     return xs,w,f['U'],f['A'],K.blocks+blocks
 
 def run(opt):
@@ -106,5 +112,6 @@ if __name__=='__main__':
     for name,tp in [('d1',int),('d2',int),('data',str),('state',str),('name',str)]:ap.add_argument(name,type=tp)
     for name,val in dict(threads=3,degree=7,profiles=0,floor=2.e-8,box=.009,steps=150).items():
         ap.add_argument('--'+name,type=type(val),default=val)
+    ap.add_argument('--buckets',action='store_true')
     ap.add_argument('--reuse',action='store_true')
     run(ap.parse_args())

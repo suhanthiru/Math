@@ -91,8 +91,9 @@ class Ledger:
             Z[J[tuple(map(int,exp[:n]))]]+=scale*int(c)
     def save(self,path):
         s=json.dumps(self.blocks,separators=(',',':'))
-        np.savez_compressed(path,d=self.d,m=self.m,blocks=s,row=np.array(self.row,np.int32),
-                            wide=json.dumps(self.wide),val=np.array(self.values,np.int64),ptr=np.array(self.ptr,np.int32),
+        must(self.row.itemsize==4 and self.values.itemsize==8,'sparse integer array widths')
+        np.savez_compressed(path,d=self.d,m=self.m,blocks=s,row=np.frombuffer(self.row,np.int32),
+                            wide=json.dumps(self.wide),val=np.frombuffer(self.values,np.int64),ptr=np.array(self.ptr,np.int32),
                             first=self.base,**self.whitening)
         announce('saved',path.name,'rows',self.m,'columns',len(self.ptr)-1,
                  'nnz',len(self.row),'blocks',len(self.blocks))

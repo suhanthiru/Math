@@ -245,9 +245,12 @@ class Eleven(Short):
         return physical(order,(H,G,z,t) if i==0 else (z,G,H,t)),'inside '+str(i+3)
 
     def outside(self,x,s,b,cycle,arrows):
-        i=next(k for k in cycle if self.v[k][x[b]]>self.v[k][x[k]])
-        j=next(k for k in cycle if k!=i)
         f=ALL-sum(x)
+        # When b is also a source, the required incoming arrow is a
+        # minimum claim, not an old envy edge. b holds a pair.
+        i,parcel=next((k,Y) for Y in (x[b],*(g+f for g in ITEMS[x[b]]))
+                      for k in cycle if self.v[k][Y]>self.v[k][x[k]])
+        j=next(k for k in cycle if k!=i)
         D={i:x[i]-arrows[i][2]+arrows[j][2],j:x[j]-arrows[j][2]+arrows[i][2]}
         def block(d):
             return next(((k,m) for k in (s,b) for m in pair_menu(D[d])
@@ -264,7 +267,7 @@ class Eleven(Short):
             if k==b:return physical(order,(x[s],arrows[j][2]+f,g+h,H)),'outside high b'
             return physical(order,(H,arrows[j][2]+f,g+h,x[s])),'outside high s'
         k,H=hi
-        return physical(order,(H,x[b],J,x[s]) if k==s else (x[s],x[b],J,H)),'outside blocked'
+        return physical(order,(H,parcel,J,x[s]) if k==s else (x[s],parcel,J,H)),'outside blocked'
 
 def construct(rows,folder=DEFAULT,trace=None,classic=False):
     raw=parse(rows)
@@ -296,6 +299,28 @@ def verify(folder,classic):
     need(n==sum(1 for k in groups if (groups[k]=='bank' if classic else '1' not in k[1:5])),'count')
     print('PASS. Checked',n,'files,',sum(count.values()),'records',dict(count))
 
+def blocked_pair_tests():
+    """Both transferred triples have blockers, including when b is a source."""
+    from exercise import check_step
+    for tail in (2,3):
+        for source in (False,True):
+            rows=[[1000,0,0,0,0,600,600,0,0,50],
+                  [1200,500,500,600,0,0,0,0,600,50],
+                  [0,20,20,330,330,340,460,460,10,100],
+                  [0,20,20,460,460,10,330,330,340,100]]
+            rows[tail][1:3]=[915,10] if source else [550,550]
+            x=[1,6,56,448]
+            inst=Eleven(parse(rows))
+            need(inst.accepts(x) and inst.improve_path(x) is None,'preconditions')
+            inc=inst.incoming(x)
+            need(inc[1][0][0]==tail and bool(inc[1][0][1])==source,'wrong incoming edge')
+            chosen={i:inc[i][0] for i in (2,3)}
+            need(signature(x,(2,3),chosen)=='T3312s22xx','mutual pattern')
+            y,how=inst.lookup(x,(2,3),chosen)
+            need(how=='outside blocked' and y[tail]==(514 if source else 6),(how,y))
+            check_step(inst,x,y)
+    print('Four double-blocking tests passed with both arrow types and both possible tails.')
+
 def off_tests():
     from exercise import profile,check_step
     seen=set()
@@ -315,6 +340,15 @@ def off_tests():
             z=x[s].bit_length()-1
             for i in N:raw[i][z]=1200 if i==s else 1320 if i==b else 0
             tests=[raw]
+            if n==2 and b not in c:
+                # In addition to the old arrow, exercise each possible
+                # new claimant at a third source with a one-good tag.
+                for tail in c:
+                    fresh=[list(r) for r in raw]
+                    for g in ITEMS[x[b]]:
+                        for q in c:fresh[q][g.bit_length()-1]=0
+                    fresh[tail][ITEMS[x[b]][0].bit_length()-1]=1140
+                    tests.append(fresh)
             if n==3:
                 j=c.index(b)+1
                 v=c[j:]+c[:j]
@@ -381,6 +415,7 @@ def tests():
               [[1,2,2,1],[0,3,0,1],[3,0,0,1],[0,0,1,5]]):
         construct(v)
     off_tests()
+    blocked_pair_tests()
     print('PASS singleton exchanges and exact projections')
 
 if __name__=='__main__':

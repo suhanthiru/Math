@@ -67,6 +67,13 @@ def eight():
     pin_check.verify(C/'T8_pins.json.gz')
     import anchor_check
     anchor_check.verify(C/'T8_anchors.json.gz')
+    import block_lift,oa_scale
+    block_lift.lower()
+    for d in (4,7,9):
+        block_lift.verify(d)
+    g = oa_scale.maps()
+    for m,z in ((2,1),(3,1),(3,2),(7,4)):
+        require(oa_scale.verify(oa_scale.build(g,m,z),m,z),'interval counts')
     t8_cnf.run()
     require(wcheck.run('T8') == 254, 'T8 rank')
     require(wcheck.run('W8') == 251, 'W8 tight subspace')

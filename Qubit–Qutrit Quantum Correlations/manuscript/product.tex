@@ -1,0 +1,386 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=.94in,bottom=.98in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,xcolor}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,allcolors=teal!60!black,
+ pdftitle={Sharp product curvature in the qubit-qutrit CQC problem},
+ pdfsubject={A variance margin and a qutrit covariance curve},
+ bookmarksnumbered=true,bookmarksopen=false]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dx}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{1.5pt}
+\setcounter{tocdepth}{1}
+\renewcommand{\arraystretch}{1.12}
+\title{\vspace{-2em}\textbf{Sharp product curvature for\\ complementary quantum correlations}\\[4pt]
+ \large A qubit, a qutrit and a variance margin}
+\author{\small Research manuscript \enspace$\cdot$\enspace Draft for independent verification}
+\date{\small 17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the product-anchor condition proposed by Qian for
+complementary quantum correlations in dimension $2\times3$.
+For perturbations fixing both marginals the second derivative
+of the gap dominates $1/9$ times a weighted sum of two
+conditional variances. The constant is sharp. This gives an
+explicit neighborhood of each product with both qubit
+readouts biased, including singular qutrit marginals. A key
+step is a continuous family of sharp covariance estimates
+relating two complementary observables on a qutrit. Its
+certificate uses integer polynomial matrices of size at most
+14 after a fixed change of basis. The global sign question
+for general mixed states remains open here.
+\end{abstract}
+\section{Problem and scope}\label{sec:intro}
+For a state $\rho$ with marginals $\alpha=\rho_A,\ \beta=\rho_B$
+write $S(\rho)=-\operatorname{Tr}\rho\log\rho$. Denote the Shannon
+entropy by $H$, use natural logarithms throughout, and set
+$0\log0=0$. For two orthonormal bases on a space of dimension $d$,
+mutual unbiasedness means that every squared cross overlap is $1/d$.
+Each party has an ordered pair of such bases. Label Alice's settings
+$Z,X$ and Bob's $Q,R$, respectively. The complementary quantum
+correlations (CQC) question of Schneeloch, Broadbent and
+Howell~\cite{sbh} asks whether
+\begin{equation}\label{eq:CQC}
+ G=I(A:B)_\rho-I_Q-I_R\ \ge\ 0,\qquad
+ I(A:B)_\rho=S(\alpha)+S(\beta)-S(\rho).
+\end{equation}
+Here $I_Q=I(Z:Q)$ and $I_R=I(X:R)$. For example, $I_Q$ is the
+row entropy plus the column entropy minus the joint entropy of
+$p_{ij}=\operatorname{Tr}\rho(P_{z_i}\otimes P_{q_j})$, where
+$P_v=|v\rangle\langle v|$. Measuring just one party leaves a
+classical--quantum state. We use $I(A:Q)$ and $I(Z:B)$ for the
+mutual informations of such states. The entropy of a direct sum
+$\bigoplus_i p_i\tau_i$ is $H(p)+\sum_i p_i S(\tau_i)$, directly
+from its eigenvalues.
+
+
+The two-qubit case was proved in~\cite{wwc}. The constructions
+in~\cite{wwcneg,zq} leave the qubit and qutrit as the remaining
+pair in the classification for dimensions at least two.
+The fair-readout result in~\cite[Theorem VI.1]{zq} applies to
+a qubit with any finite partner. The product-anchor condition
+$\mathrm{ACC}_{2\times3}$ was formulated in the earlier
+version~\cite[Definition 7.2 and Section 11]{qian}. We give
+the sharp strengthening in Theorem~\ref{thm:sharpanchor}.
+Theorem~\ref{thm:front} and Lemma~\ref{lem:splitwy} are
+the two qutrit estimates used in the proof.
+
+\paragraph{Fixed bases.}
+Let $F_d$ have entries $d^{-1/2}e^{2\pi i jk/d}$ for
+$0\le j,k<d$. Map the first basis to the standard basis by a local
+unitary. The matrix of the second has equal entry moduli. Adjust
+row phases, which preserve the first basis rays, and column phases,
+which do not affect projectors, until the first row and column are
+positive. After multiplying by $\sqrt d$, each remaining row sums
+to zero by orthogonality. For $d=2$ this forces $(1,-1)$. For
+$d=3$ the two other entries are the two nontrivial cube roots of
+unity, since two unit complex numbers summing to $-1$ have real
+part $-1/2$ each. The two rows must be distinct. Thus, up to
+permutations, the pair is standard/Fourier. This reduction acts
+separately on each party, and the corresponding unitary conjugation
+of the state is a bijection preserving its three entropies.
+Relabeling rows or columns preserves classical mutual information.
+In particular we may use Pauli $Z,X$ and the qutrit standard and
+Fourier bases. We write $Y$ for the remaining Pauli matrix, with
+$ZX=iY$.
+
+
+\section{A sharp covariance inequality in dimension three}
+\label{sec:covariance}
+Let $\beta$ be a qutrit state, $S=\sqrt\beta$, and let the Hermitian
+observables $D,F$ be diagonal in the two qutrit bases, respectively.
+We may subtract their expectations, so for now
+$\operatorname{Tr}\beta D=\operatorname{Tr}\beta F=0$. Write
+\begin{align*}
+ V_D&=\operatorname{Tr}\beta D^2,&
+ L_D&=V_D-\operatorname{Tr}SDSD
+       =\tfrac12\|[S,D]\|_2^2,\\
+ C+iM&=\operatorname{Tr}\beta DF,&
+ K&=\operatorname{Tr}SDSF .
+\end{align*}
+Here $\|\cdot\|_2$ is the Hilbert--Schmidt norm and $L_D$ is
+Wigner--Yanase skew information. The scalar $K$ is real. Define
+$V_F,L_F$ in the same way as on $D$.
+
+A consequence of Theorem~\ref{thm:front} below is
+\begin{equation}\label{eq:cov}
+ |C+K|\le\sqrt{(V_D+2L_D)(V_F+2L_F)} .
+\end{equation}
+
+Homogenize by letting
+$S$ be any Hermitian matrix, $N=\operatorname{Tr}S^2$, and set
+\begin{align*}
+ v(D)&=N\operatorname{Tr}S^2D^2-(\operatorname{Tr}S^2D)^2,\\
+ l(D)&=N(\operatorname{Tr}S^2D^2-\operatorname{Tr}SDSD),\\
+ b(D,F)&=N\bigl(\Re\operatorname{Tr}S^2DF+\operatorname{Tr}SDSF\bigr)
+       -2(\operatorname{Tr}S^2D)(\operatorname{Tr}S^2F).
+\end{align*}
+They are invariant under adding scalar multiples of the identity to
+either observable.
+
+Here are the coordinates for the certificate \eqref{eq:frontcert}.
+By the basis reduction use $U=F_3$, $D=\operatorname{diag}d$ and
+$F=U(\operatorname{diag}f)U^\dagger$ with $d_2=f_2=0$.
+Use nine real coordinates $s$ via
+\[
+ S_{ii}=s_i,\qquad S_{i+1,i+2}=s_{3+i}+\sqrt{-3}\,s_{6+i},
+ \qquad i=0,1,2,
+\]
+with matrix indices read modulo three and remaining entries given by
+Hermiticity. For each coordinate let $E_i$ be its set of matrix
+indices, so $E_0=\{0\}$, $E_3=E_6=\{1,2\}$, and so on.
+For $0\le i\le j\le8$ in lexicographic order take
+$m=\min(E_i\cup E_j)$ and append, in increasing order of $k$,
+\[
+ s_i s_j(d_k-d_m),\qquad k\in(E_i\cup E_j)\setminus\{m\}.
+\]
+This gives a 60-vector $\phi(S,d)$. Stack $\phi(S,d)$ above
+$\phi(U^\dagger SU,f)$ to form $\Phi$.
+
+\subsection{Two covariance contributions}
+We use the notation of Section~\ref{sec:covariance} and its
+convention for the 60-component vectors of monomials.
+
+\begin{lemma}\label{lem:splitwy}
+For every $\beta$ and two centered observables $D,F$ diagonal
+in the complementary qutrit bases,
+\begin{equation}\label{eq:splitwy}
+    |C+K|\ \le\ \frac{2}{\sqrt3}\sqrt{V_D V_F}
+                    +\sqrt{L_D L_F}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the homogeneous polynomials of Section~\ref{sec:covariance}
+and write $u=\phi(S,d)$ and $w=\phi(U^\dagger S U,f)$.
+The data in \path{inputs/wy.json} are four integer matrices
+$V,W,L,Z$ of order 60, and $h=1{,}036{,}800$. They satisfy
+\begin{align*}
+ u^T V u &=h v(D), & w^T V w&=h v(F),\\
+ u^T L u &=h l(D), & w^T L w&=h l(F),\\
+ u^T(W+Z) w&=-h b(D,F).
+\end{align*}
+The two matrices
+\begin{equation}\label{eq:wymatrices}
+  \begin{pmatrix}6V&3W\\3W^T&2V\end{pmatrix},\qquad
+  \begin{pmatrix}L&Z\\Z^T&L\end{pmatrix}
+\end{equation}
+are positive semidefinite. In particular each bilinear form
+is bounded in absolute value by the geometric mean of the two
+corresponding quadratic forms, with a factor
+$\sqrt{12}/3$ for $W$. Addition and $\Tr S^2=1$ give
+\eqref{eq:splitwy}.
+
+Here are the checks for the two assertions. The program
+\path{src/check_wy.py} expands the five polynomial differences
+in the 13 variables of Section~\ref{sec:covariance}.
+All vanish identically. For each of the two symmetric integer
+matrices $J$ in \eqref{eq:wymatrices}, it checks nonnegativity
+of every coefficient of $\det(tI+J)$. The ranks are 102 and 93.
+The alternative program \path{src/check_wy_grid.py} uses no
+polynomial library. It checks $7{,}920$ integer grid identities
+by the same interpolation as in Theorem~\ref{thm:front}, with both variance and skew
+terms tested separately. For positivity start with $d=1$.
+On a positive first pivot $u_0$ of a symmetric matrix
+$\left(\begin{smallmatrix}u_0&v^T\\v&B\end{smallmatrix}\right)$
+continue with $(u_0 B-vv^T)/d$ and replace $d$ by $u_0$.
+This is a positive multiple of the Schur complement. On a zero
+pivot require its entire row to be zero and delete the row and
+column, keeping $d$ unchanged. Every division is exact, every
+pivot is nonnegative and the positive pivot counts are again
+102 and 93.
+\end{proof}
+
+
+\section{All product anchors and a finite neighborhood}\label{sec:anchors}
+Let $\sigma=\alpha\otimes\beta$ be a product state, $p^M$ its
+measurement table in setting $M\in\{Q,R\}$, and let $T$ be Hermitian,
+supported on $\operatorname{supp}\sigma$, with both partial traces
+zero. Write $T^M$ for the diagonal of $T$ in the corresponding
+product basis, arranged as a table. On the support let
+\[
+ \Omega_\sigma(H)=\int_0^1\sigma^u H\sigma^{1-u}\,du,\qquad
+ \mathcal K_\sigma(T)=\operatorname{Tr}T\Omega_\sigma^{-1}(T),
+ \qquad
+ \mathcal P_\sigma(T)=\sum_{M=Q,R}\sum_{ij:p^M_{ij}>0}
+            \frac{(T^M_{ij})^2}{p^M_{ij}} .
+\]
+These expressions are the quantum and measured second derivatives at
+zero along $\sigma+tT$. Indeed the reference marginals stay fixed.
+In an eigenbasis, $\Omega_\sigma$ multiplies entry $ij$ by the logarithmic
+mean of $\lambda_i,\lambda_j$. The derivative of the matrix logarithm
+multiplies by its reciprocal, as follows by differentiating
+$\log A=\int_0^\infty[(1+t)^{-1}I-(A+tI)^{-1}]\,dt$.
+Differentiation of $u\log u$ gives the classical formula. A zero
+probability remains zero along the supported line.
+
+\subsection{A four-dimensional test}
+Let $(x,y,z)$ be the Bloch vector of $\alpha$. Pure marginal states
+allow no nonzero supported $T$ as above, so assume $\alpha$ has full
+rank. Take $D,F$ as in Section~\ref{sec:covariance}, and put
+\begin{align}
+ H&=(Z-zI)\otimes D+(X-xI)\otimes F,\label{eq:H}\\
+ W&=(1-z^2)V_D+(1-x^2)V_F.\label{eq:W}
+\end{align}
+Then
+\begin{equation}\label{eq:duality}
+ \mathcal P_\sigma(T)=\sup_{W>0}\frac{(\operatorname{Tr}TH)^2}{W}.
+\end{equation}
+For a single setting the score $T^M_{ij}/p^M_{ij}$ has zero row and
+column means in the respective product laws. With two rows, every
+such function is the centered sign of the row times a centered
+function of the column. The two direct-sum spaces of scores therefore
+have exactly the parametrization in \eqref{eq:H}, with squared norm
+$W$. The identity is the dual formula for a squared norm. Zero-weight
+outcomes are omitted and an empty supremum is taken as zero here.
+
+Consequently it suffices to bound
+\begin{equation}\label{eq:mu}
+ \mu(\alpha,\beta)=
+ \sup_{W>0}\frac{\operatorname{Tr}H\Omega_\sigma(H)}{W}
+ \ \le\ 1,
+\end{equation}
+by Cauchy--Schwarz for the positive form $\Omega_\sigma$.
+We compress $H$ to the support when necessary. In fact $\mu$ is the
+optimal coefficient in $\mathcal P_\sigma\le\mu\mathcal K_\sigma$:
+$\Omega_\sigma(H)$ has zero partial traces, by factorization of the
+integrand and centering. This realizes the dual norm in the allowed
+space. The maximum is attained after discarding zero-variance
+directions. Its matrix has size at most four since each centered
+column function has dimension at most two.
+
+\subsection{Bounding the logarithmic mean}
+For $u,v\ge0$ their logarithmic mean satisfies
+\[
+ L(u,v)\le (u+v+4\sqrt{uv})/6 .
+\]
+For $u,v>0$ divide by $\sqrt{uv}$ and put $t=\frac12\log(u/v)$.
+This reduces to $\sinh(t)/t\le(\cosh(t)+2)/3$, immediate by comparing
+series coefficients. Continuity handles zeros. Applying this
+entrywise in an eigenbasis gives
+\begin{equation}\label{eq:simpson}
+ \operatorname{Tr}H\Omega_\sigma(H)
+ \le \tfrac13\operatorname{Tr}\sigma H^2
+        +\tfrac23\operatorname{Tr}\sqrt\sigma H\sqrt\sigma H .
+\end{equation}
+Here the right side may use the ambient $H$, as summands joining
+the support to the kernel have nonnegative weights.
+
+Put $a=\sqrt{1-x^2-y^2-z^2}$ and $s=1-a^2$. Subtract the right
+side of \eqref{eq:simpson} from $W$ and multiply by $3(1+a)/2$.
+The result is
+\begin{align}
+ \mathcal D={}&(x^2+y^2)(V_D+aL_D)+(z^2+y^2)(V_F+aL_F)
+       +a^2(1+a)(L_D+L_F) \notag\\
+ &+xz\bigl[(1+a)C+2aK\bigr]+(1+a)yM .\label{eq:cost}
+\end{align}
+For clarity, the centered qubit covariance of $Z,X$ is $-xz+iy$.
+For the square-root product the centered $Z,X$ entry is
+$-a xz/(1+a)$ and the centered diagonal entry for $Z$ is
+$1-z^2-(x^2+y^2)/(1+a)$, with $x,z$ interchanged for $X$.
+These follow from $\sqrt\alpha=(\alpha+aI/2)/\sqrt{1+a}$
+and give \eqref{eq:cost} by multiplication.
+
+\begin{corollary}[Finite radius]\label{cor:radius}
+For any state $\rho$ let $\sigma=\rho_A\otimes\rho_B$, $T=\rho-\sigma$.
+Take inverses on the support and put
+$\varepsilon=\|\sigma^{-1/2}T\sigma^{-1/2}\|_{\mathrm{op}}$.
+If $\varepsilon<1$ then
+\begin{equation}\label{eq:radius}
+ G\ \ge\ \frac{\mathcal K_\sigma(T)}2
+ \left(\frac1{1+\varepsilon}-\frac{\mu(\rho_A,\rho_B)}{1-\varepsilon}\right).
+\end{equation}
+In particular $\varepsilon<(1-\mu)/(1+\mu)$ suffices for a positive
+gap at every nonproduct state in this neighborhood. Any upper bound
+on $\mu$ may be substituted.
+\end{corollary}
+\begin{proof}
+Every state is supported on the tensor product of the marginal
+supports, by positivity. Along $\sigma+tT$, $0\le t\le1$, the state
+is between $(1-\varepsilon)\sigma$ and $(1+\varepsilon)\sigma$.
+Thus the measured second derivative is at most
+$\mathcal P_\sigma(T)/(1-\varepsilon)$. The quantum one is at least
+$\mathcal K_\sigma(T)/(1+\varepsilon)$ by the integral formula for
+the derivative of the logarithm. In detail, for $R\ge R_0\ge0$,
+$\operatorname{Tr}TRTR\ge\operatorname{Tr}TR_0TR_0$ by expanding
+in $R-R_0$, as $\operatorname{Tr}TPTQ\ge0$ for $P,Q\ge0$.
+Apply this to the two resolvents and scale the integration variable.
+Integrate twice using $G(0)=G'(0)=0$ and
+$\mathcal P_\sigma(T)\le\mu\mathcal K_\sigma(T)$.
+\end{proof}
+\input{front}
+\input{frontcost}
+
+\section{How to check the certificates}\label{sec:repro}
+From the root of the distribution with the pinned Python
+packages run
+\begin{verbatim}
+python src/check_front.py
+python src/check_front_grid.py
+python src/check_front_scalar.py --table
+python src/check_wy.py
+python src/check_wy_grid.py
+\end{verbatim}
+The material inputs are \path{inputs/front.json} and
+\path{inputs/wy.json}. The two grid checkers and the scalar
+checker need only the Python standard library. The direct
+polynomial checkers use \texttt{python-flint}. Neither an
+optimization package nor a numerical eigenvalue computation
+is needed to reproduce the proof.
+
+From the project root, with Lean 4.24.0, run
+\begin{verbatim}
+lean formal/OneLabel.lean
+lean formal/Front.lean
+lean formal/Anchor.lean
+\end{verbatim}
+These files need only Lean. The first checks the 7,920 grid
+identities and pivot counts for the split estimate, including a
+third matrix used in the longer manuscript. The second checks
+the 14,850 identities, invertibility modulo 1009, separation
+of the blocks and 111 nonzero polynomial pivots, here all with
+nonnegative coefficients without subdivision. The third checks
+the scalar signs in Theorem~\ref{thm:sharpanchor} by homogeneous
+integer arithmetic on four intervals. These finite checks use
+\texttt{native\_decide}, so they trust Lean's compiler and
+native evaluator. The interpolation, elimination arguments
+and entropy reductions are mathematical proofs on paper.
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{sbh} J. Schneeloch, C. J. Broadbent and J. C. Howell,
+Uncertainty relation for mutual information,
+\emph{Phys. Rev. A} \textbf{90}, 062119 (2014).
+\arx{1404.6496}.
+\bibitem{wwc} J. Wang, Q. Wang and K. Chen,
+Complementary quantum correlations are universal for qubits
+(2026). \arx{2608.04916v1}.
+\bibitem{wwcneg} J. Wang, Q. Wang and K. Chen,
+When complementary measurements count the same classical bit twice:
+Counterexamples to CQC, ECQC, and complementarity-based certification
+(2026). \arx{2608.03828v3}.
+\bibitem{zq} T. Zhang and L. Qian,
+The complementary quantum correlations conjecture:
+Counterexamples and sufficient conditions (2026).
+\arx{2608.14806v4}.
+\bibitem{qian} L. Qian,
+Separable counterexamples to complementary quantum correlations,
+and why random search missed them (2026), earlier version,
+Definition 7.2 and Section 11. \arx{2608.14806v2}.
+\end{thebibliography}
+\end{document}

@@ -30,10 +30,7 @@ three vertices see both ends in red. Denote their set by $K$, and
 write $L$ for the common blue neighbours. The following tests concern
 the graph of \emph{red} edges within $L$.
 
-\paragraph{Status.}
-The mixed case is checked. The equal-side case is being verified.
-
-\paragraph{Target statement.}
+\paragraph{Theorem.}
 The only possible red degrees of the two ends and the necessary
 bounds on $e_{\red}(L)$ are as follows, up to interchanging the ends.
 \begin{center}
@@ -226,12 +223,13 @@ Word&Tuples&Assignments&Local trees&Whole trees\\\hline
 1270&3,742&14,848&222&0\\
 1457&16,156&10,479,027&21,005&598\\
 1465&11,110&1,113,574&32,545&2\\
-3441&57,830&\textit{pending}&\textit{pending}&\textit{pending}\\
+3441&57,830&135,717,485&1,456,094&83\\
 3443&3,632&91,955&309&0\\
 3875&48&262&23&0
 \end{tabular}
 \end{center}
-The remaining list if all checks pass is
+The nine rows cover 355,746,782 assignments after the filters.\par
+The remaining list is
 \[
 \begin{gathered}
 116,117,235,236,237,1140,1184,1185,1187,\\
@@ -240,8 +238,7 @@ The remaining list if all checks pass is
 \]
 Each remaining word has at most six set bits. The program
 \texttt{plan3.py} checks both tables against the verified class
-list, including the order-seven edge cutoff. The small integers
-in the proof filenames are internal indices, not the words.
+list, including the order-seven edge cutoff. Proof filenames use separate integer indices.
 
 \paragraph{Scope and dependencies.}
 The two 20-degree ends are treated in [1]. The single-block
@@ -250,7 +247,7 @@ the present check. Neither the residual order-six nor order-seven
 list is exhausted by this work. The published interval
 $43\le R(5,5)\le46$ is unchanged.
 
-\small
+\begingroup\footnotesize\raggedright
 [1] \emph{Overlap of two 24-vertex neighbourhoods in Ramsey $(5,5)$ colourings},
 accompanying overlap note and \texttt{overlap-7-8-replay.zip}.
 The computation uses the order-24 catalogue of
@@ -261,4 +258,5 @@ colourings}, accompanying note and \texttt{paley-replay.zip}.
 See also \href{https://rstation.ai/problems/ramsey_5_5/papers/26}
 {design\_synthesist, rStation paper 26} and
 \href{https://arxiv.org/abs/2409.15709}{the upper bound of Angeltveit and McKay}.
+\par\endgroup
 \end{document}

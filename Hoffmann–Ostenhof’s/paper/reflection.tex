@@ -1,0 +1,104 @@
+\subsection{Three possible positions and forced equalities}\label{sec:reflected}
+
+The colors on a short circuit can be determined quite closely
+when there are just three possible locations for exposure.
+Throughout this subsection, normalize a word by renaming its first
+two letters $0,1$ and its remaining color $2$.
+
+\begin{theorem}\label{thm:reflected}
+Let $5\le n\le12$. In one Kempe class suppose all exposed edges
+of an $n$-circuit occur among three given positions. Put their
+three cyclic gaps in increasing order $a\le b\le c$ by starting
+and directing the indexing suitably, so the positions are
+\[
+              J=\{0,a,a+b\},\qquad a+b+c=n.
+\]
+Then $2c\le n$. Except for the triples
+$(3,3,3),(3,4,4),(4,4,4)$ the following description also holds.
+The normalized words in the class are exactly the proper cyclic
+words satisfying the conditions below. All $2^{\lfloor n/2\rfloor-1}$
+of them occur equally often.
+\begin{enumerate}
+\item For $2c=n$ one has $w_i=w_{-i}$ at every position.
+\item For $2c<n$ set $d_j=\lfloor n/2\rfloor-g_j$ for $j\in J$,
+where $g_j$ is the gap between the other two positions not
+passing through $j$. Thus $(g_0,g_a,g_{a+b})=(b,c,a)$.
+For odd $n$ one has
+\[
+              w_{j-t}=w_{j+t}\qquad(1\le t\le d_j).
+\]
+For even $n$ the same equalities hold for $1\le t<d_j$, and
+the three letters $w_{j+d_j}$ for $j\in J$ are equal.
+\end{enumerate}
+These assertions apply to any three positions containing every
+white edge of the circuit.
+\end{theorem}
+
+\begin{proof}
+For every gap triple except the three stated exceptions use weights
+vanishing on $J$. This time the score in \eqref{eq:score} is
+nonnegative everywhere, and positive outside the prescribed words.
+If $2c>n$ the prescribed set is empty. The exceptions all satisfy
+$2c\le n$ already. By summing the scores over a class as before,
+only prescribed words may occur.
+
+Here are the finite details for support and uniformity.
+The data file \texttt{reflection.txt} in \texttt{certificates/}
+uses the same format as the short-circuit tables. Loop over
+$5\le n\le12$, $1\le a\le\lfloor n/3\rfloor$ and
+$a\le b\le\lfloor(n-a)/2\rfloor$, skipping the three exceptions.
+For each named proper word compute \eqref{eq:score}. Check that the
+score is zero if the word is prescribed and at least one otherwise.
+For each prescribed word starting in $0,1$ make a column with
+one entry $\epsilon_i$ at $(i,D_i)$ for each $i\notin J$, all
+other entries zero. Check that the columns sum to zero over the
+integers. Eliminate columns modulo $101$, as for
+Proposition~\ref{prop:path}. For each nonempty prescribed set the
+number of columns and the rank are respectively
+\[
+                  2^{\lfloor n/2\rfloor-1},\qquad
+                  2^{\lfloor n/2\rfloor-1}-1.
+\]
+There are $48$ tests on $76\,812$ named words counted with
+repetition across tests, $12\,920$ nonzero weights and $22$ tests
+with nonempty prescribed set. The exact verification is
+\texttt{code/reflection.py}. The scores and their implication for
+the support are also checked in Lean.
+
+The counts up to names on the surviving words annihilate all
+rows by Lemma~\ref{lem:balance}. The rational kernel is generated
+by the all-ones vector by the two checks on the columns. Nonemptiness
+of the class gives strict positivity of its common count.
+\end{proof}
+
+\begin{corollary}\label{cor:rails}
+On a circuit of length $2t+2$ with $1\le t\le5$, suppose all edges
+except possibly two opposite ones are black. Read the two paths
+of length $t$ between the exceptional edges in the same direction
+from the first exceptional edge to the second. In every Tait
+coloring the two paths have identical color sequences. Every proper
+word on the first path together with the two exceptional edges
+occurs in each Kempe class, up to color names. Corresponding edges
+of the paths are partners, in the terminology of
+Section~\ref{sec:reconnect}.
+\end{corollary}
+\begin{proof}
+For $t\ge2$ add to the two possible positions a position next to
+the first. The gap triple $(1,t,t+1)$ gives case~1 of the theorem.
+For $t=1$ unequal path colors would each occur just once since the
+other two edges meet both paths. Either path edge would then be a
+chord, a contradiction. Switching the two other colors on a circuit
+through one end of the first black edge, which misses the other end,
+interchanges the two possibilities for the normalized word.
+
+For the last assertion choose any coloring. The two edges in a
+corresponding pair have the same color. They lie on the same circuit
+for either pair of colors containing that color, since otherwise
+switching a single circuit would break their equality. Now let $F$
+be the factor on the two other colors. If some component of $F$
+met just one of the two edges, switching there would change one
+of the two signs $\epsilon_i$ at these edges and leave the other
+unchanged. This contradicts the reflection, which also equates
+the signs because the exceptional positions are fixed. Neither
+edge is a chord, so they join the same two components of $F$.
+\end{proof}

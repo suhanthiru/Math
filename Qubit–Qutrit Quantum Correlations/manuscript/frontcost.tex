@@ -1,0 +1,284 @@
+\subsection{The sharp margin at products}
+\label{sec:sharpanchor}
+Return to a qubit and a qutrit. For a product
+$\sigma=\alpha\otimes\beta$ take a supported Hermitian tangent
+$T$ with zero partial traces. Write $Z_T=\Tr_A[(Z\otimes I)T]$
+and $X_T=\Tr_A[(X\otimes I)T]$. Introduce
+\[
+ v_Q=\sum_{q\in Q}\frac{\langle q|Z_T|q\rangle^2}
+                              {\langle q|\beta|q\rangle},\qquad
+ v_R=\sum_{r\in R}\frac{\langle r|X_T|r\rangle^2}
+                              {\langle r|\beta|r\rangle},
+ \qquad N=x^2v_Q+z^2v_R ,
+\]
+omitting zero denominators. For $T=\rho-\sigma$ at the product
+of the actual marginals these are exactly the two matched
+conditional-bias variances. Note that the weights in $N$ use
+the \emph{other} qubit bias.
+
+\begin{theorem}[Sharp product margin]\label{thm:sharpanchor}
+In the notation of Section~\ref{sec:anchors},
+\begin{equation}\label{eq:sharpanchor}
+       \mathcal K_\sigma(T)-\mathcal P_\sigma(T)
+                           \ge \tfrac19 N .
+\end{equation}
+The coefficient $1/9$ is optimal. More precisely, if $\alpha$
+is faithful then
+\begin{align}
+ \mathcal K_\sigma(T)&\ge
+ \frac{v_Q}{(1-z^2)(1-x^2(1-z^2)/9)}
+ +\frac{v_R}{(1-x^2)(1-z^2(1-x^2)/9)} .\label{eq:sharpplus}
+\end{align}
+\end{theorem}
+The second-order coefficient of the gap itself is therefore
+at least $N/18$. This estimate concerns the expansion at a
+product, with no assertion of such a lower bound globally.
+
+\begin{corollary}\label{cor:sharpradius}
+With both qubit biases nonzero put
+\[
+ \delta=\min\{x^2(1-z^2),z^2(1-x^2)\}/9.
+\]
+If $\rho$ has marginals $\alpha,\beta$ and
+$\|\sigma^{-1/2}(\rho-\sigma)\sigma^{-1/2}\|_{\rm op}<
+\delta/(2-\delta)$ on the marginal supports, then CQC
+holds, strictly for a nonproduct.
+\end{corollary}
+\begin{proof}
+We have $\mathcal P_\sigma=v_Q/(1-z^2)+v_R/(1-x^2)$
+for faithful $\alpha$, by summing the two sign rows.
+Hence \eqref{eq:sharpplus} gives $\mu\le1-\delta$ and
+Corollary~\ref{cor:radius} applies. A pure marginal forces
+a product.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharpanchor}]
+Take $\alpha$ faithful, since otherwise $T=0$.
+Use the observable $H$ and weight $W$ from \eqref{eq:H}
+and \eqref{eq:W}. Our dual claim is
+\begin{equation}\label{eq:sharpsimpson}
+ \Tr H\Omega_\sigma(H)
+ \le W-\tfrac19\big[x^2(1-z^2)^2 V_D+z^2(1-x^2)^2 V_F\big].
+\end{equation}
+The logarithmic mean bounds in \eqref{eq:simpson} and
+\eqref{eq:cost} reduce this to scalar comparisons. As there,
+write $a=\sqrt{1-x^2-y^2-z^2}$ and use the abbreviations
+\[
+ b=x^2,\quad c=z^2,\quad h=y^2,\quad s=1-a^2=b+c+h,\quad
+ \gamma=(1+a)/6,\quad A=1-\gamma,\quad J=\gamma(1+a^2).
+\]
+We can assume $bc>0$ and $0<a<1$, extending by continuity.
+After subtracting the required correction from \eqref{eq:cost},
+the coefficient of $V_D$ is
+\[
+ b[1-\gamma(1-c)^2]+h\ \ge\ b(A+Jc)+h=:U_D .
+\]
+For $V_F$ use $U_F=c(A+Jb)+h$.
+The two skew costs have coefficients
+\[
+ B_D=m+a(b+h),\qquad B_F=m+a(c+h),\qquad m=a^2(1+a).
+\]
+It suffices to prove
+\begin{equation}\label{eq:frontgoal}
+ |xz[(1+a)C+2aK]+(1+a)yM|
+ \le U_D V_D+U_F V_F+B_D L_D+B_F L_F .
+\end{equation}
+
+\paragraph{For $0\le a\le7/20$.}
+First,
+\[
+ |K|\le \tfrac1{\sqrt3}\sqrt{V_DV_F}+\sqrt{L_DL_F}.
+\]
+Indeed $\lvert C-K\rvert\le\sqrt{L_DL_F}$ follows by taking
+the Hilbert--Schmidt inner product of $[S,D],[S,F]$, and
+Lemma~\ref{lem:splitwy} bounds $\lvert C+K\rvert$.
+Use $|C+\mathrm iM|\le\sqrt{V_DV_F}$ and
+$\sqrt{B_DB_F}\ge a\sqrt{bc}$. Then it suffices that
+\[
+  \tfrac{1+a}{2}\sqrt{bc+h}+\tfrac{26a}{45}\sqrt{bc}
+          \le\sqrt{U_D U_F},
+\]
+since $26/45>1/\sqrt3$. Set $R^2=A(A+Js)$ and
+$g=(1+a)/2+26a/45$. Direct expansion gives
+\[
+ U_D U_F\ge R^2bc+As h ,
+\]
+because the omitted terms are
+$J^2 b^2c^2+(2-A)Jbch+(1-A)h^2$.
+By weighted Cauchy--Schwarz the left side of the desired
+comparison squared is at most $g^2bc+g(1+a)h/2$.
+Both $R^2\ge g^2$ and $As\ge g(1+a)/2$ hold on this interval,
+as checked below.
+
+\paragraph{For $7/20\le a\le1$.}
+Set $\eta=1-Js/4>0$ and
+\[
+ p=A+Jc+\frac{(1-\eta)h}{b},\qquad
+ q=A+Jb+\frac{(1-\eta)h}{c},\qquad r=\sqrt{p/q}.
+\]
+Then $p q\ge R^2$. Indeed $1/b+1/c\ge4/s$, so the added
+terms compensate for replacing $Js$ by $J(b+c)$ in
+$A(A+Js)$. Also $U_D=bp+\eta h$, $U_F=cq+\eta h$.
+Choose the parameter
+\[
+ t=\begin{cases}
+ 1,&7/20\le a\le 2/5,\\
+ 2/[3(1-a)]+a-1/2,&2/5<a<1,
+ \end{cases}
+ \qquad B=2d(t)=(4t-1-2/t)/3.
+\]
+In the entire range
+\begin{equation}\label{eq:frontreal}
+ t\ge1,\qquad (1-a)/2+2ak(t)\le R .
+\end{equation}
+For the real cross term write $(1+a)C+2aK=(1-a)C+2a(C+K)$.
+Apply \eqref{eq:front} with the two observables rescaled by
+$\sqrt{br}$ and $\sqrt{c/r}$. Together with
+$2\sqrt{bc V_DV_F}\le br V_D+cV_F/r$ and
+\eqref{eq:frontreal}, this gives
+\[
+ |xz[(1+a)C+2aK]|
+       \le bp V_D+cq V_F + aB(br L_D+c L_F/r).
+\]
+The remaining skew coefficients are
+\[
+     e_D=B_D-aBbr,\qquad e_F=B_F-aBc/r .
+\]
+To finish, it suffices that both are nonnegative and that
+\begin{equation}\label{eq:frontimag}
+             \sqrt{2\eta}(\sqrt{e_D}+\sqrt{e_F})\ge1+a .
+\end{equation}
+Indeed $|M|\le\sqrt{2L_D V_F}$ and the swapped bound follow
+from $2\mathrm iM=\Tr [\beta,D]F$ and
+$[\beta,D]=S[S,D]+[S,D]S$. Pair $\eta h V_F$ with
+$e_D L_D$ by AM--GM and interchange the roles in the other pair.
+
+Suppose $b\ge c$ by symmetry. Then $\sqrt{c/b}\le r\le1$
+since $p\le q$ and $bp\ge cq$. In particular $br+c/r\le b+c$.
+Define
+\[
+ \lambda=\begin{cases} B^2/4,&a\le3/5,\\ B-1,&a>3/5,\end{cases}
+ \qquad P=m-\lambda as,\qquad Q=m+(1-B+\lambda)as .
+\]
+We have
+\[
+       e_D,e_F\ge P,\qquad e_D+e_F\ge P+Q .
+\]
+For the sum use $br+c/r\le b+c$ and $b+c=s-h$.
+For $e_D$ use $\lambda\ge\max(0,B-1)$.
+For $e_F$ use $c/r\le\sqrt{bc}$ and
+$c-B\sqrt{bc}\ge-B^2 b/4$. When $a>3/5$ we have $B\ge4/3$.
+Then $Bc+(B-1)b\ge B\sqrt{bc}$, giving the other choice
+of $\lambda$. In both cases $Q\ge P>0$, with the sign of
+$P$ checked below. Concavity of the square root now gives
+$\sqrt{e_D}+\sqrt{e_F}\ge\sqrt P+\sqrt Q$.
+Finally $\sqrt{PQ}\ge2PQ/(P+Q)$, so \eqref{eq:frontimag}
+follows from
+\begin{equation}\label{eq:frontharm}
+       2\eta\big((P+Q)^2+4PQ\big)\ge(1+a)^2(P+Q).
+\end{equation}
+
+\paragraph{Scalar signs.}
+Here are reproducible polynomial checks for all the scalar inequalities
+used in this proof. On each closed interval $[\ell,r]$, for a
+polynomial $f$ of degree $n$, expand
+\[
+          (1+u)^n f\big((\ell+ru)/(1+u)\big)
+\]
+in powers of $u$. Nonnegative coefficients prove the sign,
+and a positive constant term gives strictness on $[\ell,r)$.
+The leading coefficient gives $f(r)$. On $[0,7/20]$ use
+$R^2-g^2$ and $As-g(1+a)/2$. On the other intervals write
+$t=N_0/M_0$, with $N_0=M_0=1$ in the first case and
+$N_0=1+9a-6a^2,\ M_0=6(1-a)$ in the second. Use
+\[
+  N_0,\qquad N_0-M_0,\qquad
+ 36N_0^2 R^2-((3+a)N_0+4aM_0)^2 .
+\]
+These prove \eqref{eq:frontreal}. Write $B=B_1/B_0$ with
+$B_1=4N_0^2-N_0M_0-2M_0^2$, $B_0=3N_0 M_0$.
+For $a\ge3/5$ also test $3B_1-4B_0$. Finally put
+$H=4B_0^2$ in the first case of $\lambda$ and $H=3N_0$ in
+the second, using $s/M_0=(1+a)/6$ there. Test $HP,HQ$ and
+$H^2$ times the left less the right in \eqref{eq:frontharm}.
+The degrees in this order are
+\[
+\begin{array}{c|l}
+ {}[0,7/20]&6,\ 3\\
+ {}[7/20,2/5]&0,\ 0,\ 6,\ 3,\ 3,\ 11\\
+ {}[2/5,3/5]&2,\ 2,\ 10,\ 11,\ 11,\ 27\\
+ {}[3/5,1]&2,\ 2,\ 10,\ 4,\ 6,\ 5,\ 17 .
+\end{array}
+\]
+All 162 coefficients are nonnegative. The only zeros are
+$N_0-M_0$ on the second row and the two highest coefficients
+of the third polynomial in the last row. The script
+\path{src/check_front_scalar.py} uses rational arithmetic.
+Option \texttt{--table} prints all the coefficients.
+
+\paragraph{Dual conclusion.}
+We have proved \eqref{eq:frontgoal} and
+\eqref{eq:sharpsimpson}. For each $H$ use
+$\mathcal K_\sigma(T)\ge 2\Tr TH-\Tr H\Omega_\sigma(H)$
+and maximize the resulting lower bound over $D,F$.
+For $D$ the linear functional is $\Tr Z_T D$,
+so the maximum is the squared norm $v_Q$ divided by the
+new coefficient of $V_D$. Indeed the entries of the
+maximizing direction are $\langle q|Z_T|q\rangle/
+\langle q|\beta|q\rangle$, which have mean zero. The $F$
+optimization is identical. This proves \eqref{eq:sharpplus}.
+Use $1/(1-u)\ge1+u$ to obtain \eqref{eq:sharpanchor}.
+
+\paragraph{Sharpness.}
+Use the same plane as in Theorem~\ref{thm:front}, now with
+$\beta=\Pi/2$. Take $D=P_q-I/2$, $F=P_r-I/2$ and
+$\alpha=(I+b(X+Z))/2$, $0<b<1/\sqrt2$. Set
+$T_b=\Omega_{\alpha\otimes\beta}(H)$ using \eqref{eq:H}.
+It is supported and has zero partial traces by centering.
+The diagonal of $\beta F$ in $Q$, divided entrywise by
+the law of $Q$, equals $-D/3$ on that diagonal. Indeed the
+value at $q$ is $-1/6$, and both other $Q$ rays project onto
+the line in the plane perpendicular to $q$, giving $1/6$. The swapped relation holds as well.
+
+Put $s=2b^2$, $T_0=\operatorname{arctanh}(\sqrt s)/\sqrt s$
+and $\xi=(1-s)/3+2/(3T_0)$. The logarithmic-mean covariance
+of $Z-bI$ and $X-bI$ on Alice has diagonal entries
+$(1-s+1/T_0)/2$ and off-diagonal entries $(1-s-1/T_0)/2$.
+This follows by separating the directions parallel and
+perpendicular to the Bloch vector. Thus the measured
+directions of $T_b$ are $\xi D,\xi F$, and
+\[
+ \mathcal K_\sigma(T_b)=\xi/2,\qquad
+ \mathcal P_\sigma(T_b)=\frac{\xi^2}{2(1-b^2)},\qquad
+ N=b^2\xi^2/2 .
+\]
+Since $1/T_0=1-s/3+O(s^2)$ the quotient
+$(\mathcal K_\sigma-\mathcal P_\sigma)/N$ tends to $1/9$.
+These tangents are realized by states $\sigma+\tau T_b$ for
+all sufficiently small real $\tau$. For each fixed $b$ the
+ratio of $G$ to the weighted variance of that state tends
+to half the curvature quotient as $\tau\to0$. The same
+infimum can be approached at faithful products by first
+giving the unused ray positive mass, with the same supported
+tangent, and then letting that mass go to zero.
+\end{proof}
+
+\begin{example}\label{ex:sharpanchor}
+In standard and Fourier coordinates let
+\[
+ \alpha=\tfrac12(I+(X+Z)/3),\qquad
+ \beta=\tfrac1{20}\begin{pmatrix}10&2&0\\2&6&\mathrm i\\0&-\mathrm i&4\end{pmatrix},
+ \qquad D=\diag(1,-1,0),\quad F=F_3DF_3^\dagger .
+\]
+Then $\rho=\alpha\otimes\beta+10^{-4}(Z\otimes D+X\otimes F)$
+is covered without a numerical eigenvalue test. The two perturbations
+have zero partial traces. We have $\alpha>I/4$ and $\beta\ge3I/20$
+by diagonal dominance. Thus the relative norm in
+Corollary~\ref{cor:sharpradius} is at most $2/375$, smaller
+than $4/725$ as required by $\delta=8/729$. This also proves
+full rank. Both matched signals are nonzero, the two biases
+are $1/3$, and the span of the two correlation directions on
+Bob is two-dimensional. A mixture of two product terms has at
+most one such direction after subtracting the product of its
+marginals.
+\end{example}

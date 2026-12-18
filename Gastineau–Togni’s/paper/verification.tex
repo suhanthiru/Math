@@ -126,6 +126,17 @@ identifying the pair of fully linked pentagons by an explicit model.
 The classification of equality and one unit of slack is proved in
 the text.
 
+The file \file{interop/SmallCuts.lean} proves the formula in
+Proposition~\ref{prop:smallcuts}, including both attainment
+statements, allowing the two or three cut edges to meet.
+The file \file{interop/AllCuts.lean} proves the partial-coloring
+and resistance assertions of Theorem~\ref{thm:half} for arbitrary
+cuts. In particular \file{CubicPacking.glue_masks} accepts an
+arbitrary vertex set and a coloring proper away from the cut.
+It verifies preservation of the exact internal defects on both
+shores. The statement \file{CubicPacking.resistance_cut} uses
+the cardinality of the crossing edge set of the input graph.
+
 \subhead{Proof}
 The proof pads by leaves, using an internal incidence model that
 permits inactive labels during contractions. It constructs a minimum
@@ -170,8 +181,21 @@ This second pass through the same kernel checked $3\,293$ safe total
 declarations, including $2\,170$ theorems. It omitted eleven unsafe
 or partial auxiliaries and found no added axioms.
 The proof does not use SAT output or the census.
-The algorithms and time bounds, the two-edge-cut formula,
-the census and the experimental programs are outside the formal claim.
+For a check with a different implementation, we exported the
+twelve main theorems and their dependencies with \file{lean4export}
+and checked them in Nanoda, a Rust checker for Lean proof terms.
+A second export included the Mathlib interface, the cycle-rank
+and bridgeless inequalities, the inflation theorems, and the cut
+theorems. The independent checker accepted $6\,445$ declarations
+for the first export and $12\,038$ for the second. The export driver
+in \file{src/external.py} checks the presence of each specified
+theorem and restricts the permitted axioms to the same three.
+The printed statements in \file{log/mathlib-statements.txt} allow
+comparison to the intended mathematics.
+The algorithms and time bounds, the census, the experimental
+programs, the classification of near equality, the stronger bound
+in Section~\ref{sec:fourrank} and the sharpness examples of
+Theorem~\ref{thm:halfsharp} are outside the formal claim.
 The numerical line-distance consequences across a bridge in
 Corollary~\ref{cor:specified} follow in the text from the formal
 endpoint bounds.
@@ -454,6 +478,39 @@ deletions. It tests both directions of the two classifications
 after computing bridges. The run is included in \verb|--stress|
 and reconstructs its certificates in the scratch directory.
 
+On the same inputs, \file{src/test_rank_construct.py} exercises
+the conversion twice on each of the $1\,142\,784$ positive cases.
+Starting blank, it attained the optimum on $1\,078\,148$ inputs.
+Starting from a minimum partial coloring it attained the optimum
+on all inputs. The test includes $70\,133$ additional trials with
+prescribed colors and a root. The program \file{src/fourrank.py}
+checks Theorem~\ref{thm:fourrank}, its equality criterion, and the
+five-edge argument of Lemma~\ref{lem:fork}.
+
+\subhead{Cuts}
+On the $4\,681$ connected cubic inputs through order 16
+the program \file{src/smallcuts.py} tested $92\,772$ vertex
+bipartitions with two or three crossing edges. It found excess
+one for 578 of the $2\,287$ two-edge cuts and $5\,734$ of the
+$90\,485$ three-edge cuts. For arbitrary cut sizes
+\file{src/test_glue.py} tested \file{src/glue.py} twice on all
+$4\,354\,248$ unordered bipartitions through order 14, including
+the empty shore. It starts with a minimum coloring, then adds
+random blanks for a second input, using seed $171110906$ for
+edge order, orientation and blanks. It checks all ordinary
+incidences, preservation of the internal blank sets and the
+bound on the cut. It made $172\,625$ paired interchanges.
+
+The examples of Theorem~\ref{thm:halfsharp} for
+$k=4,\ldots,21,32,33,64,65,128,129$ are in
+\file{proofs/cut_examples.json}. The separate verifier
+\file{src/verify_cut_examples.py} checks each shore,
+the matching cut, the coloring before conversion and the
+optimal packing. It verifies edge connectivity by integral
+flows of value three from one vertex to every other vertex.
+It also checks the girth and exhausts ordinary colorings on
+each of the two types of disjoint induced obstructing subgraphs.
+
 \subhead{Commands}
 For a short reproduction of the finite proof use the following
 commands from the distribution root with Python~3.12, Rust and Lean~4.24.0.
@@ -469,6 +526,7 @@ python src/gaps.py
 python src/export_gaps.py --check
 python src/check_unsat.py
 python src/sharp.py
+python src/verify_cut_examples.py
 python src/test_boundary.py
 python src/test_joint.py
 python src/test_fixed.py

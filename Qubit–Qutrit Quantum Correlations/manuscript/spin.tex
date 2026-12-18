@@ -1,0 +1,125 @@
+\section{Entropy production on Alice and a failed comparison}
+\label{sec:spin}
+There is a differential route to the problem which has the
+advantage of using the two qubit directions on equal terms.
+We record a pointwise lower bound and a counterexample to
+closing the proof with a constant multiple of the two
+square-root losses.
+
+Write $U=X$ or $Z$, tensoring with the identity on Bob when
+needed. Put $\mathcal D_U(\rho)=(\rho+U\rho U)/2$.
+For faithful states set
+\[
+ B_U(\rho)=\tfrac12 D(\rho\Vert U\rho U),\qquad
+ W_U(\rho)=2(1-\Tr\sqrt\rho U\sqrt\rho U).
+\]
+For a qubit with Bloch vector $v=(x,y,z)$, $s=\|v\|^2$,
+\[
+ B_X(v)=(y^2+z^2)T(s),\qquad
+ W_X(v)=\frac{2(y^2+z^2)}{1+\sqrt{1-s}} .
+\]
+Both follow by diagonalizing the qubit, and the $Z$ formulas
+exchange $x,z$. Use $g(z)=z\operatorname{arctanh}z$ and
+$\psi_X(v)=B_X(v)-g(z)$, $\psi_Z(v)=B_Z(v)-g(x)$.
+For each $U$, let $M=Q$ if $U=X$ and $M=R$ if $U=Z$.
+Write $\Delta_M$ for the Jensen difference of a function on
+the conditional qubits after Bob's measurement $M$, meaning
+the average value less the value at the average $v$.
+Write $\rho_M$ for the state pinched in that basis on Bob.
+
+\begin{proposition}\label{prop:spin}
+Along $\dot\rho=(\mathcal D_X+\mathcal D_Z-2\,{\rm id})(\rho)$,
+one has
+\begin{align}
+ -\dot G
+  &=\sum_{U=X,Z}\big(\Delta_M\psi_U+
+                  B_U(\rho)-B_U(\rho_M)\big)\nonumber\\
+  &\ge\sum_{U=X,Z}\big(\Delta_M\psi_U+
+            (\pi/4)(W_U(\rho)-W_U(\rho_M))\big).\label{eq:spin}
+\end{align}
+Nonnegativity of the first line at every faithful state
+would imply CQC. The second line can be negative even when
+both $-\dot G$ and $G$ are positive. In fact no fixed finite
+coefficient replacing $\pi/4$ makes the second line
+nonnegative on all faithful states.
+\end{proposition}
+\begin{proof}
+The two pinching generators commute. The flow is the composition
+of the two channels with parameters $t\ge0$, each given by
+$e^{-t}\,{\rm id}+(1-e^{-t})\mathcal D_U$. The limiting state is
+$I/2\otimes\beta$. Under either generator the entropy derivative
+is $B_U$ by differentiation. The conjugate qubit bias decays
+at unit rate and its conditional entropy derivative is the
+average of $g$ at the conditional biases. The marginal term
+subtracts $g$ at their mean. This proves the identity and
+the sufficient condition by integration and continuity.
+
+To prove the comparison use the Hermitian matrix $J=[U,\rho]/(2i)$.
+In an eigenbasis of $\rho$, $B_U$ and $W_U$ are the sums of
+$|J_{ij}|^2$ with respective weights at $a=\lambda_i,b=\lambda_j$
+\[
+ k_B(a,b)=\frac{\log a-\log b}{a-b},\qquad
+ k_W(a,b)=\frac4{(\sqrt a+\sqrt b)^2}.
+\]
+This follows by expansion, with the diagonal limit understood.
+These weights are integrals of $1/(a+tb)$ on $t>0$ against
+the densities $1/(1+t)$ and $8\sqrt t/(\pi(1+t)^2)$, respectively.
+For the second formula substitute $t=u^2$ and use partial
+fractions or differentiate the integral of
+$u^2/((u^2+c)(u^2+d))$ with respect to $c$.
+The ratio of the densities is at least $\pi/4$.
+For each $t$, the weighted sum with kernel $1/(a+tb)$ equals
+\[
+ \max_H \left\{2\Re\Tr J^\dagger H
+          -\Tr H^\dagger\rho H-t\Tr H^\dagger H\rho\right\}.
+\]
+Restricting $H$ to the blocks of $M$ yields the value on the
+pinched state. Indeed $U$ commutes with the pinching and the
+maximizer for the pinched state is block diagonal. Integration
+with the nonnegative difference of the densities proves the
+inequality. This argument also proves each square-root loss
+is nonnegative.
+
+\paragraph{An exact obstruction.}
+Use the state classical in $Q$ with weights $1/2,1/4,1/4$ and
+conditional Bloch vectors $v(h),v(3h),v(3h)$, where
+\[
+             v(u)=(u/10,0,1-u).
+\]
+For $0<h<1/4$ it is faithful. The $R$ measurement sees just
+the average $v(2h)$. The second line of \eqref{eq:spin}
+with any fixed coefficient $c$ therefore equals the midpoint
+Jensen difference between $h,3h$ for the scalar function
+\[
+ A_c(u)= (1-u)^2[T((1-u)^2+u^2/100)-T((1-u)^2)]
+                +\frac{2c u^2/100}{1+\sqrt{1-(1-u)^2-u^2/100}} .
+\]
+Since $sT'(s)=(1/(1-s)-T(s))/2$, expansion at $u=0$ gives
+\[
+ A_c(u)=\frac{u}{400}-\frac{u^2}{400}\log(1/u)+O_c(u^2).
+\]
+The Taylor error from the first difference is $O(u^2)$
+since $T''(s)=O((1-s)^{-2})$ near one. Hence the midpoint
+difference is $-h^2\log(1/h)/400+O_c(h^2)$, which is negative
+for all sufficiently small $h$. In the actual derivative
+the second summand in $A_c$ becomes
+$(u^2/100)T((1-u)^2+u^2/100)$. This changes the sign of
+the leading logarithmic term. The gap itself is positive
+by Theorem~\ref{thm:cq}.
+
+At $h=1/4000$, in units of $10^{-15}$ nat with time in units
+of the flow above, the second line of \eqref{eq:spin} lies
+in $(-61381,-61380)$, the actual $-\dot G$ in
+$(1145208,1145209)$ and $G$ in $(1066633,1066634)$.
+Here $G$ is the Jensen difference of
+$f(\|v(u)\|)-f(1-u)$ with $f=\log2-h_{\rm bit}$,
+where $h_{\rm bit}$ denotes the bit entropy at the indicated
+bias. Independent checks are \path{src/check_spin.py} using
+Arb at 192 and 320 bits and \path{src/check_spin_int.py}
+using only integers. The latter bounds square roots by integer
+squaring at scale $10^{70}$, uses binary range reduction to
+evaluate logarithms via $2\operatorname{arctanh}$, and the
+identity $\pi=16\arctan(1/5)-4\arctan(1/239)$. The series
+arguments have modulus below $0.334$, so 100 terms leave
+tails below $10^{-90}$ before rescaling.
+\end{proof}

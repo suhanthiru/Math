@@ -85,6 +85,8 @@ flat_fisher
 check_reflections
 check_markov
 check_trace_obstruction
+check_spin
+check_spin_int
 check_hellinger
 check_radial
 check_high_peak

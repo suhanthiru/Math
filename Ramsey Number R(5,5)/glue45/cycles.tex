@@ -1,0 +1,338 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{navy}{RGB}{23,46,67}
+\definecolor{teal}{RGB}{0,99,96}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Alternating discrepancy cycles at order 45}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2ex plus -.5ex}{1ex}{\large\sffamily\bfseries\color{navy}}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1ex plus .3ex}{-.8em}{\normalfont\bfseries\color{teal}}}
+\def\ps@research{\def\@oddhead{\small\sffamily\color{teal}COMPUTATIONAL COMBINATORICS\hfill RAMSEY NUMBERS\quad / \quad DECEMBER 2026}
+\def\@oddfoot{\small\sffamily\color{navy}Alternating discrepancy cycles\hfill\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\jj}{\mathbf j}
+\newcommand{\dd}{\mathbf e}
+\newcommand{\diag}{\operatorname{diag}}
+\begin{document}
+{\color{navy}\sffamily\bfseries\LARGE Alternating discrepancy cycles\\[2pt] at order 45\par}
+{\color{teal}\rule{\linewidth}{1.1pt}}
+
+Suppose a red--blue colouring of $K_{45}$ has both colour degrees
+22 at every vertex and contains no monochromatic five-clique.
+Let $c_{uv}$ be the number of triangles in the colour of $uv$
+through that edge and put $w_u=\sum_{v\ne u}(10-c_{uv})_+$.
+
+\paragraph{Theorem.}
+If every $w_u\le1$, then every $c_{uv}=10$.
+In particular, if the minimum codegree is nine, some vertex is
+incident with at least two edges of codegree nine.
+
+\paragraph{Scope.}
+The companion deficit argument [1] bounds the total shortfall.
+Here we rule out a shortfall spread across disjoint light cycles,
+including the cases with total shortfall eighteen to twenty-two.
+Both results are conditional on regularity. Neither by itself
+excludes the conference graphs or gives a new numerical upper
+bound for $R(5,5)$.
+
+\section{The signed cycles}
+Use $S=-1$ on red pairs, $+1$ on blue pairs and zero on the
+diagonal. Write $E_{uv}=c_{uv}-10$ off the diagonal with
+$E_{uu}=0$. Counting row agreements gives
+\[
+ S\jj=E\jj=0,\qquad S^2=45I-J+4E,\qquad SE=ES ,
+\]
+where $\jj$ is the all-ones column and $J=\jj\jj^T$.
+Under the hypothesis, a nonzero row of $E$ has one $+1$ and one
+$-1$. Its two positions have the same colour in $S$, since the
+sum over red positions is twice the number of red edges in the
+red neighbourhood minus 220. Thus the support of $E$ consists of
+cycles of length $2k\ge4$ with alternating signs. All the edges
+along each one cycle have the same colour in $S$.
+
+Call the even and odd positions on such a cycle its two cells.
+In fact every edge between these two cells has this same colour.
+Number positions cyclically. For $i,j$ of the same parity,
+commutation gives
+\[
+ S_{i-1,j}+S_{i,j+1}=S_{i+1,j}+S_{i,j-1}.
+\]
+Starting with $j=i+2$, induction on odd distances proves the
+assertion. If the right side is twice a sign, both terms on the
+left must be that sign.
+
+\newpage
+\section{Only cells of size two can occur}
+The matrix $E^2$ acts within each cell as $2I-P-P^{-1}$ for the
+cyclic shift $P$ on the $k$ positions, including $k=2$.
+Its eigenvalues are $2-2\cos(2\pi j/k)$, by the finite Fourier
+basis. Since $S$ commutes with $E^2$, a block of $S$ between two
+cells maps each eigenspace to its counterpart. In particular the
+row and column sums are constant within each block. For coprime
+cell sizes the only shared eigenvalue is zero, so the block is
+constant. This includes a singleton outside the cycles.
+
+Two vertices in one cell have $E_{ij}=0$, so their columns of $S$
+disagree 22 times away from the endpoints. Sum these counts over
+pairs in the cell. Let $s$ count the vertices in cycles, with
+$s\le44$ by parity. The opposite cell and all singletons
+contribute zero. At each position of the cell itself at most
+$\lfloor(k-1)^2/4\rfloor$ pairs disagree. Thus
+\begin{equation}
+  22\binom{k}{2}\le
+   k\left\lfloor\frac{(k-1)^2}{4}\right\rfloor+
+   (s-2k)\left\lfloor\frac{k^2}{4}\right\rfloor .
+\end{equation}
+For even $k$ this requires $k^2+2k\le44$ and for odd $k$ it
+requires $k^2+3k\le44$, giving $k\le5$.
+
+For $k=5$, only other cells of size five can contribute, so one
+may replace $s$ by a multiple of ten at most 40. This gives
+$220\le200$, impossible. For $k=3$ use a multiple of six in (1).
+At least 38 vertices are required, hence exactly 42 vertices
+in these cycles. Each of the other three vertices has row sum
+zero and sees each triple uniformly. Its row sum within the
+three must therefore be divisible by three, hence zero.
+This would give a 1-regular graph on three vertices.
+
+\paragraph{Size four.}
+Suppose there are $a$ cycles of length four and $b>0$ of length
+eight. Opposite positions in a size-four cell agree at all
+singletons and size-two cells. Indeed their difference belongs
+to the eigenvalue-two space of $E^2$, absent in size-two cells.
+They agree on the opposite cell too. Therefore $8b-6\ge22$ and
+$b\ge4$. Also (1) gives $s=4a+8b\ge40$.
+
+\newpage
+\section{The alternating modes}
+There is one unit alternating vector on each cell, with successive
+coordinates $+1,-1$ divided by $\sqrt{k}$. They span the
+eigenvalue-four space of $E^2$. In this basis $E$ acts as $2M$
+where $M$ exchanges the two vectors of each cycle, after choices
+of sign. Both eigenvalues $2,-2$ of $E$ have multiplicity $a+b$.
+Since $S^2$ acts on those rational eigenspaces as $53I,37I$,
+respectively, these multiplicities are even. Let $R$ be the
+restriction of $S$ in this orthonormal basis. Then
+\[
+       R=R^T,\qquad R^2=45I+8M,\qquad RM=MR.
+\]
+On a size-two cell its diagonal entry is $\pm1$.
+The entry for a pair of opposite cells is zero by page 1.
+
+A size-two cell and a size-four cell have either a constant
+block between them, or two opposite rows of alternating signs.
+Indeed the two rows have equal sum and each column has the
+same sum. In the nonconstant case the rows are opposite and lie
+in the alternating direction by the equation with $E^2$.
+The corresponding entry in $R$ is zero or $\pm2\sqrt2$.
+
+Return to $b\ge4$. Since $40\le4a+8b\le44$ and $a+b$ is even,
+the possibilities are $(a,b)=(1,5),(2,4)$. In the first case a
+size-two row of $R$ has squared norm congruent to one modulo
+eight, contradicting 45. In the second case (1) with $k=4$ has
+left side 132 and right side 136. A constant block to a
+size-two cell would lose eight in the upper bound. Every block
+to a size-two cell must therefore be nonconstant. This gives at
+least $8\cdot8$ in the squared norm of a size-two row,
+another contradiction.
+
+\paragraph{Ten squares.}
+Now $b=0$. Each square contributes two to the total deficit $W$.
+Unless $E=0$, [1] gives $2a\ge18$. As $a$ is even and $4a\le45$,
+we must have $a=10$. There are twenty two-vertex cells, grouped
+into ten pairs, and five singletons.
+
+\newpage
+\section{The graph of single blocks}
+Write $R$ in the ten groups of two cells. Its diagonal blocks
+are $\sigma_i I_2$, where $\sigma_i=\pm1$. Within a cell the
+original edge has sign $-\sigma_i$. Off the diagonal the blocks
+are of the form
+\[
+        \begin{pmatrix}u&v\\v&u\end{pmatrix},
+           \qquad u,v\in\{0,\pm2\},
+\]
+by commutation with $M$. Call these blocks zero, single or
+double according to the number of nonzero entries among $u,v$.
+Each row has eleven nonzero off-diagonal entries. The mate
+entry of $R^2$ gives $\sum 2uv=8$. Thus the number of doubles
+is odd and the only possibilities for (doubles, singles, zeros)
+are $(5,1,3)$ and $(3,5,1)$.
+
+Pass to sums and differences within each group. The resulting
+matrices $H_+,H_-$ have the same diagonal $\sigma$, and their
+squares are $53I,37I$. Hence five signs of each kind occur,
+by trace or the irrational roots of the two polynomials. An
+off-diagonal single contributes $\pm2$ in both matrices. A
+double contributes $\pm4$ to one and zero to the other.
+
+Let $T$ denote the simple graph of single blocks, using the same
+letter for its adjacency matrix. In either matrix write
+$H=\diag(\sigma)+2C$, so that $C\bmod2=T$. For $i\ne j$, divide
+the $ij$ entry of $H^2$ by four and reduce modulo two to get
+\begin{equation}
+       (T^2)_{ij}\equiv [\sigma_i=\sigma_j]\,T_{ij}\pmod2 .
+\end{equation}
+A vertex with just one neighbour forces that neighbour to have
+no other neighbour, by (2) against every third vertex. The
+two have opposite signs by (2) on the pair.
+
+Remove these isolated edges. The remainder is 5-regular with
+equally many signs of each kind. At each vertex the degree
+within its own sign is even, by summing (2) over all other
+vertices. The following table is checked twice by enumeration.
+\begin{center}
+\begin{tabular}{r|rrr}
+Remaining vertices&6&8&10\\\hline
+Labelled graphs for prescribed signs&0&0&120
+\end{tabular}
+\end{center}
+Every graph in the last column is two five-cliques on the two
+signs, joined by a perfect matching. The empty remainder
+requires a separate argument.
+
+\newpage
+\section{Why the remainder cannot be empty}
+Suppose the single blocks form a perfect matching $m$. In
+$H_\pm$ every row contains its diagonal $\sigma_i$, a single
+entry $\pm2$ at $m(i)$ and some entries $\pm4$. The numbers
+of entries of size four are three and two respectively, by
+the squared norms. For either choice of sign let $A$ be the
+graph of entries of size four in that matrix.
+
+For $i,j$ from different matching pairs the off-diagonal square
+equation modulo 16 contains the term
+$(\sigma_i+\sigma_j)H_{ij}$ and the two products using a
+single. All other products vanish modulo 16. Divide by eight
+and reduce modulo two. This gives
+\[
+    A_{m(i),j}+A_{i,m(j)}
+                  \equiv[\sigma_i=\sigma_j] A_{ij}\pmod2.
+\]
+Order each pair by sign. Between two pairs the $2\times2$
+block $\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$
+of $A$ therefore has $a=d=b+c$ modulo two. It is empty, has
+two off-diagonal ones, or has both diagonal ones and one
+off-diagonal one. The two choices of $A$ have disjoint supports,
+so at most one can be nonempty between any two pairs.
+
+For $H_-$ each pair needs four incidences in all, so it meets
+two other pairs by blocks of size two. These connections form
+a 2-regular simple graph on five vertices, hence a five-cycle.
+Take two pairs at distance two on that cycle. The block of
+$H_-^2$ between them is the product of two invertible signed
+anti-diagonal blocks through the unique common neighbour.
+It cannot vanish.
+
+\paragraph{Checking the small inventory.}
+The Python check for the nonempty remainder generates the two
+within-sign graphs with even degrees, then all binary rectangles
+with the required margins. It tests (2) and compares the entire
+labelled result with the five-cliques and all bijections.
+The Rust check appends full rows of weight five, testing symmetry
+and (2) each time a pair becomes available. It checks the
+structure of every surviving graph and its total count.
+
+\newpage
+\section{Only ten quotient rows are needed}
+Call the positive groups $P_i$ and the negative groups $Q_i$
+for $i=0,\ldots,4$, identifying the single across the signs with
+$P_iQ_i$. Each group has one zero block. These form a matching
+$P_iQ_{z(i)}$ for a permutation $z$ with no fixed point.
+Permuting both index sets together leaves just cycle types
+$(5)$ and $(2,3)$, represented by the lists
+$(1,2,3,4,0)$ and $(1,0,3,4,2)$.
+
+A block of $S$ between two distinct cells has equal row sums
+and equal column sums. Thus it is constant if the corresponding
+entry of $R$ is zero. Otherwise each row contains both signs.
+Write $\Gamma$ for the simple graph of constant blocks on the
+twenty cells. Each cell has eight neighbours in $\Gamma$.
+For the ten cells of the $P$ groups these are as follows.
+\begin{itemize}
+\item Its mate in its group and one cell in each other $P$ group.
+Each connection between groups is a perfect matching of cells.
+\item One cell in its corresponding $Q$ group and both cells
+in its $Q_{z(i)}$ group.
+\end{itemize}
+Label the cells within each group by bits. Label the $Q$ cells
+so that the matching between $P_i$ and $Q_i$ preserves the bits.
+For $i\ne j$ let $b_{ij}=b_{ji}$ denote the bit change on
+the matching from $P_i$ to $P_j$.
+
+From now on $T$ denotes cell row sums. Use the space of
+vectors constant on each cell. A quotient row
+for a $P$ cell $v$ has twenty coordinates $T_{vk}$ and five
+coordinates $X_{vf}$ indexed by singletons. Its diagonal is $-1$,
+since the inner edge is red. Its eight contacts in $\Gamma$
+are $2Y_{vk}$ for $Y_{vk}=\pm1$. The remaining cell coordinates
+are zero, and $X_{vf}=\pm1$. This is the ordinary row-sum
+quotient, so each full row sums to zero. On this subspace $E$
+vanishes and the off-diagonal entries of $S^2$ sum to $-2$ over
+a distinct target cell. Therefore for distinct $P$ cells
+\begin{equation}
+     T_v\cdot T_w+2X_v\cdot X_w=-2 .
+\end{equation}
+If $T_{vw}=-2$, these four vertices are a red clique. No third
+cell or singleton may be uniformly red to both cells.
+
+\newpage
+\section{Two independent row searches}
+There are 1,036 possible rows per cell. For $r$ red constant
+contacts and $u$ red singleton contacts we require $2r+u=10$.
+All $\binom8r\binom5u$ choices are tested. At a pair of rows
+check symmetry, (3), and the red clique test on page 6.
+
+\paragraph{All 128 systems.}
+The C++ check uses a fixed cell order. Flipping the two labels
+in $P_j$ and simultaneously in $Q_j$ allows $b_{0j}=0$ for
+every $j>0$. Try all $2^6$ choices of the other bits for each
+of the two permutations. Write $Y_{vw}=0$ at a nonedge.
+With $d$ the Hamming distance of the two singleton rows, (3)
+is checked as
+\[
+       d=3-Y_{vw}+\sum_{k\ne v,w}Y_{vk}Y_{wk}.
+\]
+Sorting the five singleton columns lexicographically retains
+one labelling under permutation of the singletons. Enforce the
+order only between adjacent columns tied at every earlier row.
+The C++ search exhausts all 128 systems.
+
+\paragraph{One system per permutation.}
+The Rust check uses a further parity argument. Both $u$ values
+are even, so the distance is even. For $v=(i,\alpha)$ and
+$w=(j,\beta)$ in distinct positive groups, the number of
+common neighbours in $\Gamma$ must have parity $1+\Gamma_{vw}$,
+or $\alpha+\beta+b_{ij}$ modulo two. Let $d_i=\sum_{j\ne i}b_{ij}$.
+The two endpoint groups contribute zero or two common neighbours.
+The other three positive groups contribute
+$1+\alpha+\beta+d_i+d_j$ modulo two, by comparing their matchings.
+The negative groups contribute $[z(i)=j]+[z(j)=i]$. Hence
+\[
+      b_{ij}\equiv 1+d_i+d_j+[z(i)=j]+[z(j)=i]\pmod2.
+\]
+Flip group $i$ on both sides when $d_i$ is odd. This removes
+$d_i+d_j$ in the displayed formula. The Rust check constructs
+these two supports directly, compares the integer dot products
+in (3), sorts singleton contacts only at the first row, then
+branches on a row of minimum remaining domain. In each system
+no consistent branch reaches six assigned rows with choices
+remaining in every other row. This proves the theorem.
+
+{\footnotesize\raggedright
+[1] \href{deficit.pdf}{A gap in the codegrees of regular Ramsey
+colourings of order 45}, companion note. For context see
+\href{https://arxiv.org/abs/2409.15709}{Angeltveit and McKay}
+and the \href{https://rstation.ai/r/ramsey_5_5/posts/1}
+{Goodman reduction at order 45}.\par}
+\end{document}

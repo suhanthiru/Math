@@ -110,6 +110,23 @@ minimum size on that interval. The checker also verifies two interval
 maps at multiplier three, attaining both endpoint ratios for the
 distinguished count. All of these checks use only standard Python.
 
+## Additional constructions
+
+The interval command below constructs and checks an O–A map at multiplier
+7 with count 4 for ABDGH at the distinguished input. Add `--table` to
+include all 648 rows. The two full-cube commands evaluate the merged map
+at multiplier 8 and the primitive unit map at multiplier 12. The full
+multipliers are upper bounds. The exact minimum of two concerns realizable
+inputs. The last command checks the finite data used by the four-copy
+construction and two other extensions.
+
+~~~
+python code/oa_scale.py 7 4
+python code/t8_query.py --domain merged --active CDG
+python code/t8_query.py --domain unit --mask 0x105050d
+python code/block_lift.py
+~~~
+
 ## Formal proofs
 
 With Lean 4.36.0 available on your path, run `python check_lean.py`.

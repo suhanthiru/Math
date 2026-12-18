@@ -72,7 +72,7 @@ def read(name):
 if __name__=='__main__':
     for name in sys.argv[1:] or ['old8','old10','old14','old16','1418']:
         xs,w=read(name)
-        m=moment(xs,w,18)
+        m=moment(xs,w,22)
         a,b,mx=show(name,m,True)
         if name in ['old8','old10','old14','old16','1418']:
             if b>=0:raise ArithmeticError('failed to separate')

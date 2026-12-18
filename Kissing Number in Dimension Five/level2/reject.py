@@ -123,6 +123,9 @@ def check(f):
     if hashlib.sha256(raw).hexdigest()=='62f76c37cb98505f0c7edb27e3b727b8043e82d4de022d9da6635d30b7063905':
         require(F(42763645,10**6)<objective<F(42763646,10**6),'quoted interval')
         intervals={2:(11476,11477),3:(11262,11263),4:(305990,305991)}
+    elif hashlib.sha256(raw).hexdigest()=='27c714d83d787da1ca7cb9bd7337db0cc391cb8c2d8eb26ebba401b19e3b5620':
+        require(F(42515299,10**6)<objective<F(42515300,10**6),'quoted interval')
+        intervals={2:(297791,297792),3:(1137399,1137400),4:(2096874,2096875)}
     else:intervals={}
     for k,D,x in C['violations']:
         require(D>0,'denominator')
@@ -134,5 +137,10 @@ def check(f):
             lo,hi=intervals[k]
             require(lo<violation*10**8<hi,'quoted residual interval')
     require(sorted(r[0] for r in C['violations'])==[2,3,4],'test sizes')
+    if intervals:
+        v,b=evaluate(C,blocks,4,[1]*6,8)
+        h={24:21262,28:331563}[d2]
+        require(b==0 and h<v*10**9/(-single)<h+1,'regular 1/8')
+        print('regular 1/8 quadruple, positive residual',float(v/(-single)))
     print('REJECTED. Exact positive residuals in all three Gram domains.')
 if __name__=='__main__':check(sys.argv[1] if len(sys.argv)>1 else HERE/'rejected'/'trial1424.json.gz')

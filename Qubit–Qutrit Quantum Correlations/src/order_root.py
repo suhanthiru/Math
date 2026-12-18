@@ -171,7 +171,10 @@ if __name__=='__main__':
     ps.add_argument('--out',default='results/order-root.jsonl')
     args=ps.parse_args()
     check(args.modes)
-    with ProcessPoolExecutor(args.workers) as pool,open(args.out,'w') as f:
+    from contextlib import nullcontext
+    from types import SimpleNamespace
+    runner=nullcontext(SimpleNamespace(map=map)) if args.workers==0 else ProcessPoolExecutor(args.workers)
+    with runner as pool,open(args.out,'w') as f:
         for n,m,mode,geo in product(args.n,args.mult,args.modes,args.geo):
             allrows=[]
             for rows in pool.map(run,[(n,39261+i,mode,m,geo) for i in range(args.starts)]):

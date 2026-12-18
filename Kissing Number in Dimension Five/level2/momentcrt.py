@@ -47,7 +47,7 @@ def atoms(W):
             m[a,b][g]+=z*(1 if s==t else 2)
     return m
 
-def steps(a,b,d):
+def steps(a,b,d,angular=None):
     # Radical powers u,v and plus-plus product form one factor, the
     # remaining three cross products form the other. The signs under
     # two endpoint interchanges constrain their three exponents.
@@ -56,9 +56,18 @@ def steps(a,b,d):
             for j in range(i+1):
                 for k in range(i+1-j):
                     yield (j,k,i-j-k)
-    L=[(i,j,k) for i,j,k in triples() if (a==2 or i==0) and (b==2 or j==0) and (a>0 or k==0)]
+    def fits(l,r):
+        if angular is None:return True
+        # Cross degree c uses c slots on each side. Each radial
+        # power consumes two slots on its own side. Traces cannot
+        # increase the slot count or create additional cross slots.
+        c=l[2]+sum(r)
+        return c<=angular and 2*max(l[:2])+c<=d
+    L=[(i,j,k) for i,j,k in triples() if (a==2 or i==0) and (b==2 or j==0) and (a>0 or k==0)
+                                      and fits((i,j,k),(0,0,0))]
     R=[(i,j,k) for i,j,k in triples() if i%2==j%2==k%2 and
-                (a==2 or i+k==0) and (b==2 or j+k==0) and (a>0 or j==0)]
+                (a==2 or i+k==0) and (b==2 or j+k==0) and (a>0 or j==0)
+                and fits((0,0,0),(i,j,k))]
     nodes=[];where={}
     def mon(ids):
         if not ids:return 0
@@ -75,15 +84,16 @@ def steps(a,b,d):
         n=d-sum(r)
         for i,l in enumerate(L):
             if sum(l)>n:break
+            if not fits(l,r):continue
             key.append(l+r)
             targets.append((j,U[i]))
     return (key,np.asarray(nodes,np.uint32).reshape((-1,2)),np.arange(len(V)+1,dtype=np.uint32),
             np.array(V,np.uint32),np.array(targets,np.uint32))
 def scalar(rows,e):
     return sum(w*prod(a**p for a,p in zip(x,e)) for x,w in rows)
-def runCRT(s,data,d,D,nt,test=False):
+def runCRT(s,data,d,D,nt,test=False,angular=None):
     a,b=s
-    keys,nodes,off,where,targ=steps(a,b,d)
+    keys,nodes,off,where,targ=steps(a,b,d,angular)
     rows=list(data.items())
     need(rows and max(abs(v) for k,z in rows for v in k)<=4*D,'moment inputs')
     mass=sum(data.values());bound=mass*(4*D)**d
@@ -195,7 +205,7 @@ def leading(M):
                 need(not rem,'nonexact division')
                 r[k]=v
         prev=h
-def run(name,nt,test=False):
+def run(name,nt,test=False,allpowers=False):
     raw=gzip.decompress((BASE/'certificates'/(name+'.json.gz')).read_bytes())
     W=json.loads(raw)
     d1,d2=W['d1'],W['d2']
@@ -204,7 +214,7 @@ def run(name,nt,test=False):
     if test:
         W['atoms']=[next(a for a in W['atoms'] if a[0]==k and a[2]>0) for k in (2,3,4)]
     D=1<<W['Q']
-    T={g:runCRT(g,t,d2,D,nt,test) for g,t in sorted(atoms(W).items())}
+    T={g:runCRT(g,t,d2,D,nt,test,None if allpowers else d1) for g,t in sorted(atoms(W).items())}
     log('all integers reconstructed',sum(map(len,T.values())))
     pieces={}
     def check_block(data):
@@ -224,5 +234,6 @@ if __name__=='__main__':
     p.add_argument('name')
     p.add_argument('threads',type=int,nargs='?',default=2)
     p.add_argument('--test',action='store_true')
+    p.add_argument('--allpowers',action='store_true',help='also reconstruct unused powers')
     o=p.parse_args()
-    run(o.name,o.threads,o.test)
+    run(o.name,o.threads,o.test,o.allpowers)

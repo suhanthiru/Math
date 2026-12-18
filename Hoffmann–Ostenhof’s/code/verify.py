@@ -83,13 +83,13 @@ def verify_small(cwd,extended):
         (cwd/sub).mkdir(parents=True,exist_ok=True)
     for name in ['sharp.txt','positions.txt','basic.txt','obstruction14.txt','sign_walks.json.gz',
                  'frames_31.json','frames_47.json','path_mod.txt','fourteen.json',
-                 'parallel.json','permutation_lift.json']:
+                 'parallel.json','permutation_lift.json','reflection.txt']:
         shutil.copy(ROOT/'certificates'/name,cwd/'certificates')
     for script in ['check_weights','check_barrier','intervals','sign_walks','path_rank','path_mod',
-                   'fourteen','parallel','lean_table','lean_path','paper_table']:
+                   'fourteen','parallel','reflection','lean_reflection','lean_table','lean_path','paper_table']:
         python(cwd,script)
     check=['certificates/path_rank.json','lean/Table.lean','lean/PositionsTable.lean',
-           'lean/PathTable.lean','paper/compact.tex']
+           'lean/PathTable.lean','lean/ReflectionTable.lean','paper/compact.tex']
     for n in range(4,17,2):
         name=f'cub{n:02d}.g6.tsv.gz'
         path=ROOT/'data/tables'/name
@@ -106,6 +106,8 @@ def verify_small(cwd,extended):
     run([sys.executable,'-B',ROOT/'pace/audit.py',ROOT/'pace/control.json',
          '--check',ROOT/'pace/control-proof.json'],cwd=cwd)
     if extended:
+        run([sys.executable,'-B',ROOT/'pace/review.py'],cwd=cwd)
+        run([sys.executable,'-B',ROOT/'pace/near.py'],cwd=cwd)
         for path in (ROOT/'certificates').glob('paired_*.txt.gz'):
             shutil.copy(path,cwd/'certificates')
         python(cwd,'pair_words')
@@ -141,6 +143,7 @@ def census(cwd,jobs):
         shutil.copy(ROOT/'certificates/six_trees.json.gz',cwd/'certificates')
     for path in (ROOT/'certificates').glob('paired_*.txt.gz'):
         shutil.copy(path,cwd/'certificates')
+    run([sys.executable,'-B',ROOT/'pace/near.py','--rebuild'],cwd=cwd)
     exe=folder/('insert'+ext)
     run(['rustc','--edition=2021','-O',ROOT/'pace/insert.rs','-o',exe])
     ctrl=[sys.executable,'-B',ROOT/'pace/run.py','10']

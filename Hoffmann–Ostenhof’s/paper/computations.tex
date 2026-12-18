@@ -185,6 +185,8 @@ The counts of graphs by order agree with Tables~1 and~2 of
 of Theorem~\ref{thm:perm} for each single edge, and $24$ passed it
 for every pair. This test is only necessary.
 
+\input{order24}
+
 \subsection{Two deletions and insertions}\label{sec:pairtests}
 
 For Lemma~\ref{lem:fourjoin} we took two copies at each of the
@@ -610,6 +612,15 @@ explicit boundary sum and incidence data come from the same
 edge list in the generator. Identifying those two presentations
 of the edge list is outside the Lean proof.
 
+In \texttt{Reflection.lean}, \texttt{Cubic.reflected} proves
+the support assertion of Theorem~\ref{thm:reflected} for each
+admissible ordered triple and any nonempty class closed under
+the switches used in the proof. Its specialization
+\texttt{Cubic.reflected\_white} takes only the absence of white
+edges outside the three positions. The enumeration of proper words
+uses \texttt{native\_decide}. Uniformity of counts is a separate
+rank calculation.
+
 The integer-flow equivalence, rank and obstruction computations,
 the length-fourteen and longer pair results, iterated cut reductions, reconnections, tree,
 two-circuit, directed and Cayley arguments, the signed walk bound and the survey
@@ -626,6 +637,7 @@ steps, and instructions to retrieve the catalogues separately.
 \begin{verbatim}
 python code/check_weights.py
 python code/check_barrier.py
+python code/reflection.py
 python code/path_rank.py
 python code/path_mod.py
 python code/fourteen.py

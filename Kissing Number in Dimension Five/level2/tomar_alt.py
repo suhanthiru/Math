@@ -318,7 +318,7 @@ def change(A):
     H[0][0]=M_NEW.numerator<<256
     check_small(H)
 
-def kernel(z,tags):
+def kernel(z,tags,include_pair=False,diagonals=False):
     lines,D=zonals()
     keys=sorted({(a,b) for a,b,h,j in lines})
     assert_that({'%d_%d'%z for z in keys}=={s for s in tags if not s.startswith('sos')},'kernel support')
@@ -374,6 +374,8 @@ def kernel(z,tags):
     alpha=-(1+Q(1,10**14))/r
     assert_that(alpha>0 and 1+alpha*r==-Q(1,10**14),'singleton adjustment')
     assert_that(alpha*objective<UPPER<44,'objective')
+    if diagonals:
+        return (alpha,objective,B.compose(*(ONE,)*6),E.compose(a,a,ONE,a,a,ONE),D)
     out('rescaled objective',alpha*objective,float(alpha*objective))
     for label,x,p in [('objective',alpha*objective,12),('eta',alpha*Q((1<<216)+EDGE,1<<256),15)]:
         m=x.numerator*10**p//x.denominator
@@ -385,6 +387,7 @@ def kernel(z,tags):
         univar[int(powers[0])]=int(x)
     sturm(fmpq_poly(univar))
     out('pair strictly negative, higher unions',len(p3),len(p4))
+    if include_pair:return alpha,objective,{2:p2,3:p3,4:p4},D
     return alpha,p3,p4,D
 def sturm(P):
     a,b=fmpq(-1),fmpq(1,2)

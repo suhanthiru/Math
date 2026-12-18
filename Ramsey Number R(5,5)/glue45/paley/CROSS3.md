@@ -20,7 +20,7 @@ On Unix, work in glue45/paley and run the following commands under a shell with 
 set -eu
 export THREADS=4
 rustc --edition=2021 -O -C overflow-checks=yes verify7.rs -o replay7
-rustc --edition=2021 -O -C overflow-checks=yes general.rs -o replayD
+rustc --edition=2021 -O -C overflow-checks=yes thin.rs -o replayD
 rustc --edition=2021 -O -C overflow-checks=yes checkorbits.rs -o replayMix
 ./replay7
 ./replayD diamond.trees '4/31=doneD.all'
@@ -33,9 +33,9 @@ python3 -B plan3.py --replay ./replayD ./replayMix
 
 * verify7.rs and the [earlier replay](README.md) justify the word list and the six diamond exclusions. The word is an integer encoding the red graph. The number in a proof filename need not be the word.
 * plan3.py reconstructs the two class lists from all.cert, tests the red-edge cutoffs and the remaining set, and passes the actual word to each Rust verifier. The nine equal-side cases here are separate from the twelve original minimum-codegree cases.
-* general.rs enumerates the order-six contacts on the unique order-17 block up to private relabelling. It covers the unordered pair set using the numerical filters and the closed proof trees.
+* thin.rs enumerates the order-six contacts on the unique order-17 block up to private relabelling. It covers the unordered pair set using the numerical filters and the closed proof trees.
 * checkorbits.rs rebuilds the mixed lists from scratch. block16.rs reconstructs both order-16 types without assuming a published count. domain.rs makes the one-, two- and three-vertex restrictions on contact masks.
-* localboards.rs checks both labelled halves of a neighbourhood proof, including the simultaneous action on the common vertices. The ID lookup requires an actual isomorphism after invariant tests.
+* thinboards.rs reads batches of at most 4,096 trees to bound memory use. As in the base checker localboards.rs, it checks both labelled halves of a neighbourhood proof, including the simultaneous action on the common vertices. The ID lookup requires an actual isomorphism after invariant tests.
 * partial.rs verifies the binary trees directly using graph clique tests. Local trees use two hex digits per node, with ff for a contradiction. Whole trees use three, with fff for a contradiction. A branch position is a zero-based row-major index in the missing rectangle. rectangle2.rs handles the equal-size whole proofs. The mixed whole proof is checked with 16 by 17 positions. Trees with missing branches or unused suffixes fail.
 * The secondary graph inventory and C++ discovery logs are not trusted by the replay. The only accepted logic is the finite enumeration and the verified coverage of every pair that reaches the tree tests.
 

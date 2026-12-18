@@ -1,0 +1,53 @@
+\paragraph{Normalizing by the second-order scale.}
+The sharp constant in Theorem~\ref{thm:sharpanchor} suggests
+testing $G/N$, with $N=x^2 V_{ZQ}+z^2 V_{XR}$ for the actual
+state. Its global infimum is at most $1/18$ by the proof of that
+theorem. No global lower bound of $1/18$ is asserted here.
+The script \path{src/normalized.py} searches the 15 parameters
+in \eqref{eq:family} with coefficient magnitudes at most 12.
+It adds soft lower targets on both biases, the scale and
+both variances, with a small positive offset in the denominator.
+The six seed types include general coefficients, a pair of
+singletons, a suppressed or enhanced complementary ray, large
+qubit biases and one dominant correlation. The 216 fixed starts
+use six target lists with six replicates per combination.
+At most 480 L-BFGS-B iterations were allowed per start, with
+207 successful termination reports. We retained all endpoints.
+
+The factor file for each index specifies an exact state by
+normalizing its decimal Gram matrix. At 192 and 320 bits
+\path{src/check_normalized.py} certified $G>0$ on all 216
+inputs and also $G/N>1/18$ on each. A separate scalar Fourier
+calculation used 122 decimal digits. The smallest ratio was
+at index 0, with
+\[
+  0.05732762924 < G/N < 0.05732762925,\qquad
+           2.9998\cdot10^{-6}<N<3.0000\cdot10^{-6}.
+\]
+The smallest unscaled gap was at index 37, between
+$1.7197$ and $1.7198$ in units of $10^{-7}$ nat.
+These are finite comparisons. Negative controls were checked
+before the search, including a four-level optimization yielding
+$G<-0.00068$ nat.
+
+\paragraph{Channels for a single binary readout.}
+For a ray $q$ and a flat basis $R$, we also tested whether
+some channel \eqref{eq:channel} with $E=P_q$ always gives
+$L'\le L$. An affirmative answer would settle the binary
+against ternary problem by Proposition~\ref{prop:transfer}.
+The inputs in this experiment are the two subnormalized
+conditional states of Bob given $X$. In a real sample of
+55,000 pairs, 54,995 passed the small-signal filter.
+On 512 of them the three obvious pinchings missed the
+comparison by more than $10^{-12}$ nat. An angular search
+left 181 cases and a subsequent attenuation grid left 141.
+A numerical search over real channels passed all 141.
+A separate complex sample of 160,000 pairs left 159,979
+after small-signal filters. Fifty passed to the optimization
+after five fixed channel tests. The numerical search found
+a passing channel in each case. Neither sampling nor a
+failed minimization here certifies an infimum over channels.
+Proposition~\ref{prop:attenuation} includes a certified
+failure of a restricted class. The scripts are
+\path{src/channel.js}, \path{src/channel_complex.js} and
+\path{src/check_channel.py}.
