@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,geometry,fancyhdr}
+\geometry{a4paper,left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=15pt,headsep=12pt}
+\definecolor{sea}{HTML}{006961}
+\definecolor{ink}{HTML}{153347}
+\definecolor{light}{HTML}{EDF6F4}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={A fixed-mass test of the quantum Penrose inequality}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\color{sea}SEMICLASSICAL GRAVITY}\rhead{\sffamily\small\color{ink}Research note\quad / \quad Four dimensions}
+\lfoot{\sffamily\small\color{ink}Quantum Penrose inequality\quad / \quad Asymptotically flat case}
+\rfoot{\sffamily\small\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\heading}[1]{\par{\color{ink}\sffamily\bfseries\fontsize{19}{23}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{sea}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\,}
+\newcommand{\boxtext}[1]{\par\begingroup\setlength{\fboxsep}{8pt}\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par}
+\newcommand{\lp}{\ell_{\mathrm P}}
+\newcommand{\gen}{S_{\rm gen}}
+\newcommand{\OW}{\mathrm{OW}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\begin{document}
+\heading{A fixed-mass test of the quantum Penrose inequality}
+\lead{Question.} How do correlations between infalling fields change the mass bound? We use $c=k_B=1$, $\lp^2=G\hbar$ and natural logarithms.
+
+\sub{1 \quad The conjecture and its domain}
+In an asymptotically flat $3+1$ dimensional semiclassical spacetime, choose an end with ADM mass $m$. Let $\mu_Q$ be a closed spacelike two-surface homologous to a large sphere at that end, with a single-end outer wedge $\OW(\mu_Q)$, the domain of dependence of its exterior. For each surface $\sigma$ use its own future boundary [1, 2],
+\[
+ L_\sigma=\partial\OW(\sigma)\setminus I^-(\OW(\sigma)),\qquad
+ \mathcal S(\sigma)=\gen[L_\sigma]=\frac{A(\sigma)}{4G\hbar}+S_{\rm fields}^{\rm ren}(L_\sigma)+\cdots .
+\]
+Trace over the complement of $L_\sigma$ on a Cauchy surface containing it, with a common regulator and gravitational counterterms including higher curvature terms. The sheet of $\mu_Q$ runs outward to the future inside or on the black hole, up to generator endpoints. No second macroscopic boundary is included. A finite terminal cut requires its own boundary terms. Entropy on the whole exterior would count distant systems that miss the sheet.
+
+For future null deformations with affine displacements $V_\pm$ and area density $\sqrt h$, require $\Theta_\pm=(4G\hbar/\sqrt h)\,\delta\mathcal S/\delta V_\pm\le 0$ pointwise, with $+$ pointing toward the chosen end. The Letter uses $\Theta_+=0$, the marginal case treated here. Ref.~[2] also allows trapped cuts. Quantum focusing would propagate the outgoing sign along the sheet. Crucially, \emph{some} Cauchy slice of $\OW(\mu_Q)$ must have $\mathcal S(\nu)\ge\mathcal S(\mu_Q)$ for \emph{every} enclosing $\nu$ on it. Refs.~[1, Eq.~8] and [2, Sec.~4.3] propose
+\[
+ m\ \ge\ \sqrt{\frac{\hbar\,\mathcal S(\mu_Q)}{4\pi G}},\qquad
+ \Delta=\frac{4\pi Gm^2}{\hbar}-\mathcal S(\mu_Q)\ \ge\ 0
+ \quad (m,\mathcal S\ge0).
+\]
+
+\sub{2 \quad Published example \enspace / \enspace Unruh state after collapse}
+For a null shell with $R=2Gm\gg\lp$, take the earliest cut just after formation. The classical marginal area is $4\pi R^2$. In [2, Sec.~5.1 and App.~A] the outgoing entropy derivative more than compensates the shrinking horizon area. Balancing the terms in (A.31) places the quantum marginal sphere a coordinate distance of order $\lp^2/R$ inside the horizon. Its area deficit relative to the classical cut is $O(\lp^2)$. Assume perfect reflection of higher partial waves, free transmission of the $s$ wave, and negligible ingoing--outgoing interactions. Relative to the local Hartle--Hawking reference the ingoing $s$ wave is empty. Each missing thermal packet removes order-one entropy.
+
+\lead{Timing check.} Freeze the metric, set $x=R/\lp$, $r_i=R(1-d)$, $d=\gamma/x^2$ with fixed $\gamma>0$. Along an outgoing ray $v=2r_*+\mathrm{const}$, $r_*=r+R\ln|1-r/R|$. The interval in advanced time for incoming rays to meet the sheet before the formal $r=0$ endpoint is
+\[
+ \frac{\Delta v}{R}=\frac{2[r_*(0)-r_*(r_i)]}{R}
+ =2[-1+d-\ln d]=4\ln x+O(1).
+\]
+With roughly one packet per time $R$, the missing entropy $D$ scales as $\ln x$. Equivalently [2, Eqs.~5.6--8], complete $L$ by $B$ to a slice equivalent to $C$. The identity $S_L=S_C-S_B+I(L:B)$ gives the same deficit when $S_B$ and the mutual information vanish at this order. Thus
+\[
+ \Delta=\frac{4\pi R^2-A(\mu_Q)}{4\lp^2}+D+O(1)\ \sim\ +\ln x.
+\]
+\lead{Source check.} The deficit sign follows from [2, Eq.~5.3] and the prose around (5.9). We use (A.4) for arrivals at fixed radius, which gives a different prefactor from (A.35). Equation (5.5) fixes only the scaling. Global minimality is assumed here.
+
+\lead{Endpoint check (new).} In frozen Schwarzschild, $R_{abcd}R^{abcd}=12R^2/r^6$. Small curvature in Planck units requires $A_{\rm end}/\lp^2\gg x^{2/3}$ up to constants. This conflicts with $A_{\rm end}/\lp^2\ll\ln x$ suggested in [2, p.~20]. The logarithmic estimate is formal at that endpoint.
+
+\newpage
+\heading{A perturbation that leaves the energy fixed}
+\sub{3 \quad New model \enspace / \enspace early infall}
+We specialize the early infall setting of [2, Sec.~5.3]. In that argument, if the infall crosses both the horizon $H$ and $L$ with negligible correlations with the late portion, the same late entropy subtraction converts the horizon generalized second law into the QPI up to order-one terms [2, Eqs.~5.13--15]. Here we compute directly with a specified mixed packet state. The reference for the variation already contains the incident packets. It differs from the empty ingoing channel on page 1.
+
+\lead{Geometry.} Start with a one-ended collapsed hole of mass $M=R/(2G)$. Approximate the mean incoming flux by ingoing Vaidya [3]. Set $u=v/R$, take $a=1/4$, $b=1/2$ and define $F$ as the fraction of pulse energy received by $u$. It rises from zero to one on $[a,b]$, with $\dd F=630z^4(1-z)^4\dd z$ for $z=(u-a)/(b-a)$. Thus
+\[
+ \dd s^2=-f\,\dd v^2+2\,\dd v\,\dd r+r^2\dd\Omega^2,\qquad
+ f=1-\frac{2G[M+EF(u)]}{r},\qquad T_{vv}=\frac{E F'(u)}{4\pi Rr^2}.
+\]
+The ADM mass is $m=M+E$ even before the pulse reaches the horizon. We use $x=R/\lp$ for this initial hole. The cut to test is the round sphere $\mu_Q$ at $v=0$, $r=R$.
+
+\lead{State.} Use $K$ independent pairs of free massless fields. Each pair has identical ingoing $\ell=0$ wave packets of carrier frequency $\omega=\kappa/R$ with annihilators $A,B$. In the modes $(A\pm B)/\sqrt2$ put independent thermal states with occupations
+\[
+ t_\pm=n(1\pm\eps),\qquad
+ \rho(t)=\sum_{j\ge0}\frac{t^j}{(1+t)^{j+1}}|j\rangle\langle j|,\qquad n>0,\quad |\eps|<1 .
+\]
+The sole change is from $\eps=0$ to nonzero $\eps$. The passive rotation gives $\langle A^\dagger B\rangle=n\eps$ and thermal marginals of mean $n$ for both physical fields [4]. There are no cross terms in their summed stress tensor. The mean geometry, ADM mass and homology therefore stay fixed, with
+\[
+ E=2Kn\hbar\kappa/R,\qquad \delta=E/M=4Kn\kappa/x^2\ll1 .
+\]
+All remaining modes are independent spectators in the packet calculation. The incident state is mixed, with no additional purifying system on the sheet. This is a change of preparation. A unitary rotation of two equally hot independent modes alone would leave the state unchanged.
+
+\sub{4 \quad What entropy the packet model retains}
+Assume $\kappa(b-a)\gg1$ and $\kappa\ll x$, negligible scattering and a compact envelope in ray time. The scale separation is $\kappa(b-a)=100$ in our example. Treat distinct incoming rays as orthogonal channels in geometric optics, with normalized weight $\dd F\,\dd\Omega/(4\pi)$. Let $\eta$ be the fraction intercepted by the specified sheet. Splitting the normalized mode between sheet and complement gives amplitudes $\sqrt\eta,\sqrt{1-\eta}$ with vacuum in the unused port. A $j$-particle input gives a binomial count. Its thermal average has generating function $[1+t\eta(1-s)]^{-1}$ in count variable $s$. Thus the reduced mode is thermal with mean $\eta t$. The two identical losses commute with the field rotation, so the retained entropy is
+\[
+ g(t)=(1+t)\ln(1+t)-t\ln t,\quad g(0)=0,\qquad
+ S_\eps(\eta)=K\big[g(\eta t_+)+g(\eta t_-)\big].
+\]
+\boxtext{\lead{Scope.} We evaluate $\mathcal S_{\rm mod}(\sigma)=A(\sigma)/(4\lp^2)+S_\eps(\eta_\sigma)$ on each future boundary. This keeps the renormalized area and finite packet entropy. It neglects the remaining vacuum, evaporation, curvature and endpoint corrections. The packet calculation alone cannot fix those terms.}
+
+\newpage
+\heading{Does the same surface qualify?}
+\sub{5 \quad Marginality and propagation in the model}
+\lead{Full capture.} The outgoing generator obeys $\dd r/\dd v=f/2$ and has $r=R$ up to $u=a$. On the pulse write $r/R=1-\delta y$. Then
+\[
+ y'=\frac{y+F}{2(1-\delta y)},\qquad y(a)=0,\qquad
+ 0\le y(u)\le e^{u-a}-1.
+\]
+Indeed $y'\le y+1$ while $\delta y\le1/2$, and the bound closes by continuity for $\delta<0.1$. Thus the sheet stays regular through $b$ and catches every incoming packet ray. It then lies strictly inside $2Gm$ and runs to the singularity in the idealized geometry. This also puts the initial sphere inside the event horizon. The compact pulse is separated from the starting and final cuts.
+
+\lead{Both expansions.} Small smooth deformations of the starting sphere preserve full capture. The radial generators are regular and transverse to the incoming rays on this finite interval, with no caustic there. The packet term is consequently locally constant, including under angular variations. At $\mu_Q$ use future normals $k=\partial_v+(f/2)\partial_r$ and $l=-\partial_r$ with $k\cdot l=-1$. Their initial normalizations give
+\[
+ \Theta_k=f/R=0,\qquad \Theta_l=-2/R<0.
+\]
+On later cuts of $L_{\mu_Q}$, advancing any generator can only reduce the remaining $\eta$. Since $g'(t)=\ln(1+1/t)>0$ and $r$ is nonincreasing, both entropy and area have nonpositive outgoing variation. This checks the lightsheet sign directly in the model.
+
+\sub{6 \quad All enclosing surfaces on a single slice}
+Choose the exterior part of a Cauchy slice $v=r-R$ from $R$ through $2R$. Its radial metric coefficient is $2-f>0$. Outside, smoothly join to a constant Schwarzschild time slice in the final static region (interpolate the slope from $1$ to $1/f$). Take the domain of dependence of this partial Cauchy slice as the outer wedge. The first packet ray meets the slice at $r_a=(1+a)R$.
+
+Consider every compact smooth embedded $\nu$ on the exterior slice separating $\mu_Q$ from the end and homologous to a sphere at infinity. Let $p$ be the fraction of directions with any intersection at $r\ge r_a$. Almost every radial half-line crosses $\nu$ at least once by enclosure. The induced metric is a positive radial line element plus $r^2\dd\Omega^2$, so each projected patch contributes at least $r^2|\dd\Omega|$. Counting one outermost crossing suffices even for folds or multiple components. Hence
+\[
+ \frac{A(\nu)-A(\mu_Q)}{4\lp^2}\ \ge\ pC,\qquad
+ C=\pi x^2[(1+a)^2-1].
+\]
+\lead{Why the flux crosses.} In the remaining directions the starting point of each pulse ray lies in the relative interior of the slice exterior of $\nu$. Nested exteriors imply $\OW(\nu)\subseteq\OW(\mu_Q)$. Extend the ray slightly past its transverse crossing of $L_{\mu_Q}$. It is now outside both wedges. The first exit from the smaller wedge lies on $L_\nu$, possibly at the same crossing. Indeed, a point there in the chronological past of an interior wedge point would itself be interior by causal convexity. Tangencies in the angular projection of $\nu$ give only a zero-measure set of directions.
+
+Count each ray label once at first exit and trace out all unobserved channels as on page 2. Thus $\eta_\nu\ge1-p$ even for a nonspherical boundary. Concavity, $g''(t)=-1/[t(1+t)]$, and $g(0)=0$ give $S_\eps(\eta_\nu)\ge(1-p)S_\eps(1)$. Together,
+\[
+ \boxed{\ \mathcal S_{\rm mod}(\nu)-\mathcal S_{\rm mod}(\mu_Q)
+ \ \ge\ p[C-S_\eps(1)]\ \ge\ 0\quad\text{if } C\ge 2K g(n).\ }
+\]
+The condition suffices for every $\eps$ by concavity. For $p=0$ no packet entropy is lost. This verifies minimality for area plus the retained channels. It does not bound the omitted vacuum terms.
+
+\newpage
+\heading{Prediction, checks and limits}
+\sub{7 \quad The change in the mass bound}
+Subtracting $\pi x^2$ from the two sides of the squared QPI gives the exact model test
+\[
+ \Delta_\eps=8\pi Kn\kappa(1+\delta/2)-S_\eps(1)\ \ge\ 0 .
+\]
+Equivalently the minimum allowed $m^2$ is $M^2+\hbar S_\eps(1)/(4\pi G)$. The joint entropy falls at fixed marginals. The bound weakens and the gap increases by the mutual information between the two field groups.
+\[
+ \boxed{\Delta_\eps-\Delta_0=K[2g(n)-g(t_+)-g(t_-)]
+ =K\frac{n}{1+n}\eps^2+O(K\eps^4)\ge 0.}
+\]
+For fixed $n$ and small $\eps$ the series follows by Taylor expansion. Concavity fixes the sign for all $|\eps|<1$.
+
+\sub{8 \quad Numerical evidence}
+Take $x=10^7$, $K=1000$, $n=1$, $\kappa=400$. Then $\delta=1.6\times10^{-8}$ and $C=1.7671\times10^{14}$ versus $2Kg(n)=2772.59$. The computed inward displacement at the end of the pulse is $1.035\times10^{-9}R$. The integrated energy has relative rms fluctuation $0.03194$ at $\eps=0.2$. This checks only one measure of stress fluctuations.
+\begin{center}
+\begin{tabular*}{0.94\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+$\eps$ & $S_\eps(1)/K$ & Gap increase (nats) & Total model gap (nats)\\
+\midrule
+0    & 2.772589 & 0       & 10\,050\,323.98\\
+0.10 & 2.767574 & 5.01465 & 10\,050\,329.00\\
+0.20 & 2.752351 & 20.23756 & 10\,050\,344.22\\
+0.40 & 2.688565 & 84.02370 & 10\,050\,408.01\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Direct occupation sums reproduce the mode entropies within $10^{-12}$ nats. Independent quadrature of the page 1 arrival interval gives $\Delta v/R=53.2620$ at $x=10^6$, $\gamma=1$. Six nonspherical tests satisfy both enclosure bounds. If a common loss channel transmits half the packet, the gap increase at $\eps=0.2$ falls to $13.464$ nats. This last test varies only the channel.
+
+\sub{9 \quad What survives beyond the approximation?}
+Assume a product reference for the two full field groups, fixed full marginals and geometry, common subtraction and separate restrictions of the groups to each sheet $X$. The entropy change is then $-I_X$, by the mutual-information identity. By data processing [5], $I_X\le I_{\rm global}$. If the starting sheet captures all correlations, it has the largest decrease. Thus any original all-enclosure minimum survives, and differentiability at that maximum leaves the initial expansions unchanged. Propagation of the sign still needs a separate check.
+
+\lead{Unresolved.} Exact localization, scattering, the renormalized vacuum functional on arbitrary enclosures and the true surface location require a four-dimensional field calculation. An order-one uncertainty per field could exceed the computed change unless it cancels. No full-theory saturation or violation follows. See \texttt{README.md} for the source audit and both test scripts.
+
+\vfill
+{\small
+\textcolor{sea}{\sffamily\bfseries Sources}\par
+[1] Bousso, Shahbazi-Moghaddam \& Toma\v{s}evi\'c, \arx{1908.02755}{Quantum Penrose Inequality} (2019), Eqs.~8--9.\\
+{}[2] Same authors, \arx{1909.02001}{Quantum Information Bound on the Energy} (2019), Secs.~4--5, App.~A.\\
+{}[3] Ashtekar \& Krishnan, \arx{gr-qc/0308033}{Dynamical Horizons and their Properties} (2003), App.~A.1.\\
+{}[4] Weedbrook et al., \arx{1110.3234}{Gaussian Quantum Information} (2012), Sec.~II, Eqs.~46--49.\\
+{}[5] M\"uller-Hermes \& Reeb, \arx{1512.06117}{Monotonicity of the Quantum Relative Entropy Under Positive Maps}.}
+\end{document}

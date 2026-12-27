@@ -1,0 +1,29 @@
+{
+  "parameters": {
+    "x": 10000000.0,
+    "kappa": 400.0,
+    "n": 1.0,
+    "K": 1000,
+    "a": 0.25,
+    "b": 0.5
+  },
+  "energy_fraction": 1.6e-08,
+  "carrier_times_width": 100.0,
+  "negative_frequency_L2_fraction_bound": 5.04e-06,
+  "mass_budget_nats": 10053096.57191211,
+  "area_cost_per_solid_angle_fraction": 176714586764425.88,
+  "reference_packet_nats": 2772.588722239781,
+  "test": {
+    "epsilon": 0.2,
+    "S_per_pair": 2.752351162523831,
+    "I_per_pair": 0.020237559715950284,
+    "gap_increase": 20.237559715950283,
+    "gap": 10050344.220749587,
+    "relative_energy_rms": 0.03193743884534262
+  },
+  "max_fock_error": 4.440892098500626e-16,
+  "ray_y_b": 0.06468348140010104,
+  "linear_ray_y_b": 0.06468348136590935,
+  "ray_step_difference": 1.3877787807814457e-17,
+  "ray_shift_fraction": 1.0349357024016166e-09
+}
