@@ -20,7 +20,7 @@ Let $p_1\le p_2\le p_3\le p_4$ be the positive square roots of the eigenvalues o
 $$
                 |b_m(D,C)|^2\le q_m(D)\big(2A-q_m(C)\big).       \tag{1}
 $$
-If either list has rank below two, (1) holds without a condition. The theorem applies to arbitrary complex planes, including planes with no product vector. The spectral condition has not been established for all three-site planes.
+If either list has rank below two, (1) holds without a condition. The theorem applies to arbitrary complex planes, including planes with no product vector. The companion [integer certificate](bell-proof.md) proves the spectral condition strictly for every pair of planes on up to three sites.
 
 For the four-copy consequence write $R=yz^*$ with $y=\sum_{i=0}^2 |i\rangle y_i$ and $z=\sum_{i=0}^2 |i\rangle z_i$. If the condition holds, then $q_4(R+E)\ge0$ for every rank-one $E$ supported at this distinguished site from $\operatorname{span}\{1,2\}$ to $\mathbb C|0\rangle$. The condition only involves the four slices with indices 1 and 2, leaving $y_0,z_0$ unrestricted. The adjoint and simultaneous unitary changes of basis at this site are allowed. See the projection identity at the end. Arbitrary four-copy matrices need not admit such a decomposition.
 
@@ -117,4 +117,20 @@ The right side is nonnegative by (1) and (3). As $E=\mathcal L E$, adding $E$ ch
 
 ## Reproduction
 
-Run [check_bell.py](check_bell.py) with Python 3, NumPy and assertions enabled. The checker covers 18,440 integer grid points, 1,500 synthetic frames and 240 complex examples across one to three active sites. These checks do not show that all three-site planes satisfy the spectral condition.
+Run [check_bell.py](check_bell.py) with Python 3 and NumPy. For the exact integer replay see [Section 5 of the certificate proof](bell-proof.md).
+
+## 5. An equivalent norm formulation of the spectral hypothesis
+
+There is a simple interpretation of the hypothesis independent of the proof of (1). On the tensor product of the two planes, with the ordinary second factor (no conjugation), take the norm $\|\psi\|_P^2=\langle\psi,P\psi\rangle$ and set
+$$
+ \pi_P(\psi)=\inf\left\{\sum_j\|\xi_j\|_P:\ \psi=\sum_j\xi_j,\quad
+       \xi_j\text{ product vectors within these two planes}\right\}.
+$$
+Then
+$$
+                         \sup_{\psi\ne0}\frac{\pi_P(\psi)^2}{\|\psi\|_P^2}
+                           =1+\frac{p_2}{p_1}.                    \tag{7}
+$$
+In particular the hypothesis in the theorem is equivalent to $\pi_P\le 2\|\cdot\|_P$. The identity (7) only needs strict positivity of the compressed two-qubit form.
+
+Use the same determinant-one normalization and real orthogonal rotation to diagonalize the form itself in the quaternion basis. Product vectors are precisely the nonzero vectors with $z^Tz=0$. For a nonproduct vector scale to $z^Tz=1$. In the two-root construction choose $h$ in the real span of the first two basis vectors and orthogonal to $\operatorname{Re}z$. The average squared norm in the decomposition is at most $z^*Bz+p_2$. Cauchy–Schwarz gives the corresponding bound on the squared cost. As $z^*Bz\ge p_1$, this gives the upper bound in (7). For the first coordinate vector, every product summand $v$ has $|v_1|^2\le\sum_{j>1}|v_j|^2$, hence $v^*Bv\ge(p_1+p_2)|v_1|^2$. The triangle inequality gives the matching lower bound, attained by the summands $(e_1\pm i e_2)/2$.
