@@ -1,0 +1,17 @@
+# Question and comparison plan
+
+Written before the training runs and theoretical result, 2026-12-27 UTC.
+
+## Gap and question
+
+Hong & Ling [§2 and §3](https://www.jmlr.org/papers/volume27/24-1429/24-1429.pdf) separate minimizer geometry from the question of how iterates get there. Zhao et al. [Prop. 2.1, Thm. 3.3 and §4.4](https://arxiv.org/pdf/2602.16642) analyze a necessary row-sum condition (NC0) for the conjunction of simplex geometry and self-duality. Their adaptive negative result concerns a sign update. They flag the dynamics of NC1–NC3 as open. [Su et al.](https://arxiv.org/abs/2611.11526) warn that finding an AdamW equilibrium alone does not establish its stability.
+
+The following is an inferred subquestion, with no claim of priority. In a balanced class-gated ReLU feature model with independently trainable example amplitudes and a trainable linear softmax readout, can full-batch two-moment AdamW from zero moment buffers attract an open set of initially noncollapsed, strictly correctly classified configurations to zero within-class scatter and a centered simplex while the raw classifier row sum stays bounded away from zero? Seek a proof or obstruction for positive epsilon and constant step. Separate feature geometry from uncentered self-duality. Check against finite perturbations. This reduced question does not assume a randomly initialized dense network can find the gates.
+
+## Empirical design
+
+- Small-scale conceptual replication, no claim to duplicate a published table. Four equally likely Gaussian classes with orthonormal means, 16 draws per class, dimension 96, isotropic noise SD 0.35. Bias-free 96–64–4 ReLU net, cross-entropy (CE). Shared draws, initialization, shuffled batches of 16 across paired arms. Fixed seeds 0–19. Single precision is unnecessary, use float64. Check a lower-dimensional regime separately.
+- Main arms at constant step 0.01, momentum 0.9 or Adam betas 0.9 and 0.999, epsilon 1e-8. For each optimizer compare no decay, coupled L2 at 0.001 and decoupled decay at 0.001. Include decoupled 0.01 in both to match the approximate direct shrinkage of coupled SGD with momentum. Compare step 0.003 and 0.03 as sensitivity checks. Predefine a 4,000-update budget and extend representative arms to probe slow transients. Record all runs, including failures.
+- Report time of first zero training error, any relapses, train CE without penalties, total within/between trace ratio R, conventional NC1 = tr(Sw Sb^+)/K and centered class Gram Frobenius distance to a normalized simplex projector D. Smaller is closer. Include raw scatter, raw classifier row sum and centered/uncentered self-duality for interpretation. Do not decide feature collapse by NC0.
+- Compare at equal update count, equal updates after interpolation, and paired first downward crossings of unpenalized CE 0.1, 0.03, 0.01 and 0.003 after zero error. Require both bracketing endpoints correctly classified. Interpolate metrics in log loss and disclose coverage. Also branch optimizers from common zero-error weights with fresh buffers to isolate post-interpolation history. Use paired seed summaries, show variability and avoid extrapolating beyond shared support.
+- Verify gradients, metrics on constructed examples, update formulas, deterministic paired replay, crossing logic, numerical agreement of reduced dynamics and analytic predictions. Keep pilot choices and additional checks separate from these planned comparisons.

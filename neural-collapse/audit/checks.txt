@@ -1,0 +1,31 @@
+Running -m unittest discover -v
+test_geometry (test_experiment.Checks.test_geometry) ... ok
+test_gradient (test_experiment.Checks.test_gradient) ... ok
+test_replay (test_experiment.Checks.test_replay) ... ok
+test_score (test_experiment.Checks.test_score) ... ok
+test_updates (test_experiment.Checks.test_updates) ... ok
+test_dense_network_realization (test_reduced.TheoryChecks.test_dense_network_realization) ... ok
+test_full_derivative (test_reduced.TheoryChecks.test_full_derivative) ... ok
+test_sgd_equilibrium (test_reduced.TheoryChecks.test_sgd_equilibrium) ... ok
+test_threshold (test_reduced.TheoryChecks.test_threshold) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.682s
+
+OK
+Running verify.py
+base 480 runs, 23272 checkpoints, 18 runs with relapses
+fork 160 runs, 4000 checkpoints, 72 runs with relapses
+long 160 runs, 10981 checkpoints, 0 runs with relapses
+full 160 runs, 7742 checkpoints, 4 runs with relapses
+low 160 runs, 7730 checkpoints, 0 runs with relapses
+digits 160 runs, 7771 checkpoints, 0 runs with relapses
+calibrated 40 runs, 1000 checkpoints, 10 runs with relapses
+fresh 320 runs, 15495 checkpoints, 2 runs with relapses
+1640 runs, 12321640 loss/error pairs, 77991 geometry measurements, 6010 crossings verified.
+Initial states, full prefixes, SGD row-sum dynamics, duality projection, UCI data and gated checks passed.
+Running check_results.py
+base higher R and lower NC1 at endpoint and CE 0.01: 20 1
+fresh higher R and lower NC1 at endpoint and CE 0.01: 75 9
+Headline values, paired contrasts, controls and gated predictions verified.
+Completed audit in 5.0 seconds.

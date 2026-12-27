@@ -1,0 +1,15 @@
+# Tested environment, CPython 3.12.10. Only NumPy is needed for training and audit.
+numpy==2.5.4
+matplotlib==3.11.2
+pillow==13.0.0
+fonttools==4.69.1
+kiwisolver==1.5.1
+contourpy==1.4.0
+cycler==0.12.1
+packaging==26.4
+pyparsing==3.3.4
+python-dateutil==4.0.0
+six==1.17.0
+reportlab==5.2.0
+charset-normalizer==3.5.3
+pypdf==7.4.2

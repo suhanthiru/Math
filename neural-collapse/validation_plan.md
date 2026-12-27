@@ -1,0 +1,6 @@
+# Fresh-seed and matched-coefficient validation
+
+Decided after the initial results and before evaluating seeds 20–99. No change to primary choices, no screening by loss, no additional tuning.
+
+- Generate 80 previously unused Gaussian datasets, initializations and batch orders from seeds 20–99. At 4,000 steps compare AdamW (AD), Adam with coupled L2 (AC), momentum SGD with coupled L2 (SC), and momentum SGDW (SD). Step 0.01 and nominal decay 0.001 throughout. Retain all results. Primary diagnostic is the number of pairs in which AdamW has both larger total scatter ratio and smaller conventional NC1 than SC. Verify the decomposition and repeat the loss 0.01 comparison. Check AD vs SD and AD vs AC as controls. Keep these 80 separate from the original 20.
+- In the class-gated model additionally test the Gaussian experiment's AdamW step, betas, epsilon and decay. At decay 0.001 the candidate row-sum norm is about 0.08246 and the slow spectral radius about 0.99999 per update. Use 2,000,000 updates, zero moments and eight independent additive perturbations with SD 0.15 about that candidate, seeds 400–407. Compute the target residual as the negative sum of wrong probabilities to avoid subtractive cancellation near probability one. Compare the maximum parameter error to 1e-5.
