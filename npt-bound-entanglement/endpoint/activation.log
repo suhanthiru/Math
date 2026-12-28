@@ -1,0 +1,5 @@
+padded scale 25/2628 marginal 25/4 plane shift 25/876 spectral endpoints 275/876 425/292
+opposite Werner copies 1 rank 2, squared norm 18 value -125/292
+opposite Werner copies 2 rank 2, squared norm 18 value -125/292
+spectral and reconstruction controls 72 max error 5.322457171217632e-15 least eigenvalue 1.3877787807814457e-17
+Schmidt twirl controls d=3...40 passed
