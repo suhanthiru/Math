@@ -1,0 +1,6 @@
+sha256 3337f66f3504d37dc32d2ff183410fdf45b1c9a0f2a7f52d02d73f7a8964c2ea
+slots [0] multiplier min normalized 1.9758045854548843e-05 isometry error 0.0
+slots [3] multiplier min normalized 3.687900877420757e-05 isometry error 0.0
+slots [2, 3] multiplier min normalized 2.7240751604589764e-05 isometry error 5.684341886080802e-14
+shifted 61 least -2.1829446635447192e-14 least shifted normalized 9.109848112920971e-06 rank sum 355
+complex controls 12 maximum absolute error 3.608224830031759e-16 elapsed 13.410454600001685

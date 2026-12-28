@@ -183,3 +183,5 @@ the identities of the analytic one-sided reduction independently
 at small sizes. No sampled tests are used to infer (4).
 
 An additional numerical check in check_boson_target.py directly compresses the four swap factors in an occupation basis and compares all 225 eigenvalues with the target formula. This is separate from the exact certificate.
+
+A [separate numerical audit](boson-audit.md) reconstructs the certificate in orthonormal coordinates and checks twelve complex inputs. The exact rational verifier above remains the proof check.
