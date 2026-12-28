@@ -1,0 +1,8 @@
+local pointwise checks 64 error 0.0
+selected 1 remaining 2 count 8 error 5.551115123125783e-16
+selected 2 remaining 0 count 16 error 5.551115123125783e-16
+selected 2 remaining 1 count 24 error 5.551115123125783e-16
+selected 2 remaining 2 count 32 error 2.4424906541753444e-15
+selected 3 remaining 0 count 40 error 2.4424906541753444e-15
+selected 3 remaining 1 count 48 error 2.4424906541753444e-15
+selected 4 remaining 0 count 56 error 2.4424906541753444e-15
