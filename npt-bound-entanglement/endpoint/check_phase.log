@@ -1,0 +1,7 @@
+qutrit count 1 running phase tests 70 spin tests 7
+qutrit count 2 running phase tests 140 spin tests 21
+qutrit count 3 running phase tests 210 spin tests 42
+qutrit count 4 running phase tests 280 spin tests 70
+qutrit count 5 running phase tests 350 spin tests 105
+nonzero saturated real controls 14
+passed
