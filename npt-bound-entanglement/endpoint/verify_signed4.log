@@ -1,0 +1,17 @@
+0.0 input G:\Math Solvers\Math\npt-bound-entanglement\endpoint\signed4.npz sha256 a630425689d75f170c615a6ffcedf7b77788e4a2c6df37e58e54c4461e2fb427
+0.1 denominator bits 2052
+0.3 positive blocks 411 entries 10837
+4.2 O equations 47
+5.0 group 0 words ('aabb',) blocks 46
+5.6 group 1 words ('aaab',) blocks 46
+6.1 group 2 words ('aaaa',) blocks 24
+8.3 group 3 words ('abbB', 'aabA') blocks 56
+10.5 group 4 words ('aabB', 'aaaA') blocks 56
+11.0 group 5 words ('aaaB',) blocks 42
+17.1 group 6 words ('bbBB', 'abAB', 'aaAA') blocks 46
+19.6 group 7 words ('abBB', 'aaAB') blocks 52
+20.1 group 8 words ('aaBB',) blocks 43
+20.1 group f 2 orbits 500 nonzero 0
+20.1 group f 3 orbits 373 nonzero 0
+20.1 group f 4 orbits 62 nonzero 0
+20.1 verified 16 q4(C) >= (Tr C)^2 + ||C||_1^2 D(a) for Hermitian C of opposite signs
