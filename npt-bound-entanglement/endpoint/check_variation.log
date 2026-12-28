@@ -1,0 +1,8 @@
+exact n=4 inverse bound at most 30091834936544737832198370729/3906250000000000000000
+dimensions (3, 3) least observed ratio 0.3699731464005419
+dimensions (4, 3) least observed ratio 0.34294614417300096
+dimensions (3, 3, 3) least observed ratio 0.23236519339654085
+dimensions (3, 4, 3) least observed ratio 0.1747383834716934
+dimensions (3, 3, 3, 3) least observed ratio 0.10961537699575433
+dimensions (4, 2, 3, 3) least observed ratio zero tails
+count 36 max discrepancy 1.951563910473908e-17
