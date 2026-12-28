@@ -1,5 +1,9 @@
 # Qutrit Werner states • reproducibility kit
 
+The [four-copy bound](endpoint/five-replica-bound.md) reaches **−0.4999939 ≤ α ≤ 1** for arbitrary complex rank-at-most-two tests. The [replay guide](endpoint/replay-five.md) describes the binary64 error bounds and integer checks. The fifth replica is auxiliary. The four-copy endpoint α = −1/2 remains open.
+
+## Earlier verification kit
+
 Read [note.pdf](note.pdf) or [draft.md](draft.md) first. The longer [verification.md](verification.md) describes normalization, orbit sums, integer bounds, and the polynomial tests. All results use the split between the two parties, not between copies.
 
 Use the [complete verification kit](https://github.com/suhanthiru/Math/releases/tag/npt-bound-entanglement-v1) to run the checks below. The archive includes the upstream moment certificates and their attribution notices.

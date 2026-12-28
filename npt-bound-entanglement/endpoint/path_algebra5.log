@@ -1,0 +1,12 @@
+verified d,r,c 2 2 1 matrix units 2 cross nnz 4 sec 0.158
+verified d,r,c 2 3 1 matrix units 5 cross nnz 7 sec 0.16
+verified d,r,c 2 4 1 matrix units 14 cross nnz 24 sec 0.168
+verified d,r,c 2 4 2 matrix units 14 cross nnz 54 sec 0.177
+verified d,r,c 2 5 1 matrix units 42 cross nnz 62 sec 0.247
+verified d,r,c 2 5 2 matrix units 42 cross nnz 184 sec 0.268
+verified d,r,c 3 2 1 matrix units 2 cross nnz 4 sec 0.269
+verified d,r,c 3 3 1 matrix units 6 cross nnz 10 sec 0.297
+verified d,r,c 3 4 1 matrix units 23 cross nnz 49 sec 0.307
+verified d,r,c 3 4 2 matrix units 23 cross nnz 125 sec 0.311
+verified d,r,c 3 5 1 matrix units 103 cross nnz 185 sec 0.432
+verified d,r,c 3 5 2 matrix units 103 cross nnz 837 sec 0.477
