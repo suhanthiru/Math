@@ -1,0 +1,6 @@
+sha256 3337f66f3504d37dc32d2ff183410fdf45b1c9a0f2a7f52d02d73f7a8964c2ea
+positive family (-1, 1, 1, 2) blocks 74 elapsed 6.9
+positive family (1, 1, 1, -2) blocks 65 elapsed 7.25
+positive family (1, 1, -1, -2) blocks 63 elapsed 13.71
+residual blocks 90 sum of ranks 355 shifted by 1/20000 63 denominator bits 611 elapsed 18.68
+Verified four-copy bosonic qutrit endpoint.
