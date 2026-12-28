@@ -1,0 +1,6 @@
+sites 1 cases 7 error 2.220446049250313e-16
+sites 2 cases 14 error 2.220446049250313e-16
+sites 3 cases 21 error 2.220446049250313e-16
+sites 4 cases 28 error 2.220446049250313e-16
+sites 5 cases 35 error 2.220446049250313e-16
+total 35 min measured ratio to bound 4079.614770724051 largest discrepancy 2.220446049250313e-16
