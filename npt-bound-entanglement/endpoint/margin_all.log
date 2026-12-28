@@ -1,0 +1,9 @@
+[d=3     1.2s] 715 types, 272 equality multipliers, |S| = |R| = 2274
+[d=3    38.8s] 1. residual of the approximate certificate: max |r| = 6.025e-34
+[d=3   183.0s] 2. exact S columns at d = 3 (3 primes, height bound 2^63)
+[d=3   197.8s] 3. exact correction: max |u| = 1.569e-40, max denominator 5282 bits
+[d=3   403.8s] 4. identity c = (verifier map)(Z, lambda): nonzero orbit sums 0 of 4675
+all strengthened blocks 715 total 715 failed 0
+[d=3   420.7s] 4. PSD (exact characteristic polynomial): 0 of 715 multipliers fail
+[d=3   420.7s] EXACT CERTIFICATE AT d = 3: PASS
+Dyadic lower estimate holds on every multiplier

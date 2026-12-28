@@ -1,0 +1,6 @@
+nonzero target tuples 8
+verified exact constant 1/26000
+wedge nonzero target tuples 26
+verified exact constant 1/5000
+corr nonzero target tuples 30
+verified exact constant 1/17000
