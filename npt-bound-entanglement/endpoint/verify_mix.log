@@ -1,0 +1,17 @@
+reference n 3 weight 1
+  PSD passed 66 blocks, max 24 mixed dimension 665 minus nullity 19 plus nullity 0, margin 1/100
+reference n 4 weight 1
+  S 1 size 128 rank 120 nonzero 2068
+  PSD passed 132 blocks, max 96 mixed dimension 6305 minus nullity 65 plus nullity 0, margin 1/5000
+reference n 4 weight 2
+  S 1 size 128 rank 120 nonzero 3432
+  PSD passed 132 blocks, max 96 mixed dimension 6305 minus nullity 65 plus nullity 0, margin 1/2000
+reference n 5 weight 1
+  S 1 size 512 rank 496 nonzero 48360
+  S 2 size 256 rank 248 nonzero 6382
+  PSD passed 230 blocks, max 320 mixed dimension 58025 minus nullity 211 plus nullity 0, margin 1/10000
+reference n 5 weight 2
+  S 1 size 512 rank 496 nonzero 48620
+  left S 1 size 512 rank 512 nonzero 48620
+  S 2 size 256 rank 248 nonzero 12568
+  PSD passed 230 blocks, max 320 mixed dimension 58025 minus nullity 211 plus nullity 0, margin 1/100000
