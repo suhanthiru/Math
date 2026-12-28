@@ -1,0 +1,11 @@
+active 1 ungauged (3, 3) gauge by degree even/odd [(1, 0), (1, 0), (1, 0), (1, 0), (1, 0), (1, 0)]
+active 2 ungauged (11, 11) gauge by degree even/odd [(1, 0), (1, 0), (2, 0), (2, 0), (4, 0), (4, 0)]
+active 3 ungauged (70, 42) gauge by degree even/odd [(1, 0), (1, 0), (3, 0), (5, 0), (18, 2), (32, 9)]
+active 4 ungauged (576, 168) gauge by degree even/odd [(1, 0), (1, 0), (4, 0), (10, 1), (64, 15), (287, 167)]
+invariant character arithmetic for k 4
+degree 1 input dim and exchange [(1, 1), (0, 0)] covariant [1, 0] quotient even/odd (1, 0) covariant quotient 1
+degree 2 input dim and exchange [(5, 5), (1, -1), (0, 0)] covariant [5, 1, 0] quotient even/odd (4, 0) covariant quotient 4
+degree 3 input dim and exchange [(14, 12), (3, -3), (1, -1), (1, 1)] covariant [33, 8, 1, 0] quotient even/odd (10, 1) covariant quotient 26
+degree 4 input dim and exchange [(99, 63), (22, -12), (3, -3), (1, 1)] covariant [272, 60, 8, 1] quotient even/odd (64, 15) covariant quotient 219
+degree 5 input dim and exchange [(576, 168), (139, -41), (22, -12), (5, 5)] covariant [2631, 555, 60, 5] quotient even/odd (287, 167) covariant quotient 2131
+spin dimensions 287 167 jets 1964 Euler rank <= 208 remaining >= 1756
