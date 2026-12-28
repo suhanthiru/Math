@@ -12,7 +12,7 @@ $$
 $$
 Here $R$ is unnormalized. The result addresses the two-copy case of
 the one-sided separability question in
-[Mishra and Senthilkumar, §§6 and 11](https://github.com/anshM123/werner-npt-research/blob/7d358036d24acc3bf7efa35075dff964cce25067/compression-notes/NOTES.md).
+[Mishra and Senthilkumar, §§6 and 11](https://github.com/anshM123/werner-npt-research/blob/7d358036d24acc3bf7efa35075dff964cce25067/compression-notes/NOTES.md#L1048-L1064).
 It gives a pair-removal rule for the Werner endpoint. Unrestricted
 four-copy nonnegativity remains open in this work.
 
@@ -182,6 +182,7 @@ available, without optimization flags.
 ~~~text
 python -B integer_sep.py
 python -B audit_sep.py
+python -B check_sep.py
 ~~~
 
 The main check uses 44 symmetric matrices of sizes at most 9, 301
@@ -189,7 +190,10 @@ lower triangular entries, 32 nonzero equality coefficients and a
 232-bit positive denominator. All 163 residuals are zero. The second
 script uses a different permutation construction, fraction-free
 leading minors and direct summation over the symmetry group at
-three moduli on 13,824 words. It supplements the exact check.
+three moduli on 13,824 words. It supplements the exact check. The optional third script checks
+64 complex Choi normalizations and four-copy slice bounds in binary64,
+including a spectator example with positive determinant sum and zero
+value. Its error threshold is 1e-11.
 SHA-256 of separable2.npz is
 29bb985232ad963c3e900357c55175771f620a369397e771157560c602e91065.
 
