@@ -3,5 +3,6 @@ strictly positive blocks 44 entries 301 max size 9
 iso equalities used 32 denominator bits 232
 orbits 163 nonzero residuals 0
 Delta = det rho_1 + det rho_2 for marginals of half the plane projector
-verified separable remainder for unit-vector output Omega minus (2/11) Delta I
-verified separable remainder for compression of (I-F/2) tensor squared minus (4/11) Delta I
+unit a: 33 x 4 = 132 times Omega versus 8 x 3 = 24 times Delta I
+isometry U: 33 x 2 = 66 times compression S versus 8 x 3 = 24 times Delta I after PT and reordering
+verified separable remainders: Omega - (2/11) Delta I and S - (4/11) Delta I

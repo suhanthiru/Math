@@ -13,7 +13,14 @@ $$
 Here $R$ is unnormalized. The result addresses the two-copy case of
 the one-sided separability question in
 [Mishra and Senthilkumar, §§6 and 11](https://github.com/anshM123/werner-npt-research/blob/7d358036d24acc3bf7efa35075dff964cce25067/compression-notes/NOTES.md#L1048-L1064).
-It gives a pair-removal rule for the Werner endpoint. Unrestricted
+The pinned source is Ansh Mishra and Aryan Senthilkumar,
+*Compressions, black-box averages and large-n checks for the Werner endpoint*
+(October 2026), §11, lines 1048–1063 of `compression-notes/NOTES.md`,
+commit `7d358036d24acc3bf7efa35075dff964cce25067`,
+Git blob `268a9f1ed6bce62ca32c8753910b9f7248f85c41`.
+The authors pose the one-sided question for all copy counts and
+describe numerical evidence for two and three copies.
+Our two-copy theorem gives a pair-removal rule for the Werner endpoint. Unrestricted
 four-copy nonnegativity remains open in this work.
 
 ## Reduction to a dual test
@@ -113,6 +120,15 @@ rounding. Integer characteristic polynomials of the real symmetric
 $Z_\ell$ have strictly alternating coefficients, which excludes
 zero and negative eigenvalues by evaluating at nonpositive arguments.
 Consequently $cx\ge0$. Division by 132 proves (2).
+Equivalently, writing $S$ for the unshifted compression in (1),
+the two normalizations of the same target are
+$$
+  33\cdot4\,\Omega-8\cdot3\,\Delta I
+       \ \xrightarrow{\ \mathrm{PT}_H,\ \mathrm{reorder}\ }\
+  33\cdot2\,S-8\cdot3\,\Delta I.
+$$
+Thus the coefficients are $24/132=2/11$ on the unit-vector
+output and $24/66=4/11$ on the isometric compression.
 
 ## Pair removal and equality
 

@@ -10,6 +10,10 @@ from itertools import permutations,combinations_with_replacement
 from functools import cache
 from math import prod
 import hashlib,sys
+from fractions import Fraction
+
+Q_WEIGHT = 33
+ALT_WEIGHT = 8
 
 P=list(permutations(range(4)))
 def inv(p):return tuple(p.index(i) for i in range(4))
@@ -56,7 +60,7 @@ def equations():
     # to 6 det(rho). The physical-site average gives 3 times their sum.
     alt=sum((-1)**sum(p[u]>p[v] for u in range(4) for v in range(u+1,4))*G[k]
             for k,p in enumerate(P) if p[-1]==3)
-    target=33*target-8*row(alt,G[0],H[0])
+    target=Q_WEIGHT*target-ALT_WEIGHT*row(alt,G[0],H[0])
     E=[]
     for a,b in combinations_with_replacement(range(6),2):
         assert P[a][0]==P[b][0]==0
@@ -133,8 +137,18 @@ def verify(path):
     print('orbits',len(c),'nonzero residuals',np.count_nonzero(residual))
     assert not np.any(residual)
     print('Delta = det rho_1 + det rho_2 for marginals of half the plane projector')
-    print('verified separable remainder for unit-vector output Omega minus (2/11) Delta I')
-    print('verified separable remainder for compression of (I-F/2) tensor squared minus (4/11) Delta I')
+    # Each of the two local rows is 2I-F. Using a unit input a=vec(U-bar)/sqrt(2)
+    # therefore tests 4 Omega. The isometric compression S is PT(2 Omega).
+    # The unnormalized alternator tests 6 det(rho_i), averaged over i.
+    c_omega = 2**2 * Q_WEIGHT
+    c_S = c_omega // 2
+    c_Delta = (6 // 2) * ALT_WEIGHT
+    u = Fraction(c_Delta,c_omega)
+    h = Fraction(c_Delta,c_S)
+    assert u==Fraction(2,11) and h==Fraction(4,11)
+    print('unit a: 33 x 4 =',c_omega,'times Omega versus 8 x 3 =',c_Delta,'times Delta I')
+    print('isometry U: 33 x 2 =',c_S,'times compression S versus 8 x 3 =',c_Delta,'times Delta I after PT and reordering')
+    print('verified separable remainders: Omega - (%s) Delta I and S - (%s) Delta I' % (u,h))
 if __name__=='__main__':
     assert __debug__
     verify(Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).with_name('separable2.npz'))
