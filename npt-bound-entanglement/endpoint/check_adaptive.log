@@ -1,0 +1,8 @@
+216 complex inputs, 60 sharpness cases, worst identity error 1.78e-15
+ordinary delta minimum slack -9.992e-16
+ordinary trace minimum slack 0.2859
+one-sided split minimum slack -1.3323e-15
+TN minimum slack 0
+per balanced axis minimum slack 1.6717e-06
+adaptive minimum slack 0.0083912
+transfer minimum slack 0
