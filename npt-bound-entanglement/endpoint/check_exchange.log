@@ -1,0 +1,4 @@
+target 1 0 9 positive definite 81 entries 202 max integer residual 0 denominator bits 58
+target 15 7 42 positive definite 81 entries 202 max integer residual 0 denominator bits 58
+target 81 40 160 positive definite 81 entries 202 max integer residual 0 denominator bits 58
+all exchange checks passed
