@@ -1,0 +1,6 @@
+squared partial trace sums [65, 82, 26, 1, 0]
+level 1 direct integer slack 234
+level 2 direct integer slack 872
+level 3 direct integer slack 1107
+level 4 direct integer slack 477
+all 120 integer blocks PSD, moments, equalities and targets agree
