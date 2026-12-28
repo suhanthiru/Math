@@ -1,0 +1,1 @@
+PASS {'already complete': 3509, 'admissible': 2491, 'maximum strict raises': 2, 'all intermediate checks': 89694} {(4, 3): 492, (5, 3): 535, (6, 3): 499, (7, 3): 466, (8, 3): 499}

@@ -1,0 +1,2 @@
+PASS binary {'local checks': 25883, 'profiles': 110252, 'global': 5366, 'accepted with a zero': 5348, 'accepted with a zero minimum': 4872}
+PASS integer {'local checks': 29112, 'profiles': 14400, 'global': 7928, 'accepted with a zero': 7662, 'accepted with a zero minimum': 2887}
