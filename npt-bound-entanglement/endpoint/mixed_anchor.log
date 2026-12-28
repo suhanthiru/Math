@@ -1,0 +1,6 @@
+k 3 r 1 extra True D dimension 27 test -183/1820
+k 3 r 1 extra False D dimension 27 test 171/2
+k 4 r 1 extra False D dimension 81 test -138
+k 4 r 2 extra False D dimension 81 test 312
+k 5 r 2 extra False D dimension 243 test 0
+k 5 r 1 extra False D dimension 243 test -2025/4
