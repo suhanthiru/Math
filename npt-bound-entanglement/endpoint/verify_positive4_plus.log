@@ -1,0 +1,14 @@
+0.0 file positive4_plus.npz sha256 0ec389a3ec397c42c7c04118096984de4347f12e0f93221bacb9cf589956c77a
+0.1 denominator bits 451
+0.1 positive blocks 369 entries 2678
+1.0 extra remainder multiplier 1296 / 1296
+1.6 group 0 word aaab atoms 105 nonzero monomials 161439
+6.7 completed group 0
+7.7 group 1 word aaaB atoms 131 nonzero monomials 143791
+12.9 completed group 1
+12.9 group 2 word aabA atoms 0 nonzero monomials 0
+14.7 completed group 2
+17.1 group 3 word aaAB atoms 133 nonzero monomials 135303
+22.4 completed group 3
+22.5 pure orbits 683 nonzero residuals 0
+22.5 verified 16 q_4 >= 2 p - (Tr C)^2 for positive C of rank at most 2
