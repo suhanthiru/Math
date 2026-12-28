@@ -1,0 +1,5 @@
+integer example 16q 510 grid singular 1 64D 118512 8K(e0) [34.+0.j  0.+0.j  0.+0.j]
+m 0 trials 24 max error 2.220446049250313e-15 least slack 3.054084508378329 max ratio 0.0
+m 1 trials 24 max error 3.5596458096434965e-15 least slack 5.784219194214366 max ratio 1.1407580275076215
+m 2 trials 24 max error 2.2205138108521492e-15 least slack 5.621009919372248 max ratio 1.1176877216109447
+passed
