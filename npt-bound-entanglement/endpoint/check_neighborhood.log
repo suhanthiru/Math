@@ -1,0 +1,20 @@
+dims (3, 3, 3, 3) active 1 kernel 2 gap 0.35251351 split residual 3.10e-18
+dims (3, 3, 3, 3) active 2 kernel 2 gap 0.20350062 split residual 1.89e-18
+dims (3, 3, 3, 3) active 3 kernel 2 gap 0.07138469 split residual 1.11e-18
+dims (3, 3, 3, 3) active 4 kernel 2 gap 0.16886746 split residual 1.02e-17
+dims (4, 3, 4) active 2 kernel 2 gap 0.16898368 split residual 3.34e-17
+dims (4, 4, 4) active 3 kernel 2 gap 0.22557367 split residual 1.56e-17
+dims (3, 2, 2, 2, 2) active 5 kernel 2 gap 0.13110013 split residual 5.59e-19
+dims (3, 2, 3, 3, 2) active 2 kernel 2 gap 0.13642583 split residual 3.45e-18
+dims (3,) active 1 kernel 2 gap 2.00000000 split residual 6.40e-17
+dims (2, 2, 2) active 3 kernel 2 gap 0.25459839 split residual 0.00e+00
+external 1 surviving 0 signed trace error 0.00e+00
+external 1 surviving 1 signed trace error 2.43e-16
+external 1 surviving 2 signed trace error 1.77e-16
+external 2 surviving 0 signed trace error 0.00e+00
+external 2 surviving 1 signed trace error 3.24e-16
+external 2 surviving 2 signed trace error 1.85e-15
+external 3 surviving 0 signed trace error 2.28e-18
+external 3 surviving 1 signed trace error 4.72e-18
+external 3 surviving 2 signed trace error 1.27e-17
+all tests passed
