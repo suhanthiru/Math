@@ -1,6 +1,8 @@
 # Qutrit Werner states • reproducibility kit
 
-The [latest four-copy result](endpoint/sharp-five.md) covers **−0.499999999 ≤ α ≤ 1** for every complex test of rank at most two. The remaining gap to −1/2 is one billionth. The fifth replica is auxiliary. The endpoint and the question for arbitrary copy counts remain open.
+**Four-copy proof draft, pending outside review.** The [proposed proof](endpoint/four-endpoint.md) addresses α = −1/2. A [fresh same-project reconstruction](endpoint/four-replay-report.md) passed under the stated binary64 assumptions. The report links all seven input archives and explains the revised error budget. The arbitrary-copy problem remains open.
+
+The [previous four-copy bound](endpoint/sharp-five.md) covers **−0.499999999 ≤ α ≤ 1** for every complex test of rank at most two. Its fifth replica is auxiliary.
 
 In the endpoint directory run `python -B verify_graded.py` and `python -B verify_sharp5.py` with one BLAS thread and assertions enabled. The [replay guide](endpoint/replay-five.md) and [split arithmetic estimates](endpoint/split-arithmetic.md) describe the binary64 assumptions. The new verifier uses the 18 inputs in [five-sharp](endpoint/five-sharp).
 

@@ -1,0 +1,72 @@
+local dimensions 2 3 3
+local dimensions 3 5 4
+measured chart 0 labels 150 orbit sum 1478 rows 27564 repeated 0
+measured chart 1 labels 106 orbit sum 1118 rows 66417 repeated 0
+measured chart 2 labels 112 orbit sum 1172 rows 26907 repeated 7
+measured chart 4 labels 2 orbit sum 5 rows 259 repeated 0
+kind 0 max iso 1.1693509882249676e-13 labels 102
+kind 1 max iso 1.5492901306345352e-13 labels 103
+row structure passed
+equation 0 bound 3.117352666057275e-12 elapsed 11.5
+equation 20 bound 1.1979926567308122e-11 elapsed 18.4
+equation 40 bound 2.4378749575036703e-11 elapsed 35.0
+equation 60 bound 2.7284674763670233e-11 elapsed 39.6
+equation 80 bound 3.608206605143131e-11 elapsed 58.8
+equation 100 bound 4.2536271350060524e-11 elapsed 72.1
+equation 120 bound 4.5033195574430653e-11 elapsed 80.3
+equation 140 bound 4.664728072740393e-11 elapsed 82.5
+wrote ['euler'] 14447589 nonzeros
+wrote ['rb0'] 5620405 nonzeros
+wrote ['reduce'] 23631140 nonzeros
+equations done bound 4.664753375632209e-11 elapsed 145.8
+transpose 1 target 0 rows 8526 bound 9.999628517683653e-10 elapsed 74.5
+transpose 1 target 1 rows 8247 bound 1.3595052299189378e-09 elapsed 132.1
+transpose 1 target 2 rows 6440 bound 1.5007959575249784e-09 elapsed 173.4
+transpose 1 target 3 rows 5760 bound 1.6840396094319164e-09 elapsed 229.1
+transpose 1 target 4 rows 3505 bound 1.750419056242401e-09 elapsed 246.6
+transpose 1 target 5 rows 3335 bound 1.794544487256139e-09 elapsed 260.6
+transpose 1 target 6 rows 3082 bound 1.8572848939764178e-09 elapsed 281.7
+transpose 1 target 7 rows 2619 bound 1.8807842454460943e-09 elapsed 291.7
+transpose 1 target 8 rows 2576 bound 1.9222521494849017e-09 elapsed 313.5
+transpose 1 target 9 rows 2230 bound 1.9470134321953246e-09 elapsed 324.6
+transpose 1 target 10 rows 1812 bound 1.973988857648608e-09 elapsed 338.1
+transpose 1 target 11 rows 1713 bound 1.9914032795629683e-09 elapsed 350.9
+transpose 1 target 12 rows 1211 bound 1.9987328828111776e-09 elapsed 355.6
+transpose 1 target 13 rows 1153 bound 2.004994944875487e-09 elapsed 362.7
+transpose 1 target 14 rows 1127 bound 2.0244268307555935e-09 elapsed 373.9
+transpose 1 target 20 rows 543 bound 2.054842046611068e-09 elapsed 405.0
+transpose 1 target 30 rows 357 bound 2.0746222641039687e-09 elapsed 423.3
+transpose 1 target 40 rows 102 bound 2.0793420910576583e-09 elapsed 431.3
+transpose 1 target 50 rows 60 bound 2.082237515499293e-09 elapsed 434.7
+transpose 1 target 60 rows 42 bound 2.082615614605766e-09 elapsed 436.9
+transpose 1 target 70 rows 21 bound 2.083275839091169e-09 elapsed 439.3
+transpose 1 target 80 rows 15 bound 2.0834516765877e-09 elapsed 441.2
+transpose 1 target 90 rows 4 bound 2.0834957467094147e-09 elapsed 442.5
+transpose 1 target 100 rows 1 bound 2.0834976121635703e-09 elapsed 443.3
+wrote ['pair0'] 27228793 nonzeros
+transpose 1 done 6425 bound 2.083498510191688e-09 elapsed 475.3
+transpose 2 target 0 rows 3519 bound 8.773446597347679e-10 elapsed 64.5
+transpose 2 target 1 rows 3327 bound 1.4997066656168897e-09 elapsed 132.0
+transpose 2 target 2 rows 2913 bound 1.8374927102866711e-09 elapsed 187.7
+transpose 2 target 3 rows 2291 bound 2.0378657138829825e-09 elapsed 230.8
+transpose 2 target 4 rows 1768 bound 2.1625374438339793e-09 elapsed 241.2
+transpose 2 target 5 rows 1713 bound 2.2159686254539713e-09 elapsed 250.5
+transpose 2 target 6 rows 1402 bound 2.2703408789266463e-09 elapsed 270.8
+transpose 2 target 7 rows 1332 bound 2.3344874979790364e-09 elapsed 279.0
+transpose 2 target 8 rows 1120 bound 2.3816056334740913e-09 elapsed 286.0
+transpose 2 target 10 rows 423 bound 2.4166175291588382e-09 elapsed 307.4
+transpose 2 target 20 rows 230 bound 2.4634060317429376e-09 elapsed 339.4
+transpose 2 target 30 rows 101 bound 2.4785666339327232e-09 elapsed 360.0
+transpose 2 target 40 rows 57 bound 2.489745269213686e-09 elapsed 377.0
+transpose 2 target 50 rows 25 bound 2.490781737867401e-09 elapsed 387.9
+transpose 2 target 60 rows 14 bound 2.491302875486562e-09 elapsed 396.0
+transpose 2 target 70 rows 12 bound 2.4914627551053484e-09 elapsed 402.7
+transpose 2 target 80 rows 8 bound 2.491574234877693e-09 elapsed 407.5
+transpose 2 target 90 rows 5 bound 2.4916165870975763e-09 elapsed 410.3
+transpose 2 target 100 rows 3 bound 2.4916197408452816e-09 elapsed 412.4
+transpose 2 target 110 rows 1 bound 2.491620951223681e-09 elapsed 413.5
+wrote ['image2_init', 'small2_full'] 213971221 nonzeros
+transpose 2 done 6626 bound 2.4916209610323903e-09 elapsed 673.1
+transpose 4 target 0 rows 175 bound 4.487637678024488e-09 elapsed 150.0
+wrote ['small4_cover'] 7138481 nonzeros
+transpose 4 done 298 bound 5.336175258668868e-09 elapsed 256.1
