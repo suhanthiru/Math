@@ -1,0 +1,96 @@
+Original git blobs match 16 7d358036d24acc3bf7efa35075dff964cce25067
+loaded: 1331 parameters, 147 equalities, 286 lifted blocks (total dimension 3120, largest 65), certificate certL.pkl; (0) c+, c-, d consistent with fu, fv, fuv: True; 3s
+(a) identity +: e . y+ = 0: True; exact in all 1331 coordinates: True (0 nonzero residuals); 8s
+(a) identity -: e . y- = 0: True; exact in all 1331 coordinates: True (0 nonzero residuals); 12s
+(a) identity Z: e . yZ = 0: True; exact in all 1331 coordinates: True (0 nonzero residuals); 15s
+(b) exact LDL^T: all 286 lifted dual blocks PSD: True (smallest pivot 1.114e-05); S entries up to 1054/1056 bits, y up to 1047/1049 bits; 73s
+(c) exact4/p_ent: u.v = 0 True; E x = e True; all 286 joint blocks H_k(x) PSD True; 78s
+      (1,0): q4 4.610880e-01 obj==q4 True id True y True terms>=0 True
+      (0,1): q4 5.186178e-01 obj==q4 True id True y True terms>=0 True
+      (1,1): q4 9.987157e-01 obj==q4 True id True y True terms>=0 True
+      (1,-1): q4 9.606958e-01 obj==q4 True id True y True terms>=0 True
+      (2,1): q4 2.400990e+00 obj==q4 True id True y True terms>=0 True
+      (1,-3): q4 5.071618e+00 obj==q4 True id True y True terms>=0 True
+      (3,5): q4 1.740039e+01 obj==q4 True id True y True terms>=0 True
+(c) exact4/p_ent2: u.v = 0 True; E x = e True; all 286 joint blocks H_k(x) PSD True; 83s
+      (1,0): q4 5.089816e-01 obj==q4 True id True y True terms>=0 True
+      (0,1): q4 4.682054e-01 obj==q4 True id True y True terms>=0 True
+      (1,1): q4 9.389678e-01 obj==q4 True id True y True terms>=0 True
+      (1,-1): q4 1.015406e+00 obj==q4 True id True y True terms>=0 True
+      (2,1): q4 2.427693e+00 obj==q4 True id True y True terms>=0 True
+      (1,-3): q4 4.837488e+00 obj==q4 True id True y True terms>=0 True
+      (3,5): q4 1.571268e+01 obj==q4 True id True y True terms>=0 True
+(c) exact4/a_ent1: u.v = 0 True; E x = e True; all 286 joint blocks H_k(x) PSD True; 88s
+      (1,0): q4 4.758507e-01 obj==q4 True id True y True terms>=0 True
+      (0,1): q4 4.856723e-01 obj==q4 True id True y True terms>=0 True
+      (1,1): q4 9.401863e-01 obj==q4 True id True y True terms>=0 True
+      (1,-1): q4 9.828597e-01 obj==q4 True id True y True terms>=0 True
+      (2,1): q4 2.346402e+00 obj==q4 True id True y True terms>=0 True
+      (1,-3): q4 4.910911e+00 obj==q4 True id True y True terms>=0 True
+      (3,5): q4 1.610441e+01 obj==q4 True id True y True terms>=0 True
+(c) exact4/a_ent2: u.v = 0 True; E x = e True; all 286 joint blocks H_k(x) PSD True; 94s
+      (1,0): q4 4.835477e-01 obj==q4 True id True y True terms>=0 True
+      (0,1): q4 4.702487e-01 obj==q4 True id True y True terms>=0 True
+      (1,1): q4 9.082063e-01 obj==q4 True id True y True terms>=0 True
+      (1,-1): q4 9.993866e-01 obj==q4 True id True y True terms>=0 True
+      (2,1): q4 2.313259e+00 obj==q4 True id True y True terms>=0 True
+      (1,-3): q4 4.852556e+00 obj==q4 True id True y True terms>=0 True
+      (3,5): q4 1.542429e+01 obj==q4 True id True y True terms>=0 True
+(c) exact4/a_ent3: u.v = 0 True; E x = e True; all 286 joint blocks H_k(x) PSD True; 99s
+      (1,0): q4 5.078435e-01 obj==q4 True id True y True terms>=0 True
+      (0,1): q4 5.002184e-01 obj==q4 True id True y True terms>=0 True
+      (1,1): q4 1.006039e+00 obj==q4 True id True y True terms>=0 True
+      (1,-1): q4 1.010085e+00 obj==q4 True id True y True terms>=0 True
+      (2,1): q4 2.527547e+00 obj==q4 True id True y True terms>=0 True
+      (1,-3): q4 5.015878e+00 obj==q4 True id True y True terms>=0 True
+      (3,5): q4 1.704571e+01 obj==q4 True id True y True terms>=0 True
+(c) exact4/a_ent4: u.v = 0 True; E x = e True; all 286 joint blocks H_k(x) PSD True; 104s
+      (1,0): q4 4.943796e-01 obj==q4 True id True y True terms>=0 True
+      (0,1): q4 5.152068e-01 obj==q4 True id True y True terms>=0 True
+      (1,1): q4 1.000938e+00 obj==q4 True id True y True terms>=0 True
+      (1,-1): q4 1.018235e+00 obj==q4 True id True y True terms>=0 True
+      (2,1): q4 2.475428e+00 obj==q4 True id True y True terms>=0 True
+      (1,-3): q4 5.157186e+00 obj==q4 True id True y True terms>=0 True
+      (3,5): q4 1.719986e+01 obj==q4 True id True y True terms>=0 True
+(c) exact4m/p_ent: u.v = 0 True; E x = e True; all 286 joint blocks H_k(x) PSD True; 109s
+      (1,0): q4 4.555601e-01 obj==q4 True id True y True terms>=0 True
+      (0,1): q4 4.912058e-01 obj==q4 True id True y True terms>=0 True
+      (1,1): q4 9.731449e-01 obj==q4 True id True y True terms>=0 True
+      (1,-1): q4 9.203869e-01 obj==q4 True id True y True terms>=0 True
+      (2,1): q4 2.366204e+00 obj==q4 True id True y True terms>=0 True
+      (1,-3): q4 4.797275e+00 obj==q4 True id True y True terms>=0 True
+      (3,5): q4 1.677587e+01 obj==q4 True id True y True terms>=0 True
+(c) exact4m/p_ent2: u.v = 0 True; E x = e True; all 286 joint blocks H_k(x) PSD True; 113s
+      (1,0): q4 4.801795e-01 obj==q4 True id True y True terms>=0 True
+      (0,1): q4 4.919184e-01 obj==q4 True id True y True terms>=0 True
+      (1,1): q4 9.469267e-01 obj==q4 True id True y True terms>=0 True
+      (1,-1): q4 9.972691e-01 obj==q4 True id True y True terms>=0 True
+      (2,1): q4 2.362294e+00 obj==q4 True id True y True terms>=0 True
+      (1,-3): q4 4.982959e+00 obj==q4 True id True y True terms>=0 True
+      (3,5): q4 1.624201e+01 obj==q4 True id True y True terms>=0 True
+(c) exact4m/b_ent1: u.v = 0 True; E x = e True; all 286 joint blocks H_k(x) PSD True; 118s
+      (1,0): q4 4.540039e-01 obj==q4 True id True y True terms>=0 True
+      (0,1): q4 4.649967e-01 obj==q4 True id True y True terms>=0 True
+      (1,1): q4 8.990466e-01 obj==q4 True id True y True terms>=0 True
+      (1,-1): q4 9.389544e-01 obj==q4 True id True y True terms>=0 True
+      (2,1): q4 2.241104e+00 obj==q4 True id True y True terms>=0 True
+      (1,-3): q4 4.698835e+00 obj==q4 True id True y True terms>=0 True
+      (3,5): q4 1.541164e+01 obj==q4 True id True y True terms>=0 True
+(c) exact4m/b_ent2: u.v = 0 True; E x = e True; all 286 joint blocks H_k(x) PSD True; 122s
+      (1,0): q4 4.861224e-01 obj==q4 True id True y True terms>=0 True
+      (0,1): q4 4.525589e-01 obj==q4 True id True y True terms>=0 True
+      (1,1): q4 9.315358e-01 obj==q4 True id True y True terms>=0 True
+      (1,-1): q4 9.458268e-01 obj==q4 True id True y True terms>=0 True
+      (2,1): q4 2.382758e+00 obj==q4 True id True y True terms>=0 True
+      (1,-3): q4 4.580589e+00 obj==q4 True id True y True terms>=0 True
+      (3,5): q4 1.558189e+01 obj==q4 True id True y True terms>=0 True
+(c) exact4m/b_ent3: u.v = 0 True; E x = e True; all 286 joint blocks H_k(x) PSD True; 127s
+      (1,0): q4 5.049115e-01 obj==q4 True id True y True terms>=0 True
+      (0,1): q4 4.868193e-01 obj==q4 True id True y True terms>=0 True
+      (1,1): q4 9.831746e-01 obj==q4 True id True y True terms>=0 True
+      (1,-1): q4 1.000287e+00 obj==q4 True id True y True terms>=0 True
+      (2,1): q4 2.489353e+00 obj==q4 True id True y True terms>=0 True
+      (1,-3): q4 4.911953e+00 obj==q4 True id True y True terms>=0 True
+      (3,5): q4 1.658634e+01 obj==q4 True id True y True terms>=0 True
+(c) summary: 77 of 77 (point, ratio) cases passed
+VERIFIED

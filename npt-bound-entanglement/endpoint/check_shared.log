@@ -1,0 +1,8 @@
+input 729 729 121 1480 0 slack test 1359 1315440
+stacked fiber ranks [6, 6, 6, 6]
+stacked fiber ranks [6, 6, 6, 6]
+nonzero cross 144
+input 105 105 -3 60 0 slack test 63 -7056
+sufficient inequality fails on the second pair
+transverse (10753, 10633, 328, 43100, 568) (1480, 0, 1700, 4660, 4660) cross 1008 rank 4, fiber ranks 6
+strict test 12784540 30540647891600

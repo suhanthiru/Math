@@ -1,0 +1,18 @@
+{
+  "exact4/pts/a_ent1.pkl": "41ee2fb971ae9ede7f2b1e1eacc7b11047091013",
+  "exact4/pts/a_ent2.pkl": "ddcfd34bea10eb3d2bf979ac3a0944f427f7aa75",
+  "exact4/pts/a_ent3.pkl": "fd8463600695ce0a22e1020d020da3e4afe1555f",
+  "exact4/pts/a_ent4.pkl": "a427c270e2a8adb3e3394226ff25d04e5553261f",
+  "exact4/pts/p_ent.pkl": "00bf7c63c315d6a3cc000ae9f35917384a66d661",
+  "exact4/pts/p_ent2.pkl": "adca4054723a16fb6c69fbd49cbb55f389ccc033",
+  "exact4L/certL.pkl": "9d00a7100b12817359bf33945e1a71d443f4bfb3",
+  "exact4L/facedataLr.pkl.gz": "e617adf5657b3692542dc95ad895a31cdc4ea4e9",
+  "exact4L/linL.pkl": "5dbce67fbbda9d554779e7a4615567ffd25796b6",
+  "exact4L/verifyL.py": "ee255a56b82fad0fd3baa9860c7002b3d4ee2859",
+  "exact4L/verifyL_audit.py": "07cb847c8c800f8b7047804960c332d02a3dff75",
+  "exact4m/pts/b_ent1.pkl": "35602906f348b32f7646ee14924da24e590e8c9b",
+  "exact4m/pts/b_ent2.pkl": "eab56281e71234e83289f3e5b9b3ca2d4745bc9a",
+  "exact4m/pts/b_ent3.pkl": "cbb1149611e3368a362a0767cb987c3a640f989c",
+  "exact4m/pts/p_ent.pkl": "af1af98e02c58e11b44ce525b4d8abd95c7d938d",
+  "exact4m/pts/p_ent2.pkl": "f24eae723885ce15e275ec3876da2a6e2a66b3a2"
+}
