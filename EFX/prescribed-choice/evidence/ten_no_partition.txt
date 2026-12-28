@@ -1,0 +1,4 @@
+Generic rows. All witnesses [(65, 768, 62)] envy [(0, 1)] spare 128
+Own payment and threshold [(36888641, 36881408), (40960768, 40141824), (42393662, 40961024)]
+Reciprocal pairs [140, 196, 16] partitions with two choices [140, 196, 16]
+PASS. Pairwise intersections empty, even allowing empty parts.

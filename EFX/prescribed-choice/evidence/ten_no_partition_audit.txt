@@ -1,0 +1,9 @@
+Partial assignments 1048576 witnesses [('lu', 'ab', 'dvxyz')]
+Ordered partitions 59049 by valid omissions [47037, 11700, 312, 0]
+With two or more acceptable slots [840, 1176, 96]
+Three separately complete offers ['udy', 'zvg', 'ablx']
+Omit lu assign ab gp dqvxyz
+Omit ab assign lu gp dqvxyz
+Omit gp assign lu ab dqvxyz
+Omit dqvxyz assign lu ab gp
+PASS

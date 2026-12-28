@@ -1,0 +1,12 @@
+base
+assignments 262144 witnesses 1 Pareto maxima 1 full 0 steps 0
+ordered partitions 19683 by number of valid omissions = 0,1,2,3
+both endpoints meet J (13941, 5484, 258, 0)
+both endpoints meet T (14121, 5394, 168, 0)
+allow any recipient of J (17835, 1752, 96, 0)
+generic
+assignments 262144 witnesses 1 Pareto maxima 1 full 0 steps 0
+ordered partitions 19683 by number of valid omissions = 0,1,2,3
+both endpoints meet J (13941, 5484, 258, 0)
+both endpoints meet T (14121, 5394, 168, 0)
+allow any recipient of J (17835, 1752, 96, 0)
