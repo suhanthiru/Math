@@ -1,0 +1,7 @@
+case 0 D,L,Dper at first site both orders [(0, 0, 0), (0, 0, 0)]
+case 1 D,L,Dper at first site both orders [(1741309532, 2544676274, 3617195112), (1722886116, 2594498370, 3425433840)]
+case 2 D,L,Dper at first site both orders [(9321115944, 15586670130, 15432239460), (9511861416, 15884929858, 15789447364)]
+case 3 D,L,Dper at first site both orders [(10372962124, 17394144148, 17076522324), (10453992788, 17504889860, 17260184220)]
+case 4 D,L,Dper at first site both orders [(11794434280, 19784576888, 19403017624), (11506297912, 19279538960, 18972411640)]
+case 5 D,L,Dper at first site both orders [(10657474272, 17801968724, 17683433912), (10920743472, 18248090420, 18107536520)]
+passed 48 checks of 729 nodes and 4 scalar cubature identities
