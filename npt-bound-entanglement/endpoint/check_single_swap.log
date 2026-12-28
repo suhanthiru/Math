@@ -1,0 +1,14 @@
+d 2 n 2 least measured 0.9999999999999993 uniform lower 1.0
+d 2 n 3 least measured 0.7499999999999998 uniform lower 0.75
+d 2 n 4 least measured 0.4999999999999999 uniform lower 0.5
+d 2 n 5 least measured 0.31249999999999994 uniform lower 0.3125
+d 2 n 6 least measured 0.18749999999999997 uniform lower 0.1875
+d 2 n 7 least measured 0.10937499999999999 uniform lower 0.109375
+d 3 n 2 least measured 0.9999999999999994 uniform lower 1.0
+d 3 n 3 least measured 0.7499999999999999 uniform lower 0.625
+d 3 n 4 least measured 0.49999999999999994 uniform lower 0.34722222222222227
+d 3 n 5 least measured 0.31249999999999994 uniform lower 0.18084490740740744
+d 4 n 2 least measured 0.9999999999999992 uniform lower 1.0
+d 4 n 3 least measured 0.7499999999999998 uniform lower 0.5625
+d 4 n 4 least measured 0.49999999999999994 uniform lower 0.28125
+total 65 largest discrepancy 1.0658141036401503e-14
