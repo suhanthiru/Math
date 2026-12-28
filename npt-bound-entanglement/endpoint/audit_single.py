@@ -13,7 +13,7 @@ def audit(path,p):
     t0=time.perf_counter()
     assert p<200000
     data=dict(np.load(path,allow_pickle=False))
-    assert tuple(data['a']) in [(54,-27,18,-9,4),(864,-432,252,-126,59,-9)]
+    assert tuple(data['a']) in [(54,-27,18,-9,4),(864,-432,252,-126,59,-9),(864,-432,264,-156,86,-9)]
     src,z,s=tests(data,p)
     assert s==1
     A={3:np.zeros((24,)*5,dtype=np.int64)}
