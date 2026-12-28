@@ -1,0 +1,7 @@
+sha256 29bb985232ad963c3e900357c55175771f620a369397e771157560c602e91065
+strictly positive blocks 44 entries 301 max size 9
+iso equalities used 32 denominator bits 232
+orbits 163 nonzero residuals 0
+Delta = det rho_1 + det rho_2 for marginals of half the plane projector
+verified separable remainder for unit-vector output Omega minus (2/11) Delta I
+verified separable remainder for compression of (I-F/2) tensor squared minus (4/11) Delta I

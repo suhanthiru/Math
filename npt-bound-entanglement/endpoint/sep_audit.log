@@ -1,0 +1,4 @@
+strict Sylvester tests 44
+modulus 65521 tests 13824 nonzero 0
+modulus 999983 tests 13824 nonzero 0
+modulus 1000003 tests 13824 nonzero 0
