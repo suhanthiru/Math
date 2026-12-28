@@ -1,0 +1,13 @@
+rational scalar identity checks 256
+active 1 spin cases 32 max error 8.639577043569182e-16
+active 2 spin cases 32 max error 1.9984014443252818e-15
+active 3 spin cases 32 max error 2.220446049250313e-15
+active 4 spin cases 32 max error 3.552713678800501e-15
+abstract s 0 (err, P, D) (np.float64(1.1102230246251565e-16), np.float64(0.33333333333333326), np.float64(0.5416666666666665))
+abstract s 0.001 (err, P, D) (np.float64(1.9229626863835638e-16), np.float64(0.33333333333333326), np.float64(0.541249875))
+abstract s 0.01 (err, P, D) (np.float64(0.0), np.float64(0.33333333333333326), np.float64(0.5374874999999999))
+abstract s 0.1 (err, P, D) (np.float64(1.5700924586837752e-16), np.float64(0.33333333333333326), np.float64(0.4987499999999999))
+abstract s 0.25 (err, P, D) (np.float64(1.1102230246251565e-16), np.float64(0.33333333333333326), np.float64(0.4296874999999998))
+abstract s 0.5 (err, P, D) (np.float64(1.5700924586837752e-16), np.float64(0.33333333333333326), np.float64(0.30208333333333315))
+abstract s 0.9 (err, P, D) (np.float64(3.1401849173675503e-16), np.float64(0.33333333333333326), np.float64(0.06541666666666657))
+passed
