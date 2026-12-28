@@ -1,0 +1,536 @@
+3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)] numpy 2.5.4 scipy 1.18.1 python-flint 0.9.0
+diagram 5 0 2 (5, 0) size 1 blocks [((5, 0), 1, 1, 1, 1, 1, '1')]
+diagram 5 0 2 (4, 1) size 4 blocks [((4, 1), 4, 4, 4, 4, 1, '1')]
+diagram 5 0 2 (3, 2) size 5 blocks [((3, 2), 5, 5, 5, 5, 1, '1')]
+checked 5 0 2 nonzero 3 secs 0.04
+diagram 5 0 3 (5, 0, 0) size 1 blocks [((5, 0), 1, 1, 1, 1, 1, '1')]
+diagram 5 0 3 (4, 1, 0) size 4 blocks [((4, 1), 4, 4, 4, 4, 1, '1')]
+diagram 5 0 3 (2, 2, 1) size 5 blocks []
+diagram 5 0 3 (3, 2, 0) size 5 blocks [((3, 2), 5, 5, 5, 5, 1, '1')]
+diagram 5 0 3 (3, 1, 1) size 6 blocks []
+checked 5 0 3 nonzero 3 secs 0.07
+diagram 5 1 2 (4, -1) size 1 blocks [((5, 0), 1, 1, 1, 1, 1, '1')]
+diagram 5 1 2 (3, 0) size 4 blocks [((4, 1), 4, 4, 4, 4, 1, '1')]
+diagram 5 1 2 (2, 1) size 5 blocks [((3, 2), 5, 5, 5, 5, 1, '1')]
+checked 5 1 2 nonzero 3 secs 0.09
+diagram 5 1 3 (4, 0, -1) size 1 blocks [((5, 0), 1, 1, 1, 1, 1, '1'), ((4, 1), 1, 4, 1, 1, 1, '5/3')]
+diagram 5 1 3 (2, 2, -1) size 2 blocks [((3, 2), 2, 5, 2, 2, 1, '1/3')]
+diagram 5 1 3 (1, 1, 1) size 3 blocks []
+diagram 5 1 3 (3, 1, -1) size 3 blocks [((4, 1), 3, 4, 3, 3, 1, '1/2'), ((3, 2), 3, 5, 3, 3, 3, '1/15')]
+diagram 5 1 3 (3, 0, 0) size 4 blocks [((4, 1), 4, 4, 4, 4, 5, '1/18')]
+diagram 5 1 3 (2, 1, 0) size 8 blocks [((3, 2), 8, 5, 5, 5, 5, '2/75')]
+checked 5 1 3 nonzero 7 secs 0.13
+diagram 5 2 2 (3, -2) size 1 blocks [((5, 0), 1, 1, 1, 1, 1, '1')]
+diagram 5 2 2 (2, -1) size 4 blocks [((4, 1), 4, 4, 4, 4, 1, '1')]
+diagram 5 2 2 (1, 0) size 5 blocks [((3, 2), 5, 5, 5, 5, 1, '1')]
+checked 5 2 2 nonzero 3 secs 0.15
+diagram 5 2 3 (3, -1, -1) size 1 blocks [((4, 1), 1, 4, 1, 2, 5, '1/16')]
+diagram 5 2 3 (3, 0, -2) size 1 blocks [((5, 0), 1, 1, 1, 1, 1, '1'), ((4, 1), 1, 4, 1, 2, 1, '5/8'), ((3, 2), 1, 5, 1, 1, 1, '2/15')]
+diagram 5 2 3 (2, 1, -2) size 2 blocks [((4, 1), 2, 4, 2, 2, 1, '1/3'), ((3, 2), 2, 5, 2, 4, 3, '1/90')]
+diagram 5 2 3 (1, 1, -1) size 5 blocks [((3, 2), 5, 5, 4, 6, 15, '1/1200')]
+diagram 5 2 3 (1, 0, 0) size 6 blocks [((3, 2), 6, 5, 5, 5, 5, '3/400')]
+diagram 5 2 3 (2, 0, -1) size 6 blocks [((4, 1), 6, 4, 4, 7, 75, '1/7200'), ((3, 2), 6, 5, 5, 8, 15, '1/600')]
+checked 5 2 3 nonzero 10 secs 0.18
+2 4 labels (2, 2, 2, 2, 2) size (3125, 238) nonzero 242191 36307 max 7972934505642 3888 sec 0.418 total 1.51
+2 4 labels (2, 2, 2, 2, 1) size (2500, 186) nonzero 192018 27708 max 29523802095360 7776 sec 0.277 total 3.01
+2 4 labels (2, 2, 2, 2, 0) size (625, 45) nonzero 8048 2529 max 1560 324 sec 0.032 total 3.26
+2 4 labels (1, 2, 2, 2, 2) size (2500, 197) nonzero 135572 27178 max 20940482880 19440 sec 0.291 total 3.66
+2 4 labels (1, 2, 2, 2, 1) size (2000, 156) nonzero 109970 20544 max 41275615680 97200 sec 0.138 total 5.43
+2 4 labels (1, 2, 2, 2, 0) size (500, 38) nonzero 4116 1960 max 18900 1620 sec 0.016 total 5.6
+2 4 labels (1, 1, 2, 2, 2) size (2000, 162) nonzero 88013 15706 max 7200000 14580 sec 0.141 total 5.82
+2 4 labels (1, 1, 2, 2, 1) size (1600, 130) nonzero 34304 12184 max 7678800 21870 sec 0.09 total 6.73
+2 4 labels (1, 1, 2, 2, 0) size (400, 33) nonzero 2600 1201 max 34560 3240 sec 0.011 total 6.78
+2 4 labels (1, 1, 1, 2, 2) size (1600, 133) nonzero 38352 9990 max 3697200 14580 sec 0.097 total 6.95
+2 4 labels (1, 1, 1, 2, 1) size (1280, 109) nonzero 19119 8218 max 1913760 29160 sec 0.061 total 7.79
+2 4 labels (1, 1, 1, 2, 0) size (320, 28) nonzero 1758 863 max 252000 900 sec 0.008 total 7.82
+2 4 labels (1, 1, 1, 1, 2) size (1280, 110) nonzero 16850 7514 max 5181120 58320 sec 0.063 total 7.9
+2 4 labels (1, 1, 1, 1, 1) size (1024, 94) nonzero 14289 6774 max 13824000 291600 sec 0.293 total 8.4
+2 4 labels (1, 1, 1, 1, 0) size (256, 26) nonzero 2113 797 max 244800 29160 sec 0.006 total 8.41
+2 4 labels (0, 2, 2, 2, 2) size (625, 53) nonzero 2293 1353 max 109 72 sec 0.004 total 8.42
+2 4 labels (0, 2, 2, 2, 1) size (500, 42) nonzero 1823 1061 max 283 144 sec 0.004 total 8.43
+2 4 labels (0, 2, 2, 2, 0) size (125, 11) nonzero 191 122 max 56 18 sec 0.001 total 8.43
+2 4 labels (0, 1, 2, 2, 2) size (500, 42) nonzero 1823 1053 max 283 180 sec 0.003 total 8.44
+2 4 labels (0, 1, 2, 2, 1) size (400, 35) nonzero 1520 866 max 1800 800 sec 0.004 total 8.44
+2 4 labels (0, 1, 2, 2, 0) size (100, 9) nonzero 165 104 max 130 60 sec 0.001 total 8.45
+2 4 labels (0, 1, 1, 2, 2) size (400, 35) nonzero 1520 760 max 1800 800 sec 0.003 total 8.45
+2 4 labels (0, 1, 1, 2, 1) size (320, 29) nonzero 1334 690 max 8000 900 sec 0.003 total 8.46
+2 4 labels (0, 1, 1, 2, 0) size (80, 8) nonzero 148 90 max 238 200 sec 0.001 total 8.46
+2 4 labels (0, 1, 1, 1, 2) size (320, 29) nonzero 1334 673 max 8000 900 sec 0.003 total 8.46
+2 4 labels (0, 1, 1, 1, 1) size (256, 27) nonzero 1243 599 max 20000 3200 sec 0.003 total 8.48
+2 4 labels (0, 1, 1, 1, 0) size (64, 8) nonzero 144 79 max 2080 200 sec 0.001 total 8.48
+2 4 labels (0, 0, 2, 2, 2) size (125, 11) nonzero 191 122 max 56 18 sec 0.001 total 8.48
+2 4 labels (0, 0, 2, 2, 1) size (100, 9) nonzero 165 98 max 130 48 sec 0.0 total 8.48
+2 4 labels (0, 0, 2, 2, 0) size (25, 3) nonzero 20 13 max 20 8 sec 0.0 total 8.49
+2 4 labels (0, 0, 1, 2, 2) size (100, 9) nonzero 165 104 max 130 60 sec 0.001 total 8.49
+2 4 labels (0, 0, 1, 2, 1) size (80, 8) nonzero 148 95 max 238 200 sec 0.0 total 8.49
+2 4 labels (0, 0, 1, 2, 0) size (20, 2) nonzero 18 13 max 14 10 sec 0.0 total 8.49
+2 4 labels (0, 0, 1, 1, 2) size (80, 8) nonzero 148 90 max 238 200 sec 0.0 total 8.49
+2 4 labels (0, 0, 1, 1, 1) size (64, 8) nonzero 144 79 max 2080 200 sec 0.001 total 8.5
+2 4 labels (0, 0, 1, 1, 0) size (16, 3) nonzero 19 12 max 136 50 sec 0.0 total 8.5
+2 4 labels (0, 0, 0, 2, 2) size (25, 3) nonzero 20 13 max 20 8 sec 0.001 total 8.5
+2 4 labels (0, 0, 0, 2, 1) size (20, 2) nonzero 18 14 max 14 10 sec 0.0 total 8.5
+2 4 labels (0, 0, 0, 2, 0) size (5, 1) nonzero 3 3 max 2 2 sec 0.0 total 8.5
+2 4 labels (0, 0, 0, 1, 2) size (20, 2) nonzero 18 13 max 14 10 sec 0.0 total 8.5
+2 4 labels (0, 0, 0, 1, 1) size (16, 3) nonzero 19 12 max 136 50 sec 0.0 total 8.51
+2 4 labels (0, 0, 0, 1, 0) size (4, 1) nonzero 3 3 max 10 10 sec 0.0 total 8.51
+2 4 labels (0, 0, 0, 0, 2) size (5, 1) nonzero 3 3 max 2 2 sec 0.0 total 8.51
+2 4 labels (0, 0, 0, 0, 1) size (4, 1) nonzero 3 3 max 10 10 sec 0.0 total 8.51
+2 4 labels (0, 0, 0, 0, 0) size (1, 1) nonzero 1 1 max 1 1 sec 0.0 total 8.51
+2 3 labels (2, 2, 2, 2) size (625, 42) nonzero 8969 2507 max 45864 108 sec 0.035 total 0.19
+2 3 labels (2, 2, 2, 1) size (500, 31) nonzero 6140 1836 max 872946 480 sec 0.015 total 0.23
+2 3 labels (2, 2, 2, 0) size (125, 7) nonzero 381 146 max 612 36 sec 0.001 total 0.24
+2 3 labels (1, 2, 2, 2) size (500, 36) nonzero 5034 1959 max 194940 1080 sec 0.017 total 0.26
+2 3 labels (1, 2, 2, 1) size (400, 29) nonzero 3372 1447 max 498750 8100 sec 0.01 total 0.29
+2 3 labels (1, 2, 2, 0) size (100, 7) nonzero 187 138 max 740 270 sec 0.001 total 0.3
+2 3 labels (1, 1, 2, 2) size (400, 32) nonzero 2523 1236 max 68670 1080 sec 0.009 total 0.31
+2 3 labels (1, 1, 2, 1) size (320, 26) nonzero 2132 1010 max 882000 4050 sec 0.009 total 0.34
+2 3 labels (1, 1, 2, 0) size (80, 7) nonzero 190 120 max 662 270 sec 0.001 total 0.35
+2 3 labels (1, 1, 1, 2) size (320, 27) nonzero 1858 931 max 1764000 1620 sec 0.007 total 0.36
+2 3 labels (1, 1, 1, 1) size (256, 25) nonzero 1859 875 max 48960 9720 sec 0.006 total 0.38
+2 3 labels (1, 1, 1, 0) size (64, 7) nonzero 194 103 max 10440 540 sec 0.001 total 0.38
+2 3 labels (0, 2, 2, 2) size (125, 11) nonzero 191 122 max 56 18 sec 0.001 total 0.38
+2 3 labels (0, 2, 2, 1) size (100, 9) nonzero 165 98 max 130 48 sec 0.001 total 0.39
+2 3 labels (0, 2, 2, 0) size (25, 3) nonzero 20 13 max 20 8 sec 0.0 total 0.39
+2 3 labels (0, 1, 2, 2) size (100, 9) nonzero 165 104 max 130 60 sec 0.001 total 0.39
+2 3 labels (0, 1, 2, 1) size (80, 8) nonzero 148 95 max 238 200 sec 0.0 total 0.39
+2 3 labels (0, 1, 2, 0) size (20, 2) nonzero 18 13 max 14 10 sec 0.0 total 0.39
+2 3 labels (0, 1, 1, 2) size (80, 8) nonzero 148 90 max 238 200 sec 0.001 total 0.4
+2 3 labels (0, 1, 1, 1) size (64, 8) nonzero 144 79 max 2080 200 sec 0.001 total 0.4
+2 3 labels (0, 1, 1, 0) size (16, 3) nonzero 19 12 max 136 50 sec 0.0 total 0.4
+2 3 labels (0, 0, 2, 2) size (25, 3) nonzero 20 13 max 20 8 sec 0.001 total 0.4
+2 3 labels (0, 0, 2, 1) size (20, 2) nonzero 18 14 max 14 10 sec 0.001 total 0.4
+2 3 labels (0, 0, 2, 0) size (5, 1) nonzero 3 3 max 2 2 sec 0.0 total 0.41
+2 3 labels (0, 0, 1, 2) size (20, 2) nonzero 18 13 max 14 10 sec 0.0 total 0.41
+2 3 labels (0, 0, 1, 1) size (16, 3) nonzero 19 12 max 136 50 sec 0.0 total 0.41
+2 3 labels (0, 0, 1, 0) size (4, 1) nonzero 3 3 max 10 10 sec 0.0 total 0.41
+2 3 labels (0, 0, 0, 2) size (5, 1) nonzero 3 3 max 2 2 sec 0.0 total 0.41
+2 3 labels (0, 0, 0, 1) size (4, 1) nonzero 3 3 max 10 10 sec 0.0 total 0.41
+2 3 labels (0, 0, 0, 0) size (1, 1) nonzero 1 1 max 1 1 sec 0.0 total 0.41
+2 2 labels (2, 2, 2) size (125, 6) nonzero 331 147 max 360 48 sec 0.001 total 0.0
+2 2 labels (2, 2, 1) size (100, 4) nonzero 139 94 max 270 108 sec 0.001 total 0.01
+2 2 labels (2, 2, 0) size (25, 1) nonzero 5 5 max 18 18 sec 0.0 total 0.01
+2 2 labels (1, 2, 2) size (100, 6) nonzero 214 123 max 765 90 sec 0.001 total 0.01
+2 2 labels (1, 2, 1) size (80, 5) nonzero 107 92 max 360 200 sec 0.001 total 0.02
+2 2 labels (1, 2, 0) size (20, 1) nonzero 6 6 max 10 10 sec 0.0 total 0.02
+2 2 labels (1, 1, 2) size (80, 6) nonzero 152 101 max 1440 200 sec 0.001 total 0.02
+2 2 labels (1, 1, 1) size (64, 6) nonzero 138 86 max 1800 900 sec 0.001 total 0.04
+2 2 labels (1, 1, 0) size (16, 2) nonzero 18 12 max 1224 90 sec 0.0 total 0.05
+2 2 labels (0, 2, 2) size (25, 3) nonzero 20 13 max 20 8 sec 0.0 total 0.05
+2 2 labels (0, 2, 1) size (20, 2) nonzero 18 14 max 14 10 sec 0.0 total 0.06
+2 2 labels (0, 2, 0) size (5, 1) nonzero 3 3 max 2 2 sec 0.0 total 0.06
+2 2 labels (0, 1, 2) size (20, 2) nonzero 18 13 max 14 10 sec 0.0 total 0.06
+2 2 labels (0, 1, 1) size (16, 3) nonzero 19 12 max 136 50 sec 0.0 total 0.06
+2 2 labels (0, 1, 0) size (4, 1) nonzero 3 3 max 10 10 sec 0.001 total 0.06
+2 2 labels (0, 0, 2) size (5, 1) nonzero 3 3 max 2 2 sec 0.001 total 0.06
+2 2 labels (0, 0, 1) size (4, 1) nonzero 3 3 max 10 10 sec 0.0 total 0.06
+2 2 labels (0, 0, 0) size (1, 1) nonzero 1 1 max 1 1 sec 0.0 total 0.07
+2 1 labels (2, 2) size (25, 1) nonzero 5 5 max 6 6 sec 0.0 total 0.01
+2 1 labels (2, 1) size (20, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.01
+2 1 labels (2, 0) size (5, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.01
+2 1 labels (1, 2) size (20, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.02
+2 1 labels (1, 1) size (16, 1) nonzero 4 4 max 30 30 sec 0.0 total 0.02
+2 1 labels (1, 0) size (4, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.02
+2 1 labels (0, 2) size (5, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.02
+2 1 labels (0, 1) size (4, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.02
+2 1 labels (0, 0) size (1, 1) nonzero 1 1 max 1 1 sec 0.0 total 0.02
+3 4 labels (2, 2, 2, 2, 2) size (3125, 238) nonzero 281501 32496 max 2359837969506 27648 sec 0.496 total 4.64
+3 4 labels (2, 2, 2, 2, 1) size (2500, 186) nonzero 135700 14146 max 797428368 27648 sec 0.256 total 7.17
+3 4 labels (2, 2, 2, 2, 0) size (625, 45) nonzero 8977 1493 max 15336 360 sec 0.022 total 7.48
+3 4 labels (1, 2, 2, 2, 2) size (2500, 197) nonzero 112808 13382 max 56248560 17280 sec 0.227 total 7.84
+3 4 labels (1, 2, 2, 2, 1) size (2000, 156) nonzero 86874 6790 max 4332579300 5760 sec 0.161 total 11.06
+3 4 labels (1, 2, 2, 2, 0) size (500, 38) nonzero 5288 830 max 57780 1440 sec 0.011 total 11.17
+3 4 labels (1, 1, 2, 2, 2) size (2000, 162) nonzero 58952 6619 max 484200 4320 sec 0.131 total 11.41
+3 4 labels (1, 1, 2, 2, 1) size (1600, 130) nonzero 25318 3704 max 293760 8640 sec 0.074 total 12.32
+3 4 labels (1, 1, 2, 2, 0) size (400, 33) nonzero 1492 477 max 175500 720 sec 0.006 total 12.42
+3 4 labels (1, 1, 1, 2, 2) size (1600, 133) nonzero 19918 3624 max 118575 11520 sec 0.083 total 12.54
+3 4 labels (1, 1, 1, 2, 1) size (1280, 109) nonzero 5422 2118 max 54180 34560 sec 0.048 total 13.2
+3 4 labels (1, 1, 1, 2, 0) size (320, 28) nonzero 762 302 max 15500 2880 sec 0.004 total 13.27
+3 4 labels (1, 1, 1, 1, 2) size (1280, 110) nonzero 6314 2160 max 31500 34560 sec 0.046 total 13.35
+3 4 labels (1, 1, 1, 1, 1) size (1024, 94) nonzero 3874 1672 max 1994400 138240 sec 0.06 total 13.84
+3 4 labels (1, 1, 1, 1, 0) size (256, 26) nonzero 470 266 max 1500 11520 sec 0.003 total 13.88
+3 4 labels (0, 2, 2, 2, 2) size (625, 53) nonzero 3681 1245 max 153 45 sec 0.006 total 13.92
+3 4 labels (0, 2, 2, 2, 1) size (500, 42) nonzero 1582 722 max 135 72 sec 0.002 total 13.95
+3 4 labels (0, 2, 2, 2, 0) size (125, 11) nonzero 177 111 max 21 9 sec 0.001 total 14.0
+3 4 labels (0, 1, 2, 2, 2) size (500, 42) nonzero 1582 710 max 135 30 sec 0.002 total 14.03
+3 4 labels (0, 1, 2, 2, 1) size (400, 35) nonzero 794 427 max 225 60 sec 0.002 total 14.1
+3 4 labels (0, 1, 2, 2, 0) size (100, 9) nonzero 106 66 max 45 15 sec 0.001 total 14.12
+3 4 labels (0, 1, 1, 2, 2) size (400, 35) nonzero 794 419 max 225 60 sec 0.002 total 14.13
+3 4 labels (0, 1, 1, 2, 1) size (320, 29) nonzero 384 252 max 125 30 sec 0.001 total 14.16
+3 4 labels (0, 1, 1, 2, 0) size (80, 8) nonzero 50 39 max 21 15 sec 0.001 total 14.18
+3 4 labels (0, 1, 1, 1, 2) size (320, 29) nonzero 384 252 max 125 30 sec 0.001 total 14.2
+3 4 labels (0, 1, 1, 1, 1) size (256, 27) nonzero 280 176 max 375 125 sec 0.001 total 14.22
+3 4 labels (0, 1, 1, 1, 0) size (64, 8) nonzero 48 36 max 125 25 sec 0.001 total 14.24
+3 4 labels (0, 0, 2, 2, 2) size (125, 11) nonzero 177 111 max 21 9 sec 0.001 total 14.25
+3 4 labels (0, 0, 2, 2, 1) size (100, 9) nonzero 106 70 max 45 15 sec 0.001 total 14.27
+3 4 labels (0, 0, 2, 2, 0) size (25, 3) nonzero 17 11 max 15 6 sec 0.0 total 14.28
+3 4 labels (0, 0, 1, 2, 2) size (100, 9) nonzero 106 66 max 45 15 sec 0.0 total 14.28
+3 4 labels (0, 0, 1, 2, 1) size (80, 8) nonzero 50 39 max 21 15 sec 0.0 total 14.28
+3 4 labels (0, 0, 1, 2, 0) size (20, 2) nonzero 6 6 max 5 5 sec 0.0 total 14.28
+3 4 labels (0, 0, 1, 1, 2) size (80, 8) nonzero 50 39 max 21 15 sec 0.0 total 14.28
+3 4 labels (0, 0, 1, 1, 1) size (64, 8) nonzero 48 36 max 125 25 sec 0.0 total 14.28
+3 4 labels (0, 0, 1, 1, 0) size (16, 3) nonzero 10 7 max 17 5 sec 0.0 total 14.29
+3 4 labels (0, 0, 0, 2, 2) size (25, 3) nonzero 17 11 max 15 6 sec 0.001 total 14.29
+3 4 labels (0, 0, 0, 2, 1) size (20, 2) nonzero 6 6 max 5 5 sec 0.0 total 14.29
+3 4 labels (0, 0, 0, 2, 0) size (5, 1) nonzero 1 1 max 1 1 sec 0.0 total 14.29
+3 4 labels (0, 0, 0, 1, 2) size (20, 2) nonzero 6 6 max 5 5 sec 0.0 total 14.29
+3 4 labels (0, 0, 0, 1, 1) size (16, 3) nonzero 10 7 max 17 5 sec 0.0 total 14.29
+3 4 labels (0, 0, 0, 1, 0) size (4, 1) nonzero 2 2 max 5 5 sec 0.0 total 14.3
+3 4 labels (0, 0, 0, 0, 2) size (5, 1) nonzero 1 1 max 1 1 sec 0.0 total 14.3
+3 4 labels (0, 0, 0, 0, 1) size (4, 1) nonzero 2 2 max 5 5 sec 0.0 total 14.3
+3 4 labels (0, 0, 0, 0, 0) size (1, 1) nonzero 1 1 max 1 1 sec 0.0 total 14.3
+3 3 labels (2, 2, 2, 2) size (625, 42) nonzero 10079 2078 max 34074 720 sec 0.024 total 0.31
+3 3 labels (2, 2, 2, 1) size (500, 31) nonzero 4006 1036 max 3276 576 sec 0.008 total 0.43
+3 3 labels (2, 2, 2, 0) size (125, 7) nonzero 211 129 max 30 36 sec 0.001 total 0.44
+3 3 labels (1, 2, 2, 2) size (500, 36) nonzero 5266 984 max 42750 720 sec 0.013 total 0.46
+3 3 labels (1, 2, 2, 1) size (400, 29) nonzero 2062 571 max 51120 1800 sec 0.007 total 0.53
+3 3 labels (1, 2, 2, 0) size (100, 7) nonzero 226 74 max 180 180 sec 0.001 total 0.54
+3 3 labels (1, 1, 2, 2) size (400, 32) nonzero 1746 567 max 66420 1440 sec 0.007 total 0.55
+3 3 labels (1, 1, 2, 1) size (320, 26) nonzero 1156 333 max 21600 1440 sec 0.004 total 0.6
+3 3 labels (1, 1, 2, 0) size (80, 7) nonzero 88 45 max 612 120 sec 0.001 total 0.61
+3 3 labels (1, 1, 1, 2) size (320, 27) nonzero 1066 352 max 2880 1440 sec 0.004 total 0.61
+3 3 labels (1, 1, 1, 1) size (256, 25) nonzero 576 285 max 4500 5760 sec 0.003 total 0.64
+3 3 labels (1, 1, 1, 0) size (64, 7) nonzero 72 51 max 3000 480 sec 0.001 total 0.66
+3 3 labels (0, 2, 2, 2) size (125, 11) nonzero 177 111 max 21 9 sec 0.001 total 0.67
+3 3 labels (0, 2, 2, 1) size (100, 9) nonzero 106 70 max 45 15 sec 0.001 total 0.67
+3 3 labels (0, 2, 2, 0) size (25, 3) nonzero 17 11 max 15 6 sec 0.0 total 0.67
+3 3 labels (0, 1, 2, 2) size (100, 9) nonzero 106 66 max 45 15 sec 0.001 total 0.67
+3 3 labels (0, 1, 2, 1) size (80, 8) nonzero 50 39 max 21 15 sec 0.001 total 0.68
+3 3 labels (0, 1, 2, 0) size (20, 2) nonzero 6 6 max 5 5 sec 0.0 total 0.68
+3 3 labels (0, 1, 1, 2) size (80, 8) nonzero 50 39 max 21 15 sec 0.0 total 0.68
+3 3 labels (0, 1, 1, 1) size (64, 8) nonzero 48 36 max 125 25 sec 0.0 total 0.68
+3 3 labels (0, 1, 1, 0) size (16, 3) nonzero 10 7 max 17 5 sec 0.001 total 0.68
+3 3 labels (0, 0, 2, 2) size (25, 3) nonzero 17 11 max 15 6 sec 0.001 total 0.69
+3 3 labels (0, 0, 2, 1) size (20, 2) nonzero 6 6 max 5 5 sec 0.0 total 0.69
+3 3 labels (0, 0, 2, 0) size (5, 1) nonzero 1 1 max 1 1 sec 0.0 total 0.69
+3 3 labels (0, 0, 1, 2) size (20, 2) nonzero 6 6 max 5 5 sec 0.0 total 0.69
+3 3 labels (0, 0, 1, 1) size (16, 3) nonzero 10 7 max 17 5 sec 0.0 total 0.69
+3 3 labels (0, 0, 1, 0) size (4, 1) nonzero 2 2 max 5 5 sec 0.0 total 0.69
+3 3 labels (0, 0, 0, 2) size (5, 1) nonzero 1 1 max 1 1 sec 0.0 total 0.7
+3 3 labels (0, 0, 0, 1) size (4, 1) nonzero 2 2 max 5 5 sec 0.0 total 0.7
+3 3 labels (0, 0, 0, 0) size (1, 1) nonzero 1 1 max 1 1 sec 0.0 total 0.7
+3 2 labels (2, 2, 2) size (125, 6) nonzero 189 108 max 18 36 sec 0.001 total 0.01
+3 2 labels (2, 2, 1) size (100, 4) nonzero 84 64 max 120 60 sec 0.0 total 0.02
+3 2 labels (2, 2, 0) size (25, 1) nonzero 7 7 max 12 12 sec 0.0 total 0.03
+3 2 labels (1, 2, 2) size (100, 6) nonzero 138 72 max 150 90 sec 0.0 total 0.04
+3 2 labels (1, 2, 1) size (80, 5) nonzero 112 48 max 300 120 sec 0.0 total 0.04
+3 2 labels (1, 2, 0) size (20, 1) nonzero 6 6 max 60 60 sec 0.0 total 0.04
+3 2 labels (1, 1, 2) size (80, 6) nonzero 122 51 max 153 60 sec 0.0 total 0.05
+3 2 labels (1, 1, 1) size (64, 6) nonzero 58 45 max 1500 300 sec 0.0 total 0.05
+3 2 labels (1, 1, 0) size (16, 2) nonzero 9 7 max 204 60 sec 0.0 total 0.05
+3 2 labels (0, 2, 2) size (25, 3) nonzero 17 11 max 15 6 sec 0.001 total 0.06
+3 2 labels (0, 2, 1) size (20, 2) nonzero 6 6 max 5 5 sec 0.001 total 0.06
+3 2 labels (0, 2, 0) size (5, 1) nonzero 1 1 max 1 1 sec 0.0 total 0.06
+3 2 labels (0, 1, 2) size (20, 2) nonzero 6 6 max 5 5 sec 0.0 total 0.06
+3 2 labels (0, 1, 1) size (16, 3) nonzero 10 7 max 17 5 sec 0.001 total 0.06
+3 2 labels (0, 1, 0) size (4, 1) nonzero 2 2 max 5 5 sec 0.0 total 0.06
+3 2 labels (0, 0, 2) size (5, 1) nonzero 1 1 max 1 1 sec 0.0 total 0.07
+3 2 labels (0, 0, 1) size (4, 1) nonzero 2 2 max 5 5 sec 0.0 total 0.07
+3 2 labels (0, 0, 0) size (1, 1) nonzero 1 1 max 1 1 sec 0.0 total 0.07
+3 1 labels (2, 2) size (25, 1) nonzero 5 5 max 6 6 sec 0.0 total 0.0
+3 1 labels (2, 1) size (20, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.0
+3 1 labels (2, 0) size (5, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.0
+3 1 labels (1, 2) size (20, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.0
+3 1 labels (1, 1) size (16, 1) nonzero 4 4 max 30 30 sec 0.0 total 0.0
+3 1 labels (1, 0) size (4, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.0
+3 1 labels (0, 2) size (5, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.01
+3 1 labels (0, 1) size (4, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.01
+3 1 labels (0, 0) size (1, 1) nonzero 1 1 max 1 1 sec 0.001 total 0.01
+4 4 labels (2, 2, 2, 2, 2) size (3125, 122) nonzero 49531 12589 max 20520 648 sec 0.15 total 2.66
+4 4 labels (2, 2, 2, 2, 1) size (2500, 97) nonzero 46689 8201 max 84240 648 sec 0.792 total 6.58
+4 4 labels (2, 2, 2, 2, 0) size (625, 24) nonzero 1580 624 max 135 324 sec 0.007 total 6.94
+4 4 labels (1, 2, 2, 2, 2) size (2500, 101) nonzero 28085 5730 max 31320 2160 sec 0.126 total 7.09
+4 4 labels (1, 2, 2, 2, 1) size (2000, 80) nonzero 15625 4060 max 48510 2160 sec 0.196 total 9.7
+4 4 labels (1, 2, 2, 2, 0) size (500, 20) nonzero 823 405 max 180 180 sec 0.004 total 9.81
+4 4 labels (1, 1, 2, 2, 2) size (2000, 82) nonzero 8636 3471 max 4860 5400 sec 0.102 total 9.97
+4 4 labels (1, 1, 2, 2, 1) size (1600, 67) nonzero 6752 2342 max 4275 10800 sec 0.081 total 11.99
+4 4 labels (1, 1, 2, 2, 0) size (400, 17) nonzero 753 253 max 6525 1800 sec 0.003 total 12.02
+4 4 labels (1, 1, 1, 2, 2) size (1600, 68) nonzero 3685 2062 max 3060 54000 sec 0.066 total 12.1
+4 4 labels (1, 1, 1, 2, 1) size (1280, 56) nonzero 3895 1515 max 1890 27000 sec 0.03 total 13.47
+4 4 labels (1, 1, 1, 2, 0) size (320, 15) nonzero 262 160 max 87 12 sec 0.002 total 13.52
+4 4 labels (1, 1, 1, 1, 2) size (1280, 56) nonzero 3720 1506 max 1890 13500 sec 0.013 total 13.54
+4 4 labels (1, 1, 1, 1, 1) size (1024, 50) nonzero 2590 1118 max 9450 202500 sec 0.029 total 14.44
+4 4 labels (1, 1, 1, 1, 0) size (256, 14) nonzero 250 136 max 3375 22500 sec 0.002 total 14.49
+4 4 labels (0, 2, 2, 2, 2) size (625, 27) nonzero 534 354 max 45 36 sec 0.002 total 14.49
+4 4 labels (0, 2, 2, 2, 1) size (500, 21) nonzero 423 273 max 87 18 sec 0.001 total 14.5
+4 4 labels (0, 2, 2, 2, 0) size (125, 5) nonzero 39 39 max 6 6 sec 0.001 total 14.51
+4 4 labels (0, 1, 2, 2, 2) size (500, 21) nonzero 423 273 max 87 18 sec 0.001 total 14.52
+4 4 labels (0, 1, 2, 2, 1) size (400, 18) nonzero 325 207 max 261 36 sec 0.001 total 14.53
+4 4 labels (0, 1, 2, 2, 0) size (100, 5) nonzero 32 32 max 6 6 sec 0.0 total 14.54
+4 4 labels (0, 1, 1, 2, 2) size (400, 18) nonzero 325 217 max 261 36 sec 0.001 total 14.55
+4 4 labels (0, 1, 1, 2, 1) size (320, 15) nonzero 262 160 max 87 12 sec 0.001 total 14.56
+4 4 labels (0, 1, 1, 2, 0) size (80, 4) nonzero 25 25 max 6 6 sec 0.002 total 14.57
+4 4 labels (0, 1, 1, 1, 2) size (320, 15) nonzero 262 160 max 87 12 sec 0.001 total 14.57
+4 4 labels (0, 1, 1, 1, 1) size (256, 15) nonzero 211 125 max 135 36 sec 0.001 total 14.58
+4 4 labels (0, 1, 1, 1, 0) size (64, 5) nonzero 21 21 max 6 6 sec 0.001 total 14.59
+4 4 labels (0, 0, 2, 2, 2) size (125, 5) nonzero 39 39 max 6 6 sec 0.001 total 14.59
+4 4 labels (0, 0, 2, 2, 1) size (100, 5) nonzero 32 32 max 6 6 sec 0.0 total 14.6
+4 4 labels (0, 0, 2, 2, 0) size (25, 2) nonzero 5 5 max 6 6 sec 0.001 total 14.6
+4 4 labels (0, 0, 1, 2, 2) size (100, 5) nonzero 32 32 max 6 6 sec 0.0 total 14.61
+4 4 labels (0, 0, 1, 2, 1) size (80, 4) nonzero 25 25 max 6 6 sec 0.001 total 14.61
+4 4 labels (0, 0, 1, 2, 0) size (20, 1) nonzero 3 3 max 2 2 sec 0.0 total 14.62
+4 4 labels (0, 0, 1, 1, 2) size (80, 4) nonzero 25 25 max 6 6 sec 0.001 total 14.63
+4 4 labels (0, 0, 1, 1, 1) size (64, 5) nonzero 21 21 max 6 6 sec 0.001 total 14.64
+4 4 labels (0, 0, 1, 1, 0) size (16, 2) nonzero 4 4 max 6 6 sec 0.0 total 14.65
+4 4 labels (0, 0, 0, 2, 2) size (25, 2) nonzero 5 5 max 6 6 sec 0.001 total 14.65
+4 4 labels (0, 0, 0, 2, 1) size (20, 1) nonzero 3 3 max 2 2 sec 0.0 total 14.65
+4 4 labels (0, 0, 0, 2, 0) size (5, 0) nonzero 0 0 max 0 0 sec 0.0 total 14.71
+4 4 labels (0, 0, 0, 1, 2) size (20, 1) nonzero 3 3 max 2 2 sec 0.001 total 14.71
+4 4 labels (0, 0, 0, 1, 1) size (16, 2) nonzero 4 4 max 6 6 sec 0.001 total 14.72
+4 4 labels (0, 0, 0, 1, 0) size (4, 1) nonzero 1 1 max 1 1 sec 0.0 total 14.72
+4 4 labels (0, 0, 0, 0, 2) size (5, 0) nonzero 0 0 max 0 0 sec 0.0 total 14.73
+4 4 labels (0, 0, 0, 0, 1) size (4, 1) nonzero 1 1 max 1 1 sec 0.0 total 14.73
+4 4 labels (0, 0, 0, 0, 0) size (1, 1) nonzero 1 1 max 1 1 sec 0.0 total 14.73
+4 3 labels (2, 2, 2, 2) size (625, 23) nonzero 1620 729 max 270 108 sec 0.005 total 0.26
+4 3 labels (2, 2, 2, 1) size (500, 17) nonzero 1629 520 max 810 36 sec 0.004 total 0.41
+4 3 labels (2, 2, 2, 0) size (125, 4) nonzero 63 72 max 9 18 sec 0.0 total 0.5
+4 3 labels (1, 2, 2, 2) size (500, 19) nonzero 983 522 max 288 90 sec 0.004 total 0.52
+4 3 labels (1, 2, 2, 1) size (400, 16) nonzero 776 304 max 4050 180 sec 0.003 total 0.54
+4 3 labels (1, 2, 2, 0) size (100, 4) nonzero 38 41 max 30 60 sec 0.001 total 0.54
+4 3 labels (1, 1, 2, 2) size (400, 17) nonzero 753 253 max 6525 1800 sec 0.003 total 0.55
+4 3 labels (1, 1, 2, 1) size (320, 14) nonzero 466 178 max 2100 300 sec 0.001 total 0.58
+4 3 labels (1, 1, 2, 0) size (80, 4) nonzero 25 25 max 6 6 sec 0.001 total 0.59
+4 3 labels (1, 1, 1, 2) size (320, 14) nonzero 408 178 max 1050 300 sec 0.001 total 0.59
+4 3 labels (1, 1, 1, 1) size (256, 14) nonzero 250 136 max 675 4500 sec 0.002 total 0.62
+4 3 labels (1, 1, 1, 0) size (64, 4) nonzero 54 24 max 750 750 sec 0.0 total 0.63
+4 3 labels (0, 2, 2, 2) size (125, 5) nonzero 39 39 max 6 6 sec 0.0 total 0.63
+4 3 labels (0, 2, 2, 1) size (100, 5) nonzero 32 32 max 6 6 sec 0.0 total 0.63
+4 3 labels (0, 2, 2, 0) size (25, 2) nonzero 5 5 max 6 6 sec 0.0 total 0.63
+4 3 labels (0, 1, 2, 2) size (100, 5) nonzero 32 32 max 6 6 sec 0.0 total 0.63
+4 3 labels (0, 1, 2, 1) size (80, 4) nonzero 25 25 max 6 6 sec 0.0 total 0.63
+4 3 labels (0, 1, 2, 0) size (20, 1) nonzero 3 3 max 2 2 sec 0.0 total 0.64
+4 3 labels (0, 1, 1, 2) size (80, 4) nonzero 25 25 max 6 6 sec 0.0 total 0.64
+4 3 labels (0, 1, 1, 1) size (64, 5) nonzero 21 21 max 6 6 sec 0.0 total 0.64
+4 3 labels (0, 1, 1, 0) size (16, 2) nonzero 4 4 max 6 6 sec 0.0 total 0.64
+4 3 labels (0, 0, 2, 2) size (25, 2) nonzero 5 5 max 6 6 sec 0.0 total 0.64
+4 3 labels (0, 0, 2, 1) size (20, 1) nonzero 3 3 max 2 2 sec 0.0 total 0.64
+4 3 labels (0, 0, 2, 0) size (5, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.65
+4 3 labels (0, 0, 1, 2) size (20, 1) nonzero 3 3 max 2 2 sec 0.0 total 0.65
+4 3 labels (0, 0, 1, 1) size (16, 2) nonzero 4 4 max 6 6 sec 0.0 total 0.65
+4 3 labels (0, 0, 1, 0) size (4, 1) nonzero 1 1 max 1 1 sec 0.0 total 0.65
+4 3 labels (0, 0, 0, 2) size (5, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.65
+4 3 labels (0, 0, 0, 1) size (4, 1) nonzero 1 1 max 1 1 sec 0.0 total 0.65
+4 3 labels (0, 0, 0, 0) size (1, 1) nonzero 1 1 max 1 1 sec 0.0 total 0.65
+4 2 labels (2, 2, 2) size (125, 3) nonzero 51 66 max 9 9 sec 0.0 total 0.0
+4 2 labels (2, 2, 1) size (100, 3) nonzero 42 49 max 27 36 sec 0.0 total 0.01
+4 2 labels (2, 2, 0) size (25, 1) nonzero 5 5 max 18 18 sec 0.0 total 0.06
+4 2 labels (1, 2, 2) size (100, 4) nonzero 38 41 max 30 60 sec 0.0 total 0.07
+4 2 labels (1, 2, 1) size (80, 3) nonzero 36 28 max 60 60 sec 0.0 total 0.08
+4 2 labels (1, 2, 0) size (20, 1) nonzero 3 3 max 2 2 sec 0.0 total 0.11
+4 2 labels (1, 1, 2) size (80, 3) nonzero 36 28 max 30 30 sec 0.0 total 0.12
+4 2 labels (1, 1, 1) size (64, 4) nonzero 54 24 max 150 150 sec 0.0 total 0.14
+4 2 labels (1, 1, 0) size (16, 1) nonzero 4 4 max 150 150 sec 0.0 total 0.16
+4 2 labels (0, 2, 2) size (25, 2) nonzero 5 5 max 6 6 sec 0.001 total 0.17
+4 2 labels (0, 2, 1) size (20, 1) nonzero 3 3 max 2 2 sec 0.001 total 0.17
+4 2 labels (0, 2, 0) size (5, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.19
+4 2 labels (0, 1, 2) size (20, 1) nonzero 3 3 max 2 2 sec 0.001 total 0.2
+4 2 labels (0, 1, 1) size (16, 2) nonzero 4 4 max 6 6 sec 0.001 total 0.2
+4 2 labels (0, 1, 0) size (4, 1) nonzero 1 1 max 1 1 sec 0.0 total 0.21
+4 2 labels (0, 0, 2) size (5, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.22
+4 2 labels (0, 0, 1) size (4, 1) nonzero 1 1 max 1 1 sec 0.001 total 0.23
+4 2 labels (0, 0, 0) size (1, 1) nonzero 1 1 max 1 1 sec 0.001 total 0.25
+4 1 labels (2, 2) size (25, 1) nonzero 5 5 max 6 6 sec 0.001 total 0.0
+4 1 labels (2, 1) size (20, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.03
+4 1 labels (2, 0) size (5, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.04
+4 1 labels (1, 2) size (20, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.06
+4 1 labels (1, 1) size (16, 1) nonzero 4 4 max 30 30 sec 0.001 total 0.07
+4 1 labels (1, 0) size (4, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.08
+4 1 labels (0, 2) size (5, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.08
+4 1 labels (0, 1) size (4, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.1
+4 1 labels (0, 0) size (1, 1) nonzero 1 1 max 1 1 sec 0.001 total 0.11
+5 4 labels (2, 2, 2, 2, 2) size (3125, 26) nonzero 31333 20682 max 648 486 sec 0.093 total 0.98
+5 4 labels (2, 2, 2, 2, 1) size (2500, 21) nonzero 22622 14179 max 4599 3600 sec 0.067 total 1.21
+5 4 labels (2, 2, 2, 2, 0) size (625, 6) nonzero 1440 746 max 477 504 sec 0.002 total 1.26
+5 4 labels (1, 2, 2, 2, 2) size (2500, 21) nonzero 22622 15557 max 4599 3240 sec 0.077 total 1.34
+5 4 labels (1, 2, 2, 2, 1) size (2000, 17) nonzero 14754 9693 max 9900 12600 sec 0.038 total 1.46
+5 4 labels (1, 2, 2, 2, 0) size (500, 4) nonzero 782 608 max 180 450 sec 0.001 total 1.49
+5 4 labels (1, 1, 2, 2, 2) size (2000, 17) nonzero 14754 9591 max 9900 10800 sec 0.036 total 1.53
+5 4 labels (1, 1, 2, 2, 1) size (1600, 14) nonzero 9662 5757 max 21564 36000 sec 0.02 total 1.61
+5 4 labels (1, 1, 2, 2, 0) size (400, 4) nonzero 648 383 max 1638 3600 sec 0.001 total 1.65
+5 4 labels (1, 1, 1, 2, 2) size (1600, 14) nonzero 9662 5683 max 21564 72900 sec 0.019 total 1.68
+5 4 labels (1, 1, 1, 2, 1) size (1280, 12) nonzero 6297 3930 max 9000 8100 sec 0.015 total 1.74
+5 4 labels (1, 1, 1, 2, 0) size (320, 3) nonzero 298 239 max 120 60 sec 0.001 total 1.75
+5 4 labels (1, 1, 1, 1, 2) size (1280, 12) nonzero 6297 3730 max 9000 8100 sec 0.014 total 1.77
+5 4 labels (1, 1, 1, 1, 1) size (1024, 11) nonzero 4873 2351 max 270000 81000 sec 0.01 total 1.81
+5 4 labels (1, 1, 1, 1, 0) size (256, 4) nonzero 400 156 max 16200 1500 sec 0.001 total 1.82
+5 4 labels (0, 2, 2, 2, 2) size (625, 6) nonzero 1440 746 max 477 504 sec 0.002 total 1.83
+5 4 labels (0, 2, 2, 2, 1) size (500, 4) nonzero 782 554 max 180 360 sec 0.001 total 1.83
+5 4 labels (0, 2, 2, 2, 0) size (125, 1) nonzero 39 39 max 12 12 sec 0.001 total 1.84
+5 4 labels (0, 1, 2, 2, 2) size (500, 4) nonzero 782 608 max 180 450 sec 0.001 total 1.84
+5 4 labels (0, 1, 2, 2, 1) size (400, 4) nonzero 648 361 max 1638 3600 sec 0.001 total 1.84
+5 4 labels (0, 1, 2, 2, 0) size (100, 1) nonzero 32 32 max 45 45 sec 0.001 total 1.85
+5 4 labels (0, 1, 1, 2, 2) size (400, 4) nonzero 648 383 max 1638 3600 sec 0.001 total 1.85
+5 4 labels (0, 1, 1, 2, 1) size (320, 3) nonzero 298 274 max 120 240 sec 0.001 total 1.86
+5 4 labels (0, 1, 1, 2, 0) size (80, 1) nonzero 25 25 max 12 12 sec 0.0 total 1.86
+5 4 labels (0, 1, 1, 1, 2) size (320, 3) nonzero 298 239 max 120 60 sec 0.001 total 1.86
+5 4 labels (0, 1, 1, 1, 1) size (256, 4) nonzero 400 156 max 16200 1500 sec 0.001 total 1.87
+5 4 labels (0, 1, 1, 1, 0) size (64, 1) nonzero 21 21 max 300 300 sec 0.001 total 1.87
+5 4 labels (0, 0, 2, 2, 2) size (125, 1) nonzero 39 39 max 12 12 sec 0.0 total 1.88
+5 4 labels (0, 0, 2, 2, 1) size (100, 1) nonzero 32 32 max 45 45 sec 0.0 total 1.88
+5 4 labels (0, 0, 2, 2, 0) size (25, 1) nonzero 5 5 max 6 6 sec 0.0 total 1.88
+5 4 labels (0, 0, 1, 2, 2) size (100, 1) nonzero 32 32 max 45 45 sec 0.0 total 1.88
+5 4 labels (0, 0, 1, 2, 1) size (80, 1) nonzero 25 25 max 12 12 sec 0.001 total 1.89
+5 4 labels (0, 0, 1, 2, 0) size (20, 0) nonzero 0 0 max 0 0 sec 0.0 total 1.89
+5 4 labels (0, 0, 1, 1, 2) size (80, 1) nonzero 25 25 max 12 12 sec 0.0 total 1.89
+5 4 labels (0, 0, 1, 1, 1) size (64, 1) nonzero 21 21 max 300 300 sec 0.0 total 1.89
+5 4 labels (0, 0, 1, 1, 0) size (16, 1) nonzero 4 4 max 30 30 sec 0.001 total 1.9
+5 4 labels (0, 0, 0, 2, 2) size (25, 1) nonzero 5 5 max 6 6 sec 0.0 total 1.9
+5 4 labels (0, 0, 0, 2, 1) size (20, 0) nonzero 0 0 max 0 0 sec 0.0 total 1.9
+5 4 labels (0, 0, 0, 2, 0) size (5, 0) nonzero 0 0 max 0 0 sec 0.0 total 1.9
+5 4 labels (0, 0, 0, 1, 2) size (20, 0) nonzero 0 0 max 0 0 sec 0.0 total 1.9
+5 4 labels (0, 0, 0, 1, 1) size (16, 1) nonzero 4 4 max 30 30 sec 0.0 total 1.9
+5 4 labels (0, 0, 0, 1, 0) size (4, 0) nonzero 0 0 max 0 0 sec 0.0 total 1.9
+5 4 labels (0, 0, 0, 0, 2) size (5, 0) nonzero 0 0 max 0 0 sec 0.0 total 1.9
+5 4 labels (0, 0, 0, 0, 1) size (4, 0) nonzero 0 0 max 0 0 sec 0.0 total 1.9
+5 4 labels (0, 0, 0, 0, 0) size (1, 1) nonzero 1 1 max 1 1 sec 0.0 total 1.9
+5 3 labels (2, 2, 2, 2) size (625, 6) nonzero 1440 746 max 477 504 sec 0.002 total 0.04
+5 3 labels (2, 2, 2, 1) size (500, 4) nonzero 782 554 max 180 360 sec 0.001 total 0.08
+5 3 labels (2, 2, 2, 0) size (125, 1) nonzero 39 39 max 12 12 sec 0.0 total 0.1
+5 3 labels (1, 2, 2, 2) size (500, 4) nonzero 782 608 max 180 450 sec 0.001 total 0.13
+5 3 labels (1, 2, 2, 1) size (400, 4) nonzero 648 361 max 1638 3600 sec 0.001 total 0.15
+5 3 labels (1, 2, 2, 0) size (100, 1) nonzero 32 32 max 45 45 sec 0.0 total 0.17
+5 3 labels (1, 1, 2, 2) size (400, 4) nonzero 648 383 max 1638 3600 sec 0.001 total 0.17
+5 3 labels (1, 1, 2, 1) size (320, 3) nonzero 298 274 max 120 240 sec 0.001 total 0.18
+5 3 labels (1, 1, 2, 0) size (80, 1) nonzero 25 25 max 12 12 sec 0.0 total 0.19
+5 3 labels (1, 1, 1, 2) size (320, 3) nonzero 298 239 max 120 60 sec 0.001 total 0.19
+5 3 labels (1, 1, 1, 1) size (256, 4) nonzero 400 156 max 16200 1500 sec 0.001 total 0.2
+5 3 labels (1, 1, 1, 0) size (64, 1) nonzero 21 21 max 300 300 sec 0.0 total 0.21
+5 3 labels (0, 2, 2, 2) size (125, 1) nonzero 39 39 max 12 12 sec 0.0 total 0.21
+5 3 labels (0, 2, 2, 1) size (100, 1) nonzero 32 32 max 45 45 sec 0.001 total 0.21
+5 3 labels (0, 2, 2, 0) size (25, 1) nonzero 5 5 max 6 6 sec 0.0 total 0.21
+5 3 labels (0, 1, 2, 2) size (100, 1) nonzero 32 32 max 45 45 sec 0.0 total 0.22
+5 3 labels (0, 1, 2, 1) size (80, 1) nonzero 25 25 max 12 12 sec 0.0 total 0.22
+5 3 labels (0, 1, 2, 0) size (20, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.22
+5 3 labels (0, 1, 1, 2) size (80, 1) nonzero 25 25 max 12 12 sec 0.0 total 0.22
+5 3 labels (0, 1, 1, 1) size (64, 1) nonzero 21 21 max 300 300 sec 0.001 total 0.22
+5 3 labels (0, 1, 1, 0) size (16, 1) nonzero 4 4 max 30 30 sec 0.0 total 0.23
+5 3 labels (0, 0, 2, 2) size (25, 1) nonzero 5 5 max 6 6 sec 0.0 total 0.23
+5 3 labels (0, 0, 2, 1) size (20, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.23
+5 3 labels (0, 0, 2, 0) size (5, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.23
+5 3 labels (0, 0, 1, 2) size (20, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.23
+5 3 labels (0, 0, 1, 1) size (16, 1) nonzero 4 4 max 30 30 sec 0.0 total 0.23
+5 3 labels (0, 0, 1, 0) size (4, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.23
+5 3 labels (0, 0, 0, 2) size (5, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.23
+5 3 labels (0, 0, 0, 1) size (4, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.24
+5 3 labels (0, 0, 0, 0) size (1, 1) nonzero 1 1 max 1 1 sec 0.001 total 0.24
+5 2 labels (2, 2, 2) size (125, 1) nonzero 39 39 max 12 12 sec 0.0 total 0.0
+5 2 labels (2, 2, 1) size (100, 1) nonzero 32 32 max 45 45 sec 0.001 total 0.01
+5 2 labels (2, 2, 0) size (25, 1) nonzero 5 5 max 6 6 sec 0.0 total 0.01
+5 2 labels (1, 2, 2) size (100, 1) nonzero 32 32 max 45 45 sec 0.001 total 0.02
+5 2 labels (1, 2, 1) size (80, 1) nonzero 25 25 max 12 12 sec 0.0 total 0.02
+5 2 labels (1, 2, 0) size (20, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.03
+5 2 labels (1, 1, 2) size (80, 1) nonzero 25 25 max 12 12 sec 0.0 total 0.03
+5 2 labels (1, 1, 1) size (64, 1) nonzero 21 21 max 300 300 sec 0.0 total 0.03
+5 2 labels (1, 1, 0) size (16, 1) nonzero 4 4 max 30 30 sec 0.0 total 0.03
+5 2 labels (0, 2, 2) size (25, 1) nonzero 5 5 max 6 6 sec 0.0 total 0.04
+5 2 labels (0, 2, 1) size (20, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.04
+5 2 labels (0, 2, 0) size (5, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.04
+5 2 labels (0, 1, 2) size (20, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.04
+5 2 labels (0, 1, 1) size (16, 1) nonzero 4 4 max 30 30 sec 0.0 total 0.04
+5 2 labels (0, 1, 0) size (4, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.04
+5 2 labels (0, 0, 2) size (5, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.04
+5 2 labels (0, 0, 1) size (4, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.04
+5 2 labels (0, 0, 0) size (1, 1) nonzero 1 1 max 1 1 sec 0.0 total 0.04
+5 1 labels (2, 2) size (25, 1) nonzero 5 5 max 6 6 sec 0.0 total 0.0
+5 1 labels (2, 1) size (20, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.0
+5 1 labels (2, 0) size (5, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.0
+5 1 labels (1, 2) size (20, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.0
+5 1 labels (1, 1) size (16, 1) nonzero 4 4 max 30 30 sec 0.001 total 0.0
+5 1 labels (1, 0) size (4, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.01
+5 1 labels (0, 2) size (5, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.01
+5 1 labels (0, 1) size (4, 0) nonzero 0 0 max 0 0 sec 0.0 total 0.01
+5 1 labels (0, 0) size (1, 1) nonzero 1 1 max 1 1 sec 0.001 total 0.01
+chart 0 0 block 105 shape 272 0 0 0 pivots 0 max 0 1 seconds 0.631 total 0.64
+chart 0 1 block 45 shape 224 0 0 0 pivots 0 max 0 1 seconds 0.155 total 0.79
+chart 0 2 block 108 shape 224 8 8 30 pivots 22 max 4 12 seconds 0.489 total 1.28
+chart 0 3 block 106 shape 216 0 0 0 pivots 0 max 0 1 seconds 0.463 total 1.75
+chart 0 4 block 15 shape 188 0 0 0 pivots 0 max 0 1 seconds 0.118 total 1.86
+chart 0 30 block 136 shape 125 9 9 68 pivots 55 max 9 18 seconds 0.263 total 6.62
+chart 0 60 block 37 shape 69 14 18 58 pivots 34 max 5 50 seconds 0.043 total 10.35
+chart 0 90 block 122 shape 30 2 2 4 pivots 2 max 1 2 seconds 0.034 total 11.51
+chart 0 120 block 68 shape 20 1 1 3 pivots 2 max 3 50 seconds 0.006 total 11.97
+chart 0 150 block 65 shape 6 6 6 6 pivots 0 max 0 0 seconds 0.017 total 12.79
+chart 0 180 block 188 shape 4 4 18 18 pivots 0 max 0 0 seconds 0.03 total 13.55
+total 0 204 data [10544  1725  3228  8877] max [272 122 178 786] missing [] seconds 13.89970429999812
+chart 1 0 block 168 shape 853 118 128 1656 pivots 2645 max 6600 45000 seconds 1.612 total 1.62
+chart 1 1 block 169 shape 683 33 39 1062 pivots 1525 max 7560 90000 seconds 1.142 total 2.76
+chart 1 2 block 174 shape 427 63 72 1664 pivots 1845 max 38250 540000 seconds 0.729 total 3.49
+chart 1 3 block 175 shape 341 50 54 1082 pivots 1157 max 11700 36000 seconds 0.545 total 4.04
+chart 1 4 block 63 shape 320 27 27 123 pivots 97 max 60 75 seconds 0.032 total 4.07
+chart 1 30 block 66 shape 80 14 14 29 pivots 13 max 2 15 seconds 0.078 total 6.82
+chart 1 60 block 336 shape 42 42 67 706 pivots 0 max 0 0 seconds 0.012 total 8.51
+chart 1 90 block 20 shape 24 1 1 3 pivots 2 max 3 25 seconds 0.004 total 8.94
+chart 1 120 block 148 shape 17 3 3 8 pivots 7 max 6 6 seconds 0.005 total 9.31
+chart 1 150 block 285 shape 13 13 30 110 pivots 0 max 0 0 seconds 0.011 total 9.82
+chart 1 180 block 29 shape 9 1 1 2 pivots 1 max 1 3 seconds 0.014 total 10.43
+chart 1 210 block 34 shape 6 1 1 1 pivots 0 max 0 1 seconds 0.012 total 11.15
+chart 1 240 block 353 shape 5 5 46 95 pivots 0 max 0 0 seconds 0.038 total 12.06
+chart 1 270 block 43 shape 3 1 1 1 pivots 0 max 0 1 seconds 0.011 total 12.72
+chart 1 300 block 116 shape 2 0 0 0 pivots 0 max 0 1 seconds 0.006 total 13.31
+chart 1 330 block 154 shape 1 0 0 0 pivots 0 max 0 1 seconds 0.003 total 13.99
+chart 1 360 block 377 shape 1 1 49 49 pivots 0 max 0 0 seconds 0.046 total 14.78
+total 1 361 data [11040  3212 10852 63969] max [ 853  118  303 2013] missing [] seconds 14.868214300004183
+chart 2 0 block 168 shape 3413 726 1142 16652 pivots 29627 max 1502625 540000 seconds 3.846 total 3.85
+chart 2 1 block 169 shape 2731 375 574 9020 pivots 14754 max 2160000 9000000 seconds 1.42 total 5.27
+chart 2 2 block 174 shape 1707 476 806 10026 pivots 10242 max 48000 27000 seconds 1.239 total 6.51
+chart 2 3 block 175 shape 1365 378 615 6399 pivots 6158 max 112500 270000 seconds 1.128 total 7.64
+chart 2 4 block 63 shape 1280 144 168 1425 pivots 2417 max 1125 1500 seconds 0.173 total 7.82
+chart 2 30 block 66 shape 320 84 94 465 pivots 346 max 150 150 seconds 0.027 total 14.51
+chart 2 60 block 336 shape 164 162 873 4453 pivots 46 max 144 288 seconds 0.054 total 16.52
+chart 2 90 block 20 shape 96 2 2 11 pivots 9 max 2 15 seconds 0.024 total 18.0
+chart 2 120 block 363 shape 68 66 2595 10404 pivots 46 max 144 288 seconds 0.081 total 18.92
+chart 2 150 block 340 shape 51 51 506 2165 pivots 0 max 0 0 seconds 0.033 total 19.61
+chart 2 180 block 40 shape 36 9 15 36 pivots 14 max 2 6 seconds 0.009 total 20.16
+chart 2 210 block 355 shape 26 26 1002 2171 pivots 0 max 0 0 seconds 0.06 total 21.0
+chart 2 240 block 367 shape 19 19 1099 2127 pivots 0 max 0 0 seconds 0.057 total 21.8
+chart 2 270 block 291 shape 13 13 158 336 pivots 0 max 0 0 seconds 0.015 total 22.53
+chart 2 300 block 118 shape 8 4 8 14 pivots 2 max 3 3 seconds 0.004 total 23.21
+chart 2 330 block 350 shape 5 5 161 259 pivots 0 max 0 0 seconds 0.015 total 23.77
+chart 2 360 block 362 shape 2 2 152 178 pivots 0 max 0 0 seconds 0.036 total 24.48
+total 2 376 data [ 44064  16980  94115 396393] max [ 3413   726  2595 16652] missing [] seconds 24.72363530000439
+chart 3 0 block 273 shape 1088 964 3338 262457 pivots 6695 max 288000 720000 seconds 2.628 total 2.63
+chart 3 1 block 0 shape 1080 386 466 7083 pivots 11275 max 57537 10125 seconds 0.541 total 3.18
+chart 3 2 block 6 shape 1080 522 719 16569 pivots 8939 max 97560 27000 seconds 0.61 total 3.79
+chart 3 3 block 33 shape 1080 658 1150 40537 pivots 7541 max 751680 360000 seconds 0.96 total 4.75
+chart 3 4 block 108 shape 1080 796 1920 102043 pivots 5886 max 864000 480000 seconds 1.352 total 6.1
+chart 3 30 block 9 shape 360 246 515 5091 pivots 82 max 12 15 seconds 0.184 total 16.74
+chart 3 60 block 39 shape 180 124 463 5771 pivots 78 max 27 27 seconds 0.045 total 22.85
+chart 3 90 block 28 shape 120 81 197 1189 pivots 51 max 45 45 seconds 0.026 total 27.42
+chart 3 120 block 196 shape 67 55 367 1852 pivots 0 max 0 1 seconds 0.028 total 30.04
+chart 3 150 block 281 shape 40 35 330 3626 pivots 35 max 9 9 seconds 0.038 total 32.48
+chart 3 180 block 298 shape 28 28 1160 8315 pivots 0 max 0 0 seconds 0.061 total 33.78
+chart 3 210 block 144 shape 20 18 797 2284 pivots 0 max 0 1 seconds 0.057 total 36.03
+chart 3 240 block 98 shape 10 10 102 188 pivots 0 max 0 0 seconds 0.031 total 37.08
+chart 3 270 block 339 shape 7 7 918 1718 pivots 0 max 0 0 seconds 0.061 total 40.76
+chart 3 300 block 160 shape 4 4 239 427 pivots 0 max 0 0 seconds 0.023 total 42.4
+chart 3 330 block 271 shape 2 2 574 688 pivots 0 max 0 0 seconds 0.043 total 44.94
+chart 3 360 block 363 shape 1 0 0 0 pivots 0 max 0 1 seconds 0.009 total 46.15
+total 3 370 data [  42684   27280  196060 2353652] max [  1088    964   3338 262457] missing [] seconds 46.60535959999834
+chart 4 0 block 0 shape 1624 666 1158 33271 pivots 23649 max 379080 202500 seconds 3.065 total 3.07
+chart 4 1 block 273 shape 1624 1516 6488 773293 pivots 10419 max 1542144 1920000 seconds 8.035 total 11.11
+chart 4 2 block 6 shape 1620 891 1727 70668 pivots 29827 max 917917920 303750000 seconds 2.518 total 13.63
+chart 4 3 block 33 shape 1620 1124 2638 151461 pivots 23548 max 1644609420 506250000 seconds 2.581 total 16.21
+chart 4 4 block 108 shape 1620 1316 4096 326236 pivots 16000 max 311040000 270000000 seconds 4.057 total 20.27
+chart 4 30 block 9 shape 540 400 1469 16663 pivots 442 max 81 81 seconds 0.98 total 55.63
+chart 4 60 block 80 shape 270 176 403 8119 pivots 581 max 236250 337500 seconds 0.095 total 68.96
+chart 4 90 block 28 shape 180 136 476 7889 pivots 63 max 180 75 seconds 0.069 total 74.95
+chart 4 120 block 196 shape 102 84 850 3758 pivots 88 max 45 81 seconds 0.098 total 79.07
+chart 4 150 block 303 shape 60 57 3305 14742 pivots 37 max 81 81 seconds 0.1 total 82.63
+chart 4 180 block 77 shape 38 38 252 941 pivots 0 max 0 0 seconds 0.049 total 87.18
+chart 4 210 block 106 shape 30 24 1471 8396 pivots 2 max 3 5 seconds 0.049 total 88.83
+chart 4 240 block 98 shape 15 15 290 599 pivots 0 max 0 0 seconds 0.036 total 90.65
+chart 4 270 block 299 shape 10 10 423 1543 pivots 0 max 0 0 seconds 0.079 total 93.53
+chart 4 300 block 146 shape 6 6 365 526 pivots 0 max 0 0 seconds 0.108 total 95.51
+chart 4 330 block 314 shape 3 3 117 163 pivots 0 max 0 0 seconds 0.018 total 97.19
+chart 4 360 block 272 shape 1 1 498 498 pivots 0 max 0 0 seconds 0.171 total 98.88
+total 4 372 data [  63993   44594  413398 7014117] max [  1624   1516   6488 773293] missing [] seconds 100.44007670000428
+all [[  10544    1725    3228    8877]
+ [  11040    3212   10852   63969]
+ [  44064   16980   94115  396393]
+ [  42684   27280  196060 2353652]
+ [  63993   44594  413398 7014117]] problems [] seconds 200.66958709999744
+chart 0 full,complement,tangent,spin matrices [186771 159207  27564   7887] physical spin rows 2440200654 seconds 3.36
+chart 1 full,complement,tangent,spin matrices [186771 118279  68492  17658] physical spin rows 3425907192 seconds 7.29
+chart 2 full,complement,tangent,spin matrices [2921776 1427873 1493903  438656] physical spin rows 14431010550 seconds 10.09
+chart 3 full,complement,tangent,spin matrices [2921776  562788 2358988 1094324] physical spin rows 16826296050 seconds 10.94
+chart 4 full,complement,tangent,spin matrices [6555974  962477 5593497 2935696] physical spin rows 25896180654 seconds 7.26
+exact dimensions verified, chart-zero tangent 27564 minus 2326 from the separate derivative theorem gives 25238 seconds 281.8948655999993
