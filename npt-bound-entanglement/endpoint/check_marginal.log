@@ -1,0 +1,5 @@
+padded two-negative example, dyadic exact checks passed
+rational circle weights 1041
+cube-root decompositions 4 off-diagonal error 3.0799394032969675e-15
+complex fixed-marginal cases 250 balanced branch 49 max error 3.55672668369037e-14 least slack -2.9125919070862487e-15
+four-copy slices 288 counts by negative index [264  24   0   0] max error 3.885780586188048e-16 least slack 0.0
