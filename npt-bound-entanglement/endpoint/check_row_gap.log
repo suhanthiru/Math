@@ -1,0 +1,11 @@
+n 1 k 1 minima sum of areas, third eigenvalue and gap ratio [0.25 1.   4.  ]
+n 2 k 1 minima sum of areas, third eigenvalue and gap ratio [0.25 0.25 2.  ]
+n 2 k 2 minima sum of areas, third eigenvalue and gap ratio [ 0.25        0.25484127 51.02222291]
+n 3 k 1 minima sum of areas, third eigenvalue and gap ratio [0.25       0.14802059 2.36832941]
+n 3 k 2 minima sum of areas, third eigenvalue and gap ratio [ 0.25        0.09689487 32.59356307]
+n 3 k 3 minima sum of areas, third eigenvalue and gap ratio [2.33399086e-01 1.18024936e-01 9.93518141e+02]
+n 4 k 1 minima sum of areas, third eigenvalue and gap ratio [0.25       0.14855874 4.75387953]
+n 4 k 2 minima sum of areas, third eigenvalue and gap ratio [ 0.25        0.05175685 44.31909626]
+n 4 k 3 minima sum of areas, third eigenvalue and gap ratio [2.26756791e-01 5.48719189e-02 9.81042949e+02]
+n 4 k 4 minima sum of areas, third eigenvalue and gap ratio [2.13796225e-01 8.06950605e-02 2.96089875e+04]
+tests 60 max absolute identity error 1.4432899320127035e-15

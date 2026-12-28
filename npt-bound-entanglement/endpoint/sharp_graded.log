@@ -1,0 +1,9 @@
+sha256 9d1b623405c778cd21d1609747c5b3f2396cbdb38516784b50588d52dc80031c
+sites 4 moments 177 relations 47 remaining 130
+positive blocks per inequality 97 free entries 2668 largest size 41
+level 1 weight 1 denominator bits 181 nonzero residuals 0
+level 2 weight 1 denominator bits 176 nonzero residuals 0
+level 3 weight 1 denominator bits 184 nonzero residuals 0
+rank of equality constraints 128 dimension left 2
+equality forces |Tr C|^2=1, vanishing averaged two-site antisymmetry and endpoint sharp equality
+verified in 3.884 seconds

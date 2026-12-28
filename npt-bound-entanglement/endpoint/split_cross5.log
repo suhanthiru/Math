@@ -1,0 +1,10 @@
+r,c 2 1 local agreement 0.0 0.0
+work 32 direct 1.7763568394002505e-15 unsplit 8.881784197001252e-16
+r,c 3 1 local agreement 0.0 0.0
+work 1005 direct 8.881784197001252e-16 unsplit 8.881784197001252e-16
+r,c 4 1 local agreement 0.0 0.0
+work 272804 direct 1.7763568394002505e-15 unsplit 1.7763568394002505e-15
+r,c 4 2 local agreement 0.0 0.0
+work 549234 direct 2.6645352591003757e-15 unsplit 2.6645352591003757e-15
+r,c 5 1 local agreement 0.0 0.0
+r,c 5 2 local agreement 0.0 0.0

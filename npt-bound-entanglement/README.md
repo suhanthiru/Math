@@ -1,6 +1,8 @@
 # Qutrit Werner states • reproducibility kit
 
-The [supplement](endpoint/two-extra-cuts.md) extends the [four-copy bound](endpoint/five-replica-bound.md) to **−0.4999999 ≤ α ≤ 1** for arbitrary complex rank-at-most-two tests. The [replay guide](endpoint/replay-five.md) describes the binary64 error bounds and integer checks. For the improved threshold run `python -B verify_graded.py` and `python -B verify_short5.py` in the endpoint directory with one BLAS thread. The fifth replica is auxiliary. The four-copy endpoint α = −1/2 remains open.
+The [latest four-copy result](endpoint/sharp-five.md) covers **−0.499999999 ≤ α ≤ 1** for every complex test of rank at most two. The remaining gap to −1/2 is one billionth. The fifth replica is auxiliary. The endpoint and the question for arbitrary copy counts remain open.
+
+In the endpoint directory run `python -B verify_graded.py` and `python -B verify_sharp5.py` with one BLAS thread and assertions enabled. The [replay guide](endpoint/replay-five.md) and [split arithmetic estimates](endpoint/split-arithmetic.md) describe the binary64 assumptions. The new verifier uses the 18 inputs in [five-sharp](endpoint/five-sharp).
 
 ## Earlier verification kit
 
