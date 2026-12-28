@@ -1,0 +1,5 @@
+m 1 total 64 free 16 positive scalars 2 positive blocks 16 largest 9 den bits 120 rank checks ok, nonzero residual 0
+m 2 total 209 free 69 positive scalars 2 positive blocks 24 largest 21 den bits 212 rank checks ok, nonzero residual 0
+m 3 total 528 free 174 positive scalars 17 positive blocks 32 largest 45 den bits 357 rank checks ok, nonzero residual 0
+gap 1/3000 radius 1/6000 coefficient margin exceeds 1/25000
+verified in 2.748 seconds
