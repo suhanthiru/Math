@@ -1,0 +1,17 @@
+0.2 file G:\Math Solvers\Math\npt-bound-entanglement\endpoint\first3.npz sha256 f75e9b062d8804ed45c3e509c729361471d3cfcdf429db889c4e810c00ccbdc2
+0.2 denominator bits 3351
+1.3 strict positive blocks 615 entries 32102
+9.8 group 0 blocks 82
+18.6 group 1 blocks 76
+26.4 group 2 blocks 29
+51.2 group 3 blocks 85
+78.3 group 4 blocks 83
+86.8 group 5 blocks 40
+138.8 group 6 blocks 115
+159.2 group 7 blocks 99
+162.6 group 8 blocks 6
+195.3 equalities 156
+195.3 family 2 orbits 1477 nonzero 0 peak bits 0
+195.3 family 3 orbits 1142 nonzero 0 peak bits 0
+195.3 family 4 orbits 142 nonzero 0 peak bits 0
+195.3 verified 4 ||C||_F^2 + ||C||_1^2 + |Tr C|^2 - 2 S1(C) >= 0

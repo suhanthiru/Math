@@ -1,0 +1,5 @@
+constant 359469 swap 121105 unscaled end tests 480574 957302
+constant 382479 swap 124136 unscaled end tests 506615 1023301
+constant 381122 swap 122101 unscaled end tests 503223 1021265
+constant 360699 swap 119791 unscaled end tests 480490 962306
+nonnormal equality passed
