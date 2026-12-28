@@ -1,0 +1,6 @@
+rational endpoint checks passed
+plane identities, maximum discrepancy 8.881784197001252e-16
+2 qutrits, 24 complex examples, cumulative worst discrepancy or negative slack 1.3988810110276975e-13
+3 qutrits, 24 complex examples, cumulative worst discrepancy or negative slack 1.3988810110276975e-13
+4 qutrits, 24 complex examples, cumulative worst discrepancy or negative slack 2.2482016248659422e-13
+passed

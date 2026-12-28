@@ -1,0 +1,4 @@
+t=17/50 (1, Fraction(8924, 17919), Fraction(224875, 37576143))
+t=9/20, conditional on source T=1/2 (2, Fraction(3, 11), Fraction(8, 275))
+exact averaged eigenvalue checks 540
+passed
