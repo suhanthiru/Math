@@ -1,0 +1,6 @@
+exact scalar controls passed
+exact local matrix entries 324
+2 qutrits, 24 cases at four parameters, worst discrepancy or negative slack 2.4424906541753444e-15
+3 qutrits, 24 cases at four parameters, worst discrepancy or negative slack 2.6645352591003757e-15
+4 qutrits, 24 cases at four parameters, worst discrepancy or negative slack 1.7319479184152442e-14
+passed

@@ -1,0 +1,5 @@
+source 4427/25000 rho 496/9313 K 1937606181/961 z limit 1/5000000
+source 6/47 rho 1/370 K 680115990 z limit 1/1400000000
+exact series coefficients 315
+inputs 105 maximum discrepancy or negative slack 2.375877272697835e-14
+passed
