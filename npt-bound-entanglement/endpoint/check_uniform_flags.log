@@ -1,0 +1,6 @@
+threshold bracket 0.036592 to 0.036593 and three union-bound bases checked
+27 real rotations, all orthogonal and full matrix twirl verified over Q(sqrt(3))
+direct five-site transfer 4325/288
+direct five-site transfer 41/72
+101 sites 19683 labels, minimum distance 47 two-uniform, intersecting
+relative transfer error <= 250755348121884341389249763/2535301200456458802993406410752 < 1/1000
